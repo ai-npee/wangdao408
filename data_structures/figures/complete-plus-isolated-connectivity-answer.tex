@@ -1,0 +1,6 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp]
+\foreach \x/\y in {0/0,30/0,0/30,30/30}\fill(\x,\y)circle[radius=3.5bp];
+\draw(0,0)rectangle(30,30) (0,0)--(30,30) (0,30)--(30,0);
+\foreach \x/\y in {0/0,30/0,0/30,30/30}\draw[dashed](\x,\y)--(59,16);
+\draw[fill=white](59,16)circle[radius=3.5bp];
+\end{tikzpicture}%

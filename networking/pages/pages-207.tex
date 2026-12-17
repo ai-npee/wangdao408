@@ -1,0 +1,46 @@
+% Source page: pages-207
+\NetProofPage
+\begin{booktext}
+\noindent 代价计算如下：R6 到 R3 经过的代价是 6，R3 到 R1 经过的代价是 1，R1 到网络 N1 经过的代价是 3，所以 R6 到网络 N1 经过的代价是 10。根据 Dijkstra 最短路径算法，加入节点的次序之一为（R6, R5, R3, N3, R4, R1, R2, N4, N1, N2），可以得到 R6 的路由表如\bookxref{tab:ch4-routing-app3-r6}{下表}所示。
+\end{booktext}
+\NetRoutingTable{\booktarget{tab:ch4-routing-app3-r6}{}%
+\begin{tabular}{c|c|c!{\vrule width .95bp}c|c|c}
+\toprule
+\makebox[59bp]{目\ 的\ 网\ 络}&\makebox[25bp]{距\quad 离}&\makebox[59bp]{下一跳路由器}&\makebox[40bp]{目的网络}&\makebox[25bp]{距\quad 离}&\makebox[59bp]{下一跳路由器}\\\midrule
+N1&10&R3&N3&7&R3\\\midrule
+N2&10&R3&N4&8&R3\\\bottomrule
+\end{tabular}}
+\bookquestion{【解答】}
+\begin{booksteps}
+\item 要求 R2 的路由表能到达\bookxref{fig:ch4-routing-app4-border}{图中}的所有子网，且路由项尽可能少，则应对每个路由接口的子网进行聚合。在 AS1 中，子网 153.14.5.0/25 和子网 153.14.5.128/25 可聚合为子网 153.14.5.0/24；在 AS2 中，子网 194.17.20.0/25 和子网 194.17.21.0/24 可聚合为子网 194.17.20.0/23；子网 194.17.20.128/25 单独连接到 R2 的接口 E0。\par
+于是可以得到 R2 的路由表\bookxref{tab:ch4-routing-app4-r2}{如下}：
+\NetRoutingTable{\booktarget{tab:ch4-routing-app4-r2}{}%
+\begin{tabular}{c|c|c}
+\toprule
+\makebox[100bp]{目\ 的\ 网\ 络}&\makebox[100bp]{下\quad 一\quad 跳}&\makebox[100bp]{接\quad 口}\\\midrule
+153.14.5.0/24&153.14.3.2&S0\\\midrule
+194.17.20.0/23&194.17.24.2&S1\\\midrule
+194.17.20.128/25&—&E0\\\bottomrule
+\end{tabular}}
+\item 该 IP 分组的目的 IP 地址 194.17.20.200 与\bookxref{tab:ch4-routing-app4-r2}{路由表中} 194.17.20.0/23 和 194.17.20.128/25 两个路由表项均匹配，根据最长匹配原则，R2 将通过 E0 接口转发该 IP 分组。
+\item R1 和 R2 属于不同的自治系统，因此应使用边界网关协议（BGP 或 BGP4）交换路由信息；BGP 是应用层协议，它的报文被封装到 TCP 段中进行传输。
+\end{booksteps}
+\bookquestion{【解答】}
+\begin{booksteps}
+\item 因为题目要求路由表中的路由项尽可能少，所以对从同一接口转发的目的网络进行路由聚合，可以求出子网 192.1.6.0/24 和 192.1.7.0/24 都是通过接口 L0 转发，因此可将这两个子网聚合为子网 192.1.6.0/23，其他子网照常，可得到路由表\bookxref{tab:ch4-routing-app5-r1}{如下}：
+\NetRoutingTable{\booktarget{tab:ch4-routing-app5-r1}{}%
+\begin{tabular}{c|c|c}
+\toprule
+\makebox[100bp]{目\ 的\ 网\ 络}&\makebox[100bp]{下\quad 一\quad 跳}&\makebox[100bp]{接\quad 口}\\\midrule
+192.1.1.0/24&—&E0\\\midrule
+192.1.6.0/23&10.1.1.2&L0\\\midrule
+192.1.5.0/24&10.1.1.10&L1\\\bottomrule
+\end{tabular}}
+\item 通过查\bookxref{tab:ch4-routing-app5-r1}{路由表}可知：R1 通过 L0 接口转发该 IP 分组。因为该分组要经过 3 个路由器（R1、R2、R4），所以主机 192.1.7.211 收到的 IP 分组的 TTL\(=64-3=61\)。
+\item 互联网（Internet）包括无数的网络集合，不可能在路由表项中一一列出，因此 R1 到互联网的路由只能采用默认路由的方式，默认路由的网络前缀为 0.0.0.0/0。因此，R1 的 LSI 需要增加一条特殊的直连网络，网络前缀 Prefix 为“0.0.0.0/0”，Metric 为 10。
+\end{booksteps}
+\bookquestion{【解答】}
+\begin{booksteps}
+\item RIP 限制了网络规模，其最大跳数为 15；且 RIP 路由器周期性交换完整的路由表，随着网络规模扩大，开销会显著增大。因此，AS4 应该选择 OSPF 协议。
+\item IP 分组每经过一个路由器，TTL 值减 1，当 TTL 减为 0 时被丢弃。依题意，AS3 中任意两主机间通信最多经过 15 个路由器，为确保分组能被正常接收，初始 TTL 值至少应设为 16，这样在经过第 15 个路由器后，TTL 值变为 1，可成功交付。
+\end{booksteps}

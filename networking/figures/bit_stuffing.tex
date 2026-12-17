@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={font=\fontsize{7.4bp}{8.4bp}\selectfont,inner sep=1.35bp}]
+\node[anchor=west] at(0,34){(a) 原始数据};
+\node[anchor=west] at(0,24){(b) 线上数据};
+\node[anchor=west,align=left] at(0,0){(c) 接收方删除填\\\phantom{(c) }充位后的数据};
+\foreach \y in {34,0}{
+ \foreach \d [count=\i from 0] in {0,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,0}
+   \node at(64+5.6*\i,\y){\d};
+}
+\foreach \d [count=\i from 0] in {0,1,1,0,1,1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,1,0,1,0,0,1,0}
+   \node at(64+5.6*\i,24){\d};
+\draw[line width=.43bp] (64+5.6*9,20)--(64+5.6*9,17)--(64+5.6*21,17)--(64+5.6*21,20) (64+5.6*15,17)--(64+5.6*15,20);
+\node[anchor=north] at(148,17){填充的位};
+\end{tikzpicture}%

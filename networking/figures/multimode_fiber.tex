@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line join=round,line cap=round,>=stealth,every node/.style={font=\fontsize{7bp}{8bp}\selectfont,inner sep=1bp}]
+\filldraw[fill=black!22,line width=.45bp](38,8)rectangle(285,22);
+\filldraw[fill=black!22,line width=.45bp](38,-25)rectangle(285,-11);
+\draw[dash dot,black!70,line width=.4bp](34,0)--(286,0);
+\draw[->,line width=.65bp](34,0)--(63,8)--(130,-11)--(191,8)--(233,-11)--(285,6);
+\draw[->,line width=.65bp](34,0)--(80,8)--(178,-11)--(267,8)--(285,3);
+\draw[line width=.4bp](0,-17)rectangle(28,14) (14,-17)--(14,14) (291,-15)rectangle(319,16) (305,-15)--(305,16);
+\draw[line width=.7bp] plot[smooth] coordinates {(0,-16)(5,-15)(9,-8)(12,9)(14,14)(16,9)(19,-8)(23,-15)(28,-16)};
+\draw[line width=.7bp] plot[smooth] coordinates {(291,-5)(296,-2)(300,3)(305,8)(310,3)(315,-2)(319,-5)};
+\node[anchor=south] at(14,15){输入脉冲};
+\node[anchor=south] at(305,17){输出脉冲};
+\end{tikzpicture}%

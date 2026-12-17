@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.66bp,t/.style={font=\fontsize{7.6bp}{8.55bp}\selectfont,inner sep=0bp}]
+\draw (0,0)rectangle(243,119.6) (0,33.1)--(243,33.1);
+\draw (2.4,35.1)rectangle(240.6,117.5);
+\foreach \x in {32.8,103,173}{\draw (\x,0)--(\x,117.5);}
+\foreach \y in {51.58,68.06,84.54,101.02}{\draw (2.4,\y)--(240.6,\y);}
+\node[t]at(-11.7,17){页号};
+\node[t]at(16.4,17){页框号};
+\node[t]at(67.9,9){存在位};
+\node[t]at(138,9){访问位};
+\node[t]at(208,9){修改位};
+\node[t]at(67.9,25.1){1：存在，0：不存在};
+\node[t]at(138,25.1){1：访问，0：未访问};
+\node[t]at(208,25.1){1：修改，0：未修改};
+\foreach \n/\a/\b/\c/\dd [count=\i from 0] in {{\(\cdots\)}/{\(\cdots\)}/{\(\cdots\)}/{\(\cdots\)}/{\(\cdots\)},2/{20 H}/0/0/0,3/{60 H}/1/1/0,4/{80 H}/1/1/1,{\(\cdots\)}/{\(\cdots\)}/{\(\cdots\)}/{\(\cdots\)}/{\(\cdots\)}}{
+ \node[t]at(-11.7,{43.34+16.48*\i}){\n};
+ \node[t]at(18,{43.34+16.48*\i}){\a};
+ \node[t]at(67.9,{43.34+16.48*\i}){\b};
+ \node[t]at(138,{43.34+16.48*\i}){\c};
+ \node[t]at(208,{43.34+16.48*\i}){\dd};
+}
+\end{tikzpicture}

@@ -1,0 +1,50 @@
+线事务的具体情况，而计算（平均）数据传输率才需考虑每个总线事务的具体情况。因此，题中“其总线事务支持……连续传送 8 次数据。”这句话属于干扰条件。根据定义，总线带宽 $=$ 总线宽度$\times$总线时钟频率$\times$每个时钟周期传送数据的次数 $=64\mathrm{bit}\times420\mathrm{MHz}\times2=6.72\mathrm{GB/s}$。
+\end{booktext}
+\organswer{A}{ex:bus-overview-q25}
+\begin{booktext}
+总线带宽 $=$ 每秒传输次数$\times$每次传输的数据量。题中每秒传输 1333M 次，每次传输 64 位（8 字节）。因此，带宽 $=1333\mathrm{M}\times8\mathrm{B/s}=10664\mathrm{MB/s}$，约为 10.66GB/s。
+\end{booktext}
+\bookgroup{综合应用题}
+\organswer{【解答】}{ex:bus-overview-comprehensive-q01}
+\begin{booksteps}
+\item 总线周期为 7 个时钟周期，总线频率为 $66/7\mathrm{MHz}$。
+
+总线在一个完整的操作周期中传输了一个数据块，总线在一个周期内传输的数据量为 $64\mathrm{bit}/8\times6=48\mathrm{B}$，所以总线的宽度为 48B，传输速率为 $48\mathrm{B}\times66/7\mathrm{MHz}=452.6\mathrm{MB/s}$。
+\item 时钟频率减半时的总线频率为 $(66/7)/2\mathrm{MHz}$，因数据块大小不变，因此总线宽度仍为 48B，传输速率为 $48\mathrm{B}\times33/7\mathrm{MHz}=226.3\mathrm{MB/s}$。
+\end{booksteps}
+\begin{booktext}
+注意总线周期和时钟周期的联系与区别，总线周期通常由多个时钟周期组成。
+\end{booktext}
+\organswer{【解答】}{ex:bus-overview-comprehensive-q02}
+\begin{booksteps}
+\item \begin{tabular}[t]{@{}l@{\qquad}l@{}}
+读操作的时钟周期数： & $1+2+4=7$\\
+对应的频率： & $100\mathrm{MHz}/7$\\
+总线宽度： & $6\times4\mathrm{B}=24\mathrm{B}$
+\end{tabular}\par
+所以数据传输速率 $=$ 总线宽度/读操作时间 $=24\times(100\mathrm{MHz}/7)=343\mathrm{MB/s}$。
+\item \begin{tabular}[t]{@{}l@{\qquad}l@{}}
+写操作的时钟周期数： & $1+1+4=6$\\
+对应的频率： & $100\mathrm{MHz}/6$\\
+总线宽度： & $6\times4\mathrm{B}=24\mathrm{B}$
+\end{tabular}\par
+所以数据传输速率 $=$ 总线宽度/写操作时间 $=24\times(100\mathrm{MHz}/6)=400\mathrm{MB/s}$。
+\item 平均传输速率 $=343\times70\%+400\times30\%=360.1\mathrm{MB/s}$。
+\end{booksteps}
+\booksection{总线事务和定时}\label{sec:bus-transactions-timing}
+\booksubsection{总线事务}\label{subsec:bus-transactions}
+\begin{booktext}
+在总线上，主设备（如 CPU、DMA 控制器）与从设备（如主存、I/O 设备）之间完成一次完整的信息交换过程，称为一个\bookkai{总线事务}。总线事务的类型由操作性质决定，典型的包括存储器读（从主存取数据至处理器）、存储器写（向主存写入数据）、I/O 读/写、中断响应等。
+
+每个总线事务通常包含三个基本阶段（依据历年真题）：
+\end{booktext}
+\begin{booksteps}
+\item \bookbold{地址传送阶段：}主设备将目标地址和操作类型（读/写）通过总线传送给从设备。
+\item \bookbold{从设备响应阶段}（也称\bookbold{数据准备阶段}）：从设备根据地址准备数据（该阶段的耗时由设备特性决定，若题中未明确提及，则通常可忽略）。
+\item \bookbold{数据传送阶段：}完成实际数据在总线上的传输。
+\end{booksteps}
+\orgcomponent{非突发传输与突发传输}
+\begin{booktext}
+总线上\bookbold{连续数据的传输}可采用非突发或突发两种方式。
+\end{booktext}
+

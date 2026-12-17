@@ -1,0 +1,7 @@
+\begin{tikzpicture}[ds tree panels,dsbox/.style={rectangle,draw,line width=.77bp,minimum width=21bp,minimum height=11.2bp,inner sep=.5bp}]
+\foreach \k/\x/\y/\v in {a/70/0/33,b/26/21/14,c/114/21/19,d/94/42/9,e/114/63/5}
+ \node[dsbox](d\k)at(\x,\y){\v};
+\DSTreePictureNodes{f/7/42/6,g/44/42/8,h/133/42/10,i/81/63/4,j/96/85/2,k/131/85/3}
+\DSTreePictureEdges{b/a,c/a,f/b,g/b,d/c,h/c,i/d,e/d,j/e,k/e}
+\foreach \x/\y/\v in {-4/42/a,33/42/c,122/42/e,70/63/f,85/85/d,120/85/b}\node at(\x,\y){\v};
+\end{tikzpicture}%

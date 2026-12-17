@@ -1,0 +1,47 @@
+% Source page: pages-057
+\NetProofPage
+\booksubsection{检错编码}\label{subsec:error-detecting-codes}
+\begin{booktext}
+检错编码均采用冗余编码技术，其核心思想是：在有效数据（信息位）发送前，按照特定规则附加若干冗余位（检验位），构成一个符合预设编码规则的码字后再发送。当信息位发生变化时，冗余位也会相应调整，以确保整个码字始终满足该编码规则。接收方通过校验收到的码字是否符合这一规则，来判断是否发生了差错。若某些比特在传输中出错，则可能违反原有的编码规则，进而使差错被有效检测出来。常见的检错编码包括奇偶检验码和循环冗余码。
+\end{booktext}
+\bookpoint{奇偶检验码}
+\begin{booktext}
+奇偶检验码是奇检验码和偶检验码的统称，是最基本的检错码。它由 \(n\) 位数据和 1 位检验位组成，检验位的取值（0 或 1）使得整个码字中“1”的个数为\bookbold{奇数}（奇校验）或\bookbold{偶数}（偶校验）。
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{奇检验码}：附加检验位后，码字中“1”的总数为奇数。
+\item \bookkai{偶检验码}：附加检验位后，码字中“1”的总数为偶数。
+\end{booksteps}
+\begin{booktext}
+例如，7 位数据 1001101 中有 4 个“1”（偶数），因此：对应的奇检验码为 1001101\underline{\bookbold{1}}（加 1 使“1”的总数为奇数），对应的偶检验码为 1001101\underline{\bookbold{0}}（加 0 使“1”的总数保持为偶数）。
+
+\bookbold{奇偶检验码只能检测奇数位错误}，无法发现偶数位错误，也无法定位错误位置。由于任意两个合法码字之间至少有 2 位不同，其码距为 2。根据码距理论，此类编码最多可检测 1 位错误。而实际上，只要发生奇数位错误，“1”的总数奇偶性必然改变，因此能检测所有奇数位错误。
+\end{booktext}
+\bookpoint{循环冗余码}
+\begin{booktext}
+循环冗余码（Cyclic Redundancy Code，CRC）是数据链路层广泛采用的一种高效检错技术，具有检错能力强、实现简单、硬件支持成熟等显著优势，其基本原理如下。
+
+CRC 的核心思想：将待发送的数据视为一个二进制多项式，通过与一个预定义的\bookbold{生成多项式 \(G(x)\)} 进行特定运算，生成一段\bookbold{冗余校验信息}（称为帧检验序列，FCS），并将其附加在原始数据之后。接收方则使用相同的 \(G(x)\)对整个接收到的帧进行验证，从而判断传输过程中是否出现差错。
+
+CRC 校验过程的具体描述如下。
+\end{booktext}
+\begin{itemize}[nosep,leftmargin=34.6bp,labelwidth=14bp,labelsep=0pt,align=left,label={\protect\tikz[baseline=-.3bp]{\fill (0,0) circle[radius=1.8bp];}}]
+\item \bookbold{约定生成多项式 \(G(x)\)}
+
+收发双方事先约定一个 \(r+1\) 阶的生成多项式 \(G(x)\)，其对应的二进制系数串长度为 \(r+1\) 位，且\bookbold{最高位和最低位必须为 1}。例如，位串 1101 对应多项式 \(x^3+x^2+1\)，其阶数 \(r=3\)。
+\item \bookbold{发送方生成 FCS}
+
+假设待发送数据为 \(m\) 位，记作位串 \(M\)；在 \(M\) 后面添加 \(r\) 个 0，得到长度为 \(m+r\) 的扩展串（相当于将 \(M\) 左移 \(r\) 位，即乘以 \(2^r\)）；用 \(G(x)\)对应的位串对该扩展串进行\bookbold{模 2 除法}（不进位的二进制除法，其减法操作由异或实现）；所得余数（共 \(r\) 位，不足时补前导 0）即为 \bookbold{FCS}；将原扩展串末尾的 \(r\) 个 0 替换为 FCS，形成\bookbold{最终发送帧}（\(2^rM+\mathrm{FCS}\)），总长度为 \(m+r\) 位。
+\item \bookbold{接收方校验}
+
+接收方收到整个帧（可能出错）后，用相同的 \(G(x)\)对其进行模 2 除法：若\bookbold{余数为 0}，则认为\bookbold{传输无差错}，接受该帧；若\bookbold{余数非 0}，则认为\bookbold{存在差错}，丢弃该帧。
+\end{itemize}
+\booktrack{CRC 校验码的计算规则（2023）}
+\begin{booktext}
+以数据 \(M=101001\)（\(m=6\)）生成多项式 \(G(x)=1101\)（对应 \(r=3\)）为例。
+
+CRC 校验码的计算步骤如下：
+\end{booktext}
+\begin{booksteps}
+\item \bookbold{左移补零}：在 \(M\) 后加 3 个 0，即 101001000。
+\item \bookbold{模 2 除法}：用 1101 去除 101001000，如\bookfigref{fig:crc-long-division} 所示。模 2 除法规则：减法不借位，等价\vadjust{\penalty-10000}\hfil\break%

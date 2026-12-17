@@ -1,0 +1,10 @@
+% Source page: pages-011
+\begin{tikzpicture}[line width=.55bp,x=1bp,y=1bp,every node/.style={font=\fontsize{8}{10}\selectfont}]
+\input{figures/question_devices}
+\draw[line width=.9bp](0,0)--(161,0);
+\pic at(0,1){laptop};\pic at(82,0){router};
+\draw[black!78] (82,3) ellipse[x radius=11,y radius=4.8];
+\draw[red!85!black,-{Stealth[length=2bp,width=3bp]},line width=.7bp](77,1)--(87,5);
+\draw[red!85!black,-{Stealth[length=2bp,width=3bp]},line width=.7bp](87,1)--(77,5);\pic at(161,1){pc};
+\node at(0,-15){H1};\node at(82,-15){路由器};\node at(161,-15){H2};
+\end{tikzpicture}

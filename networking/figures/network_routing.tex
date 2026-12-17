@@ -1,0 +1,12 @@
+% Source page: pages-019
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.58bp,every node/.style={font=\fontsize{7.7bp}{9bp}\selectfont,inner sep=1.2bp}]
+\path[use as bounding box](0,0)rectangle(164,82);
+\coordinate(a)at(13,34);\coordinate(c)at(55,13);\coordinate(d)at(88,41);
+\coordinate(e)at(116,13);\coordinate(f)at(67,71);\coordinate(b)at(149,42);
+\draw(a)--node[above left]{\(a\)}(c)--node[above]{\(c\)}(e)--node[above right]{\(g\)}(b);
+\draw(a)--node[below left]{\(b\)}(f)--node[below]{\(h\)}(b);
+\draw(c)--node[below left]{\(d\)}(d)--node[above left]{\(e\)}(e);
+\draw(f)--(d)--node[above]{\(f\)}(b);
+\foreach \V in {a,b,c,d,e,f}{\draw[fill=black!15] (\V)circle(6.8bp);}
+\node[left]at(6,37){A};\node[right]at(155,37){B};
+\end{tikzpicture}

@@ -1,0 +1,6 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.55bp,>=Stealth,t/.style={font=\fontsize{7.45bp}{8.55bp}\selectfont,inner sep=0bp},b/.style={t,draw,minimum width=77.5bp,minimum height=13.2bp}]
+\node[b](u)at(0,0){用户工作区}; \node[b](s)at(0,24.4){系统缓冲区}; \node[b](d)at(0,48.8){外设};
+\draw[->](d.north)--(s.south) node[t,midway,right=4bp]{100}; \draw[->](s.north)--(u.south) node[t,midway,right=4bp]{5};
+\draw[->](13.5,-6.6)arc[start angle=0,end angle=180,x radius=13.5bp,y radius=11.3bp];
+\node[t]at(0,-12){90};
+\end{tikzpicture}

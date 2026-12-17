@@ -1,0 +1,39 @@
+% Source page: pages-295; tree-search applied questions 03–10 and choice answers 01–07.
+\DSLongQuestion{依次把结点(34, 23, 15, 98, 115, 28, 107)插入初始状态为空的平衡二叉排序树，使得在每次插入后保持该树仍然是平衡二叉树。请依次画出每次插入后所形成的平衡二叉排序树。}
+\DSLongQuestion{给定一个关键字集合 $\{25,18,34,9,14,27,42,51,38\}$，假定查找各关键字的概率相同，请画出其最佳二叉排序树。}
+\DSLongQuestion{试编写一个算法，判断给定的二叉树是否是二叉排序树。}
+\DSLongQuestion{设计一个算法，求出指定结点在给定二叉排序树中的层次。}
+\DSLongQuestion{利用二叉树遍历的思想编写一个判断二叉树是否是平衡二叉树的算法。}
+\DSLongQuestion{设计一个算法，求出给定二叉排序树中最小和最大的关键字。}
+\DSLongQuestion{设计一个算法，从大到小输出二叉排序树中所有值不小于 $k$ 的关键字。}
+\DSLongQuestion{编写一个递归算法，在一棵有 $n$ 个结点的、随机建立的二叉排序树上查找第 $k$（$1\le k\le n$）小的元素，并返回指向该结点的指针。要求算法的平均时间复杂度为 $O(\log_2 n)$。二叉排序树的每个结点中除 \texttt{data}、\texttt{lchild}、\texttt{rchild} 等数据成员外，增加一个 \texttt{count} 成员，保存以该结点为根的子树上的结点个数。}
+\booksubsection{答案与解析}\label{subsec:tree-search-answers}
+\bookgroup{单项选择题}
+\bookanswer{C}
+\begin{booktext}
+二叉排序树插入新结点时不会引起树的分裂组合。对二叉排序树进行中序遍历可得到有序序列。当插入的关键字有序时，二叉排序树会形成一个长链，此时深度最大。在此种情况下进行查找，有可能需要比较每个结点的关键字，超过总结点数的 $1/2$。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+由二叉排序树的定义不难得出中序遍历二叉树得到的序列是一个有序序列。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+二叉排序树的查找路径是自顶向下的，其平均查找长度主要取决于树的高度。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+在二叉排序树的存储结构中，每个结点由三部分构成，其中左（或右）指针指向比该结点的关键字值小（或大）的结点。关键字值最大的结点位于二叉排序树的最右位置，因此它的右指针一定为空（有可能不是叶结点）。还可用反证法，若右指针不为空，则右指针上的关键字肯定比原关键字大，所以原关键字结点一定不是值最大的，与条件矛盾，所以右指针一定为空。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+在二叉排序树上查找时，先与根结点值进行比较，若相同，则查找结束，否则根据比较结果，沿着左子树或右子树向下继续查找。根据二叉排序树的定义，有左子树结点值 $\le$ 根结点值 $\le$ 右子树结点值。C 序列中，比较 911 关键字后，应转向其左子树比较 240，左子树中不应出现比 911 更大的数值，但 240 竟有一个右孩子结点值为 912，所以不可能是正确的序列。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+按照二叉排序树的构造方法，不难得到 A, B, D 序列的构造结果相同。
+\end{booktext}
+\bookanswer{A}
+\begin{dssidetext}[291bp]
+以第一个元素为根结点，依次将元素插入树，生成的二叉排序树如\bookxref{fig:bst-insertion-order-answer-07}{右图}所示。进行查找时，先与根结点比较，然后根据比较结果，继续在左子树或右子树上进行查找。比较的结点依次为 52, 71, 60。
+\end{dssidetext}\DSSideUnnumbered{121bp}{fig:bst-insertion-order-answer-07}{\input{figures/bst-insertion-order-answer-07}}

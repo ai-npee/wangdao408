@@ -1,0 +1,36 @@
+突发（猝发）传输方式，可在一个总线周期内传输存储地址连续的多个数据字，因此能提高传输速率。采用地址/数据线复用只是减少了线的数量，节省了成本，并不能提高传输速率。
+\end{booktext}
+\organswer{C}{ex:bus-timing-q19}
+\begin{booktext}
+总线是在两个或多个设备之间进行通信的传输介质，选项 A 正确。同步总线是指总线通信的双方采用同一个时钟信号，但是一次总线事务不一定在一个时钟周期内完成，即时钟频率不一定等于工作频率，选项 B 正确。异步总线采用握手的方式进行通信，每次握手的过程完成一次通信，但是一次通信往往会交换多位而非一位数据，选项 C 错误。突发传送总线事务是指发送方在传输完地址后，连续进行若干次数据的发送，选项 D 正确。
+\end{booktext}
+\organswer{D}{ex:bus-timing-q20}
+\begin{booktext}
+每次传输需经过传输地址、准备数据和传输数据三个过程，分别需要 1ns（时钟频率为 1GHz，因此时钟周期为 1ns）、6ns 和 1ns，共 8ns。总线宽度为 64 位，所以每次传输的数据为 64 位，主存块大小为 32B，所以读取一个主存块需要传输 4 次，即 $8\mathrm{ns}\times4=32\mathrm{ns}$。
+\end{booktext}
+\booksection{本章小结}\label{sec:bus-summary}
+\begin{booktext}
+本章开头提出的问题的参考答案如下。
+\end{booktext}
+\orgreviewquestion{引入总线结构有什么好处？}
+\begin{booktext}
+引入总线结构具有以下主要优点：
+\end{booktext}
+\begin{bookcircledsteps}
+\item 简化系统结构，便于设计与制造。
+\item 大幅减少连线数量，利于布线、缩小体积，并提高可靠性。
+\item 统一接口标准，所有设备采用相似的总线接口，简化硬件设计。
+\item 支持模块化与灵活扩展，便于系统升级、配置和功能扩充。
+\item 简化软件编程，设备通过不同接口地址进行访问，驱动逻辑统一。
+\item 便于故障诊断、维护与成本控制。
+\end{bookcircledsteps}
+\orgreviewquestion{引入总线结构会导致什么问题？如何解决？}
+\begin{booktext}
+引入总线后，多个设备需分时共享同一组信号线，当多个主设备同时请求使用总线时，将引发\bookbold{总线竞争}，导致通信冲突。为解决这一问题，系统需配置\bookbold{总线仲裁部件}，以某种方式选择一个主设备获得总线控制权，只有获得总线控制权的设备才能开始数据传送。
+\end{booktext}
+\booksection{常见问题和易混淆知识点}\label{sec:bus-faq}
+\orgfaq{一个总线在某一时刻可以有多对主从设备进行通信吗？}{faq:parallel-bus-pairs}
+\begin{booktext}
+不可以。在任一总线周期内，\bookbold{总线上只能有一个主设备}控制总线，并选择一个从设备进行一对一通信，或向所有从设备广播（一对多）。由于总线是共享通路，若多对主从设备同时通信，则会\bookbold{导致数据冲突}，破坏传输正确性。因此，同一时刻不能存在多对并发的主从通信。
+\end{booktext}
+

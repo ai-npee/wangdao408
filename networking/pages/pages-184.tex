@@ -1,0 +1,34 @@
+% Source page: pages-184
+\NetProofPage
+\begin{booksteps}
+\setcounter{enumi}{2}
+\item \bookkai{多播地址：}作用与 IPv4 多播类似。这类地址占 IPv6 地址空间的 1/256。
+\item \bookkai{本地链路单播地址：}仅用于本地链路内的通信，不能被路由器转发。
+\item \bookkai{全球单播地址：}使用得最多的地址。IPv6 单播地址的划分方法非常灵活，如\bookfigref{fig:ipv6-global-unicast}所示。可以把整个 128 位都作为一个节点的地址。也可用 \(n\) 位作为子网前缀，剩下的 \((128-n)\) 位作为接口标识符（相当于 IPv4 的主机号）。还可以划分为三级：用 \(n\) 位作为全球路由选择前缀，用 \(m\) 位作为子网前缀，而剩下的 \(128-n-m\) 位则作为接口标识符。
+\end{booksteps}
+\bookfigure{figures/ipv6_global_unicast}{IPv6 全球单播地址的几种划分方法}{fig:ipv6-global-unicast}
+\booksubsection{从 IPv4 向 IPv6 过渡}\label{subsec:ipv4-to-ipv6-transition}
+\begin{booktext}
+IPv4 向 IPv6 的过渡只能采用逐步演进的办法，并确保新部署的 IPv6 系统具备向后兼容的能力：能够接收、转发 IPv4 数据报，并为其选择路由。
+\end{booktext}
+\booktrack{IPv4 向 IPv6 过渡的策略（2023）}
+\begin{booktext}
+目前主要采用以下两种过渡策略：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{双协议栈}，是指在一台主机上同时安装 IPv4 和 IPv6 两个协议栈，分别配置一个 IPv4 地址和一个 IPv6 地址，因此既能与 IPv4 网络通信，也能与 IPv6 网络通信。双协议栈主机通过应用层的域名系统（DNS）获知目的主机使用的地址类型：若 DNS 返回的是 IPv4 地址，则使用 IPv4；若返回的是 IPv6 地址，则使用 IPv6。
+\item \bookkai{隧道技术}，是指当 IPv6 数据报需要进入 IPv4 网络时，将其整个封装为 IPv4 数据报的数据部分，使原 IPv6 数据报如同在 IPv4 网络的隧道中传输；当该 IPv4 数据报离开 IPv4 网络后，再将其数据部分交由主机的 IPv6 协议处理。
+\end{booksteps}
+\booksubsection{本节习题精选}\label{subsec:ipv6-practice}
+\NetSingleHeading
+\bookquestion{下一代互联网核心协议 IPv6 的地址长度是（\quad）。}
+\bookchoices[mode=four]{32 比特}{48 比特}{64 比特}{128 比特}
+\bookquestion{与 IPv4 相比，IPv6（\quad）。}
+\bookchoices[mode=two]{采用 32 位 IP 地址}{增加了首部字段数量}{不提供 QoS 保障}{没有提供检验和字段}
+\bookquestion{下列关于 IPv6 地址 \mbox{1A22:120D:0000:0000:72A2:0000:0000:00C0} 的表示中，错误的是（\quad）。}
+\bookchoices[mode=two]{1A22:120D::72A2:0000:0000:00C0}{1A22:120D::72A2:0:0:C0}{1A22::120D::72A2::00C0}{1A22:120D:0:0:72A2::C0}
+\bookquestion{一个 IPv6 地址的简化写法为 8::D0:123:CDEF:89A，则其完整地址应该是（\quad）。}
+\setcounter{wdoption}{0}
+\wdrow{\wdoptionbox{379bp}{8000:0000:0000:0000:00D0:1230:CDEF:89A0}}
+\wdrow{\wdoptionbox{379bp}{0008:0000:0000:0000:00D0:0123:CDEF:89A0}}
+\wdrow{\wdoptionbox{379bp}{8000:0000:0000:0000:D000:1230:CDEF:89A0}}

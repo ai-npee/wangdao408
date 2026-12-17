@@ -1,0 +1,23 @@
+% Source pages: pages-258 tail and pages-259.
+\begin{booktext}
+创建新文件时，系统首先遍历整张目录表，确保无同名文件存在；确认无冲突后，方可新增一个 FCB，并填入该文件的属性信息。访问文件时，系统根据文件名查找对应的 FCB，经合法性检查后执行相应操作。删除文件时，则先定位其 FCB，回收其所占存储空间，再清除该 FCB。
+
+尽管单级目录结构实现了按名存取，但其存在查找效率低、不允许文件重名、难以支持文件共享等缺点，且完全无法满足多用户环境的需求，因此仅适用于早期单用户的简单文件系统。
+\end{booktext}
+\bookpoint[extra]{两级目录结构}\label{point:os-two-level-directory}
+\begin{booktext}
+为克服单级目录存在的缺陷，系统可采用两级方案，将文件目录划分为\bookkai{主文件目录}（Master File Directory，MFD）和\bookkai{用户文件目录}（User File Directory，UFD），如\bookfigref{fig:os-two-level-directory}所示。
+\end{booktext}
+\bookfigure{figures/os-04-07}{两级目录结构}{fig:os-two-level-directory}
+\begin{booktext}
+MFD 中的每个目录项记录一个用户名及其对应的 UFD 存储位置；每个 UFD 则包含该用户所有文件的 FCB。当用户访问其文件时，系统仅需在其专属 UFD 中进行查找。这一机制不仅有效解决了不同用户间文件重名的问题，还通过隔离用户命名空间增强了安全性。
+
+两级目录结构提升了检索效率，并支持基于目录的访问控制。然而，由于每个用户仅拥有一个扁平的 UFD，无法对文件进行分类管理，因此在组织复杂文件集合时显得灵活性不足。
+\end{booktext}
+\bookpoint{树形目录结构}\label{point:os-tree-directory}
+\booktrack{设置当前工作目录的作用（2010）}
+\begin{booktext}
+将两级目录结构加以推广，便形成了\bookkai{树形目录结构}，如\bookfigref{fig:os-tree-directory}所示。
+\end{booktext}
+\bookfigure{figures/os-04-08}{树形目录结构}{fig:os-tree-directory}
+% The path-name paragraph is joined to the continuation printed on p260.

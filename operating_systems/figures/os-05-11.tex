@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.6bp,t/.style={font=\fontsize{7.3bp}{8.4bp}\selectfont,inner sep=0bp,align=center},>=Stealth]
+\draw(71.5,0)rectangle(153.5,54.8);
+\node[t]at(112.5,-5.5){缓冲池};
+\foreach \x/\y/\n in {83.2/12.7/hin,118.1/12.7/sin,83.2/31.2/sout,118.1/31.2/hout}{
+ \draw(\x,\y)rectangle({\x+24.4},{\y+12.8});
+ \node[t]at({\x+12.2},{\y+6.4}){\n};
+}
+\draw(204,4.9)rectangle(219,48.4);
+\node[t]at(211.5,26.65){用\\户\\程\\序};
+\draw(0,16)--(3.7,13.2)--(21.6,13.2)--(21.6,24.3)--(0,24.3)--cycle;
+\draw(4.8,28.5)rectangle(16.2,45.5); \fill[white](4.4,44.9)rectangle(16.8,46.1);
+\draw(4.8,45)--(4.8,48.7)..controls(7,52)and(12,44)..(16.2,45.4);
+\draw[->](21.6,19)--(83.2,19); \draw[->](83.2,37.6)--(16.2,37.6);
+\draw[->](142.5,19.1)--(204,19.1); \draw[->](204,37.6)--(142.5,37.6);
+\node[t]at(47,13.2){收容输入}; \node[t]at(47,32){提取输出};
+\node[t]at(177.7,13.2){提取输入}; \node[t]at(177.7,32){收容输出};
+\end{tikzpicture}

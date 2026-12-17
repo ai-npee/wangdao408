@@ -1,0 +1,37 @@
+% Source page: pages-181
+\NetProofPage
+{\par\centering\booktargettop{fig:ch4-ipv4-solution18-transfer}{\input{figures/ch4_ipv4_solution18_transfer}}\par}
+\begin{booksteps}
+\setcounter{enumi}{1}
+\item 令 \(W_{\mathrm s}\) 为发送窗口，\(k\) 为序号字段位数。采用 GBN 协议时，理想情况下，发送窗口内的所有数据帧均可被接收方成功接收并立即返回 ACK。一个数据帧的传输时延为 \((1500\times8\mathrm{b})/(200\mathrm{kb/s})=60\mathrm{ms}\)；从发送方发出数据帧的最后一比特到收到 ACK，需经历 2 倍单向传播时延，即 \(2\times240\mathrm{ms}\)。过程示意\bookxref{fig:ch4-ipv4-solution18-gbn}{如下图所示}。
+\end{booksteps}
+\NetUnnumbered{figures/ch4_ipv4_solution18_gbn}{fig:ch4-ipv4-solution18-gbn}
+\begin{booksteps}
+\setcounter{enumi}{1}
+\item[] 理想情况下，发送方可以连续发出 \(W_{\mathrm s}\) 个帧，总耗时 \(W_{\mathrm s}\times60\mathrm{ms}\)。从发出第一个帧起，最多经过 \(60\mathrm{ms}+2\times240\mathrm{ms}\) 即可开始下一轮发送。根据题意可知，信道利用率为 \((W_{\mathrm s}\times60\mathrm{ms})/(60\mathrm{ms}+2\times240\mathrm{ms})\ge0.8\)。解得 \(W_{\mathrm s}\ge7.2\)，向上取整得 \(W_{\mathrm s}\) 至少为 8。对于 GBN 协议，接收窗口为 1，需满足 \(2^k\ge\) 发送窗口 \(+\) 接收窗口，即 \(2^k\ge8+1\)，故序号字段至少需要 4 位。
+\setcounter{enumi}{2}
+\item 由\bookxref{fig:ch4-ipv4-problem18-satellite}{题图}可知，主机 H 的 IP 地址为 10.10.10.33/26，属于管理区子网，故管理区的子网地址为 10.10.10.0/26，主机号范围 0～63，其中 62 个可分配，满足 \(\ge60\) 的要求。\par
+作业区也需 \(\ge60\) 个可分配地址，故同样也需一个/26 子网。在 10.10.10.0/24 主网段中，紧接管理区之后的/26 块是 10.10.10.64/26，主机号范围 64～127，符合要求。\par
+生活区需 \(\ge120\) 个可分配地址，故需一个/25 子网（包含 128 个 IP 地址，可分配 126 个）。剩余地址空间为 128～255，对应子网 10.10.10.128/25，满足要求且与其他子网无重叠。
+\end{booksteps}
+\booksection{IPv6}\label{sec:ipv6}
+\booksubsection{IPv6 的特点}\label{subsec:ipv6-characteristics}
+\begin{booktext}
+目前广泛使用的 IPv4 是在 20 世纪 70 年代设计的，互联网经过几十年的飞速发展，到 2011 年 2 月，IPv4 地址已经耗尽，为解决“IP 地址耗尽”问题，采取了以下三种措施。
+\end{booktext}
+\begin{booksteps}
+\item \bookbold{无类别编址 CIDR：}使 IP 地址分配更加合理。
+\item \bookbold{网络地址转换（NAT）：}节省全球唯一的公网 IP 地址。
+\item \bookbold{IPv6：}采用更大地址空间的新版本 IP 协议。
+\end{booksteps}
+\begin{booktext}
+前两种方法只是延缓了 IPv4 使用寿命，只有第三种方法能从根本上解决 IP 地址耗尽问题。
+\end{booktext}
+\booktrack{IPv6 的特点（2023）}
+\begin{booktext}
+IPv6 的\bookbold{主要特点}如下：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{更大的地址空间}。这是最重要的。IPv6 将地址长度从 IPv4 的 32 位增大到 128 位，地址空间是 IPv4 的 \(2^{128}/2^{32}=2^{96}\) 倍。从长远来看，这些地址是绝对够用的。
+\item \bookkai{扩展的地址层次结构}。由于 IPv6 地址空间很大，因此可以划分出更多的层次。
+\end{booksteps}

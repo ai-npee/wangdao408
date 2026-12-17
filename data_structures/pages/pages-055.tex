@@ -1,0 +1,38 @@
+% Source page: pages-055. Previous Union listing is owned by pages-054.
+\begin{booktext}
+链表归并类型的试题在各学校历年真题中出现的频率很高，故应扎实掌握解决此类问题的思想。该算法的时间复杂度为 $O(\mathrm{len1}+\mathrm{len2})$，空间复杂度为 $O(1)$。
+\end{booktext}
+\bookanswer{【解答】}\label{a:linked-applied-10}
+\begin{booktext}
+算法思想：因为两个整数序列已存入两个链表中，操作从两个链表的第一个结点开始，若对应数据相等，则后移指针；若对应数据不等，则 A 链表从上次开始比较结点的后继开始，B 链表仍从第一个结点开始比较，直到 B 链表到尾表示匹配成功。A 链表到尾而 B 链表未到尾表示失败。操作中应记住 A 链表每次的开始结点，以便下次匹配时好从其后继开始。
+
+本题代码如下：
+\end{booktext}
+\begin{bookcode}
+int Pattern(LinkList A,LinkList B){
+    LNode *p=A;          //p 为 A 链表的工作指针，本题假定 A 和 B 均无头结点
+    LNode *pre=p;        //pre 记住每趟比较中 A 链表的开始结点
+    LNode *q=B;          //q 是 B 链表的工作指针
+    while(p&&q)
+        if(p->data==q->data){//结点值相同
+            p=p->next;
+            q=q->next;
+        }
+        else{
+            pre=pre->next;
+            p=pre;       //A 链表新的开始比较结点
+            q=B;         //q 从 B 链表第一个结点开始
+        }
+    if(q==NULL)          //B 已经比较结束
+        return 1;        //说明 B 是 A 的子序列
+    else
+        return 0;        //B 不是 A 的子序列
+}
+\end{bookcode}
+\booknotice{该题其实是字符串模式匹配的链式表示形式，读者应该结合字符串模式匹配的内容重新考虑能否优化该算法。}
+\bookanswer{【解答】}\label{a:linked-applied-11}
+\begin{booktext}
+算法思想：让 \texttt{p} 从左向右扫描，\texttt{q} 从右向左扫描，直到它们指向同一结点（\texttt{p==q}，当循环双链表中结点个数为奇数时）或相邻（\texttt{p->next=q} 或 \texttt{q->prior=p}，当循环双链表中结点个数为偶数时）为止，若它们所指结点值相同，则继续进行下去，否则返回 0。若比较全部相等，则返回 1。
+
+本题代码如下：
+\end{booktext}

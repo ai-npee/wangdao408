@@ -1,0 +1,24 @@
+% Source page: pages-231. Begins with Q52 choices; Q60 spans this boundary.
+\bookchoices[mode=two]{\(\{6,0,3,2\}\)}{\(\{2,3,0,4\}\)}{\(\{0,4,3,2,9\}\)}{\(\{4,5,6,0,3,2\}\)}
+\bookquestion{\bookkai{【2019 统考真题】某系统采用 LRU 页置换算法和局部置换策略，若系统为进程 P 预分配了 4 个页框，进程 P 访问页号的序列为 0, 1, 2, 7, 0, 5, 3, 5, 0, 2, 7, 6，则进程访问上述页的过程中，产生页置换的总次数是（\enspace）。}}\label{ex:os-virtual-memory-mcq-53}
+\bookchoices[mode=four]{3}{4}{5}{6}
+\bookquestion{\bookkai{【2020 统考真题】下列因素中，影响请求分页系统有效（平均）访存时间的是（\enspace）。}}\label{ex:os-virtual-memory-mcq-54}
+\noindent\hspace*{40bp}\makebox[87bp][l]{I.\enspace\bookkai{缺页率}}\makebox[180bp][l]{II.\enspace\bookkai{磁盘读/写时间}}III.\enspace\bookkai{内存访问时间}\par
+\noindent\hspace*{40bp}IV.\enspace\bookkai{执行缺页处理程序的 CPU 时间}\par
+\bookchoices[mode=four]{\bookkai{仅} II、III}{\bookkai{仅} I、IV}{\bookkai{仅} I、III、IV}{I、II、III\bookkai{和} IV}
+\bookquestion{\bookkai{【2021 统考真题】某请求分页存储系统的页大小为 4KB，按字节编址。系统给进程 P 分配 2 个固定的页框，并采用改进型 CLOCK 算法，进程 P 页表的部分内容见\bookxref{tab:os-vmem-practice-clock-2021}{下表}。}}\label{ex:os-virtual-memory-mcq-55}
+\osproofexerciseimage{figures/os-vmem-q55-clock-table}{tab:os-vmem-practice-clock-2021}
+\osmemoryextext{若 P 访问虚拟地址为 02A01H 的存储单元，则经地址变换后得到的物理地址是（\enspace）。}
+\bookchoices[mode=four]{00A01H}{20A01H}{60A01H}{80A01H}
+\bookquestion{\bookkai{【2022 统考真题】某进程访问的页 b 不在内存中，导致产生缺页异常，该缺页异常处理过程中不一定包含的操作是（\enspace）。}}\label{ex:os-virtual-memory-mcq-56}
+\bookchoices[mode=two]{\bookkai{淘汰内存中的页}}{\bookkai{建立页号与页框号的对应关系}}{\bookkai{将页 b 从外存读入内存}}{\bookkai{修改页表中页 b 对应的存在位}}
+\bookquestion{\bookkai{【2022 统考真题】下列选项中，不会影响系统缺页率的是（\enspace）。}}\label{ex:os-virtual-memory-mcq-57}
+\bookchoices[mode=two]{\bookkai{页置换算法}}{\bookkai{工作集的大小}}{\bookkai{进程的数量}}{\bookkai{页缓冲队列的长度}}
+\bookquestion{\bookkai{【2023 统考真题】对于采用虚拟内存管理方式的系统，下列关于进程虚拟地址空间的叙述中，错误的是（\enspace）。}}\label{ex:os-virtual-memory-mcq-58}
+\oslongchoice{A}{每个进程都有自己独立的虚拟地址空间}
+\oslongchoice{B}{C 语言中 malloc()函数返回的是虚拟地址}
+\oslongchoice{C}{进程对数据段和代码段可以有不同的访问权限}
+\oslongchoice{D}{虚拟地址空间的大小由内存和硬盘的大小决定}
+\bookquestion{\bookkai{【2025 统考真题】某页式虚拟存储管理系统采用固定分配局部置换的 LRU 算法。若系统为进程 P 分配了 3 个页框，P 从某时刻开始的页访问序列为 0, 1, 2, 0, 5, 1, 4, 3, 0, 2, 3, 2, 0，且 0, 1, 2 三个页已在内存中，则完成上述页序列的访问时，系统执行缺页异常处理程序的次数为（\enspace）。}}\label{ex:os-virtual-memory-mcq-59}
+\bookchoices[mode=four]{5}{6}{7}{8}
+% Q60 stem begins on this original page and is joined with p232.

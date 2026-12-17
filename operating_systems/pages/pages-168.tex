@@ -1,0 +1,43 @@
+% Source page: pages-168
+\oskeepanswer{B}
+\begin{booktext}
+遇到这种问题时千万不要慌张，下面我们来慢慢分析，给读者一个清晰的解题过程。
+
+仔细考察程序代码，可以看出这是一个扩展的单行线问题。也就是说，某单行线只允许单方向的车辆通过，在单行线的入口设置信号量 y，在告示牌上显示某一时刻各方向来车的数量 c1 和 c2，要修改告示牌上的车辆数量必须互斥进行，为此设置信号量 x1 和 x2。若某方向的车辆需要通过时，则首先要将该方向来车数量 c1 或 c2 增加 1，并查看自己是否是第一个进入单行线的车辆，若是，则获取单行线的信号量 y，并进入单行线。通过此路段以后出单行线时，将该方向的车辆数 c1 或 c2 减 1（当然是利用 x1 或 x2 来互斥修改），并查看自己是否是最后一辆车，若是，则释放单行线的互斥量 y，否则保留信号量 y，让后续车辆继续通过。双方的操作如出一辙。考虑出现一个极端情况，即当某方向的车辆首先占据单行线并后来者络绎不绝时，另一个方向的车辆就再没有机会通过该单行线了。而这种现象是由于算法本身的缺陷造成的，不属于因为特殊序列造成的饥饿，所以它是真正的饥饿现象。因为有信号量的控制，所以死锁的可能性没有了（双方同时进入单行线，在中间相遇，造成双方均无法通过的情景）。
+
+\bookcircled{1} 假设 \(\mathrm P_1\) 进程稍快，\(\mathrm P_2\) 进程稍慢，同时运行；\bookcircled{2} \(\mathrm P_1\) 进程首先进入 if 条件语句，因此获得了 y 的互斥访问权，\(\mathrm P_2\) 被阻塞；\bookcircled{3} 在第一个 \(\mathrm P_1\) 进程未释放 y 之前，又有另一个 \(\mathrm P_1\) 进入，c1 的值变成 2，当第一个 \(\mathrm P_1\) 离开时，\(\mathrm P_2\) 仍然被阻塞，这种情形不断发生；\bookcircled{4} 在这种情况下会发生什么事？\(\mathrm P_1\) 顺利执行，\(\mathrm P_2\) 很郁闷，长期被阻塞。
+
+综上所述，不会发生死锁，但会出现饥饿现象。因此选 B。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+本题中两个进程不能正确地工作，运行结果的可能性详见下面的说明。
+\end{booktext}
+\begin{booktext}
+\noindent\hspace*{20.6bp}\makebox[209bp][l]{1．\enspace x = 1;}5．\enspace x = 0;\par
+\noindent\hspace*{20.6bp}\makebox[209bp][l]{2．\enspace y = 0;}6．\enspace t = 0;\par
+\noindent\hspace*{20.6bp}\makebox[209bp][l]{3．\enspace If x >= 1 then y = y + 1;}7．\enspace if x <= 1 then t = t + 2;\par
+\noindent\hspace*{20.6bp}\makebox[209bp][l]{4．\enspace z = y;}8．\enspace u = t;\par
+不确定的原因是由于使用了公共变量 x，考查程序中与变量 x 有关的语句共四处，执行的顺序是 \(1\to2\to3\to4\to5\to6\to7\to8\) 时，结果是 \(y=1,z=1,t=2,u=2,x=0\)；并发执行过程是 \(1\to2\to5\to6\allowbreak\to3\to4\to7\to8\) 时，结果是 \(y=0,z=0,t=2,u=2,x=0\)；执行的顺序是 \(5\to6\to7\to8\allowbreak\to1\to2\to3\to4\) 时，结果是 \(y=1,z=1,t=2,u=2,x=1\)；执行的顺序是 \(5\to6\to1\to2\to7\to8\to3\to4\) 时，结果是 \(y=1,z=1,t=2,u=2,x=1\)。可见结果有多种可能性。
+
+显然，无论执行顺序如何，x 的结果只能是 0 或 1，因此语句 7 的条件一定成立，即 \(t=u=2\) 的结果是一定的；而 \(y=z\) 必定成立，只可能有 0, 1 两种情况，又不可能出现 \(x=1,y=z=0\) 的情况，所以总共只有 3 种结果（答案中的 3 种）。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+一个进程在获得资源后，只能在使用完资源后由自己释放，即它的资源不能被系统剥夺。
+\end{booktext}
+\oskeepanswer{C}
+\[
+\text{Need}=\text{Max}-\text{Allocation}=
+\begin{bmatrix}
+0&0&4\\1&7&5\\2&3&5\\0&6&4\\0&6&5
+\end{bmatrix}
+-\begin{bmatrix}
+0&0&3\\1&0&0\\1&3&5\\0&0&2\\0&0&1
+\end{bmatrix}
+=\begin{bmatrix}
+0&0&1\\0&7&5\\1&0&0\\0&6&2\\0&6&4
+\end{bmatrix}
+\]
+\begin{booktext}
+说法 I：根据 need 矩阵可知，当 Available 为\((1,4,0)\)时，可满足 \(\mathrm P_2\) 的需求；\(\mathrm P_2\) 结束后释放资源，%

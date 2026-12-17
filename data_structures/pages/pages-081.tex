@@ -1,0 +1,57 @@
+% Source page: pages-081
+\bookfigure{figures/deque-input-restricted}{输入受限的双端队列}{fig:deque-input-restricted}
+\begin{booktext}
+\leavevmode\booktarget{ex:deque-restrictions}\textbf{例}\quad 设有一个双端队列，输入序列为 $1,2,3,4$，试分别求出以下条件的输出序列。
+
+（1）能由输入受限的双端队列得到，但不能由输出受限的双端队列得到的输出序列。
+
+（2）能由输出受限的双端队列得到，但不能由输入受限的双端队列得到的输出序列。
+
+（3）既不能由输入受限的双端队列得到，又不能由输出受限的双端队列得到的输出序列。
+
+\textbf{解}：先看输入受限的双端队列，见\bookfigref{fig:deque-example-input}。假设 end1 端输入 $1,2,3,4$，则 end2 端的输出相当于普通队列的输出，即 $1,2,3,4$；而 end1 端的输出相当于栈的输出，$n=4$ 时仅通过 end1 端有 14 种输出序列（由\bookxref{eq:stack-catalan}{Catalan 公式}得出），仅通过 end1 端不能得到的输出序列有 $4!-14=10$ 种：
+\[
+\begin{array}{ccccc}
+1,4,2,3 & 2,4,1,3 & 3,4,1,2 & 3,1,4,2 & 3,1,2,4\\
+4,3,1,2 & 4,1,3,2 & 4,2,3,1 & 4,2,1,3 & 4,1,2,3
+\end{array}
+\]
+通过 end1 和 end2 端混合输出，可以输出这 10 种中的 8 种，参见\bookxref{tab:deque-example-input}{下表}。其中，$S_{\mathrm L},X_{\mathrm L}$ 分别代表 end1 端的入队和出队，$X_{\mathrm R}$ 代表 end2 端的出队。
+\end{booktext}
+\bookgrid{\leavevmode\booktarget{tab:deque-example-input}\begin{tabular}{c|c||c|c}
+\hline
+输出序列 & 入队出队顺序 & 输出序列 & 入队出队顺序\\\hline
+$1,4,2,3$ & \DSQueueMoves{SL,XR,SL,SL,SL,XL,XR,XR} & $3,1,2,4$ & \DSQueueMoves{SL,SL,SL,XL,SL,XR,XR,XR}\\\hline
+$2,4,1,3$ & \DSQueueMoves{SL,SL,XL,SL,SL,XL,XR,XR} & $4,1,2,3$ & \DSQueueMoves{SL,SL,SL,SL,XL,XR,XR,XR}\\\hline
+$3,4,1,2$ & \DSQueueMoves{SL,SL,SL,XL,SL,XL,XR,XR} & $4,1,3,2$ & \DSQueueMoves{SL,SL,SL,SL,XL,XR,XL,XR}\\\hline
+$3,1,4,2$ & \DSQueueMoves{SL,SL,SL,XL,XR,SL,XL,XR} & $4,3,1,2$ & \DSQueueMoves{SL,SL,SL,SL,XL,XL,XR,XR}\\\hline
+\end{tabular}}
+\begin{booktext}
+剩下的两种是不能通过输入受限的双端队列输出的，即 $4,2,3,1$ 和 $4,2,1,3$。
+
+再看输出受限的双端队列，见\bookfigref{fig:deque-example-output}。假设 end1 和 end2 端都能输入，仅 end2 端可以输出。若都从 end2 端输入，则就是一个栈。当输入序列为 $1,2,3,4$ 时，输出序列有 14 种。对于其余 10 种不能得到的输出序列，通过交替从 end1 和 end2 端输入，还可以输出其中 8 种。设 $S_{\mathrm L}$ 代表 end1 端的输入，$S_{\mathrm R}$、$X_{\mathrm R}$ 分别代表 end2 端的输入和输出，则可能的输出序列见\bookxref{tab:deque-example-output}{下表}。
+\end{booktext}
+\par\noindent\begin{minipage}[t]{206bp}
+\bookfigure{figures/deque-example-input}{例题中输入受限的双端队列}{fig:deque-example-input}
+\end{minipage}\hfill
+\begin{minipage}[t]{206bp}
+\bookfigure{figures/deque-example-output}{例题中输出受限的双端队列}{fig:deque-example-output}
+\end{minipage}\par
+\bookgrid{\leavevmode\booktarget{tab:deque-example-output}\begin{tabular}{c|c||c|c}
+\hline
+输出序列 & 入队出队顺序 & 输出序列 & 入队出队顺序\\\hline
+$1,4,2,3$ & \DSQueueMoves{SL,XR,SL,SL,SR,XR,XR,XR} & $3,1,2,4$ & \DSQueueMoves{SL,SL,SR,XR,XR,SL,XR,XR}\\\hline
+$2,4,1,3$ & \DSQueueMoves{SL,SR,XR,SL,SR,XR,XR,XR} & $4,1,2,3$ & \DSQueueMoves{SL,SL,SL,SR,XR,XR,XR,XR}\\\hline
+$3,4,1,2$ & \DSQueueMoves{SL,SL,SR,XR,SR,XR,XR,XR} & $4,2,1,3$ & \DSQueueMoves{SL,SR,SL,SR,XR,XR,XR,XR}\\\hline
+$3,1,4,2$ & \DSQueueMoves{SL,SL,SR,XR,XR,SR,XR,XR} & $4,3,1,2$ & \DSQueueMoves{SL,SL,SR,SR,XR,XR,XR,XR}\\\hline
+\end{tabular}}
+\begin{booktext}
+通过输出受限的双端队列不能得到的两种输出序列是 $4,1,3,2$ 和 $4,2,3,1$。
+
+综上所述：
+\end{booktext}
+\begin{dsanswersteps}
+\DSAnswerStep{能由输入受限的双端队列得到，但不能由输出受限的双端队列得到的是 $4,1,3,2$。}
+\DSAnswerStep{能由输出受限的双端队列得到，但不能由输入受限的双端队列得到的是 $4,2,1,3$。}
+\DSAnswerStep{既不能由输入受限的双端队列得到，又不能由输出受限的双端队列得到的是 $4,2,3,1$。}
+\end{dsanswersteps}

@@ -1,0 +1,39 @@
+\bookchoices[mode=vertical]{RISC 普遍采用微程序控制器}{RISC 大多数指令在一个时钟周期内完成}{RISC 的内部通用寄存器数量相对 CISC 多}{RISC 的指令数、寻址方式和指令格式种类相对 CISC 少}
+\bookquestion{【2025 统考真题】下列关于 RISC 的叙述中，错误的是（\quad）。}\label{ex:cisc-risc-q06}
+\setcounter{wdoption}{0}
+\wdrow{\wdoptionbox{187bp}{多采用硬连线方式实现控制器}\wdoptionbox{192bp}{通常采用 LOAD/STORE 指令设计风格}}
+\wdrow{\wdoptionbox{187bp}{难以采用流水线数据通路实现微架构}\wdoptionbox{192bp}{多采用寄存器传递过程调用时的参数}}
+\booksubsection{答案与解析}\label{subsec:cisc-risc-answers}
+\orgquestiongroup{单项选择题}
+\setcounter{organswer}{0}
+\organswer{A}{ex:cisc-risc-q01}
+\begin{booktext}
+RISC 必然采用流水线技术，这也是由其指令的特点决定的。而 CISC 则无此强制要求，但为了提高指令执行速度，CISC 也往往采用流水线技术，因此流水线技术并非 RISC 的专利。CISC 机可以兼容很多不同的高级语言和软件，而 RISC 机的指令系统简单精简，只包含一些基本的指令，这些指令需要通过组合来实现复杂的功能，从而增加了编译器的设计难度和程序员的编程难度，因此 CISC 机的兼容性更好。CPU 配备很多通用寄存器是 RISC 机的主要特点。
+\end{booktext}
+\organswer{B}{ex:cisc-risc-q02}
+\begin{booktext}
+A、C 和 D 都是 RISC 的特点。对于 B，寻址方式种类尽量减少是 RISC 的特点，而增强指令的功能则是 CISC 的特点。RISC 指令功能简单，复杂指令的功能由简单指令的组合来实现。
+\end{booktext}
+\organswer{D}{ex:cisc-risc-q03}
+\begin{booktext}
+RISC 选择一些常用的寄存器型指令，并不是为了兼容 CISC，RISC 也不可能兼容 CISC，选项 A 错误。RISC 只是 CPU 的结构发生变化，基本不影响整个计算机的结构，并且即使是采用 RISC 技术的 CPU，其架构也不可能像早期一样简单，选项 B 错误。RISC 的指令功能简单，通过简单指令的组合来实现复杂指令的功能，选项 C 错误，但 RISC 的主要目标是减少指令数是正确的。
+\end{booktext}
+\organswer{C}{ex:cisc-risc-q04}
+\begin{booktext}
+CISC 指令格式种类多，增大了编译优化的复杂性，因此不利于编译优化。
+\end{booktext}
+\organswer{A}{ex:cisc-risc-q05}
+\begin{booktext}
+相对于 CISC，RISC 的特点是：指令条数少；指令长度固定，指令格式和寻址种类少；只有取数/存数指令访问存储器，其余指令的操作均在寄存器之间进行；CPU 中通用寄存器多；大部分指令在一个时钟周期内完成；以硬布线逻辑为主，不用或少用微程序控制。B、C 和 D 都是 RISC 的特点。RISC 的速度快，因此普遍采用硬布线控制器，选项 A 错误。
+\end{booktext}
+\organswer{C}{ex:cisc-risc-q06}
+\begin{booktext}
+RISC 指令集具有格式规整、数量少、寻址简单、采用 LOAD/STOR 访存、通用寄存器数量多及硬连线控制器等特点，指令执行周期均匀，非常适合流水线实现。相反，CISC 因指令复杂、长度可变而难以采用流水线。因此，选项 C 错误，其余选项均符合 RISC 特征。
+\end{booktext}
+\booksection{本章小结}\label{sec:isa-summary}
+\begin{booktext}
+\bookxref{ch:instruction-system}{本章开头}提出的问题的参考答案如下。
+\end{booktext}
+\orgreviewquestion{什么是指令？什么是指令系统？为什么要引入指令系统？}
+\begin{booktext}
+指令是控制计算机完成某种基本操作的命令。一台计算机所能执行的全部机器指令的集合，

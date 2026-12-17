@@ -1,0 +1,16 @@
+% Source page: pages-011
+分组拆装时间，则两种交换方式完成该报文传输所需的总时间分别为（\quad）。\par
+\bookchoices[mode=two]{800ms、1600ms}{801ms、1600ms}{1600ms、800ms}{1600ms、801ms}
+\bookquestion{\bookbold{【2023 统考真题】}在\bookxref{fig:q15-links}{下图}所示的分组交换网络中，主机 H1 和 H2 通过路由器互连，2 段链路的带宽均为 100Mb/s，时延带宽积（单向传播时延\(\times\)带宽）均为 1000b。若 H1 向 H2 发送一个大小为 1MB 的文件，分组长度为 1000B，则从 H1 开始发送的时刻起到 H2 收到文件全部数据时刻止，所需的时间至少是（\quad）。（注：\(\mathrm{1M}=10^6\)。）}
+\NetUnnumbered{figures/q15_links}{fig:q15-links}
+\bookchoices[mode=four]{80.02ms}{80.08ms}{80.09ms}{80.10ms}
+\bookquestion{\bookbold{【2024 统考真题】}某分组交换网络及每段链路的带宽如\bookxref{fig:q16-links}{下图}所示，H1 到 H2 的最大吞吐量约为（\quad）。}
+\bookchoices[mode=four]{1Mb/s}{10Mb/s}{100Mb/s}{1000Mb/s}
+\NetUnnumbered{figures/q16_links}{fig:q16-links}
+\bookquestion{\bookbold{【2025 统考真题】}某网络拓扑及各链路带宽如\bookxref{fig:q17-links}{下图}所示。网络按电路交换方式运行时，主机 H1 与 H2 建立一条带宽为 10Mb/s 的电路，建立电路时间为 \(32\,\mu\mathrm{s}\)；按分组交换方式运行时，分组长度为 400B，忽略分组首部开销。现 H1 向 H2 发送一个 2MB（\(\mathrm{1M}=10^6\)）的文件，分别采用电路交换、报文交换、分组交换方式时，H2 至少需要 \(T_{\mathrm{CS}}\)、\(T_{\mathrm{MS}}\)、\(T_{\mathrm{PS}}\) 时间才能接收到全部文件内容，则 \(T_{\mathrm{CS}}\)、\(T_{\mathrm{MS}}\)、\(T_{\mathrm{PS}}\) 满足的关系是（\quad）。}
+\NetUnnumbered{figures/q17_links}{fig:q17-links}
+\bookchoices[mode=four]{\(T_{\mathrm{CS}}>T_{\mathrm{MS}}>T_{\mathrm{PS}}\)}{\(T_{\mathrm{MS}}>T_{\mathrm{PS}}>T_{\mathrm{CS}}\)}{\(T_{\mathrm{MS}}>T_{\mathrm{CS}}>T_{\mathrm{PS}}\)}{\(T_{\mathrm{PS}}>T_{\mathrm{MS}}>T_{\mathrm{CS}}\)}
+\bookgroup{综合应用题}
+\bookquestion{假定有一个通信协议，每个分组都引入 100B 的开销，用于首部和组帧。现在使用这个协议发送 \(10^6\)B 的数据，但在传送过程中有 1B 被破坏，因而包含该字节的那个分组被丢弃。对 1000B 和 20000B 的分组的有效数据大小，分别计算“开销 + 丢失”字节的总数量。为使“开销+丢失”字节的总数量最小，分组数据大小的最佳值是多少？}
+\bookquestion{考虑一个最大距离为 2km 的局域网，当带宽多大时，传播时延（传输速率为 \(2\times10^8\)m/s）等于 100B 分组的发送时延？对于 512B 分组，结果又如何？}
+\bookquestion{在两台计算机之间传输一个文件有两种可行的确认策略。第一种策略将文件截成分组，接收方逐个确认分组，但就整体而言，文件没有得到确认。第二种策略不确认单个分组，但当文件全部收到后，对整个文件予以确认。讨论这两种方式的优缺点。}

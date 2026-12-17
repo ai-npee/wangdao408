@@ -1,0 +1,41 @@
+% Source page: pages-177; begins with the end of choice 13 and ends within answer 17.
+弟表示法，则在 $T$ 中查找某个结点的双亲也必须遍历整棵树，时间复杂度为 $O(n)$，选项 C 错误。选项 D 显然正确。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+在森林的二叉树表示中，当 $M$ 和 $N$ 的父结点是二叉树根结点时，$M$ 和 $N$ 在不同的树上。因此 $M$ 和 $N$ 可能无公共祖先。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+森林与二叉树的转换规则为“左孩子右兄弟”。在最后生成的二叉树中，父子关系在对应森林关系中可能是兄弟关系或者原本就是父子关系。
+
+说法 I：若结点 $v$ 是结点 $u$ 的第二个孩子结点，转换时，结点 $v$ 就变成结点 $u$ 第一个孩子的右孩子，符合要求。说法 II：结点 $u$ 和 $v$ 是兄弟结点的关系，但二者之中还有一个兄弟结点 $k$，则转换后结点 $v$ 就变为结点 $k$ 的右孩子，而结点 $k$ 则是结点 $u$ 的右孩子，符合要求。
+\end{booktext}
+\begin{bookmap}
+\booktargettop{fig:forest-relative-statements-i-ii-answer}{\input{figures/forest-relative-statements-i-ii-answer}}
+\end{bookmap}
+\begin{booktext}
+说法 III：若结点 $u$ 的父结点与 $v$ 的父结点是兄弟关系，则转换后，结点 $u$ 和 $v$ 分别在两者最左父结点的两棵子树中，不可能出现在同一条路径中。
+\end{booktext}
+\begin{bookmap}
+\booktargettop{fig:forest-relative-statement-iii-answer}{\input{figures/forest-relative-statement-iii-answer}}
+\end{bookmap}
+\begin{booktext}
+\textbf{【另解】}由题意可知 $u$ 是 $v$ 的父结点的父结点，如\bookxref{fig:forest-ancestor-four-cases-answer}{下图}所示，有四种情况：
+\end{booktext}
+\begin{bookmap}
+\booktargettop{fig:forest-ancestor-four-cases-answer}{\input{figures/forest-ancestor-four-cases-answer}}
+\end{bookmap}
+\begin{booktext}
+根据树与二叉树的转换规则，将这四种情况转换成树中结点的关系。（1）在原来的树中 $u$ 是 $v$ 的父结点的父结点；（2）在树中 $u$ 是 $v$ 的父结点；（3）在树中 $u$ 是 $v$ 的父结点的兄弟；（4）在树中 $u$ 与 $v$ 是兄弟关系。由此可知说法 I 和 II 正确。
+\end{booktext}
+\bookanswer{D}
+\begin{dssidetext}[281bp]
+树转换为二叉树时，树的每个分支结点的所有子结点中的最右子结点无右孩子，根结点转换后也没有右孩子，因此，对应二叉树中无右孩子的结点数 $=$ 分支结点数 $+1=2011-116+1=1896$。
+
+通常本题应采用特殊法求解，设题意中的树是如\bookxref{fig:forest-no-right-child-example-answer}{右图}所示的结构，则对应的二叉树中仅有前 115 个叶结点有右孩子，所以无右孩子的结点数 $=2011-115=1896$。
+\end{dssidetext}%
+\DSSideUnnumbered{134bp}{fig:forest-no-right-child-example-answer}{\input{figures/forest-no-right-child-example-answer}}
+\bookanswer{C}
+\begin{booktext}
+将森林转化为二叉树相当于用孩子兄弟表示法来表示森林。在变化过程中，原森林某结点的%

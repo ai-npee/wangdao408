@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.48bp,
+ every node/.style={inner sep=0pt,outer sep=0pt,align=center,font=\wdsize{7.7}{9}}]
+ \draw[-{Stealth[length=5bp,width=2.5bp]}](0,0)--(203,0);
+ \foreach \x/\i/\label in {33/1/启动存取,105/2/存取完,177/3/下次存取}{
+   \node[anchor=south]at(\x,-3){\label};
+   \node[anchor=north]at(\x,3){$t_{\i}$};}
+ \draw[decorate,decoration={brace,mirror,amplitude=4.5bp}](33,11)--(103,11);
+ \draw[decorate,decoration={brace,mirror,amplitude=4.5bp}](107,11)--(177,11);
+ \draw[decorate,decoration={brace,mirror,amplitude=4.5bp}](33,32)--(177,32);
+ \node at(68,25){存取时间}; \node at(142,25){复原时间};
+ \node at(105,47){存储周期};
+\end{tikzpicture}%
+

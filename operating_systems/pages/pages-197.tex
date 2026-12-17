@@ -1,0 +1,28 @@
+% Source page: pages-197. Question 62 continues above and Q70 continues below.
+\noindent\hspace*{40bp}\parbox[t]{\dimexpr\linewidth-40bp\relax}{\bookkai{逻辑地址空间大小为 \(2^{16}\) 页，则表示整个逻辑地址空间的页目录表中包含表项的个数至少是（\enspace）。}}\par
+\bookchoices[mode=four]{64}{128}{256}{512}
+\bookquestion{\bookkai{【2011 统考真题】在虚拟内存管理中，地址变换机构将逻辑地址变换为物理地址，形成该逻辑地址的阶段是（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-63}
+\bookchoices[mode=four]{\bookkai{编辑}}{\bookkai{编译}}{\bookkai{链接}}{\bookkai{装载}}
+\bookquestion{\bookkai{【2014 统考真题】下列选项中，属于多级页表优点的是（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-64}
+\bookchoices[mode=two]{\bookkai{加快地址变换速度}}{\bookkai{减少缺页中断次数}}{\bookkai{减少页表项所占字节数}}{\bookkai{减少页表所占的连续内存空间}}
+\bookquestion{\bookkai{【2016 统考真题】某进程的段表内容\bookxref{tab:os-memory-practice-segment400}{如下所示}。}}\label{ex:os-memory-fundamentals-mcq-65}
+\osproofexerciseimage{figures/os-mem-mcq65}{tab:os-memory-practice-segment400}
+\noindent\hspace*{40bp}\bookkai{访问段号为 2、段内地址为 400 的逻辑地址时，进行地址转换的结果是（\enspace）。}\par
+\bookchoices[mode=two]{\bookkai{段缺失异常}}{\bookkai{得到内存地址 4400}}{\bookkai{越权异常}}{\bookkai{越界异常}}
+\bookquestion{\bookkai{【2017 统考真题】某计算机按字节编址，其动态分区内存管理采用最佳适应算法，每次分配和回收内存后都对空闲分区链重新排序。当前空闲分区信息如\bookxref{tab:os-memory-practice-best-fit-2017}{下表}所示。}}\label{ex:os-memory-fundamentals-mcq-66}
+\osmemorypracticegrid{tab:os-memory-practice-best-fit-2017}{@{}C{80bp}|C{38bp}|C{38bp}|C{38bp}|C{38bp}@{}}{分区始址&20K&500K&1000K&200K\\\hline 分区大小&40KB&80KB&100KB&200KB}
+\noindent\hspace*{40bp}\parbox[t]{\dimexpr\linewidth-40bp\relax}{\bookkai{回收始址为 60K、大小为 140KB 的分区后，系统中空闲分区的数量、空闲分区链第一个分区的始址和大小分别是（\enspace）。}}\par
+\bookchoices[mode=two]{3, 20K, 380KB}{3, 500K, 80KB}{4, 20K, 180KB}{4, 500K, 80KB}
+\bookquestion{\bookkai{【2019 统考真题】在分段存储管理系统中，用共享段表描述所有被共享的段。若进程 \(\mathrm P_1\) 和 \(\mathrm P_2\) 共享段 \(\mathrm S\)，则下列叙述中，错误的是（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-67}
+\oslongchoice{A}{在物理内存中仅保存一份段 \(\mathrm S\) 的内容}
+\oslongchoice{B}{段 \(\mathrm S\) 在 \(\mathrm P_1\) 和 \(\mathrm P_2\) 中应该具有相同的段号}
+\oslongchoice{C}{\(\mathrm P_1\) 和 \(\mathrm P_2\) 共享段 \(\mathrm S\) 在共享段表中的段表项}
+\oslongchoice{D}{\(\mathrm P_1\) 和 \(\mathrm P_2\) 都不再使用段 \(\mathrm S\) 时才回收段 \(\mathrm S\) 所占的内存空间}
+\bookquestion{\bookkai{【2019 统考真题】某计算机主存按字节编址，采用二级分页存储管理，地址结构\bookxref{fig:os-memory-practice-address-2019}{如下}：}}\label{ex:os-memory-fundamentals-mcq-68}
+\osproofexerciseimage{figures/os-mem-mcq68}{fig:os-memory-practice-address-2019}
+\noindent\hspace*{40bp}\bookkai{虚拟地址 2050 1225H 对应的页目录号、页号分别是（\enspace）。}\par
+\bookchoices[mode=four]{081H, 101H}{081H, 401H}{201H, 101H}{201H, 401H}
+\bookquestion{\bookkai{【2019 统考真题】在下列动态分区分配算法中，最容易产生内存碎片的是（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-69}
+\bookchoices[mode=two]{\bookkai{首次适应算法}}{\bookkai{最坏适应算法}}{\bookkai{最佳适应算法}}{\bookkai{循环首次适应算法}}
+\bookquestion{\bookkai{【2021 统考真题】在采用二级页表的分页系统中，CPU 页表基址寄存器中的内容是（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-70}
+% Question 70 choices continue on p198.

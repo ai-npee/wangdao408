@@ -1,0 +1,33 @@
+% Source page: pages-070
+\booksubsection{调度的目标}\label{subsec:os-scheduling-goals}
+\begin{booktext}
+不同的调度算法具有不同的特性，因此在选择调度算法时，必须考虑其适用场景与性能表现。为了客观比较 CPU 调度算法的优劣，人们提出了多种衡量标准，下面介绍主要的几种：
+\end{booktext}
+\booktrack{作业执行的相关计算（2012、2016、2018、2019、2023、2024）}
+\begin{booksteps}
+\item \bookkai{CPU 利用率}。CPU 是计算机系统中最重要且昂贵的资源之一，应尽可能使其保持“忙碌”状态，以提高资源利用效率。其计算公式为
+\osmetricdisplay{eq:os-cpu-utilization}{\text{CPU 利用率}=\text{CPU 有效工作时间}/(\text{CPU 有效工作时间}+\text{CPU 空闲等待时间})}
+\end{booksteps}
+\begin{osnotice}{注\quad 意}
+在计算作业完成时间时，需注意 CPU 与 I/O 设备之间、以及不同 I/O 设备之间可以并行执行。
+\end{osnotice}
+\begin{oscontinuedsteps}{2}
+\item \bookkai{系统吞吐量}。表示单位时间内系统完成的作业数量。长作业因占用较多 CPU 时间，会降低系统的吞吐量；而短作业所需 CPU 时间较少，有助于提升吞吐量。不同的调度算法对系统吞吐量有显著影响。
+\item \bookkai{周转时间}。指从作业提交到作业完成所经历的总时间，包括作业等待、在就绪队列中排队、在 CPU 上执行以及进行 I/O 操作等所有阶段的时间之和。其计算公式为
+\osmetricdisplay{eq:os-turnaround-time}{\text{周转时间}=\text{作业完成时间}-\text{作业提交时间}}
+对于 \(n\) 个作业，平均周转时间定义为
+\osmetricdisplay{eq:os-mean-turnaround-time}{\text{平均周转时间}=(\text{作业 1 的周转时间}+\cdots+\text{作业 }n\text{ 的周转时间})/n}
+\bookkai{带权周转时间}用于衡量作业的相对等待程度，其定义为
+\osmetricdisplay{eq:os-weighted-turnaround-time}{\text{带权周转时间}=\text{作业周转时间}/\text{作业实际运行时间}}
+相应地，\bookkai{平均带权周转时间}定义为
+\osmetricdisplay{eq:os-mean-weighted-turnaround-time}{\text{平均带权周转时间}=(\text{作业 1 的带权周转时间}+\cdots+\text{作业 }n\text{ 的带权周转时间})/n}
+\item \bookkai{等待时间}。等待时间是指进程在就绪队列中等待 CPU 的总时间。等待时间越长，响应延迟越高，满意度越低。CPU 调度算法并不影响作业的实际执行时间或 I/O 操作时间，仅影响其在就绪队列中的等待时长。因此，在评估调度算法时，等待时间常被作为一项核心指标。
+\item \bookkai{响应时间}。响应时间是指从用户提交请求到系统首次产生响应所经历的时间。在交互式系统中，用户更关注快速反馈，而非作业整体完成时间，因此响应时间通常比周转时间更具实际意义。理想的调度策略应尽可能缩短响应时间，使其处于用户可接受的范围之内。
+\end{oscontinuedsteps}
+\begin{booktext}
+需要强调的是，\bookbold{不存在一种调度算法能同时满足所有用户需求和系统目标}。设计调度程序时，一方面要满足特定应用场景的要求（如实时任务的快速响应、交互式进程的低延迟），另一方面也要兼顾系统整体效率（如降低平均周转时间），同时还需考虑调度算法自身的实现开销。
+\end{booktext}
+\booksubsection{进程切换}\label{subsec:os-process-context-switch}
+\booktrack{进程调度前后 CPU 模式的变化（2023）}
+\begin{booktext}
+对通常的进程而言，其创建、撤销以及请求由系统设备完成的 I/O 操作，都是通过系统调用进入内核，再由内核中的相应处理程序予以完成的。进程切换同样是在内核的支持下实现的，因%

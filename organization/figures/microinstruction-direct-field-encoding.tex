@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.8}{9.3},line width=.65bp,>={Stealth[length=4.35bp,width=3.3bp]}]
+\path[use as bounding box] (-1,-1) rectangle (171,70);
+\draw (0,11.7) rectangle (169,23);
+\foreach \x in {42.2,84.5,126.8}{\draw (\x,11.7)--(\x,23);}
+\foreach \xx in {0,42.25,84.5}{
+\begin{scope}[xshift=\xx bp]
+\draw (3.5,31.9) rectangle (35.6,45.5);
+\node at (19.55,38.6){译码};
+\draw[decorate,decoration={brace,amplitude=2.5bp}] (.15,23)--(42.1,23);
+\foreach \x in {7.7,14.3,31.4}{\draw[->] (\x,45.5)--(\x,57.4);}
+\node at (23.3,50.7){\(\cdots\)};
+\end{scope}}
+\node at (62.4,62.9){控制信号};
+\node at (148.3,17.3){下地址};
+\draw (0,11.7)--(0,-.6) (126.8,11.7)--(126.8,-.6);
+\draw[<-] (0,3.1)--(48.4,3.1);
+\draw[->] (78.6,3.1)--(126.8,3.1);
+\node at (63.4,3.2){操作控制};
+\end{tikzpicture}

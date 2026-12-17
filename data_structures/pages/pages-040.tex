@@ -1,0 +1,28 @@
+% Source page: pages-040
+\bookchoices[mode=two]{\bookkai{一定连续}}{\bookkai{一定不连续}}{\bookkai{不一定连续}}{\bookkai{部分连续，部分不连续}}
+\DSLongQuestion{下列关于线性表的说法中，正确的是（\quad）。}\label{q:linked-list-04}
+\begin{dsromansteps}
+\item 顺序存储方式只能用于存储线性结构
+\item 在一个设有头指针和尾指针的单链表中，删除表尾元素的时间复杂度与表长无关
+\item 带头结点的循环单链表中不存在空指针
+\item 在一个长度为 $n$ 的有序单链表中插入一个新结点并仍保持有序的时间复杂度为 $O(n)$
+\item 若用单链表来表示队列，则应该选用带尾指针的循环链表
+\end{dsromansteps}
+\bookchoices[mode=two]{I、II}{I、III、IV、V}{IV、V}{III、IV、V}
+\DSLongQuestion{设线性表中有 $2n$ 个元素，（\quad）在单链表上实现要比在顺序表上实现效率更高。}\label{q:linked-list-05}
+\bookchoices[mode=vertical]{\bookkai{删除所有值为 $x$ 的元素}}{\bookkai{在最后一个元素的后面插入一个新元素}}{\bookkai{顺序输出前 $k$ 个元素}}{\bookkai{交换第 $i$ 个元素和第 $2n-i-1$ 个元素的值（$i=0,\cdots,n-1$）}}
+\DSLongQuestion{在一个单链表中，已知 \texttt{q} 所指结点是 \texttt{p} 所指结点的前驱结点，若在 \texttt{q} 和 \texttt{p} 之间插入结点 \texttt{s}，则执行（\quad）。}\label{q:linked-list-06}
+\bookchoices[mode=two]{\texttt{s->next=p->next;p->next=s;}}{\texttt{p->next=s->next;s->next=p;}}{\texttt{q->next=s;s->next=p;}}{\texttt{p->next=s;s->next=q;}}
+\DSLongQuestion{给定有 $n$ 个元素的一维数组，建立一个有序单链表的最低时间复杂度是（\quad）。}\label{q:linked-list-07}
+\bookchoices[mode=four]{$O(1)$}{$O(n)$}{$O(n^2)$}{$O(n\log_2 n)$}
+\DSLongQuestion{将长度为 $n$ 的单链表链接在长度为 $m$ 的单链表后面，其算法的时间复杂度采用大 $O$ 形式表示应该是（\quad）。}\label{q:linked-list-08}
+\bookchoices[mode=four]{$O(1)$}{$O(n)$}{$O(m)$}{$O(n+m)$}
+\DSLongQuestion{单链表中，增加一个头结点的目的是（\quad）。}\label{q:linked-list-09}
+\bookchoices[mode=two]{\bookkai{使单链表至少有一个结点}}{\bookkai{标识表结点中首结点的位置}}{\bookkai{方便运算的实现}}{\bookkai{说明单链表是线性表的链式存储}}
+\DSLongQuestion{在一个长度为 $n$ 的带头结点的单链表 $h$ 上，设有尾指针 \texttt{r}，则执行（\quad）操作与链表的表长有关。}\label{q:linked-list-10}
+\bookchoices[mode=vertical]{\bookkai{删除单链表中的第一个元素}}{\bookkai{删除单链表中的最后一个元素}}{\bookkai{在单链表第一个元素前插入一个新元素}}{\bookkai{在单链表最后一个元素后插入一个新元素}}
+\DSLongQuestion{对于一个头指针为\texttt{head}的带头结点的单链表，判定该表为空表的条件是（\quad）；对于不带头结点的单链表，判定空表的条件为（\quad）。}\label{q:linked-list-11}
+\bookchoices[mode=two]{\texttt{head==NULL}}{\texttt{head->next==NULL}}{\texttt{head->next==head}}{\texttt{head!=NULL}}
+\DSLongQuestion{在线性表 $a_0,a_1,\cdots,a_{100}$ 中，删除元素 $a_{50}$ 需要移动（\quad）个元素。}\label{q:linked-list-12}
+\bookchoices[mode=four]{0}{50}{51}{\bookkai{0 或 50}}
+\DSLongQuestion{通过含有 $n$（$n>1$）个元素的数组 $a$，采用头插法建立单链表 $L$，则 $L$ 中的元素次序（\quad）。}\label{q:linked-list-13}

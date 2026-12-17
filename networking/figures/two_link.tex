@@ -1,0 +1,20 @@
+% Source page: pages-007
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.75bp,
+ every node/.style={inner sep=0pt,font=\fontsize{7.2bp}{9bp}\selectfont},
+ pics/pc/.style={code={
+ \filldraw[fill=black!24,draw=black!62,rounded corners=1.6bp](-7,-2)rectangle(7,9);
+ \fill[white](-5.6,0)rectangle(5.6,7.3);
+ \filldraw[fill=black!30,draw=black!60](-8,-1) -- (8,-1) -- (10,-6) -- (-10,-6) -- cycle;
+ \filldraw[fill=black!55](-10,-6)rectangle(10,-9);
+ \draw[black!60,line width=.42bp](4.8,-4)--(8,-4);
+ }}]
+\path[use as bounding box](0,-16)rectangle(218,12);
+\draw[line width=1.05bp](17,0)--(107,0)--(206,0);
+\pic at(11,1){pc};\pic at(203,1){pc};
+\filldraw[fill=black!45,draw=black!66](109,-3)ellipse[x radius=10.7,y radius=4.6];
+\filldraw[fill=black!52,draw=black!68](109,2)ellipse[x radius=10.7,y radius=4.6];
+\draw[white,line width=.8bp](104,.2)--(114,4) (104,4)--(114,.2);
+\node at(11,-14){A};\node at(203,-14){B};\node at(109,-13){路由器};
+\node at(60,8){链路1};\node at(60,-6){100Mb/s};
+\node at(159,8){链路2};\node at(159,-6){80Mb/s};
+\end{tikzpicture}

@@ -1,0 +1,31 @@
+% Source page: pages-079
+无法被其他用户利用，因此\bookbold{信道利用率较低}。统计时分复用（Statistic TDM，STDM）也称\bookkai{异步时分复用}，是对 TDM 的改进。STDM 不固定分配时隙，而是按需动态分配：仅当用户有数据要发送时，才为其分配 STDM 帧中的时隙，从而显著提高线路利用率。例如，假设线路数据速率为 6000b/s，3 个用户的平均速率均为 2000b/s。采用 TDM 时，每个用户固定分配 2000b/s 的带宽；而在 STDM 下，各用户可动态共享全部带宽。当其他用户无数据发送时，某一用户可利用接近线路总速率（此处为 6000b/s）的带宽进行突发传输，进而显著提高线路的平均利用率。
+\end{booktext}
+\bookpoint{频分复用（FDM）}
+\booktrack{频分复用的概念（2013）}
+\begin{booktext}
+频分复用（Frequency Division Multiplexing，FDM）将信道的总频带划分为多个子频带，每个子频带作为一个独立子信道，供一对用户通信使用，如\bookfigref{fig:frequency-division-multiplexing} 所示。所有用户在同一时间占用不同的频带资源。各子信道分配的带宽可以不同，但总和不得超过信道的总带宽。为防止相邻子信道间相互干扰，实际应用中通常还需在它们之间设置“\bookbold{隔离频带}”。
+\end{booktext}
+\bookfigure{figures/frequency_division_multiplexing}{频分复用的原理示意图}{fig:frequency-division-multiplexing}
+\begin{booktext}
+频分复用的优点在于能充分利用传输介质的带宽，系统效率较高，且实现相对简单。
+\end{booktext}
+\bookpoint{波分复用（WDM）}
+\begin{booktext}
+波分复用（Wavelength Division Multiplexing，WDM）即光的频分复用。它在一根光纤中同时传输多种不同波长的光信号。由于波长不同，各路光信号互不干扰，接收端通过光分用器将各波长分离出来。由于光波位于电磁频谱的高频段，具有极大的带宽，因此可支持多路的波分复用。
+\end{booktext}
+\bookpoint{码分复用（CDM）}
+\booktrack{码分复用的概念（2013）}
+\begin{booktext}
+码分复用（Code Division Multiplexing，CDM）是一种采用不同编码来区分各路原始信号的复用方式。与 FDM 和 TDM 不同，\bookbold{CDM 既共享信道的频率，又共享时间}。
+
+实际上，更常用的名词是\bookkai{码分多址}（Code Division Multiple Access，CDMA），其原理是将每个比特时间进一步划分为 \(m\) 个短的时间槽，称为\bookkai{码片}（Chip），通常 \(m\) 的值为 64 或 128，为了简化说明，下例中设 \(m=8\)。每个站点指派一个唯一的 \(m\) 位码片序列。发送 1 时，站点发送其码片序列；发送 0 时，站点发送该码片序列的反码。当两个或多个站点同时发送时，各路数据在信道中线性相加。为了从信道中分离出各路信号，各个站点的码片序列应相互正交。
+
+简单理解就是，A 站向 C 站发出的信号用一个向量表示，B 站向 C 站发出的信号用另一个向量表示，这两个向量要求相互正交。向量中的分量即所谓的码片。
+
+下面举例说明 CDMA 的原理。
+
+令向量 \(\boldsymbol S\) 表示 A 站的码片向量，\(\boldsymbol T\) 表示 B 站的码片向量。假设 A 站的码片序列被指派为 00011011，则 A 站发送 00011011 表示发送比特 1，发送 11100100 表示发送比特 0。为便于计算，将码片中的 0 写为\(-1\)，1 写为\(+1\)，因此 A 站的码片序列是（\(-1\ {-1}\ {-1}\ {+1}\ {+1}\ {-1}\ {+1}\ {+1}\)）。
+
+不同站点的码片序列相互正交，即向量 \(\boldsymbol S\) 和 \(\boldsymbol T\) 的规格化内积为 0：
+\end{booktext}

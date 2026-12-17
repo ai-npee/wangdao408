@@ -1,0 +1,38 @@
+% Source page: pages-195. Two final choices of Q41 open this page.
+\noindent\hspace*{40bp}\makebox[195bp][l]{C.\enspace\bookkai{随存储器的管理方案不同而异}}D.\enspace\bookkai{以用户的逻辑记录为单位}\par
+\bookquestion{\bookkai{以下存储管理方式中，不适合多道程序设计系统的是（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-42}
+\bookchoices[mode=two]{\bookkai{单用户连续分配}}{\bookkai{固定式分区分配}}{\bookkai{可变式分区分配}}{\bookkai{分页式存储管理方式}}
+\bookquestion{\bookkai{在分页存储管理中，主存的分配（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-43}
+\bookchoices[mode=two]{\bookkai{以页框为单位进行}}{\bookkai{以作业的大小进行}}{\bookkai{以物理段进行}}{\bookkai{以逻辑记录大小进行}}
+\bookquestion{\bookkai{在段式分配中，CPU 每次从内存中取一次数据需要（\enspace）次访问内存。}}\label{ex:os-memory-fundamentals-mcq-44}
+\bookchoices[mode=four]{1}{3}{2}{4}
+\bookquestion{\bookkai{在段页式分配中，CPU 每次从内存中取一次数据需要（\enspace）次访问内存。}}\label{ex:os-memory-fundamentals-mcq-45}
+\bookchoices[mode=four]{1}{3}{2}{4}
+\bookquestion{\bookkai{采用段页式存储管理时，内存地址结构是（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-46}
+\bookchoices[mode=four]{\bookkai{线性的}}{\bookkai{二维的}}{\bookkai{三维的}}{\bookkai{四维的}}
+\bookquestion{\bookkai{在段页式存储管理中，地址映射表是（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-47}
+\oslongchoice{A}{每个进程一张段表，两张页表}
+\oslongchoice{B}{每个进程的每个段一张段表，一张页表}
+\oslongchoice{C}{每个进程一张段表，每个段一张页表}
+\oslongchoice{D}{每个进程一张页表，每个段一张段表}
+\bookquestion{\bookkai{操作系统采用分页存储管理方式，要求（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-48}
+\oslongchoice{A}{每个进程拥有一张页表，且进程的页表驻留在内存中}
+\oslongchoice{B}{每个进程拥有一张页表，但只有执行进程的页表驻留在内存中}
+\oslongchoice{C}{所有进程共享一张页表，以节约有限的内存空间，但页表必须驻留在内存中}
+\oslongchoice{D}{所有进程共享一张页表，只有页表中当前使用的页面必须驻留在内存中，以最大限度地节省有限的内存空间}
+\bookquestion{\bookkai{在分段存储管理方式中，（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-49}
+\bookchoices[mode=two]{\bookkai{以段为单位，每段是一个连续存储区}}{\bookkai{段与段之间必定不连续}}{\bookkai{段与段之间必定连续}}{\bookkai{每段是等长的}}
+\bookquestion{\bookkai{下列关于段式存储管理的叙述中，错误的是（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-50}
+\oslongchoice{A}{段是逻辑结构上相对独立的程序块，因此段是可变长的}
+\oslongchoice{B}{按程序中实际的段来分配主存，所以分配后的存储块是可变长的}
+\oslongchoice{C}{每个段表项必须记录对应段在主存的起始位置和段的长度}
+\oslongchoice{D}{分段方式对低级语言程序员和编译器来说是透明的}
+\bookquestion{\bookkai{段页式存储管理汲取了页式管理和段式管理的长处，其实现原理结合了页式和段式管理的基本思想，即（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-51}
+\oslongchoice{A}{用分段方法来分配和管理物理存储空间，用分页方法来管理用户地址空间}
+\oslongchoice{B}{用分段方法来分配和管理用户地址空间，用分页方法来管理物理存储空间}
+\oslongchoice{C}{用分段方法来分配和管理主存空间，用分页方法来管理辅存空间}
+\oslongchoice{D}{用分段方法来分配和管理辅存空间，用分页方法来管理主存空间}
+\bookquestion{\bookkai{以下存储管理方式中，会产生内部碎片的是（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-52}
+\noindent\hspace*{40bp}\makebox[195bp][l]{I.\quad\bookkai{分段虚拟存储管理}}II.\quad\bookkai{分页虚拟存储管理}\par
+\noindent\hspace*{40bp}\makebox[195bp][l]{III.\quad\bookkai{段页式分区管理}}IV.\quad\bookkai{固定式分区管理}\par
+% Question 52 choices appear at the top of p196.

@@ -1,0 +1,28 @@
+% Source page: pages-187
+\bookfigure{figures/os-03-11}{两级页表结构示意图}{fig:os-two-level-page-table-layout}
+\begin{booktext}
+通过外层页表和内层页表的协同作用，可实现从逻辑地址到物理地址的变换。
+\end{booktext}
+\booktrack{二级页表的页表基址寄存器中的内容（2018、2021）}
+\booktrack{二级页表中的地址变换过程（2015、2017）}
+\begin{booktext}
+为方便地址变换，系统增设一个\bookkai{外层页表寄存器}（也称\bookkai{页目录基址寄存器}），用于存放外层页表的起始地址。地址变换过程如下。
+\end{booktext}
+\begin{bookcircledsteps}
+\item 用逻辑地址中的\bookkai{页目录号}作为索引，访问外层页表，获取对应内层页表的物理起始地址。
+\item 用逻辑地址中的\bookkai{二级页号}作为索引，访问该页表，得到目标页面的物理块号。
+\item 将物理块号与页内偏移量拼接，形成物理地址，并据此访问内存单元。
+\end{bookcircledsteps}
+\begin{booktext}
+在无快表的情况下，此过程需\bookbold{三次访存}。
+
+对于更大的地址空间（如 64 位），两级页表远远不够。例如，若逻辑地址为 64 位、页面大小为 4KB，则页号占 52 位。若每页仍可存放 1024 个页表项，则需约 6 级页表才能覆盖整个地址空间。然而，实际系统通常将虚拟地址限制为 \bookbold{48 位}，从而采用三级或四级页表即可高效管理，既满足应用需求，又避免硬件过度复杂化。建立多级页表的根本目的，是通过\bookbold{按需分配页表页}，避免为未使用的地址空间预留大量无用的页表项，进而显著节省内存开销。
+\end{booktext}
+\booksubsection{基本分段存储管理}\label{subsec:os-basic-segmentation}
+\begin{booktext}
+\bookbold{分页管理方式}是从计算机的角度出发设计的，旨在提高内存利用率和系统性能，其地址转换由硬件自动完成，对用户完全透明。而\bookbold{分段管理方式}则从用户和程序员的实际需求出发，旨在支持方便编程、信息保护与共享、动态增长以及动态链接等高级功能。
+\end{booktext}
+\bookpoint{分段}\label{point:os-segmentation}
+\begin{booktext}
+分段系统将用户进程的逻辑地址空间划分为若干大小不等的段。例如，一个进程可包含主程序段、子程序段、栈段和数据段，共划分为 5 个段。每个段内部从 0 开始编址，并分配一段连续的地址空间（\bookbold{段内连续，段间不要求连续}）。由于地址空间被组织为多个具有明确语义的段，整个进程的逻辑地址结构呈现出二维特性：由段号与段内偏移共同确定一个地址。
+\end{booktext}

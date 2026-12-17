@@ -1,0 +1,45 @@
+% Source page: pages-159; opening continued code belongs to the listing owned by printed p158.
+\begin{booktext}
+求某层的结点数、每层的结点数、树的最大宽度等，都可采用与此题类似的思想。当然，此题可编写为递归算法，其实现如下：
+\end{booktext}
+\begin{dsbalancedcode}
+int Btdepth2(BiTree T){
+    if(T==NULL)
+        return 0;                     //空树，高度为 0
+    ldep=Btdepth2(T->lchild);         //左子树高度
+    rdep=Btdepth2(T->rchild);         //右子树高度
+    if(ldep>rdep)
+        return ldep+1;                //树的高度为子树最大高度加根结点
+    else
+        return rdep+1;
+}
+\end{dsbalancedcode}
+\bookanswer{【解答】}
+\begin{booktext}
+根据完全二叉树的定义，具有 $n$ 个结点的完全二叉树与满二叉树中编号从 $1\sim n$ 的结点一一对应。算法思想：采用层次遍历算法，将所有结点加入队列（包括空结点）。遇到空结点时，查看其后是否有非空结点。若有，则二叉树不是完全二叉树。
+
+算法实现如下：
+\end{booktext}
+\begin{dsbalancedcode}
+bool IsComplete(BiTree T){
+//本算法判断给定二叉树是否为完全二叉树
+    InitQueue(Q);
+    if(!T)
+        return true;                //空树为满二叉树
+    EnQueue(Q,T);
+    while(!IsEmpty(Q)){
+        DeQueue(Q,p);
+        if(p){                      //结点非空，将其左右子树入队列
+            EnQueue(Q,p->lchild);
+            EnQueue(Q,p->rchild);
+        }
+        else                        //结点为空，检查其后是否有非空结点
+            while(!IsEmpty(Q)){
+                DeQueue(Q,p);
+                if(p)               //结点非空，则二叉树为非完全二叉树
+                    return false;
+            }
+    }
+    return true;
+}
+\end{dsbalancedcode}

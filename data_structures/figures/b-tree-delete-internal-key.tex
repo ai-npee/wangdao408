@@ -1,0 +1,13 @@
+% Source page: pages-307; replacing internal key 80 by predecessor 78.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.75}{9},>=stealth,every node/.style={inner sep=.45bp}]
+\input{figures/b-tree-flow-tools}
+\def\btbeforeafter#1#2#3#4{\begin{scope}[shift={(#1,0)}]
+\btnode{a}{0}{0}{50}{60\quad#2}
+\btnode{b}{-35}{-32}{16}{$\cdots$}\btnode{c}{0}{-32}{#4}{#3}
+\btnode{d}{35}{-32}{16}{$\cdots$}
+\draw[->](a.south west)--(b.north) (a.south)--(c.north) (a.south east)--(d.north);
+\end{scope}}
+\btbeforeafter{0}{80}{68\quad78}{32}
+\btbeforeafter{153}{78}{68}{16}
+\btarrow{54}{-12}{40}\node at(73,-4){删除80};
+\end{tikzpicture}

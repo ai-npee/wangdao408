@@ -1,0 +1,26 @@
+% Source page: pages-033
+\bookpoint{一位全加器}
+\begin{booktext}
+全加器（FA）是最基本的加法单元，有\bookbold{三个输入}：加数 $A_i$、加数 $B_i$ 与来自低位的进位 $C_{i-1}$，\bookbold{两个输出}：本位和 $S_i$ 及向高位的进位 $C_i$。其逻辑表达式如下。
+\par
+\bookbold{和表达式}：$S_i=A_i\oplus B_i\oplus C_{i-1}$（当 $A_i$、$B_i$、$C_{i-1}$ 中有奇数个 1 时，$S_i=1$，否则 $S_i=0$）
+\par
+\bookbold{进位表达式}：$C_i=A_iB_i+(A_i\oplus B_i)C_{i-1}$
+\par
+一位全加器的逻辑结构如\booksubfigref{fig:full-adder}{1}所示，其逻辑符号如\booksubfigref{fig:full-adder}{2}所示。
+\end{booktext}
+\bookfigure{figures/adder}{一位全加器}{fig:full-adder}
+\bookpoint{串行进位加法器}
+\begin{booktext}
+将 $n$ 个全加器级联可构成 $n$ 位串行进位加法器（又称行波进位加法器），如\bookfigref{fig:ripple-carry} 所示。其特点是进位信号逐级传递，每一级的进位输出直接作为下一级的进位输入。
+\end{booktext}
+\bookfigure{figures/ripple}{$n$ 位串行进位加法器}{fig:ripple-carry}
+\begin{booktext}
+\bookfigref{fig:ripple-carry} 中的加法器实现两个 $n$ 位二进制数 $A=A_nA_{n-1}\cdots A_1$ 和 $B=B_nB_{n-1}\cdots B_1$ 逐位相加的功能，得到和 $S=S_nS_{n-1}\cdots S_1$ 及最终进位 $C_n$。例如，当 $A=1111$，$B=0001$（4 位）时，输出 $S=0000$，$C_4=1$。由于位数固定，结果实际为模 $2^n$ 的加法（溢出部分被丢弃）。
+\par
+在串行进位加法器中，总运算延迟主要由进位信号从最低位传播到最高位的时间决定。位数越多，进位链越长，延迟越大。因此，\bookbold{缩短进位传递路径是提升加法器性能的关键}。
+\end{booktext}
+\bookpoint[extra]{并行进位加法器}
+\begin{booktext}
+并行进位（也称先行进位）加法器能够显著提升加法运算速度，因为它能以几乎同时生成所有进位信号的方式工作，而非逐级传递进位。为了实现这一目标，$n$ 个一位全加器被连接至一个 $n$ 位先行进位逻辑部件（CLA 部件），以便几乎同时生成所有进位信号。因此，并行进位加法器对于较大位数的数据处理效率要高于串行进位加法器。\bookfigref{fig:parallel-carry} 展示了一个 4 位全先行进位加法器的例子。随着加法器位数的增加，电路设计复杂度也会相应提高，此处不再详述。
+\end{booktext}

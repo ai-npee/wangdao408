@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{8.3}{10},line width=.72bp]
+\path[use as bounding box] (0,0) rectangle (181,140);
+\draw[fill=black!18,rounded corners=13.5bp] (0,29) rectangle (180,139);
+\draw[dashed,black!74,line width=.61bp] (90,29)--(90,139);
+\foreach \cx/\n in {46/1,134/2}{
+ \draw[fill=black!50,rounded corners=12.9bp] ({\cx-40},55) rectangle ({\cx+40},116);
+ \node[fill=black!52,text=white,minimum width=43bp,minimum height=12.8bp,inner sep=0] at (\cx,125){CPU核 \n};
+ \node[draw,fill=black!17,minimum width=43bp,minimum height=13bp,inner sep=0] at (\cx,102.6){CPU状态};
+ \node[draw,fill=black!17,minimum width=43bp,minimum height=13bp,inner sep=0] at (\cx,89.6){中断逻辑};
+ \node[draw,fill=black!17,minimum width=43bp,minimum height=13bp,inner sep=0] at (\cx,70.2){执行单元};
+ \node[draw,fill=black!16,minimum width=43bp,minimum height=13bp,inner sep=0] at (\cx,43.4){Cache};
+ \draw[line width=.48bp] (\cx,29)--(\cx,22.7);
+}
+\draw[line width=.48bp] (46,22.7)--(134,22.7) (90,22.7)--(90,15.4);
+\draw[fill=black!18] (0,0) rectangle (180,15.4);
+\node[inner sep=0] at (90,7.7){内存};
+\end{tikzpicture}
+

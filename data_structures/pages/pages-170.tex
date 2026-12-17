@@ -1,0 +1,37 @@
+% Source page: pages-170; both open and close via the adjacent source pages.
+数据域、指向第一个孩子的指针、指向下一个兄弟的指针（沿此指针可依次访问该结点的所有右侧兄弟），如\booksubfigref{fig:tree-children-storage}{2}所示。这种结构以“左孩子-右兄弟”的方式，将树映射为二叉树形式。
+
+孩子兄弟表示法的存储结构描述如下：
+\end{booktext}
+\begin{dsbalancedcode}
+typedef struct CSNode{
+    ElemType data;                     //数据域
+    struct CSNode *firstchild,*nextsibling; //第一个孩子和右兄弟指针
+}CSNode,*CSTree;
+\end{dsbalancedcode}
+\begin{booktext}
+孩子兄弟表示法具有良好的灵活性，其最大优点是能\textbf{自然地将树转换为二叉树}，从而复用二叉树的算法。查找孩子非常高效。然而，从当前结点高效回溯到其双亲较为困难。若在结点中增设一个 \texttt{parent} 指针域，则可高效查询双亲，形成一种三叉链表的存储结构。
+\end{booktext}
+\Needspace{77bp}
+\booksubsection{树、森林与二叉树的转换}\label{subsec:tree-forest-conversion}
+\begin{booktext}
+二叉树和树均可用二叉链表作为存储结构。从物理结构上看，\textbf{树的孩子兄弟表示法与二叉树的二叉链表表示法完全相同}，因此可以用同一存储结构的不同解释将一棵树转换为二叉树。
+\end{booktext}
+\bookpoint{树转换为二叉树}
+\booktrack{树和二叉树的转换及相关性质的推理（2009、2011）}
+\begin{booktext}
+\textbf{树转换为二叉树的规则}：每个结点的左指针指向其第一个孩子；右指针指向其在原树中的下一个右兄弟，这个规则也被称为“左孩子-右兄弟”原则。由于根结点没有兄弟，因此\textbf{由树转换而来的二叉树的根结点必无右子树}，如\bookfigref{fig:tree-to-binary-correspondence} 所示。
+\end{booktext}
+\bookfigure{figures/tree-to-binary-correspondence}{树与二叉树的对应关系}{fig:tree-to-binary-correspondence}
+\begin{booktext}
+树转换为二叉树的手工画法：
+\end{booktext}
+\begin{booksteps}
+\item 在所有兄弟结点之间添加连线；
+\item 对每个结点，仅保留其与第一个孩子的连线，删除与其他孩子的连线；
+\item 以树根为轴心，顺时针旋转 $45^\circ$，使其呈现二叉树形态。
+\end{booksteps}
+\bookpoint{森林转换为二叉树}
+\booktrack{森林和二叉树的转换及相关性质的推理（2014）}
+\begin{booktext}
+森林是若干棵树的集合，其转换基于单棵树的转换方法。首先将森林中的每棵树分别转换为%

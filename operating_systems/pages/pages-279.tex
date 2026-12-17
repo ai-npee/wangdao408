@@ -1,0 +1,17 @@
+% Source p278 tail and p279; application question 08 completed on p280.
+\bookquestion{\bookkai{有一个文件系统如\bookxref{fig:os-files-directory-app05-tree}{图 A} 所示。图中的方框表示目录，圆圈表示普通文件。根目录常驻内存，目录文件组织成链接文件，不设 FCB，普通文件组织成索引文件。目录表指示下一级文件名及其磁盘地址（各占 2B，共 4B）。下级文件是目录文件时，指示其第一个磁盘块地址。下级文件是普通文件时，指示其 FCB 的磁盘地址。每个目录的文件磁盘块的最后 4B 供拉链使用。下级文件在上级目录文件中的次序在图中为从左至右。每个磁盘块有 512B，与普通文件的一页等长。}}\label{ex:os-files-directory-app-05}
+\begin{booktext}\bookkai{普通文件的 FCB 组织如\bookxref{fig:os-files-directory-app05-fcb}{图 B} 所示。其中，每个磁盘地址占 2B，前 10 个地址直接指示该文件前 10 页的地址。第 11 个地址指示一级索引表地址，一级索引表中的每个磁盘地址指示一个文件页地址；第 12 个地址指示二级索引表地址，二级索引表中的每个地址指示一个一级索引表地址；第 13 个地址指示三级索引表地址，三级索引表中的每个地址指示一个二级索引表地址。请问：}\end{booktext}
+\osproofexerciseimage{figures/os-files-directory-app05-pair}{point:os-files-directory-app05-pair}
+\begin{osquestionsteps}
+\item 一个普通文件最多可有多少个文件页？
+\item 若要读文件 J 中的某一页，最多启动磁盘多少次？
+\item 若要读文件 W 中的某一页，最少启动磁盘多少次？
+\item 根据 3），为最大限度地减少启动磁盘的次数，可采用什么方法？此时，磁盘最多启动多少次？
+\end{osquestionsteps}
+\bookquestion{\bookkai{在某个文件系统中，外存为硬盘。物理块大小为 512B，有文件 A 包含 598 条记录，每条记录占 255B，每个物理块放 2 条记录。文件 A 所在的目录如\bookxref{fig:os-files-directory-app06-tree}{下图}所示。文件目录采用多级树形目录结构，由根目录节点、作为目录文件的中间节点和作为信息文件的树叶组成，每个目录项占 127B，每个物理块放 4 个目录项，根目录的第一块常驻内存。试问：}}\label{ex:os-files-directory-app-06}
+\begin{osquestionsteps}
+\item 若文件的物理结构采用链式存储方式，链指针地址占 2B，则要将文件 A 读入内存，至少需要存取几次硬盘？
+\item 若文件为连续文件，则要读文件 A 的第 487 条记录至少要存取几次硬盘？
+\end{osquestionsteps}
+\osproofexerciseimage{figures/os-files-directory-app06-tree}{fig:os-files-directory-app06-tree}
+\bookquestion{\bookkai{假定磁盘块的大小为 1KB，对于 540MB 的硬盘，其文件分配表（FAT）最少需要占用多少存储空间？}}\label{ex:os-files-directory-app-07}

@@ -1,0 +1,13 @@
+% Source page: pages-312; a leaf split that does not increase B-tree height.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.65}{9},>=stealth,every node/.style={inner sep=.5bp}]
+\input{figures/b-tree-flow-tools}\tikzset{bnode/.append style={rounded corners=2bp,minimum height=11.5bp}}
+\btnode{r}{0}{0}{20}{30}\btnode{a}{-15}{-27}{20}{20}\btnode{b}{16}{-27}{30}{50\enspace52}
+\draw[->](r.south west)--(a.north) (r.south east)--(b.north);
+\draw[->](25,-8)--(70,-8);\node at(47,-2){插入60后，溢出};
+\btnode{r}{93}{0}{20}{30}\btnode{a}{76}{-27}{20}{20}\btnode{b}{114}{-27}{40}{50\enspace52\enspace60}
+\draw[->](r.south west)--(a.north) (r.south east)--(b.north);
+\draw[->](126,-8)--(156,-8);\node at(140,-2){结点分裂};
+\btnode{r}{184}{0}{29}{30\enspace52}\btnode{a}{160}{-27}{20}{20}
+\btnode{b}{184}{-27}{20}{50}\btnode{c}{208}{-27}{20}{60}
+\draw[->](r.south west)--(a.north) (r.south)--(b.north) (r.south east)--(c.north);
+\end{tikzpicture}

@@ -1,0 +1,36 @@
+% Source page: pages-265; basic concepts and ordinary sequential search with the sentinel.
+\item 查找表。用于查找的数据集合称为查找表，它由同一类型的数据元素（或记录）组成。对查找表的常见操作有：\bookcircled{1}\enspace 查询符合条件的数据元素；\bookcircled{2}\enspace 插入或删除数据元素。
+\item 静态查找表。若一个查找表的操作仅涉及查找，无须动态修改，则称为静态查找表；反之，需要支持插入或删除操作的查找表称为动态查找表。适合静态查找表的查找方法包括顺序查找、折半查找等；适合动态查找表的查找方法包括二叉排序树查找等。散列查找既可用于静态表，也可用于动态表（取决于具体实现）。
+\item 关键字。数据元素中唯一标识该元素的某个数据项的值，基于关键字的查找应返回唯一结果。例如，在学生记录集合中，“学号”这一数据项可唯一标识一名学生。
+\item 平均查找长度。在查找过程中，一次查找的长度是指该次查找中关键字的比较次数，而平均查找长度则是所有查找操作中关键字比较次数的加权平均值，其数学定义为
+\[
+\booktarget{eq:average-search-length-definition}
+\mathrm{ASL}=\sum_{i=1}^n P_iC_i
+\]
+\bookxref{eq:average-search-length-definition}{式中}，$n$ 是查找表的长度；$P_i$ 是查找第 $i$ 个数据元素的概率，若为等概率则 $P_i=1/n$；$C_i$ 是找到第 $i$ 个数据元素所需进行的比较次数。\textbf{ASL 是衡量查找算法效率的核心指标。}
+\end{booksteps}
+\end{booktext}
+\booksection{顺序查找和折半查找}\label{sec:sequential-binary-search}
+\booksubsection{顺序查找}\label{subsec:sequential-search}
+\begin{booktext}
+顺序查找（又称线性查找）适用于顺序表和链表：对于顺序表，可通过递增数组下标依次访问每个元素；对于链表，则通过指针 \texttt{next} 逐个遍历结点。顺序查找可用于一般的无序线性表，也可用于按关键字有序的线性表。下面分别讨论其在无序表和有序表中的应用。
+\end{booktext}
+\bookpoint{一般线性表的顺序查找}\label{pt:sequential-search-unordered}
+\begin{booktext}
+作为一种最直观的查找方法，顺序查找的基本思想：\bookcircled{1}\enspace 从线性表的一端开始，逐个检查元素的关键字是否满足给定条件；\bookcircled{2}\enspace 若查找到某个元素的关键字满足条件，则查找成功，返回该元素在线性表中的位置；\bookcircled{3}\enspace 若已查至表的另一端仍未找到符合条件的元素，则返回查找失败的信息。下面给出其算法实现，后面说明其中“哨兵”的作用。
+\end{booktext}
+\begin{dsbalancedcode}
+typedef struct{         //查找表的数据结构（顺序表）
+    ElemType *elem;     //动态数组基址
+    int TableLen;       //表的长度
+}SSTable;
+int Search_Seq(SSTable ST,ElemType key){
+    ST.elem[0]=key;                                 //“哨兵”
+    for(int i=ST.TableLen;ST.elem[i]!=key;--i);      //从后往前找
+    return i;   //若查找成功，则返回元素下标；若查找失败，则返回 0
+}
+\end{dsbalancedcode}
+\begin{booktext}
+上述算法中，将 \texttt{ST.elem[0]} 称为哨兵。引入哨兵的目的是\textbf{避免在循环中反复判断数组下标是否越界}。算法从表尾（下标 \texttt{TableLen}）向前查找，一旦 \texttt{ST.elem[i]==key}，即返回 \texttt{i}，表示查找成功；否则，否则，循环最终会在 $i=0$ 时终止（因为 \texttt{ST.elem[0]==key}），此时返回 0，表示查找失败。通过设置哨兵，可以省去边界判断，从而提高程序效率。
+
+对于含 $n$ 个元素的表，若给定关键字 \texttt{key} 与表中第 $i$ 个元素相等，即定位第 $i$ 个元素时，需进行 $n-i+1$ 次关键字比较，即 $C_i=n-i+1$。查找成功的平均查找长度为

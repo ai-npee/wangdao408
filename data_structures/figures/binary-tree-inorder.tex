@@ -1,0 +1,11 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,
+ treen/.style={circle,draw,minimum size=14.2bp,inner sep=0pt,line width=.78bp}]
+\DSBinaryTraversalBase
+\draw[->,dashed](ds2.south west)to[bend right=51](ds6.west);
+\draw[->,dashed](ds6.north west)to[bend left=49](ds4.west);
+\draw[->,dashed](ds4.north east)--(ds1.south west);
+\draw[->,dashed](ds1.south east)to[bend right=43](ds3.south west);
+\draw[->,dashed](ds3.south west)to[bend right=46](ds5.west);
+\node[anchor=east]at(-12,22){开始};
+\node[anchor=west]at(84,51){结束};
+\end{tikzpicture}%

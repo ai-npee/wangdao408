@@ -1,0 +1,27 @@
+% Source page: pages-126
+\wdrow{\bookkai{请回答下列问题。}}
+\begin{osquestionsteps}
+\item \bookkai{为什么在 wait()和 signal()操作中对信号量 S 的访问必须互斥执行？}
+\item \bookkai{分别说明方法 1 和方法 2 是否正确。若不正确，请说明理由。}
+\item \bookkai{用户程序能否使用开/关中断指令实现临界区互斥？为什么？}
+\end{osquestionsteps}
+\bookquestion{\bookkai{【2022 统考真题】某进程的两个线程 T1 和 T2 并发执行 A、B、C、D、E 和 F 共 6 个操作，其中 T1 执行 A、E 和 F，T2 执行 B、C 和 D。\bookxref{fig:os-sync-operations-2022}{下图}表示上述 6 个操作的执行顺序所必须满足的约束：C 在 A 和 B 完成后执行，D 和 E 在 C 完成后执行，F 在 E 完成后执行。请使用信号量的 wait()、signal()操作描述 T1 和 T2 之间的同步关系，并说明所用信号量的作用及其初值。}}\label{ex:os-sync-app-26}
+\osproofexerciseimage{figures/os-sync-operations-2022}{fig:os-sync-operations-2022}
+\bookquestion{\bookkai{【2023 统考真题】现要求学生使用 swap 指令和布尔型变量 lock 实现临界区互斥。lock 为线程间共享的变量，当 lock 的值为 TRUE 时线程不能进入临界区，为 FALSE 时线程能够进入临界区。某同学编写的实现临界区互斥的伪代码如\bookxref{fig:os-sync-swap-2023-a}{下图}所示。}}\label{ex:os-sync-app-27}
+\begin{bookmap}
+\noindent
+\booktargettop{fig:os-sync-swap-2023-a}{\input{figures/os-sync-swap-2023-a}}\hspace{13bp}%
+\booktargettop{fig:os-sync-swap-2023-b}{\input{figures/os-sync-swap-2023-b}}\par
+\end{bookmap}
+\wdrow{\bookkai{请回答下列问题。}}
+\begin{osquestionsteps}
+\item \bookkai{\bookxref{fig:os-sync-swap-2023-a}{图(a)}的伪代码中哪些语句存在错误？将其改为正确的语句（不增加语句的条数）。}
+\item \bookkai{\bookxref{fig:os-sync-swap-2023-b}{图(b)}给出了交换两个变量值的函数 newSwap()的代码，是否可以用函数调用语句“newSwap(\&key, \&lock)”代替指令“swap key, lock”实现临界区互斥？为什么？}
+\end{osquestionsteps}
+\bookquestion{\bookkai{【2024 统考真题】计算机系统中的进程之间往往需要相互协作来完成一个任务。在某网络系统中，缓冲区 B 用于存放一个数据分组，对 B 的操作有 \(\mathrm C_1,\mathrm C_2\) 和 \(\mathrm C_3\)。\(\mathrm C_1\) 将一个数据分组写入 B，\(\mathrm C_2\) 从 B 中读出一个数据分组，\(\mathrm C_3\) 对 B 中的数据分组进行修改。要求 B 为空时才能执行 \(\mathrm C_1\)，B 非空时才能执行 \(\mathrm C_2\) 和 \(\mathrm C_3\)。请回答下列问题。}}\label{ex:os-sync-app-28}
+\begin{osquestionsteps}
+\item \bookkai{假设进程 \(\mathrm P_1\) 和 \(\mathrm P_2\) 均需要执行 \(\mathrm C_1\)，实现 \(\mathrm C_1\) 的代码是否为临界区？为什么？}
+\item \bookkai{假设 B 初始为空，进程 \(\mathrm P_1\) 执行 \(\mathrm C_1\) 一次，进程 \(\mathrm P_2\) 执行 \(\mathrm C_2\) 一次。请定义尽可能少的信号量，并用 wait()、signal()操作描述进程 \(\mathrm P_1\) 和 \(\mathrm P_2\) 之间的同步或互斥关系，说明所用信号量的作用及其初值。}
+\item \bookkai{设 B 初始不为空，进程 \(\mathrm P_1\) 和 \(\mathrm P_2\) 各执行 \(\mathrm C_3\) 一次。定义尽可能少的信号量，并用 wait()、signal()操作描述进程 \(\mathrm P_1\) 和 \(\mathrm P_2\) 之间的同步或互斥关系，说明所用信号量的作用及其初值。}
+\end{osquestionsteps}
+% Original question 29 continues on printed page 127 and appears whole in pages-127.tex.

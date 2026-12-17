@@ -1,0 +1,64 @@
+% Source pages: pages-140 to pages-141 (one listing).
+\begin{bookcode}
+Semaphore a=b=c=d=e=f=g=h=0;    //定义进程执行顺序的信号量
+coBegin
+process P1(){
+    执行 P1 的任务;
+    V(a);                      //实现先 P1 后 P2 的同步关系
+    V(b);                      //实现先 P1 后 P3 的同步关系
+}
+process P2(){
+    P(a);                      //检查 P1 是否已运行完成
+    执行 P2 的任务;
+    V(c);                      //实现先 P2 后 P4 的同步关系
+    V(d);                      //实现先 P2 后 P5 的同步关系
+}
+process P3(){
+    P(b);                      //检查 P1 是否已运行完成
+    执行 P3 的任务;
+    V(e);                      //实现先 P3 后 P4 的同步关系
+    V(f);                      //实现先 P3 后 P5 的同步关系
+}
+process P4(){
+    P(c);                      //检查 P2 是否已运行完成
+    P(e);                      //检查 P3 是否已运行完成
+    执行 P4 的任务;
+    V(g);                      //实现先 P4 后 P6 的同步关系
+}
+process P5(){
+    P(d);                      //检查 P2 是否已运行完成
+    P(f);                      //检查 P3 是否已运行完成
+    执行 P5 的任务;
+    V(h);                      //实现先 P5 后 P6 的同步关系
+}
+process P6(){
+    P(g);                      //检查 P4 是否已运行完成
+    P(h);                      //检查 P5 是否已运行完成
+    执行 P6 的任务;
+coEnd
+\end{bookcode}
+\oskeepanswer{【解答】}
+\begin{booktext}
+本题是经典的生产者-消费者问题。把缓冲区的每 20 个字视为一个基本单位，因此缓冲区共有 \(1000/20=50\) 个空位。设置互斥信号量 mutex，用于对缓冲区的访问；还需要设置两个同步信号量：full 表示缓冲区已有多少数据，empty 表示缓冲区还有多少空位置。
+\end{booktext}
+\begin{bookannotatedcode}
+Semaphore mutex=1;         //互斥使用缓冲区
+Semaphore full=0;          //表示缓冲区已有多少个 20 字数据，初值为 0
+Semaphore empty=50;        //表示缓冲区还有多少个 20 字空位，初值为 50
+¤oscodeleft«process P(){»process P1/P2(){    //P1、P2 完全一样
+¤oscodeleft«    P(empty);»    for(int i=0;i<2;++i){
+¤oscodeleft«    P(mutex);»        p(full);P(mutex);
+¤oscodeleft«    read();»        get();
+¤oscodeleft«    V(mutex);»        V(mutex);V(empty);
+¤oscodeleft«    V(full);»        p(full);P(mutex);
+¤oscodeleft«}»        get();V(mutex);V(empty);
+¤oscodeleft«»        comp();
+¤oscodeleft«»    }
+¤oscodeleft«»    print();
+¤oscodeleft«»}
+\end{bookannotatedcode}
+\oskeepanswer{【解答】}
+\begin{booktext}
+供应者与 3 个抽烟者分别是同步关系。由于供应者无法同时满足两个或以上的抽烟者，3 个抽烟者对抽烟这个动作互斥（或者理解为互斥访问桌子）。显然这里有 4 个进程。供应者作为生产者向 3 个抽烟者提供材料。设置信号量 offer1, offer2, offer3 分别表示烟草和纸组合的资源、烟草和胶水组合的资源、纸和胶水组合的资源，信号量 finish 用于互斥进行抽烟动作。代码如下：
+\end{booktext}
+% Original code begins here and continues in pages-142.tex.

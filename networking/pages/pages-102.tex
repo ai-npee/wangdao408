@@ -1,0 +1,25 @@
+% Source page: pages-102
+\NetProofPage
+\wdrow{\wdoptionbox{379bp}{冲突域的最大距离不变，网络传输速率提高}}
+\wdrow{\wdoptionbox{379bp}{上层协议使用 TCP 的概率增加}}
+\wdrow{\wdoptionbox{379bp}{在冲突域不变的情况下减少线路中的中继器数量}}
+\bookquestion{在某 CSMA/CD 局域网中，使用一个 Hub 连接所有站点，且限定站点到 Hub 的最长距离为 100m，信号的传播速率为 200000km/s，则站点的最长冲突检测时间是（\quad）。}
+\bookchoices[mode=four]{2\(\mu\)s}{2ms}{1\(\mu\)s}{1ms}
+\bookquestion{IEEE 802.3 标准规定，若采用同轴电缆作为传输介质，在无中继的情况下，传输介质的最大长度不能超过（\quad）。}
+\bookchoices[mode=four]{500m}{200m}{100m}{50m}
+\bookquestion{下列几种以太网中，只能工作在全双工模式下的是（\quad）。}
+\bookchoices[mode=two]{10Base-T 以太网}{100Base-T 以太网}{吉比特以太网}{10 吉比特以太网}
+\bookquestion{IEEE 802 局域网标准对应 OSI 参考模型的（\quad）。}
+\bookchoices[mode=two]{数据链路层和网络层}{物理层和数据链路层}{物理层}{数据链路层}
+\bookquestion{高速以太网使用的 MAC 帧格式与标准以太网的帧格式（\quad）。}
+\bookchoices[mode=four]{完全相同}{完全不同}{部分相同}{不确定}
+\bookquestion{下列关于吉比特以太网的说法中，错误的是（\quad）。}
+\bookchoices[mode=vertical]{支持流量控制机制}{采用曼彻斯特编码，利用光纤进行数据传输}{数据的传输时间主要受线路传输延迟的制约}{同时支持全双工模式和半双工模式}
+\bookquestion{无线局域网不使用 CSMA/CD 协议而使用 CSMA/CA 协议的原因是，无线局域网（\quad）。}
+\bookchoices[mode=vertical]{不能同时收发，无法在发送时接收信号}{难以实现冲突检测，存在隐蔽站和暴露站问题}{由于广播特性，不会出现冲突}{覆盖范围很小，不进行冲突检测，不影响正确性}
+\bookquestion{下列关于 CSMA/CA 协议的叙述中，正确的是（\quad）。}
+\bookchoices[mode=vertical]{接收方收到数据帧后，需要向发送方返回确认帧}{CA 表示 Collision Avoidance，即冲突避免，因而此类网络中不会出现冲突}{按照载波监听的工作原理，发送站点在检测到信道空闲后立即启动发送}{CSMA/CA 协议和 CSMA/CD 协议的区别之一是前者不需要使用退避算法}
+\bookquestion{CSMA/CA 协议的主要特点是（\quad）。}
+\bookchoices[mode=vertical]{发送前先检测信道，信道空闲就立即发送，信道忙就随机推迟发送}{边发送边检测信道，一旦发现冲突就立即停止发送}{发送前先预约信道，获得信道授权后再发送}{发送后等待确认帧，在规定时间内未收到确认帧就重传}
+\bookquestion{在 CSMA/CA 协议中，有三种不同的时间参数：短帧间间隔 SIFS、分布式协调帧间间隔 DIFS 和点协调帧间间隔 PIFS。它们之间的长度关系是（\quad）。}
+\bookchoices[mode=two]{SIFS\(<\)PIFS\(<\)DIFS}{SIFS\(<\)DIFS\(<\)PIFS}{PIFS\(<\)SIFS\(<\)DIFS}{PIFS\(<\)DIFS\(<\)SIFS}

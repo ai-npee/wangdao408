@@ -1,0 +1,30 @@
+% Source page: pages-157; first calculation line was transcribed with the aligned equations on pages-156.tex.
+\osbankafter{为 \(\mathrm P_0\) 分配资源后的有关资源数据}{tab:os-bankers-p0-allocation}{%
+ \(\mathrm P_0\)&0&3&0&7&2&3&\multirow{5}{*}{2}&\multirow{5}{*}{1}&\multirow{5}{*}{0}\\\cline{1-7}
+ \(\mathrm P_1\)&3&0&2&0&2&0&&&\\\cline{1-7}
+ \(\mathrm P_2\)&3&0&2&6&0&0&&&\\\cline{1-7}
+ \(\mathrm P_3\)&2&1&1&0&1&1&&&\\\cline{1-7}}{%
+ \(\mathrm P_4\)&0&0&2&4&3&1&&&\\}
+\begin{bookcircledsteps}\setcounter{enumi}{3}%
+\item 安全性检查：此时 \(\text{Available}(2,1,0)\)，无法满足任何进程的尚需资源，系统进入不安全状态，因此拒绝 \(\mathrm P_0\) 的请求，撤销试探性分配，并恢复各数据结构至分配前状态。
+\end{bookcircledsteps}
+\booksubsection{死锁检测与解除}\label{subsec:os-deadlock-detection-recovery}
+\booktrack{死锁避免和死锁检测的区分（2015）}
+\begin{booktext}
+前面介绍的死锁预防和避免算法，都是在为进程分配资源时施加限制条件或进行安全性检查。若系统在资源分配时不采取任何预防或避免措施，则必须提供死锁检测与解除机制。
+\end{booktext}
+\bookpoint{死锁检测}\label{point:os-deadlock-detection}
+\booktrack{死锁避免和死锁检测对比（2015）}
+\begin{booktext}
+\bookbold{区分死锁避免与死锁检测}。\bookbold{死锁避免}要求在进程运行过程中始终确保系统不会进入死锁状态，因此需要预先知道进程从开始到结束的全部资源需求。\bookbold{死锁检测}则仅判断当前时刻系统是否已发生死锁，无须预知进程未来的资源请求，只需依据当前的资源分配和请求情况。
+\end{booktext}
+\booktrack{多在资源竞争时发生死锁的临界条件分析（2016、2021）}
+\begin{booktext}
+通常采用\bookkai{资源分配图}来检测系统是否处于死锁状态。在资源分配图中：圆圈表示进程，矩形框表示一类资源；若某类资源有多个实例，则在框内用多个圆点表示；\bookkai{请求边}（从进程指向资源）表示该进程申请一个单位的该类资源；\bookkai{分配边}（从资源指向进程）表示该类资源的一个实例已分配给该进程。在\booksubfigref{fig:os-resource-allocation-simplification}{1}所示的资源分配图中，进程 \(\mathrm P_1\) 已获得两个 \(\mathrm R_1\) 资源，并请求一个 \(\mathrm R_2\)；\(\mathrm P_2\) 已获得一个 \(\mathrm R_1\) 和一个 \(\mathrm R_2\)，并请求一个 \(\mathrm R_1\)。系统中存在环，但尚未确定是否死锁。
+\end{booktext}
+\bookfigure{figures/os-02-16}{资源分配图及其化简过程}{fig:os-resource-allocation-simplification}
+\begin{booktext}
+通过\bookbold{简化资源分配图}可判断系统是否处于死锁状态。简化步骤如下。
+\end{booktext}
+\begin{booksteps}
+\item 在资源分配图中，找出当前可继续执行的进程 \(\mathrm P_i\)（其所有资源请求均可被当前空闲资源满足）。\bookbold{空闲资源数量}等于该类资源总数减去已分配实例数（资源节点发出的分配边数量）。例如，在\booksubfigref{fig:os-resource-allocation-simplification}{1}中，\(\mathrm R_1\) 总数为 3，出度为 3，故无空闲资源；\(\mathrm R_2\) 总数为 2，出度%

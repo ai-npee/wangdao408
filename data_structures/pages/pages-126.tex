@@ -1,0 +1,40 @@
+% Source page: pages-126; opening item continues printed p125.
+\Needspace{63bp}
+\item 森林。
+\booktrack{森林中树的数量、边数和结点数的关系（2016）}
+森林是 $m$（$m\geq0$）棵互不相交的树的集合。森林与树的概念密切相关：将树的根结点移除后，其各子树构成一个森林；反之，若为 $m$ 棵独立的树添加一个新结点，并将其作为这 $m$ 棵树的共同根，则森林便转化为一棵树。
+\end{booksteps}
+\booknotice{上述概念无须死记硬背，结合实例理解即可。考研通常不会直接考查定义，而是融入具体题目中综合考查。做题时若遇到不熟悉的概念，可随时查阅；随着练习增多，自然能够熟练掌握。}
+\Needspace{63bp}
+\booksubsection{树的性质}\label{subsec:trees-properties}
+\begin{booktext}
+树具有如下基本性质：
+\end{booktext}
+\booktrack{树中结点数和度数的关系分析（2010、2016）}
+\begin{booksteps}
+\item \booktarget{prop:trees-degree-sum}树的结点数 $n$ 等于所有结点的度数之和加 1。
+
+结点与其每个孩子都有唯一的边相连，因此树中所有结点的度数之和等于边数；又因除根结点外每个结点均有唯一双亲，故结点数 $n$ 等于边数加 1，即所有结点的度数之和加 1。
+\item 度为 $m$ 的树中，第 $i$ 层上至多有 $m^{i-1}$ 个结点（$i\geq1$）。
+
+第 1 层至多有 1 个结点（根结点）；第 2 层至多有 $m$ 个结点；第 3 层至多有 $m^2$ 个结点，以此类推。通过数学归纳法可以证明，第 $i$ 层至多有 $m^{i-1}$ 个结点。
+\item \booktarget{prop:trees-max-nodes}高度为 $h$ 的 $m$ 叉树至多有 $(m^h-1)/(m-1)$ 个结点。
+
+当各层结点数达到最大时，树中至多有 $1+m+m^2+\cdots+m^{h-1}=(m^h-1)/(m-1)$ 个结点。
+\booktrack{指定结点数的三叉树的最小高度分析（2022）}
+\item \booktarget{prop:trees-min-height}度为 $m$、具有 $n$ 个结点的树的最小高度 $h$ 为 $\lceil\log_m(n(m-1)+1)\rceil$。
+
+要使高度最小，树应尽可能饱满，即前 $h-1$ 层每层的结点数均达到最大值。前 $h-1$ 层最多有 $(m^{h-1}-1)/(m-1)$ 个结点，前 $h$ 层最多有 $(m^h-1)/(m-1)$ 个结点。因此，$(m^{h-1}-1)/(m-1)<n\leq(m^h-1)/(m-1)$，即 $h-1<\log_m(n(m-1)+1)\leq h$，解得 $h_{\min}=\lceil\log_m(n(m-1)+1)\rceil$。
+\item \booktarget{prop:trees-max-height}度为 $m$、具有 $n$ 个结点的树的最大高度 $h$ 为 $n-m+1$。
+
+树的度为 $m$，因此至少有一个结点有 $m$ 个孩子，它们处于同一层。为使树的高度最大，其他层可仅有一个结点，因此最大高度（层数）为 $n-m+1$。由此，也可逆推出高度为 $h$、度为 $m$ 的树至少包含 $h+m-1$ 个结点。
+\end{booksteps}
+\Needspace{62bp}
+\booksubsection{本节试题精选}\label{subsec:trees-basics-questions}
+\bookgroup{单项选择题}
+\bookquestion{\bookkai{树最适合用来表示（\quad）的数据。}}
+\bookchoices[mode=two]{\bookkai{有序}}{\bookkai{无序}}{\bookkai{任意元素之间具有多种联系}}{\bookkai{元素之间具有分支层次关系}}
+\bookquestion{\bookkai{一棵有 $n$ 个结点的树的所有结点的度数之和为（\quad）。}}
+\bookchoices[mode=four]{$n-1$}{$n$}{$n+1$}{$2n$}
+\bookquestion{\bookkai{树的路径长度是从树根到每个结点的路径长度的（\quad）。}}
+\bookchoices[mode=four]{\bookkai{总和}}{\bookkai{最小值}}{\bookkai{最大值}}{\bookkai{平均值}}

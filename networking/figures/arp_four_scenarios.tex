@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.60bp,font=\wdsize{7.8}{9}]
+\input{figures/question_devices}
+\draw(-109,1)--(-66,1) (-44,1)--(-12,1) (32,1)--(62,1) (86,1)--(131,1);
+\foreach \x/\lab in {-121/1,10/2,136/3}{
+ \node[cloud,cloud puffs=12,cloud puff arc=126,aspect=1.46,fill=black!27,inner sep=1bp,minimum width=62.5bp,minimum height=42bp]at(\x,-1){网\lab};}
+\foreach \x/\label in {-54/R1,75.7/R2}{
+ \pic[scale=1.35]at(\x,1){router};
+ \node[anchor=south,inner sep=0bp]at(\x,12){\label};}
+\foreach \x/\t in {-79/L1,-29/L2,47/L3,96.4/L4}{
+ \draw[fill=white] (\x,1)circle(1.9bp);
+ \node[anchor=south,inner sep=0bp] at(\x+8.3,7){\t};}
+\foreach \x/\y/\t in {-146/13/H1,-133/-29/H2,29/20/H3,155.5/20/H4}{
+ \pic[scale=.78]at(\x,\y){pc};
+ \node[anchor=east,inner sep=0bp]at(\x-8.5,\y+10){\t};}
+\end{tikzpicture}

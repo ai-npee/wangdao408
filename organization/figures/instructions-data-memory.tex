@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.5bp,
+ every node/.style={inner sep=0pt,outer sep=0pt,align=center,font=\wdsize{7.5}{8.5}},
+ signal/.style={-{Stealth[length=4.4bp,width=2.1bp]}}]
+ \draw(35,0)rectangle(87,185);
+ \foreach \y in {11,21,31,49,59,69,92,104,114,124,134,144,154,176}
+   {\draw(35,\y)--(87,\y);}
+ \foreach \y/\address/\label in {
+   5.5/0FC/{$\mathrm{I0}$},16/100/{$\mathrm{I1}$},26/104/{$\vdots$},
+   35/108/{for内/外循环},45/10C/{},54/110/{$\vdots$},64/114/{$\mathrm{I36}$},
+   80//{$\vdots$},98/400/{a[0][0]},109/404/{a[0][1]},119/408/{$\vdots$},
+   129/40C/{a[0][2047]},139/410/{a[1][0]},149/414/{a[1][1]},165//{$\vdots$},180/7A4/{}}{
+     \ifx\address\empty\else\node[anchor=east]at(31,\y){$0\times\mathrm{\address}$};\fi
+     \node at(61,\y){\label};
+ }
+ \draw[signal](87,55)--(100,55)--(100,26)--(87,26);
+ \draw[signal](87,46)--(96,46)--(96,35)--(87,35);
+ \node at(108,39){指\\令};
+ \node at(107,130){数\\据};
+ \draw[signal](100,98)--(87,98); \node[anchor=west]at(101,98){A};
+ \draw[signal](100,180)--(87,180); \node[anchor=west]at(101,180){V};
+\end{tikzpicture}%
+

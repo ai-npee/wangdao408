@@ -1,0 +1,22 @@
+% Source page: pages-242
+\NetProofPage
+\begin{booktext}
+\noindent 以判断 2 号报文段已经丢失，并立即对 2 号报文段执行重传，这种技术称为\bookkai{快速重传}。当然，冗余 ACK 也被用于拥塞控制，相关内容将在后续章节讨论。
+\end{booktext}
+\NetNote{在上述示例中，对 1 号报文段的正常确认不能称为冗余 ACK，只有在收到失序的 3、4、5 号报文段后，发回的确认才被称为冗余 ACK。也就是说，触发快重传时，发送方共收到 4 个对 1 号报文段的确认。}
+\booksubsection{\textbf{TCP} 流量控制}\label{subsec:tcp-flow-control}
+\begin{booktext}
+流量控制的功能是确保发送方的发送速率不会过快，以便让接收方能够及时处理。因此，可以说流量控制是一种\bookbold{速度匹配服务}，它匹配发送方的发送速率与接收方的读取速率。
+
+TCP 利用\bookbold{滑动窗口机制}来实现流量控制。滑动窗口的基本原理已在\bookxref{ch:data-link-layer}{第 3 章}介绍过，这里重点讨论 TCP 如何使用窗口机制进行流量控制。TCP 要求接收方维持一个\bookkai{接收窗口}（rwnd），该窗口大小根据当前接收缓存的大小动态调整，反映了接收方的容量。接收方将此窗口值写入 TCP 首部的“窗口”字段，以通知发送方。发送方的\bookkai{发送窗口}不能超过接收方给出的接收窗口值，从而限制发送方向网络注入报文的速率。
+\end{booktext}
+\booktrack{基于滑动窗口的流量控制机制（2016、2021）}
+\begin{booktext}
+\bookfigref{fig:tcp-flow-control-sliding-window}说明了如何利用滑动窗口进行流量控制。假设数据仅从 A 发往 B，而 B 仅向 A 发送确认报文段，则 B 可通过设置确认报文段首部中的窗口字段来通知 A 当前的 rwnd 值。rwnd 表示接收方允许连续接收的最大字节数。发送方 A 总是根据最新收到的 rwnd 值来限制自己发送窗口的大小，从而将未确认的数据量控制在 rwnd 大小之内，确保 A 不会使 B 的接收缓存溢出。
+
+假设在连接建立时，B 告诉 A：“我的接收窗口 rwnd\(=400\)”。我们注意到，接收方 B 进行了三次流量控制，这三个报文段都设置了 \bookbold{ACK\(=1\)}，只有当 ACK\(=1\) 时，确认序号字段才有意义。第一次将窗口减至 rwnd\(=300\)，第二次减至 rwnd\(=100\)，最后减至 \bookbold{rwnd\(=0\)}，即不允许发送方再发送数据。这使得发送方暂停发送的状态将持续到 B 重新发出一个新的窗口值为止。
+\end{booktext}
+\bookfigure{figures/tcp_flow_control_sliding_window}{利用滑动窗口进行流量控制}{fig:tcp-flow-control-sliding-window}
+\begin{booktext}
+假设 B 向 A 发送了零窗口通知后不久，B 的接收缓存又有了一些存储空间，于是 B 向 A 发送非零窗口通知，然而这个报文段在传输过程中丢失了。若不采取其他措施，则 B 和 A 会陷入相互等待的\bookbold{死锁状态}。为此，TCP 为每个连接设有一个\bookkai{持续计时器}。只要发送方收到对方的零窗口
+\end{booktext}

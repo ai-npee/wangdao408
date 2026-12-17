@@ -1,0 +1,16 @@
+\bookquestion{【2016 统考真题】某计算机采用页式虚拟存储管理方式，按字节编址，虚拟地址为 32 位，物理地址为 24 位，页大小为 8KB；TLB 采用全相联映射；Cache 数据区大小为 64KB，按 2 路组相联映射方式组织，主存块大小为 64B。存储访问过程的示意\bookxref{fig:virtual-memory-practice-2016}{图}如下。}\label{ex:virtual-memory-comprehensive-q05}
+\bookgrid{\orgmaptarget{fig:virtual-memory-practice-2016}{\input{figures/virtual-memory-practice-2016}}}
+\orgquestioncontinues{回答下列问题：}
+\begin{booksteps}
+\item \bookxref{fig:virtual-memory-practice-2016}{图中}字段 A～G 的位数各是多少？TLB 标记字段 B 中存放的是什么信息？
+\item 将块号为 4099 的主存块装入 Cache 时，所映射的 Cache 组号是多少？对应的 H 字段内容是什么？
+\item 是 Cache 缺失处理的时间开销大还是缺页处理的时间开销大？为什么？
+\item 为什么 Cache 可以采用直写法，而修改页面内容时总是采用回写法？
+\end{booksteps}
+\bookquestion{【2018 统考真题】某计算机采用页式虚拟存储管理方式，按字节编址。CPU 进行存储访问的过程如下\bookxref{fig:virtual-memory-practice-2018}{图}所示。根据该\bookxref{fig:virtual-memory-practice-2018}{图}回答下列问题。}\label{ex:virtual-memory-comprehensive-q06}
+\bookgrid{\orgmaptarget{fig:virtual-memory-practice-2018}{\input{figures/virtual-memory-practice-2018}}}
+\begin{booksteps}
+\item 主存物理地址占多少位？
+\item TLB 采用什么映射方式？TLB 是用 SRAM 还是用 DRAM 实现？
+\item Cache 采用什么映射方式？若 Cache 采用 LRU 算法和回写法，则 Cache 每行中除数据（Data）、标记和有效位外，还应有哪些附加位？Cache 总容量是多少？Cache 中有效位的作用是什么？
+

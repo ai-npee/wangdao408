@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.7}{9.4},line width=.58bp,>=Stealth]
+\path[use as bounding box] (-24,-22) rectangle (198,68);
+\draw[->] (0,0)--(0,60.8);
+\draw[->] (0,0)--(197,0);
+\node[anchor=south,inner sep=1.4bp] at (0,60.4){服务程序};
+\foreach \y/\i in {43/1,30.2/2,18.3/3,6.4/4}{
+ \node[anchor=south east,inner sep=2.05bp] at (0,{\y-1.4}){\i 程序};
+ \draw (-18,\y)--(0,\y);
+}
+\draw[line width=.73bp] (7.7,0)--(7.7,43)--(11.8,43)--(11.8,18.3)--(43,18.3)--(43,43)--(74.6,43)--(74.6,0)--(80,0)--(80,30.2)--(84,30.2)--(84,5.3)--(115.7,5.3)--(115.7,30.2)--(147.3,30.2)--(147.3,0);
+\draw[->] (7.7,-13.5)--(7.7,0);
+\node[anchor=north west,inner sep=1.3bp] at (-6.5,-13){1、2、3、4同时请求中断};
+\end{tikzpicture}
+

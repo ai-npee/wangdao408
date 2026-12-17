@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,every node/.style={font=\fontsize{7.6bp}{8.6bp}\selectfont,inner sep=1.1bp}]
+\draw[fill=black!40,line width=.85bp](0,0)rectangle(29,68) (151,0)rectangle(180,68);
+\node[align=center] at(14.5,34){复\\用\\器};
+\node[align=center] at(165.5,34){分\\用\\器};
+\foreach \y/\l/\r in {11/C/F,34/B/E,57/A/D}{
+  \draw[line width=.57bp](-15,\y)--(0,\y) (180,\y)--(195,\y);
+  \node[anchor=east] at(-18,\y){\l};
+  \node[anchor=west] at(197,\y){\r};
+}
+\foreach \b/\t/\g/\n/\c in {3/20/black!80/3/white,25/42/black!42/2/black,47/64/black!13/1/black}{
+  \draw[fill=\g,line width=.76bp](29,\b)rectangle(151,\t);
+  \node[text=\c] at(90,{(\b+\t)/2}){子频带\n};
+}
+\node at(132,75){隔离频带};
+\draw[->,line width=.55bp](130,70)--(119,45) (135,70)--(125,22);
+\end{tikzpicture}%

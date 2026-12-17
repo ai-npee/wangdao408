@@ -1,0 +1,29 @@
+% Source page: pages-316; separately referenced successive groups of construction.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.75}{9},>=stealth,every node/.style={inner sep=.55bp}]
+\input{figures/b-tree-stage-branches-tools}
+\ifcase\DSBTStage\or
+ \btstageflow{0}{0}{44}{插入20,30}
+ \btnode{v}{66}{0}{30}{20\enspace30}
+ \btstageflow{90}{0}{39}{插入50}
+ \btnode{u}{158}{0}{47}{20\enspace30\enspace50}
+ \btstageflow{195}{0}{42}{结点分裂}
+ \btstage{269}{10}{r/0/0/22/30,l/-18/-30/22/20,m/18/-30/22/50}{r/l,r/m}
+\or
+ \btstageflow{0}{-17}{36}{插入52}
+ \btstage{61}{0}{r/0/0/22/30,l/-18/-29/22/20,m/17/-29/32/{50\enspace52}}{r/l,r/m}
+ \btstageflow{96}{-17}{36}{插入60}
+ \btstage{157}{0}{r/0/0/22/30,l/-18/-29/22/20,m/23/-29/47/{50\enspace52\enspace60}}{r/l,r/m}
+ \btstageflow{193}{-17}{39}{结点分裂}
+ \btstage{258}{0}{r/0/0/32/{30\enspace52},l/-27/-29/22/20,m/0/-29/23/50,n/27/-29/22/60}{r/l,r/m,r/n}
+\or
+ \btstageflow{0}{-17}{34}{插入68}
+ \btstage{58}{0}{r/0/0/33/{30\enspace52},l/-26/-29/22/20,m/1/-29/22/50,n/31/-29/29/{60\enspace68}}{r/l,r/m,r/n}
+ \btstageflow{93}{-17}{36}{插入70}
+ \btstage{150}{0}{r/0/0/33/{30\enspace52},l/-26/-29/22/20,m/1/-29/22/50,n/37/-29/43/{60\enspace68\enspace70}}{r/l,r/m,r/n}
+ \btstageflow{189}{-17}{39}{结点分裂}
+ \btstage{262}{0}{r/0/0/45/{30\enspace52\enspace68},l/-39/-29/22/20,m/-13/-29/22/50,n/13/-29/22/60,o/37/-29/22/70}{r/l,r/m,r/n,r/o}
+\or
+ \btstageflow{0}{-31}{47}{结点再分裂}
+ \btstage{94}{0}{r/0/0/27/52,a/-25/-27/22/30,b/26/-27/22/68,c/-36/-54/22/20,d/-12/-54/22/50,e/15/-54/22/60,f/39/-54/22/70}{r/a,r/b,a/c,a/d,b/e,b/f}
+\fi
+\end{tikzpicture}

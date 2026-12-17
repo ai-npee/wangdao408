@@ -1,0 +1,44 @@
+% Source page: pages-188; opens with answer 02 continuation and closes inside answer 11.
+为 14，再后 9 与 12 构造为一棵子树，最后两棵子树共同构造为一棵哈夫曼树。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+若没有一个编码是另一个编码的前缀，则称这样的编码为前缀编码。在选项 B 中，0 是 00 的前缀，1 是 11 的前缀。
+\end{booktext}
+\booktarget{ans:huffman-limit-previous}\bookanswer{C}
+\begin{dssidetext}[309bp]
+在哈夫曼编码中，一个编码不能是任何其他编码的前缀。3 位编码可能是 001，对应的 4 位编码只能是 0000 和 0001。3 位编码也可能是 000，对应的 4 位编码只能是 0010 和 0011。若全采用 4 位编码，则可以为 0000, 0001, 0010 和 0011。题中问的是最多，所以选择选项 C。
+
+\textbf{【另解】}若哈夫曼编码的长度只允许小于或等于 4，则哈夫曼树的高度最高是 5，已知一个字符编码为 1，另一个字符编码为 01，这说明第二层和第三层各有一个叶结点，为使得该树从第 3 层起能够对尽可能多的字符编码，余下的二叉树应该是满二叉树，如\bookxref{fig:huffman-length-limit-answer}{右图}所示，底层可以有 4 个叶结点，最多可以再对 4 个字符编码。
+\end{dssidetext}%
+\DSSideUnnumbered{105bp}{fig:huffman-length-limit-answer}{\input{figures/huffman-length-limit-answer}}
+\bookanswer{B}
+\begin{booktext}
+根据\bookxref{ans:huffman-limit-previous}{上题}的结论，叶结点数为 $(215+1)/2=108$，所以共有 108 个不同的码字。
+
+\textbf{【另解】}在哈夫曼树中只有度为 0 和 2 的结点，结点总数 $n=n_0+n_2$，且 $n_0=n_2+1$，由题知 $n=215$，$n_0=108$。
+\end{booktext}
+\bookanswer{C}
+\begin{dssidetext}[332bp]
+在哈夫曼树的构造中，每个初始结点最终都成为叶结点，5 个初始结点构造的哈夫曼树共新建 4 个双分支结点，4 个双分支结点所构成的高度最高的哈夫曼树如\bookxref{fig:huffman-maximum-height-answer}{右图}所示，其高度为 5。
+\end{dssidetext}%
+\DSSideUnnumbered{83bp}{fig:huffman-maximum-height-answer}{\input{figures/huffman-maximum-height-answer}}
+\bookanswer{D}
+\begin{booktext}
+在哈夫曼树的构造过程中，每次选根的权值最小的两棵树，一棵作为左子树，一棵作为右子树，生成新的二叉树，新的二叉树根的权值应为其左右两棵子树根结点权值的和。至于谁做左子树，谁做右子树，没有限制，所以构造的哈夫曼树是不唯一的，但其带权路径长度是最小的和唯一的。哈夫曼树只有度为 0 和 2 的结点，度为 0 的结点是外结点，带有权值，没有度为 1 的结点。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+由 $n$ 个初始结点构造的哈夫曼树，会新建 $n-1$ 个双分支结点，因此总结点数为 $2n-1$，必为奇数，说法 I 正确。哈夫曼树中没有度为 1 的结点，说法 II 错误。哈夫曼的带权路径长度有两种计算方法：\bookcircled{1} 所有叶结点的带权路径长度之和；\bookcircled{2} 所有分支结点的权值之和，说法 III 正确。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+一棵度为 $m$ 的哈夫曼树应只有度为 0 和 $m$ 的结点，设度为 $m$ 的结点有 $n_m$ 个，度为 0 的结点有 $n_0$ 个，又设结点总数为 $N$，$N=n_0+n_m$。因 $N$ 个结点的哈夫曼树有 $N-1$ 条分支，则 $mn_m=N-1=n_m+n_0-1$，整理得 $(m-1)n_m=n_0-1$，$n_m=(n_0-1)/(m-1)$。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+并查集的存储结构是用双亲表示法存储的树，主要是为了方便两个重要的操作。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+初始时，$0\sim9$ 各自成一个集合。查找 1–2 时，合并 $\{1\}$ 和 $\{2\}$；查找 3–4 时，合并 $\{3\}$ 和 $\{4\}$；%

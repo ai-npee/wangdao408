@@ -1,0 +1,9 @@
+\bookgrid{\orgmaptarget{fig:datapath-comprehensive-add-q01}{\input{figures/single-bus-add-indirect-question}}}
+\bookquestion{设 CPU 内部结构如\bookxref{fig:datapath-comprehensive-control-q02}{下图}所示，此外还设有 B、C、D、E、H、L 六个寄存器（图中未画出），它们各自的输入端和输出端都与内部总线相通，并分别受控制信号控制（如 Bin 受寄存器 B 的输入控制；Bout 受寄存器 B 的输出控制），假设 ALU 的结果直接送入寄存器 Z。要求从取指令开始，写出完成下列指令的微操作序列及所需的控制信号。}\label{ex:datapath-comprehensive-q02}
+\begin{bookcode}
+ADD  B, C          (B) + (C)→B
+SUB  ACC, H        (ACC)-(H)→ACC
+\end{bookcode}
+\bookgrid{\orgmaptarget{fig:datapath-comprehensive-control-q02}{\input{figures/cpu-single-bus-control-question}}}
+\bookquestion{设有如\bookxref{fig:datapath-comprehensive-add-q03}{下图}所示的单总线结构，分析指令 ADD (R0), R1 ［即实现((R0))+(R1)$\to$(R0)］的指令流程和控制信号。}\label{ex:datapath-comprehensive-q03}
+

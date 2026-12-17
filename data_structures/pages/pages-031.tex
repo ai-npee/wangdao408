@@ -1,0 +1,40 @@
+% Source page: pages-031
+\booksubsection{单链表的定义}\label{subsec:singly-linked-list-definition}
+\booktrack{单链表的应用（2009、2012、2013、2015、2016、2019）}
+\begin{booktext}
+线性表的链式存储也称\bookkai{单链表}。它通过一组\textbf{任意的存储单元}（不要求地址连续）来存储线性表中的数据元素。为了建立数据元素之间的线性关系，每个链表结点除了存放元素自身的信息外，还需额外设置一个指向其后继结点的指针。单链表的结点结构如\bookfigref{fig:singly-linked-node} 所示，其中 \texttt{data} 为数据域，用于存放数据元素；\texttt{next} 为指针域，用于存放其后继结点的地址。
+\end{booktext}
+\bookfigure{figures/singly-linked-node}{单链表的结点结构}{fig:singly-linked-node}
+\begin{booktext}
+单链表结点类型的定义如下：
+\end{booktext}
+\begin{bookcode}
+typedef struct LNode{          //定义单链表结点类型
+    ElemType data;             //数据域
+    struct LNode *next;        //指针域
+}LNode, *LinkList;
+\end{bookcode}
+\begin{booktext}
+单链表避免了顺序表对连续内存空间的依赖，但每个结点需要额外存储一个指针，带来了一定的存储开销。同时，由于其元素离散地分布在内存中，单链表是一种非随机存取的存储结构，即无法直接定位到表中的某个特定结点，查找时要从表头开始依次遍历。
+
+通常使用\bookkai{头指针} \texttt{L}（或 \texttt{head} 等）来标识一个单链表，该指针指向链表的起始位置。\textbf{当头指针为 \texttt{NULL} 时，表示链表为空}。此外，为了简化操作，在单链表的第一个数据结点之前常附加一个特殊的结点，称为\bookkai{头结点}。头结点的数据域一般不存放有效数据（但可用于记录表长等信息）。在\textbf{带头结点的单链表}中，头指针 \texttt{L} 指向头结点，而头结点的 \texttt{next} 指向第一个数据结点，如\booksubfigref{fig:singly-linked-headers}{1}所示。在\textbf{不带头结点的单链表}中，头指针 \texttt{L} 直接指向第一个数据结点，如\booksubfigref{fig:singly-linked-headers}{2}所示。无论哪种形式，表尾结点的指针域为 \texttt{NULL}（图中用“\texttt{\char94}”表示）。
+\end{booktext}
+\bookfigure{figures/singly-linked-headers}{带头结点和不带头结点的单链表}{fig:singly-linked-headers}
+\begin{booktext}
+\textbf{头指针与头结点的关系}：头指针始终指向链表的第一个结点（无论带不带头结点），而头结点仅存在于带头结点的链表中，它是链表的第一个结点，其数据域通常不存储实际数据。
+
+引入头结点后，可带来以下两个主要优点：
+\begin{bookcircledsteps}
+\item \textbf{操作统一性}：第一个数据结点的位置存储在头结点的指针域中，因此在链表首部进行插入、删除等操作时，与其他位置的操作逻辑一致，无须特殊处理。
+\item \textbf{空表与非空表处理统一}：无论链表是否为空，头指针始终是一个非空指针（指向头结点），而空表仅表现为头结点的 \texttt{next} 为 \texttt{NULL}，从而避免了对空表的单独判断。
+\end{bookcircledsteps}
+\end{booktext}
+\booksubsection{单链表上基本操作的实现}\label{subsec:singly-linked-list-operations}
+\begin{booktext}
+带头结点单链表在操作实现上更为简便。如无特殊说明，本节算法均默认链表带头结点。
+\end{booktext}
+\bookpoint{单链表的初始化}
+\begin{booktext}
+带头结点与不带头结点的单链表在初始化时有所不同。带头结点的单链表初始化时，需创建一个头结点，并令头指针 \texttt{L} 指向该头结点，其 \texttt{next} 指针初始化为 \texttt{NULL}。
+\end{booktext}
+\bookcodefile[commandchars=¤«»]{listings/list-init-dummy.c}

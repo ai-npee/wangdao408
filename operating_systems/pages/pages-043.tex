@@ -1,0 +1,44 @@
+% Source page: pages-043
+\item \bookkai{插入就绪队列}：若系统允许新进程参与调度，则将其 PCB 插入就绪队列，等待调度。
+\end{booksteps}
+\bookpoint{进程的终止}\label{point:os-process-termination}
+\begin{booktext}
+引起进程终止的事件主要包括：\oscircledreset\osinlineitem{} \bookbold{正常结束}，表示进程完成其预定任务后主动退出。\osinlineitem{} \bookbold{异常结束}，表示进程在运行过程中发生严重错误，导致无法继续执行。常见原因包括：存储区越界、非法指令、特权指令违规、算术运算错误、I/O 故障、运行超时等。\osinlineitem{} \bookbold{外界干预}，由外部实体请求终止进程，如操作员强制终止、操作系统因资源不足或安全策略终止进程、父进程通过系统调用请求终止其子进程。操作系统通过\bookkai{终止原语}完成进程的撤销，具体步骤如下。
+\end{booktext}
+\booktrack{终止进程时的操作（2024）}
+\begin{booksteps}
+\item 根据被终止进程的标识符，检索其 PCB，并读取当前状态。
+\item 若该进程正处于运行态，立即剥夺其 CPU，并触发调度程序选择下一个就绪进程。
+\item 释放该进程占用的所有系统资源，统一归还给操作系统。
+\item 若系统支持级联终止，则递归终止其所有子孙进程；否则，子孙进程继续运行。
+\item 将该进程的 PCB 从所在队列（或链表）中移除，完成清理。
+\end{booksteps}
+\begin{booktext}
+在某些系统中，当一个进程终止时，其所有子孙进程也必须随之终止，这种机制称为\bookkai{级联终止}。然而，并非所有操作系统都采用这一策略。以 Linux 为例，当父进程终止时，其子进程并不会被自动终止，而是由 init 进程（PID $=1$）收养，并继续正常运行。
+\end{booktext}
+\bookpoint{进程的阻塞和唤醒}\label{point:os-process-block-wakeup}
+\booktrack{进程阻塞的事件与分析（2018、2022、2023）}
+\begin{booktext}
+当一个正在运行的进程因等待某个外部事件而暂时无法继续执行时，会主动调用\bookkai{阻塞原语}（Block），使自己从运行态转换为阻塞态。常见的等待事件包括：请求系统资源暂时不可用、等待 I/O 操作完成、等待接收数据、等待信号量等。需要强调的是，\bookbold{阻塞是进程的主动行为}，因此只有处于运行态的进程才能执行阻塞操作。阻塞原语的执行过程如下。
+\end{booktext}
+\begin{booksteps}
+\item 保存当前进程的 CPU 现场（如程序计数器、状态寄存器等）到其 PCB 中。
+\item 将其 PCB 中的状态字段修改为阻塞态，并将该 PCB 插入所等待事件的等待队列中。
+\item 调用调度程序，从就绪队列中选择另一个进程投入运行，以释放 CPU 资源。
+\end{booksteps}
+\booktrack{进程唤醒的事件与分析（2014、2019）}
+\begin{booktext}
+当被阻塞进程所等待的事件发生时（如 I/O 操作完成、所需数据到达），由内核的中断处理程序或合作进程调用\bookkai{唤醒}（Wakeup）\bookkai{原语}，将该进程重新激活。唤醒原语的执行过程如下。
+\end{booktext}
+\begin{booksteps}
+\item 在指定事件的等待队列中找到目标进程的 PCB。
+\item 将其从等待队列中移出，并将状态置为就绪态。
+\item 将该 PCB 插入就绪队列，等待调度程序在适当时机选中并恢复其执行。
+\end{booksteps}
+\begin{booktext}
+需要注意的是，Block 与 Wakeup 是一对作用相反的原语，\bookbold{必须成对使用}。若某进程调用了 Block 进入阻塞态，但系统中没有任何机制调用对应的 Wakeup，则该进程将\bookbold{永久停留在阻塞态}，无法再被调度执行。因此，在设计并发程序时，必须确保每个阻塞操作都有相应的唤醒路径。
+\end{booktext}
+\booksubsection{进程的通信}\label{subsec:os-process-communication}
+\begin{booktext}
+进程通信（IPC）是指进程之间的信息交换。根据通信效率和数据量的不同，可分为\bookbold{低级通信}和\bookbold{高级通信}两类：\bookkai{低级通信}主要用于传递控制信息（如同步、互斥），典型代表是 PV 操作（见 \bookxref{sec:os-synchronization}{2.3 节}）；\bookkai{高级通信}用于高效传输大量数据，主要包括共享存储、消息传递和管道通信、信号等方式。
+\end{booktext}

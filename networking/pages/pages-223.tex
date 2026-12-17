@@ -1,0 +1,40 @@
+% Source page: pages-223
+\NetProofPage
+\vspace*{12bp}
+\booksection{本章小结及疑难点}\label{sec:network-layer-summary}
+\NetSummaryPoint{“尽最大努力交付”有哪些含义？}
+\begin{booksteps}
+\item 不保证 IP 数据报无差错地到达目的主机；
+\item 不保证在规定时间内交付；
+\item 不保证按发送顺序交付；
+\item 不保证不重复交付；
+\item 不主动丢弃数据报。仅在以下情况丢弃：首部检验和出错，或因缓存满而无法处理。
+\end{booksteps}
+\begin{booktext}
+IP 首部包含“首部检验和”字段。\bookbold{凡交付给目的主机的 IP 数据报，其首部均未检出差错}（有错即被丢弃）。因此，IP 层可确保首部完整性，但不保证数据部分正确性或传输可靠性。目前互联网绝大多数流量基于此模型。若应用需要可靠传输，则由高层协议（如 TCP）实现。
+\end{booktext}
+\NetSummaryOpen\bookkai{假定在一个局域网中，计算机 A 广播 ARP 请求以获取计算机 B 的硬件地址，此时由谁发送 ARP 响应？返回的是谁的硬件地址？}\par\nobreak
+\begin{itemize}[nosep,label=\protect\NetBullet,leftmargin=36bp,labelwidth=15.4bp,labelsep=0pt,align=left]
+\item 若 A 与 B 在同一局域网：计算机 B 收到 ARP 请求后，直接向 A 单播 ARP 响应，返回 B 自身的硬件地址。
+\item 若 B 不在 A 所在局域网：A 的 ARP 请求无法到达 B。此时，连接该局域网的路由器（A 的默认网关）会代理响应，向 A 返回路由器在该局域网接口的硬件地址。
+\end{itemize}
+\NetSummaryOpen\bookkai{数据报首部只有源和目的 IP 地址，未指明下一跳路由器，如何确定转发路径？}\par\nobreak
+\begin{booktext}
+路由器收到数据报后，\bookbold{根据路由表查出下一跳的 IP 地址}，但不会\bookbold{修改 IP 数据报内容}。该 IP 地址随后交由数据链路层处理：通过 ARP 将下一跳 IP 地址解析为对应的 MAC 地址，并填入 MAC 帧首部，从而在物理网络中正确送达下一跳。此过程对每个数据报重复执行。
+
+那么，能否在路由表中直接使用硬件地址以避免 ARP 查询？
+
+答案是\bookbold{不能}。IP 地址的抽象性屏蔽了底层网络差异，是互联网可扩展性的基础。若路由表直接使用平面化的硬件地址，将导致表项数量剧增、管理复杂，反而得不偿失。
+\end{booktext}
+\NetSummaryPoint{“路由器实现了物理层、数据链路层、网络层”的含义是什么？}
+\begin{booktext}
+这句话是指：路由器具备处理物理层、数据链路层和网络层协议的能力。具体而言：
+\end{booktext}
+\begin{itemize}[nosep,label=\protect\NetBullet,leftmargin=36bp,labelwidth=15.4bp,labelsep=0pt,align=left]
+\item 在\bookbold{物理层}，路由器能接收和发送比特流；
+\item 在\bookbold{数据链路层}，它能识别帧结构、解析 MAC 地址，并完成帧的解封装与重新封装；
+\item 在\bookbold{网络层}，它能读取 IP 数据报首部，根据目的 IP 地址查询路由表，做出转发决策。
+\end{itemize}
+\begin{booktext}
+因此，当路由器转发数据时，会\bookbold{先解封装输入帧，提取出 IP 数据报，再根据下一跳接口重新封装成适合输出链路的新帧}。正是这种能力，使路由器可以互连底层技术不同的网络（例如以太网与 PPP 链路）。这与仅工作在物理层的中继器或仅在数据链路层的交换机有本质区别。
+\end{booktext}

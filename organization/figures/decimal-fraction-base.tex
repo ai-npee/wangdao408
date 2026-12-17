@@ -1,0 +1,13 @@
+% Long-multiplication diagram in example 2.2.
+\begin{tikzpicture}[x=1bp,y=-1bp,font=\wdsize{8}{9},inner sep=0pt]
+\node at(27,0){乘基};\node at(67,0){取整};
+\foreach \y/\v/\result/\bit in {9/0.6875/1.3750/1,33/0.3750/0.7500/0,57/0.7500/1.5000/1,81/0.5000/1.0000/1}{
+ \node[anchor=east] at(40,\y){\v};
+ \node at(9,\y+7){$\times$};\node[anchor=east] at(40,\y+7){2};
+ \draw(1,\y+11)--(44,\y+11);
+ \node[anchor=east] at(40,\y+16){\result};
+ \node at(67,\y+16){\bit};
+}
+\node at (24,104){$\cdots\cdots$};
+\node[anchor=west] at(89,25){最高位}; \node[anchor=west] at(89,97){最低位};
+\end{tikzpicture}%

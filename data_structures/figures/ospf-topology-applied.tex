@@ -1,0 +1,37 @@
+% Source page: pages-244; all routers, network cloud silhouettes, costs and interface labels are vector.
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,font=\wdsize{7.4}{9},every node/.style={inner sep=.8bp}]
+\usetikzlibrary{shapes.symbols}
+\tikzset{net/.style={cloud,cloud puffs=12,cloud puff arc=115,aspect=2.9,inner sep=0bp,minimum width=69bp,minimum height=27bp}}
+\foreach \id/\x/\y/\ip in {n1/0/65/{192.1.1.0/24},n2/272/65/{192.1.6.0/24},n3/0/-8/{192.1.5.0/24},n4/272/-8/{192.1.7.0/24}}{
+  \node[net,fill=black!52] at(\x+2,\y-2){}; \node[net,fill=black!27](\id)at(\x,\y){\ip};}
+\foreach \id/\x/\y in {1/83/65,2/198/65,3/83/-8,4/198/-8}{
+ \begin{scope}[shift={(\x,\y)}]
+ \node[minimum width=20bp,minimum height=19bp,inner sep=0bp](r\id)at(0,0){};
+ \filldraw[fill=black!18,draw=black!62,line width=.45bp](-10,-5)--(-10,4)arc(180:360:10 and 4)--(10,-5)arc(0:-180:10 and 4)--cycle;
+ \filldraw[fill=black!25,draw=black!62,line width=.45bp](0,4)ellipse(10 and 4);
+ \draw[-{Stealth[length=2.7bp]},black!62](0,4)--(6,6);
+ \draw[-{Stealth[length=2.7bp]},black!62](0,4)--(-6,2);
+ \draw[-{Stealth[length=2.7bp]},black!62](0,4)--(-5,6);
+ \draw[-{Stealth[length=2.7bp]},black!62](0,4)--(5,2);
+ \node at(0,-5){R\id};
+ \end{scope}}
+\draw(n1.east)--node[below]{1}(r1.west);
+\draw(r1.east)--node[below]{3}(r2.west);
+\draw(r2.east)--node[above]{1}(n2.west);
+\draw(n3.east)--node[below]{1}(r3.west);
+\draw(r3.east)--node[above]{6}(r4.west);
+\draw(r4.east)--node[below]{1}(n4.west);
+\draw(r1.south)--node[left]{2}(r3.north);
+\draw(r2.south)--node[left]{4}(r4.north);
+\node[anchor=south east]at(73,73){E0};
+\node[anchor=south west]at(93,76){L0};
+\node[anchor=south west]at(93,66){10.1.1.1};
+\node[anchor=east]at(187,70){10.1.1.2};
+\node[anchor=north west]at(84,53){L1};
+\node[anchor=north west]at(84,43){10.1.1.9};
+\node[anchor=north west]at(199,54){10.1.1.13};
+\node[anchor=south west]at(84,2){10.1.1.10};
+\node[anchor=south west]at(199,2){10.1.1.14};
+\node[anchor=north west]at(94,-8){10.1.1.5};
+\node[anchor=north east]at(187,-8){10.1.1.6};
+\end{tikzpicture}

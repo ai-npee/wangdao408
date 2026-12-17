@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.58bp,>=Stealth,t/.style={font=\fontsize{7.4bp}{8.5bp}\selectfont,inner sep=0bp}]
+\draw[->](0,89.7)--(270.5,89.7); \draw[->](0,89.7)--(0,2.7);
+\node[t,anchor=east]at(-2,3){进程}; \node[t,anchor=east]at(-3.1,35.5){缓冲区-用户区}; \node[t,anchor=east]at(-3.1,56){磁盘-缓冲区}; \node[t,anchor=east]at(-3.1,75){CPU}; \node[t,anchor=east]at(-3,96.4){0}; \node[t]at(264.5,96.4){\(t/\mu\mathrm s\)};
+\draw(0,35.5)--(207.2,35.5);
+\foreach \x/\xa/\xb/\i in {44.2/60.8/82.5/1,95.3/111.5/134/2,152.5/168.8/191/3,207.2/223.7/245.8/4}{
+ \draw(\x,56)--(\xa,56) (\xa,73.4)--(\xb,73.4);
+ \draw[dashed](\x,35.5)--(\x,89.7) (\xa,56)--(\xa,89.7) (\xb,73.4)--(\xb,89.7);
+ \node[t]at({\x-18},30.3){\(T_\i\)}; \node[t]at({(\x+\xa)/2},50.3){\(M_\i\)}; \node[t]at({(\xa+\xb)/2},68){\(C_\i\)};
+}
+\foreach \x/\n in {44.2/80,60.8/100,81/150,95.3/160,111.5/180,133.8/230,152.5/240,169.4/260,191/310,207.2/320,223.7/340,245.8/390}{\node[t]at(\x,96.4){\n};}
+\end{tikzpicture}

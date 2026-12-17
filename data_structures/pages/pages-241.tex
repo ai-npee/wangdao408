@@ -1,0 +1,42 @@
+% Source page: pages-241; choice questions 33–40 with vector graphs.
+\begin{dssidetext}[339bp]
+\DSLongQuestion{\bookhei{【2015 统考真题】}求\bookxref{fig:mst-2015-question}{右图}所示带权图的最小（代价）生成树时，可能是 Kruskal 算法第 2 次选中但不是 Prim 算法（从 $V_4$ 开始）第 2 次选中的边是（\quad）。}
+\setcounter{wdoption}{0}
+\wdrow{\wdoptionbox{169bp}{$(V_1,V_3)$}\wdoptionbox{121bp}{$(V_1,V_4)$}}
+\wdrow{\wdoptionbox{169bp}{$(V_2,V_3)$}\wdoptionbox{121bp}{$(V_3,V_4)$}}
+\end{dssidetext}%
+\DSSideUnnumbered{78bp}{fig:mst-2015-question}{\input{figures/mst-2015-question}}
+\DSLongQuestion{\bookhei{【2011 统考真题】}下列关于图的叙述中，正确的是（\quad）。}
+\begin{dsromansteps}
+\item 回路是简单路径
+\item 存储稀疏图，用邻接矩阵比邻接表更省空间
+\item 若有向图中存在拓扑序列，则该图不存在回路
+\end{dsromansteps}
+\DSGraphChoices[four]{仅 II}{仅 I、II}{仅 III}{仅 I、III}
+\DSLongQuestion{\bookhei{【2016 统考真题】}使用 Dijkstra 算法求\bookxref{fig:dijkstra-2016-question}{下图}中从顶点 1 到其他各顶点的最短路径，依次得到的各最短路径的目标顶点是（\quad）。}
+\begin{bookmap}
+\booktargettop{fig:dijkstra-2016-question}{\input{figures/dijkstra-2016-question}}
+\end{bookmap}
+\DSGraphChoices[four]{$5,2,3,4,6$}{$5,2,3,6,4$}{$5,2,4,3,6$}{$5,2,6,3,4$}
+\DSLongQuestion{\bookhei{【2016 统考真题】}若对 $n$ 个顶点、$e$ 条弧的有向图采用邻接表存储，则拓扑排序算法的时间复杂度为（\quad）。}
+\DSGraphChoices[four]{$O(n)$}{$O(n+e)$}{$O(n^2)$}{$O(ne)$}
+\begin{dssidetext}[272bp]
+\DSLongQuestion{\bookhei{【2018 统考真题】}下列选项中，不是\bookxref{fig:topological-order-2018-question}{右侧}有向图的拓扑序列的是（\quad）。}
+\DSWrapChoices{$1,5,2,3,6,4$}{$5,1,2,6,3,4$}{$5,1,2,3,6,4$}{$5,2,1,6,3,4$}
+\end{dssidetext}%
+\DSSideUnnumbered{143bp}{fig:topological-order-2018-question}{\input{figures/topological-order-2018-question}}
+\DSLongQuestion{\bookhei{【2019 统考真题】}\bookxref{fig:critical-timing-2019-question}{下图}所示的 AOE 网表示一项包含 8 个活动的工程。活动 $d$ 的最早开始时间和最迟开始时间分别是（\quad）。}
+\begin{bookmap}
+\booktargettop{fig:critical-timing-2019-question}{\input{figures/critical-timing-2019-question}}
+\end{bookmap}
+\DSGraphChoices[four]{3 和 7}{12 和 12}{12 和 14}{15 和 15}
+\DSLongQuestion{\bookhei{【2019 统考真题】}用有向无环图描述表达式 $(x+y)((x+y)/x)$，需要的顶点个数至少是（\quad）。}
+\DSGraphChoices[four]{5}{6}{8}{9}
+\begin{dssidetext}[306bp]
+\DSLongQuestion{\bookhei{【2020 统考真题】}已知无向图 $G$ 如\bookxref{fig:kruskal-2020-question}{右图}所示，使用 Kruskal 算法求图 $G$ 的最小生成树，加到最小生成树中的边依次是（\quad）。}
+\setcounter{wdoption}{0}
+\DSWrapChoice{$(b,f),(b,d),(a,e),(c,e),(b,e)$}
+\DSWrapChoice{$(b,f),(b,d),(b,e),(a,e),(c,e)$}
+\DSWrapChoice{$(a,e),(b,e),(c,e),(b,d),(b,f)$}
+\end{dssidetext}%
+\DSSideUnnumbered{110bp}{fig:kruskal-2020-question}{\input{figures/kruskal-2020-question}}

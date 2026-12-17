@@ -1,0 +1,22 @@
+\input{figures/radix-linked-queue-tools}
+\begin{tikzpicture}[dsradix,x=25.8bp]
+\begin{scope}[xshift=32bp]\DSRadixChain{0}{110,119,007,911,114,120,122}\end{scope}
+\def\elabels#1{\foreach \i in {0,...,9}{\node at(\i,#1){\texttt{e[\i]}};}}
+\elabels{-16}
+\node[anchor=east]at(-.77,-35){分配：};
+\begin{scope}[yshift=-16bp]
+ \DSRadixQueue{0}{110,120}\DSRadixQueue{1}{911}\DSRadixQueue{2}{122}
+ \DSRadixQueue{4}{114}\DSRadixQueue{7}{007}\DSRadixQueue{9}{119}
+ \foreach \i in {3,5,6,8}{\draw[->](\i,-5)--(\i,-15);}
+\end{scope}
+\node[anchor=east]at(-.77,-67){收集：};
+\begin{scope}[xshift=32bp]\DSRadixChain{-67}{110,120,911,122,114,007,119}\end{scope}
+\elabels{-91}
+\node[anchor=east]at(-.77,-134){分配：};
+\begin{scope}[yshift=-91bp]
+ \DSRadixQueue{0}{007}\DSRadixQueue{1}{110,911,114,119}\DSRadixQueue{2}{120,122}
+ \foreach \i in {3,4,5,6,7,8,9}{\draw[->](\i,-5)--(\i,-15);}
+\end{scope}
+\node[anchor=east]at(-.77,-186){收集：};
+\begin{scope}[xshift=32bp]\DSRadixChain{-186}{007,110,911,114,119,120,122}\end{scope}
+\end{tikzpicture}

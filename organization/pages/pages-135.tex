@@ -1,0 +1,29 @@
+\bookpoint{不同之处}
+\begin{booksteps}
+\item Cache 主要解决 CPU 与主存之间的速度差异，而虚拟存储器为了解决主存容量。
+\item Cache 完全由硬件实现，对所有程序员透明；虚拟存储器由操作系统和硬件共同实现，对应用程序员透明，但其管理机制对操作系统开发者不透明。
+\end{booksteps}
+\booktrack{Cache 缺失和缺页的处理开销对比（2016）}
+\begin{booksteps}
+\setcounter{enumi}{2}
+\item 不命中时的性能影响不同：Cache 不命中需访问主存，延迟增加数十倍；而虚拟存储系统缺页需访问磁盘，延迟增加可达十万倍，对系统性能影响更为严重。
+\item CPU 可直接访问 Cache 和主存，Cache 不命中时，硬件自动从主存取数据并装入 Cache。辅存与 CPU 无直接通路，缺页时必须先将数据从辅存调入主存，之后 CPU 才能访问。
+\end{booksteps}
+\booksubsection{本节习题精选}
+\bookgroup{单项选择题}
+\bookquestion{为使虚拟存储系统有效地发挥其预期的作用，所运行程序应具有的特性是（\quad）。}\label{ex:virtual-memory-q01}
+\bookchoices[mode=two]{不应含有过多的 I/O 操作}{大小不应小于实际的内存容量}{应具有较好的局部性}{顺序执行的指令不应过多}
+\bookquestion{虚拟存储管理系统的基础是程序访问的局部性原理，此理论的基本含义是（\quad）。}\label{ex:virtual-memory-q02}
+\bookchoices[mode=vertical]{在程序的执行过程中，程序对主存的访问是不均匀的}{空间局部性}{时间局部性}{代码的顺序执行}
+\bookquestion{虚拟存储器的常用管理方式有段式、页式、段页式，对于它们在与主存交换信息时的单位，以下表述正确的是（\quad）。}\label{ex:virtual-memory-q03}
+\bookchoices[mode=two]{段式采用“页”}{页式采用“块”}{段页式采用“段”和“页”}{页式和段页式均仅采用“页”}
+\bookquestion{下列关于虚拟存储器的叙述中，正确的是（\quad）。}\label{ex:virtual-memory-q04}
+\bookchoices[mode=vertical]{对应用程序员透明，对系统程序员不透明}{对应用程序员不透明，对系统程序员透明}{对应用程序员、系统程序员都不透明}{对应用程序员、系统程序员都透明}
+\bookquestion{在虚拟存储器中，当程序正在执行时，由（\quad）完成地址映射。}\label{ex:virtual-memory-q05}
+\bookchoices[mode=four]{程序员}{编译器}{装入程序}{操作系统}
+\bookquestion{采用虚拟存储器的主要目的是（\quad）。}\label{ex:virtual-memory-q06}
+\bookchoices[mode=two]{提高主存储器的存取速度}{扩大主存储器的存储空间}{提高外存储器的存取速度}{扩大外存储器的存储空间}
+\bookquestion{下列有关虚拟存储管理机制中地址转换的叙述，错误的是（\quad）。}\label{ex:virtual-memory-q07}
+\bookchoices[mode=vertical]{地址转换是指把逻辑地址转换为物理地址}{通常逻辑地址的位数比物理地址的位数少}{地址转换过程中会发现是否“缺页”}{内存管理单元（MMU）在地址转换过程中要访问页表项}
+\bookquestion{下列有关虚拟存储管理机制的页表的叙述，错误的是（\quad）。}\label{ex:virtual-memory-q08}
+

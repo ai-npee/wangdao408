@@ -1,0 +1,71 @@
+% Source pages: pages-146 to pages-147 (one continued code listing).
+\begin{bookcode}
+//信号量
+semaphore bowl;                 //用于协调哲学家对碗的使用
+semaphore chopsticks[n];        //用于协调哲学家对筷子的使用
+for(int i=0;i<n;i++)
+    chopsticks[i]=1;            //设置两名哲学家之间筷子的数量
+bowl=min(n-1,m);                //bowl≤n-1，确保不死锁
+
+coBegin
+while(TRUE){                    //哲学家 i 的程序
+    思考;
+    P(bowl);                    //取碗
+    P(chopsticks[i]);           //取左边筷子
+    P(chopsticks[(i+1)%n]);     //取右边筷子
+    就餐;
+    V(chopsticks[i]);
+    V(chopsticks[(i+1)%n]);
+    V(bowl);
+}
+coEnd
+\end{bookcode}
+\oskeepanswer{【解答】}
+\begin{booktext}
+本题是一个典型的利用信号量实现前驱关系的同步问题。首先画出各个操作之间的\bookxref{fig:os-sync-solution-actions}{执行顺序图}，可以看出，A、B、D 的执行不需要任何前提条件。执行完 A 和 B 之后才能执行 C，存在两对同步关系：\(\mathrm{A\to C}\) 和 \(\mathrm{B\to C}\)，设置两个同步变量 \(\text{SAC}=0\) 和 \(\text{SBC}=0\)，完成 A 和 B 之后分别执行 V(SAC)和 V(SBC)，表示 A 或 B 已完成；执行 C 之前需要执行 P(SAC)和 P(SBC)，检查 A 和 B 是否完成。
+\end{booktext}
+\begin{ospairexercise}{108bp}{figures/os-sync-solution-actions}{fig:os-sync-solution-actions}
+执行完 C 和 D 之后才能执行 E，也存在两对同步关系：\(\mathrm{C\to E}\) 和 \(\mathrm{D\to E}\)，因此再设置两个同步变量 \(\text{SCE}=0\) 和 \(\text{SDE}=0\)，完成 C 和 D 之后分别执行 V(SCE)和 V(SDE)，表示 C 或 D 已完成；执行 E 之前需要执行 P(SCE)和 P(SDE)，检查 C 和 D 是否完成。
+\end{ospairexercise}
+\begin{bookcode}
+semaphore SAC = 0;        //控制 A 和 C 的执行顺序
+semaphore SBC = 0;        //控制 B 和 C 的执行顺序
+semaphore SCE = 0;        //控制 C 和 E 的执行顺序
+semaphore SDE = 0;        //控制 D 和 E 的执行顺序
+\end{bookcode}
+\begin{booktext}
+5 个操作可描述为如下。
+\end{booktext}
+\begin{bookcode}
+coBegin
+A(){
+    完成动作 A;
+    V(SAC);             //实现 A、C 之间的同步关系
+}
+B(){
+    完成动作 B;
+    V(SBC);             //实现 B、C 之间的同步关系
+}
+C(){
+    //C 必须在 A、B 都完成后才能完成
+    P(SAC);
+    P(SBC);
+    完成动作 C;
+    V(SCE);             //实现 C、E 之间的同步关系
+}
+D(){
+    完成动作 D;
+    V(SDE);             //实现 D、E 之间的同步关系
+}
+E(){
+    //E 必须在完成 C、D 之后执行
+    P(SCE);
+    P(SDE)
+    完成动作 E;
+}
+coEnd
+\end{bookcode}
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item 信号量 S 是能被多个进程共享的变量，多个进程都可通过 wait()和 signal()对 S 进行读、写操作。所以，wait()和 signal()操作中对 S 的访问必须是互斥的。
+\item 方法 1 错误。在 wait()中，当 \(S\leq0\) 时，关中断后，其他进程无法修改 S 的值，while 语句陷入死循环。方法 2 正确。方法 2 在循环体中有一个开中断操作，这样就可以使其他进程修改 S 的值，从而避免 while 语句陷入死循环。

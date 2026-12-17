@@ -1,0 +1,49 @@
+% Source page: pages-142
+\NetProofPage
+\NetParenPoint{默认网关}
+\booktrack{默认网关与子网掩码的配置（2015、2016、2019、2022）}
+\begin{booktext}
+默认网关是指\bookbold{本子网所连路由器接口}的 IP 地址，用于将数据转发至外部网络。主机发送数据时，会将目的 IP 地址与自身 IP 地址及子网掩码比较，以判断目的主机是否在同一子网。
+\end{booktext}
+\begin{itemize}[nosep,leftmargin=36bp,labelwidth=15.4bp,labelsep=0pt,align=left,label=\NetBullet]
+\item 若在同一子网内，则执行\bookkai{直接交付}：通过 ARP（见\bookxref{subsec:arp}{4.2.5 节}）获取\bookbold{目的主机}的 MAC 地址，并将数据报封装成数据链路层帧（如以太网帧），直接发送至该 MAC 地址。
+\item 若不在同一子网内，则执行\bookkai{间接交付}：将数据报发往\bookbold{默认网关}，并通过 ARP 获取其 MAC 地址，再将数据报封装成帧并发送至该 MAC 地址，由路由器在网络层进行转发。
+\end{itemize}
+\bookpoint{无分类编址 CIDR}
+\begin{booktext}
+\bookkai{无分类域间路由选择}（Classless Inter-Domain Routing，CIDR）是一种基于\bookbold{可变长子网掩码}的地址分配与路由聚合机制，旨在消除传统 A、B、C 类地址的限制，并提升 IP 地址空间的利用效率。其\NetWavy{核心思想}是：\bookbold{不再区分网络类别，而使用“网络前缀”来标识网络部分}。网络前缀的长度（掩码中连续 1 的数量）可根据实际需求灵活指定，不再局限于 8 位、16 位或 24 位。
+
+例如，若某单位需要约 2000 个 IP 地址，则为其分配一个包含 2048 个地址的连续块（如/21），而非浪费一个完整的 B 类网络（65534 个地址），进而大幅提高地址分配的灵活性和利用率。
+
+CIDR 采用如下结构表示 IP 地址：
+\end{booktext}
+{\centering IP 地址::=\{\textless 网络前缀\textgreater，\textless 主机号\textgreater\}。\par}
+\booktrack{CIDR 地址块的分析（2011、2015、2016、2019、2023）}
+\begin{booktext}
+CIDR 还使用\bookkai{斜线记法}（也称\bookkai{ CIDR 表示法}），格式为“IP 地址/前缀长度”，其中\bookbold{前缀长度}表示网络前缀所占的位数，它等效于子网掩码中连续 1 的数量。例如，128.14.32.5/20 表示其子网掩码由 20 个连续的 1 和 12 个连续的 0 组成（255.255.240.0）。将该 IP 地址与掩码进行逐位“与”运算，即可得到其\bookbold{网络前缀（子网地址）}，它等价于直接截取 IP 地址的前 20 位。
+\end{booktext}
+{\noindent\hspace*{61bp}\begin{tabular}{@{}l@{}}
+\makebox[65bp][l]{逐位“与”}\(\left\{\begin{array}{l}\text{IP 地址 }=\text{\underline{10000000.00001110.0010}0000.00000101}\\\text{掩码}\phantom{\text{地址 }}=\text{11111111.11111111.11110000.00000000}\end{array}\right.\)\\[1.3bp]
+\hspace*{18bp}网络前缀 \(=\) \underline{10000000.00001110.0010}0000.00000000（128.14.32.0）
+\end{tabular}\par}
+\begin{booktext}
+斜线记法不仅标识了具体的 IP 地址，还明确了其所属地址块的\bookbold{网络前缀长度}。在 CIDR 环境下，“/前缀长度”不可省略——若仅给出 IP 地址（如 128.14.32.5），则无法确定其网络地址。
+\end{booktext}
+\booktrack{地址块的范围分析（2023）}
+\begin{booktext}
+CIDR 将\bookbold{网络前缀相同}的连续 IP 地址组成一个 CIDR 地址块。只要知道该地址块中的任意一个地址及其前缀长度，即可确定其最小地址、最大地址和地址总数。
+
+以地址 128.14.32.5/20 为例，其所在地址块的地址范围为
+
+\noindent\hspace*{42bp}最小地址：\underline{10000000.00001110.0010}0000.00000000（128.14.32.0）
+
+\noindent\hspace*{42bp}最大地址：\underline{10000000.00001110.0010}1111.11111111（128.14.47.255）
+
+\noindent\hspace*{20.6bp}主机号全 0 或全 1 的地址一般不分配给主机使用，实际可用地址为两者之间的地址。
+
+需要强调的是，“CIDR 不使用子网”是指其\bookbold{不在全局地址结构中预设固定的子网字段}。但这并不妨碍获得 CIDR 地址块的单位在其内部继续划分子网。例如，某单位获得一个/20 的地址块后，可从主机号部分借用 3 位划分为 8 个子网，此时每个子网的网络前缀长度变为/23。
+\end{booktext}
+\booktrack{子网地址与子网广播地址的分析（2011、2012、2018、2019）}
+\begin{booktext}
+CIDR 地址块的地址总数一定是 2 的整数次幂。若主机号部分占 \(N\) 位，则该地址块包含 \(2^N\) 个地址，实际可分配给主机的地址数通常为 \(2^N-2\)（扣除网络地址和广播地址）。网络前缀越短，%
+\NetCidrTail

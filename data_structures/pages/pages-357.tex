@@ -1,0 +1,41 @@
+% Source page: pages-357; application questions finish; choice answers 01–07.
+\begin{dssubquestions}
+\item 该队列是应选择链式存储结构，还是选择顺序存储结构？
+\item 给出优先队列的数据结构的定义。
+\item 用伪代码给出入队操作和出队操作的基本过程（关键之处可用文字描述）。
+\end{dssubquestions}
+\DSLongQuestion{【2022 统考真题】现有 $n$（$n>100000$）个数保存在一维数组 M 中，需要查找 M 中最小的 10 个数。请回答下列问题。}
+\begin{dssubquestions}
+\item 设计一个完成上述查找任务的算法，要求平均情况下的比较次数尽可能少，简述其算法思想（不需要编程实现）。
+\item 说明你所设计的算法平均情况下的时间复杂度和空间复杂度。
+\end{dssubquestions}
+\booksubsection{答案与解析}\label{subsec:selection-sort-answers}
+\bookgroup{单项选择题}
+\bookanswer{A}
+\begin{booktext}
+该算法描述的是简单选择排序：每趟从待排序部分顺序扫描，选出最小关键字记录，与首元素交换，使有序区从前向后扩展。这一过程强调“选择最小”和“一次定位”。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+注意，读者应熟练掌握各种排序算法的思想、过程和特点。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+采用堆排序时，读入前 10 个元素，建立含 10 个元素的大根堆，而后依次扫描剩余元素，若大于堆顶，则舍弃，否则用该元素取代堆顶并重新调整堆，当元素全部扫描完毕，堆中保存的即是最小的 10 个元素。冒泡排序需要从后往前执行 10 趟冒泡才能得到 10 个最小的元素。两者的时间复杂度都和数据规模 $n$ 线性相关，但显然堆排序的常系数更小。而快速排序、归并排序的每一趟都不能保证得到当前序列的最小值，也无法达到线性时间复杂度。
+\end{booktext}
+\bookanswer{D}
+\begin{dssidetext}[320bp]
+可将每个选项中的序列表示成完全二叉树，再看父结点与子结点的关系是否全部满足堆的定义。例如，选项 A 中序列对应的完全二叉树如\bookxref{fig:non-heap-choice-a-tree}{右图}所示。显然，最小元素 19 在根结点，因此可能是小根堆，但 75 与 26 的关系却不满足小根堆的定义，所以选项 A 中的序列不是一个堆。其他选项采用类似的过程分析。
+\end{dssidetext}\DSSideUnnumbered{93bp}{fig:non-heap-choice-a-tree}{\input{figures/non-heap-choice-a-tree}}
+\bookanswer{B}
+\begin{booktext}
+在小根堆中，关键字最大的元素一定存储在该堆所对应的完全二叉树的叶结点中（位于最底层或次底层）。又因为二叉树中的最后一个非叶结点存储在 $\lfloor n/2\rfloor$ 中，所以关键字最大的元素的存储范围为 $\lfloor n/2\rfloor+1\sim n$。注意，读者可类比在大根堆中求关键字最小的元素的存储范围。
+\end{booktext}
+\bookanswer{C、C}
+\begin{booktext}
+在向有 $n$ 个元素的堆中插入一个新元素时，需要调用一个向上调整的算法，比较次数最多等于树的高度减 1，因为树的高度为 $\lfloor\log_2 n\rfloor+1$，所以堆的向上调整算法的比较次数最多等于 $\lfloor\log_2 n\rfloor$。此处需要注意，调整堆和建初始堆的时间复杂度是不一样的，读者可以仔细分析两个算法的具体执行过程。
+\end{booktext}
+\bookanswer{A、D}
+\begin{booktext}
+建堆过程中，向下调整的时间与树高 $h$ 有关，为 $O(h)$。每次向下调整时，大部分结点的高度都较小。因此，可以证明在元素个数为 $n$ 的序列上建堆，其时间复杂度为 $O(n)$。无论是在最好情况下还是在最坏情况下，堆排序的时间复杂度均为 $O(n\log_2 n)$。
+\end{booktext}

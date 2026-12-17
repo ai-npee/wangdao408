@@ -1,0 +1,33 @@
+% Printed body page 61.
+\booksubsection{本节习题精选}
+\bookgroup{单项选择题}
+\bookquestion{在 C 语言的不同类型的数据混合运算中，要先转换为同一类型后进行运算。设一表达式中包含有 int 型、long 型、char 型和 double 型的变量与数据，则表达式最后的运算结果是（\quad），这 4 种类型数据的转换规律是（\quad）。}\label{ex:float-q01}
+\bookchoices[mode=two]{long，int\orgarrow{}char\orgarrow{}double\orgarrow{}long}{long，char\orgarrow{}int\orgarrow{}long\orgarrow{}double}{double，char\orgarrow{}int\orgarrow{}long\orgarrow{}double}{double，char\orgarrow{}int\orgarrow{}double\orgarrow{}long}
+\bookquestion{长度相同但格式不同的两种浮点数，假设前者阶码长、尾数短，后者阶码短、尾数长，其他规定均相同，则它们可表示的数的范围和精度为（\quad）。}\label{ex:float-q02}
+\bookchoices[mode=two]{两者可表示的数的范围和精度相同}{前者可表示的数的范围大但精度低}{后者可表示的数的范围大且精度高}{前者可表示的数的范围大且精度高}
+\bookquestion{浮点数的 IEEE 754 标准对尾数编码采用的是（\quad）。}\label{ex:float-q03}
+\bookchoices[mode=four]{原码}{反码}{补码}{移码}
+\bookquestion{在 IEEE 754 标准规定的 64 位浮点数格式中，符号位为 1 位，阶码为 11 位，尾数为 52 位，则它所能表示的最小规格化负数为（\quad）。}\label{ex:float-q04}
+\bookchoices[mode=two]{$-(2-2^{52})\times2^{-1023}$}{$-(2-2^{-52})\times2^{+1023}$}{$-1\times2^{-1024}$}{$-(1-2^{-52})\times2^{+2047}$}
+\bookquestion{按照 IEEE 754 标准规定的 32 位单精度浮点数 41A4C000H 对应的十进制数是（\quad）。}\label{ex:float-q05}
+\bookchoices[mode=four]{4.59375}{$-20.59375$}{$-4.59375$}{20.59375}
+\bookquestion{在浮点数编码表示中，（\quad）在机器数中不出现，是隐含的。}\label{ex:float-q06}
+\bookchoices[mode=four]{阶码}{符号}{尾数}{基数}
+\bookquestion{若某单精度浮点数、某原码、某补码、某移码的 32 位机器数均为 0xF0000000，则这些数从大到小的顺序是（\quad）。}\label{ex:float-q07}
+\bookchoices[mode=four]{浮原补移}{浮移补原}{移原补浮}{移补原浮}
+\bookquestion{采用规格化的浮点数最主要是为了（\quad）。}\label{ex:float-q08}
+\bookchoices[mode=two]{增加数据的表示范围}{方便浮点运算}{防止运算时数据溢出}{增加数据的表示精度}
+\bookquestion{设 $x$ 是采用 IEEE 754 标准表示的 32 位单精度浮点数，下列说法中正确的是（\quad）。}\label{ex:float-q09}
+\begin{orgromanlist}
+\item 当 $|x|<1.0\times2^{-126}$ 时，$x$ 将被置为机器零
+\item 当 $|x|>1.0\times2^{127}$ 时，将发生溢出
+\item $x$ 所能表示的最小非规格化正数与最大非规格化负数的绝对值相等
+\item $x$ 可表示的最大正数与最小负数的绝对值相等
+\end{orgromanlist}
+\bookchoices[mode=four]{I, II, III, IV}{I, II}{II, III, IV}{III, IV}
+\bookquestion{在浮点运算中，下溢指的是（\quad）。}\label{ex:float-q10}
+\bookchoices[mode=vertical]{运算结果的绝对值小于机器所能表示的最小绝对值}{运算的结果小于机器所能表示的最小负数}{运算的结果小于机器所能表示的最小正数}{运算结果的最低有效位产生的错误}
+\bookquestion{判断浮点数运算是否溢出，取决于（\quad）。}\label{ex:float-q11}
+\bookchoices[mode=four]{尾数是否上溢}{尾数是否下溢}{阶码是否上溢}{阶码是否下溢}
+\bookquestion{假定采用 IEEE 754 标准中的单精度浮点数格式表示一个数为 45100000H，则该数的值是（\quad）。}\label{ex:float-q12}
+

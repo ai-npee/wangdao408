@@ -1,0 +1,17 @@
+\ProvidesPackage{net_roles}[2026/12/17 Semantic roles needed by the networking proof]
+\newcommand\NetTable[3]{\par\addvspace{4bp}\begingroup\centering
+\refstepcounter{table}\label{#2}{\bfseries\wdsize{8.8}{11}表\,\thetable\quad #1\par}
+\vspace{3bp}{\wdsize{7.7}{9.2}\renewcommand\arraystretch{1.14}#3\par}\endgroup\addvspace{4bp}}
+\renewcommand\thetable{\arabic{chapter}.\arabic{table}}
+\newcommand\NetNote[1]{\par\addvspace{3bp}\begingroup
+\noindent\makebox[0pt][l]{\hspace*{-\@totalleftmargin}\begin{tikzpicture}[baseline=(frame.south)]
+\node[draw=black!48,fill=white,text width=408bp,inner sep=5bp,align=justify](frame)
+{\wdsize{9}{13}\vbox{\vskip9bp\hsize408bp\parindent=19bp\indent\bookkai{#1}\par}};
+\begin{scope}[on background layer]\fill[black!32]([xshift=5bp,yshift=-5bp]frame.south west)rectangle([xshift=5bp,yshift=-5bp]frame.north east);\end{scope}
+\node[fill=black!60,text=white,anchor=north west,minimum width=42bp,inner ysep=1bp,inner xsep=2bp] at(frame.north west){\wdsize{9}{12}\heiti 注\quad 意};
+\end{tikzpicture}}\par\endgroup\addvspace{3bp}}
+\usetikzlibrary{backgrounds}
+\newcommand\NetCircled[1]{\tikz[baseline=(n.base)]\node[circle,draw=black!70,line width=.32bp,inner sep=.25bp,minimum size=8.3bp](n){\wdsize{7.3}{8}#1};}
+\newenvironment{NetCircledSteps}{\begin{enumerate}[nosep,leftmargin=36bp,labelwidth=15.4bp,labelsep=0pt,align=left,label=\protect\NetCircled{\arabic*}]}{\end{enumerate}}
+\renewcommand\thefootnote{\protect\NetCircled{\arabic{footnote}}}
+\endinput

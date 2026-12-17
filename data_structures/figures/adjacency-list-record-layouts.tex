@@ -1,0 +1,9 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp]
+\foreach \x/\l/\m/\p/\q/\r in {0/顶点域/边表头指针/data/firstarc/顶点表结点,129/邻接点域/指针域/adjvex/nextarc/边表结点}{
+ \begin{scope}[shift={(\x,0)}]
+ \draw(0,-8)rectangle(109,8)(54.5,-8)--(54.5,8);
+ \node at(27,-15){\l};\node at(81,-15){\m};
+ \node at(27,0){\texttt{\p}};\node at(81,0){\texttt{\q}};
+ \node at(54.5,17){\r};
+ \end{scope}}
+\end{tikzpicture}%

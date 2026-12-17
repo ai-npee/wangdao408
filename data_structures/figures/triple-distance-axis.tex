@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,
+    every node/.style={font=\fontsize{7.5bp}{9bp}\selectfont,inner sep=0pt}]
+  \draw[->,line width=.45bp] (-21,0)--(97,0);
+  \foreach \xx/\a in {0/a,38.5/b,77/c}{
+    \fill (\xx,0) circle[radius=1.55bp];
+    \node at (\xx,-11) {$\a$};
+  }
+  \draw[decorate,decoration={brace,amplitude=3.5bp}] (0,3)--(38.5,3);
+  \draw[decorate,decoration={brace,amplitude=3.5bp}] (38.5,3)--(77,3);
+  \draw[decorate,decoration={brace,amplitude=3.5bp,aspect=.25}] (77,-3)--(0,-3);
+  \node at (19.25,16) {$L_1$};
+  \node at (57.75,16) {$L_2$};
+  \node at (57.75,-14) {$L_3$};
+\end{tikzpicture}%

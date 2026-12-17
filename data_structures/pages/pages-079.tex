@@ -1,0 +1,46 @@
+% Source page: pages-079; opening code continuation owned by pages-078.
+\booksubsection{队列的链式存储结构}\label{subsec:queue-linked}
+\bookpoint{队列的链式存储}
+\booktrack{链式队列的应用场景（2019）}
+\begin{booktext}
+队列的链式表示称为链式队列，本质上是一个同时带有队首指针和队尾指针的单链表，如\bookfigref{fig:linked-queue-no-head} 所示。队首指针指向队头结点，队尾指针指向队尾结点，即单链表的最后一个结点。
+\end{booktext}
+\bookfigure{figures/linked-queue-no-head}{不带队头结点的链式队列}{fig:linked-queue-no-head}
+\begin{booktext}
+链式队列的类型可定义为
+\end{booktext}
+\begin{dsbalancedcode}
+typedef struct LinkNode{             //链式队列结点
+    ElemType data;
+    struct LinkNode *next;
+}LinkNode;
+typedef struct{                      //链式队列
+    LinkNode *front,*rear;           //队列的队头和队尾指针
+}LinkQueue;
+\end{dsbalancedcode}
+\begin{booktext}
+当不带头结点时，若 \texttt{Q.front==NULL} 且 \texttt{Q.rear==NULL}，则链式队列为空队列。
+\booktrack{链式队列判空的条件（2019）}
+\textbf{入队操作}：创建一个新结点，将其插入链表尾部，并令 \texttt{Q.rear} 指向该结点；若原队列为空，则同时令 \texttt{Q.front} 也指向该结点。
+
+\textbf{出队操作}：先判断队列是否为空；若非空，则取出队首元素，删除对应结点，并令 \texttt{Q.front} 指向下一个结点；若被删结点是最后一个元素，则将 \texttt{Q.front} 和 \texttt{Q.rear} 均置为 \texttt{NULL}。
+\end{booktext}
+\begin{dssidetext}[265bp]
+不难发现，不带头结点的链式队列在边界处理上较为烦琐。因此，通常将链式队列设计为带头结点的单链表，从而使插入与删除操作逻辑统一，如\bookfigref{fig:linked-queue-with-head} 所示。
+
+链式队列特别适用于元素数量频繁变化的场景，且不存在队满或溢出问题。此外，若程序中需使用多个队列（如同多个栈的情形），优先选用链式队列可避免存储分配不合理或溢出等问题。
+\end{dssidetext}%
+\DSSideFigure[147bp]{figures/linked-queue-with-head}{带队头结点的链式队列}{fig:linked-queue-with-head}
+\bookpoint{链式队列的基本操作}
+\booktrack{链式队列出队/入队操作的基本过程（2019）}
+\DSOpStart
+\DSOperation{初始化}
+\begin{dsbalancedcode}
+void InitQueue(LinkQueue &Q){   //初始化带头结点的链式队列
+    Q.front=Q.rear=(LinkNode*)malloc(sizeof(LinkNode));//建立头结点
+    Q.front->next=NULL;         //初始为空
+}
+\end{dsbalancedcode}
+\DSOperation{判队空}
+% One logical listing spans original printed pages 79–80.
+\bookcodefile{listings/linked-queue-empty.c}

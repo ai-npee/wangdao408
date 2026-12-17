@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,line join=round,every node/.style={font=\fontsize{7.6bp}{8.8bp}\selectfont,inner sep=1bp}]
+\draw[->,line width=.6bp](-5,42)--(264,42)node[right]{\(t\)};
+\draw[->,line width=.6bp](-5,0)--(264,0)node[right]{\(t\)};
+\node[anchor=east] at(-8,42){发送方};
+\node[anchor=east] at(-8,0){接收方};
+\foreach \x in {0,129}{
+  \draw[fill=black!68,line width=.55bp](\x,42)--(\x+14,42)--(\x+68,0)--(\x+54,0)--cycle;
+  \draw[fill=black!65,line width=.55bp](\x+68,0)--(\x+126,42)--(\x+130,42)--(\x+72,0)--cycle;
+  \draw[-{Triangle[length=5bp,width=3.5bp]},line width=.55bp](\x+24,14)--(\x+39,4.3);
+  \node[rotate=-36] at(\x+20,18.4){分组};
+  \draw[-{Triangle[length=5bp,width=3.5bp]},line width=.55bp](\x+108,20)--(\x+117,27);
+  \node[rotate=36] at(\x+101,15){ACK};
+}
+\draw[line width=.48bp](0,42)--(0,65) (14,42)--(14,55) (126,42)--(126,54) (130,42)--(130,65);
+\draw[<->,line width=.55bp](0,61)--(130,61)node[midway,fill=white]{\(T_{\mathrm D}+\mathrm{RTT}+T_{\mathrm A}\)};
+\draw[<->,line width=.55bp](14,49)--(126,49)node[midway,fill=white]{RTT};
+\draw[->,line width=.55bp](-14,49)--(0,49);
+\node at(7,49){\(T_{\mathrm D}\)};
+\end{tikzpicture}%

@@ -1,0 +1,33 @@
+% Source page: pages-237; critical-path conclusions, comparison and selected questions 1–7.
+键活动的执行速度\endgroup{}有可能缩短总工期。但\textbf{不能任意缩短关键活动的持续时间}，一旦过度缩短，原关键路径的长度可能小于其他路径，从而引发关键路径的转移。此时，即使继续压缩该活动，工程总工期已由新的最长路径决定，不再受其影响。
+\item 网中的\textbf{关键路径可能不止一条}。当存在多条关键路径时，仅提高其中某一条路径上的关键活动速度，并不能缩短整个工程的工期。\textbf{只有加快那些同时出现在所有关键路径上的关键活动}（公共关键活动），才能达到缩短工期的目的。
+\end{booksteps}
+各种图算法在采用邻接矩阵或邻接表存储时的时间复杂度如\bookxref{tab:graph-algorithm-complexities}{表 6.5} 所示。
+\end{booktext}
+\DSTrackedTable{采用不同存储结构时各种图算法的时间复杂度}{tab:graph-algorithm-complexities}{%
+\setlength\tabcolsep{5bp}\begin{tabular}{c|*{7}{c|}c}
+\noalign{\hrule height .8bp}
+ &\textbf{Dijkstra}&\textbf{Floyd}&\textbf{Prim}&\textbf{Kruskal}&\textbf{DFS}&\textbf{BFS}&拓扑排序&关键路径\\\hline
+邻接矩阵&$O(n^2)$&$O(n^3)$&$O(n^2)$&--&$O(n^2)$&$O(n^2)$&$O(n^2)$&$O(n^2)$\\\hline
+邻接表&--&--&--&$O(e\log_2 e)$&$O(n+e)$&$O(n+e)$&$O(n+e)$&$O(n+e)$\\
+\noalign{\hrule height .8bp}
+\end{tabular}}
+\booksubsection{本节试题精选}\label{subsec:graph-applications-selected-questions}
+\bookgroup{单项选择题}
+\DSLongQuestion{任何一个无向连通图的最小生成树（\quad）。}
+\DSGraphChoices{有一棵或多棵}{只有一棵}{一定有多棵}{可能不存在}
+\DSLongQuestion{用 Prim 算法和 Kruskal 算法构造图的最小生成树，所得到的最小生成树（\quad）。}
+\DSGraphChoices{相同}{不相同}{可能相同，可能不同}{无法比较}
+\DSLongQuestion{下列关于图的生成树和最小生成树的叙述中，正确的是（\quad）。}
+\begingroup\kaishu\DSWrapChoices{只要无向连通图中没有权值相同的边，则其最小生成树唯一}{只要无向图中有权值相同的边，则其最小生成树一定不唯一}{从 $n$ 个顶点的连通图中选取 $n-1$ 条权值最小的边，即可构成最小生成树}{设连通图 $G$ 含有 $n$ 个顶点，则含有 $n$ 个顶点、$n-1$ 条边的子图一定是 $G$ 的生成树}\endgroup{}
+\DSLongQuestion{设有 $n$ 个顶点的无向连通图的最小生成树不唯一，则下列说法中正确的是（\quad）。}
+\DSGraphChoices{图的边数一定大于 $n-1$}{图的权值最小的边一定有多条}{图的最小生成树的代价不一定相等}{图的各条边的权值不相等}
+\DSLongQuestion{用 Prim 算法求一个带权连通图的最小生成树，在算法执行的某个时刻，已选取的顶点集合 $U=\{1,2,3\}$，已选取的边集合 $\mathrm{TE}=\{(1,2),(2,3)\}$，要选取下一条权值最小的边，应当从（\quad）组中选取。}
+\DSGraphChoices{$\{(1,4),(3,4),(3,5),(2,5)\}$}{$\{(3,4),(3,5),(4,5),(1,4)\}$}{$\{(1,2),(2,3),(3,5)\}$}{$\{(4,5),(1,3),(3,5)\}$}
+\DSLongQuestion{用 Kruskal 算法求一个带权连通图的最小生成树，在算法执行的某个时刻，已选取的边集合 $\mathrm{TE}=\{(1,2),(2,3),(3,5)\}$，要选取下一条权值最小的边，不可能选取的边是（\quad）。}
+\DSGraphChoices[four]{$(3,6)$}{$(2,4)$}{$(1,3)$}{$(1,4)$}
+\DSLongQuestion{下列关于图的最短路径的相关叙述中，正确的是（\quad）。}
+\setcounter{wdoption}{0}
+\DSWrapChoice{\bookkai{最短路径一定是简单路径}}
+\DSWrapChoice{\bookkai{Dijkstra 算法不适合求有回路的带权图的最短路径}}
+\DSWrapChoice{\bookkai{Dijkstra 算法不适合求任意两个顶点的最短路径}}

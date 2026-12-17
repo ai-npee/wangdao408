@@ -1,0 +1,37 @@
+% Source page: pages-287; red-black insertion with crossed-page third case.
+\begin{booktext}
+可见，红黑树采用“\textbf{适度平衡}”策略——相比 AVL 树的“\textbf{高度平衡}”（左右子树高度差 $\le 1$），\textbf{允许左右子树高度相差最多达 2 倍}，显著降低了插入/删除时结构调整的频率。因此，对于动态查找表：若查找操作远多于插入/删除，采用 AVL 树更优（查找更快）；若插入/删除频繁，则采用红黑树更合适（调整开销小）。由于红黑树在实际应用中综合性能更优，它被广泛采用，例如 C++中的 \texttt{map} 和 \texttt{set}（Java 中的 \texttt{TreeMap} 和 \texttt{TreeSet}）均基于红黑树实现。
+\end{booktext}
+\bookpoint{红黑树的插入}
+\begin{booktext}
+红黑树的插入过程与普通二叉查找树基本类似。\textbf{不同之处在于}，插入新结点后可能破坏红黑性质，因此需要通过\textbf{重新着色或旋转操作}进行调整，以恢复红黑树的基本性质。
+
+\textbf{结论 3：新插入的结点初始应着为红色。}
+
+假设将其染为黑色，则该结点所在路径的黑结点数将比其他路径的多 1，几乎必然违反性质\bookxref{prop:red-black-black-height}{\bookcircled{5}}（所有路径的黑结点数相等），且调整代价较高。而若染为红色，则所有路径的黑结点数保持不变，仅当出现\textbf{父子均为红色}时才违反性质\bookxref{prop:red-black-red-adjacency}{\bookcircled{4}}，此时，局部调整即可高效恢复平衡。
+
+设新插入的结点为 $z$。插入与调整过程如下：
+\end{booktext}
+\begin{dsanswersteps}
+\DSAnswerStep{用二叉查找树规则插入 $z$，并将其染为红色。若 $z$ 的父结点为黑色，则红黑性质未被破坏，插入结束。}
+\DSAnswerStep{若 $z$ 为根结点，则将其染为黑色（满足性质\bookxref{prop:red-black-root}{\bookcircled{2}}），树的黑高加 1，插入结束。}
+\DSAnswerStep{若 $z$ 非根，且其父结点 $z.p$ 为红色，则违反性质\bookxref{prop:red-black-red-adjacency}{\bookcircled{4}}。由于原树合法，根据性质\bookxref{prop:red-black-root}{\bookcircled{2}}和\bookxref{prop:red-black-red-adjacency}{\bookcircled{4}}，$z$ 的爷结点 $z.p.p$ 必然存在且为黑色。此时，需要根据叔结点 $y$（$z.p$ 的兄弟）的颜色分三种情形处理（此处假设 $z.p$ 是 $z.p.p$ 的左孩子，右孩子情形对称，后面会说明）。}
+\end{dsanswersteps}
+\begin{booktext}
+\leavevmode\booktarget{step:red-black-insertion-case-one}{\wdsemikai 情形 \textbf{1}（\textbf{LR 型}，先左旋再右旋）：$z$ 的叔结点 $y$ 是黑色的，且 $z$ 是其父结点的右孩子。}
+
+即 $z$ 是其爷结点的左孩子的右孩子。先对 $z.p$ 执行左旋，使 $z$ 上升取代原父位置，转化为\bookxref{step:red-black-insertion-case-two}{情形 2}。此操作不改变任何路径的黑结点数（因 $z$ 与 $z.p$ 均为红色），故性质\bookxref{prop:red-black-black-height}{\bookcircled{5}}不受影响。
+
+\leavevmode\booktarget{step:red-black-insertion-case-two}{\wdsemikai 情形 \textbf{2}（\textbf{LL 型}，右单旋）：$z$ 的叔结点 $y$ 是黑色的，且 $z$ 是其父结点的左孩子。}
+
+即 $z$ 是其爷结点的左孩子的左孩子。对 $z.p.p$ 执行右旋，并将原父结点染黑、原爷结点染红。此操作保持所有路径的黑结点数不变，同时消除连续红结点，恢复全部红黑性质，插入结束。
+
+\bookfigref{fig:red-black-insertion-case-one-two} 展示了\bookxref{step:red-black-insertion-case-one}{情形 1}（LR 型）和\bookxref{step:red-black-insertion-case-two}{情形 2}（LL 型）的调整过程。子树 $T_1$、$T_2$、$T_3$ 和 $T_4$ 均以黑色结点为根，且黑高相同，确保旋转前后性质\bookxref{prop:red-black-black-height}{\bookcircled{5}}成立。
+\end{booktext}
+\bookfigure{figures/red-black-insertion-case-one-two}{情况 1 和情况 2 的调整方式}{fig:red-black-insertion-case-one-two}
+\begin{booktext}
+\textbf{对称情形：}若 $z.p$ 是 $z.p.p$ 的右孩子，则对应 RL 型（先右旋后左旋）和 RR 型（左单旋），处理方式完全对称，此处不再赘述。可见，红黑树的调整方法与 AVL 树有异曲同工之妙。
+
+\leavevmode\booktarget{step:red-black-insertion-case-three}{\wdsemikai 情形 \textbf{3}：$z$ 的叔结点 $y$ 是红色的。}
+
+无论 $z$ 是左孩子还是右孩子，均无影响。将 $z.p$ 和 $y$ 染为黑色，将 $z.p.p$ 染为红色，以在局部恢复性质\bookxref{prop:red-black-red-adjacency}{\bookcircled{4}}（无连续红结点）和性质\bookxref{prop:red-black-black-height}{\bookcircled{5}}（所有路径的黑结点数相等）。但 $z.p.p$ 变红后，可能与其%

@@ -1,0 +1,13 @@
+% Source page: pages-094, comprehensive solution 01.
+\begin{tikzpicture}[x=2.34bp,y=1bp,line width=.53bp,every node/.style={inner sep=.45bp,font=\fontsize{7.6bp}{9bp}\selectfont}]
+\draw[->,>=stealth] (0,0)--(97,0);\draw[->,>=stealth] (0,0)--(0,89);
+\node[anchor=east] at (-2.8,87.3){进程};
+\node[anchor=west] at (93.2,-6.5){\(t\)/ms};
+\foreach \t in {0,10,20,30,40,50,60,70,80,90}{\node at (\t,-6.5){\t};}
+\foreach \t in {10,20,30,40,50,60,70,80}{\draw[dashed] (\t,0)--(\t,94);}
+\foreach \k/\h in {1/70.3,2/47,3/23.6}{\node[anchor=east] at (-.7,\h){\(\mathrm{P}_{\k}\)};}
+\foreach \l/\r/\y/\sty/\lab in {0/30/70.3/densely dotted/{\(\mathrm{D}_2\)},30/40/70.3/solid/CPU,40/70/70.3/dash dot/{\(\mathrm{D}_1\)},70/80/70.3/solid/CPU,0/20/47/dash dot/{\(\mathrm{D}_1\)},20/30/47/solid/CPU,40/50/47/solid/CPU,50/90/47/densely dotted/{\(\mathrm{D}_2\)},0/20/23.6/solid/CPU,50/60/23.6/solid/CPU,70/90/23.6/dash dot/{\(\mathrm{D}_1\)}}{
+  \draw[\sty] (\l,\y)--(\r,\y);
+  \node at ({(\l+\r)/2},\y+6.4){\lab};
+}
+\end{tikzpicture}%

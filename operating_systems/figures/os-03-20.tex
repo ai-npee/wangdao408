@@ -1,0 +1,53 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.74bp,>=Stealth,
+t/.style={inner sep=0bp,font=\fontsize{7.6bp}{8.5bp}\selectfont},
+box/.style={draw,minimum width=82.6bp,minimum height=10.2bp,t},
+endbox/.style={draw,rounded corners=5bp,minimum width=33.3bp,minimum height=10.2bp,t},
+dec/.style={draw,diamond,aspect=5.8,minimum width=95.7bp,minimum height=16.2bp,t},
+link/.style={->,line width=.58bp}]
+\node[endbox](start)at(170.6,6.5){开始};
+\node[t,anchor=east]at(149.7,2){程序请求访问一页};
+\draw[link] (135,6.5)--(start.west);
+\node[dec](bounds)at(204,31){页号\(>\)页表长度?};
+\node[endbox](exception)at(295.9,31){越界中断};
+\node[box](lookup)at(204,55.4){CPU 检索快表};
+\node[dec](tlb)at(204,79.9){页表项在快表中?};
+\node[box](ptbl)at(204,101.7){访问页表};
+\node[dec](present)at(204,124.1){页在内存?};
+\node[box](updatetlb)at(204,147.3){修改快表};
+\node[box](updateflags)at(204,174){修改访问位和修改位};
+\node[box](physadr)at(204,194.5){形成物理地址};
+\node[endbox](end)at(204,217){\enspace 地址变换结束\enspace};
+\draw[link] (start.east)-|(bounds.north);
+\draw[link] (bounds.east)--node[t,above=1.4bp,near start]{是}(exception.west);
+\draw[link] (bounds.south)--node[t,left=3bp]{否}(lookup.north);
+\draw[link] (lookup.south)--(tlb.north);
+\draw[link] (tlb.south)--node[t,left=3bp]{否}(ptbl.north);
+\draw[link] (ptbl.south)--(present.north);
+\draw[link] (present.south)--node[t,left=3bp]{是}(updatetlb.north);
+\draw[link] (updatetlb.south)--(updateflags.north);
+\draw[link] (updateflags.south)--(physadr.north);
+\draw[link] (physadr.south)--(end.north);
+\draw[link] (tlb.east)--node[t,above=1.4bp,near start]{是}(261,79.9)|-(204,160);
+\node[box](save)at(50.5,29){保留CPU现场};
+\node[box](find)at(50.5,47.5){从外存中找到缺页};
+\node[dec,minimum width=80bp](full)at(50.5,70.5){内存满否?};
+\node[box](evict)at(50.5,93.8){选择一页换出};
+\node[dec,minimum width=80bp](dirty)at(50.5,116.3){该页被修改否?};
+\node[box](flush)at(50.5,139.8){将该页写回外存};
+\node[box](fetch)at(50.5,165.2){OS命令CPU从外存读缺页};
+\node[box](io)at(50.5,184.2){启动I/O硬件};
+\node[box](bring)at(50.5,203.4){将一页从外存换入内存};
+\node[box](update)at(50.5,223.5){修改页表};
+\draw[link] (present.west)--node[t,above=1.4bp,near start]{否}(110.8,124.1)--(110.8,16.8)-|(save.north);
+\draw[link] (save.south)--(find.north); \draw[link] (find.south)--(full.north);
+\draw[link] (full.south)--node[t,right=3bp]{是}(evict.north);
+\draw[link] (evict.south)--(dirty.north);
+\draw[link] (dirty.south)--node[t,right=3bp]{是}(flush.north);
+\draw[link] (flush.south)--(fetch.north);
+\draw[link] (full.east)--node[t,above=1.4bp]{否}(102,70.5)|-(50.5,152);
+\draw[link] (dirty.west)--node[t,above=1.4bp]{否}(0,116.3)|-(50.5,152);
+\draw[link] (fetch.south)--(io.north); \draw[link] (io.south)--(bring.north);
+\draw[link] (bring.south)--(update.north);
+\draw[link] (update.south)--(50.5,236.5)--(275,236.5)
+ --(275,134.5)--(264,134.5)..controls (263.4,132.3)and(259,132.3)..(258.4,134.5)--(204,134.5);
+\end{tikzpicture}

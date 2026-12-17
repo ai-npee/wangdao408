@@ -1,0 +1,39 @@
+% Source page: pages-087
+\NetProofPage
+\begin{booktext}
+将收到的序列和各站点的码片序列进行规格化内积，得到 A 站的规格化内积为 1，B 站的规格化内积为\(-1\)，C 站的规格化内积为 1，故 A 站、B 站、C 站发送的数据分别是 1, 0, 1。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+选项 A、C 和 D 都是信道划分协议，信道划分协议是静态划分信道的方法，肯定不会发生冲突。CSMA 协议的全称是载波监听多路访问协议，其原理是站点在发送数据前先监听信道，发现信道空闲后再发送数据，但在发送过程中可能会发生冲突。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+将收到的序列每 4 个数分成一组，即 \((2,0,2,0)\)、\((0,-2,0,-2)\)、\((0,2,0,2)\)，因为题目求的是 A 站发送的数据，因此将这三组数据与 A 站的码片序列 \((1,1,1,1)\)做内积运算，结果分别是 \((2,0,2,0)\cdot(1,1,1,1)/4=1\)，\allowbreak \((0,-2,0,-2)\cdot(1,1,1,1)/4=-1\)，\allowbreak \((0,2,0,2)\cdot(1,1,1,1)/4=1\)，所以 C 站接收到的 A 站发送的数据是 101。
+\end{booktext}
+\booksection{局域网}\label{sec:local-area-networks}
+\booksubsection{局域网的基本概念和体系结构}\label{subsec:lan-concepts-architecture}
+\begin{booktext}
+局域网（Local Area Network，LAN）是指在一个较小的地理范围（如一所学校）内，将各种计算机、外部设备和数据库系统等通过双绞线、同轴电缆或光纤等传输介质互连起来，构成一个可实现资源与信息共享的计算机网络。其主要特点如下：
+\end{booktext}
+\begin{booksteps}
+\item 通常为一个单位所拥有，地理范围和站点数量均有限。
+\item 所有站点共享较高的总带宽（较高的数据传输速率）。
+\item 具有较低的传输时延和较低的误码率。
+\item 各站点地位平等，不存在主从关系。
+\item 支持广播和多播通信。
+\end{booksteps}
+\begin{booktext}
+局域网的特性主要由三个要素决定：拓扑结构、传输介质和介质访问控制方式，其中\bookbold{介质访问控制方式}最为关键，它直接决定局域网的技术特性。常见的局域网拓扑结构主要有四类：\NetCircled{1} 星形结构；\NetCircled{2} 环形结构；\NetCircled{3} 总线形结构；\NetCircled{4} 星形和总线形结合的复合型结构。局域网可采用铜缆、双绞线、同轴电缆和光纤等多种传输介质，其中双绞线是目前的主流选择。局域网的介质访问控制方法主要包括：CSMA/CD 协议、令牌总线协议和令牌环协议。其中，CSMA/CD 协议和令牌总线协议主要用于总线形局域网，而令牌环协议则主要用于环形局域网。
+
+三种典型的局域网实现及其逻辑与物理拓扑如下：
+\end{booktext}
+\begin{itemize}[nosep,leftmargin=34.6bp,labelwidth=14bp,labelsep=0pt,align=left,label={\protect\tikz[baseline=-.3bp]{\fill (0,0) circle[radius=1.8bp];}}]
+\item 以太网（目前使用范围最广）。逻辑拓扑为总线形结构，物理拓扑为星形结构。
+\item 令牌环（Token Ring，IEEE 802.5）。逻辑拓扑为环形结构，物理拓扑为星形结构。
+\item 光纤分布式数字接口（FDDI，IEEE 802.8）。逻辑拓扑为环形结构，物理拓扑为双环结构。
+\end{itemize}
+\begin{booktext}
+IEEE 802 标准定义的局域网参考模型仅对应于 OSI 参考模型的数据链路层和物理层，并将数据链路层进一步拆分为两个子层：\bookkai{逻辑链路控制}（LLC）子层和\bookkai{介质访问控制}（MAC）子层。与接入传输介质有关的内容都放在 MAC 子层，它向上层屏蔽对物理层访问的各种差异，主要功能包括：组帧和拆卸帧、比特传输差错检测、透明传输。LLC 子层与传输介质无关，它向网络层提供无确认无连接服务、面向连接服务、带确认无连接服务等多种服务类型。
+
+\NetFitOriginalLine{由于以太网在局域网市场中的主导地位，它几乎成为局域网的代名词。与此同时，IEEE 802}\vadjust{\penalty-10000}\hfil\break%

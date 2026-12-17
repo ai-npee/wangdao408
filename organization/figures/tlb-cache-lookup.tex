@@ -1,0 +1,95 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.5bp,
+ every node/.style={inner sep=.4bp,outer sep=0pt,font=\wdsize{7.25}{7.9},align=center},
+ wire/.style={-{Stealth[length=4.2bp,width=2.1bp]}},
+ both/.style={{Stealth[length=4.2bp,width=2.1bp]}-{Stealth[length=4.2bp,width=2.1bp]}}]
+ % The left box reads “GPU” in the original figure (the surrounding text says CPU).
+ \draw(38,4)rectangle(78.5,14.5); \node at(58.25,9.25){GPU};
+ \node[anchor=west]at(0,21.7){虚拟地址};
+ \draw(0,26.5)rectangle(136,36.5); \draw(68,26.5)--(68,36.5);
+ \node at(34,31.5){虚页号（20位）}; \node at(102,31.5){页内地址（12位）};
+ \draw[wire](58.25,14.5)--(58.25,26.5);
+ \draw[dashed](-1.2,47.3)rectangle(136,132.6);
+ \node[anchor=west]at(0,55){TLB};
+ \draw(42.2,61)rectangle(128.4,120.1);
+ \fill[black!18](42.2,72.8)rectangle(128.4,84.6);
+ \draw(42.2,61)rectangle(128.4,120.1);
+ \foreach\x in {71.7,93.7}{\draw(\x,61)--(\x,120.1);}
+ \foreach \y in {72.8,84.6,96.4,108.3}{\draw(42.2,\y)--(128.4,\y);}
+ \foreach\x/\txt in {56.95/Tag,82.7/有效位,111.05/实页号}{
+   \node[above]at(\x,61){\txt};}
+ \node at(56.95,78.7){0008CH}; \node at(82.7,78.7){1}; \node at(111.05,78.7){0040H};
+ \foreach\x in {56.95,82.7,111.05}{\node at(\x,102.35){$\vdots$};}
+ \draw(16,36.5)--(16,146.5);
+ \foreach\y in {66.9,78.7,90.5,114.2}{
+   \draw(16,\y)--(26.4,\y) (35.4,\y)--(42.2,\y);
+   \draw(30.9,\y)circle(4.5bp); \node at(30.9,\y){$=$};
+ }
+ \node at(30.9,102.35){$\vdots$};
+ \node at(31,125.3){比较器};
+ \node[anchor=west]at(17.4,141.6){TLB缺失};
+ \draw(-6.5,156.8)rectangle(56.9,167.4); \node at(25.2,162.1){20位};
+ \draw[wire](16,146.5)--(25.2,146.5)--(25.2,156.8);
+ \draw(37,176.8)rectangle(89.7,210.6);
+ \fill[black!20](37,188.7)rectangle(89.7,196.7);
+ \draw(37,176.8)rectangle(89.7,210.6);
+ \draw(48.4,176.8)--(48.4,210.6) (68.2,176.8)--(68.2,210.6)
+      (37,188.7)--(89.7,188.7) (37,196.7)--(89.7,196.7);
+ \node[below]at(63.3,212.2){页表};
+ \draw[wire](25.2,167.4)--(25.2,192.7)--(37,192.7);
+ \draw(74.5,150.3)rectangle(164.5,161); \draw(122.7,150.3)--(122.7,161);
+ \node at(98.6,155.65){实页号}; \node at(143.6,155.65){页内地址};
+ \node[above]at(90,150.2){物理地址};
+ \draw[wire](79.3,192.7)--(101.1,192.7)--(101.1,161);
+ \draw[wire](107.6,120.1)--(107.6,150.3);
+ \draw[wire](83.1,36.5)--(83.1,42.5)--(144.7,42.5)--(144.7,150.3);
+ % Two Cache ways, comparisons, hit logic and data select.
+ \draw[dashed](156.7,0)rectangle(365,143.5);
+ \node[anchor=west]at(163.2,21.5){Cache};
+ \draw(245.5,4.2)rectangle(279,14.8); \node at(262.25,9.5){数据};
+ \draw[wire](245.5,9.5)--(78.5,9.5);
+ \draw(232.7,39)--(242.4,28.3)--(281.9,28.3)--(291.5,39)--cycle;
+ \node at(262.25,33.7){多路选择};
+ \draw[wire](262.25,28.3)--(262.25,14.8);
+ \draw(175.3,80.6)rectangle(252.7,126.2);
+ \draw(271.2,80.6)rectangle(348.6,126.2);
+ \fill[black!20](175.3,92)rectangle(252.7,103.45);
+ \fill[black!20](271.2,92)rectangle(348.6,103.45);
+ \draw(175.3,80.6)rectangle(252.7,126.2);
+ \draw(271.2,80.6)rectangle(348.6,126.2);
+ \foreach\y in {92,103.45,114.8}{
+  \draw(175.3,\y)--(252.7,\y) (271.2,\y)--(348.6,\y);}
+ \foreach\x in {186.7,220.3}{\draw(\x,80.6)--(\x,126.2);}
+ \foreach\x in {304.2,337.2}{\draw(\x,80.6)--(\x,126.2);}
+ \node[anchor=east]at(173.5,86.3){0}; \node[anchor=east]at(173.5,97.7){1};
+ \node at(181,97.7){0}; \node at(203.5,97.7){00400H};
+ \node at(203.5,109.2){$\cdots$}; \node at(321,109.2){$\cdots$};
+ \foreach\x/\txt in {178/有效位,203.5/Tag,236.5/Data,287.7/Data,320.7/Tag,345/有效位}
+ {\node[below]at(\x,128.4){\txt};}
+ \draw(208,150.3)rectangle(302.5,161); \draw(253.5,150.3)--(253.5,161) (272.5,150.3)--(272.5,161);
+ \node at(230.75,155.65){标记}; \node at(263,155.65){组号}; \node at(287.5,155.65){块内地址};
+ \draw[wire](164.5,155.65)--(208,155.65);
+ \draw(262,150.3)--(262,97.7); \draw[both](252.7,97.7)--(271.2,97.7);
+ \draw(232.2,150.3)--(232.2,139.7)--(162.3,139.7)--(162.3,75.1)--(299.4,75.1)--(299.4,61.3);
+ \draw(287.8,150.3)--(287.8,139.7)--(358.3,139.7)--(358.3,9.5);
+ \draw[wire](358.3,9.5)--(279,9.5);
+ \draw(210.5,61.3)circle(4.35bp); \node at(210.5,61.3){$=$};
+ \draw(312.2,61.3)circle(4.35bp); \node at(312.2,61.3){$=$};
+ \node at(195,69.6){比较器}; \node at(329.8,69.6){比较器};
+ \draw[wire](210.5,80.6)--(210.5,65.65); \draw[wire](312.2,80.6)--(312.2,65.65);
+ \draw[wire](228,75.1)--(228,61.3)--(214.85,61.3);
+ \draw[wire](299.4,61.3)--(307.85,61.3);
+ \fill(228,75.1)circle(1.4bp);
+ \draw(200.5,49.9)--(200.5,40.6)arc[start angle=180,end angle=90,radius=4.2bp]--
+ (210.65,36.4)arc[start angle=90,end angle=0,radius=4.2bp]--(214.85,49.9)--cycle;
+ \draw(307.6,49.9)--(307.6,40.6)arc[start angle=180,end angle=90,radius=4.2bp]--
+ (317.75,36.4)arc[start angle=90,end angle=0,radius=4.2bp]--(321.95,49.9)--cycle;
+ \draw(210.5,56.95)--(210.5,49.9) (312.2,56.95)--(312.2,49.9);
+ \draw(181,80.6)--(181,55.8)--(203.6,55.8)--(203.6,49.9);
+ \draw(343,80.6)--(343,55.8)--(319,55.8)--(319,49.9);
+ \draw(207.7,36.4)--(207.7,31.7)--(239.3,31.7);
+ \draw(314.8,36.4)--(314.8,31.7)--(285.2,31.7);
+ \node[above]at(222.1,29.4){Cache命中};\node[above]at(301.8,29.4){Cache命中};
+ \draw[wire](237.8,80.6)--(237.8,53.4)--(253.5,53.4)--(253.5,39);
+ \draw[wire](287.7,80.6)--(287.7,53.4)--(271.8,53.4)--(271.8,39);
+\end{tikzpicture}%
+

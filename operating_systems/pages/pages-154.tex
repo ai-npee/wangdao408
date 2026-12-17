@@ -1,0 +1,51 @@
+% Source page: pages-154
+\booksubpoint{银行家算法中的数据结构}
+\begin{booktext}
+假设系统中有 \(n\) 个进程和 \(m\) 类资源，银行家算法需维护以下四个数据结构。
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{可利用资源向量} Available：长度为 \(m\) 的向量，其中每个元素代表一类可用的资源数量。\(\text{Available}[j]=K\) 表示当前系统中有 \(K\) 个 \(\mathrm R_j\) 类资源可用。
+\item \bookkai{最大需求矩阵} Max：\(n\times m\) 矩阵，定义系统中每个进程对 \(m\) 类资源的最大需求。\(\text{Max}[i,j]=K\) 表示进程 \(\mathrm P_i\) 对 \(\mathrm R_j\) 类资源的最大需求数量为 \(K\)。
+\item \bookkai{分配矩阵} Allocation：\(n\times m\) 矩阵，定义系统中每类资源当前已分配给每个进程的资源数。\(\text{Allocation}[i,j]=K\) 表示进程 \(\mathrm P_i\) 当前已获得 \(\mathrm R_j\) 类资源的数量为 \(K\)。
+\item \bookkai{需求矩阵} Need：\(n\times m\) 矩阵，表示每个进程尚需的各类资源数。\(\text{Need}[i,j]=K\) 表示进程 \(\mathrm P_i\) 尚需 \(\mathrm R_j\) 类资源的数量为 \(K\)。
+\end{booksteps}
+\begin{booktext}
+上述三个矩阵满足如下关系：
+\[
+\text{Need}[i,j]=\text{Max}[i,j]-\text{Allocation}[i,j]
+\]
+通常，题目会给出 Max 和 Allocation 矩阵，解题的第一步即是据此计算出 Need 矩阵。
+\end{booktext}
+\booksubpoint{银行家算法}
+\begin{booktext}
+设 \(\text{Request}_i\) 是进程 \(\mathrm P_i\) 的资源请求向量，\(\text{Request}_i[j]=K\) 表示 \(\mathrm P_i\) 请求 \(K\) 个 \(j\) 类资源。当 \(\mathrm P_i\) 发出资源请求后，系统按以下步骤进行检查：
+\end{booktext}
+\begin{bookcircledsteps}
+\item \bookbold{合法性检查}：若 \(\text{Request}_i[j]\leq\text{Need}[i,j]\)，则转向步骤\bookcircled{2}；否则视为非法请求，因为其申请量已超过预先声明的最大需求。
+\item \bookbold{资源可用性检查}：若 \(\text{Request}_i[j]\leq\text{Available}[j]\)，则转向步骤\bookcircled{3}；否则表示当前资源不足，\(\mathrm P_i\) 必须等待。
+\item \bookbold{试探性分配}：系统尝试将资源分配给 \(\mathrm P_i\)，并更新相关数据结构：
+\osbankmathbox{%
+  \(\text{Available}[j]=\text{Available}[j]-\text{Request}_i[j]\) & \#减少系统可用资源，反映资源已被分配 \\
+  \(\text{Allocation}[i,j]=\text{Allocation}[i,j]+\text{Request}_i[j]\) & \#增加 \(\mathrm P_i\) 已分配的资源量 \\
+  \(\text{Need}[i,j]=\text{Need}[i,j]-\text{Request}_i[j]\) & \#减少 \(\mathrm P_i\) 尚需的资源量}
+\item \bookbold{安全性检查}：系统执行安全性算法，判断此次分配后系统是否处于安全状态。若是，则\bookbold{正式确认}此次分配；否则，\bookbold{撤销}分配，恢复各数据结构的原始值，并让 \(\mathrm P_i\) 等待。
+\end{bookcircledsteps}
+\booksubpoint{安全性算法}
+\begin{booktext}
+安全性算法用于判断系统当前是否处于安全状态，其基本思想是：\bookbold{尝试构造一个进程执行序列，使得所有进程都能依次获得所需资源并顺利完成}。具体步骤如下。
+\end{booktext}
+\begin{booksteps}
+\item 设置两个向量。\bookcircled{1} \bookkai{工作向量} Work：长度为 \(m\) 的向量，表示当前可用的各类资源数，初始时 \(\text{Work}=\text{Available}\)；\bookcircled{2} \bookkai{完成向量} Finish：长度为 \(n\) 的布尔向量，标记各进程能否顺利完成，初始时 \(\text{Finish}[]=\text{false}\)；当进程 \(\mathrm P_i\) 的资源需求可被满足时，令 \(\text{Finish}[i]=\text{true}\)。
+\item 在尚未完成的进程中，查找一个满足以下两个条件的进程 \(\mathrm P_i\)：
+\osbankmathbox[143bp]{\(\text{Finish}[i]=\text{false}\) & \#尚未加入安全序列 \\
+\(\text{Need}[i]\leq\text{Work}\) & \#其尚需的各类资源数均不超过当前可用资源}
+若能找到，则执行步骤 3）；否则，执行步骤 4）。
+\item 当进程 \(\mathrm P_i\) 获得所需资源后可顺利执行至完成，并释放其所占有的全部资源，故执行：
+\osbankmathbox[143bp]{\(\text{Work}=\text{Work}+\text{Allocation}[i]\) & \#释放其已分配的各类资源 \\
+\(\text{Finish}[i]=\text{true}\) & \#将其加入安全序列}
+随后返回到步骤 2），继续寻找下一个可完成的进程。
+\item 若所有进程均满足 \(\text{Finish}[i]=\text{true}\)，则系统处于安全状态；否则系统处于不安全状态。
+\end{booksteps}
+\begin{booktext}
+为帮助理解上述流程，下面将通过具体示例完整演示安全性算法的执行过程。
+\end{booktext}

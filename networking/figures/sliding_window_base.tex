@@ -1,0 +1,19 @@
+\newcommand\NetFrameWindowRows[3]{%
+ \fill[black!14](#1,0)rectangle(#2,10);
+ \draw[line width=.72bp](0,0)--(324,0) (0,10)--(324,10);
+ \foreach \fr[count=\i from 0] in {0,1,2,3,4,5,6,7,0,1,2}{
+   \draw[line width=.48bp](28*\i,0)--(28*\i,10);
+   \node at(28*\i+14,5){\fr};
+ }
+ \draw[line width=.48bp](308,0)--(308,10);
+ \node at(-10,5){(#3)};
+}
+\newcommand\NetWindowBracket[3]{%
+ \draw[line width=.52bp](#1,-5)--(#1,24) (#2,-5)--(#2,24) (#1,16)--(#2,16);
+ \draw[<->,line width=.54bp](#1,19.8)--(#2,19.8);
+ \node[fill=white] at({(#1+#2)/2},21){\(W_{\rm #3}\)};
+}
+\newcommand\NetWindowBrace[3]{%
+ \draw[decorate,decoration={brace,mirror,amplitude=3.1bp},line width=.45bp](#1,-1.6)--(#2,-1.6);
+ \node[anchor=north,align=center] at({(#1+#2)/2},-8.8){#3};
+}

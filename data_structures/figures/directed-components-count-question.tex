@@ -1,0 +1,6 @@
+\begin{tikzpicture}[ds tree panels]
+\DSTreePictureNodes{a/0/0/A,b/0/51/B,c/79/0/C,d/40/25/D,e/79/51/E}
+\foreach \s/\t in {b/a,b/d,b/e,d/a,d/e,e/c,c/d}\draw[->](d\s)--(d\t);
+\draw[->](dc)to[bend right=19](da);
+\draw[->](da)to[bend right=19](dc);
+\end{tikzpicture}%

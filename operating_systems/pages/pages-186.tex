@@ -1,0 +1,24 @@
+% Source page: pages-186
+物理块号，再拼接形成物理地址并访问内存，共需两次访存。同时，系统会将该页表项装入快表，以便后续可能的重复访问；若快表已满，则按特定置换算法淘汰一个旧项。
+\end{bookcircledsteps}
+\bookfigure{figures/os-03-09}{具有快表的地址变换机构}{fig:os-tlb-address-hardware}
+\begin{booktext}
+在程序具有良好局部性的前提下，快表命中率通常可达 90\% 以上，因此分页机制带来的性能开销可控制在 10\% 以内。快表的有效性基于著名的\bookkai{局部性原理}，这一原理将在\bookxref{sec:os-virtual-memory}{3.2 节}中介绍。
+\end{booktext}
+\bookpoint{两级页表}\label{point:os-two-level-page-table}
+\begin{booktext}
+引入分页管理后，进程执行时无须将所有页面调入内存，但仍需将整个页表驻留内存。然而，\bookbold{页表本身可能非常庞大}。以 32 位逻辑地址空间、页面大小为 4KB、页表项大小为 4B 为例：页内偏移占 \(\log_2 4\text K=12\) 位，页号占 20 位，因此每个进程的页表最多包含 \(2^{20}\) 个页表项，仅页表就需占用 \(2^{20}\times4\text B/4\text{KB}=1\text K\) 个页。若还要求页表连存放，则显然不切实际。
+\end{booktext}
+\booktrack{多级页表的特点和优点（2014）}
+\begin{booktext}
+解决上述问题的思路是\bookbold{将页表本身也视为可分页的对象}，具体体现为两个方面：\bookcircled{1} 对页表采用\bookbold{离散分配}，不再要求其连续存放，而是通过一张专门的索引表记录各页表页在内存中的位置，从而消除对连续内存空间的需求；\bookcircled{2} 仅将当前活跃的部分页表项调入内存，其余仍驻留磁盘，按需调入（\bookbold{虚拟内存的思想}），从而有效缓解页表占用过多内存的问题。
+
+不难发现，这一方案与最初引入页表以解决进程地址空间离散分配的思路如出一辙：本质上，就是为已离散化的页表再建立一层页表，称为\bookkai{外层页表}（或\bookkai{页目录}）。仍以上述条件为例：当采用两级分页时，将原页表按页面大小（4KB）进行分页。由于每页可容纳 \(4\text{KB}/4\text B=1024\) 个页表项，而总页表项数为 \(2^{20}\)，故需 \(2^{20}/2^{10}=2^{10}=1024\) 个页表页，对应外层页表包含 1024 个表项，恰好占用一页（4KB）。由此自然形成了如\bookfigref{fig:os-two-level-address-fields} 所示的逻辑地址结构。
+\end{booktext}
+\bookfigure{figures/os-03-10}{逻辑地址空间的格式}{fig:os-two-level-address-fields}
+\booktrack{两级页表的逻辑地址结构及相关分析（2010、2013、2015、2017—2019）}
+\begin{booktext}
+两级页表是在普通页表结构上再加一层页表，其结构如\bookfigref{fig:os-two-level-page-table-layout} 所示。
+
+在页表的每个表项中，存放的是进程\bookbold{某页对应的物理块号}。例如，0 号页存放在 1 号物理块中，1 号页存放在 5 号物理块中。在外层页表的每个表项中，存放的是\bookbold{某个页表分页的物理起始地址}。例如，0 号页表页存放在 3 号物理块中。
+\end{booktext}

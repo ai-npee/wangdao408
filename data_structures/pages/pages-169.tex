@@ -1,0 +1,17 @@
+% Source page: pages-169; opening declaration belongs to p168–169 listing.
+\bookfigure{figures/tree-parent-storage}{树的双亲表示法}{fig:tree-parent-storage}
+\begin{booktext}
+双亲表示法利用了每个结点（除根结点外）有且仅有一个双亲的性质。因此，\textbf{查找任意结点的双亲非常高效}；然而，查找某结点的孩子则需遍历整个数组，效率较低。
+\end{booktext}
+\booknotice{区分树与二叉树的顺序存储结构。在树的双亲表示法中，数组下标用于标识结点，结点间的父子关系通过 parent 域显式记录。而在二叉树的顺序存储结构中（如完全二叉树的数组表示），下标隐含了父子关系（例如，结点 $i$ 的左孩子为 $2i+1$，右孩子为 $2i+2$）。二叉树是树的特例，因此可以使用树的存储结构表示。但是，一般的树不能直接使用二叉树的顺序存储方式。}
+\bookpoint{孩子表示法}
+\begin{booktext}
+孩子表示法将每个结点的所有孩子视为一个线性表，并用单链表存储。整棵树则由 $n$ 个这样的孩子链表组成（叶结点对应空链表）。为便于访问，所有孩子链表的头指针被集中存放在一个顺序表（如数组）中，每个位置对应一个结点。\booksubfigref{fig:tree-children-storage}{1}展示了\booksubfigref{fig:tree-parent-storage}{1}中树的孩子表示法。
+\end{booktext}
+\bookfigure{figures/tree-children-storage}{树的孩子表示法和孩子兄弟表示法}{fig:tree-children-storage}
+\begin{booktext}
+与双亲表示法相反，\textbf{孩子表示法便于查找结点的孩子}，但若要查找某结点的双亲，则需遍历所有孩子链表，检查是否包含该结点，效率较低。
+\end{booktext}
+\bookpoint{孩子兄弟表示法}
+\begin{booktext}
+孩子兄弟表示法也称二叉树表示法，采用二叉链表作为树的存储结构。每个结点包含三部分：%

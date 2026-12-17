@@ -1,0 +1,28 @@
+% Source printed p305. Video QR and its promotional labels omitted.
+\bookchapter{输入/输出管理}\label{ch:os-io}
+\bookrole{考纲内容}
+\begin{bookoutline}
+\item 输入/输出（I/O）管理基础
+\bookdetail{设备：设备的基本概念，设备的分类，I/O 接口}
+\bookdetail{I/O 控制方式：轮询方式，中断方式，DMA 方式}
+\bookdetail{I/O 软件层次结构：中断处理程序，驱动程序，设备独立性软件，用户层 I/O 软件}
+\bookdetail{输入/输出应用程序接口：字符设备接口，块设备接口，网络设备接口，阻塞/非阻塞 I/O}
+\item 设备独立软件
+\bookdetail{缓冲区管理；设备分配与回收；假脱机技术（SPOOLing）；设备驱动程序接口}
+\item 外存管理
+\bookdetail{磁盘：磁盘结构，格式化，分区，磁盘调度算法}
+\bookdetail{固态硬盘：读/写性能特效，磨损均衡}
+\end{bookoutline}
+\bookrole{复习提示}
+\begin{booktext}
+本章内容较为分散，重点掌握 I/O 接口、I/O 软件、I/O 控制方式、缓冲区管理、SPOOLing 技术，以及磁盘特性与调度算法。由于涉及较多硬件相关知识，建议结合《计算机组成原理》中的相关内容进行复习。本章在历年统考中所占分值较小，且命题通常较为直接：认真复习者一般能准确作答，而未接触相关内容者则难以凭直觉判断。考研成功的秘诀在于复习要“全面反复”且“多次”，偷工减料终将吃亏，希望读者重视本章内容。
+\end{booktext}
+\booksection{I/O 管理概述}\label{sec:os-io-management-overview}
+\begin{booktext}
+在学习本节时，请读者思考：I/O 管理需要完成哪些核心功能？
+\end{booktext}
+\booksubsection{I/O 设备}\label{subsec:os-io-devices}
+\begin{booktext}
+I/O 设备管理是操作系统中最复杂且多样化的部分，其核心是通过软硬件协作，屏蔽不同设备的物理差异，使应用程序能以统一方式使用各类设备。一个 I/O 设备通常由两部分组成：设备本身和设备控制器。\bookkai{设备本身}是执行具体输入或输出操作的物理装置（如磁盘的盘片与磁头）；\bookkai{设备控制器}则是连接到系统总线上的专用电路（如接口芯片），负责将操作系统发出的抽象命令（如“读取第 \(x\) 个扇区”）转换为设备可识别的电信号，并协调主机与设备间的数据传输。通过这种设计，操作系统无须了解各类设备的具体细节，即可统一管理它们。
+\end{booktext}
+\bookpoint{设备的分类}

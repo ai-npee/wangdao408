@@ -1,0 +1,39 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.49bp,
+ every node/.style={inner sep=.6bp,outer sep=0pt,font=\wdsize{7.4}{8.1},align=center},
+ brace/.style={rounded corners=1.3bp}]
+ \draw(17.5,13)rectangle(66,137);
+ \foreach \y in {37.8,62.6,87.4,112.2}{\draw(17.5,\y)--(66,\y);}
+ \node[anchor=east]at(15.3,8){行号};
+ \node[anchor=east]at(16,25.4){0};
+ \node[anchor=east]at(16,50.2){$\vdots$};
+ \node[anchor=east]at(16,75){5};
+ \node[anchor=east]at(16,99.8){6};
+ \node[anchor=east]at(16,124.6){7};
+ \node[below]at(42,137){Cache};
+ \draw(138.5,9)--(138.5,166) (188,3)--(188,173);
+ \draw(138.5,9).. controls(161,12) and(170,-3)..(188,3);
+ \draw(138.5,166).. controls(160,163) and(173,178)..(188,173);
+ \foreach \y in {10.5,21.1,30,38.7,47.5,56.4,65.5,74.4,83.1,92.1,101,110,118.9,127.8,136.7,145.6,154.5,163.4}
+ {\draw(138.5,\y)--(188,\y);}
+ \node[anchor=east]at(126,15){320}; \node[anchor=west]at(191.2,5){块号};
+ \node[anchor=west]at(193,27){5};\node[anchor=west]at(193,54){6};
+ \node[anchor=west]at(193,77){$\vdots$};\node[anchor=west]at(193,98){21};
+ \node[anchor=west]at(193,137){$\vdots$};
+ \foreach \a/\b in {10.5/38.7,38.7/65.5,83.1/110}{
+  \pgfmathsetmacro{\midrow}{(\a+\b)/2}
+  \draw[brace](189.3,\a)--(190.8,\a+1.4)--(190.8,\midrow-1.3)--(192.2,\midrow)--(190.8,\midrow+1.3)--(190.8,\b-1.4)--(189.3,\b);
+ }
+ \foreach\y/\txt in {
+  15.8/{a[0][0]},25.55/{\(\cdots\)},34.35/{a[0][15]},
+  43.1/{a[0][16]},52/{\(\cdots\)},60.95/{a[0][31]},69.95/{\(\cdots\)},78.75/{a[0][255]},
+  87.6/{a[1][0]},96.55/{\(\cdots\)},105.5/{a[1][15]},
+  114.45/{\(\cdots\)},123.35/{\(\cdots\)},132.25/{a[1][255]},
+  141.15/{\(\cdots\)},150.05/{\(\cdots\)},158.95/{a[255][255]}}{
+  \node at(163.3,\y){\txt};
+ }
+ \draw[dashed](66,62.6)--(138.5,10.5) (66,62.6)--(138.5,83.1)
+              (66,87.4)--(138.5,38.7) (66,87.4)--(138.5,110)
+              (66,112.2)--(138.5,65.5);
+ \node[below]at(156,171){主存};
+\end{tikzpicture}%
+

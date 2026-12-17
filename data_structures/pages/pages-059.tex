@@ -1,0 +1,46 @@
+% Source page: pages-059. Prior PairSum listing is owned by pages-058.
+\DSAnswerStep{本算法的时间复杂度为 $O(n)$，空间复杂度为 $O(1)$。}
+\end{dsanswersteps}
+\bookanswer{【解答】}\label{a:linked-applied-17}
+\begin{dsanswersteps}
+\DSAnswerStep{算法的基本设计思想：}
+\begin{booktext}
+问题的关键是设计一个尽可能高效的算法，通过链表的一次遍历，找到倒数第 \texttt{k} 个结点的位置。定义两个指针变量 \texttt{p} 和 \texttt{q}，初始时均指向头结点的下一个结点（链表的第一个结点），\texttt{p} 指针沿链表移动；当 \texttt{p} 指针移动到第 \texttt{k} 个结点时，\texttt{q} 指针开始与 \texttt{p} 指针同步移动；当 \texttt{p} 指针移动到最后一个结点时，\texttt{q} 指针所指示结点为倒数第 \texttt{k} 个结点。以上过程对链表仅进行一遍扫描。
+\end{booktext}
+\DSAnswerStep{算法的详细实现步骤如下：}
+\begin{bookcircledsteps}
+\item \texttt{count=0}，\texttt{p} 和 \texttt{q} 指向链表表头结点的下一个结点。\label{step:search-k-init}
+\item 若 \texttt{p} 为空，转\bookxref{step:search-k-test}{\bookcircled{5}}。\label{step:search-k-check}
+\item 若 \texttt{count} 等于 \texttt{k}，则 \texttt{q} 指向下一个结点；否则，\texttt{count=count+1}。
+\item \texttt{p} 指向下一个结点，转\bookxref{step:search-k-check}{\bookcircled{2}}。
+\item 若 \texttt{count} 等于 \texttt{k}，则查找成功，输出该结点的 \texttt{data} 域的值，返回 1；否则，说明 \texttt{k} 值超过了线性表的长度，查找失败，返回 0。\label{step:search-k-test}
+\item 算法结束。
+\end{bookcircledsteps}
+\DSAnswerStep{算法实现如下：}
+\begin{bookcode}
+    typedef int ElemType;                   //链表数据的类型定义
+    typedef struct LNode{                   //链表结点的结构定义
+        ElemType data;                      //结点数据
+        struct LNode *link;                 //结点链接指针
+    }LNode, *LinkList;
+int Search_k(LinkList list,int k){
+    LNode *p=list->link,*q=list->link; //指针 p、q 指示第一个结点
+    int count=0;
+    while(p!=NULL){                         //遍历链表直到最后一个结点
+        if (count<k) count++;              //计数，若 count<k 只移动 p
+        else q=q->link;
+        p=p->link;                         //之后让 p、q 同步移动
+    }//while
+    if(count<k)
+        return 0;                          //查找失败返回 0
+    else {                                 //否则打印并返回 1
+    printf("%d",q->data);
+    return 1;
+    }
+}
+\end{bookcode}
+\end{dsanswersteps}
+\booknotice[评分说明]{若所给算法采用一遍扫描方式就能得到正确结果，则可给满分 15 分；若采用两遍或多遍扫描才能得到正确结果，则最高分为 10 分。若采用递归算法得到正确结果，则最高给 10 分；若实现算法的空间复杂度过高（使用了大小与 \texttt{k} 有关的辅助数组），但结果正确，则最高给 10 分。}
+\bookanswer{【解答】}\label{a:linked-applied-18}
+\begin{booktext}
+顺序遍历两个链表到尾结点时，并不能保证两个链表同时到达尾结点。这是因为两个链表的长度不同。假设一个链表比另一个链表长 $k$ 个结点，我们先在长链表上遍历 $k$ 个结点，之后同步遍历两个链表，这样就能够保证它们同时到达最后一个结点。因为两个链表从第一个公共结点到%

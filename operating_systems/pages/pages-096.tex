@@ -1,0 +1,44 @@
+% Source page: pages-096
+\begin{oscontinuestem}
+所以，FCFS 的平均周转时间为 13.4，平均加权周转时间为 7.26。\\
+RR 的平均周转时间为 9.2，平均加权周转时间为 2.84。\\
+SJF 的平均周转时间为 7，平均加权周转时间为 1.74。\\
+非剥夺式优先级调度算法的平均周转时间为 12，平均加权周转时间为 6.36。
+\end{oscontinuestem}
+\booknotice{SJF 的平均周转时间肯定是最短的，计算完毕后可以利用这个性质进行检验。}
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item 具有两道作业的批处理系统，内存只存放两道作业，它们采用抢占式优先级调度算法竞争 CPU，而将作业调入内存采用的是短作业优先调度。8:00，作业 1 到来，此时内存和 CPU 空闲，作业 1 进入内存并占用 CPU；8:20，作业 2 到来，内存仍有一个位置空闲，因此将作业 2 调入内存，又由于作业 2 的优先数高，相应的进程抢占 CPU，在此期间 8:30 作业 3 到来，但内存此时已无空闲，因此等待。直至 8:50，作业 2 执行完毕，此时作业 3、4 竞争空出的一道内存空间，作业 4 的运行时间短，因此先调入，但它的优先数低于作业 1，因此作业 1 先执行。到 9:10 时，作业 1 执行完毕，再将作业 3 调入内存，且由于作业 3 的优先数高而占用 CPU。所有作业进入内存的时间及结束的时间见\bookxref{tab:os-two-job-buffer-outcomes}{下表}。
+\osanchoredgrid{tab:os-two-job-buffer-outcomes}{%
+  \begin{tabular}{@{}*{4}{C{33bp}|}C{54bp}|C{33bp}|C{34bp}@{}}\toprule
+  \bookhei{作 业 号}&\bookhei{到达时间}&\bookhei{运行时间}&\bookhei{优 先 数}&\bookhei{进入内存时间}&\bookhei{结束时间}&\bookhei{周转时间}\\\hline
+  1&8:00&40min&5&8:00&9:10&70min\\\hline
+  2&8:20&30min&3&8:20&8:50&30min\\\hline
+  3&8:30&50min&4&9:10&10:00&90min\\\hline
+  4&8:50&20min&6&8:50&10:20&90min\\\bottomrule
+  \end{tabular}}
+\item 平均周转时间为 \((70+30+90+90)/4=70\mathrm{min}\)。
+\end{booksteps}
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item 按照可抢先式短进程优先调度算法，进程运行时间见\bookxref{tab:os-srtf-comparison-solution}{下表}。
+\osanchoredgrid{tab:os-srtf-comparison-solution}{%
+  \begin{tabular}{@{}C{39bp}|C{70bp}|C{55bp}|C{66bp}|C{34bp}@{}}\toprule
+  \bookhei{进 程 名}&\bookhei{到达就绪队列时刻}&\bookhei{预计执行时间}&\bookhei{执行时间段}&\bookhei{周转时间}\\\hline
+  \(\mathrm{P}_1\)&0&8&\(0\sim1\)；\(10\sim17\)&17\\\hline
+  \(\mathrm{P}_2\)&1&4&\(1\sim5\)&4\\\hline
+  \(\mathrm{P}_3\)&2&9&\(17\sim26\)&24\\\hline
+  \(\mathrm{P}_4\)&3&5&\(5\sim10\)&7\\\bottomrule
+  \end{tabular}}
+\begin{itemize}[nosep,label=\ensuremath{\bullet},leftmargin=12bp,labelwidth=10bp,labelsep=2bp,align=left]
+\item 时刻 0，进程 \(\mathrm{P}_1\) 到达并占用处理器运行。
+\item 时刻 1，进程 \(\mathrm{P}_2\) 到达，因其预计运行时间短，因此抢夺处理器进入运行，\(\mathrm{P}_1\) 等待。
+\item 时刻 2，进程 \(\mathrm{P}_3\) 到达，因其预计运行时间长于正在运行的进程，进入就绪队列等待。
+\item 时刻 3，进程 \(\mathrm{P}_4\) 到达，因其预计运行时间长于正在运行的进程，进入就绪队列等待。
+\item 时刻 5，进程 \(\mathrm{P}_2\) 运行结束，调度器在就绪队列中选择短进程，\(\mathrm{P}_4\) 符合要求，进入运行，进程 \(\mathrm{P}_1\) 和进程 \(\mathrm{P}_3\) 则还在就绪队列等待。
+\item 时刻 10，进程 \(\mathrm{P}_4\) 运行结束，调度器在就绪队列中选择短进程，\(\mathrm{P}_1\) 符合要求，再次进入运行，而进程 \(\mathrm{P}_3\) 则还在就绪队列等待。
+\item 时刻 17，进程 \(\mathrm{P}_1\) 运行结束，只剩下进程 P3，调度其运行。
+\item 时刻 26，进程 \(\mathrm{P}_3\) 运行结束。
+\end{itemize}
+平均周转时间 \(=[(17-0)+(5-1)+(26-2)+(10-3)]/4=13\)。
+\item 时间片轮转调度算法按就绪队列的 FCFS 进行轮转，在时刻 2，\(\mathrm{P}_1\) 被挂到就绪队列队尾，队列顺序为 \(\mathrm{P}_2,\ \mathrm{P}_3,\ \mathrm{P}_1\)，此时 \(\mathrm{P}_4\) 还未到达。按时间片轮转调度算法的进程时间分配见\bookxref{tab:os-rr-comparison-solution}{下表}。

@@ -1,0 +1,46 @@
+% Source page: pages-048
+\bookanswer{B}\label{a:linked-list-25}
+\begin{booktext}
+要求用 $O(1)$ 的时间将两个循环单链表头尾相接，并未指明哪个链表接在另一个链表之后，所以对两个链表都要在 $O(1)$ 的时间找到头结点和尾结点。因此，两个指针应都指向尾结点。
+\end{booktext}
+\bookanswer{A}\label{a:linked-list-26}
+\begin{booktext}
+在循环单链表中，删除首元结点后，要保持链表的循环性，因此需要找到首元结点的前驱。当链表带头结点时，其前驱就是头结点，因此不论是表头指针还是表尾指针，删除首元结点的时间都为 $O(1)$。当链表不带头结点时，其前驱是尾结点，因此，若有表尾指针，就可在 $O(1)$ 的时间找到尾结点；若只有表头指针，则需要遍历整个链表找到尾结点，时间为 $O(n)$。
+\end{booktext}
+\bookanswer{D}\label{a:linked-list-27}
+\begin{booktext}
+对一个空循环单链表，有 \texttt{head->next==head}，推理 \texttt{head->next->next==head->}\allowbreak\texttt{next==head}。对含有一个元素的循环单链表，头结点（头指针 \texttt{head} 指示）的 \texttt{next} 域指向这个唯一的元素结点，该元素结点的 \texttt{next} 域指向头结点，因此也有 \texttt{head->next->next=head}。
+\end{booktext}
+\bookanswer{D}\label{a:linked-list-28}
+\begin{booktext}
+对于两种双链表，删除首结点的时间复杂度都是 $O(1)$。对于非循环双链表，删除尾结点的时间复杂度是 $O(n)$；对于循环双链表，删除尾结点的时间复杂度是 $O(1)$。
+\end{booktext}
+\bookanswer{D}\label{a:linked-list-29}
+\begin{booktext}
+对于选项 A，在最后一个元素之后插入元素的情况与普通单链表相同，时间复杂度为 $O(n)$；而删除第一个元素时，为保持循环单链表的性质（尾结点指向第一个结点），要先遍历整个链表找到尾结点，再做删除操作，时间复杂度为 $O(n)$。对于选项 B，双链表的情况与单链表的相同，一个是 $O(n)$，一个是 $O(1)$。对于选项 C，在最后一个元素之后插入一个元素，要遍历整个链表才能找到插入位置，时间复杂度为 $O(n)$；删除第一个元素的时间复杂度为 $O(1)$。对于选项 D，与选项 A 的分析对比，有尾结点的指针，省去了遍历链表的过程，因此时间复杂度均为 $O(1)$。
+\end{booktext}
+\bookanswer{B}\label{a:linked-list-30}
+\begin{booktext}
+静态链表采用数组表示，因此需要预先分配较大的连续空间，静态链表同时还具有一般链表的特点，即插入和删除不需要移动元素。
+\end{booktext}
+\bookanswer{B}\label{a:linked-list-31}
+\begin{booktext}
+静态链表的存储空间虽然是顺序分配的，但元素的存储不是顺序的，查找时仍然需要按链依次进行，而插入、删除都不需要移动元素。静态链表的存储空间是一次性申请的，能容纳的最大元素个数在定义时就已确定。并非每个空间都存储了元素，因此会造成存储空间的浪费。
+\end{booktext}
+\bookanswer{D}\label{a:linked-list-32}
+\begin{booktext}
+选项 A 的第二句代码，相当于将 \texttt{p} 前驱结点的后继指针指向其自身，错误；选项 B 和 C 的第一句代码，相当于将 \texttt{p} 后继结点的前驱指针指向其自身，错误。只有选项 D 正确。
+\end{booktext}
+\bookanswer{D}\label{a:linked-list-33}
+\begin{booktext}
+根据存储状态，单链表的结构如\bookxref{fig:answer-list-addresses}{下图}所示。
+\end{booktext}
+\begin{bookmap}
+\leavevmode\booktarget{fig:answer-list-addresses}\input{figures/answer-list-addresses}
+\end{bookmap}
+\begin{booktext}
+其中“链接地址”是指结点 \texttt{next} 所指的内存地址。当结点 \texttt{f} 插入后，\texttt{a} 指向 \texttt{f}，\texttt{f} 指向 \texttt{e}，\texttt{e} 指向 \texttt{b}。显然 \texttt{a}、\texttt{e} 和 \texttt{f} 的“链接地址”分别是 \texttt{f}、\texttt{b} 和 \texttt{e} 的内存地址，即 \texttt{1014H}、\texttt{1004H} 和 \texttt{1010H}。
+\end{booktext}
+\bookanswer{D}\label{a:linked-list-34}
+\begin{booktext}
+如\bookfigref{fig:answer-circular-many} 所示，要删除带头结点的非空循环单链表中的第一个元素，就要先用临时指针 \texttt{q} 指向待%

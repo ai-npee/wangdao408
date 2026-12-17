@@ -1,0 +1,26 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,
+ treen/.style={circle,draw,minimum size=13bp,inner sep=0pt,line width=.75bp}]
+\foreach \dsN/\dsX/\dsY in {A/45/31,B/23/57,C/67/57,D/0/83,E/45/83,G/90/83}
+ \node[treen](s\dsN)at(\dsX,\dsY){$\dsN$};
+\foreach \dsP/\dsC in {A/B,A/C,B/D,B/E,C/G}\draw(s\dsP)--(s\dsC);
+\DSThreadThreeRecord{rH}{222}{10}{}
+\fill[pattern=north east lines](215,3.2)rectangle(229,16.8);
+\node[anchor=south west]at(224,1){Head};
+\draw[->](222,-9)--(222,3.2);
+\DSThreadThreeRecord{rA}{222}{33}{$A$}
+\DSThreadThreeRecord{rB}{171}{55}{$B$}
+\DSThreadThreeRecord{rC}{271}{55}{$C$}
+\DSThreadThreeRecord{rD}{155}{83}{$D$}
+\DSThreadThreeRecord{rE}{210}{83}{$E$}
+\DSThreadThreeRecord{rG}{302}{83}{$G$}
+\draw[->](rHL)to[bend right=24](rAT);
+\draw(rAL)--(rBT) (rAR)--(rCT) (rBL)--(rDT) (rBR)--(rET) (rCR)--(rGT);
+\draw[->,dashed](rDL)to[bend left=68](rHLW);
+\draw[->,dashed](rDR)--(rBB);
+\draw[->,dashed](rEL)--(rBB);
+\draw[->,dashed](rER)--(rAB);
+\draw[->,dashed](rCL)--(rAB);
+\draw[->,dashed](rGL)--(rCB);
+\draw[->,dashed](rGR)to[bend right=77](rHRE);
+\draw[->,dashed](rHR)to[out=-90,in=90]([xshift=4bp]rGT);
+\end{tikzpicture}%

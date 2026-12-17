@@ -1,0 +1,26 @@
+% Source figure 2.12, editable unsigned division datapath.
+\begin{tikzpicture}[x=.39bp,y=-.39bp,line width=.6bp,
+ every node/.style={inner sep=0pt,outer sep=0pt,font=\wdsize{8}{9},align=center},
+ signal/.style={-{Stealth[length=5bp,width=2.55bp]}}]
+\draw(74,0)rectangle(231,40);\node at(153,21){除数寄存器 $Y$};
+\draw(42,84)--(98,84)--(113,99)--(128,84)--(186,84)--(150,135)--(79,135)--cycle;
+\node at(113,112){32位ALU};
+\draw[signal](153,40)--(153,84);
+\draw(74,189)rectangle(347,229);\draw[dashed](198,189)--(198,229);
+\node[font=\wdsize{7.2}{9}] at(135,209){余数寄存器$R$};
+\node[font=\wdsize{7.2}{9}] at(272,209){余数/商寄存器$Q$};
+\node at(199,175){64位};
+\draw[signal](347,179)--(290,179);
+\draw[signal](113,135)--(113,189);
+\draw[signal](113,229)--(113,272)--(-7,272)--(-7,40)--(67,40)--(67,84);
+\foreach \x/\y in {67/57,153/57,113/160,113/249}{
+ \draw(\x-6,\y-6)--(\x+6,\y+6);\node[anchor=west]at(\x+8,\y){32};}
+\draw[rounded corners=10bp](456,179)rectangle(612,239);
+\node at(535,210){控制逻辑\\计数器$C_n$};
+\draw[signal,dashed](497,179)--(497,120)--(159,120);
+\node[anchor=south]at(225,111){加/减};
+\draw[signal,dashed](456,210)--(347,210);
+\node[anchor=south]at(405,202){左移};
+\draw[signal](113,272)--(497,272)--(497,239);
+\draw[signal](573,274)--(573,239);\node[anchor=west]at(583,267){时钟};
+\end{tikzpicture}%

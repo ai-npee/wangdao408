@@ -1,0 +1,10 @@
+int a[256][256];
+...
+int sum_array2()
+{
+    int i, j, sum=0;
+    for(j=0;j<256;j++)
+        for(i=0;i<256;i++)
+            sum += a[i][j];
+    return sum;
+}

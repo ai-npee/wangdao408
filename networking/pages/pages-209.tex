@@ -1,0 +1,30 @@
+% Source page: pages-209
+\NetProofPage
+\begin{booktext}
+\noindent 机，即一对多的通信。在互联网上进行的多播，称为 IP 多播。与\bookbold{单播}相比，多播在一对多通信中能显著节省网络资源。例如，当视频服务器向 90 台主机发送相同的视频分组时（见\bookfigref{fig:unicast-multicast-comparison}），\bookbold{单播}需要为每台主机单独发送一份分组，共 90 份；而\bookbold{多播}仅发送一份分组。该分组在传输路径上仅当遇到分岔节点时才被复制并转发。到达目的局域网后，已加入该多播组的主机均可收到该分组。因此，多播大幅\bookbold{减轻了服务器的负担和网络负载}。
+
+多播的实现依赖于路由器的支持，支持多播路由协议的路由器称为\bookkai{多播路由器}。
+\end{booktext}
+\bookfigure{figures/unicast_multicast_comparison}{单播与多播的比较}{fig:unicast-multicast-comparison}
+\booksubsection{IP 多播地址}\label{subsec:ipv4-multicast-address}
+\begin{booktext}
+多播数据报的源地址是源主机的 IP 地址，目的地址是 IP 多播地址。IP 多播地址就是 IPv4 中的 \bookbold{D 类地址}。D 类地址的前四位是 1110，因此地址范围是 224.0.0.0～239.255.255.255，每个地址标志一个多播组，可支持 \(2^{28}\) 个多播组，主机可随时加入或离开一个多播组。
+
+\bookbold{多播数据报}是指目的地址为 D 类 IP 地址的数据报，其协议字段值由其携带的上层协议决定（若携带的是 UDP 数据，则为 17；若携带的是 IGMP 报文，则为 2）。注意事项如下：
+\end{booktext}
+\begin{booksteps}
+\item 多播数据报也是“尽最大努力交付”，\bookbold{不提供可靠交付}。
+\item 多播地址\bookbold{只能用于目的地址}，而不能用于源地址。
+\item 对多播数据报\bookbold{不产生 ICMP 差错报文}。
+\end{booksteps}
+\begin{booktext}
+IP 多播可分为\bookbold{两种}：\NetCircled{1} 只在本局域网上进行硬件多播；\NetCircled{2} 在互联网的范围内进行多播。目前大部分主机都是通过局域网接入互联网的。因此，在互联网上进行多播的最后阶段，仍需要把多播数据报在局域网上用硬件多播交付给多播组的所有成员［见\booksubfigref{fig:unicast-multicast-comparison}{2}］。
+
+\bookbold{多播机制仅适用于 UDP}，因为它能将同一报文同时发送给多个接收者；而 TCP 是面向连接的协议，建立的是一对一的端到端连接，无法支持一对多的多播通信。
+\end{booktext}
+\booksubsection{在局域网上进行硬件多播}\label{subsec:lan-hardware-multicast}
+\begin{booktext}
+由于\bookbold{局域网支持硬件多播}，只需将 IP 多播地址映射为对应的多播 MAC 地址，并将 IP 多播数据报封装在以太网帧中，其 MAC 帧首部的目的地址字段设为该映射所得的多播 MAC 地址。这样，即可借助局域网的硬件多播能力，高效实现 IP 多播在本地网络中的传输。
+
+IANA（互联网地址指派机构）保留的\bookbold{以太网多播地址的范围}是 01-00-5E-00-00-00 到 \mbox{01-00}\allowbreak-5E-7F-FF-FF，在这 48 位中，前 25 位保持不变，只有后 23 位可用作多播。而 D 类 IP 地址共有 28 位可用于标志多播组，这 28 位中的\bookbold{高 5 位无法映射}，导致 32（即 \(2^5\)）个不同的 IP 多播地址会映射
+\end{booktext}

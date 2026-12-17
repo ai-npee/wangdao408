@@ -1,0 +1,24 @@
+% Source pages: pages-231 tail and pages-232.
+\bookquestion{\bookkai{【2025 统考真题】在页式虚拟存储管理系统中，确定进程正常运行所需的最少页框数时，下列因素中需要考虑的是（\enspace）。}}\label{ex:os-virtual-memory-mcq-60}
+\bookchoices[mode=two]{\bookkai{代码段长度}}{\bookkai{进程的虚拟地址空间大小}}{\bookkai{物理内存大小}}{\bookkai{指令系统支持的寻址方式}}
+\bookquestion{\bookkai{【2025 统考真题】下列关于内存映射文件（memory-mapped files）机制的叙述中，正确的是（\enspace）。}}\label{ex:os-virtual-memory-mcq-61}
+\noindent\hspace*{40bp}\makebox[178bp][l]{I.\enspace\bookkai{可实现进程之间的通信}}II.\enspace\bookkai{可实现页到磁盘块的映射}\par
+\noindent\hspace*{40bp}\makebox[178bp][l]{III.\enspace\bookkai{将文件映射到进程的虚拟地址空间}}IV.\enspace\bookkai{将文件映射到系统的物理地址空间}\par
+\bookchoices[mode=four]{\bookkai{仅} I、III}{\bookkai{仅} I、IV}{\bookkai{仅} II、III}{\bookkai{仅} I、II、III}
+\bookgroup{综合应用题}
+\bookquestion{\bookkai{假定某操作系统存储器采用页式存储管理，一个进程在相联存储器中的页表项见\bookxref{tab:os-vmem-practice-lookup-a}{表 A}，不在相联存储器的页表项见\bookxref{tab:os-vmem-practice-lookup-b}{表 B}。}}\label{ex:os-virtual-memory-app-01}
+\osmemorypairedtables
+{\osmemorynamedgrid{tab:os-vmem-practice-lookup-a}{表 A\quad 相联存储器中的页表}{@{}C{57bp}|C{51bp}@{}}{页\quad 号&页 帧 号\\\hline
+0&f1\\\hline 1&f2\\\hline 2&f3\\\hline 3&f4}}
+{\osmemorynamedgrid{tab:os-vmem-practice-lookup-b}{表 B\quad 内存中的页表}{@{}C{57bp}|C{51bp}@{}}{页\quad 号&页 帧 号\\\hline
+4&f5\\\hline 5&f6\\\hline 6&f7\\\hline 7&f8\\\hline 8&f9\\\hline 9&f10}
+\par\vspace{2bp}{\wdsize{7.7}{9}\centering 注：只列出不在相联存储器中的页表项。\par}}
+\osmemoryextext{假定该进程长度为 320B，每页 32B。现有逻辑地址（八进制）为 101, 204, 576，若上述逻辑地址能转换成物理地址，说明转换的过程，并指出具体的物理地址；若不能转换，则说明其原因。}
+\bookquestion{\bookkai{某分页式虚拟存储系统，用于页面交换的磁盘的平均访问及传输时间是 20ms。页表保存在主存中，访问时间为 \(1\,\mu\mathrm s\)，即每引用一次指令或数据，需要访问内存两次。为改善性能，可以增设一个关联寄存器，若页表项在关联寄存器中，则只需访问一次内存。假设 80\% 的访问的页表项在关联寄存器中，剩下的 20\% 中，10\% 的访问（总数的 2\%）会产生缺页。请计算有效访问时间。}}\label{ex:os-virtual-memory-app-02}
+\bookquestion{\bookkai{在页式虚存管理系统中，假定驻留集为 \(m\) 个页帧（初始所有页帧均为空），在长为 \(p\) 的引用串中共有 \(n\) 个不同页号（\(n>m\)），对于 FIFO、LRU 两种页面置换算法，试给出页故障数的上限和下限，说明理由并举例说明。}}\label{ex:os-virtual-memory-app-03}
+\bookquestion{\bookkai{在一个请求分页存储管理系统中，一个作业的页面走向为 4, 3, 2, 1, 4, 3, 5, 4, 3, 2, 1, 5，当分配给作业的物理块数分别为 3 和 4 时，试计算采用下述页面置换算法时的缺页率（假设开始执行时主存中没有页面），并比较结果。}}\label{ex:os-virtual-memory-app-04}
+\osmemoryextext{1）最佳置换算法。}
+\osmemoryextext{2）先进先出置换算法。}
+\osmemoryextext{3）最近最久未使用算法。}
+\bookquestion{\bookkai{一个页式虚拟存储系统，其并发进程数固定为 4 个。最近测试了它的 CPU 利用率和用于页面交换的磁盘的利用率，得到的结果就是下列 3 组数据中的一组。针对每组数据，说明系统发生了什么事情。增加并发进程数能提升 CPU 的利用率吗？页式虚拟存储系统有用吗？}}\label{ex:os-virtual-memory-app-05}
+\osmemoryextext{1）CPU 利用率为 13\%；磁盘利用率为 97\%。}

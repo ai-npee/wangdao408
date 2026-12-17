@@ -1,0 +1,23 @@
+\bookquestion{CPU 响应中断时最先完成的步骤是（\quad）。}\label{ex:io-methods-q16}
+\bookchoices[mode=four]{开中断}{保存断点}{关中断}{转入中断服务程序}
+\bookquestion{设置中断屏蔽标志可以改变（\quad）。}\label{ex:io-methods-q17}
+\setcounter{wdoption}{0}
+\wdrow{\wdoptionbox{190bp}{多个中断源的中断请求优先级}\wdoptionbox{189bp}{CPU 对多个中断请求响应的优先次序}}
+\wdrow{\wdoptionbox{190bp}{多个中断服务程序开始执行的顺序}\wdoptionbox{189bp}{多个中断服务程序执行完的次序}}
+\bookquestion{在 CPU 响应中断时，保存两个关键的硬件状态是（\quad）。}\label{ex:io-methods-q18}
+\bookchoices[mode=four]{PC 和 IR}{PC 和 PSW}{AR 和 IR}{AR 和 PSW}
+\bookquestion{在各种 I/O 方式中，中断方式的特点是（\quad），DMA 方式的特点是（\quad）。}\label{ex:io-methods-q19}
+\bookchoices[mode=vertical]{CPU 与外设串行工作，传送与主程序串行工作}{CPU 与外设并行工作，传送与主程序串行工作}{CPU 与外设串行工作，传送与主程序并行工作}{CPU 与外设并行工作，传送与主程序并行工作}
+\bookquestion{下列关于程序查询方式及其工作过程的叙述中，正确的是（\quad）。}\label{ex:io-methods-q20}
+\bookchoices[mode=vertical]{按启动查询方式的不同，可分为软件查询方式和硬件查询方式}{CPU 主要负责启动外设和查询其状态，不参与数据传送}{每完成一次数据传送后，会修改主存地址和计数值}{CPU 需要一直查询外设的状态，直到外设准备就绪时才可去执行其他程序}
+\bookquestion{在 DMA 传送方式中，由（\quad）发出 DMA 请求，在传送期间总线控制权由（\quad）掌握。}\label{ex:io-methods-q21}
+\bookchoices[mode=two]{外部设备、CPU}{DMA 控制器、DMA 控制器}{外部设备、DMA 控制器}{DMA 控制器、内存}
+\bookquestion{下列叙述中，（\quad）是正确的。}\label{ex:io-methods-q22}
+\bookchoices[mode=vertical]{程序中断方式和 DMA 方式中实现数据传送都需要中断请求}{程序中断方式中有中断请求，DMA 方式中没有中断请求}{程序中断方式和 DMA 方式中都有中断请求，但目的不同}{DMA 要等指令周期结束时才可以进行周期窃取}
+\bookquestion{以下关于 DMA 方式进行 I/O 的描述中，正确的是（\quad）。}\label{ex:io-methods-q23}
+\bookchoices[mode=vertical]{一个完整的 DMA 过程，部分由 DMA 控制器控制，部分由 CPU 控制}{一个完整的 DMA 过程，完全由 CPU 控制}{一个完整的 DMA 过程，完全由 DMA 控制器控制，CPU 不介入任何控制}{一个完整的 DMA 过程，完全由 CPU 采用周期挪用法控制}
+\bookquestion{当某五级流水线 CPU 正在执行某条指令的第二级流水段时，外部设备产生了一个 DMA 请求，则 CPU 对该 DMA 请求响应的时机是（\quad）。}\label{ex:io-methods-q24}
+\bookchoices[mode=vertical]{立即响应}{在该指令的第二级流水段执行完毕后响应}{在该指令的第三级流水段执行完毕后响应}{在该指令执行结束后响应}
+\bookquestion{关于外中断（故障除外）和 DMA，下列说法中正确的是（\quad）。}\label{ex:io-methods-q25}
+\bookchoices[mode=vertical]{DMA 请求和中断请求同时发生时，响应 DMA 请求}{DMA 请求、非屏蔽中断、可屏蔽中断都要在当前指令结束之后才能被响应}{非屏蔽中断请求优先级最高，可屏蔽中断请求优先级最低}{若不开中断，所有中请求就不能响应}
+

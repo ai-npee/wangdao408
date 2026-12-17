@@ -1,0 +1,23 @@
+% Source page: pages-293; four blank node topologies, in option order.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{8.7}{10}]
+\tikzset{tn/.style={draw,circle,minimum size=14bp,inner sep=0bp,line width=.65bp}}
+\begin{scope}
+\node[tn](a)at(0,-12){};\node[tn](b)at(-13,-32){};\node[tn](c)at(3,-50){};
+\draw(a)--(b)--(c);\node at(5,-72){A.};
+\end{scope}
+\begin{scope}[shift={(71,0)}]
+\node[tn](a)at(0,-8){};\node[tn](b)at(-14,-29){};\node[tn](c)at(13,-29){};
+\node[tn](d)at(-26,-48){};\node[tn](e)at(1,-48){};
+\draw(d)--(b)--(a)--(c)--(e);\node at(-4,-72){B.};
+\end{scope}
+\begin{scope}[shift={(125,0)}]
+\node[tn](a)at(0,-2){};\node[tn](b)at(-12,-20){};\node[tn](c)at(12,-20){};
+\node[tn](d)at(25,-36){};\node[tn](e)at(13,-52){};
+\draw(b)--(a)--(c)--(d)--(e);\node at(3,-72){C.};
+\end{scope}
+\begin{scope}[shift={(200,0)}]
+\node[tn](a)at(0,1){};\node[tn](b)at(-10,-15){};\node[tn](c)at(15,-12){};
+\node[tn](d)at(-21,-30){};\node[tn](e)at(4,-27){};\node[tn](f)at(-7,-42){};\node[tn](g)at(8,-53){};
+\draw(c)--(a)--(b)--(d)--(f)--(g) (b)--(e);\node at(-11,-72){D.};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,38 @@
+% Source page: pages-076; opening code continuation owned by pages-075.
+\Needspace{94bp}
+\booksection{队列}\label{sec:queue}
+\booksubsection{队列的基本概念}\label{subsec:queue-basics}
+\bookpoint{队列的定义}
+\begin{booktext}
+队列（Queue）简称队，也是一种操作受限的线性表，仅允许在表的一端进行插入，而在另一端进行删除。向队列中插入元素称为入队（或进队），删除元素称为出队（或离队）。
+\end{booktext}
+\DSLeadingSideFigure{figures/queue-overview}{队列示意图}{fig:queue-overview}%
+\begin{dsfollowingtext}
+这一规则符合日常排队“先到先服务”的原则，因此队列的操作特性为先进先出（First In First Out，FIFO），如\bookfigref{fig:queue-overview} 所示。
+
+队头（Front）：允许删除的一端，也称队首。
+
+队尾（Rear）：允许插入的一端。
+\end{dsfollowingtext}
+\begin{booktext}
+空队列：不含任何元素的队列。
+\end{booktext}
+\bookpoint{队列常见的基本操作}
+\begin{booktext}
+\texttt{InitQueue(\&Q)}：初始化队列，构造一个空队列 \texttt{Q}。
+
+\texttt{QueueEmpty(Q)}：判队列空；若队列 \texttt{Q} 为空，返回 \texttt{true}，否则返回 \texttt{false}。
+
+\texttt{EnQueue(\&Q,x)}：入队操作；若队列 \texttt{Q} 未满，将 \texttt{x} 加入队尾。
+
+\texttt{DeQueue(\&Q,\&x)}：出队操作；若队列 \texttt{Q} 非空，删除队首元素，并通过 \texttt{x} 返回其值。
+
+\texttt{GetHead(Q,\&x)}：读队首元素但不出队；若队列 \texttt{Q} 非空，将队首元素赋值给 \texttt{x}。
+
+需要注意的是，栈和队列均为操作受限的线性表，因此并非所有线性表的操作都适用于它们。例如，\textbf{不允许直接访问或修改栈或队列中间的元素}，这是由其逻辑特性所决定的。
+\end{booktext}
+\booksubsection{队列的顺序存储结构}\label{subsec:queue-sequential}
+\bookpoint{队列的顺序存储}
+\begin{booktext}
+队列的顺序实现是指分配一块连续的存储单元存放队列元素，并附设两个指针：队首指针 \texttt{front} 指向队首元素，队尾指针 \texttt{rear} 指向队尾元素的下一个位置。不同教材对 \texttt{front} 和 \texttt{rear} 指针含义的约定可能不同（例如，\texttt{rear} 可能指向队尾元素或其下一位置），这会导致入队和出队操作的具体实现不同。本节后附有相关习题，建议读者结合练习深入理解。
+\end{booktext}

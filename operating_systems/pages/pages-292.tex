@@ -1,0 +1,45 @@
+% Source p291 tail and printed p292. Source solution numbering 10--13 deliberately preserved.
+\begin{booksteps}\setcounter{enumi}{1}
+\item 占用空间分为文件实际大小和索引项大小，文件大小为 2GB，从 1）中的计算知，需要使用到二次间接索引项。该文件占用 \(\mathrm{2GB}/\mathrm{4KB}=512\times1024\) 个数据块。\par
+一次间接索引项使用 1 个间接索引块，二次间接索引项使用 \(1+\lceil(512\times1024-10-1024)/1024\rceil\approx512\) 个间接索引块（最左的 1 表示二次间址块），所以间接索引块所占空间大小为
+\[
+(1+512)\times\mathrm{4KB}=\mathrm{2MB}+\mathrm{4KB}
+\]
+另外每个文件使用的 i\_node 数据结构占 \(13\times\mathrm{4B}=\mathrm{52B}\)，因此该文件实际占用磁盘空间大小为 \(\mathrm{2GB}+\mathrm{2MB}+\mathrm{4KB}+\mathrm{52B}\)。
+\end{booksteps}
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item 在磁盘中连续存放（采取连续结构），磁盘寻道时间更短，文件随机访问效率更高；在 FCB 中加入的字段为\(\langle\)起始块号，块数\(\rangle\)或\(\langle\)起始块号，结束块号\(\rangle\)。
+\item 将所有的 FCB 集中存放，文件数据集中存放。这样在随机查找文件名时，只需访问 FCB 对应的块，可减少磁头移动和磁盘 I/O 访问次数。
+\end{booksteps}
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item 文件系统中所能容纳的磁盘块总数为 \(\mathrm{4TB}/\mathrm{1KB}=2^{32}\)。要完全表示所有磁盘块，索引项中的块号最少要占 \(32/8=\mathrm{4B}\)。而索引表区仅采用直接索引结构，因此 512B 的索引表区能容纳 \(\mathrm{512B}/\mathrm{4B}=128\) 个索引项。每个索引项对应一个磁盘块，所以该系统可支持的单个文件最大长度是 \(128\times\mathrm{1KB}=\mathrm{128KB}\)。
+\item 这里考查的分配方式不同于我们熟悉的三种经典分配方式，但题目中给出了详细的解释。所求的单个文件最大长度一共包含两部分：预分配的连续空间和直接索引区。\par
+连续区块数占 2B，共可表示 \(2^{16}\) 个磁盘块，即 \(2^{26}\text{B}\)。直接索引区共 \(\mathrm{504B}/\mathrm{6B}=84\) 个索引项。所以该系统可支持的单个文件最大长度是 \(2^{26}\text{B}+\mathrm{84KB}\)。\par
+为了使单个文件的长度达到最大，应使连续区的块数字段表示的空间大小尽可能接近系统最大容量 4TB。分别设起始块号和块数占 4B，这样起始块号可以寻址的范围是 \(2^{32}\) 个磁盘块，共 4TB，即整个系统空间。同样，块数字段可以表示最多 \(2^{32}\) 个磁盘块，共 4TB。
+\end{booksteps}
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item 系统采用顺序分配方式时，插入记录需要移动其他的记录块，整个文件共有 200 条记录，要插入新记录作为第 30 条，而存储区前后均有足够的磁盘空间，且要求最少的访问存储块数，则要把文件前 29 条记录前移，若算访盘次数，则移动一条记录读出和存回磁盘各是一次访盘，29 条记录共访盘 58 次，存回第 30 条记录访盘 1 次，共访盘 59 次。\par
+F 的文件控制区的起始块号和文件长度的内容会因此改变。
+\item 文件系统采用链接分配方式时，插入记录并不用移动其他记录，只需找到相应的记录，修改指针即可。插入的记录为其第 30 条记录，因此需要找到文件系统的第 29 块，一共需要访盘 29 次，然后把第 29 块的下块地址部分赋给新块，把新块存回磁盘会访盘 1 次，然后修改内存中第 29 块的下块地址字段，再存回磁盘，一共访盘 31 次。\par
+4B 共 32 位，可以寻址 \(2^{32}=\mathrm{4G}\) 块存储块，每块的大小为 1KB，即 1024B，其中下块地址部分占 4B，数据部分占 1020B，因此该系统的文件最大长度是 \(\mathrm{4G}\times\mathrm{1020B}=\mathrm{4080GB}\)。
+\end{booksteps}
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item 两个目录文件 dir 和 dir1 的内容如\bookxref{tab:os-files-directory-answer13-directory-entries}{下表}所示。
+\end{booksteps}
+\begin{center}
+\noindent\booktargettop{tab:os-files-directory-answer13-directory-entries}{\begin{tabular}{@{}c@{\hspace{44bp}}c@{}}
+dir目录文件&dir1目录文件\\[3bp]
+\begin{tabular}[t]{C{47bp}C{47bp}}文件名&簇号\\\hline
+\multicolumn{1}{|c|}{dir1}&\multicolumn{1}{c|}{48}\\\hline
+\end{tabular}
+&
+\begin{tabular}[t]{C{47bp}C{47bp}}文件名&簇号\\\hline
+\multicolumn{1}{|c|}{file1}&\multicolumn{1}{c|}{100}\\\hline
+\multicolumn{1}{|c|}{file2}&\multicolumn{1}{c|}{200}\\\hline
+\end{tabular}
+\end{tabular}}
+\end{center}

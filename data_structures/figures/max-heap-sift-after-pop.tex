@@ -1,0 +1,14 @@
+\input{figures/heap-tree-vector-tools}
+\begin{tikzpicture}[dsheap]
+\begin{scope}
+ \DSHeapTree{09,45,78,32,17,65,53}
+ \draw[->]([xshift=1.5bp,yshift=1.5bp]n1.south east)--([xshift=.5bp,yshift=3.3bp]n3.north west);
+\end{scope}
+\begin{scope}[xshift=102bp]
+ \DSHeapTree{78,45,09,32,17,65,53}
+ \draw[->]([xshift=-2bp]n3.south west)--([xshift=-2.5bp,yshift=1.5bp]n6.north east);
+\end{scope}
+\begin{scope}[xshift=204bp]
+ \DSHeapTree{78,45,65,32,17,09,53}
+\end{scope}
+\end{tikzpicture}

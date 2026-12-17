@@ -1,0 +1,58 @@
+% Source page: pages-064
+\begin{dssidetext}
+栈顶（Top）：允许进行插入和删除操作的一端。
+
+栈底（Bottom）：固定不变、不允许进行插入和删除操作的另一端。
+
+空栈：不含任何元素的栈。
+
+\booktrack{出入栈序列的分析（2010、2011、2013、2018、2020、2022）}
+假设某栈 $S=(a_1,a_2,a_3,a_4,a_5)$，如\bookfigref{fig:stack-overview} 所示，其中 $a_1$ 为栈底元素，$a_5$ 为栈顶元素。栈的入栈和出栈操作只能在栈顶进行。若元素按顺序 $a_1,a_2,a_3,a_4,a_5$ 入栈，则出栈顺序为 $a_5,a_4,a_3,a_2,a_1$。由此可见，栈的操作特性可概括为后进先出（Last In First Out，LIFO）。
+\end{dssidetext}%
+\DSSideFigure{figures/stack-overview}{栈的示意图}{fig:stack-overview}
+
+\booknotice{每接触一种新的数据结构，都应从其逻辑结构、存储结构和基本运算三方面进行系统理解。}
+\bookpoint{栈的基本操作}
+\begin{booktext}
+不同教材对基本操作的命名略有差异，但含义基本一致，本文采用严蔚敏教材的命名规范。
+\begin{bookbullets}
+\item \texttt{InitStack(\&S)}：初始化一个空栈 \texttt{S}。
+\item \texttt{StackEmpty(S)}：判断栈是否为空。若栈 \texttt{S} 为空，返回 \texttt{true}；否则返回 \texttt{false}。
+\item \texttt{Push(\&S,x)}：入栈操作；若栈未满，则 \texttt{x} 成为新的栈顶元素。
+\item \texttt{Pop(\&S,\&x)}：出栈操作；若栈非空，则弹出栈顶元素，并通过 \texttt{x} 返回该值。
+\item \texttt{GetTop(S,\&x)}：读取栈顶元素但不出栈；若栈非空，则通过 \texttt{x} 返回栈顶元素。
+\item \texttt{DestroyStack(\&S)}：销毁栈 \texttt{S}，并释放其所占用的存储空间（\texttt{\&}表示引用调用）。
+\end{bookbullets}
+在解答算法题时，若题目未作特殊限制，可直接使用上述基本操作函数。
+
+\booktrack{Catalan 数的应用（2015）}
+\textbf{栈的数学性质}：当 $n$ 个不同元素按固定次序入栈时，可能的出栈序列总数为 \booktarget{eq:stack-catalan}$\frac{1}{n+1}C_{2n}^n$。该数列称为卡特兰（Catalan）数，可通过数学归纳法证明，有兴趣的读者可参考组合数学教材。
+\end{booktext}
+
+\booksubsection{栈的顺序存储结构}\label{subsec:stack-sequential}
+\begin{booktext}
+与线性表类似，栈也有两种基本的存储方式：顺序存储和链式存储。
+\end{booktext}
+\bookpoint{顺序栈的实现}
+\begin{booktext}
+采用顺序存储的栈称为顺序栈，它利用一组地址连续的存储单元存放从栈底到栈顶的数据元素，并附设一个整型指针（\texttt{top}）指示当前栈顶元素的位置。
+
+顺序栈的类型可定义如下
+\end{booktext}
+\begin{bookcode}
+#define MaxSize 50              //定义栈中元素的最大个数
+typedef struct{
+    Elemtype data[MaxSize];     //存放栈中元素
+    int top;                    //栈顶指针
+}SqStack;
+\end{bookcode}
+\begin{booktext}
+\textbf{栈顶指针}：\texttt{S.top}，初始时设为 \texttt{S.top=-1}；\textbf{栈顶元素}：\texttt{S.data[S.top]}。
+
+\textbf{入栈操作}：当栈未满时，先将栈顶指针加 1，再将元素存入栈顶。
+
+\textbf{出栈操作}：当栈非空时，先取出栈顶元素，再将栈顶指针减 1。
+
+\textbf{栈空条件}：\texttt{S.top==-1}；\textbf{栈满条件}：\texttt{S.top==MaxSize-1}；\textbf{栈长}：\texttt{S.top+1}。
+
+另一种常见的方式是：栈顶指针初始化为 \texttt{S.top=0}；入栈时先将元素存入栈顶，再将栈顶指针加 1；出栈时先将栈顶指针减 1，再取出栈顶元素；栈空条件为 \texttt{S.top==0}；栈满条件为%

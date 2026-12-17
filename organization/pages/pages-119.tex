@@ -1,0 +1,21 @@
+\bookchoices[mode=two]{随机（RAND）算法}{先进先出（FIFO）算法}{近期最少使用（LRU）算法}{都不是}
+\bookquestion{某存储系统中，主存容量是 Cache 容量的 4096 倍，Cache 被分为 64 个块，采用直接映射方式、随机替换算法和全写法，则标记阵列（所有标记信息）的大小应为（\quad）。}\label{ex:cache-q14}
+\bookchoices[mode=four]{$6\times4097\text{bit}$}{$64\times12\text{bit}$}{$6\times4096\text{bit}$}{$64\times13\text{bit}$}
+\bookquestion{有效容量为 128KB 的 Cache，每块 16B，采用 8 路组相联。字节地址为 1234567H 的单元调入该 Cache，则其标记位字段应为（\quad）。}\label{ex:cache-q15}
+\bookchoices[mode=four]{1234H}{2468H}{048DH}{12345H}
+\bookquestion{某个主存--Cache 层的存储器，按字节编址，主存容量为 1MB，Cache 容量为 16KB，每块有 8 个字，每字 32 位，采用直接映射方式，Cache 起始字块为第 0 块，若主存地址为 35301H，且 CPU 访问 Cache 命中，则在 Cache 的第（\quad）（十进制表示）字块中。}\label{ex:cache-q16}
+\bookchoices[mode=four]{152}{153}{154}{151}
+\bookquestion{对于由高速缓存、主存、硬盘构成的三级存储系统，CPU 直接根据（\quad）进行访问。}\label{ex:cache-q17}
+\bookchoices[mode=four]{高速缓存地址}{虚拟地址}{主存物理地址}{磁盘地址}
+\bookquestion{设有 8 页的逻辑空间，每页有 1024B，它们被映射到 32 个物理块中，则按字节编址逻辑地址的有效位是（\quad），物理地址至少是（\quad）位。}\label{ex:cache-q18}
+\bookchoices[mode=four]{10，12}{10，15}{13，15}{13，12}
+\bookquestion{对于 $n$ 路组相联映射 Cache，在保持 $n$ 及主存和 Cache 总容量不变的前提下，将主存块大小和 Cache 块大小都增加一倍，则下列描述中正确的是（\quad）。}\label{ex:cache-q19}
+\bookchoices[mode=vertical]{字块内地址的位数增加 1 位，主存标记字段的位数增加 1 位}{字块内地址的位数增加 1 位，主存标记字段的位数不变}{字块内地址的位数减少 1 位，主存标记字段的位数增加 1 位}{字块内地址的位数增加 1 倍，主存标记字段的位数减少一半}
+\bookquestion{某计算机的 Cache 有 16 行，块大小为 16B，其映射方式可配置为直接映射或 2 路组相联映射，主存按字节编址，主存单元从 0 开始编号。若依次访问下列主存单元，则不论采取上述哪种映射方式都可能引起 Cache 冲突的是（\quad）。}\label{ex:cache-q20}
+\bookchoices[mode=two]{52 号和 102 号单元}{48 号和 308 号单元}{60 号和 160 号单元}{46 号和 236 号单元}
+\bookquestion{假设主存地址位数为 32 位，按字节编址，主存和 Cache 之间采用全相联映射方式，主存块大小为 1 个字，每字 32 位，采用回写法（Write Back）方式和随机替换策略，则能存放 32K 字数据的 Cache 的总容量至少应有（\quad）位。}\label{ex:cache-q21}
+\bookchoices[mode=four]{1536K}{1568K}{2016K}{2048K}
+\bookquestion{假设主存按字节编址，Cache 共有 64 行，采用 4 路组相联映射方式，主存块大小为 32 字节，所有编号都从 0 开始。则第 2593 号存储单元所在主存块的 Cache 组号是（\quad）。}\label{ex:cache-q22}
+\bookchoices[mode=four]{1}{15}{14}{4}
+\bookquestion{假定 CPU 通过存储器总线读取数据的过程为：发送地址和读命令需 1 个时钟周期，存储器准备一个数据需 8 个时钟周期，总线上每传送 1 个数据需 1 个时钟周期。若主存和 Cache 之间交换的主存块大小为 64B，存取宽度和总线宽度都为 8B，则 Cache 的一次缺失损失至少为（\quad）个时钟周期。}\label{ex:cache-q23}
+\bookchoices[mode=four]{64}{72}{80}{160}

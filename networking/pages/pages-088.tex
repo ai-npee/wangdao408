@@ -1,0 +1,41 @@
+% Source page: pages-088
+委员会定义的 LLC 子层在实际应用中作用已显著弱化，因此现代许多网卡仅实现 MAC 协议，而不包含 LLC 协议。IEEE 802 协议层与 OSI 参考模型的对比关系如\bookfigref{fig:ieee802-osi-comparison} 所示。
+\end{booktext}
+\bookfigure{figures/ieee802_osi_comparison}{IEEE 802 协议层与 OSI 参考模型的比较}{fig:ieee802-osi-comparison}
+\booksubsection{以太网与 IEEE 802.3}\label{subsec:ethernet-ieee8023}
+\begin{booktext}
+以太网是目前最流行的有线局域网技术。
+
+以太网规约的第一个版本是 DIX V1，由 DEC、Intel 和 Xerox 联合提出。随后，它被修订为第二版规约 DIX Ethernet V2，成为世界上首个局域网产品的规范。在此基础上，IEEE 802 委员会的 IEEE 802.3 工作组制定了第一个 IEEE 以太网标准——IEEE 802.3。
+
+严格来说，\bookbold{以太网}指符合 DIX Ethernet V2 标准的局域网。但由于 DIX Ethernet V2 与 IEEE 802.3 标准差异极小，因此也常将 IEEE 802.3 局域网简称为以太网。
+\end{booktext}
+\booktrack{以太网 MAC 协议的服务模型（2012）}
+\begin{booktext}
+以太网采用两项措施来简化通信：\NetCircled{1} 采用\bookbold{无连接的工作方式}，既不对发送的数据帧编号，也不要求接收方返回确认。因此，以太网提供的是\bookbold{不可靠的尽最大努力交付服务}，差错纠正由高层协议（如 TCP）完成；\NetCircled{2} 所有发送的数据均使用\bookbold{曼彻斯特编码}，每个码元中间有一次电压跳变，接收方可利用该跳变方便地提取位同步信号。
+\end{booktext}
+\bookpoint{以太网的传输介质与网卡}
+\begin{booktext}
+以太网常用的传输介质有四种：粗缆、细缆、双绞线和光纤，其适用情况见\bookxref{tab:ethernet-transmission-media}{表 3.2}。
+\end{booktext}
+\NetTable{各种传输介质的适用情况}{tab:ethernet-transmission-media}{
+\setlength\tabcolsep{8bp}\setlength\aboverulesep{0pt}\setlength\belowrulesep{0pt}
+\begin{tabular}{c|c|c|c|c}
+\toprule
+\bookhei{标准名称}&\textbf{10Base-5}&\textbf{10Base-2}&\textbf{10Base-T}&\textbf{10Base-F}\\
+\midrule
+传输介质&同轴电缆（粗缆）&同轴电缆（细缆）&非屏蔽双绞线&光纤对（850nm）\\
+\midrule
+编码&曼彻斯特编码&曼彻斯特编码&曼彻斯特编码&曼彻斯特编码\\
+\midrule
+拓扑结构&总线形&总线形&星形&点对点\\
+\midrule
+最大段长&500m&185m&100m&2000m\\
+\midrule
+最多节点数量&100&30&2&2\\
+\bottomrule
+\end{tabular}}
+\NetNote{在上述标准中，“10”表示速率为 10Mb/s；“Base”表示基带以太网；早期标准中，“Base”后的“5”或“2”分别表示单段最大传输距离约为 500m 或 185m，“T”代表双绞线，“F”代表光纤。}
+\begin{booktext}
+计算机与外界局域网的连接通过主板上嵌入的\bookkai{网络适配器}（Adapter）实现，也称\bookkai{网络接口卡}（NIC）。适配器内置处理器和存储器，工作在数据链路层。适配器与局域网之间通过电缆或双绞\NetLanBatchContinue%
+\NetLanBatchEnd

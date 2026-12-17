@@ -1,0 +1,56 @@
+% Source page: pages-031
+\organswer{B}{ex:hex-complement-minus66}
+\begin{booktext}
+$x=-66$ 用二进制数表示，$[x]_{\text{原}}=11000010$，则有 $[x]_{\text{补}}=10111110=\mathrm{BEH}$。
+\end{booktext}
+\organswer{C}{ex:complement-9bh}
+\begin{booktext}
+$\mathrm{9BH}=(1001\ 1011)_2$，最高位的 1 表示负数，所以其真值为 $(11100101)_2=-(64+32+4+1)=-101$。
+\end{booktext}
+\organswer{A}{ex:encoding-negative-zero}
+\begin{booktext}
+值等于$-0$ 说明只可能是原码或反码（因为补码和移码表示 0 时是唯一的，没有$+0$ 和$-0$ 之分），$[-0]_{\text{原}}=10000000$，$[-0]_{\text{反}}=11111111$。
+\end{booktext}
+\organswer{D}{ex:encoding-positive127}
+\begin{booktext}
+这里寄存器长度为 8，$[+127]_{\text{原}}=[+127]_{\text{反}}=[+127]_{\text{补}}=01111111$，又知同一数值的移码和补码除最高位相反外，其他各位相同，则 $[+127]_{\text{移}}=11111111$ 或 $[+127]_{\text{移}}=2^7+01111111=11111111$。
+\end{booktext}
+\organswer{B}{ex:encoding-negative1}
+\begin{booktext}
+这里寄存器长度为 8，$[-1]_{\text{补}}=[10000001]_{\text{补}}=11111111$。
+\end{booktext}
+\organswer{D}{ex:encoding-negative128}
+\begin{booktext}
+这里寄存器长度为 8，$[-128]_{\text{移}}=2^7+(-10000000)=00000000$。
+\end{booktext}
+\organswer{C}{ex:encoding-fraction}
+\begin{booktext}
+真值 $-0.1101$，对应的原码表示为 1.1101，补码表示为 1.0011，反码表示为 1.0010，移码通常用于表示阶码，不用来表示定点小数。
+\end{booktext}
+\organswer{B}{ex:biased-negation-overflow}
+\begin{booktext}
+选项 B 对应 8 位最小的值$-128$，而 $-x=128$ 发生溢出，因此无法表示其移码。
+\end{booktext}
+\organswer{A}{ex:two-zero-six-one}
+\begin{booktext}
+当采用补码表示时，要使得数值最大，就要让符号位为 0，且把“1”放在高位，得到的补码为 $0111\ 1110\mathrm{B}=126$；要使得数值最小，就要让符号位为 1，且把“1”放在低位，得到的补码为 $1001\ 1111\mathrm{B}=-97$。当采用移码表示时，设偏置值为 128，要使得数值最大，就要把“1”放在高位，得到的移码为 $1111\ 1100\mathrm{B}-1000\ 0000\mathrm{B}=252-128=124$；设偏置值为 127，要使得数值最小，则应把“1”放在低位，得到的移码为 $0011\ 1111\mathrm{B}-0111\ 1111\mathrm{B}=1100\ 0000\mathrm{B}=-64$，选项 A 正确。
+\end{booktext}
+\organswer{A}{ex:two-one-six-zero}
+\begin{booktext}
+在 8 位补码中，符号位为最高位。要使数值最大，符号位为 0，其余位中将两个“1”尽可能置于高位，最大值为 $0110\ 0000=96$。要使数值最小，符号位为 1，此时需要将另一个“1”置于最低位（其余为 0），得最小补码为 $1000\ 0001=-127$。二者之差为 $96-(-127)=223$。
+\end{booktext}
+\organswer{D}{ex:complement-traits}
+\begin{booktext}
+$[+0]_{\text{补}}$ 和 $[-0]_{\text{补}}$ 是相同的，所以说法 I 正确。在进行补码定点数的加减运算时，符号位作为数的一部分参加运算，说法 II 正确，$[A]_{\text{补}}-[B]_{\text{补}}=[A]_{\text{补}}+[-B]_{\text{补}}$，即将减法采用加法实现，说法 IV 正确。实际上，补码和其真值的对应关系远不如原码和其真值的对应关系简单直观，说法 III 错误。
+\end{booktext}
+\organswer{D}{ex:memory-address-type}
+\begin{booktext}
+主存地址都是正数，因此不需要符号位，即直接采用无符号数表示。
+\end{booktext}
+\organswer{B}{ex:sign-extension-8fa0}
+\begin{booktext}
+16 位扩展为 32 位，符号位不变，附加位是符号位的扩展。该数是一个负数，需用 1 来填补。A 是一个正数，C 的数值位发生变化，D 用 0 来填充附加位，均不正确。
+\end{booktext}
+\organswer{B}{ex:unsigned-extension-2012}
+\begin{booktext}
+将一个 16 位 unsigned short 型数转换为 32 位 unsigned int 型数时，因为都是无符号数，新表示形式的高位用 0 填充。16 位无符号整数所能表示的最大值为 65535，其十六进制表示为 FFFFH，因此 x 的十六进制表示为 $\mathrm{FFFFH}-\mathrm{5H}=\mathrm{FFFAH}$，所以 y 的十六进制表示为 0000 FFFAH。

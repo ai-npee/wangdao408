@@ -1,0 +1,43 @@
+% Source p303 tail and printed p304, ending Chapter 4.
+\oskeepanswer{C}
+\begin{booktext}
+虚拟文件系统（VFS）是操作系统内核中的一个抽象层，其核心目标是向上层应用程序提供统一的文件操作接口（如 open、read 等），进而屏蔽底层各类文件系统（如 ext4、NTFS 等）在实现细节上的差异。VFS 并不是一种在虚拟内存中实现的文件系统，也不存储实际数据，仅作为软件抽象存在。它不改变底层文件系统的数据组织方式，因此无法提升文件访问速度，读/写性能仍由具体文件系统结构及存储设备决定。此外，VFS 的设计支持多种文件系统类型，包括本地文件系统和网络文件系统（如 NFS），能够透明地访问远程文件。因此，只有关于 VFS 提供统一接口的描述准确反映了其本质功能。
+\end{booktext}
+\bookgroup{综合应用题}
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item 根据位示图的位置 \((i,j)\)，得出盘块的序号 \(b=i\times16+j\)；用 \(C\) 表示柱面号，\(H\) 表示磁头号，\(S\) 表示扇区号，则有
+\[
+C=b/(20\times8),\quad H=(b\% (20\times8))/8,\quad S=b\%8
+\]
+\item 分配：顺序扫描位示图，找出 1 个其值为“0”的二进制位（“0”表示空闲），利用上述公式将其转换成相应的序号 \(b\)，并修改位示图，置 \((i,j)=1\)。\par
+回收：将回收盘块的盘块号换算成位示图中的 \(i\) 和 \(j\)，转换公式为
+\[
+b=C\times20\times8+H\times8+S,\quad i=b/16,\quad j=b\%16
+\]
+最后将计算出的 \((i,j)\) 在位示图中置“0”。
+\end{booksteps}
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item 整个磁盘空间的存储块（扇区）数量为 \(4\times16\times100=6400\) 个。
+\item 位示图应为 6400 个位，用字长为 32 位（\(n=32\)）的单元来构造位示图时，需要 \(6400/32=200\) 个字。
+\item 位示图中第 18 个字的第 16 位（\(i=18,j=16\)）对应的块号为 \(32\times(18-1)+16=560\)。
+\end{booksteps}
+\booksection{本章疑难点}\label{sec:os-files-difficulties}
+\bookpoint{文件的物理分配方式的比较}
+\begin{booktext}
+文件的三种物理分配方式的比较如\booktabref{tab:os-file-allocation-comparison}所示。
+\end{booktext}
+\osmemorynumberedtable{tab:os-file-allocation-comparison}{文件三种分配方式的比较}{%
+\begin{tabular}{@{}C{44bp}|J{86bp}|J{127bp}|J{134bp}@{}}\toprule
+&\centering 访问第 \(n\) 条记录&\centering 优\qquad 点&\centering\arraybackslash 缺\qquad 点\\\hline
+连续分配&需要访问磁盘 1 次&顺序存取时速度快，文件定长时可根据文件起始地址及记录长度进行随机访问&文件存储要求连续的存储空间，会产生碎片，不利于文件的动态扩充\\\hline
+链接分配&需要访问磁盘 \(n\) 次&可解决外存的碎片问题，提高外存空间的利用率，动态增长较方便&只能按照文件的指针链顺序访问，查找效率低，指针信息存放消耗外存空间\\\hline
+索引分配&\(m\) 级需要访问磁盘 \(m+1\) 次&可以随机访问，文件易于增删&索引表增加存储空间的开销，索引表的查找策略对文件系统效率影响较大\\\bottomrule
+\end{tabular}}
+\bookpoint{文件打开的过程描述}
+\begin{bookcircledsteps}
+\item 检索目录，要求打开的文件应该是已经创建的文件，它应登记在文件目录中，否则会出错。在检索到指定文件后，就将其磁盘 inode 复制到活动 inode 表中。
+\item 将参数 mode 所给出的打开方式与活动 inode 中在创建文件时所记录的文件访问权限相比较，若合法，则此次打开操作成功。
+\item 当打开合法时，为文件分配用户打开文件表表项和系统打开文件表表项，并为后者设置初值，通过指针建立表项与活动 inode 之间的联系，再将文件描述符 fd 返回给调用者。
+\end{bookcircledsteps}

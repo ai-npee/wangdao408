@@ -1,0 +1,25 @@
+% Source page: pages-140
+\oskeepanswer{【解答】}
+\begin{booktext}
+在汽车行驶过程中，驾驶员活动与售票员活动之间的同步关系为：售票员关车门后，向驾驶员发开车信号，驾驶员接到开车信号后启动车辆，在汽车正常行驶过程中售票员售票，到站时驾驶员停车，售票员在车停后开门让乘客上下车。因此，驾驶员启动车辆的动作必须与售票员关车门的动作同步；售票员开车门的动作也必须与驾驶员停车同步。应设置两个信号量 S1, S2：S1 表示是否允许驾驶员启动汽车（初值为 0）；S2 表示是否允许售票员开门（初值为 0）。
+\end{booktext}
+\begin{bookannotatedcode}
+semaphore S1=0,S2=0;
+¤oscodeleft«¤textbf«Procedure driver»»¤textbf«Procedure Conductor»
+¤oscodeleft«{»{
+¤oscodeleft« while(1)»    while(1)
+¤oscodeleft« {»    {
+¤oscodeleft«     P(S1);»        关车门;
+¤oscodeleft«     Start;»        V(s1);
+¤oscodeleft«     Driving;»        售票;
+¤oscodeleft«     Stop;»        P(s2);
+¤oscodeleft«     V(S2);»        开车门;
+¤oscodeleft« }»        上下乘客;
+¤oscodeleft«}»    }
+¤oscodeleft«» }
+\end{bookannotatedcode}
+\oskeepanswer{【解答】}
+\begin{booktext}
+本题是一个典型的利用信号量实现前驱关系的同步问题。
+\end{booktext}
+% Original code begins here and continues in pages-141.tex.

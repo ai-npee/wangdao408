@@ -1,0 +1,22 @@
+% Source page: pages-078
+冲突。如\bookfigref{fig:broadcast-channel-communication} 所示，在广播信道中，节点 A、B、C、D 和 E 共享同一信道。若 A 与 C、B 与 D 同时通信且未加控制，则可能因信号干扰而通信失败。用于决定广播信道资源分配的协议属于数据链路层的\bookkai{介质访问控制}（Medium Access Control，MAC）子层。
+
+常见的介质访问控制方法包括：\bookbold{信道划分介质访问控制、随机访问介质访问控制和轮询访问介质访问控制}。其中，前者采用静态划分信道的方式，后两者则属于动态分配信道的方法。
+\end{booktext}
+\bookfigure{figures/broadcast_channel_communication}{广播信道的通信方式}{fig:broadcast-channel-communication}
+\booksubsection{信道划分介质访问控制}\label{subsec:channelized-medium-access}
+\begin{booktext}
+信道划分介质访问控制通过复用技术，将同一传输介质上的多个设备通信隔离开来，合理分配时域或频域资源。所谓\bookkai{复用}，是指在发送端将多个发送方的信号组合到一条物理信道上传输，在接收端再将复用信号分离，并交付给对应的接收方，如\bookfigref{fig:multiplexing-principle} 所示。当传输介质的带宽超过单个信号所需带宽时，复用技术还能有效提高传输系统的利用率。
+\end{booktext}
+\bookfigure{figures/multiplexing_principle}{复用原理示意图}{fig:multiplexing-principle}
+\begin{booktext}
+信道划分的实质是通过分时、分频、分码等方式，将一个广播信道在逻辑上划分为若干互不干扰的子信道，从而实现多个点对点通信。信道划分介质访问控制主要包括以下四种方式。
+\end{booktext}
+\bookpoint{时分复用（TDM）}
+\booktrack{时分复用的概念（2013）}
+\begin{booktext}
+时分复用（Time Division Multiplexing，TDM）将信道的传输时间划分为等长的时间片，构成一个 TDM 帧。每个用户在每个 TDM 帧中占用固定序号的时隙，且该时隙周期性出现（周期即为 TDM 帧长度）。所有用户在不同时间共享相同的信道资源，如\bookfigref{fig:time-division-multiplexing} 所示。需注意，TDM 帧是一段固定长度的时间间隔，与数据链路层的“帧”概念不同。
+\end{booktext}
+\bookfigure{figures/time_division_multiplexing}{时分复用的原理示意图}{fig:time-division-multiplexing}
+\begin{booktext}
+从某一时刻看，信道上传送的是某对用户之间的信号；从一段时间看，则是按时间分割的复用信号。由于 TDM 按固定次序分配时隙，当某用户暂无数据发送时，其分配的时隙仍被保留，\vadjust{\penalty-10000}\hfil\break%

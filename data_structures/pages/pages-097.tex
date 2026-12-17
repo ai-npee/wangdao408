@@ -1,0 +1,56 @@
+% Source page: pages-097
+\bookanswer{B}
+\begin{booktext}
+后缀表达式中，每个运算符均直接位于其两个操作数的后面，按照这样的方式逐步根据计算的优先级将每个计算式进行变换，即可得到后缀表达式。
+
+【另解】将两个直接操作数用括号括起来，再将操作符提到括号后，最后去掉括号。例如，对于 \texttt{(\DSCircledSub{1}(\DSCircledSub{2}a*(\DSCircledSub{3}b+c))-d)}，提出操作符并去掉括号后，可得后缀表达式为 \texttt{abc+*d-}。
+
+学完\bookxref{ch:trees}{第 5 章}后，可将表达式画成二叉树的形式，再用后序遍历即可求得后缀表达式。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+FIFO 页面替换算法用到了队列。其余的都只用到了栈。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+利用栈求表达式的值时，可以分别设立运算符栈和运算数栈，其原理不变。选项 B 中 \texttt{A} 入栈，\texttt{B} 入栈，计算得 \texttt{R1}，\texttt{C} 入栈，计算得 \texttt{R2}，\texttt{D} 入栈，计算得 \texttt{R3}，由此得栈深为 2。选项 A、C、D 依次计算得栈深为 4、3、3。因此选择选项 B。
+\end{booktext}
+\booknotice[技\quad 巧]{根据运算符优先级，统计已依次入栈但还未参与计算的运算符数。以选项 C 为例，当“\texttt{(}”“\texttt{A}”“\texttt{-}”入栈时，“\texttt{(}”和“\texttt{-}”还未参与运算，此时运算符栈大小为 2，“\texttt{B}”和“\texttt{*}”入栈时运算符栈大小为 3，“\texttt{C}”入栈时“\texttt{B*C}”运算，运算符栈大小为 2，以此类推。}
+\bookanswer{B}
+\begin{booktext}
+栈与递归有着紧密的联系。递归模型包括递归出口和递归体两个方面。递归出口是递归算法的出口，即终止递归的条件。递归体是一个递推的关系式。根据题意有
+
+\texttt{f(0)=2;}
+
+\texttt{f(1)=1*f(0)=2;}
+
+\texttt{f(f(1))=f(2)=2*f(1)=4}。
+\end{booktext}
+\bookanswer{C}
+\begin{dssidetext}[230bp]
+计算 \texttt{F(8)} 的递归调用树如\bookxref{fig:recursive-question-f8}{右图}所示：
+
+由\bookxref{fig:recursive-question-f8}{图}可知，递归函数 \texttt{F()} 调用的次数为 9。
+\end{dssidetext}%
+\begin{minipage}[t]{182bp}\vspace{0pt}\raggedleft
+\booktargettop{fig:recursive-question-f8}{\input{figures/recursive-question-f8}}
+\end{minipage}\par
+\bookanswer{C}
+\begin{booktext}
+首先，执行内层参数 \texttt{func(5)=func(3)+func(1)=4}，共执行 3 次 \texttt{func} 函数。然后，执行 \texttt{func(func(5))=func(4)=func(2)+func(0)=4}，因此第 4 个被执行的 \texttt{func} 函数是 \texttt{func(4)}。也可以采用画出递归调用树的方式，即某个函数的执行次序等于其在递归调用树的先序遍历中的次序。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+通常情况下，递归算法在计算机实际执行的过程中包含很多的重复计算，所以效率会低。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+调用函数时，系统会为调用者构造一个由参数表和返回地址组成的活动记录，并将记录压入系统提供的栈中，若被调用函数有局部变量，也要压入栈中。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+本题涉及\bookxref{ch:trees}{第 5 章}和\bookxref{ch:graphs}{第 6 章}的内容，图的广度优先搜索类似于树的层序遍历，都要借助于队列。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+使用栈可以模拟递归的过程，以此来消除递归，但对于单向递归和尾递归而言，可以用迭代的方式来消除递归，选项 A 正确。不同的入栈和出栈组合操作，会产生许多不同的输出序列，B%

@@ -1,0 +1,46 @@
+% Source page: pages-153; opening finishes the alternative answer 03 from printed p152.
+的分支上。只有 $n$ 和 $m$ 分别处于 $p$ 的左右分支上，$m$ 为祖先结点且 $n$ 位于 $m$ 的左分支，$n$ 为祖先结点且 $m$ 位于 $n$ 的右分支，符合题意。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+后序遍历的顺序是 LRN，若 $n$ 在 N 的左子树上，$m$ 在 N 的右子树上，则在后序遍历的过程中 $n$ 在 $m$ 之前访问；若 $n$ 是 $m$ 的子孙，设 $m$ 在 N 的位置，则 $n$ 无论是在 $m$ 的左子树还是在右子树，在后序遍历的过程中 $n$ 都在 $m$ 之前访问。其他都不可以。选项 C 要成立，就需加上两个结点位于同一层这个条件。
+\end{booktext}
+\begin{dssidetext}[319bp]
+\bookanswer{C}
+在二叉树的数组存储结构中，下标为 $i$ 的结点的左右孩子的下标分别为 $2i+1$ 和 $2i+2$（若存在），画出二叉树的形态如下\bookxref{fig:binary-traversal-array-answer-tree}{右图}所示，则后序遍历序列为 \textit{gdbhefca}。
+\end{dssidetext}%
+\DSSideUnnumbered{98bp}{fig:binary-traversal-array-answer-tree}{\input{figures/binary-traversal-array-answer-tree}}
+\bookanswer{B}
+\begin{booktext}
+三种遍历方式中，访问左右子树的先后顺序是不变的，只是访问根结点的顺序不同，因此叶结点的先后顺序完全相同。此外，读者可以采用特殊值法，画一个结点数为 3 的满二叉树，采用三种遍历方式来验证答案的正确性。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+对每个顶点从 1 开始按序编号，要求结点编号大于其左右孩子编号，并且左孩子编号小于右孩子编号。编号越大说明遍历顺序越靠后，因此，三者遍历顺序为先左子树、再右子树、后根结点。4 个选项中仅后序遍历满足要求。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+结点 $v$ 的编号比其左子树上的最小编号还小，而 $v$ 的右子树中的最小编号大于 $v$ 的左子树中的最大编号，因此 $v$ 的编号比其左右子树上的所有编号都小，显然是按先序遍历次序。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+先序为 $A$、$B$、$C$ 的不同二叉树共有 5 种，其中后序为 $C$、$B$、$A$ 的有 4 种（前 4 种），都是单支树，如\bookxref{fig:binary-prepost-single-branch-answer}{下图}所示。
+\end{booktext}
+\begin{bookmap}
+\booktargettop{fig:binary-prepost-single-branch-answer}{\input{figures/binary-prepost-single-branch-answer}}
+\end{bookmap}
+\bookanswer{C}
+\begin{booktext}
+7 个结点的完全二叉树是一棵 3 层的满二叉树，画出相应的树形，根据后序遍历序列填入相应的结点，得到相应的完全二叉树，求得其先序遍历序列为 \textit{ABCDEFG}。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+二叉树的先序遍历为 NLR，后序遍历为 LRN。根据题意，在先序序列中 $X$ 在 $Y$ 之前，在后序序列中 $X$ 在 $Y$ 之后，若设 $X$ 在根的位置，$Y$ 在其左子树或右子树中，即满足要求。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+先序序列是 $\cdots a\cdots b\cdots$，因此 $a$ 和 $b$ 结点的 3 种情况如\bookxref{fig:binary-pre-in-relations-answer}{下图(a)～(c)}所示。中序序列是 $\cdots b\cdots a\cdots$，因此 $a$ 和 $b$ 结点的 3 种情况如\bookxref{fig:binary-pre-in-relations-answer}{下图(d)～(f)}所示，相同部分是 $b$ 在 $a$ 的左子树中。
+\end{booktext}
+\begin{bookmap}
+\booktargettop{fig:binary-pre-in-relations-answer}{\input{figures/binary-pre-in-relations-answer}}
+\end{bookmap}

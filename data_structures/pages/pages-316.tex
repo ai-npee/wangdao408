@@ -1,0 +1,22 @@
+% Source page: pages-316; applied answer 01 completion and answer 02 steps 1–3.
+\begin{bookmap}\def\DSBTStage{1}\booktargettop{fig:b-tree-mixed-insert-applied-01-first}{\input{figures/b-tree-mixed-insert-applied-01}}\end{bookmap}
+\begin{booktext}
+如\bookxref{fig:b-tree-mixed-insert-applied-01-first}{上图}所示，首先插入 20, 30，结点内关键字个数不超过 $m-1=2$，不会引起分裂；插入 50，插入 20, 30 所在的结点，引起分裂，结点内第 $\lceil m/2\rceil$ 个关键字 30 上升为父结点。
+\end{booktext}
+\begin{bookmap}\def\DSBTStage{2}\booktargettop{fig:b-tree-mixed-insert-applied-01-second}{\input{figures/b-tree-mixed-insert-applied-01}}\end{bookmap}
+\begin{booktext}
+如\bookxref{fig:b-tree-mixed-insert-applied-01-second}{上图}所示，插入 52，插入 50 所在的结点，不会引起分裂；继续插入 60，插入 50, 52 所在的结点，引起分裂，52 上升到父结点中，不会引起父结点的分裂。
+\end{booktext}
+\begin{bookmap}\def\DSBTStage{3}\booktargettop{fig:b-tree-mixed-insert-applied-01-third}{\input{figures/b-tree-mixed-insert-applied-01}}\end{bookmap}
+\begin{dssidetext}[263bp]
+如\bookxref{fig:b-tree-mixed-insert-applied-01-third}{上图}所示，插入 68，插入 60 所在的结点，不会引起分裂；继续插入 70，插入 60, 68 所在的结点，引起分裂，68 上升为新的父结点，68 上升到 30, 52 所在的结点后，会继续引起该结点的分裂，所以 52 上升为新的根结点。最后得到的 B 树如\bookxref{fig:b-tree-mixed-insert-applied-01-last}{右图}所示。
+\end{dssidetext}\def\DSBTStage{4}\DSSideUnnumbered{149bp}{fig:b-tree-mixed-insert-applied-01-last}{\input{figures/b-tree-mixed-insert-applied-01}}
+\bookanswer{\bookhei{【解答】}}
+\begin{dsanswersteps}
+\DSAnswerStep{插入 90：将 90 插入 100 所在的结点，插入 90 后该结点中的元素个数不超过 $\lceil3/2\rceil=2$，不会引起结点的分裂，插入后的 B 树如\bookxref{fig:b-tree-modification-applied-02-insert-90}{下图}所示。}
+\begin{bookmap}\def\DSBTStage{1}\booktargettop{fig:b-tree-modification-applied-02-insert-90}{\input{figures/b-tree-modification-applied-02}}\end{bookmap}
+\begin{dssidetext}[262bp]
+\DSAnswerStep{插入 25：将 25 插入 8, 20 所在的结点，插入后结点内的元素个数为 3，引起分裂。所以将结点内的中间元素 20 上升到父结点中，此时父结点中的元素个数为 2（元素 20 和 30），不会引起继续分裂，插入 25 后的 B 树如\bookxref{fig:b-tree-modification-applied-02-insert-25}{右图}所示。}
+\end{dssidetext}\def\DSBTStage{2}\DSSideUnnumbered{153bp}{fig:b-tree-modification-applied-02-insert-25}{\input{figures/b-tree-modification-applied-02}}
+\DSAnswerStep{插入 45：将 45 插入 35, 40 所在的结点，引起分裂，中间元素 40 上升到父结点（20, 30 所在的结点）中，引起父结点分裂，中间元素 30 上升到父结点（50 所在的结点）中，两次分裂后的 B 树如\bookxref{fig:b-tree-modification-applied-02-insert-45}{下图}所示。}
+\begin{bookmap}\def\DSBTStage{3}\booktargettop{fig:b-tree-modification-applied-02-insert-45}{\input{figures/b-tree-modification-applied-02}}\end{bookmap}

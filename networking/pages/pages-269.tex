@@ -1,0 +1,39 @@
+% Source page: pages-269
+\NetProofPage
+\bookchoices[mode=four]{请求方}{响应方}{硬件}{软件}
+\bookquestion{用户提出服务请求，网络将用户请求传送到服务器；服务器执行用户请求，完成所要求的操作并将结果送回用户，这种工作模型称为（\quad）。}
+\bookchoices[mode=two]{C/S 模型}{P2P 模型}{CSMA/CD 模型}{令牌环模型}
+\bookquestion{下面关于客户/服务器模型的描述，（\quad）存在错误。}
+\wdrow{I.\enspace 客户端必须提前知道服务器的地址，而服务器则不需要提前知道客户端的地址}
+\wdrow{II.\enspace 客户端主要实现如何显示信息与收集用户的输入，而服务器主要实现数据的处理}
+\wdrow{III.\enspace 浏览器显示的内容来自服务器}
+\wdrow{IV.\enspace 客户端是请求方，即使连接建立后，服务器也不能主动发送数据}
+\bookchoices[mode=four]{I、IV}{III、IV}{仅 IV}{仅 III}
+\bookquestion{下列关于客户/服务器模型的说法中，不正确的是（\quad）。}
+\bookchoices[mode=vertical]{服务器专用于完成某些服务，而客户则作为这些服务的使用者}{客户通常位于前端，服务器通常位于后端}{客户和服务器通过网络实现协同计算任务}{客户是面向任务的，服务器是面向用户的}
+\bookquestion{以下关于 P2P 概念的描述中，错误的是（\quad）。}
+\setcounter{wdoption}{0}
+\NetRoutingChoice{P2P 是网络节点之间采取对等方式直接交换信息的工作模型}
+\NetRoutingChoice{P2P 通信模式是指 P2P 网络中对等节点之间的直接通信能力}
+\NetRoutingChoice{P2P 网络是指与互联网并行建设的、由对等节点组成的物理网络}
+\NetRoutingChoice{P2P 实现技术是指为实现对等节点之间直接通信的功能所需要设计的协议、软件等}
+\bookquestion{【2019 统考真题】下列关于网络应用模型的叙述中，错误的是（\quad）。}
+\bookchoices[mode=vertical]{在 P2P 模型中，节点之间具有对等关系}{在客户/服务器（C/S）模型中，客户与客户之间可以直接通信}{在 C/S 模型中，主动发起通信的是客户，被动通信的是服务器}{在向多用户分发一个文件时，P2P 模型通常比 C/S 模型所需的时间短}
+\booksubsection{答案与解析}
+\NetSingleHeading
+\bookquestion{A}
+\begin{booktext}
+客户既不是硬件，又不是软件，只是服务的请求方，服务器才是响应方。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+用户提出服务请求，网络将用户请求传送到服务器；服务器执行用户请求，完成所要求的操作并将结果送回用户，这种工作模型称为客户/服务器模型，即 C/S 模型。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+在连接未建立前，服务器在某一个端口上监听。客户端是连接的请求方，客户端必须事先知道服务器的地址才能发出连接请求，而服务器则从客户端发来的数据包中获取客户端的地址。一旦连接建立，服务器就能响应客户端请求的内容，服务器也能主动发送数据给客户端，用于一些消息的通知，如一些错误的通知。所以只有说法 IV 错误。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+客户的作用是根据用户需求向服务器发出服务请求，并将服务器返回的结果呈现给用户，因
+\end{booktext}

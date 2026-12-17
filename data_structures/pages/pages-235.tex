@@ -1,0 +1,42 @@
+% Source page: pages-235; critical-path definitions and their original notes.
+\begin{dsgraphcircledsteps}
+\item 只有在某顶点所代表的事件发生后，从该顶点出发的各有向边所代表的活动才能开始；
+\item 只有当进入某顶点的各有向边所代表的活动都已完成时，该顶点所代表的事件才能发生。
+\end{dsgraphcircledsteps}
+在 AOE 网中，通常仅有一个入度为 0 的顶点，称为开始顶点（源点），表示整个工程的起点；同时仅有一个出度为 0 的顶点，称为结束顶点（汇点），表示整个工程的终点。
+\booktrack{关键路径的性质与应用（2020、2025）}
+在 AOE 网中，有些活动可以并行进行。从源点到汇点可能存在多条有向路径，且这些路径的长度（路径上各边权值之和）可能不同。尽管不同路径上的活动所需时间各异，但只有在所有活动都完成后，整个工程才算结束。因此，在所有从源点到汇点的路径中，路径长度最大的那条路径被称为关键路径，而把关键路径上的活动称为关键活动。
+
+\textbf{完成整个工程所需的最短时间等于关键路径的长度}，即该路径上所有活动持续时间之和。\textbf{关键活动决定了工程的总工期}，若任一关键活动延迟，整个工程的完成时间将随之推迟。因此，只要识别出关键活动，就能确定关键路径，并得出工程的最早完成时间。
+
+下面给出在寻找关键活动时所用到的几个\textbf{关键参量}的定义。
+\end{booktext}
+\bookpoint{事件 $v_k$ 的最早发生时间 $v_e(k)$}\label{pt:critical-earliest-event}
+\begin{booktext}
+指从源点 $v_1$ 到顶点 $v_k$ 的最长路径长度。该值决定了所有从 $v_k$ 开始的活动能够开工的最早时间。可用以下递推公式计算：
+
+\booktarget{eq:critical-earliest-event-time}$v_e(\text{源点})=0$\par
+$v_e(k)=\operatorname{Max}\{v_e(j)+\operatorname{Weight}(v_j,v_k)\}$\par
+\noindent 其中，$v_k$ 是 $v_j$ 的任意后继，$\operatorname{Weight}(v_j,v_k)$表示有向边 $\langle v_j,v_k\rangle$ 上的权值。
+\end{booktext}
+\booknotice{计算 $v_e()$ 时，可在拓扑排序过程中同步进行：
+\begin{dsgraphcircledsteps}
+\item 初始时，令 $v_e[1\ldots n]=0$。
+\item 每当输出一个入度为 0 的顶点 $v_j$，就计算其所有直接后继顶点 $v_k$ 的最早发生时间，若 $v_e[j]+\operatorname{Weight}(v_j,v_k)>v_e[k]$，则更新 $v_e[k]=v_e[j]+\operatorname{Weight}(v_j,v_k)$。重复此过程，直至输出全部顶点。
+\end{dsgraphcircledsteps}}
+\bookpoint{事件 $v_k$ 的最迟发生时间 $v_l(k)$}\label{pt:critical-latest-event}
+\begin{booktext}
+指在不推迟整个工程完成时间的前提下，事件 $v_k$ 必须发生的最晚时间，以保证其所有后继事件 $v_j$ 均不晚于各自的最迟发生时间 $v_l(j)$ 发生。可用以下递推公式计算：
+
+\booktarget{eq:critical-latest-event-time}$v_l(\text{汇点})=v_e(\text{汇点})$\par
+$v_l(k)=\operatorname{Min}\{v_l(j)-\operatorname{Weight}(v_k,v_j)\}$\par
+\noindent 其中，$v_k$ 是 $v_j$ 的任意前驱。
+\end{booktext}
+\booknotice{计算 $v_l(k)$ 时，需按逆拓扑顺序进行。可在拓扑排序时用栈记录顶点顺序，排序结束后从栈顶到栈底即为逆拓扑序列。
+\begin{dsgraphcircledsteps}
+\item 初始时，令 $v_l[1\ldots n]=v_e[n]$。
+\item 依次弹出栈顶顶点 $v_j$，计算其所有直接前驱顶点 $v_k$ 的最迟发生时间，若 $v_l[j]-\operatorname{Weight}(v_k,v_j)<v_l[k]$，则更新 $v_l[k]=v_l[j]-\operatorname{Weight}(v_k,v_j)$。重复此过程，直至栈空。
+\end{dsgraphcircledsteps}}
+\bookpoint{活动 $a_i$ 的最早开始时间 $e(i)$}\label{pt:critical-earliest-activity}
+\begin{booktext}
+指该活动所对应弧的起点事件的最早发生时间。若边 $\langle v_k,v_j\rangle$表示活动 $a_i$，则有

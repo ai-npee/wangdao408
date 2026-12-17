@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.55bp,t/.style={font=\fontsize{7.3bp}{8.1bp}\selectfont,inner sep=0bp}]
+\node[t] at(88,0){root}; \draw(88,5)--(88,13) (0,20)|-(132,13)--(132,20);
+\foreach \x/\nm in {0/bin,22/dev,44/etc,66/boot,110/usr,132/tmp}{\draw(\x,13)--(\x,20);\node[t]at(\x,25){\nm};}
+\draw(110,30)--(110,38) (15,45)|-(147,38)--(147,45);
+\foreach \x/\nm in {15/like,37/marg,59/mik,81/za,125/you,147/he}{\draw(\x,38)--(\x,45);\node[t]at(\x,50){\nm};}
+\draw(147,55)--(147,63) (116,70)|-(176,63)--(176,70);
+\foreach \x/\nm in {116/file1,147/dir1,176/dir2}{\draw(\x,63)--(\x,70);\node[t]at(\x,75){\nm};}
+\draw(147,80)--(147,88)--(147,96) (105,96)|-(147,90) (126.5,90)--(126.5,96);
+\draw(176,80)--(176,90) (165,96)|-(187,90)--(187,96);
+\foreach \x/\nm in {105/A,126.5/B,147/C,165/D,187/E}{\node[t]at(\x,101){\nm};}
+\end{tikzpicture}

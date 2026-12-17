@@ -1,0 +1,47 @@
+% Source page: pages-113
+这些过程来完成。这组过程可根据资源的当前状态决定是否允许访问：若条件满足，则处理请求；否则，将进程阻塞。由此确保任一时刻至多只有一个进程使用该共享资源，从而统一管理所有对共享资源的访问，实现进程互斥。这个由共享数据结构及其操作过程共同组成的资源管理程序，称为\bookbold{管程}（monitor）。形式上，管程定义了一个数据结构，以及一组可在该数据结构上被并发进程调用的操作；这些操作不仅能修改管程内部的数据，还能协调进程之间的同步行为。
+
+形式上，一个管程由以下四部分组成。
+\end{booktext}
+\begin{bookcircledsteps}
+\item 管程的名称。
+\item 局部于管程内部的共享数据结构说明。
+\item 对该数据结构进行操作的一组过程（或函数）。
+\item 对共享数据进行初始化的语句。
+\end{bookcircledsteps}
+\begin{booktext}
+\indent\booktarget{ex:os-monitor-demo}典型的管程定义如下：
+\end{booktext}
+\begin{bookannotatedcode}
+monitor Demo{        //¤bookcircled[7bp]«1» 定义一个名称为 Demo 的管程
+    //¤bookcircled[7bp]«2» 定义共享数据结构，对应系统中的某种共享资源
+    共享数据结构 S;
+    //¤bookcircled[7bp]«4» 对共享数据结构初始化的语句
+    init_code(){
+        S=5;         //初始可用资源数为 5
+    }
+    take_away(){     //¤bookcircled[7bp]«3» 操作过程 1：申请资源
+        对共享数据结构 S 的一系列处理;
+        S--;         //可用资源数-1
+        ...
+    }
+    give_back(){     //¤bookcircled[7bp]«3» 操作过程 2：归还资源
+        对共享数据结构 S 的一系列处理;
+        S++;         //可用资源数+1
+        ...
+    }
+}
+\end{bookannotatedcode}
+\begin{booktext}
+熟悉面向对象程序设计的读者会发现，管程与\bookbold{类}（class）高度相似。
+\end{booktext}
+\begin{booksteps}
+\item \bookbold{封装性}：管程将对共享资源的操作封装起来，其内部的共享数据结构只能被管程自身的过程访问。外部进程必须通过调用这些过程才能访问资源。例如，\bookxref{ex:os-monitor-demo}{在上例中}，申请资源需调用 take\_away()，归还资源则需调用 give\_back()。
+\item \bookbold{互斥性}：任一时刻仅允许一个进程执行管程内的过程，从而实现互斥访问。若多个进程同时调用 take\_away()或 give\_back()，则只有当前进程完成其所调用的过程后，下一个进程才能开始执行，这一机制确保了对共享数据 S 的互斥访问。
+\end{booksteps}
+\begin{booktext}
+\bookbold{管程与进程的区别}：\bookcircled{1} 进程拥有私有数据结构（如 PCB），而管程管理的是公共数据结构（如缓冲区）。\bookcircled{2} 进程执行通用计算任务，而管程专注于同步控制与资源管理。\bookcircled{3} 引入进程是为了实现并发，而引入管程是为了解决共享资源的互斥访问问题。\bookcircled{4} 进程是主动执行的实体，而管程是被动调用的模块，即进程通过调用管程中的过程来操作共享数据。\bookcircled{5} 多个进程可并发执行，但对同一管程的多个调用是互斥的，即同一时刻仅一个进程可在该管程内执行。\bookcircled{6} 进程具有动态的生命周期（从创建到撤销），而管程是操作系统中的静态资源管理模块，仅供进程调用。
+\end{booktext}
+\bookpoint{条件变量}\label{point:os-monitor-conditions}
+\begin{booktext}
+当一个进程进入管程后，若因条件不满足而需要等待，它必须释放对管程的占用；否则，其他进程将无法进入管程，从而导致系统停滞。为解决这一问题，管程引入了条件变量（condition），将不同的阻塞原因分别抽象为独立的条件变量。通常，一个进程可能因多种条件不满足而被阻塞，因此管%

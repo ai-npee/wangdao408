@@ -1,0 +1,39 @@
+% Source page: pages-145; start of source closes the listing owned by printed p144. Numbered steps continue on p146.
+\begin{booktext}
+建立中序线索二叉树的主过程如下：
+\end{booktext}
+\begin{dsbalancedcode}
+void CreateInThread(ThreadTree T){
+    ThreadTree pre=NULL;
+    if(T!=NULL){                    //非空二叉树，线索化
+        InThread(T,pre);            //线索化二叉树
+        pre->rchild=NULL;           //处理遍历的最后一个结点
+        pre->rtag=1;
+    }
+}
+\end{dsbalancedcode}
+\begin{booktext}
+为方便遍历，可在线索链表上增设一个\textbf{头结点}：其 \texttt{lchild} 指向根结点；\texttt{rchild} 指向中序序列的最后一个结点；中序序列的第一个结点的 \texttt{lchild} 和最后一个结点的 \texttt{rchild} 均指向头结点。如此，便形成一个\textbf{双向循环线索链表}，从而支持正向与反向的高效遍历，如\bookfigref{fig:binary-tree-threaded-head} 所示。
+\end{booktext}
+\bookfigure{figures/binary-tree-threaded-head}{带头结点的中序线索二叉树}{fig:binary-tree-threaded-head}
+\bookpoint{中序线索二叉树的遍历}
+\begin{booktext}
+中序线索二叉树的结点中已隐含前驱和后继信息，因此\textbf{遍历时无须借助栈或递归}。只需先找到中序序列的第一个结点，然后依次查找每个结点的后继，直至后继为空（或回到头结点）。在中序线索二叉树中，查找结点后继的规则如下：若结点的 \texttt{rtag} 为 1，则 \texttt{rchild} 直接指向其后继；若 \texttt{rtag} 为 0，则其后继为右子树中最左下结点（右子树的中序第一个结点）。
+
+不含头结点的中序线索二叉树遍历相关算法如下。
+\end{booktext}
+\begin{booksteps}
+\item 求中序序列中的第一个结点：
+\begin{dsbalancedcode}
+ThreadNode *Firstnode(ThreadNode *p){
+    while(p->ltag==0) p=p->lchild;   //沿左孩子链走到最左下结点
+    return p;
+}
+\end{dsbalancedcode}
+\item 求结点 \texttt{p} 在中序序列中的后继：
+\begin{dsbalancedcode}
+ThreadNode *Nextnode(ThreadNode *p){
+    if(p->rtag==0) return Firstnode(p->rchild); //右子树中最左下结点
+    else return p->rchild;          //若 rtag==1 则直接返回后继线索
+}
+\end{dsbalancedcode}

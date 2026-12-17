@@ -1,0 +1,43 @@
+% Source page: pages-251; answer-35 distance table, explanations through 38 and first event-time table.
+\bookgrid{\booktargettop{tab:dijkstra-rounds-answer-35}{%
+\setlength\tabcolsep{3bp}%
+\begin{tabular}{c|c|c|c|c|c}
+\noalign{\hrule height .8bp}
+顶\enspace 点&\textbf{第 1 轮}&\textbf{第 2 轮}&\textbf{第 3 轮}&\textbf{第 4 轮}&\textbf{第 5 轮}\\\hhline{-|-|-|-|-|-}
+2&\DSDijkstraCell{5\\$v_1\to v_2$}&\cellcolor{black!17}\DSDijkstraCell{5\\$v_1\to v_2$}&&&\\\hhline{-|-|-|-|-|-}
+3&$\infty$&$\infty$&\cellcolor{black!17}\DSDijkstraCell{7\\$v_1\to v_2\to v_3$}&&\\\hhline{-|-|-|-|-|-}
+4&$\infty$&\DSDijkstraCell{11\\$v_1\to v_5\to v_4$}&\DSDijkstraCell{11\\$v_1\to v_5\to v_4$}&\DSDijkstraCell{11\\$v_1\to v_5\to v_4$}&\cellcolor{black!17}\DSDijkstraCell{11\\$v_1\to v_5\to v_4$}\\\hhline{-|-|-|-|-|-}
+5&\cellcolor{black!17}\DSDijkstraCell{4\\$v_1\to v_5$}&&&&\\\hhline{-|-|-|-|-|-}
+6&$\infty$&\DSDijkstraCell{9\\$v_1\to v_5\to v_6$}&\DSDijkstraCell{9\\$v_1\to v_5\to v_6$}&\cellcolor{black!17}\DSDijkstraCell{9\\$v_1\to v_5\to v_6$}&\\\hhline{-|-|-|-|-|-}
+集合 $S$&$\{1,5\}$&$\{1,5,2\}$&$\{1,5,2,3\}$&$\{1,5,2,3,6\}$&$\{1,5,2,3,6,4\}$\\
+\noalign{\hrule height .8bp}
+\end{tabular}}}
+\begin{booktext}
+快速解法。依次观察从顶点 1 到其他顶点的最短路径长度：顶点 1 到顶点 2 的最短路径长度为 5；顶点 1 到顶点 3 的最短路径长度为 $5+2=7$；顶点 1 到顶点 4 的最短路径长度为 11；顶点 1 到顶点 5 的最短路径长度为 4；顶点 1 到顶点 6 的最短路径长度为 $4+5=9$；最终 \texttt{dist[]}=$\{0,5,7,11,4,9\}$，根据 \texttt{dist} 数组值从小到大选择顶点顺序为 $1,5,2,3,6,4$。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+采用邻接表作为 AOV 网的存储结构进行拓扑排序，需要对 $n$ 个顶点做入栈、出栈、输出各一次，当处理 $e$ 条边时，需要检测这 $n$ 个顶点的边链表结点，共需要的时间为 $O(n+e)$。若采用邻接矩阵作为 AOV 网的存储结构进行拓扑排序，在处理 $e$ 条边时需对每个顶点检测相应矩阵中的某一行，寻找与它相关联的边，以便对这些顶点的入度减 1，需要的时间代价为 $O(n^2)$。
+
+【补充】有两种常用的拓扑排序算法：基于 BFS 的算法和基于 DFS 的算法。本题未指明采用哪种算法，因此只需验证一种算法即可（说明两种算法在对应条件下的时间复杂度相同）。
+
+基于 BFS 的算法的思想：首先找到所有入度为 0 的顶点，将它们加入一个队列，并将它们作为拓扑序列的起始部分；然后依次从队列中取出顶点，并删除它们与后继顶点的所有边。若某个后继顶点的入度变为 0，则将它也加入队列，并将它加入拓扑序列，重复这个过程。
+
+基于 DFS 的算法的思想：在 DFS 调用过程中设定一个时间标记，当 DFS 调用结束时，对各顶点计时，进而按结束时间从大到小排序，可以得到一个拓扑序列。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+拓扑排序每次选取入度为 0 的顶点输出，经观察不难发现拓扑序列前两位一定是 1, 5 或 5, 1（因为只有 1 和 5 的入度均为 0，且其他顶点都不满足仅有 1 或仅有 5 作为前驱）。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+活动 $d$ 的最早开始时间等于该活动弧的起点所表示的事件的最早发生时间，活动 $d$ 的最早开始时间等于事件 2 的最早发生时间 $\max\{a,b+c\}=\max\{3,12\}=12$。活动 $d$ 的最迟开始时间等于该活动弧的终点所表示的事件的最迟发生时间与该活动所需时间之差，先算出图中关键路径长度为 27（对于不复杂的选择题，找出所有路径计算长度），那么事件 4 的最迟发生时间为 $\min\{27-g\}=\min\{27-6\}=21$，活动 $d$ 的最迟开始时间为 $21-d=21-7=14$。
+
+常规方法：按照关键路径算法算得到\bookxref{tab:aoe-timing-event-answer-38}{下表}。
+\end{booktext}
+\bookgrid{\booktargettop{tab:aoe-timing-event-answer-38}{%
+\begin{tabular}{|c|*{6}{c|}}\hline
+\makebox[54bp]{}&\makebox[29bp]{$v_1$}&\makebox[29bp]{$v_2$}&\makebox[29bp]{$v_3$}&\makebox[29bp]{$v_4$}&\makebox[29bp]{$v_5$}&\makebox[29bp]{$v_6$}\\\hline
+$v_e(i)$&0&12&8&19&18&27\\\hline
+$v_l(i)$&0&12&8&21&18&27\\\hline
+\end{tabular}}}

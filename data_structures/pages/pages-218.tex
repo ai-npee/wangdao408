@@ -1,0 +1,34 @@
+% Source page: pages-218; DFS analysis, connectivity, and opening of multiple-choice question 01, continued in p219.
+\bookpoint{DFS 算法的性能分析}
+\begin{booktext}
+DFS 算法通常以递归形式实现，其执行过程依赖系统提供的递归工作栈，在最坏情况下，递归深度可达 $|V|$，因此空间复杂度为 $O(|V|)$。
+
+图的遍历本质上是通过边依次访问邻接点的过程。因此，无论是深度优先搜索还是广度优先搜索，其时间复杂度仅取决于图的存储结构，而与访问顺序无关。具体而言：采用\textbf{邻接矩阵}存储时，对每个顶点需扫描整行以查找邻接点，总时间复杂度为 $O(|V|^2)$；采用\textbf{邻接表}存储时，每个顶点和每条边均被访问常数次，总时间复杂度为 $O(|V|+|E|)$。
+\end{booktext}
+\bookpoint{深度优先的生成树和生成森林}
+\begin{booktext}
+与广度优先搜索类似，深度优先搜索在遍历过程中也会形成一棵深度优先生成树。其存在的前提是图必须是连通的。只有对连通图调用 DFS 时，才能得到一棵覆盖所有顶点的生成树；若图是非连通的，DFS 将为每个连通分量分别生成一棵树，这些树共同构成深度优先生成森林，如\bookfigref{fig:depth-first-spanning-forest} 所示。注意，不论是采用 DFS 还是采用 BFS 方法，\textbf{基于邻接表得到的生成树是不唯一的}，而\textbf{基于邻接矩阵和同一源点所得到的生成树是唯一的}。
+\end{booktext}
+\bookfigure{figures/depth-first-spanning-forest}{图的深度优先生成森林}{fig:depth-first-spanning-forest}
+\booksubsection{图的遍历与图的连通性}\label{subsec:graph-traversal-connectivity}
+\begin{booktext}
+图的遍历算法\textbf{可用于判断图的连通性}。
+
+为了确保遍历图中所有顶点（无论图是否连通），在 \texttt{BFSTraverse()} 和 \texttt{DFSTraverse()} 中均添加了一个外层 \texttt{for} 循环：从每个尚未被访问的顶点出发，启动一次新的 BFS 或 DFS。
+
+对于\textbf{无向图}，若图是连通的，则只需一次遍历即可访问所有顶点；若图是非连通的，则一次遍历仅能覆盖其所在连通分量的所有顶点。因此，调用 \texttt{BFS(G,i)} 或 \texttt{DFS(G,i)} 的次数\textbf{恰好等于该图的连通分量数}，因为每次调用都会遍历一个连通分量中的所有顶点。
+
+对于\textbf{有向图}，情况略有不同。仅当从初始顶点到达图中每个顶点都存在路径时，才能通过一次遍历访问到所有顶点；否则，将不能访问所有顶点。即使整个图是弱连通的，也可能包含强连通分量和非强连通分量。
+\end{booktext}
+\begin{dssidetext}[292bp]
+\noindent 在非强连通分量中，单次调用 \texttt{BFS(G,i)} 或 \texttt{DFS(G,i)} 不一定能访问到该子图的所有顶点。例如，某些顶点可能无法从初始顶点到达，尽管它们之间可能存在路径。因此，对于有向图，同样需要外层循环以确保所有顶点被覆盖，如\bookfigref{fig:directed-traversal-weakly-connected} 所示。
+\end{dssidetext}%
+\DSSideFigure[123bp]{figures/directed-traversal-weakly-connected}{有向图的非强连通分量}{fig:directed-traversal-weakly-connected}
+\Needspace{95bp}
+\booksubsection{本节试题精选}\label{subsec:graph-traversal-questions}
+\bookgroup{单项选择题}
+\DSLongQuestion{下列关于广度优先算法的说法中，正确的是（\quad）。}
+\begin{dsromansteps}
+\item 当各边的权值相等时，广度优先算法可以解决单源最短路径问题
+\item 当各边的权值不等时，广度优先算法可用来解决单源最短路径问题
+\item 广度优先遍历算法类似于树中的后序遍历算法

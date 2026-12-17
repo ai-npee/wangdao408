@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.59bp,font=\wdsize{7.6}{9.2},>=stealth]
+\draw[-stealth](-7,56)--(205,56);
+\draw[-stealth](-7,0)--(205,0);
+\foreach \left/\lab in {0/1,14/2,28/3,77/{$W_{\mathrm s}$},112/{$W_{\mathrm s}+1$},126/{$W_{\mathrm s}+2$}}{
+ \filldraw[fill=black!21](\left,56)--(\left+14,56)--(\left+63,0)--(\left+49,0)--cycle;
+ \node[rotate=-51,inner sep=0bp]at(\left+31.5,27.7){数据帧 \lab};
+}
+\draw[-stealth](63,0)--(112,56);
+\draw[-stealth](77,0)--(126,56);
+\node[rotate=49,inner sep=.2bp]at(91,21.5){ACK};
+\node[rotate=49,inner sep=.2bp]at(100.3,15){ACK};
+\draw[stealth-stealth](0,60.1)--(14,60.1);
+\draw[stealth-stealth](14,60.1)--(112,60.1);
+\draw(0,56)--(0,63) (14,56)--(14,63) (112,56)--(112,63);
+\node[anchor=south,align=center,inner sep=.5bp,font=\wdsize{7.25}{8.4}]at(7,64){一个帧的传输时延\\60ms};
+\node[anchor=south,inner sep=.5bp,font=\wdsize{7.25}{8.4}]at(70,61.9){2倍的单向传播时延\(2\times240\mathrm{ms}\)};
+\node[anchor=east,inner sep=0bp]at(-8,56){发送方};
+\node[anchor=east,inner sep=0bp]at(-8,0){接收方};
+\node[anchor=south,inner sep=0bp]at(203,60){\(t\)};
+\node[anchor=north,inner sep=0bp]at(203,-3){\(t\)};
+\node[inner sep=0bp]at(77,28){\(\cdots\cdots\)};
+\node[inner sep=0bp]at(179,28){\(\cdots\cdots\)};
+\end{tikzpicture}

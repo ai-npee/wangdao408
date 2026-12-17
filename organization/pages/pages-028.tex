@@ -1,0 +1,33 @@
+% Source page: pages-028
+\bookquestion{若 $[x]_{\text{补}}=1,x_1x_2x_3x_4x_5x_6$，其中 $x_i$ 取 0 或 1，若要 $x>-32$，应当满足（\quad）。}\label{ex:complement-more-32}
+\bookchoices[mode=two]{$x_1$ 为 0，其他各位任意}{$x_1$ 为 1，其他各位任意}{$x_1$ 为 1，$x_2\cdots x_6$ 中至少有一位为 1}{$x_1$ 为 0，$x_2\cdots x_6$ 中至少有一位为 1}
+\bookquestion{设 $x$ 为整数，$[x]_{\text{补}}=1,x_1x_2x_3x_4x_5$，若要 $x<-16$，$x_1\sim x_5$ 应满足的条件是（\quad）。}\label{ex:complement-less-16}
+\bookchoices[mode=two]{$x_1\sim x_5$ 至少有一个为 1}{$x_1$ 必须为 0，$x_2\sim x_5$ 至少有一个为 1}{$x_1$ 必须为 0，$x_2\sim x_5$ 任意}{$x_1$ 必须为 1，$x_2\sim x_5$ 任意}
+\bookquestion{设 $x$ 为真值，$x^{*}$ 为其绝对值，满足 $[-x^{*}]_{\text{补}}=[-x]_{\text{补}}$，当且仅当（\quad）。}\label{ex:complement-absolute}
+\bookchoices[mode=four]{$x$ 任意}{$x$ 为正数}{$x$ 为负数}{以上说法都不对}
+\bookquestion{假定一个十进制数为 $-66$，按补码形式存放在一个 8 位寄存器中，该寄存器的内容用十六进制表示为（\quad）。}\label{ex:hex-complement-minus66}
+\bookchoices[mode=four]{C2H}{BEH}{BDH}{42H}
+\bookquestion{设机器数采用补码表示（含 1 位符号位），若寄存器内容为 9BH，则对应的十进制数为（\quad）。}\label{ex:complement-9bh}
+\bookchoices[mode=four]{$-27$}{$-97$}{$-101$}{155}
+\bookquestion{若寄存器内容为 10000000，若它等于 $-0$，则为（\quad）。}\label{ex:encoding-negative-zero}
+\bookchoices[mode=four]{原码}{补码}{反码}{移码}
+\bookquestion{若寄存器内容为 11111111，若它等于 $+127$，则为（\quad）。}\label{ex:encoding-positive127}
+\bookchoices[mode=four]{反码}{补码}{原码}{移码}
+\bookquestion{若寄存器内容为 11111111，若它等于 $-1$，则为（\quad）。}\label{ex:encoding-negative1}
+\bookchoices[mode=four]{原码}{补码}{反码}{移码}
+\bookquestion{若寄存器内容为 00000000，若它等于 $-128$，则为（\quad）。}\label{ex:encoding-negative128}
+\bookchoices[mode=four]{原码}{补码}{反码}{移码}
+\bookquestion{若二进制定点小数真值是 $-0.1101$，机器表示为 1.0010，则为（\quad）。}\label{ex:encoding-fraction}
+\bookchoices[mode=four]{原码}{补码}{反码}{移码}
+\bookquestion{下列为 8 位移码机器数 $[x]_{\text{移}}$，求 $[-x]_{\text{移}}$ 时，（\quad）将会发生溢出。}\label{ex:biased-negation-overflow}
+\bookchoices[mode=four]{11111111}{00000000}{10000000}{01111111}
+\bookquestion{一个 8 位的二进制整数由 2 个“0”和 6 个“1”组成，采用补码或者移码表示，则下列说法中正确的是（\quad）。}\label{ex:two-zero-six-one}
+\bookchoices[mode=vertical]{若采用移码表示，偏置值为 127，则此整数最小为 $-64$}{若采用移码表示，偏置值为 128，则此整数最大为 123}{若采用补码表示，则此整数最小为 $-96$}{若采用补码表示，则此整数最大为 252}
+\bookquestion{用 2 个“1”和 6 个“0”组成的 8 位二进制补码，所能表示的最大整数和最小整数之差为（\quad）。}\label{ex:two-one-six-zero}
+\bookchoices[mode=four]{223}{128}{191}{159}
+\bookquestion{计算机内部的定点数大多用补码表示，以下是一些关于补码特点的叙述：}\label{ex:complement-traits}
+\orgromantwo{零的表示是唯一的}{符号位可以和数值部分一起参加运算}{和其真值的对应关系简单、直观}{减法可用加法来实现}
+\orgquestioncontinues{在以上叙述中，（\quad）是补码表示的特点。}
+\bookchoices[mode=four]{I 和 II}{I 和 III}{I 和 II 和 III}{I 和 II 和 IV}
+\bookquestion{在计算机中，通常用来表示主存地址的是（\quad）。}\label{ex:memory-address-type}
+\bookchoices[mode=four]{移码}{补码}{原码}{无符号数}

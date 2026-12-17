@@ -1,0 +1,15 @@
+\input{figures/heap-tree-vector-tools}
+\begin{tikzpicture}[dsheap]
+\begin{scope}[xscale=1.33,yscale=.64]
+ \DSHeapTree{5,8,12,19,28,20,15,22,{}}
+ \node at(0,-91){(a) 原始堆};
+\end{scope}
+\begin{scope}[xshift=127bp,xscale=1.33,yscale=.64]
+ \DSHeapTree{5,8,12,19,28,20,15,22,3}
+ \node at(0,-91){(b) 插入3};
+\end{scope}
+\begin{scope}[xshift=254bp,xscale=1.33,yscale=.64]
+ \DSHeapTree{3,5,12,8,28,20,15,22,19}
+ \node at(0,-91){(c) 调整结束};
+\end{scope}
+\end{tikzpicture}

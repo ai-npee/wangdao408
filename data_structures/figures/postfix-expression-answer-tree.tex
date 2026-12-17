@@ -1,0 +1,7 @@
+\begin{tikzpicture}[ds list diagram,
+ op/.style={circle,draw,line width=.75bp,minimum size=14.5bp,font=\fontsize{7.9bp}{10bp}\selectfont}]
+\node[op](r)at(17,72){$+$}; \node[op](x)at(0,54){$x$}; \node[op](d)at(35,54){$/$};
+\node[op](m)at(18,36){$*$}; \node[op](v)at(52,36){$v$}; \node[op](y)at(0,18){$y$};
+\node[op](s)at(35,18){$-$}; \node[op](z)at(18,0){$z$}; \node[op](u)at(52,0){$u$};
+\foreach \a/\b in {r/x,r/d,d/m,d/v,m/y,m/s,s/z,s/u}{\draw(\a)--(\b);}
+\end{tikzpicture}%

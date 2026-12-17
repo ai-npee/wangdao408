@@ -1,0 +1,47 @@
+% Source page: pages-288; insertion of 5, 4, then 12.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.1}{8.5},>=stealth,every node/.style={inner sep=.25bp}]
+\input{figures/red-black-figure-tools}
+\begin{scope}[shift={(29,0)}]
+ \node[rbblack](a)at(0,0){7};\node[rbgray](b)at(-26,-18){3};\node[rbgray](c)at(27,-18){10};\node[rbgray](d)at(-6,-36){5};
+ \draw(b)--(a)--(c);\draw[dashed](b)--(d);
+ \node at(-17,-37){$z$};\node at(17,-18){$y$};
+ \node at(4,-69){\booksubfig{插入5}};
+\end{scope}
+\draw[dashed,->](70,-14)--(111,-14);
+\node at(88,-6){情况3};\node[align=center]at(91,-35){将3和10着为黑色\\将7着为红色};
+\begin{scope}[shift={(147,0)}]
+ \node[rbgray](a)at(0,0){7};\node[rbblack](b)at(-26,-18){3};\node[rbblack](c)at(27,-18){10};\node[rbgray](d)at(-6,-36){5};
+ \draw(b)--(a)--(c) (b)--(d);
+ \node at(0,-69){\booksubfig{第一步调整}};
+\end{scope}
+\draw[dashed,->](183,-14)--(226,-14);
+\node at(204,-6){因7为根};\node[align=left]at(205,-27){将7着为黑色\\树的黑高加1};
+\begin{scope}[shift={(262,0)}]
+ \node[rbblack](a)at(0,0){7};\node[rbblack](b)at(-27,-18){3};\node[rbblack](c)at(27,-18){10};\node[rbgray](d)at(-6,-36){5};
+ \node[rbnil](e)at(-37,-34){};\node[rbgray](f)at(-25,-55){4};
+ \draw(b)--(a)--(c) (b)--(d);\draw[dashed](b)--(e) (d)--(f);
+ \node at(-30,-34){$y$};\node at(-36,-54){$z$};
+ \node at(0,-69){\booksubfig{第二步调整，插入4}};
+\end{scope}
+\node[rbnil]at(312,4){};\node[anchor=west]at(320,4){空结点};
+\node[rblegblack]at(312,-9){};\node[anchor=west]at(320,-9){黑结点};
+\node[rbleggray]at(312,-22){};\node[anchor=west]at(320,-22){红结点};
+
+\draw[dashed,->](-6,-103)--(47,-103);
+\node at(22,-95){情况1的对称情况（RL）};\node at(23,-111){对5做右旋};
+\begin{scope}[shift={(90,-90)}]
+ \node[rbblack](a)at(0,0){7};\node[rbblack](b)at(-26,-18){3};\node[rbblack](c)at(27,-18){10};
+ \node[rbgray](d)at(-8,-36){4};\node[rbgray](e)at(10,-54){5};
+ \draw(c)--(a)--(b)--(d)--(e);
+ \node at(0,-70){\booksubfig{第一步调整}};
+\end{scope}
+\draw[dashed,->](133,-103)--(190,-103);
+\node at(163,-95){情况2的对称情况（RR）};\node[align=center]at(163,-114){交换3和4的颜色\\对3做左旋};
+\begin{scope}[shift={(244,-89)}]
+ \node[rbblack](a)at(0,0){7};\node[rbblack](b)at(-26,-18){4};\node[rbblack](c)at(27,-18){10};
+ \node[rbgray](d)at(-44,-36){3};\node[rbgray](e)at(-8,-36){5};\node[rbgray](f)at(45,-36){12};
+ \draw(d)--(b)--(a)--(c) (b)--(e);\draw[dashed](c)--(f);
+ \node at(34,-36){$z$};
+ \node at(2,-71){\booksubfig{第二步调整，插入12}};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{10.1}{13},baseline=(current bounding box.center)]
+\newcommand\subnetrange[6]{
+ \begin{scope}[shift={(0,#1)}]
+ \node[anchor=west,inner sep=0bp]at(0,0){#2};
+ \node[anchor=west,inner sep=0bp]at(0,-15.2){\(\cdots\cdots\)};
+ \node[anchor=west,inner sep=0bp]at(0,-30.2){#3};
+ \draw[decorate,decoration={brace,amplitude=5.2bp},line width=.58bp](93,-31.3)--(93,2);
+ \node[anchor=west,inner sep=0bp]at(114,-5){#4};
+ \node[anchor=west,inner sep=0bp]at(114,-20.1){#5};
+ #6
+ \end{scope}}
+\subnetrange{0}{\underline{208.115.21.00}000000}{\underline{208.115.21.00}111111}{地址块 208.115.21.0/26，子网掩码 255.255.255.192}{可分配地址 62 个，分配给部门 1。}{}
+\subnetrange{-45.5}{\underline{208.115.21.010}00000}{\underline{208.115.21.010}11111}{地址块 208.115.21.64/27，子网掩码 255.255.255.224}{可分配地址 30 个，分配给部门 2。}{\node[anchor=west,inner sep=0bp]at(0,-44.5){\(\vdots\)};}
+\subnetrange{-107}{\underline{208.115.21.01100}000}{\underline{208.115.21.01100}111}{地址块 208.115.21.96/29，子网掩码 255.255.255.248}{可分配地址 6 个，分配给部门 3。}{}
+\subnetrange{-153}{208.115.21.01101000}{208.115.21.11111111}{}{}{\node[anchor=west,inner sep=0bp]at(114,-15.1){剩余 \(256-64-32-8=152\) 个地址，留作备用。};}
+\end{tikzpicture}

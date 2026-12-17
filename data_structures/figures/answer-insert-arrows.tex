@@ -1,0 +1,27 @@
+% Same rule diagram in both rows: solid next links, dashed prev links.
+% #1 is handled by the caller's DSInsertFirstState.
+\begin{tikzpicture}[ds list diagram,
+    state/.style={draw,circle,minimum size=15.5bp,inner sep=0pt},
+    fwd/.style={->,line width=.5bp},bck/.style={->,densely dashed}]
+\foreach \j in {0,1,2}{
+  \pgfmathtruncatemacro{\k}{\DSInsertFirstState+\j}
+  \begin{scope}[shift={({148*\j},0)}]
+    \node[state](a)at(0,0){};
+    \node[state](p)at(49,0){\texttt{p}};
+    \node[state](c)at(98,0){};
+    \node[state](s)at(49,-28){\texttt{s}};
+    \draw[fwd]([yshift=1.9bp]a.east)--([yshift=1.9bp]p.west);
+    \draw[bck]([yshift=-1.9bp]p.west)--([yshift=-1.9bp]a.east);
+    \ifnum\k<4 \draw[fwd]([yshift=1.9bp]p.east)--([yshift=1.9bp]c.west);\fi
+    \ifnum\k<5 \draw[bck]([yshift=-1.9bp]c.west)--([yshift=-1.9bp]p.east);\fi
+    \ifnum\k>1 \draw[fwd](s.30)--(c.212);\fi
+    \ifnum\k>2 \draw[fwd]([xshift=1.7bp]p.south)--([xshift=1.7bp]s.north);\fi
+    \ifnum\k>3 \draw[bck]([xshift=-1.7bp]s.north)--([xshift=-1.7bp]p.south);\fi
+    \ifnum\k>4 \draw[bck](c.221)--(s.39);\fi
+    \ifnum\j<2
+      \filldraw[fill=black!65](113,-13)--(129,-13)--(129,-10)--(135,-16)--(129,-22)--(129,-19)--(113,-19)--cycle;
+      \node at(122,-7){\bookcircled{\k}};
+    \fi
+  \end{scope}
+}
+\end{tikzpicture}%

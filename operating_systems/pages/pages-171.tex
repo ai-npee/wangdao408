@@ -1,0 +1,36 @@
+% Source page: pages-171
+半句属于死锁预防的范畴。此外，银行家算法虽然会通过检测是否存在安全序列来判断申请资源的请求是否合法，但安全序列并不是唯一的，也不是固定的，它只是一种可能的分配方案，而不是一种必须遵循的规则，银行家算法更没有给出固定的申请资源的顺序，因此说法 I 错误。
+
+银行家算法是最著名的死锁避免算法，其中的最大需求矩阵 Max 定义了每个进程对 \(m\) 类资源的最大需求量，系统在执行安全性算法中都会检查此次资源试分配后，系统是否处于安全状态，若不安全则将本次的试探分配作废。在死锁的检测和解除中，系统为进程分配资源时不采取任何措施，但提供死锁检测和解除的手段，一旦检测到系统发生死锁，就立即采取相应的措施来解除死锁，因此不用关心进程所需的总资源量。说法 II、III 正确。
+\end{booktext}
+\oskeepanswer{C}
+\begin{ospairexercise}{132bp}{figures/os-deadlock-2016-request-graph}{fig:os-deadlock-2016-requests}
+\hspace*{20.6bp}对于本题，需先画出如\bookxref{fig:os-deadlock-2016-requests}{右}所示的资源分配图。若系统出现死锁，则必然出现循环等待的情况。
+
+\indent 从\bookxref{fig:os-deadlock-2016-requests}{图}中可以看出，若出现循环等待的情况，则至少有 \(\mathrm P_1\)、\(\mathrm P_2\)、\(\mathrm P_3\) 三个进程在循环等待环中，在该图中不可能出现两个进程发生循环等待的情况。现在考察 \(\mathrm P_1\)、\(\mathrm P_2\)、\(\mathrm P_3\) 三个进程形成环路的情况，若此时 \(\mathrm P_1\)、\(\mathrm P_2\)、\(\mathrm P_3\) 三个进程分别拥有 \(\mathrm R_1\)、\(\mathrm R_2\) 和 \(\mathrm R_3\)，则会形成 \(\mathrm P_1\) 等待 \(\mathrm P_2\) 释放 \(\mathrm R_2\)，\(\mathrm P_2\) 等待 \(\mathrm P_3\) 释放 \(\mathrm R_3\)，\(\mathrm P_3\) 等待 \(\mathrm P_1\) 释放 \(\mathrm R_1\) 的循环等待情况。
+\end{ospairexercise}
+\begin{booktext}
+\noindent\(\mathrm P_1\)、\(\mathrm P_2\)、\(\mathrm P_3\) 三个进程分别拥有 \(\mathrm R_2\)、\(\mathrm R_3\) 和 \(\mathrm R_1\) 的情况的分析类似。以上两种情况都会形成循环等待情况，至少有三个进程陷入死锁状态。若 \(\mathrm P_4\) 事先已获取 \(\mathrm R_2\)，成功运行，则死锁进程数为 3；若 \(\mathrm P_4\) 尚未获取 \(\mathrm R_2\)，未运行，则死锁进程数为 4。因此，若系统出现死锁，则处于死锁状态的进程至少是 3 个。
+\end{booktext}
+\oskeepanswer{A}
+\begin{booktext}
+由题意可知，仅剩最后一个同类资源，若将其分给 \(\mathrm P_1\) 或 \(\mathrm P_2\)，则均无法正常执行；若分给 \(\mathrm P_3\)，则 \(\mathrm P_3\) 正常执行完成后，释放的这一个资源仍无法使 \(\mathrm P_1,\mathrm P_2\) 正常执行，因此不存在安全序列。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+剥夺进程资源，将其分配给其他死锁进程，可以解除死锁，说法 I 正确。死锁预防是死锁处理策略（死锁预防、死锁避免、死锁检测）中最为严苛的一种策略，破坏死锁产生的 4 个必要条件之一，可以确保系统不发生死锁，说法 II 正确。银行家算法是一种死锁避免算法，用于计算动态资源分配的安全性以避免系统进入死锁状态，不能用于判断系统是否处于死锁，说法 III 错误。通过简化资源分配图可以检测系统是否为死锁状态，当系统出现死锁时，资源分配图不可完全简化，只有两个或两个以上的进程才会出现“环”而不能被简化，说法 IV 正确。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+首先求出需求矩阵：
+\[
+\text{Need}=\text{Max}-\text{Allocation}=
+\overset{\mathrm A\ \mathrm B}{\begin{bmatrix}4&4\\3&1\\3&4\end{bmatrix}}
+-\overset{\mathrm A\ \mathrm B}{\begin{bmatrix}2&3\\2&1\\1&2\end{bmatrix}}
+=\overset{\mathrm A\ \mathrm B}{\begin{bmatrix}2&1\\1&0\\2&2\end{bmatrix}}
+\]
+由 Allocation 得知当前 Available 为\((1,0)\)。由需求矩阵可知，初始只能满足 \(\mathrm P_2\) 的需求，选项 A 错误。\(\mathrm P_2\) 释放资源后 Available 变为\((3,1)\)，此时仅能满足 \(\mathrm P_1\) 的需求，选项 C 错误。\(\mathrm P_1\) 释放资源后 Available 变为\((5,4)\)，可以满足 \(\mathrm P_3\) 的需求，得到的安全序列为 \(\mathrm P_2,\mathrm P_1,\mathrm P_3\)，选项 B 正确，选项 D 错误。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+考虑极端情况，当临界资源数为 \(n\) 时，每个进程都拥有 1 个临界资源并等待另一个资源，会发%

@@ -1,0 +1,28 @@
+% Source page: pages-027
+\begin{tikzpicture}[x=1bp,y=-1bp,
+ every node/.style={font=\fontsize{7.2bp}{8.8bp}\selectfont,inner sep=2bp},
+ module box/.style={draw,line width=.67bp,minimum height=15bp,minimum width=37bp},
+ reach/.style={line width=.55bp}]
+ \node[module box,minimum width=50bp] (os) at (123,0){操作系统};
+ \node[module box,minimum width=41bp] (m1) at (30,44){进程管理};
+ \node[module box,minimum width=41bp] (m2) at (123,44){存储器管理};
+ \node[module box,minimum width=41bp] (m3) at (213,44){文件管理};
+ \node at (75,44){\dots};
+ \node at (170,44){\dots};
+ \node at (14,31){模块};
+ \node at (-13,71){子模块};
+ \node[module box] (p1) at (0,84){进程控制};
+ \node[module box] (p2) at (54,84){进程调度};
+ \node at (27,84){\dots};
+ \node[module box] (p3) at (100,84){内存分配};
+ \node[module box] (p4) at (145,84){内存保护};
+ \node[module box] (p5) at (191,84){磁盘管理};
+ \node[module box] (p6) at (236,84){目录管理};
+ \draw[reach] ([xshift=-11bp]os.south)--(m1.north);
+ \draw[reach] (os.south)--(m2.north);
+ \draw[reach] ([xshift=11bp]os.south)--(m3.north);
+ \foreach \first/\leftchild/\rightchild in {m1/p1/p2,m2/p3/p4,m3/p5/p6}{
+   \draw[reach] ([xshift=-7.5bp]\first.south)--(\leftchild.north);
+   \draw[reach] ([xshift=7.5bp]\first.south)--(\rightchild.north);
+ }
+\end{tikzpicture}%

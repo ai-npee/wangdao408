@@ -1,0 +1,27 @@
+% Source page: pages-056
+\oschoicewrapped{操作系统无法直接调度用户级线程}
+\oschoicewrapped{线程库中线程的切换不会导致进程切换}
+\bookquestion{下面的说法中，正确的是（\quad）。}\label{ex:os-thread-supported-by-kernel}
+\bookchoices[mode=vertical]{不论是系统支持的线程还是用户级线程，其切换都需要内核的支持}{线程是资源分配的单位，进程是调度和分派的单位}{不管系统中是否有线程，进程都是拥有资源的独立单位}{在引入线程的系统中，进程仍是资源调度和分派的基本单位}
+\bookquestion{在多对一的线程模型中，当一个多线程进程中的某个线程被阻塞后，（\quad）。}\label{ex:os-many-to-one-blocked}
+\oschoiceswidefirst{该进程的其他线程仍可继续运行}{整个进程都将阻塞}{该阻塞线程将被撤销}{该阻塞线程将永远不可能再执行}
+\bookquestion{并发性较好的多线程模型有（\quad）。}\label{ex:os-multithread-model-concurrency}
+\osromanreset
+\osromanrow{\makebox[94bp][l]{\osromanitem{一对一模型}}\makebox[97bp][l]{\osromanitem{多对一模型}}\osromanitem{多对多模型}}
+\bookchoices[mode=four]{仅 I}{I 和 II}{I 和 III}{I、II 和 III}
+\bookquestion{下列关于多对一模型的叙述中，错误的是（\quad）。}\label{ex:os-many-to-one-claim}
+\bookchoices[mode=vertical]{一个进程的多个线程不能并行运行在多个处理器上}{进程中的用户级线程由进程自己管理}{线程切换会导致进程切换}{一个线程的系统调用会导致整个进程阻塞}
+\bookquestion{【2010 统考真题】下列选项中，导致创建新进程的操作是（\quad）。}\label{ex:os-process-creation-2010}
+\osromanreset
+\osromanrow{\makebox[105bp][l]{\osromanitem{用户登录成功}}\makebox[91bp][l]{\osromanitem{设备分配}}\osromanitem{启动程序执行}}
+\bookchoices[mode=four]{仅 I 和 II}{仅 II 和 III}{仅 I 和 III}{I、II、III}
+\bookquestion{【2011 统考真题】在支持多线程的系统中，进程 P 创建的若干线程不能共享的是（\quad）。}\label{ex:os-thread-private-data-2011}
+\bookchoices[mode=two]{进程 P 的代码段}{进程 P 中打开的文件}{进程 P 的全局变量}{进程 P 中某线程的栈指针}
+\bookquestion{【2012 统考真题】下列关于进程和线程的叙述中，正确的是（\quad）。}\label{ex:os-process-thread-2012}
+\bookchoices[mode=vertical]{不管系统是否支持线程，进程都是资源分配的基本单位}{线程是资源分配的基本单位，进程是调度的基本单位}{系统级线程和用户级线程的切换都需要内核的支持}{同一进程中的各个线程拥有各自不同的地址空间}
+\bookquestion{【2014 统考真题】一个进程的读磁盘操作完成后，操作系统针对该进程必做的是（\quad）。}\label{ex:os-disk-read-completion-2014}
+\bookchoices[mode=two]{修改进程状态为就绪态}{降低进程优先级}{给进程分配用户内存空间}{增加进程时间片大小}
+\bookquestion{【2014 统考真题】下列关于管道（Pipe）通信的叙述中，正确的是（\quad）。}\label{ex:os-pipe-2014}
+\bookchoices[mode=vertical]{一个管道可实现双向数据传输}{管道的容量仅受磁盘容量大小限制}{进程对管道进行读操作和写操作都可能被阻塞}{一个管道只能有一个读进程或一个写进程对其操作}
+\bookquestion{【2015 统考真题】下列选项中，会导致进程从运行态变为就绪态的事件是（\quad）。}\label{ex:os-ready-event-2015}
+\bookchoices[mode=two]{执行 P(wait)操作}{申请内存失败}{启动 I/O 设备}{被高优先级进程抢占}

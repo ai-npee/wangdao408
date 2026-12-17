@@ -1,0 +1,52 @@
+% Source page: pages-025
+\item 原码与反码在数轴上关于原点对称，二者都存在 $+0$ 与 $-0$。
+\item 补码与移码的表示不对称，\bookbold{零的表示唯一}，且比原码和反码多表示一个负数（$-2^n$）。
+\item 原码可直观的比较大小（因数值部分即绝对值），而负数的补码和反码不能像原码那样直观判断。不过，在同为负数的前提下，\bookbold{补码或反码的数值部分越大，其真值也越大}。
+\end{bookcircledsteps}
+\booksubsection{整数的表示}
+\bookpoint{无符号整数的表示}
+\booktrack{机器码与补码、无符号数之间的转换（2021）}
+\begin{booktext}
+当所有二进制位均用于表示数值（无符号位）时，该编码称为\bookkai{无符号整数}，简称无符号数。此时，数值隐含为非负整数。由于无须保留符号位，在相同字长下，无符号整数能表示的最大值大于有符号整数。无符号整数适用于仅涉及非负整数且结果不会产生负值的场景。例如，可用无符号整数进行地址运算，或用它来表示指针。
+
+例如，8 位无符号整数的最小值为 $0000\,0000$（0），最大值为 $1111\,1111$（$2^8-1=255$），表示范围为 $0\sim255$；而 8 位有符号整数（补码表示）的最小值为 $1000\,0000$（$-2^7=-128$），最大值为 $0111\,1111$（$2^7-1=127$），表示范围为 $-128\sim127$。
+\end{booktext}
+\bookpoint{有符号整数的表示}
+\begin{booktext}
+有符号整数通过在数值位前增设一位符号位（0 表示正，1 表示负）来表示正负。虽然原码、反码和补码均可用于表示有符号整数，但现代计算机\bookbold{统一采用补码}，因其具有以下优势：
+\end{booktext}
+\begin{bookcircledsteps}
+\item \bookbold{零的表示唯一}（无 $+0$ 与 $-0$ 之分）。
+\item \bookbold{符号位可与数值位一同参与运算}，使加减法统一为加法操作。
+\item \bookbold{表示范围更大}，比原码和反码多表示一个最小负数。
+\end{bookcircledsteps}
+\begin{booktext}
+因此，$n$ 位有符号整数（补码）的表示范围为 $-2^{n-1}\sim2^{n-1}-1$。
+\end{booktext}
+\booksubsection{C 语言中的整数类型及类型转换}
+\begin{booktext}
+统考大纲要求考生具备分析高级程序设计语言（如 C 语言）中相关问题的能力，其中变量之间的类型转换是高频考点，需要深入掌握。
+\end{booktext}
+\bookpoint{C 语言中的整型数据类型}
+\booktrack{int 型数据的表示范围（2017、2019、2024）}
+\begin{booktext}
+C 语言提供了多种整型类型，其具体长度依赖于编译器和目标平台。常见情况如下：
+\end{booktext}
+\begin{orgbullets}
+\item \bookkai{短整型}：short（或 short int），通常为 16 位。
+\item \bookkai{整型}：int，通常为 32 位。
+\item \bookkai{长整型}：long（或 long int），在 32 位系统中为 32 位，在 64 位系统中通常为 64 位。
+\end{orgbullets}
+\begin{booktext}
+在上述类型前添加 unsigned 关键字，可定义对应的无符号类型（如 unsigned int、unsigned short 等）。若未显式指定 signed 或 unsigned，则默认为有符号类型。
+
+\bookkai{字符型}（char，通常为 8 位）是一种特殊的整型，通常可按无符号整数解释。
+
+在现代系统中，所有有符号整型均以\bookbold{补码形式存储}。无符号整型则将全部位用于表示非负数值。因此，在相同位宽下，两者的取值范围不同。
+\end{booktext}
+\bookpoint{整型数据的类型转换}
+\begin{booktext}
+定点数在类型转换过程中，若涉及字长变化，则会触发两种基本操作：\bookbold{位截断}与\bookbold{位扩展}。
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{位截断}：当长类型转换为短类型时，系统直接丢弃高位，仅保留低位部分。由于目标类型的表示范围较小，截断可能导致数值发生变化，具有较强的隐蔽性。

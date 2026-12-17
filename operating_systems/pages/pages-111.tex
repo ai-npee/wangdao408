@@ -1,0 +1,56 @@
+% Source pages: pages-110 to pages-111 (one continued code block).
+\begin{bookcode}
+int count=0;                      //记录当前的读者数量
+semaphore mutex=1;                //控制对 count 的互斥访问
+semaphore rw=1;                   //控制读者与写者对文件的互斥访问
+semaphore w=1;                    //实现写者优先的关键信号量
+writer() {                        //写者进程
+    while(1){
+        P(w);                     //申请写者优先权：阻止新读者进入
+        P(rw);                    //申请对文件的独占写权限
+        写文件
+        V(rw);                    //释放文件写权限
+        V(w);                     //释放写者优先权，允许其他进程进入
+    }
+}
+reader() {                        //读者进程
+    while(1){
+        P(w);                     //申请进入权限：若无写者等待，则通过
+        P(mutex);                 //互斥访问 count
+        if(count==0)              //若是第一个读者
+            P(rw);                //阻止写者访问文件
+        count++;                  //读者数量加 1
+        V(mutex);                 //释放对 count 的访问
+        V(w);                     //立即释放 w，允许其他进程竞争
+        读文件
+        P(mutex);                 //互斥访问 count
+        count--;                  //读者数量减 1
+        if(count==0)              //若是最后一个读者
+            V(rw);                //允许写者访问文件
+        V(mutex);                 //释放对 count 的访问
+    }
+}
+\end{bookcode}
+\begin{booktext}
+上述写者优先策略是\bookbold{相对的，并非绝对优先}。该算法通过信号量 w 阻止新读者在写者等待时进入，从而避免读者无限插队；然而，若多个进程（包括读者和写者）同时阻塞在 w 上，系统通常按 FCFS 顺序唤醒，此时先到达的读者仍可能优先于后到的写者获得访问权。因此，该算法本质上是在防止写者饥饿的前提下，对写者给予有限优先，而非严格意义上的写者优先。
+
+读者-写者问题的关键在于使用了受互斥保护的计数器 count。因此，面对复杂的同步互斥问题时，可考虑引入此类计数器来动态判断资源状态，这是一种重要的解题思路。
+\end{booktext}
+\bookpoint{哲学家进餐问题}\label{point:os-dining-philosophers}
+\begin{booktext}
+\noindent\hspace*{\parindent}\bookhei{问题描述：}
+\end{booktext}
+\begin{ospairfigure}{114bp}{figures/os-02-13}{5 名哲学家进餐}{fig:os-dining-philosophers}
+一张圆桌旁围坐 5 名哲学家，每两名相邻哲学家之间放置一根筷子，共 5 根筷子，每位哲学家面前有一碗米饭，如\bookfigref{fig:os-dining-philosophers} 所示。哲学家交替进行思考与进餐：思考时互不影响；饥饿时，必须同时持有左右两根筷子才能开始进餐（筷子需要逐根拿起）；若所需筷子已被他人持有，则必须等待；进餐结束后，立即放下两根筷子，继续思考。
+\end{ospairfigure}
+\begin{booktext}
+\noindent\hspace*{\parindent}\bookhei{问题分析：}
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{关系分析}。每根筷子被其两侧的哲学家共享，因此对同一根筷子的访问必须互斥。
+\item \bookkai{整理思路}。共有 5 个并发进程。本题的关键是如何让一名哲学家安全地获取左右两根筷子，避免死锁或饥饿。直观的解决思路有两种：\bookcircled{1} 尝试同时获取两根筷子，即仅当左右两根筷子均空闲时才拿起；\bookcircled{2} 对哲学家的行为制定规则，破坏死锁产生的必要条件。
+\item \bookkai{信号量设置}。定义互斥信号量数组 chopstick[5]，控制对 5 根筷子的互斥访问，初值均为 1。哲学家编号为 \(0\sim4\)，哲学家 \(i\) 左侧筷子的编号为 \(i\)，右侧筷子的编号为\((i+1)\mathbin{\%}5\)。
+\end{booksteps}
+\begin{booktext}
+一个直观的实现如下（存在死锁风险）：
+\end{booktext}

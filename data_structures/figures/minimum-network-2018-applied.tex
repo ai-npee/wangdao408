@@ -1,0 +1,6 @@
+% Source page: pages-245; actual abstract weighted city network from question 12.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.8}{9},every node/.style={inner sep=1bp}]
+\tikzset{dv/.style={circle,draw,minimum size=15bp,inner sep=0bp,line width=.65bp}}
+\foreach \id/\x/\y in {XA/0/83,BJ/52/83,TL/104/83,WH/0/41,JN/104/41,CS/0/0,QD/52/0,NJ/104/0}{\node[dv](\id)at(\x,\y){\id};}
+\foreach \a/\b/\w/\side in {XA/BJ/2/above,BJ/TL/3/above,XA/WH/2/left,WH/CS/4/left,TL/JN/2/right,JN/NJ/3/right,CS/QD/3/below,QD/NJ/2/below,BJ/WH/3/below right,BJ/JN/4/below left,WH/QD/3/below left,QD/JN/2/below right}{\draw(\a)--node[\side]{\w}(\b);}
+\end{tikzpicture}

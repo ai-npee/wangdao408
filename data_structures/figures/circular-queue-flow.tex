@@ -1,0 +1,39 @@
+\begin{tikzpicture}[ds list diagram]
+\DSQueueRing{0}{0}{0/{}}
+\DSQueuePointer{0}{0}{34}{34}{-95}{41}
+\DSQueuePointerLabel{34}{46}{Q.front}
+\DSQueuePointer{0}{0}{58}{25}{-100}{16}
+\DSQueuePointerLabel{59}{36}{Q.rear}
+\node at(0,-50){\booksubfig{初始空队}};
+
+\DSQueueRing{115}{0}{0/a,1/b,2/c}
+\DSQueuePointer{115}{0}{34}{34}{-95}{41}
+\DSQueuePointerLabel{149}{46}{Q.front}
+\DSQueuePointer{115}{0}{-40}{-29}{90}{-156}
+\DSQueuePointerLabel{75}{-40}{Q.rear}
+\node at(115,-50){\booksubfig{\texttt{a}、\texttt{b}、\texttt{c}入队}};
+
+\DSQueueRing{226}{0}{1/b,2/c}
+\DSQueuePointer{226}{0}{-40}{-29}{90}{-156}
+\DSQueuePointerLabel{186}{-40}{Q.rear}
+\DSQueuePointer{226}{0}{40}{-29}{90}{-22}
+\DSQueuePointerLabel{266}{-40}{Q.front}
+\node at(226,-50){\booksubfig{\texttt{a}出队}};
+
+\DSQueueRing{23}{-105}{0/g,1/b,2/c,3/d,4/e,5/f}
+\DSQueuePointer{23}{-105}{46}{1}{-92}{-17}
+\DSQueuePointerLabel{69}{13-105}{Q.rear}
+\DSQueuePointer{23}{-105}{37}{-30}{89}{-31}
+\DSQueuePointerLabel{60}{-146}{Q.front}
+\stepcounter{wdsubfig}
+\node at(23,-155){(\alph{wdsubfig}1) \texttt{d}、\texttt{e}、\texttt{f}、\texttt{g}入队};
+\node at(23,-165){（无法判断队满还是队空）};
+
+\DSQueueRing{152}{-105}{1/b,2/c,3/d,4/e,5/f}
+\DSQueuePointer{152}{-105}{41}{27}{-85}{24}
+\DSQueuePointerLabel{193}{-66}{Q.rear}
+\DSQueuePointer{152}{-105}{36}{-30}{91}{-31}
+\DSQueuePointerLabel{188}{-146}{Q.front}
+\node at(152,-155){(\alph{wdsubfig}2) \texttt{d}、\texttt{e}、\texttt{f}入队};
+\node at(152,-165){（牺牲一个存储单元）};
+\end{tikzpicture}%

@@ -1,0 +1,10 @@
+\begin{tikzpicture}[ds tree panels,dstree/.append style={minimum size=14.4bp}]
+\DSTreePictureNodes{a/96/0/100,b/129/22/55,c/96/43/25,d/163/43/30,e/146/65/14}
+\foreach \i/\x/\y/\v in {k/68/21/a:45,l/79/66/c:12,m/113/66/b:13,n/176/66/d:16,o/129/88/f:5,p/163/88/e:9}
+ \node[rectangle,draw,line width=.78bp,minimum width=22bp,minimum height=12bp,inner sep=1bp](d\i)at(\x,\y){\v};
+\DSTreePictureEdges{k/a,b/a,c/b,d/b,l/c,m/c,e/d,n/d,o/e,p/e}
+\foreach \x/\y/\v in {75/6/0,117/6/1,108/27/0,150/26/1,80/51/0,112/51/1,151/51/0,176/51/1,131/74/0,161/74/1}\node at(\x,\y){\v};
+\node[anchor=west]at(0,4){各字符编码为};
+\foreach \v[count=\k from 1] in {a:0,b:101,c:100,d:111,e:1101,f:1100}
+ \node[anchor=west]at(0,{4+9*\k}){\v};
+\end{tikzpicture}%

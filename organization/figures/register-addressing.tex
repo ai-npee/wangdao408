@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.5bp,
+ every node/.style={inner sep=.5bp,outer sep=0pt,font=\wdsize{7.5}{8.1},align=center},
+ wire/.style={-{Stealth[length=4.05bp,width=2.1bp]}}, brace/.style={rounded corners=1.15bp}]
+ \draw(0,7.8)rectangle(74.1,19.5); \fill(24.7,7.8)rectangle(49.4,19.5);
+ \node at(12.35,13.65){OP};\node at(61.75,13.65){$R_i$};
+ \draw[brace](24.7,6.7)--(26.1,5.3)--(35.55,5.3)--(37.05,3.5)--(38.55,5.3)--(48,5.3)--(49.4,6.7);
+ \ifnum\orgregisteraddressmode=1
+    \node[above]at(37.05,3){寄存器寻址特征};
+ \else
+    \node[above]at(37.05,3){寄存器间接寻址特征};
+ \fi
+ \draw[brace](49.4,20)--(50.8,21.4)--(60.25,21.4)--(61.75,23.1)--(63.25,21.4)--(72.7,21.4)--(74.1,20);
+ \draw(64.65,37.3)rectangle(104,112.6);
+ \draw(64.65,82.2)--(104,82.2) (64.65,97.3)--(104,97.3);
+ \node[anchor=east]at(61.8,40.1){$R_0$}; \node[anchor=east]at(59.6,60.8){$\vdots$};
+ \node[anchor=east]at(61.8,87.05){$R_i$}; \node[anchor=east]at(59.6,98.3){$\vdots$};
+ \node[anchor=east]at(61.8,107.3){$R_n$};
+ \node at(83.9,60.8){$\vdots$};\node at(83.9,104.85){$\vdots$}; \node[below]at(84.325,113.0){寄存器};
+ \draw[wire](61.75,23.1)--(61.75,30.0)--(27.55,30.0)--(27.55,87.05)--(51.3,87.05);
+ \ifnum\orgregisteraddressmode=1
+    \node at(84.325,89.75){操作数};
+ \else
+    \node at(84.325,89.75){EA};
+    \draw(129.2,19.5)rectangle(168.55,112.6);
+    \draw(129.2,82.2)--(168.55,82.2) (129.2,97.3)--(168.55,97.3);
+    \node[above]at(148.875,17.7){主存}; \node at(148.875,89.75){操作数};
+    \draw[wire](104,89.75)--(129.2,89.75);
+ \fi
+\end{tikzpicture}%
+

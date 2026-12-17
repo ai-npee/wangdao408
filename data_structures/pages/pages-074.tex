@@ -1,0 +1,59 @@
+% Source page: pages-074; opening paragraph continues answer 3 from p73.
+小于入栈次数（I 的个数），若大于则为非法序列。扫描结束后，再判断入栈和出栈次数是否相等，若不相等则不合题意，为非法序列。
+\end{dsanswersteps}
+\begin{booktext}
+本题代码如下：
+\end{booktext}
+\begin{dsbalancedcode}
+bool Judge(char A[ ]){
+    int i=0;
+    int j=k=0;                    //i 为下标，j 和 k 分别为字母 I 和 O 的个数
+    while(A[i]!='\0'){             //未到字符数组尾
+        switch(A[i]){
+            case 'I': j++; break; //入栈次数增 1
+            case 'O': k++;
+                if(k>j){printf("序列非法\n"); exit(0); }
+        }
+        i++;                      //不论 A[i] 是 I 还是 O，指针 i 均后移
+    }
+    if(j!=k){
+        printf("序列非法\n");
+        return false;
+    }
+    else{
+        printf("序列合法\n");
+        return true;
+    }
+}
+\end{dsbalancedcode}
+\begin{booktext}
+【另解】入栈后，栈内元素个数加 1；出栈后，栈内元素个数减 1，因此可将判定一组出入栈序列是否合法转化为一组由+1、-1 组成的序列，它的任意前缀子序列的累加和不小于 0（每次出栈或入栈操作后判断）则合法；否则非法。
+\end{booktext}
+\bookanswer{【解答】}
+\begin{booktext}
+算法思想：使用栈来判断链表中的数据是否中心对称。让链表的前一半元素依次入栈。在处理链表的后一半元素时，当访问到链表的一个元素后，就从栈中弹出一个元素，对两个元素进行比较，若相等，则将链表中的下一个元素与栈中再弹出的元素进行比较，直至链表到尾。这时若栈是空栈，则得出链表中心对称的结论；否则，当链表中的一个元素与栈中弹出元素不等时，结论为链表非中心对称，结束算法的执行。
+
+本题代码如下：
+\end{booktext}
+\begin{dsbalancedcode}
+int dc(LinkList L,int n){
+    int i;
+    char s[n/2];                  //s 字符栈
+    LNode *p=L->next;             //工作指针 p，指向待处理的当前元素
+    for(i=0;i<n/2;i++){           //链表前一半元素入栈
+        s[i]=p->data;
+        p=p->next;
+    }
+    i--;                          //恢复最后的 i 值
+    if(n%2==1)                    //若 n 是奇数，后移过中心结点
+        p=p->next;
+    while(p!=NULL&&s[i]==p->data){ //检测是否中心对称
+        i--;                      //i 充当栈顶指针
+        p=p->next;
+    }
+    if(i==-1)                     //栈为空栈
+        return 1;                 //链表中心对称
+    else
+        return 0;                 //链表非中心对称
+}
+\end{dsbalancedcode}

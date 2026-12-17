@@ -1,0 +1,42 @@
+% Source page: pages-388; ternary Huffman diagram; finish choices and application 01.
+此需添加 1 个权值为 0 的虚叶结点，说明 7 个叶结点刚好可构成一棵严格的三叉树。按照哈夫曼树的原则，权为 0 的叶结点应离树根最远，构造三叉哈夫曼树的过程如下：
+\end{booktext}
+\begin{bookcircledsteps}
+\item 合并权值最小的三个结点 0, 2, 3，得到新结点的权值 $=5$，剩下 5, 4, 5, 6, 7。
+\item 合并权值最小的三个结点 4, 5, 5，得到新结点的权值 $=14$，剩下 14, 6, 7。
+\item 合并权值最小的三个结点 6, 7, 14，得到新结点的权值 $=27$，仅有 27，建树完成。
+\end{bookcircledsteps}
+\begin{booktext}
+\[
+\mathrm{WPL}=\sum_1^n\text{权值}W_{\text{叶结点}i}\times\text{深度}D_{\text{叶结点}i}
+ =(2+3)\times3+(4+5)\times2+(6+7)\times1=46
+\]
+或
+\[
+\mathrm{WPL}=\sum_1^m\text{权值}W_{\text{分支结点}j}=27+14+5=46
+\]
+每个分支结点的权值都累加了其下面所有分支结点的权值，因此采用第二种方法更方便。
+\end{booktext}
+\begin{center}
+\input{figures/three-way-huffman-answer-13}
+\end{center}
+\bookanswer{D}
+\begin{booktext}
+外部排序指的是大文件的排序，即待排序的记录存储在外存中，待排序的文件无法一次性装入内存，需要在内存和外存之间进行多次数据交换，以达到排序整个文件的目的。外部排序通常采用归并排序算法。选项 A、B、C 都是内部排序的方法。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+在 12 路归并树中只存在度为 0 和度为 12 的结点，设度为 0 的结点数、度为 12 的结点数和要补充的结点数分别为 $n_0$、$n_{12}$ 和 $n_{\text{补}}$，则有 $n_0=120+n_{\text{补}}$，$n_0=(12-1)n_{12}+1$，可得 $n_{12}=(120-1+n_{\text{补}})/(12-1)$。因为结点数 $n_{12}$ 为整数，所以 $n_{\text{补}}$ 是使上式整除的最小整数，求得 $n_{\text{补}}=2$。
+
+此外，题中为实现最佳归并，应满足 12 叉哈夫曼树，$n=120$，$m=12$，不满足 $(n-1)\%(m-1)=0$ 的条件，因此需要添加两个权值为 0 的叶结点，使得 $n=122$，才能满足条件。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+利用败者树归并升序归并段，每次需要得到当前的最小关键字，因此记录“冠军”的结点保存的只能是最小关键字或最小关键字所在的归并段号。通过败者树找出最小关键字后，还需要找到该关键字所在的归并段，并移动段内元素，以继续比较下一个元素，下面分别进行讨论：\bookcircled{1} 假设记录“冠军”的结点保存的是最小关键字所在的归并段号，则能直接得到最小关键字及其所在的段，时间复杂度低。\bookcircled{2} 假设记录“冠军”的结点保存的是最小关键字，则查找其所在的段需要检索所有段的首元素是否与该最小关键字相等，时间复杂度高。为了提高效率，记录“冠军”的结点保存的是最小关键字所在的归并段号，而不是最小关键字。
+\end{booktext}
+\bookgroup{综合应用题}
+\bookanswer{【解答】}
+\begin{dsanswersteps}
+\DSAnswerStep{设归并路数为 $m$，初始归并段个数 $r=80$，根据归并趟数计算公式 $S=\lceil\log_m r\rceil=\lceil\log_m 80\rceil=3$，得 $\log_m 80\leqslant3$，$m^3\geqslant80$。由此解得 $m\geqslant5$，即应取的归并路数至少为 5。}
+\DSAnswerStep{设多路归并的归并路数为 $m$，需要 $m$ 个输入缓冲区和 1 个输出缓冲区。一个缓冲区对应一个文件，有 $m+1=15$，因此 $m=14$，可做 14 路归并。由 $S=\lceil\log_m r\rceil=\lceil\log_{14}80\rceil=2$，即至少需要 2 趟归并可完成排序。若限定趟数为 2，由 $S=\lceil\log_m 80\rceil=2$，有 $80\leqslant m^2$，可取的最低路数为 9。即要在 2 趟内完成排序，进行 9 路归并排序即可。}
+\end{dsanswersteps}

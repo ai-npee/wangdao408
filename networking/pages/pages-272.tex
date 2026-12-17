@@ -1,0 +1,37 @@
+% Source page: pages-272
+\NetProofPage
+\begin{booktext}
+\noindent 即目标 IP 地址；也可能是下一步应当查找的域名服务器的 IP 地址）。
+\end{booktext}
+\bookpoint{权限域名服务器（授权域名服务器）}
+\begin{booktext}
+\bookbold{权限域名服务器}负责管理特定区的域名信息。每个主机必须在所属区的权限服务器处登记，该服务器总能将其管辖的主机名解析为对应的 IP 地址。为提高可靠性，通常建议每个区配置至少两个权限域名服务器。实际上，许多本地域名服务器也同时承担权限域名服务器的角色。
+\end{booktext}
+\bookpoint{本地域名服务器}
+\begin{booktext}
+\bookbold{本地域名服务器}在域名系统中扮演关键角色。每家互联网服务提供商（ISP）、一所大学甚至大学中的各个院系，通常都会部署自己的本地域名服务器。当主机发起 DNS 查询请求时，该请求首先被发送给其配置的本地域名服务器。事实上，在 Windows 系统中配置“本地连接”时所填写的 DNS 服务器地址，就是该主机所用的本地域名服务器地址。
+
+DNS 的层次结构如\bookfigref{fig:dns-server-hierarchy}所示。
+\end{booktext}
+\bookfigure{figures/dns_server_hierarchy}{DNS 的层次结构}{fig:dns-server-hierarchy}
+\booksubsection{域名解析过程}\label{subsec:dns-resolution}
+\booktrack{DNS 协议的功能与意义（2021）}
+\begin{booktext}
+域名解析是指将域名转换为 IP 地址的过程。当客户端需要进行域名解析时，会通过本机的 DNS 客户端构造一个 DNS 请求报文，并以 UDP 数据报的形式发送给本地域名服务器。
+
+域名解析有两种方式：\bookbold{递归查询}和\bookbold{迭代查询}。
+\end{booktext}
+\NetParenStart
+\NetParenPoint{主机向本地域名服务器的查询都采用递归查询}
+\begin{booktext}
+在递归查询中，若本地域名服务器不知道被查询域名的 IP 地址，则它会以 DNS 客户的身份，代替主机向其他根域名服务器继续发出查询请求，而不是让主机自行进行后续查询。无论后续采用何种查询方式，主机向本地域名服务器的查询都采用递归查询。
+\end{booktext}
+\NetParenPoint{本地域名服务器向其他域名服务器可采用递归查询或迭代查询}
+\booktrack{DNS 递归查询机制（2010）}
+\begin{booktext}
+递归查询的过程如\booksubfigref{fig:dns-query-comparison}{1}所示，本地域名服务器只需向根域名服务器发起一次查询，后续的查询过程由各级域名服务器之间递归完成［步骤\NetCircled{3}～\NetCircled{6}］。最终，根域名服务器将请求的 IP 地址返回给本地域名服务器（步骤\NetCircled{7}），再由本地域名服务器将结果返回给原始主机（步骤\NetCircled{8}）。由于这种方式会给根域名服务器带来过重负载，\bookbold{实际中几乎不被采用}。
+\end{booktext}
+\booktrack{DNS 迭代查询机制（2016、2020）}
+\begin{booktext}
+本地域名服务器向根域名服务器的查询通常采用迭代查询。当根域名服务器收到本地域名服
+\end{booktext}

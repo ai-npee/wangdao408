@@ -1,0 +1,13 @@
+\begin{tikzpicture}[ds list diagram,scale=.93,transform shape]
+\node[anchor=north west,inner sep=0pt]at(0,0){$\begin{bmatrix}
+a_{1,1}&a_{1,2}&\cdots&a_{1,n}\\
+a_{2,1}&a_{2,2}&\cdots&a_{2,n}\\
+\vdots&\vdots&\ddots&\vdots\\
+a_{n,1}&a_{n,2}&\cdots&a_{n,n}
+\end{bmatrix}$};
+\draw[dashed](3,1)--(102,-50);
+\draw[->](135,-38)--(104,-27) (56,-64)--(34,-51) (130,-64)--(103,-51);
+\node[anchor=west]at(136,-39){$i<j$上三角区};
+\node[anchor=north]at(65,-66){$i>j$下三角区};
+\node[anchor=north]at(144,-66){$i=j$主对角线};
+\end{tikzpicture}%

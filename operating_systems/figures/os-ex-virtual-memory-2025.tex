@@ -1,0 +1,16 @@
+% Source page: pages-058. Both components use native text/vector rather than a scan.
+\begin{tikzpicture}[baseline=(oscode.center)]
+\node[draw,densely dotted,line width=.48bp,inner sep=5bp] (oscode) {%
+\begin{minipage}[c]{124bp}
+\VerbatimInput[fontsize=\fontsize{7.3bp}{12.9bp}\selectfont,fontfamily=\rmdefault]{code/os-virtual-memory-2025.c}
+\end{minipage}};
+\end{tikzpicture}
+\hspace{22bp}
+\begin{tikzpicture}[x=1bp,y=-1bp,baseline=(current bounding box.center),line width=.73bp,every node/.style={inner sep=.3bp,font=\fontsize{8.1bp}{9.7bp}\selectfont}]
+\fill[black!43] (0,49) rectangle (64,67);
+\fill[black!43] (0,122) rectangle (64,130);
+\draw (0,0) rectangle (64,130);
+\foreach \y in {30,49,67,85,102,122}{\draw (0,\y)--(64,\y);}
+\node at (32,15){内核区}; \node at (32,39.5){用户栈};
+\node at (32,76){运行时堆}; \node at (32,93.5){可读写数据段}; \node at (32,112){只读代码段};
+\end{tikzpicture}%

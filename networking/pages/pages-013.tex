@@ -1,0 +1,34 @@
+% Source page: pages-013
+\NetProofPage
+\bookquestion{B}
+\begin{booktext}
+主机 A 给主机 B 发送数据的最高理论速率取决于链路带宽及主机 A、主机 B 的网卡速率中最小者，因为它是数据传输的瓶颈。因此，最高理论速率为 10Mb/s。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+链路的传播时延 \(=\mathrm{100km}\div10^8\mathrm{m/s}=\mathrm{1ms}\)，发送时延等于传播时延，因此发送时延也为 1ms，所以分组的大小应为 \(\mathrm{20Mb/s}\times\mathrm{1ms}=\mathrm{20Kb}\)。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+分组长度为 1000B，所有链路的数据传输速率为 1Mb/s，因此，每段链路的发送时延为 \(\mathrm{1000B}\div\mathrm{1Mb/s}=\mathrm{8ms}\)，第一个分组从 A 到达 B 的时间为 \(8+10+8=\mathrm{26ms}\)，此后又经过 10ms，第二个分组才到达 B，所以总时间为 \(26+10=\mathrm{36ms}\)，\bookxref{fig:a11-timeline}{下图}是传送过程的时空图。
+
+注意，此题还可扩展为发送更多分组的情况，请读者自行分析。
+\end{booktext}
+\NetUnnumbered{figures/a11_timeline}{fig:a11-timeline}
+\bookquestion{B}
+\begin{booktext}
+若 H1 向 H2 发送 5kb 的数据，电路交换的时间为 \(2+\mathrm{5kb}\div\mathrm{2.5kb/s}=\mathrm{4s}\)，分组交换和报文交换的时间均为 \(\mathrm{5kb}\div\mathrm{2.5kb/s}+\mathrm{5kb}\div\mathrm{2.5kb/s}=\mathrm{4s}\)，选项 A 错误。若 H1 向 H2 发送 500kb 的数据，电路交换的时间为 \(2+\mathrm{500kb}\div\mathrm{2.5kb/s}=\mathrm{202s}\)，分组交换的时间为 \(\mathrm{500kb}\div\mathrm{2.5kb/s}+\mathrm{5kb}\div\mathrm{2.5kb/s}=\mathrm{202s}\)，选项 B 正确。若 H1 向 H2 发送 10kb 的数据，报文交换的时间为 \(\mathrm{10kb}\div\mathrm{2.5kb/s}+\mathrm{10kb}\div\mathrm{2.5kb/s}=\mathrm{8s}\)，分组交换的时间为 \(\mathrm{10kb}\div\mathrm{2.5kb/s}+\mathrm{5kb}\div\mathrm{2.5kb/s}=\mathrm{6s}\)，选项 C 错误。若 H1 向 H2 发送 15kb 的数据，电路交换的时间为 \(2+\mathrm{15kb}\div\mathrm{2.5kb/s}=\mathrm{8s}\)，报文交换的时间为 \(\mathrm{15kb}\div\mathrm{2.5kb/s}+\mathrm{15kb}\div\mathrm{2.5kb/s}=\mathrm{12s}\)，选项 D 错误。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+分组大小为 1000B，其中首部占 20B，故每个分组携带的有效数据为 980B。文件总长为 980 000B，需划分为 1000 个分组；每个分组含首部共 1000B，因此共需传输的数据量为 \(10^6\)B。由于所有链路的传输速率相同，沿最短路径传输时延最小，而最短路径经过 2 个交换机（共 3 段链路）。H1 发送完所有分组的时间为 \(10^6\times\mathrm{8b}\div\mathrm{100Mb/s}=\mathrm{80ms}\)，此时最后一个分组刚离开 H1，该分组还需依次经过 2 个交换机（再通过 2 段链路）才能到达 H2，每段链路的传输时延为 \(r=1000\times\mathrm{8b}\div\mathrm{100Mb/s}=\mathrm{0.08ms}\)。因此，H2 接收完全部数据的时间为 \(\mathrm{80ms}+2r=\mathrm{80.16ms}\)。
+
+\bookbold{【另解】}分组交换的传输过程类似于流水线。在连续传输过程中，各存储转发设备可同时处理不同的分组，就如同流水线中的各段并行工作。由于所有链路的速率相同，每段链路的传输时延 \(r=1000\times\mathrm{8b}\div\mathrm{100Mb/s}=\mathrm{0.08ms}\)，最短路径有 3 段链路。H2 接收完全部数据的时间为 \(3r+(m-1)r=3\times\mathrm{0.08ms}+(1000-1)\times\mathrm{0.08ms}=\mathrm{80.16ms}\)。也就是说，第一个分组从流水线中流出所需的时间为 \(3r\)，此后每隔 \(r\) 时间就有一个分组流出。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+传输路径为：甲—路由器—乙。
+
+在题中未明确说明的情况下，不考虑排队时延和处理时延，只考虑发送时延和传播时延；本题已忽略传播时延，因此只需计算报文交换和分组交换的发送时延。
+
+\bookbold{报文交换}：采用整报文传输，报文大小为 8Mb（\(\mathrm{1M}=10^6\)）。每个节点（包括主机甲和路由器）\NetProofContinue%

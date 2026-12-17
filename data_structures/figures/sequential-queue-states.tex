@@ -1,0 +1,23 @@
+\begin{tikzpicture}[ds list diagram]
+\foreach \caption [count=\j from 0] in {空队,5 个元素入队,出队 1 次,出队 3 次}{
+ \begin{scope}[shift={({77*\j},0)}]
+ \draw[line width=.68bp] (0,0) rectangle (24,66);
+ \foreach \r in {1,...,4}{\draw[line width=.68bp] (0,{13.2*\r})--(24,{13.2*\r});}
+ \ifnum\j=0
+  \draw[->](-16,10)--(0,10) (-16,3)--(0,3);
+  \node[anchor=east]at(-17,10){\texttt{front}};
+  \node[anchor=east]at(-17,3){\texttt{rear}};
+ \else
+  \draw[->](-15,68.5)--(0,68.5);
+  \node[anchor=east]at(-16,68.5){\texttt{rear}};
+  \pgfmathtruncatemacro\front{max(0,2*\j-3)}
+  \ifnum\j=3\def\front{4}\fi
+  \draw[->](-16,{13.2*\front+6.6})--(0,{13.2*\front+6.6});
+  \node[anchor=east]at(-17,{13.2*\front+6.6}){\texttt{front}};
+  \foreach \letter[count=\cell from 0] in {a,b,c,d,e}{
+   \ifnum\cell<\front\else\node at(12,{13.2*\cell+6.6}){\texttt{\letter}};\fi}
+ \fi
+ \node at(12,-10.5){\booksubfig{\caption}};
+ \end{scope}
+}
+\end{tikzpicture}%

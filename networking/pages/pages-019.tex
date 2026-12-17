@@ -1,0 +1,37 @@
+% Source page: pages-019
+\NetProofPage
+\NetNote{无论哪一层的协议数据单元，均可笼统称为“分组”。}
+\begin{booktext}
+如\bookfigref{fig:network-routing} 所示的网络中，当节点 A 向 B 发送分组时，可能存在多条路径（如 a-c-g、b-h 等）。网络层利用路由算法选择合适路径，确保分组顺利到达目的节点。
+\end{booktext}
+\bookfigure{figures/network_routing}{某网络结构图}{fig:network-routing}
+\begin{bookbullets}
+\item \bookkai{流量控制}：协调源主机与目的主机的收发速率（与数据链路层的流量控制类似）。
+\item \bookkai{拥塞控制}：当网络节点因过载而大量丢弃分组时，网络处于拥塞状态，需采取措施缓解。
+\item \bookkai{差错控制}：通过检错机制确保向上层提交的都是无差错的分组，无法纠正则丢弃。
+\end{bookbullets}
+\NetParenPoint{传输层（Transport Layer）}
+\booktrack{OSI 参考模型中传输层的功能（2009）}
+\begin{booktext}
+传输层（又称运输层）负责不同主机中进程之间的端到端通信，提供连接管理、可靠传输、流量控制、差错控制等服务。OSI 参考模型的传输层仅提供面向连接的可靠服务。
+
+需要注意的是，数据链路层实现\bookbold{节点到节点通信}（基于 MAC 地址），网络层实现\bookbold{主机到主机通信}（基于 IP 地址），而传输层实现\bookbold{端到端通信}（基于端口号）。
+
+由于一台主机可同时运行多个进程，传输层需具备\bookkai{复用与分用}的功能：\bookkai{复用}是指多个应用进程可同时使用传输层的服务，\bookkai{分用}是指传输层能将接收到的数据准确交付给对应的上层进程。
+\end{booktext}
+\NetParenPoint{会话层（Session Layer）}
+\booktrack{OSI 参考模型中会话层的功能（2019）}
+\begin{booktext}
+会话层管理不同主机上进程之间的\bookkai{会话}（Session），包括建立、维护和终止会话连接。它为表示层或用户进程提供同步机制（SYN），支持在连接上有序地传输数据，并引入检查点功能，即当通信中断时，可从最近的检查点恢复会话，实现类似“断点续传”的可靠性。
+\end{booktext}
+\NetParenPoint{表示层（Presentation Layer）}
+\booktrack{OSI 参考模型中表示层的功能（2013）}
+\begin{booktext}
+表示层解决\bookbold{异构系统间信息表示不一致的问题}。它采用标准抽象语法定义数据结构，并通过标准编码（如 ASN.1）实现跨平台数据交换。此外，数据压缩、加密与解密也由该层处理。
+\end{booktext}
+\NetParenPoint{应用层（Application Layer）}
+\begin{booktext}
+应用层是 OSI 参考模型的最高层，作为\bookkai{用户与网络的接口}，为各类网络应用（如文件传输、邮件、浏览）提供访问网络环境的手段。由于应用类型多样，应用层协议最为丰富且复杂。
+
+OSI 参考模型各层次的功能是统考高频考点，\booktabref{tab:osi-functions} 给出了其各层的任务和功能对比。
+\end{booktext}

@@ -1,0 +1,32 @@
+% Source page: pages-067
+交互式命令直接创建，一般不设置独立的作业调度模块。
+\end{booktext}
+\bookfigure{figures/os-02-08}{CPU 的三级调度}{fig:os-cpu-scheduling-levels}
+\ossubpoint{中级调度（内存调度）}
+\begin{booktext}
+中级调度的引入旨在提高内存利用率和系统吞吐量。当系统内存紧张时，它会将某些暂时无法运行的进程（如处于阻塞态且等待时间较长的进程）\bookbold{换出到外存}，此时的进程状态称为\bookkai{挂起态}。此后，当这些进程具备运行条件且内存有空闲时，中级调度再将其\bookbold{换入内存}，恢复为就绪态，并加入就绪队列等待调度。中级调度实际上是存储器管理中的对换功能。
+\end{booktext}
+\ossubpoint{低级调度（进程调度）}
+\begin{booktext}
+低级调度按照特定算法从就绪队列中选择一个进程，将 CPU 分配给它。这是最基础、最频繁的一级调度，在所有操作系统中都必须存在。其调度频率很高，通常每几十毫秒执行一次。
+\end{booktext}
+\bookpoint{三级调度的联系}\label{point:os-scheduling-level-relations}
+\begin{booktext}
+在三级调度体系中，\bookbold{进程调度是最基本且不可或缺的}，而作业调度和中级调度则根据系统类型和设计目标选择性配置。三级调度协同工作，共同完成作业从提交到终止的全过程：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{作业调度为进程活动做准备}，将作业调入内存并创建进程，使其具备参与调度的资格。
+\item \bookkai{中级调度起调节作用}，通过将暂时无法运行的进程换出至外存（挂起态），或在条件满足时将其重新换入内存（恢复为就绪态），动态调整内存中活跃进程的数量。
+\item \bookkai{进程调度驱动实际执行}，从就绪队列中选择进程投入运行，是实现并发的核心机制。
+\item \bookkai{调度频率依次升高}：作业调度频率最低，中级调度次之，进程调度频率最高。
+\end{booksteps}
+\booksubsection{进程调度}\label{subsec:os-process-scheduling}
+\bookpoint{进程调度任务}\label{point:os-process-scheduling-tasks}
+\begin{booktext}
+进程调度的任务主要包括：
+\end{booktext}
+\begin{bookcircledsteps}
+\item \bookkai{保存 CPU 现场信息}。调度发生时，需要将当前进程的 CPU 状态（如程序计数器、通用寄存器等）完整保存至其 PCB 中，以确保后续能从断点恢复执行。
+\item \bookkai{选取待运行进程}。调度程序依据特定算法（如时间片轮转、优先级调度等），从就绪队列中选取一个进程，将其状态由“就绪态”改为“运行态”。
+\item \bookkai{完成 CPU 分配}。由分派程序将选中进程 PCB 中保存的 CPU 现场加载到处理器寄存器中，移交 CPU 控制权，使其从上次断点处恢复执行。
+\end{bookcircledsteps}

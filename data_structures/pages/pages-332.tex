@@ -1,0 +1,30 @@
+% Source page: pages-332; sorting definition, stability, choices and first answer opening.
+\begin{booktext}
+\textbf{输入：}$n$ 个记录 $R_1,R_2,\cdots,R_n$，对应的关键字为 $k_1,k_2,\cdots,k_n$。
+
+\textbf{输出：}输入序列的一个重排 $R'_1,R'_2,\cdots,R'_n$，使得 $k'_1\le k'_2\le\cdots\le k'_n$（其中“$\le$”可根据需要替换为其他比较关系）。
+
+{\kaishu 算法的稳定性。}若待排序表中有两个元素 $R_i$ 和 $R_j$，则其关键字相同（$\mathrm{key}_i=\mathrm{key}_j$），且排序前 $R_i$ 位于 $R_j$ 之前；若使用某一排序算法排序后，$R_i$ 仍位于 $R_j$ 之前，则称该排序算法是{\kaishu 稳定的}，否则，称为{\kaishu 不稳定的}。需要注意的是，稳定性并不能用来衡量算法的优劣，而只是描述其性质之一。当待排序关键字互不重复时，排序结果唯一，此时算法是否稳定就无关紧要了。
+\end{booktext}
+\booknotice{对于不稳定的排序算法，只需举出一组关键字的实例，证明它的不稳定性即可。}
+\begin{booktext}
+在排序过程中，根据数据是否全部存放在内存中，可将排序算法分为两类：\bookcircled{1} {\kaishu 内部排序}，指排序期间所有元素都存放在内存中；\bookcircled{2} {\kaishu 外部排序}，指排序期间元素无法全部装入内存，需要在排序过程中频繁地在内、外存之间交换数据。
+
+一般情况下，内部排序算法在执行过程中主要涉及两种基本操作：\textbf{比较}和\textbf{移动}。通过比较关键字的大小来确定元素的相对顺序，并通过移动元素使整个序列达到有序状态。当然，并非所有内部排序都基于比较操作——例如，\textbf{基数排序就是一种典型的非比较排序}。
+
+各类排序算法各有优缺点，适用于不同场景。通常可将排序算法分为五大类：插入排序、交换排序、选择排序、归并排序和基数排序，后续几节将分别介绍。内部排序算法的性能主要由其\textbf{时间复杂度}和\textbf{空间复杂度}决定，而时间复杂度通常取决于比较和移动操作的次数。
+\end{booktext}
+\booknotice{大多数内部排序算法更适用于顺序存储的线性表。}
+\booksubsection{本节试题精选}\label{subsec:sorting-basic-questions}
+\bookplainquestiongroup{单项选择题}
+\DSLongQuestion{下述排序算法中，不属于内部排序算法的是（\quad）。}
+\DSGraphChoices[four]{插入排序}{选择排序}{拓扑排序}{冒泡排序}
+\DSLongQuestion{排序算法的稳定性是指（\quad）。}
+\DSGraphChoices[vertical]{经过排序后，能使关键字相同的元素保持原顺序中的相对位置不变}{经过排序后，能使关键字相同的元素保持原顺序中的绝对位置不变}{排序算法的性能与被排序元素个数关系不大}{排序算法的性能与被排序元素的个数关系密切}
+\DSLongQuestion{下列关于排序的叙述中，正确的是（\quad）。}
+\DSGraphChoices[vertical]{稳定的排序算法优于不稳定的排序算法}{对同一线性表使用不同的排序算法进行排序，得到的排序结果可能不同}{排序算法都是在顺序表上实现的，在链表上无法实现排序算法}{在顺序表上实现的排序算法在链表上也可以实现}
+\booksubsection{答案与解析}\label{subsec:sorting-basic-answers}
+\bookplainquestiongroup{单项选择题}
+\bookanswer{C}
+\begin{booktext}
+拓扑排序是将有向图中所有结点排成一个线性序列，虽然也是在内存中进行的，但它不属于%

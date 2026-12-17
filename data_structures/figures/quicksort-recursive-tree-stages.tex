@@ -1,0 +1,52 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.2}{8.9},sq/.style={rectangle,draw=black,minimum size=11.7bp,inner sep=0pt,line width=.64bp},fixed/.style={sq,fill=black!28}]
+\def\f{$\overline{49}$}
+\def\dsgroup#1#2#3{%
+ \foreach \v [count=\i from 0] in {#3}{\node[sq] at ({#1+11.7*\i},#2){\v};}}
+\def\lv#1#2#3{\node[anchor=west,align=left,inner sep=0pt]at(0,{-#1*24}){第#2层快排#3};}
+\begin{scope}
+\lv0一{处理后：}
+\lv1二{要\\处理的部分：}
+\node[fixed] (a0) at(108,0){49};
+\dsgroup{71}{-24}{27,38,13}
+\dsgroup{116}{-24}{76,97,65,\f}
+\draw(a0.south west)--(82.7,-18.15) (a0.south east)--(133.55,-18.15);
+\node at(82,-74){(a)第一层快排处理后};
+\end{scope}
+\foreach \stage/\x/\y/\letter/\caption in {2/204/0/b/{第二层快排处理后},3/0/-107/c/{第三层快排处理后},4/204/-107/d/{第四层快排处理后：最终结果}}{
+ \begin{scope}[shift={(\x,\y)}]
+ \lv0一{处理后：}
+ \lv1二{处理后：}
+ \node[fixed](root) at(108,0){49};
+ \node[fixed](left) at(83,-24){27};
+ \node[fixed](right) at(133,-24){76};
+ \draw(root.south west)--(left.north) (root.south east)--(right.north);
+ \ifnum\stage=2
+  \lv2三{要\\处理的部分：}
+  \node[sq](l0)at(71,-48){13};
+  \node[sq](l1)at(95,-48){38};
+  \node[sq](r0)at(115,-48){\f};
+  \node[sq]at(126.7,-48){65};
+  \node[sq](r1)at(144.5,-48){97};
+  \draw(right.south west)--(120.85,-42.15);
+  \node at(84,-74){(\letter)\caption};
+ \else
+  \lv2三{处理后：}
+  \node[fixed](l0)at(71,-48){13};
+  \node[fixed](l1)at(95,-48){38};
+  \node[fixed](r0)at(121,-48){\f};
+  \node[fixed](r1)at(144.5,-48){97};
+  \draw(right.south west)--(r0.north);
+  \ifnum\stage=3
+   \lv3四{要处理的部分：}
+   \node[sq](final)at(129.4,-72){65};
+  \else
+   \lv3四{处理后：}
+   \node[fixed](final)at(129.4,-72){65};
+  \fi
+  \draw(r0.south)--(final.north);
+  \node at(85,-95){(\letter)\caption};
+ \fi
+ \draw(left.south west)--(l0.north) (left.south east)--(l1.north) (right.south east)--(r1.north);
+ \end{scope}
+}
+\end{tikzpicture}

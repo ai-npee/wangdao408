@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,line join=round,every node/.style={font=\fontsize{7.35bp}{8.4bp}\selectfont,inner sep=1.1bp}]
+\input{figures/wifi_icons.tex}
+\begin{scope}[shift={(17,0)},scale=2.1]\NetWiLaptop\NetWiRadio\end{scope}
+\node at(4,9){H};
+\draw[->,dashed,line width=1.1bp](35,1)--(93,1);
+\node[draw,minimum width=25bp,minimum height=10.5bp] at(64,10){F};
+\filldraw[fill=white,line width=.73bp](97,-10)..controls(96,-8)and(101,10)..(103,17)--(108,17)..controls(110,10)and(114,-8)..(116,-10)..controls(111,-14)and(103,-14)..cycle;
+\draw[line width=.68bp](105.5,17)--(105.5,27);
+\fill[black](105.5,28)circle[radius=1];
+\draw[line width=.54bp](102,24)arc[start angle=-124,end angle=-236,x radius=5,y radius=5] (109,24)arc[start angle=-56,end angle=56,x radius=5,y radius=5];
+\draw[line width=.54bp](99,23)arc[start angle=-122,end angle=-238,x radius=7,y radius=7] (112,23)arc[start angle=-58,end angle=58,x radius=7,y radius=7];
+\node at(106,-4){AP};
+\draw[line width=.53bp](116,1)--(249,1);
+\node at(160,7){00-12-34-56-78-9c};
+\begin{scope}[shift={(207,1)}]
+\filldraw[fill=white,line width=.63bp](-12,-5)arc[start angle=180,end angle=360,x radius=12,y radius=5]--(12,7)--(-12,7)--cycle;
+\filldraw[fill=white,line width=.63bp](0,7)ellipse[x radius=12,y radius=6];
+\draw[->,line width=.8bp](-6,4)--(6,11) (-6,11)--(6,4);
+\node at(0,-5){R};
+\end{scope}
+\draw[fill=black!15,draw=none](243,-2)..controls(239,4)and(244,10)..(250,10)..controls(250,16)and(259,17)..(264,13)..controls(269,19)and(278,17)..(281,13)..controls(287,16)and(294,11)..(293,8)..controls(302,4)and(298,-2)..(292,-4)..controls(293,-10)and(285,-13)..(281,-10)..controls(276,-15)and(265,-15)..(261,-11)..controls(250,-13)and(244,-7)..cycle;
+\node at(269,1){Internet};
+\node at(23,-22){00-12-34-56-78-9a};
+\node at(107,-22){00-12-34-56-78-9b};
+\end{tikzpicture}%

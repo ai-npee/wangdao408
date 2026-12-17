@@ -1,0 +1,38 @@
+% Source page: pages-153
+虑大多数进程使用资源的顺序，但实际使用资源的顺序仍可能与编号次序不一致，导致资源提前占用而长期闲置，造成浪费。\bookcircled{3} 强制按固定次序申请资源，增加了用户编程的复杂性。
+\end{booktext}
+\booksubsection{死锁避免}\label{subsec:os-deadlock-avoidance}
+\begin{booktext}
+死锁避免同样属于事先预防策略，但它并非通过预先施加限制来破坏死锁的必要条件，而是在每次分配资源时，动态判断此次分配是否可能引发死锁。只有在确认不会导致死锁的情况下，系统才予以分配。由于该方法所施加的约束较为宽松，因而能够获得较好的系统性能。
+\end{booktext}
+\bookpoint{系统安全状态}\label{point:os-safe-state}
+\begin{booktext}
+在死锁避免机制中，系统允许进程动态申请资源，但在进行资源分配前，必须先评估此次分配的安全性：若分配后系统仍处于安全状态，则允许分配；否则，进程需等待。
+
+所谓\bookkai{安全状态}，是指系统存在某个进程执行序列（\(\mathrm P_1,\mathrm P_2,\ldots,\mathrm P_n\)），使得对于序列中的每个进程 \(\mathrm P_i\)，在其之前的所有进程执行完毕并释放所占资源后，系统仍有足够的可用资源满足 \(\mathrm P_i\) 的\bookbold{尚需资源量}（最大需求减去已分配量），从而保证 \(\mathrm P_i\) 能顺利完成。这样的序列称为\bookkai{安全序列}（可能存在多个）。若系统无法找到任何一个安全序列，则称系统处于\bookkai{不安全状态}。
+\end{booktext}
+\booktrack{系统安全状态的分析（2018）}
+\begin{booktext}
+假设系统中有三个进程 \(\mathrm P_1\)、\(\mathrm P_2\) 和 \(\mathrm P_3\)，共有 12 台磁带机。各进程的最大需求分别为：\(\mathrm P_1\) 需 10 台，\(\mathrm P_2\) 需 4 台，\(\mathrm P_3\) 需 9 台。在 \(T_0\) 时刻，各进程已分配资源及系统可用资源如\booktabref{tab:os-safety-tape-resources} 所示。
+\end{booktext}
+\Needspace{69bp}
+\booktable{资源分配}{tab:os-safety-tape-resources}{%
+ \setlength{\tabcolsep}{3bp}
+ \begin{tabular}{@{}*{3}{>{\centering\arraybackslash}p{44bp}|}>{\centering\arraybackslash}p{37bp}@{}}\toprule
+ \bookhei{进\enspace 程\enspace 名}&\bookhei{最大需求}&\bookhei{已\enspace 分\enspace 配}&\bookhei{可\enspace 用}\\\hline
+ \(\mathrm P_1\)&10&5&3\\\hline
+ \(\mathrm P_2\)&4&2&\\\hline
+ \(\mathrm P_3\)&9&2&\\\bottomrule
+ \end{tabular}}
+\begin{booktext}
+在 \(T_0\) 时刻，系统处于安全状态，因为存在\bookbold{安全序列}（\(\mathrm P_2,\mathrm P_1,\mathrm P_3\)）：若按此顺序推进进程，每个进程在其轮次均可获得所需资源并顺利完成。具体而言，当前可用资源为 3，\(\mathrm P_2\) 尚需 2 台，可立即满足，\(\mathrm P_2\) 完成后释放其全部 4 台资源，可用资源变为 5；\(\mathrm P_1\) 尚需 5 台，恰好可满足，\(\mathrm P_1\) 完成后释放 10 台，可用资源增至 10；\(\mathrm P_3\) 尚需 7 台，可被满足，最终顺利完成。
+
+若在 \(T_0\) 时刻之后，系统将 1 台分配给 \(\mathrm P_3\)，则 \(\mathrm P_3\) 已分配量变为 3，可用资源降为 2。此时，系统进入不安全状态，因为无法再找到任何安全序列。例如，若将剩余的 2 台分配给 \(\mathrm P_2\)（其尚需 2 台），\(\mathrm P_2\) 可完成并释放 4 台，可用资源变为 4。然而，\(\mathrm P_1\) 尚需 5 台，\(\mathrm P_3\) 尚需 6 台（因已分配 3 台），均无法满足。两个进程相互等待对方释放资源，陷入僵局，最终导致死锁。
+
+系统处于安全状态时，一定不会发生死锁；而处于不安全状态时，死锁可能发生，但并非必然发生。换言之，死锁发生时，系统必定处于不安全状态，但不安全状态不一定会演变为死锁。
+\end{booktext}
+\bookpoint{利用银行家算法避免死锁}\label{point:os-bankers-algorithm}
+\booktrack{银行家算法的特点（2013、2019）}
+\begin{booktext}
+银行家算法是最著名的死锁避免算法。其基本思想是：将操作系统视为银行家，系统管理的资源视为银行资金，进程请求资源相当于用户申请贷款。每个进程在运行前需声明其对各类资源的\bookbold{最大需求量}（且该最大需求量在\bookbold{整个生命周期内不得更改}，否则银行家算法的安全性保证失效），且总量不得超过系统资源总量。当进程在运行中申请资源时，系统首先检查当前是否有足够资源可供分配；若有，则进一步试探：\bookbold{若将这些资源分配给该进程，系统是否仍处于安全状态}。只有在确保安全的前提下，才正式分配资源；否则，就让进程等待。
+\end{booktext}

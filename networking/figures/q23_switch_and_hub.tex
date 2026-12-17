@@ -1,0 +1,46 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.56bp,font=\wdsize{7.6}{9}]
+\newcommand\topovectorpc[3]{
+\begin{scope}[shift={(#1,#2)}]
+\filldraw[fill=black!7](-6.3,1.1)rectangle(6.3,12.2);
+\draw(-4.6,2.9)rectangle(4.6,10.5);
+\filldraw[fill=white](-8.1,-3.8)rectangle(8,-.3);
+\draw[line width=.5bp](4.5,-2.1)--(6.8,-2.1);
+\filldraw[fill=black!93](-10.4,-6)--(10.4,-6)--(7.9,-3)--(-7.9,-3)--cycle;
+\ifdim#1bp=75bp
+ \node[anchor=south,inner sep=0bp]at(0,14){#3};
+\else
+ \node[anchor=west,inner sep=0bp]at(9.5,6.5){#3};
+\fi
+\end{scope}}
+\newcommand\topovectorswitch[4]{
+\begin{scope}[shift={(#1,#2)}]
+\draw[fill=white,line width=.63bp](-15,0)--(0,9)--(15,0)--(0,-9)--cycle;
+\draw[fill=white,line width=.63bp](-15,0)--(0,-9)--(0,-18)--(-15,-9)--cycle;
+\draw[fill=white,line width=.63bp](0,-9)--(15,0)--(15,-9)--(0,-18)--cycle;
+#4
+\node[anchor=south east,inner sep=0bp]at(-5,6.6){#3};
+\end{scope}}
+\draw(-120.7,48)--(-64.8,48) (-35,48)--(10.8,48) (40.5,48)--(70,48) (-57,39)--(-80,22.1) (-43,39)--(-21,22.1)
+ (31,39)--(67,19);
+\draw[fill=white,line width=.65bp](-145,45)--(-145,53)--(-122.2,53)--(-122.2,45) arc(0:-180:11.4 and 7.1)--cycle;
+\draw[fill=white,line width=.65bp](-133.6,54)ellipse(11.4 and 7.2);
+\foreach \xx/\yy in {-6/4,6/4,-6/-4,6/-4}{\draw[-stealth, line width=1.05bp](-133.6,54)--++(\xx,\yy);}
+\node[inner sep=0bp]at(-133.6,41.7){R2};
+\node[anchor=west,inner sep=0bp]at(-119.6,53.1){192.168.3.254};
+\node[anchor=west,inner sep=0bp]at(-119.6,43){E1};
+\topovectorswitch{-50}{52.8}{Switch}{}
+\draw[-stealth,line width=.85bp](-57,52.7)--(-53,55);
+\draw[-stealth,line width=.85bp](-53,53.9)--(-57,56.2);
+\draw[-stealth,line width=.85bp](-48,52.7)--(-44,50.3);
+\draw[-stealth,line width=.85bp](-53,49.7)--(-49,47.4);
+\draw[-stealth,line width=.85bp](-49,55.4)--(-52,57.1);
+\topovectorswitch{25.7}{53.2}{Hub}{\draw[-stealth,line width=1.45bp](20-25.7,4.2)--(6,-3.3);}
+\topovectorpc{-81.4}{10.1}{H1}
+\topovectorpc{-16.1}{10.1}{H2}
+\topovectorpc{74}{8.6}{H3}
+\topovectorpc{75}{41.3}{H4}
+\node[anchor=north,inner sep=0bp]at(-81.4,0){192.168.3.2};
+\node[anchor=north,inner sep=0bp]at(-16.1,0){192.168.3.3};
+\node[anchor=west,inner sep=0bp]at(88,7.8){192.168.3.251};
+\node[anchor=west,inner sep=0bp]at(88,43.2){192.168.3.252};
+\end{tikzpicture}

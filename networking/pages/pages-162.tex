@@ -1,0 +1,24 @@
+% Source page: pages-162
+\NetProofPage
+\NetUnnumbered{figures/ch4_ipv4_problem13_lans}{fig:ch4-ipv4-problem13-lans}
+\noindent\hspace*{50bp}R1 和 R2 的路由表结构\bookxref{tab:ch4-ipv4-problem13-columns}{如下}：\par
+{\par\centering\booktarget{tab:ch4-ipv4-problem13-columns}\wdsize{7.8}{9.2}\setlength\tabcolsep{0bp}\setlength\aboverulesep{0pt}\setlength\belowrulesep{0pt}\renewcommand\arraystretch{1.26}%
+\begin{tabular}{c|c|c|c}
+\toprule
+\makebox[73bp]{目的网络 IP 地址}&\makebox[70bp]{子网掩码}&\makebox[104bp]{下一跳 IP 地址}&\makebox[69bp]{接口}\\
+\bottomrule
+\end{tabular}\par}
+\begin{NetPracticeSteps}
+\item 将 IP 地址空间 202.118.1.0/24 划分为两个子网，分别分配给局域网 1 和局域网 2，每个局域网需分配的 IP 地址数不少于 120 个。请给出子网划分结果，说明理由或给出必要的计算过程。
+\item 请给出 R1 的路由表，使其明确包括到局域网 1 的路由、到局域网 2 的路由、域名服务器的主机路由和互联网的路由。
+\item 请采用路由聚合技术，给出 R2 到局域网 1 和局域网 2 的路由。
+\end{NetPracticeSteps}
+\bookquestion{\bookbold{【2015 统考真题】}某网络拓扑\bookxref{fig:ch4-ipv4-problem14-dhcp-lan}{如下图所示}，其中路由器内网接口、DHCP 服务器、WWW 服务器与主机 1 均采用静态 IP 地址配置，相关地址信息见图中标注；主机 2～主机 \(N\) 通过 DHCP 服务器动态获取 IP 地址等配置信息。}
+\NetUnnumbered{figures/ch4_ipv4_problem14_dhcp_lan}{fig:ch4-ipv4-problem14-dhcp-lan}
+\noindent\hspace*{41bp}回答下列问题：\par
+\begin{NetPracticeSteps}
+\item DHCP 服务器可为主机 2～\(N\) 动态分配 IP 地址的最大范围是什么？主机 2 使用 DHCP 获取 IP 地址的过程中，发送的封装 DHCP Discover 报文的 IP 分组的源 IP 地址和目的 IP 地址分别是多少？
+\item 若主机 2 的 ARP 表为空，则该主机访问 Internet 时，发出的第一个以太网帧的目的 MAC 地址是什么？封装主机 2 发往 Internet 的 IP 分组的以太网帧的目的 MAC 地址是什么？
+\item 若主机 1 的子网掩码和默认网关分别配置为 255.255.255.0 和 111.123.15.2，则该主机是否能访问 WWW 服务器？是否能访问 Internet？请说明理由。
+\end{NetPracticeSteps}
+\bookquestion{\bookbold{【2018 统考真题】}某公司的网络\bookxref{fig:ch4-ipv4-problem15-two-subnets}{如下图所示}。IP 地址空间 192.168.1.0/24 均分给销售部和技术部两个子网，并已分别为部分主机和路由器接口分配了 IP 地址，销售部子网的 MTU = 1500B，技术部子网的 MTU = 800B。}

@@ -1,0 +1,32 @@
+% Source page: pages-336; opening code continuation is owned by the p335 Shell listing.
+\begin{booktext}
+希尔排序算法的性能分析如下：
+
+\textbf{空间效率：}仅使用常数个辅助单元，空间复杂度为 $O(1)$。
+
+\textbf{时间效率：}时间复杂度\textbf{依赖于所选增量序列}，而最优增量序列仍是数学上的未解难题，因此精确分析较为困难。当 $n$ 在常见范围内时，时间复杂度约为 $O(n^{1.3})$；最坏情况下退化为 $O(n^2)$。
+
+\textbf{稳定性：}当相同关键字的记录被划分到不同子表时，可能会改变它们的相对次序，因此希尔排序是不稳定的排序算法。例如，\bookfigref{fig:shell-sort-pass-example} 中 49 与 $\overline{49}$ 在排序过程中相对顺序发生了变化。
+
+\textbf{适用性：}希尔排序仅适用于顺序存储的线性表。
+\end{booktext}
+\booksubsection{本节试题精选}\label{subsec:insertion-sort-questions}
+\bookgroup{单项选择题}
+\DSLongQuestion{对 5 个不同的数据元素进行直接插入排序，最多需要进行的比较次数是（\quad）。注意，哨兵的比较不计入次数。}
+\bookchoices[mode=four]{8}{10}{15}{25}
+\DSLongQuestion{在待排序的元素序列基本有序的前提下，效率最高的排序算法是（\quad）。}
+\DSGraphChoices[four]{直接插入排序}{简单选择排序}{快速排序}{归并排序}
+\DSLongQuestion{对有 $n$ 个元素的顺序表采用直接插入排序算法进行排序，在最坏情况下所需的比较次数是（\quad），在最好情况下所需的比较次数是（\quad）。}
+\bookchoices[mode=four]{$n-1$}{$n+1$}{$n/2$}{$n(n-1)/2$}
+\DSLongQuestion{数据序列 $\{8,10,13,4,6,7,22,2,3\}$只能是（\quad）两趟排序后的结果。}
+\DSGraphChoices[four]{简单选择排序}{冒泡排序}{直接插入排序}{堆排序}
+\DSLongQuestion{用直接插入排序算法对下列 4 个表进行（从小到大）排序，比较次数最少的是（\quad）。}
+\bookchoices[mode=two]{94, 32, 40, 90, 80, 46, 21, 69}{21, 32, 46, 40, 80, 69, 90, 94}{32, 40, 21, 46, 69, 94, 90, 80}{90, 69, 80, 46, 21, 32, 94, 40}
+\DSLongQuestion{在下列算法中，（\quad）算法可能出现下列情况：在最后一趟开始之前，所有元素都不在最终位置上。}
+\DSGraphChoices[four]{堆排序}{冒泡排序}{直接插入排序}{快速排序}
+\DSLongQuestion{希尔排序属于（\quad）。}
+\DSGraphChoices[four]{插入排序}{交换排序}{选择排序}{归并排序}
+\DSLongQuestion{对序列 $\{15,9,7,8,20,-1,4\}$采用希尔排序，经一趟后序列变为 $\{15,-1,4,8,20,9,7\}$，则该次采用的增量是（\quad）。}
+\bookchoices[mode=four]{1}{4}{3}{2}
+\DSLongQuestion{若序列 $\{15,9,7,8,20,-1,4\}$经一趟排序后变成 $\{9,15,7,8,20,-1,4\}$，则采用的是（\quad）方法。}
+\DSGraphChoices[four]{选择排序}{快速排序}{直接插入排序}{冒泡排序}

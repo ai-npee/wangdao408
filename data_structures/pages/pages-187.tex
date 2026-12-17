@@ -1,0 +1,39 @@
+% Source page: pages-187; multiple choice 19–23, applied questions 01–03, answers 01 and the beginning of 02.
+\DSLongQuestion{\bookhei{【2019 统考真题】}对 $n$ 个互不相同的符号进行哈夫曼编码。若生成的哈夫曼树共有 115 个结点，则 $n$ 的值是（\quad）。}
+\bookchoices[mode=four]{56}{57}{58}{60}
+\DSLongQuestion{\bookhei{【2021 统考真题】}若某二叉树有 5 个叶结点，其权值分别为 10, 12, 16, 21, 30，则其最小的带权路径长度（WPL）是（\quad）。}
+\bookchoices[mode=four]{89}{200}{208}{289}
+\DSLongQuestion{\bookhei{【2022 统考真题】}对任意给定的含 $n$（$n>2$）个字符的有限集 $S$，用二叉树表示 $S$ 的哈夫曼编码集和定长编码集，分别得到二叉树 $T_1$ 和 $T_2$。下列叙述中，正确的是（\quad）。}
+\setcounter{wdoption}{0}
+\wdrow{\wdoptionbox{179bp}{\bookkai{$T_1$ 与 $T_2$ 的结点数相同}}\wdoptionbox{200bp}{\bookkai{$T_1$ 的高度大于 $T_2$ 的高度}}}
+\DSWrapChoice{\bookkai{出现频次不同的字符在 $T_1$ 中处于不同的层}}
+\DSWrapChoice{\bookkai{出现频次不同的字符在 $T_2$ 中处于相同的层}}
+\DSLongQuestion{\bookhei{【2023 统考真题】}在由 6 个字符组成的字符集 $S$ 中，各字符出现的频次分别为 3, 4, 5, 6, 8, 10，为 $S$ 构造的哈夫曼编码的加权平均长度为（\quad）。}
+\bookchoices[mode=four]{2.4}{2.5}{2.67}{2.75}
+\DSLongQuestion{\bookhei{【2025 统考真题】}设字符集 $S$ 中包含 7 个字符，各字符出现的频次分别为 2, 3, 4, 6, 8, 10, 11。现为 $S$ 中的各字符构造哈夫曼编码，编码长度不小于 3 的字符数是（\quad）。}
+\bookchoices[mode=four]{2}{3}{4}{5}
+\bookgroup{综合应用题}
+\DSLongQuestion{设给定权集 $w=\{5,7,2,3,6,8,9\}$，试构造关于 $w$ 的一棵哈夫曼树，并求其加权路径长度 WPL。}
+\DSLongQuestion{\bookhei{【2012 统考真题】}设有 6 个有序表 A, B, C, D, E, F，分别含有 10, 35, 40, 50, 60 和 200 个数据元素，各表中的元素按升序排列。要求通过 5 次两两合并，将 6 个表最终合并为 1 个升序表，并使最坏情况下比较的总次数达到最小。请回答下列问题：}
+\begin{booksteps}
+\item \bookkai{给出完整的合并过程，并求出最坏情况下比较的总次数。}
+\item \bookkai{根据你的合并过程，描述 $n$（$n\geq2$）个不等长升序表的合并策略，并说明理由。}
+\end{booksteps}
+\DSLongQuestion{\bookhei{【2020 统考真题】}若任意一个字符的编码都不是其他字符编码的前缀，则称这种编码具有前缀特性。现有某字符集（字符个数 $\geq2$）的不等长编码，每个字符的编码均为二进制的 0、1 序列，最长为 $L$ 位，且具有前缀特性。请回答下列问题：}
+\begin{booksteps}
+\item \bookkai{哪种数据结构适宜保存上述具有前缀特性的不等长编码？}
+\item \bookkai{基于你所设计的数据结构，简述从 0/1 串到字符串的译码过程。}
+\item \bookkai{简述判定某字符集的不等长编码是否具有前缀特性的过程。}
+\end{booksteps}
+\Needspace{80bp}
+\booksubsection{答案与解析}\label{subsec:huffman-union-find-answers}
+\bookgroup{单项选择题}
+\bookanswer{A}
+\begin{booktext}
+由哈夫曼树的构造过程可知，哈夫曼树中只有度为 0 和 2 的结点。在非空二叉树中，有 $n_0=n_2+1$，所以 $n_2=n-1$。
+ 
+\textbf{【另解】}$n$ 个结点构造哈夫曼树需要 $n-1$ 次合并过程，每次合并新建一个分支结点，所以选择选项 A。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+首先，3 和 5 构造为一棵子树，其根权值为 8，然后该子树与 6 构造为一棵新子树，根权值%

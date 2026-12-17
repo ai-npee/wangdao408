@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.68bp,font=\wdsize{7.9}{9.3}]
+\tikzset{bfnode/.style={circle,draw=black!87,fill=white,inner sep=0bp,minimum size=15.8bp,line width=.85bp}}
+\node[bfnode](x)at(0,0){\(x\)};
+\node[bfnode](n1)at(58,25.9){\(v_1\)};
+\node[bfnode](n2)at(58,2.6){\(v_2\)};
+\node[bfnode](nk)at(56.3,-38.1){\(v_k\)};
+\node[bfnode](y)at(171,0){\(y\)};
+\draw(x)--node[sloped,above,inner sep=1.15bp,pos=.67]{\(c(x,v_1)\)}(n1);
+\draw(x)--node[sloped,above,inner sep=1.15bp,pos=.63]{\(c(x,v_2)\)}(n2);
+\draw(x)--node[sloped,above,inner sep=1.15bp,pos=.68]{\(c(x,v_k)\)}(nk);
+\draw[dashed](n1)--node[sloped,above,inner sep=1.12bp,pos=.26]{\(d_{v_1}(y)\)}(y);
+\draw[dashed](n2)--node[sloped,above,inner sep=1.12bp,pos=.25]{\(d_{v_2}(y)\)}(y);
+\draw[dashed](nk)--node[sloped,above,inner sep=1.12bp,pos=.24]{\(d_{v_k}(y)\)}(y);
+\node[inner sep=0bp]at(57,-14.9){\(\vdots\)};
+\end{tikzpicture}

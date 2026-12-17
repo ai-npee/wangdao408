@@ -1,0 +1,16 @@
+% Source page: pages-255
+\NetProofPage
+\begingroup\parindent=0pt\leftskip=36bp
+IP 分组头结构和 TCP 段头结构分别如\bookxref{fig:tcp-app13-ip-header}{图 1}和\bookxref{fig:tcp-app13-tcp-header}{图 2}所示。\par\endgroup
+\par\begingroup\centering
+\booktarget{fig:tcp-app13-ip-header}{}\input{figures/tcp_app13_ip_header}\par
+\vspace{3bp}{\wdsize{9}{12}图 1\quad IP 分组头结构\par}
+\vspace{4bp}\booktarget{fig:tcp-app13-tcp-header}{}\input{figures/tcp_exercise_header}\par
+\vspace{3bp}{\wdsize{9}{12}图 2\quad TCP 段头结构\par}
+\endgroup\addvspace{4bp}
+\bookquestion{【2016 统考真题】假设\bookxref{fig:tcp-app14-campus-nat}{下图}中的 H3 访问 Web 服务器 S 时，S 为新建的 TCP 连接分配了 20KB（K\(=1024\)）的接收缓存，最大段长 MSS\(=1\)KB，平均往返时间 RTT\(=200\)ms。H3 建立连接时的初始序号为 100，且持续以 MSS 大小的段向 S 发送数据，拥塞窗口初始阈值为 32KB；S 对收到的每个段进行确认，并通告新的接收窗口。假定 TCP 连接建立完成后，S 端的 TCP 接收缓存仅有数据存入而无数据取出。请回答下列问题：}
+\NetUnnumbered{figures/tcp_app14_campus_nat}{fig:tcp-app14-campus-nat}
+\begin{NetPracticeSteps}
+\item 在 TCP 连接建立过程中，H3 收到的 S 发送过来的第二次握手 TCP 段的 SYN 和 ACK 标志位的值分别是多少？确认序号是多少？
+\item H3 收到的第 8 个确认段所通告的接收窗口是多少？此时 H3 的拥塞窗口变为多少？
+\end{NetPracticeSteps}

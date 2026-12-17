@@ -1,0 +1,50 @@
+% Source page: pages-161; leading code continued from its own original listing of printed p160.
+\begin{booktext}
+本题实质上就是一个遍历算法的实现，只不过用一个全局变量来记录访问的序号，求其他遍历序列的第 \texttt{k} 个结点也采用相似的方法。二叉树的遍历算法可以引申出大量的算法题，因此考生务必要熟练掌握二叉树的遍历算法。
+\end{booktext}
+\bookanswer{【解答】}
+\begin{booktext}
+删除以元素值 \texttt{x} 为根的子树，只要能删除其左右子树，就可以释放值为 \texttt{x} 的根结点，因此宜采用后序遍历。算法思想：删除值为 \texttt{x} 的结点，意味着应将其父结点的左（右）孩子指针置空，用层次遍历易于找到某结点的父结点。本题要求删除树中每个元素值为 \texttt{x} 的结点的子树，因此要遍历完整棵二叉树。算法实现如下：
+\end{booktext}
+\begin{dsbalancedcode}
+void DeleteXTree(BiTree &bt){         //删除以 bt 为根的子树
+    if(bt){
+        DeleteXTree(bt->lchild);
+        DeleteXTree(bt->rchild);      //删除 bt 的左子树、右子树
+        free(bt);                    //释放被删结点所占的存储空间
+    }
+}
+//在二叉树上查找所有以 x 为元素值的结点，并删除以其为根的子树
+void Search(BiTree bt,ElemType x){
+    BiTree Q[];                      //Q 是存放二叉树结点指针的队列，容量足够大
+    if(bt){
+        if(bt->data==x){             //若根结点值为 x，则删除整棵树
+            DeleteXTree(bt);
+            exit(0);
+        }
+        InitQueue(Q);
+        EnQueue(Q,bt);
+        while(!IsEmpty(Q)){
+            DeQueue(Q,p);
+            if(p->lchild)            //若左孩子非空
+                if(p->lchild->data==x){  //左子树符合则删除左子树
+                    DeleteXTree(p->lchild);
+                    p->lchild=NULL;
+                }                   //父结点的左孩子置空
+                else
+                    EnQueue(Q,p->lchild); //左子树入队列
+            if(p->rchild)            //若右孩子非空
+                if(p->rchild->data==x){  //右孩子符合则删除右子树
+                    DeleteXTree(p->rchild);
+                    p->rchild=NULL;
+                }                   //父结点的右孩子置空
+                else
+                    EnQueue(Q,p->rchild); //右子树入队列
+        }
+    }
+}
+\end{dsbalancedcode}
+\bookanswer{【解答】}
+\begin{booktext}
+算法思想：采用非递归后序遍历，最后访问根结点，访问到值为 \texttt{x} 的结点时，栈中所有元素均为该结点的祖先，依次出栈打印即可。算法实现如下：
+\end{booktext}

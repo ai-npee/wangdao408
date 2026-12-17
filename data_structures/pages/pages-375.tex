@@ -1,0 +1,37 @@
+% Source page: pages-375; choices for Q01 at top, Q14 continues on p376.
+\DSGraphChoices[four]{直接插入排序}{选择排序}{基数排序}{快速排序}
+\DSLongQuestion{以下排序算法中时间复杂度为 $O(n\log_2 n)$ 且稳定的是（\quad）。}
+\DSGraphChoices[four]{堆排序}{快速排序}{归并排序}{直接插入排序}
+\DSLongQuestion{设被排序的结点序列共有 $n$ 个结点，在该序列中的结点已十分接近有序的情况下，用直接插入排序、归并排序和快速排序对其进行排序，这些算法的时间复杂度应为（\quad）。}
+\bookchoices[mode=two]{$O(n),O(n),O(n)$}{$O(n),O(n\log_2 n),O(n\log_2 n)$}{$O(n),O(n\log_2 n),O(n^2)$}{$O(n^2),O(n\log_2 n),O(n^2)$}
+\DSLongQuestion{下列排序算法中属于稳定排序的是（\bookcircled{1}），平均时间复杂度为 $O(n\log_2 n)$ 的是（\bookcircled{2}），在最好的情况下，时间复杂度可以达到线性时间的有（\bookcircled{3}）。（注：多选题）}
+\wdrow{\bookkai{I.\enspace 冒泡排序\quad II.\enspace 堆排序\quad III.\enspace 选择排序\quad IV.\enspace 直接插入排序}}
+\wdrow{\bookkai{V.\enspace 希尔排序\quad VI.\enspace 归并排序\quad VII.\enspace 快速排序}}
+\DSLongQuestion{就排序算法所用的辅助空间而言，堆排序、快速排序和归并排序的关系是（\quad）。}
+\DSGraphChoices[two]{堆排序$<$快速排序$<$归并排序}{堆排序$<$归并排序$<$快速排序}{堆排序$>$归并排序$>$快速排序}{堆排序$>$快速排序$>$归并排序}
+\DSLongQuestion{排序趟数与序列的初始状态无关的排序算法是（\quad）。}
+\wdrow{\bookkai{I.\enspace 快速排序\quad II.\enspace 简单选择排序\quad III.\enspace 冒泡排序\quad IV.\enspace 基数排序}}
+\DSGraphChoices[four]{I、III}{II、IV}{I、II、IV}{I、IV}
+\DSLongQuestion{排序趟数与序列的初始状态有关的排序算法是（\quad）。}
+\DSGraphChoices[four]{直接插入排序}{2 路归并排序}{快速排序}{堆排序}
+\DSLongQuestion{对 $n$ 个元素进行排序，其排序趟数肯定为 $n-1$ 趟的排序算法是（\quad）。}
+\DSGraphChoices[two]{直接插入排序和快速排序}{冒泡排序和快速排序}{简单选择排序和直接插入排序}{简单选择排序和冒泡排序}
+\DSLongQuestion{若序列的初始状态为 $\{1,2,3,4,5,10,6,7,8,9\}$，要想使得排序过程中的元素比较次数最少，则应该采用（\quad）方法。}
+\DSGraphChoices[four]{插入排序}{选择排序}{希尔排序}{冒泡排序}
+\DSLongQuestion{对于元素个数相同的不同初始序列，总比较次数大致相同的排序算法是（\quad）。}
+\DSGraphChoices[two]{折半插入排序和简单选择排序}{基数排序和归并排序}{冒泡排序和快速排序}{堆排序}
+\DSLongQuestion{一般情况下，以下查找效率最低的数据结构是（\quad）。}
+\DSGraphChoices[four]{有序顺序表}{二叉排序树}{堆}{平衡二叉树}
+\DSLongQuestion{一台计算机具有多核 CPU，可以同时执行相互独立的任务。归并排序的各个归并段可以并行执行，在下列排序算法中，不可以并行执行的有（\quad）。}
+\wdrow{\bookkai{I.\enspace 基数排序\qquad II.\enspace 快速排序\qquad III.\enspace 冒泡排序\qquad IV.\enspace 堆排序}}
+\DSGraphChoices[four]{I、III}{I、II}{I、III、IV}{II、IV}
+\DSLongQuestion{【2009 统考真题】若数据元素序列 $\{11,12,13,7,8,9,23,4,5\}$是采用下列排序算法之一得到的第二趟排序后的结果，则该排序算法只能是（\quad）。}
+\DSGraphChoices[four]{冒泡排序}{插入排序}{选择排序}{2 路归并排序}
+\DSLongQuestion{【2010 统考真题】对一组数据 $(2,12,16,88,5,10)$进行排序，若前 3 趟排序结果如下：}
+\begin{dsquestionbody}
+第一趟排序结果：2, 12, 16, 5, 10, 88
+
+第二趟排序结果：2, 12, 5, 10, 16, 88
+
+第三趟排序结果：2, 5, 10, 12, 16, 88
+\end{dsquestionbody}

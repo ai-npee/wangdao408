@@ -1,0 +1,57 @@
+% Source page: pages-120; answers 7 and 10 cross the printed page boundaries.
+\begin{booktext}
+采用 KMP 算法时：第一趟，经过 3 次比较后，发现 \texttt{S[3]}$\ne$\texttt{T[3]}；第二趟，用 \texttt{S[3]} 和 \texttt{T[2]}（\texttt{next[3]=2}）比较，不相等；第三趟，用 \texttt{S[3]} 和 \texttt{T[1]}（\texttt{next[2]=1}）比较，不相等；第四趟，\texttt{next[1]=0}，因此开始用 \texttt{S[4]} 和 \texttt{T[1]} 比较，经过 4 次比较后，匹配成功。整个匹配过程\bookxref{fig:kmp-answer-normal-passes}{如下}。
+\end{booktext}
+\begin{bookmap}
+\booktargettop{fig:kmp-answer-normal-passes}{\DSKMPAnswerSteps{0/第一趟,1/第二趟,2/第三趟,3/第四趟}{4}}
+\end{bookmap}
+\begin{booktext}
+总比较次数为 $3+1+1+4=9$。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+假设位序从 1 开始，计算出 \texttt{T} 的 \texttt{nextval} 数组\bookxref{tab:kmp-answer-aaab-nextval}{如下}。
+\end{booktext}
+\bookgrid{\booktargettop{tab:kmp-answer-aaab-nextval}{\begin{tabular}{c|*{3}{>{\centering\arraybackslash}p{31bp}|}>{\centering\arraybackslash}p{31bp}}
+\toprule 编号&1&2&3&4\\\hline
+\texttt{S}&a&a&a&b\\\hline
+\texttt{nextval}&0&0&0&3\\\bottomrule
+\end{tabular}}}
+\begin{booktext}
+{\emergencystretch=2em 采用改进的 KMP 算法时：第一趟，经过 3 次比较后，发现 \texttt{S[3]}$\ne$\texttt{T[3]}；第二趟，\allowbreak\texttt{nextval[3]=0}，因此开始用 \texttt{S[4]} 和 \texttt{T[1]} 比较，经过 4 次比较后，匹配成功。整个匹配过程\bookxref{fig:kmp-answer-optimized-passes}{如下}。\par}
+\end{booktext}
+\begin{bookmap}
+\booktargettop{fig:kmp-answer-optimized-passes}{\DSKMPAnswerSteps{0/第一趟,3/第二趟}{2}}
+\end{bookmap}
+\begin{booktext}
+总比较次数为 $3+4=7$。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+假设位序从 0 开始，计算出 \texttt{nextval} 数组。当比较到 \texttt{S[j]} 失配时，模式串向右滑动的距离为 \texttt{j-nextval[j]}（$0\leq\texttt{j}\leq6$），由\bookxref{tab:kmp-answer-shift-distance}{下图}可知，当 $\texttt{j}=5$ 时向右滑动的距离为 $5-3=2$。
+\end{booktext}
+\bookgrid{\booktargettop{tab:kmp-answer-shift-distance}{\begin{tabular}{>{\columncolor{black!15}}c|*{6}{c|}c}
+\toprule\rowcolor{black!15} 编号 \texttt{j}&0&1&2&3&4&5&6\\\hline
+\texttt{S[j]}&a&b&a&b&a&a&a\\\hline
+\texttt{next[j]}&$-1$&0&0&1&2&3&1\\\hline
+\texttt{nextval[j]}&$-1$&0&$-1$&0&$-1$&3&1\\\hline
+\texttt{j-nextval[j]}&1&1&3&3&5&2&5\\\bottomrule
+\end{tabular}}}
+\begin{booktext}
+此外，若对 KMP 算法很熟悉，则此类题也可直接动手模拟，而不需要求 \texttt{nextval} 数组，与第 6 个字符匹配失败，说明前面的 \texttt{ababa} 匹配成功，\texttt{S} 可向右滑动 2 位继续尝试匹配。
+\end{booktext}
+\begin{bookmap}
+\booktargettop{fig:kmp-answer-ababaaa-slides}{\begin{tabular}{@{}l@{}}
+\DSKMPAnswerSlide{0}{匹配失败，说明此元素不是\texttt{a}}{第一趟匹配}\\
+\DSKMPAnswerSlide{2}{此元素继续与元素\texttt{b}比较}{第二趟匹配}
+\end{tabular}}
+\end{bookmap}
+\bookanswer{C}
+\begin{booktext}
+由题中“失配 \texttt{s[i]}$\ne$\texttt{t[j]} 时，\texttt{i=j=5}”，可知题中的主串和模式串的位序都是从 0 开始的（要注意灵活应变）。按照 \texttt{next} 数组生成算法，对于 \texttt{t} 有
+\end{booktext}
+\bookgrid{\booktargettop{tab:kmp-answer-abaab-next}{\begin{tabular}{c|*{5}{c|}c}
+\toprule 编号&0&1&2&3&4&5\\\hline
+\texttt{t}&a&b&a&a&b&c\\\hline
+\texttt{next}&$-1$&0&0&1&1&2\\\bottomrule
+\end{tabular}}}

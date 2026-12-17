@@ -1,0 +1,16 @@
+% Shared 3-D box graph primitive for figures 3.2 and 3.3.
+\newcommand\NetProtocolStack[4]{%
+  \begin{scope}[shift={(#1,0)}]
+  \foreach \i/\txt in {#4}{
+    \pgfmathsetmacro\j{\i*13}
+    \filldraw[fill=black!18,line width=.74bp](30,\j)--(34,\j+4)--(34,\j+17)--(30,\j+13)--cycle;
+    \ifnum\i=1\ifnum\NetShadeStack>0
+      \filldraw[fill=black!22,line width=.72bp](0,\j)rectangle(30,\j+13);
+      \else\draw[line width=.72bp](0,\j)rectangle(30,\j+13);\fi
+    \else\draw[line width=.72bp](0,\j)rectangle(30,\j+13);\fi
+    \node at(15,\j+6.5){\txt};
+  }
+  \draw[line width=.75bp](0,#2)--(4,#2+4)--(34,#2+4)--(30,#2);
+  \node at(18,#2+10){#3};
+  \end{scope}
+}

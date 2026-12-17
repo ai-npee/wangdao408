@@ -1,0 +1,40 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.60bp,font=\wdsize{7.5}{9}]
+\usetikzlibrary{shadings}
+\input{figures/question_devices}
+\newcommand\campusserver[2]{
+ \begin{scope}[shift={(#1,#2)}]
+ \filldraw[fill=black!12,line width=.85bp](-7,5)--(2,10)--(9,6)--(0,1)--cycle;
+ \filldraw[fill=black!18,line width=.85bp](-7,5)--(0,1)--(0,-12)--(-7,-8)--cycle;
+ \filldraw[fill=black!9,line width=.85bp](0,1)--(9,6)--(9,-7)--(0,-12)--cycle;
+ \draw[line width=.45bp](-5,-1)--(-2.3,-2.4) (-5,-3.5)--(-2.3,-4.9) (-5,-6)--(-2.3,-7.4);
+ \end{scope}}
+\newcommand\campusswitch[2]{
+ \begin{scope}[shift={(#1,#2)}]
+ \filldraw[fill=black!11](-8,0)--(0,4.3)--(8,0)--(0,-4.5)--cycle;
+ \filldraw[fill=black!22](-8,0)--(0,-4.5)--(0,-9)--(-8,-4.5)--cycle;
+ \filldraw[fill=black!12](0,-4.5)--(8,0)--(8,-4.5)--(0,-9)--cycle;
+ \draw[->,>=stealth,line width=.42bp](-4,0)--(1,-2.8) (-1,2)--(4,-.8) (4,.15)--(-1,2.8);
+ \end{scope}}
+\draw(-71,61)--(-20,61) (-71,34)--(-18,55) (12,61)--(38,61) (58,61)--(80,61)--(77,65)--(103,66);
+\draw(-14,49)--(-53,20) (0,49)--(5,20) (10,52)--(55,20);
+\campusserver{-77}{63}\campusserver{-76}{36}
+\node[align=center,anchor=east,inner sep=0bp] at(-89,61){万维网\\服务器};
+\node[align=center,anchor=east,inner sep=0bp] at(-89,34){电子邮件\\服务器};
+\filldraw[fill=black!9,line width=.7bp](-19,68)--(-11,75)--(15,75)--(8,68)--cycle;
+\filldraw[fill=black!6,line width=.7bp](-19,49)rectangle(8,68);
+\filldraw[fill=black,line width=.7bp](8,49)--(15,55)--(15,75)--(8,68)--cycle;
+\node[align=center,inner sep=0bp]at(-5.5,58.5){以太网\\交换机};
+\pic[scale=.94]at(49,61){router};
+\node[anchor=south,inner sep=0bp]at(49,67){路由器};
+\node[anchor=south,inner sep=0bp]at(88,66){至互联网};
+\foreach \xx/\s/\sname in {-51/A/一系,5/B/二系,57/C/三系}{
+ \draw(\xx-5,16)--(\xx-16,2) (\xx-1,13)--(\xx-6,2) (\xx+3,14)--(\xx+13,2);
+ \campusswitch{\xx}{22}
+ \node[anchor=east,inner sep=0bp]at(\xx-9,21){\sname};
+ \node[anchor=west,inner sep=0bp]at(\xx+10,20){\s};
+ \pic[scale=.34]at(\xx-16,2){laptop};
+ \pic[scale=.34]at(\xx-6,2){laptop};
+ \pic[scale=.34]at(\xx+13,2){laptop};
+ \node[inner sep=0bp]at(\xx+3,2.2){\(\cdots\)};
+}
+\end{tikzpicture}

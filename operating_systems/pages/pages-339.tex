@@ -1,0 +1,24 @@
+% Source p338 tail and printed p339.
+\oskeepanswer{C}
+\begin{booktext}
+以 C 语言中 scanf()函数的执行过程为例，用户请求通过键盘输入数据，当程序执行到 scanf()时，触发系统调用，CPU 切换到内核态，执行系统调用服务例程，系统调用的内核程序进行一些初始化操作，启动外设，同时阻塞该用户进程，直到键盘输入数据，键盘中断服务例程（实际上是驱动程序）将数据从 I/O 接口（键盘控制器）中的数据寄存器取出并送至内核缓冲区，然后唤醒用户进程，用户进程被唤醒后进入就绪队列，等待到 CPU 运行后，再将内核缓冲区中的数据送至用户缓冲区，最后进行系统调用的返回。综上所述，键盘中断服务例程执行结束后，所输入数据的存放位置是内核缓冲区，当系统调用结束时，所输入数据才被送至用户缓冲区。
+\end{booktext}
+\bookgroup{综合应用题}
+\oskeepanswer{【解答】}
+\begin{booktext}
+分析：首先，我们来看这些功能是不是应该由操作系统来完成。操作系统是一个代码相对稳定的软件，它很少发生代码的变化。若 1）由操作系统完成，则操作系统就必须记录逻辑块和磁盘细节的映射，操作系统的代码会急剧膨胀，而且对新型介质的支持也会引起代码的变动。若 2）也由操作系统完成，则操作系统需要记录不同生产厂商的不同数据，而且后续新厂商和新产品也无法得到支持。
+
+因为 1）和 2）都与具体的磁盘类型有关，因此为了能够让操作系统尽可能多地支持各种不同型号的设备，1）和 2）应由厂商所编写的设备驱动程序完成。3）涉及安全与权限问题，应由与设备无关的操作系统完成。4）应由用户层来完成，因为只有用户知道将二进制整数转换为 ASCII 码的格式（使用二进制还是十进制、有没有特别的分隔符等）。
+\end{booktext}
+\oskeepanswer{【解答】}
+\begin{booktext}
+4 个数据块的处理过程如\bookxref{fig:os-io-double-buffer-answer02}{下图}所示，总耗时 \(390\,\mu\mathrm{s}\)，每块的平均处理时间为 \(390\,\mu\mathrm{s}/4=97.5\,\mu\mathrm{s}\)。
+\end{booktext}
+\osproofexerciseimage{figures/os-io-double-buffer-answer02}{fig:os-io-double-buffer-answer02}
+\begin{booktext}
+从\bookxref{fig:os-io-double-buffer-answer02}{上图}可以看出，处理 \(n\) 个数据块的总耗时为 \((80n+20+50)\,\mu\mathrm{s}=(80n+70)\,\mu\mathrm{s}\)，每个数据块的平均处理时间为 \((80n+70)/n\;\mu\mathrm{s}\)，当 \(n\) 较大时，平均时间近似为 \(\max(C,T)=80\,\mu\mathrm{s}\)。
+\end{booktext}
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item 正确的执行顺序为\bookcircled{2}\bookcircled{6}\bookcircled{4}\bookcircled{3}\bookcircled{1}\bookcircled{5}，因此操作\bookcircled{1}的前一个操作是\bookcircled{3}，后一个操作是\bookcircled{5}；操作\bookcircled{6}的后一个操作是\bookcircled{4}。下面以 scanf()函数的执行过程为例分析相关操作顺序。首先用户进程 P 调用 I/O 标准库的 scanf()函数，scanf()调用系统调用封装函数 read()，在这个函数中有一条陷阱指令，通过它陷入内核，内核调出 read()对应的 sys\_read()系统调用服务例程进行执行，进入内核后，在设备无关层进行若干调用，最终到设备驱动层进行处理，设备驱动程序对本次 I/O 进行初始化操作，然后执行操作系统的进程调度程序 scheduler()，由调度程序 scheduler()来阻塞用户进程 P，并调度其他进程执行。此后，在用户输入字符之前，CPU 运行其他进程，键盘等待用户输入数据，当用户在键盘上输入字符后，外设向 CPU 发出相应的中断请求，CPU 响应中断后，启动键盘中断处理程序，该处理程序对 I/O 中断进行简单通用的处理后，唤醒具体的处理键盘输入的驱动程序，该驱动程序将字符从键盘控制器读入系统缓冲区，数据传输完成后，唤醒 P 并将其插入就绪队列，进行中断返回，进程 P 也从系统调用返回。相关过程如\bookxref{fig:os-io-keyboard-interrupt-answer03}{下图}所示。
+\end{booksteps}

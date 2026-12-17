@@ -1,0 +1,47 @@
+% Source page: pages-012
+\bookgroup{综合应用题}
+\begin{osquestions}
+\bookquestion{有两个程序，程序 A 依次使用 CPU 计 $10\mathrm{s}$、设备甲计 $5\mathrm{s}$、CPU 计 $5\mathrm{s}$、设备乙计 $10\mathrm{s}$、CPU 计 $10\mathrm{s}$；程序 B 依次使用设备甲计 $10\mathrm{s}$、CPU 计 $10\mathrm{s}$、设备乙计 $5\mathrm{s}$、CPU 计 $5\mathrm{s}$、设备乙计 $10\mathrm{s}$。假设先执行程序 A 再执行程序 B，在单道程序环境下，CPU 的利用率是多少？在多道程序环境下，CPU 的利用率是多少？}\label{ex:os-evolution-cpu-utilization}
+\bookquestion{设某计算机系统有一个 CPU、一台输入设备、一台打印机。现有两个进程同时进入就绪态，并且进程 A 先得到 CPU 运行，进程 B 后运行。进程 A 的运行轨迹为：计算 $50\mathrm{ms}$，打印信息 $100\mathrm{ms}$，再计算 $50\mathrm{ms}$，打印信息 $100\mathrm{ms}$，结束。进程 B 的运行轨迹为：计算 $50\mathrm{ms}$，输入数据 $80\mathrm{ms}$，再计算 $100\mathrm{ms}$，结束。画出它们的甘特图，并说明：}\label{ex:os-evolution-gantt}
+\begin{osquestionsteps}
+\item 开始运行后，CPU 有无空闲等待？若有，在哪段时间内等待？计算 CPU 的利用率。
+\item 进程 A 运行时有无等待现象？若有，则在何时发生等待现象？
+\item 进程 B 运行时有无等待现象？若有，则在何时发生等待现象？
+\end{osquestionsteps}
+\end{osquestions}
+\booksubsection{答案与解析}\label{subsec:os-evolution-answers}
+\bookgroup{单项选择题}
+\begin{osanswers}
+\osanswer{D}\label{ans:os-evolution-key-tech}
+\begin{booktext}
+脱机技术是指在主机以外的设备上进行输入/输出操作，需要时再送主机处理，以提高设备的利用率。虚拟技术与交换技术以多道程序设计技术为前提。多道程序设计技术同时在主存中运行多个程序，在一个程序等待时，可以去执行其他程序，因此提高了系统资源的利用率。
+\end{booktext}
+\osanswer{D}\label{ans:os-evolution-batch-disadvantage}
+\begin{booktext}
+批处理系统中，作业执行时用户无法干预其运行，只能通过事先编制作业控制说明书来间接干预，缺少交互能力，也因此才有了分时操作系统的出现。
+\end{booktext}
+\osanswer{C}\label{ans:os-evolution-multiprogramming-feature}
+\begin{booktext}
+多道程序的运行环境比单道程序的运行环境更加复杂。引入多道程序后，程序的执行就失去了封闭性和顺序性。程序执行因为共享资源及相互协同的原因产生了竞争，相互制约。
+
+考虑到竞争的公平性，程序的执行是断续的。
+\end{booktext}
+\osanswer{B}\label{ans:os-evolution-basic-types}
+\begin{booktext}
+操作系统的基本类型主要有批处理操作系统、分时操作系统和实时操作系统。
+\end{booktext}
+\osanswer{B}\label{ans:os-evolution-rt-deadline}
+\begin{booktext}
+实时操作系统要求能实时处理外部事件，即在规定的时间内完成对外部事件的处理。
+\end{booktext}
+\osanswer{B}\label{ans:os-evolution-rt-design}
+\begin{booktext}
+实时性和可靠性是实时操作系统最重要的两个目标，而安全可靠体现了可靠性，快速处理和及时响应体现了实时性。资源利用率不是实时操作系统的主要目标，即为了保证快速处理高优先级任务，允许“浪费”一些系统资源。
+\end{booktext}
+\osanswer{D}\label{ans:os-evolution-rt-examples}
+\begin{booktext}
+实时操作系统主要应用在需要对外界输入立即做出反应的场合，不能有拖延，否则会产生严重后果。本题的选项中，航空订票系统需要实时处理票务，因为票额数据库的数量直接反映了航班的可订机位。机床控制也要实时，不然会出差错。股票交易行情随时在变，若不能实时交易会出现时间差，使交易出现偏差。
+\end{booktext}
+\osanswer{A}\label{ans:os-evolution-timesharing}
+\begin{booktext}
+分时操作系统主要用于交互式作业而非批处理作业。分时操作系统中每个任务依次轮流使用%

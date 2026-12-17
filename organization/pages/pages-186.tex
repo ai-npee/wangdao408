@@ -1,0 +1,36 @@
+\item 若一条指令的机器码是 A040 A103H，则该指令一定是 lw 指令，为什么？若执行该指令时，R[01H]=FFFF A2D0H，则所读取数据的存储地址是什么？
+\end{booksteps}
+\bookquestion{【2024 统考真题】对于\bookxref{ex:machine-code-comprehensive-q05}{题 05}中的计算机 M，C 语言程序 P 包含的语句“sum+=a[i];”在 M 中对应的指令序列 S 如下。}\label{ex:machine-code-comprehensive-q06}
+\begin{bookcode}
+slli r4, r2, 2      //R[r4]←R[r2]<<2
+add r4, r3, r4      //R[r4]←R[r3]+R[r4]
+lw r5, 0(r4)        //R[r5]←M[R[r4]+0]
+add r1, r1, r5      //R[r1]←R[r1]+R[r5]
+\end{bookcode}
+\orgquestioncontinues{已知变量 i、sum 和数组 a 都为 int 型，通用寄存器 r1$\sim$r5 的编号为 01H$\sim$05H。请回答下列问题。}
+\begin{booksteps}
+\item 根据指令序列 S 中每条指令的功能，写出存放数组 a 的首地址、变量 i 和 sum 的通用寄存器编号。
+\item 已知 M 为小端方式计算机，采用页式存储管理方式，页大小为 4KB。若执行到指令序列 S 中第 1 条指令时，$\mathrm{i}=5$ 且 r1 和 r3 的内容分别为 0000 1332H 和 0013 DFF0H，从地址 0013 DFF0H 开始的存储单元内容如\bookxref{tab:array-sum-memory-q06}{下图}所示，则执行“sum+=a[i];”语句后，a[i]的地址、a[i]和 sum 的机器数分别是什么（用十六进制表示）？a[i]所在页的页号是多少？此次执行中，数组 a 至少存放在几页中？
+\end{booksteps}
+\bookgrid{\orgmaptarget{tab:array-sum-memory-q06}{\begin{tabular}{c|cccccccc|}
+\multicolumn{1}{c}{地址}&0&1&2&3&4&5&6&\multicolumn{1}{c}{7}\\\cline{2-9}
+0013 DFF0&FF&FF&FF&7C&70&FE&FF&FF\\\cline{2-9}
+0013 DFF8&00&00&00&0C&3C&02&01&FF\\\cline{2-9}
+0013 E000&F0&F1&00&00&DC&EC&FF&FF\\\cline{2-9}
+0013 E008&FF&FF&01&02&00&00&01&02\\\cline{2-9}
+\end{tabular}}}
+\begin{booksteps}\setcounter{enumi}{2}
+\item 指令“slli r4, r2, 2”的机器码是什么（用十六进制表示）？若数组 a 改为 short 类型，则指令序列 S 中 slli 指令的汇编形式应是什么？
+\end{booksteps}
+\setcounter{wdquestion}{8}
+\bookquestion{【2025 统考真题】现有 C 语言程序 P 的部分代码如下所示。假定运行程序 P 的计算机 M 字长为 32 位，按字节编址。假定 P 的部分机器级代码如\bookxref{fig:signed-div-code-q09}{图(a)}所示，其中，R0$\sim$R4 为通用寄存器，SEXT 表示按符号扩展；M 中补码除法器逻辑结构如\bookxref{fig:signed-div-logic-q09}{图(b)}所示。}\label{ex:machine-code-comprehensive-q09}
+\begin{bookcode}
+    int x,d[2048],i;
+    …
+    for(i=0;i<2048;i++)
+        d[i]=d[i]/x;
+    …
+\end{bookcode}
+\bookgrid{\orgmaptarget{fig:signed-div-code-q09}{\input{figures/signed-division-q09-code}}\hspace{10bp}\orgmaptarget{fig:signed-div-logic-q09}{\input{figures/signed-division-q09-logic}}}
+\orgquestioncontinues{请回答下列问题。}
+

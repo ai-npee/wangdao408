@@ -1,0 +1,9 @@
+% Source page: pages-249; alternate critical routes highlighted behind all native edges.
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,font=\wdsize{7.5}{9.2},every node/.style={inner sep=1bp}]
+\tikzset{dv/.style={circle,draw,fill=white,minimum size=14bp,inner sep=0bp,line width=.65bp},wg/.style={fill=white,inner sep=.5bp}}
+\foreach \id/\x/\y in {1/0/0,2/50/17,3/37/-18,4/73/-31,5/94/13,6/155/21,7/133/-8,8/124/-31,9/164/-18,10/196/-2}{\coordinate(c\id)at(\x,\y);}
+\draw[line width=3bp,black!30,line join=round](c1)--(c3)--(c4)--(c5)--(c7)--(c9)--(c10);
+\draw[line width=2bp,black!50,line join=round](c1)to[bend right=12](c3)to[bend right=12](c5)to[bend right=15](c7)to[bend left=17](c9)to[bend right=18](c10);
+\foreach \id in {1,...,10}{\node[dv](v\id)at(c\id){\id};}
+\foreach \a/\b/\w in {1/2/5,1/3/6,2/5/3,3/5/6,3/4/3,4/5/3,4/7/1,4/8/4,5/6/4,5/7/2,6/10/4,7/9/5,8/9/2,9/10/2}{\draw[->](v\a)--node[wg]{\w}(v\b);}
+\end{tikzpicture}

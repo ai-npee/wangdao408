@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.57bp,font=\wdsize{7.75}{9.1},>=stealth]
+\input{figures/ch4_exercise_devices}
+\pic[scale=1.3]at(-55,75){reviewtower};
+\node[anchor=south,inner sep=0bp]at(-56,98){H};
+\begin{scope}[shift={(54,80)}]
+\shade[shading=axis,left color=black!17,right color=black!54](-8,5)--(2,11)--(10,6)--(0,0)--cycle;
+\draw[line width=.75bp](-8,5)--(2,11)--(10,6)--(0,0)--cycle;
+\filldraw[fill=black!29,line width=.73bp](-8,5)--(0,0)--(0,-13)--(-8,-9)--cycle;
+\filldraw[fill=black!16,line width=.73bp](0,0)--(10,6)--(10,-7)--(0,-13)--cycle;
+\draw[line width=.54bp](-6,-1.2)--(-2,-3.3) (-6,-3.8)--(-2,-5.8);
+\end{scope}
+\node[align=center,anchor=south,inner sep=0bp]at(57,92){DHCP服务器\\192.168.5.1};
+\draw[-stealth](-58,73)--(-58,-5);
+\draw[-stealth](55,68)--(55,-5);
+\draw[-stealth](55,59)--(-58,41);
+\draw[-stealth](-58,29)--(55,12);
+\foreach \y/\lab in {54/DHCPOFFER,11/DHCPREQUEST}{
+ \node[anchor=south,inner sep=0bp]at(2,\y+15.5){\lab};
+ \draw[fill=white,line width=.81bp](-25,\y-10)rectangle(28,\y+14.1);
+ \node[inner sep=0bp]at(1.5,\y+9.4){\(\cdots\)};
+ \node[inner sep=0bp]at(1.5,\y+2.65){\scalebox{.88}[1]{yiaddr:192.168.5.9}};
+ \node[inner sep=0bp]at(1.5,\y-6.05){\(\cdots\)};
+}
+\node[anchor=east,inner sep=0bp]at(-61,2.6){时间};
+\end{tikzpicture}

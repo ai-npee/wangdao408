@@ -1,0 +1,38 @@
+% Source page: pages-140; first code fragment is part of the listing in printed p139.
+\begin{booktext}
+由解题中算法的步骤描述可知，本题也很容易地联想到采用递归的方法求解。
+\end{booktext}
+\bookanswer{【解答】}
+\begin{booksteps}
+\item 正则 $k$ 叉树中仅含有两类结点；叶结点（个数记为 $n_0$）和度为 $k$ 的分支结点（个数记为 $n_k$）。树 $T$ 中的结点总数 $n=n_0+n_k=n_0+m$。树中所含的边数 $e=n-1$，这些边均是从 $m$ 个度为 $k$ 的结点发出的，即 $e=mk$。整理得 $n_0+m=mk+1$，所以 $n_0=(k-1)m+1$。
+\item 高度为 $h$ 的正则 $k$ 叉树 $T$ 中，含最多结点的树形为：除第 $h$ 层外，第 1 到第 $h-1$ 层的结点都是度为 $k$ 的分支结点；而第 $h$ 层均为叶结点，即树是“满”树。此时第 $j$（$1\leq j\leq h$）层的结点数为 $k^{j-1}$，结点总数 $M_1$ 为
+\[
+M_1=\sum_{j=1}^{h}k^{j-1}=\frac{k^h-1}{k-1}
+\]
+含最少结点的正则 $k$ 叉树的树形为：第 1 层只有根结点，第 2 到第 $h-1$ 层仅含 1 个分支结点和 $k-1$ 个叶结点，第 $h$ 层有 $k$ 个叶结点。也就是说，除根外，第 2 到第 $h$ 层中每层的结点数均为 $k$，所以 $T$ 中所含结点总数 $M_2$ 为
+\[
+M_2=1+(h-1)k
+\]
+\end{booksteps}
+\Needspace{94bp}
+\booksection{二叉树的遍历和线索二叉树}\label{sec:binary-tree-traversal-threading}
+\booksubsection{二叉树的遍历}\label{subsec:binary-tree-traversal}
+\begin{booktext}
+二叉树的遍历是指按照某种搜索路径访问树中的每个结点，使得每个结点均被访问一次且仅被访问一次。由于二叉树是一种非线性结构，每个结点最多有两棵子树，因此需要确定一种系统性的访问顺序，将树中结点排列成一个线性序列，以便于后续处理。
+\booktrack{二叉树遍历的相关分析（2009、2011、2012）}
+\booktrack{（算法题）二叉树遍历的应用（2014、2017、2022）}
+根据二叉树的递归定义，遍历一棵二叉树的关键在于确定对根结点（N）、左子树（L）和右子树（R）的访问顺序。在遵循“先左后右”的原则下，常见的遍历方式有三种：\textbf{先序遍历}（NLR）、\textbf{中序遍历}（LNR）和\textbf{后序遍历}（LRN），其中“序”指的是根结点在遍历序列中的位置。
+\end{booktext}
+\bookpoint{先序遍历（PreOrder）}
+\begin{dssidetext}[301bp]
+若二叉树为空，则不执行任何操作；否则，
+\begin{booksteps}
+\item 访问根结点；
+\item 先序遍历左子树；
+\item 先序遍历右子树。
+\end{booksteps}
+\bookfigref{fig:binary-tree-preorder} 中的虚线表示对该二叉树进行先序遍历的访问路径，所得先序遍历序列为 124635。
+
+对应的递归算法如下：
+\end{dssidetext}%
+\DSSideFigure[116bp]{figures/binary-tree-preorder}{二叉树的先序遍历}{fig:binary-tree-preorder}

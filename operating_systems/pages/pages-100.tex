@@ -1,0 +1,43 @@
+% Source page: pages-100
+需数据而被阻塞；一旦进程 A 将数据送入缓冲区，进程 B 就会被唤醒。反之，当缓冲区已满时，进程 A 无法写入新数据，会被阻塞；只有当进程 B 从缓冲区取走数据后，才会唤醒进程 A。
+\end{booktext}
+\bookpoint{互斥（间接制约关系）}\label{point:os-mutex-indirect}
+\begin{booktext}
+\bookkai{互斥}是指当一个进程正在临界区中使用临界资源时，其他试图访问该资源的进程必须等待；只有当占用临界资源的进程退出临界区后，其他进程才被允许进入。
+
+例如，在一个只配备一台打印机的系统中，有两个进程 A 和进程 B。如果进程 A 需要打印，但此时打印机已被分配给进程 B，那么进程 A 必须进入阻塞状态。一旦进程 B 完成打印并释放打印机，系统便会唤醒进程 A，并将其状态由阻塞态转为就绪态。
+\end{booktext}
+\booktrack{临界区同步与互斥的设计准则（2020）}
+\begin{booktext}
+为防止多个进程同时进入临界区，同步机制应遵循以下准则。
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{空闲让进}。临界区处于空闲状态时，应允许一个请求进入临界区的进程立即进入。
+\item \bookkai{忙则等待}。已有进程在临界区内执行时，表明临界资源正在被访问，其他试图进入临界区的进程必须等待，以保证对临界资源的互斥访问。
+\item \bookkai{有限等待}。对任何请求进程，应保证其在有限时间内能进入临界区，避免无限期等待。
+\item \bookkai{让权等待}（原则上应该遵循，但非必须）。当进程因无法进入临界区而需要等待时，应主动放弃 CPU 的使用权，转为阻塞态，而不是在原地循环测试（避免\bookbold{忙等待}）。
+\end{booksteps}
+\booksubsection{实现临界区互斥的基本方法}\label{subsec:os-mutex-implementation-methods}
+\booktrack{实现互斥的软/硬件方法的特点（2018）}
+\bookpoint{软件实现方法}\label{point:os-software-mutex}
+\begin{booktext}
+在进入区设置并检查一些标志，用以表明是否有进程正在临界区中。若已有进程在临界区，则其他进程在进入区通过循环检查的方式等待；当进程离开临界区后，在退出区修改相应的标志，以允许其他进程进入。
+\end{booktext}
+\ossubpoint{算法一：单标志法}
+\begin{booktext}
+该算法设置一个公用整型变量 turn，用于指示当前允许进入临界区的进程编号，当 \(\text{turn}=0\) 时，表示允许 \(\mathrm{P}_0\) 进入临界区；当 \(\text{turn}=1\) 时，表示允许 \(\mathrm{P}_1\) 进入临界区。每当一个进程 \(\mathrm{P}_i\) 退出临界区时，就将 turn 置为 \(j\)（\(i=0,j=1\) 或 \(i=1,j=0\)），即将临界区的使用权转让给另一个进程。
+\end{booktext}
+\begin{bookannotatedcode}
+¤oscodeleft«¤osprocname«0»»¤oscoderight«¤osprocname«1»»
+¤oscodeleft«while(turn!=0);»¤oscoderight«while(turn!=1);»//进入区
+¤oscodeleft«critical section;»¤oscoderight«critical section;»//临界区
+¤oscodeleft«turn=1;»¤oscoderight«turn=0;»//退出区
+¤oscodeleft«remainder section;»¤oscoderight«remainder section;»//剩余区
+\end{bookannotatedcode}
+\begin{booktext}
+该算法可以保证每次只有一个进程进入临界区。但\bookbold{缺点}是：两个进程必须\bookbold{交替}进入临界区。若某个进程不再请求进入临界区，则另一个进程也将无法再次进入（\bookbold{违背“空闲让进”准则}），造成资源利用不充分。例如，假设 \(\mathrm{P}_0\) 顺利进入临界区并执行完毕，此时临界区处于空闲状态，但若 \(\mathrm{P}_1\) 没有进入临界区的打算，而 \(\text{turn}=1\) 一直成立，则 \(\mathrm{P}_0\) 就无法再次进入临界区。
+\end{booktext}
+\ossubpoint{算法二：双标志先检查法}
+\begin{booktext}
+该算法设置一个布尔型数组 flag[2]，用来标记各进程是否希望进入临界区。\(\text{flag}[i]=\text{true}\) 表示 \(\mathrm{P}_i\) 想进入临界区（\(i=0\) 或 \(1\)）。\(\mathrm{P}_i\) 进入临界区前，先检查对方是否想进入：若对方想进入，则等待；否则，将自己的 flag[\(i\)]置为 true，然后进入临界区。当 \(\mathrm{P}_i\) 退出临界区时，将 flag[\(i\)]置为 false。
+\end{booktext}

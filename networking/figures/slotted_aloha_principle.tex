@@ -1,0 +1,31 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,line join=round,every node/.style={font=\fontsize{7.45bp}{8.6bp}\selectfont,inner sep=.9bp}]
+\foreach \y/\row in {50/{站 1},16/{站 2}}{
+ \draw[->,line width=.55bp](0,\y)--(282,\y)node[right]{\(t\)};
+ \node[anchor=east] at(-3,\y+4){\row};
+}
+\draw[dashed,->,line width=.55bp](0,-10)--(282,-10);
+\node[anchor=east] at(-2,-6){时隙};
+\foreach \x in {8,32,...,272}{\draw[line width=.44bp](\x,-10)--(\x,-6);}
+\foreach \x/\y in {32/50,56/16,206/50,230/16}{
+ \draw[fill=black!14,line width=.62bp](\x,\y)rectangle(\x+24,\y+19);
+}
+\foreach \y in {50,16}{
+ \begin{scope}
+ \clip(130,\y)rectangle(155,\y+19);
+ \foreach \k in {111,114,...,156}{\draw[line width=.58bp](\k,\y)--++(19,19);}
+ \end{scope}
+ \draw[line width=.62bp](130,\y)rectangle(155,\y+19);
+}
+\foreach \x/\y in {14/50,38/16,111/50,123/16}{
+ \draw[->,line width=.5bp](\x,\y-12)--(\x,\y-.7);
+ \node[anchor=north] at(\x,\y-13){帧到达};
+}
+\foreach \xs/\xe/\y in {157/203/59,157/227/25}{
+ \draw[-{Triangle[open,length=9bp,width=5bp]},line width=.54bp](\xs,\y)--(\xe,\y);
+ \node[above] at({(\xs+\xe)/2},\y+1){冲突重传};
+}
+\foreach \x/\y in {32/50,56/16}{
+ \draw[line width=.45bp](\x,\y)--(\x,\y-12) (\x+24,\y)--(\x+24,\y-12);
+ \draw[<->,line width=.52bp](\x,\y-8)--(\x+24,\y-8)node[midway,fill=white]{\(T_0\)};
+}
+\end{tikzpicture}%

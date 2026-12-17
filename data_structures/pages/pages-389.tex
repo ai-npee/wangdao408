@@ -1,0 +1,28 @@
+% Source page: pages-389; application answers 02–04, three vector figures; WPL arithmetic follows on p390.
+\bookanswer{【解答】}
+\begin{dsanswersteps}
+\DSAnswerStep{文件有 4500 个记录，用于排序的内存区可容纳 450 个记录，可建立的初始归并段有 $4500/450=10$ 个。每个初始归并段中有 450 个记录，存于 $450/75=6$ 个块中。}
+\DSAnswerStep{内存区可容纳 6 个块，可建立 6 个缓冲区，其中 5 个缓冲区用于输入，1 个缓冲区用于输出，因此可采用 5 路归并，归并过程如\bookxref{fig:external-five-way-blocks-applied-02}{下图}所示。}
+\end{dsanswersteps}
+\begin{center}
+\booktargettop{fig:external-five-way-blocks-applied-02}{\input{figures/external-five-way-blocks-applied-02}}
+\end{center}
+\begin{booktext}
+共进行了 2 趟归并，每趟需要读 60 块、写 60 块。
+\end{booktext}
+\bookanswer{【解答】}
+\begin{booktext}
+进行 6 路归并排序，选择最小的 5 个关键字的败者树如\bookxref{fig:six-way-loser-tree-applied-03}{下图}所示。
+\end{booktext}
+\begin{center}
+\booktargettop{fig:six-way-loser-tree-applied-03}{\input{figures/six-way-loser-tree-applied-03}}
+\end{center}
+\bookanswer{【解答】}
+\begin{booktext}
+设初始归并段个数 $n=12$，外归并路数 $k=4$，计算 $(n-1)\%(k-1)=11\%3=2\ne0$，说明不能做完全的 4 路归并，因为多出了两个初始归并段，必须添加 $k-2-1=1$ 个长度为 0 的空归并段，才能构成严格的 4 路归并树，即每次归并都有 $k$ 个归并段参加归并。
+
+此时，归并树的内结点应有 $(n-1+1)/(k-1)=12/3=4$ 个，如\bookxref{fig:four-way-optimal-merge-applied-04}{下图}所示。
+\end{booktext}
+\begin{center}
+\booktargettop{fig:four-way-optimal-merge-applied-04}{\input{figures/four-way-optimal-merge-applied-04}}
+\end{center}

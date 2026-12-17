@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.65bp, t/.style={font=\fontsize{7.55bp}{8.5bp}\selectfont,inner sep=0bp},d/.style={t,draw,minimum width=26bp,minimum height=12bp},f/.style={t,draw,circle,minimum size=17.5bp}]
+\node[d](r)at(82,0){根目录};
+\node[d](A)at(21.5,32.3){A}; \node[d](B)at(82,32.3){B}; \node[d](C)at(142.5,32.3){C};
+\node[f](D)at(0,60.6){D}; \node[f](E)at(34.5,60.6){E}; \node[d](F)at(64.8,60.6){F}; \node[f](G)at(103.5,60.6){G}; \node[d](H)at(133.5,60.6){H}; \node[d](I)at(177,60.6){I};
+\node[f](J)at(43.3,95.5){J}; \node[f](K)at(82,95.5){K}; \node[f](L)at(103.5,95.5){L}; \node[f](M)at(146.7,95.5){M}; \node[d](N)at(172.5,95.5){N}; \node[f](O)at(216,95.5){O};
+\node[d](P)at(159.7,127.5){P}; \node[f](Q)at(198.6,127.5){Q};
+\node[f](R)at(125.1,156.4){R}; \node[f](S)at(172.6,156.4){S};
+\foreach \from/\dest in {r/A,r/B,r/C,A/D,A/E,B/F,B/G,C/H,C/I,F/J,F/K,H/L,H/M,H/R,I/N,I/O,N/P,N/Q,P/R,P/S}{\draw(\from.south)--(\dest.north);}
+\foreach \x/\y in {113/32.3,17.3/60.6,86/60.6,155/60.6,61.8/95.5,121/95.5,197.7/95.5,180/127.5,149/156.4}{\node[t]at(\x,\y){\(\cdots\)};}
+\end{tikzpicture}

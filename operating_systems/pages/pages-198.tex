@@ -1,0 +1,22 @@
+% Source page: pages-198. Begins with Q70 choices and ends with Q4 of the second group.
+\bookchoices[mode=two]{\bookkai{当前进程的一级页表的起始虚拟地址}}{\bookkai{当前进程的一级页表的起始物理地址}}{\bookkai{当前进程的二级页表的起始虚拟地址}}{\bookkai{当前进程的二级页表的起始物理地址}}
+\bookquestion{\bookkai{【2023 统考真题】进程 R 和 S 共享数据 data，若 data 在 R 和 S 中所在页的页号分别为 p1 和 p2，两个页所对应的页框号分别为 f1 和 f2，则下列叙述中，正确的是（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-71}
+\oslongchoice{A}{p1 和 p2 一定相等，f1 和 f2 一定相等}
+\oslongchoice{B}{p1 和 p2 一定相等，f1 和 f2 不一定相等}
+\oslongchoice{C}{p1 和 p2 不一定相等，f1 和 f2 一定相等}
+\oslongchoice{D}{p1 和 p2 不一定相等，f1 和 f2 不一定相等}
+\bookquestion{\bookkai{【2024 统考真题】下列算法中，每次回收分区时仅合并大小相等的空闲区的是（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-72}
+\bookchoices[mode=four]{\bookkai{伙伴算法}}{\bookkai{最佳适应算法}}{\bookkai{最坏适应算法}}{\bookkai{首次适应算法}}
+\bookgroup{综合应用题}
+\bookquestion{\bookkai{某系统的空闲分区见\bookxref{tab:os-memory-practice-jobs}{下表}，采用动态分区管理策略，现有如下作业序列：96KB, 20KB, 200KB。若用首次适应算法和最佳适应算法来处理这些作业序列，则哪种算法能满足该作业序列请求？为什么？}}\label{ex:os-memory-fundamentals-app-01}
+\osmemorypracticegrid{tab:os-memory-practice-jobs}{@{}C{45bp}|C{45bp}|C{60bp}@{}}{分 区 号&大\enspace 小&始\enspace 址\\\hline
+1&32KB&100K\\\hline 2&10KB&150K\\\hline 3&5KB&200K\\\hline 4&218KB&220K\\\hline 5&96KB&530K}
+\bookquestion{\bookkai{某操作系统采用段式管理，用户区主存为 512KB，空闲块链入空块表，分配时截取空块的前半部分（小地址部分）。初始时全部空闲。执行申请、释放操作序列 reg(300KB), reg(100KB), release(300KB), reg(150KB), reg(50KB), reg(90KB)后：}}\label{ex:os-memory-fundamentals-app-02}
+\osmemoryextext{1）采用最先适配，空块表中有哪些空块？（指出大小及始址）}
+\osmemoryextext{2）采用最佳适配，空块表中有哪些空块？（指出大小及始址）}
+\osmemoryextext{3）若随后又要申请 80KB，针对上述两种情况会产生什么后果？这说明了什么问题？}
+\bookquestion{\bookkai{\bookxref{fig:os-memory-practice-translation-pair}{下图}给出了页式和段式两种地址变换示意（假定段式变换对每段不进行段长越界检查，即段表中无段长信息）。}}\label{ex:os-memory-fundamentals-app-03}
+\osproofexerciseimage{figures/os-mem-ex03}{fig:os-memory-practice-translation-pair}
+\osmemoryextext{1）指出这两种变换各属于何种存储管理。}
+\osmemoryextext{2）计算出这两种变换所对应的物理地址。}
+\bookquestion{\bookkai{在一个段式存储管理系统中，其段表见\bookxref{tab:os-memory-practice-segments-a}{下表 A}。试求\bookxref{tab:os-memory-practice-addresses-b}{表 B}中的逻辑地址所对应的物理地址。}}\label{ex:os-memory-fundamentals-app-04}

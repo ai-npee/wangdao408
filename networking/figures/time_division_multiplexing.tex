@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,every node/.style={font=\fontsize{7.7bp}{8.7bp}\selectfont,inner sep=1bp}]
+\draw[->,line width=.55bp](0,0)--(247,0)node[right]{时间};
+\draw[dashed,line width=.45bp](-25,0)--(0,0) (-25,54)--(0,54);
+\draw[<->,line width=.55bp](-14,0)--(-14,54);
+\node[align=center,fill=white] at(-14,27){信\\道\\资\\源};
+\foreach \j in {0,1,2,3}{
+  \pgfmathsetmacro\x{54*\j}
+  \foreach \d/\l/\c/\fc in {0/A/black!14/black,1/B/black!41/black,2/C/black!81/white}{
+    \draw[fill=\c,line width=.5bp](\x+18*\d,0)rectangle(\x+18*\d+18,54);
+    \node[text=\fc] at(\x+18*\d+9,27){\l};
+  }
+  \draw[dashed,line width=.45bp](\x,0)--(\x,-17);
+  \draw[<->,line width=.55bp](\x,-8.6)--(\x+54,-8.6);
+  \node[fill=white] at(\x+27,-9){TDM帧};
+  \draw[->,line width=.52bp](\x+9,63)--(\x+9,55);
+}
+\draw[dashed,line width=.45bp](216,0)--(216,-17);
+\draw[line width=.52bp](9,63)--(172,63);
+\node[anchor=west] at(173,68){在TDM帧中的位置不变};
+\node[anchor=west] at(220,26){\(\cdots\cdots\)};
+\end{tikzpicture}%

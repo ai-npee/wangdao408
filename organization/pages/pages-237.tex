@@ -1,0 +1,28 @@
+\bookquestion{【2014 统考真题】某计算机采用微程序控制器，共有 32 条指令，公共的取指令微程序包含 2 条微指令，各指令对应的微程序平均由 4 条微指令组成，采用断定法（后继地址字段法）确定下条微指令地址，则微指令中后继地址字段的位数至少是（\quad）。}\label{ex:controllers-q23}
+\bookchoices[mode=four]{5}{6}{8}{9}
+\bookquestion{【2017 统考真题】下列关于主存储器（MM）和控制存储器（CS）的叙述，错误的是（\quad）。}\label{ex:controllers-q24}
+\bookchoices[mode=vertical]{MM 在 CPU 外，CS 在 CPU 内}{MM 按地址访问，CS 按内容访问}{MM 存储指令和数据，CS 存储微指令}{MM 用 RAM 和 ROM 实现，CS 用 ROM 实现}
+\bookquestion{【2019 统考真题】某指令的功能为 R[r2]$\leftarrow$R[r1] $+$ M[R[r0]]，其两个源操作数分别采用寄存器、寄存器间接寻址方式。对于下列给定部件，该指令在取数及执行过程中需要用到的是（\quad）。}\label{ex:controllers-q25}
+\orgromantwo{通用寄存器组（GPRs）}{算术逻辑单元（ALU）}{存储器（Memory）}{指令译码器（ID）}
+\bookchoices[mode=four]{仅 I、II}{仅 I、II、III}{仅 II、III、IV}{仅 I、III、IV}
+\bookquestion{【2021 统考真题】下列寄存器中，汇编语言程序员可见的是（\quad）。}\label{ex:controllers-q26}
+\orgromantwo{指令寄存器}{微指令寄存器}{基址寄存器}{标志/状态寄存器}
+\bookchoices[mode=four]{仅 I、II}{仅 I、IV}{仅 II、IV}{仅 III、IV}
+\bookquestion{【2021 统考真题】通常情况下，将汇编语言程序中实现特定功能的指令序列定义成一条伪指令（pseudoinstruction）。在下列选项中，CPU 能理解并直接执行的是（\quad）。}\label{ex:controllers-q27}
+\orgromanitems{伪指令}{微指令}{机器指令}{汇编指令}
+\bookchoices[mode=four]{仅 I、IV}{仅 II、III}{仅 III、IV}{仅 I、III、IV}
+\bookgroup{综合应用题}
+\bookquestion{若某机主频为 200MHz，每个指令周期平均为 2.5 个 CPU 周期，每个 CPU 周期平均包括 2 个主频周期，问：}\label{ex:controllers-comprehensive-q01}
+\begin{booksteps}
+\item 该机平均指令执行速度为多少 MIPS？
+\item 若主频不变，但每条指令平均包括 5 个 CPU 周期，每个 CPU 周期又包含 4 个主频周期，平均指令执行速度又为多少 MIPS？
+\item 由此可得出什么结论？
+\end{booksteps}
+\bookquestion{某机有 80 条指令，平均每条指令由 4 条微指令组成（包含取指微指令），其中有一条取指微指令是所有指令公用的。已知微指令长度为 32 位，请估算控制存储器 CM 容量。}\label{ex:controllers-comprehensive-q02}
+\bookquestion{某微程序控制器中，采用水平型直接控制（编码）方式的微指令格式，后续微指令地址由微指令的后继地址字段给出。已知机器共有 28 个微命令，6 个互斥的可判定的外部条件，控制存储器的容量为 $512\times40$ 位。试设计其微指令的格式，并说明理由。}\label{ex:controllers-comprehensive-q03}
+\bookquestion{某机共有 52 个微操作控制信号，构成 5 个相斥类的微命令组，各组分别包含 5、8、2、15、22 个微命令。已知可判定的外部条件有两个，微指令字长 28 位。}\label{ex:controllers-comprehensive-q04}
+\begin{booksteps}
+\item 按水平型微指令格式设计微指令，要求微指令的后继地址字段直接给出后继微指令地址。
+\item 指出控制存储器的容量。
+\end{booksteps}
+

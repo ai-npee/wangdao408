@@ -1,0 +1,61 @@
+% Source page: pages-141; opens with the preorder listing introduced on p140.
+\begin{dsbalancedcode}
+void PreOrder(BiTree T){
+    if(T!=NULL){
+        visit(T);                       //访问根结点
+        PreOrder(T->lchild);            //递归遍历左子树
+        PreOrder(T->rchild);            //递归遍历右子树
+    }
+}
+\end{dsbalancedcode}
+\bookpoint{中序遍历（InOrder）}
+\begin{dssidetext}[286bp]
+若二叉树为空，则不执行任何操作；否则，
+\begin{booksteps}
+\item 中序遍历左子树；
+\item 访问根结点；
+\item 中序遍历右子树。
+\end{booksteps}
+\booktrack{中序序列中结点关系的分析（2017、2024）}
+\bookfigref{fig:binary-tree-inorder} 中的虚线表示对该二叉树进行中序遍历的访问路径，所得中序遍历序列为 264135。
+
+对应的递归算法如下：
+\end{dssidetext}%
+\DSSideFigure[130bp]{figures/binary-tree-inorder}{二叉树的中序遍历}{fig:binary-tree-inorder}
+\begin{dsbalancedcode}
+void InOrder(BiTree T){
+    if(T!=NULL){
+        InOrder(T->lchild);             //递归遍历左子树
+        visit(T);                       //访问根结点
+        InOrder(T->rchild);             //递归遍历右子树
+    }
+}
+\end{dsbalancedcode}
+\bookpoint{后序遍历（PostOrder）}
+\begin{dssidetext}[295bp]
+若二叉树为空，则不执行任何操作；否则，
+\begin{booksteps}
+\item 后序遍历左子树；
+\item 后序遍历右子树；
+\item 访问根结点。
+\end{booksteps}
+\bookfigref{fig:binary-tree-postorder} 中的虚线表示对该二叉树进行后序遍历的访问路径，所得后序遍历序列为 642531。
+
+对应的递归算法如下：
+\end{dssidetext}%
+\DSSideFigure[122bp]{figures/binary-tree-postorder}{二叉树的后序遍历}{fig:binary-tree-postorder}
+\begin{dsbalancedcode}
+void PostOrder(BiTree T){
+    if(T!=NULL){
+        PostOrder(T->lchild);           //递归遍历左子树
+        PostOrder(T->rchild);           //递归遍历右子树
+        visit(T);                       //访问根结点
+    }
+}
+\end{dsbalancedcode}
+\begin{dssidetext}[296bp]
+上述三种遍历算法中，递归遍历左右子树的顺序都是固定的，区别仅在于访问根结点的时机不同。不论采用哪种遍历方法，\textbf{每个结点都被访问一次且仅一次}，时间复杂度均为 $O(n)$。在递归实现中，\textbf{系统工作栈的深度等于树的高度}，在最坏情况下（如单支树），空间复杂度为 $O(n)$。
+\bookpoint{层次遍历}
+\bookfigref{fig:binary-tree-levelorder} 展示了二叉树的层次遍历过程，即按照 $1,2,3,4$ 的层次顺序，以及箭头所指方向，从上到下、从左到右逐层访问二叉树中的各结点。
+\end{dssidetext}%
+\DSSideFigure[121bp]{figures/binary-tree-levelorder}{二叉树的层次遍历}{fig:binary-tree-levelorder}

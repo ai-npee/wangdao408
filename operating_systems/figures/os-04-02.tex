@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.64bp,>=Stealth,t/.style={inner sep=0bp,font=\fontsize{7.6bp}{8.4bp}\selectfont}]
+\draw (0,0)rectangle(121.5,92) (40.5,0)--(40.5,92) (81,0)--(81,92);
+\foreach \y in {11.5,23,34.5,57.5,69}{\draw(0,\y)--(121.5,\y);}
+\node[t]at(20.25,5.75){索引号}; \node[t]at(60.75,5.75){长度\(m\)}; \node[t]at(101.25,5.75){指针ptr};
+\foreach \y/\num/\val in {17.25/0/\(m_0\),28.75/1/\(m_1\),46/\(\vdots\)/\(\vdots\),63.25/\(i\)/\(m_i\),80.5/\(\vdots\)/\(\vdots\)}{
+ \node[t]at(20.25,\y){\num}; \node[t]at(60.75,\y){\val};
+}
+\draw (190.7,0)rectangle(266,92);
+\foreach \y in {11.5,23,52,63.5}{\draw(190.7,\y)--(266,\y);}
+\node[t]at(228.4,5.75){\(\mathrm R_0\)};
+\node[t]at(228.4,17.25){\(\mathrm R_1\)};
+\node[t]at(228.4,37.5){\(\vdots\)};
+\node[t]at(228.4,57.75){\(\mathrm R_i\)};
+\node[t]at(228.4,77.75){\(\vdots\)};
+\foreach \from/\to in {17.25/0,28.75/11.5,65/52}{
+ \fill(116,\from)circle(1.05bp);
+ \draw[->] (116,\from)--(190.7,\to);
+}
+\node[t]at(60.75,98.3){索引表};\node[t]at(228.4,98.3){逻辑文件};
+\end{tikzpicture}

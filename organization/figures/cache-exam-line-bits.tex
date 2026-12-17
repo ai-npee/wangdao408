@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.48bp,
+ every node/.style={inner sep=.6bp,outer sep=0pt,font=\wdsize{7.4}{8.1},align=center}]
+ \draw(0,0)rectangle(25.5,18);\node at(12.75,9){1bit};
+ \draw(31,0)rectangle(103.8,18);\node at(67.4,9){19bit};
+ \draw(108.5,0)rectangle(261.5,32);\node at(181,9){64B=512bit};
+ \draw[rounded corners=1.7bp](0,19)--(1,21.8)--(11.2,21.8)--(12.75,24.4)--(14.4,21.8)--(23.6,21.8)--(25.5,19);
+ \draw[rounded corners=2.3bp](31,19)--(34,22)--(63.5,22)--(67.4,24.7)--(71.3,22)--(100.8,22)--(103.8,19);
+ \node[below]at(12.75,26){有效位};\node[below]at(67.4,26){标记位};
+ \draw[rounded corners=3bp](0,34)--(3.8,37)--(48,37)--(51.9,40)--(55.8,37)--(100,37)--(103.8,34);
+ \draw[rounded corners=3bp](108.5,34)--(112.3,37)--(181,37)--(185,40)--(189,37)--(257.7,37)--(261.5,34);
+ \node[below]at(51.9,41.5){该行对应的标记项};\node[below]at(185,41.5){每行存储的数据};
+\end{tikzpicture}%
+

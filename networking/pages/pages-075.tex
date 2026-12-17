@@ -1,0 +1,32 @@
+% Source page: pages-075
+\NetProofPage
+\bookquestion{D}
+\begin{booktext}
+信道利用率\(=\)传输帧的有效时间/传输帧的周期。假设帧的长度为 \(x\) 比特。对于有效时间，应该用帧的大小除以数据传输速率，即 \(x\div\)3kb/s。对于帧的传输周期，应包含 4 部分：帧在发送方的发送时延、帧从发送方到接收方的单程传播时延、确认帧在接收方的发送时延、确认帧从接收方到发送方的单程传播时延。这 4 个时延中，因为题目中说“忽略确认帧的传输时延”，所以不计算确认帧的传输时延（传输时延也称发送时延，注意与传播时延区分）。所以帧的传输周期由三部分组成：首先是帧在发送方的发送时延 \(x\div\)3kb/s，其次是帧从发送方到接收方的单程传播时延 200ms，最后是确认帧从接收方到发送方的单程传播时延 200ms，三者相加得周期为 \(x\div\mathrm{3kb/s}+\)400ms。代入信道利用率的公式得 \(x=\)800bit。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+从滑动窗口的概念来看，停止-等待协议：发送窗口大小\(=1\)，接收窗口大小\(=1\)；后退 \(N\) 帧协议：发送窗口大小\(>1\)，接收窗口大小\(=1\)；选择重传协议：发送窗口大小\(>1\)，接收窗口大小\(>1\)。在选择重传协议中，还需满足：接收窗口大小\(\le\)发送窗口大小；发送窗口大小\(+\)接收窗口大小\(\le2^n\)。根据以上规则，采用 3 比特编号，发送窗口大小为 5，接收窗口大小\(\le3\)。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+发送数据帧和确认帧的时间均为 \(t=1000\times\mathrm{8b}\div\mathrm{10kb/s}=\)800ms。
+
+发送周期为 \(T=\mathrm{800ms}+\mathrm{200ms}+\mathrm{800ms}+\mathrm{200ms}=\)2000ms。
+
+信道利用率为 \(t/T\times100\%=800/2000=40\%\)。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+信道利用率 \(U=nT_{\mathrm D}/T\)，其中 \(n\) 是发送窗口的大小，\(T_{\mathrm D}\) 是发送一个数据帧的时间，\(T\) 是一个数据帧的发送周期。在 \(T_{\mathrm D}\) 和 \(T\) 确定的情况下，\(n\) 越大，信道利用率就越大。设帧序号的比特数为 \(k\)，则停止-等待协议的发送窗口 \(W_{\mathrm{T}1}=1\)；GBN 协议的发送窗口 \(W_{\mathrm{T}2}=2^k-1\)；SR 协议的发送窗口 \(W_{\mathrm{T}3}\le2^k-1\)，通常取 \(2^{k-1}\)，\(W_{\mathrm{T}1}\le W_{\mathrm{T}3}\le W_{\mathrm{T}2}\)，因此 \(U_1\le U_3\le U_2\)。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+数据帧编号的范围是 \(0\text{～}7\)，发送窗口与接收窗口大小相等且均为最大值，因此发送窗口大小 \(=\) 接收窗口大小 \(=2^{3-1}=4\)。甲发送 F0、F1、F2 和 F3 四个数据帧后，收到 F0 的确认，因此在 \(t_1\) 时刻，发送窗口向右滑动，可以继续发送 F4，之后收到 F2 的确认，但由于 F1 丢失，甲无法收到 F1 的确认，发送窗口无法继续向右滑动，直到 \(t_2\) 时刻，F1 超时，重传 F1，选项 D 正确。
+\end{booktext}
+\NetUnnumbered{figures/ch3_solution31_sr_windows}{fig:ch3-solution31-sr-windows}
+\bookgroup{综合应用题}
+\bookquestion{\bookbold{【解答】}}
+\begin{booktext}
+对于选择重传协议，接收窗口和发送窗口的尺寸需满足：接收窗口尺寸 \(W_{\mathrm R}+\) 发送窗口尺寸 \(W_{\mathrm T}\le2^n\)，而题中给出的数据是 \(W_{\mathrm R}+W_{\mathrm T}=9\ge2^3\)，所以是无法正常工作的。举例如下：
+\end{booktext}

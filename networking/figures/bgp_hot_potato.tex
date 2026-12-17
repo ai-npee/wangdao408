@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.56bp,font=\wdsize{7.4}{9},>=stealth]
+\input{figures/question_devices}
+\tikzset{ascloud/.style={draw,fill=white,cloud,cloud puffs=9,cloud puff arc=120,aspect=2.0,inner sep=0bp}}
+\node[ascloud,minimum width=56bp,minimum height=28bp]at(-85,44){AS1};
+\node[ascloud,minimum width=64bp,minimum height=31bp]at(10,59){AS2};
+\node[ascloud,minimum width=64bp,minimum height=31bp]at(19,16){AS4};
+\node[ascloud,minimum width=66bp,minimum height=31bp]at(99,43){AS3};
+\draw(-118,44)--(-88,60)--(-58,52)--(-22,58) (-118,44)--(-84,30)--(-14,17);
+\draw(37,61)--(72,54) (46,20)--(76,37);
+\foreach \x/\y in {-118/44,-88/60,-58/52,-84/30,-22/58,-14/17}{\pic[scale=.53]at(\x,\y){router};}
+\foreach \x/\y/\t in {-125/52/R1,-87/69/R2,-60/62/R3,-83/21/R4,-99/48/1,-76/53/1,-99/40/1}{\node at(\x,\y){\t};}
+\draw[->,line width=.9bp](-56,56).. controls(-20,69) and(36,75)..(79,57);
+\draw[->,line width=.9bp](-75,21).. controls(-37,11) and(29,-1)..(76,31);
+\node at(-40,72){\booktarget{fig:bgp-hot-potato-route1}{BGP路由1}};
+\node at(-59,8){\booktarget{fig:bgp-hot-potato-route2}{BGP路由2}};
+\end{tikzpicture}

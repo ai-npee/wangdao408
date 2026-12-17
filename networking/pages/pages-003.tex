@@ -1,0 +1,45 @@
+% Source page: pages-003
+\NetProofPage
+\bookpoint{负载均衡}
+\begin{booktext}
+将工作任务均衡地分配给网络中的各台计算机，避免某些计算机过载而其他计算机闲置。
+
+除了上述主要功能外，计算机网络还支持电子化办公与服务、远程教育、娱乐等功能，满足了社会的多样化需求，方便了人们的学习、工作和生活，并带来了巨大的经济效益。
+\end{booktext}
+\booksubsection{电路交换、报文交换与分组交换}\label{subsec:network-switching}
+\begin{booktext}
+在网络核心部分起关键作用的是\bookkai{路由器}（Router），其通过对接收到的分组进行\bookbold{存储转发}来实现分组交换。要理解分组交换的原理，需先了解电路交换和报文交换的基本概念。
+\end{booktext}
+\bookpoint{电路交换}
+\booktrack{电路交换的时延分析（2025）}
+\begin{booktext}
+最典型的电路交换网络是传统电话网。从通信资源分配的角度看，\bookkai{交换}是指按照某种方式动态分配传输线路资源。电路交换分为三个阶段：\bookbold{建立连接}（占用通信资源）、\bookbold{传输数据}（持续占用通信资源）和\bookbold{释放连接}（归还通信资源）。在数据传输前，通信双方必须先建立一条\bookbold{专用的端到端物理通路}，该通路由沿途的交换设备和链路逐段连接而成。在通信过程中，这条通路始终被双方\bookbold{独占}，直至通信结束才释放。\bookfigref{fig:circuit-switching} 是电路交换的示意图。
+\end{booktext}
+\bookfigure{figures/switching}{电路交换示意图}{fig:circuit-switching}
+\begin{booktext}
+电路建立后，除源节点和目的节点外，中间节点仅提供端到端物理通路，比特流连续地从源端直达目的端，如同通过管道传输。因此，电路交换适用于低频次、连续且大量的数据传输。
+
+电路交换技术的\bookbold{优点}：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{通信时延小}。通信线路为双方专用，数据直达，传输效率高。
+\item \bookkai{有序传输}。数据按发送顺序传送，不存在失序问题。
+\item \bookkai{没有冲突}。不同通信对使用独立信道，不会争用物理信道。
+\item \bookkai{实时性强}。物理通路一旦建立，双方即可随时通信。
+\end{booksteps}
+\begin{booktext}
+电路交换技术的\bookbold{缺点}：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{建立连接时间长}。平均建立连接的时间对计算机通信而言过长。
+\item \bookkai{线路利用率低}。物理通路被通信双方独占，即使空闲也无法供其他用户使用。
+\item \bookkai{灵活性差}。通路中任一节点或链路发生故障，都需重新建立新连接。
+\item \bookkai{难以实现差错控制}。中间节点不具备存储和检错能力，无法发现或纠正传输错误。
+\end{booksteps}
+\begin{booktext}
+由于计算机之间的通信通常是\bookkai{突发式}（高频、少量）的，若采用电路交换，已被占用的通信线路在大部分时间内处于空闲状态，其利用率往往不足 10\%，甚至低于 1\%。
+\end{booktext}
+\bookpoint{报文交换}
+\booktrack{报文交换的时延分析（2013、2025）}
+\begin{booktext}
+用户数据附加源地址、目的地址等控制信息后，被封装成\bookkai{报文}（Message）。报文交换采用\bookkai{存储转发技术}：整个报文先传送到相邻节点，被完整接收并存储后，节点根据转发表将其转发至下\NetProofContinue%

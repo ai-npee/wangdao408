@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.49bp,
+ every node/.style={inner sep=.5bp,outer sep=0pt,font=\wdsize{7.45}{8.15},align=center},
+ wire/.style={-{Stealth[length=3.85bp,width=2bp]}}]
+ \draw(0,0)rectangle(26.5,13.5);
+ \node[above]at(13.25,-1){\bookbold{变址寄存器}};
+ \node at(13.25,6.75){1000 H};
+ \draw(34.3,0)rectangle(87.6,13.5); \draw(60.95,0)--(60.95,13.5);
+ \node[above]at(74.3,-1){\bookbold{形式地址}};
+ \node at(74.3,6.75){2000 H};
+ \draw(94.05,12.2)rectangle(147.4,52.5); \draw(120.72,12.2)--(120.72,52.5);
+ \draw(94.05,25.63)--(147.4,25.63) (94.05,39.07)--(147.4,39.07);
+ \node[above]at(107.38,10.3){\bookbold{地址}};
+ \node[above]at(134.06,10.3){\bookbold{内容}};
+ \node at(107.38,18.92){1000 H}; \node at(134.06,18.92){2000 H};
+ \node at(107.38,32.35){2000 H}; \node at(134.06,32.35){3000 H};
+ \node at(107.38,45.78){3000 H}; \node at(134.06,45.78){4000 H};
+ \draw(73.65,36.1)circle(4.85bp);\node at(73.65,36.1){$+$};
+ \draw[wire](13.25,13.5)--(13.25,36.1)--(68.8,36.1);
+ \draw[wire](73.65,13.5)--(73.65,31.25);
+ \draw[wire](73.65,40.95)--(73.65,45.78)--(94.05,45.78);
+\end{tikzpicture}%
+

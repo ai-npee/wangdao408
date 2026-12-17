@@ -1,0 +1,46 @@
+% Printed body page 108.
+\organswer{C}{ex:external-memory-q07}
+\begin{booktext}
+磁盘的转速为 7200 转/分 $=120$ 转/秒，转一圈经过 160 个扇区，每个扇区为 512B，所以磁盘每秒传输的数据量为 $120\times160\times512/1024=9600\mathrm{KB}$。
+\end{booktext}
+\organswer{D}{ex:external-memory-q08}
+\begin{booktext}
+每个磁道的容量 $=60\mathrm{MB}/200=0.3\mathrm{MB}$，读一个磁道数据的时间等于磁盘旋转一周的时间减去通过扇区间隙的总时间（每个磁道有 8 个间隙），即 $25\mathrm{ms}-1.25\mathrm{ms}\times8=15\mathrm{ms}$，数据传输速率 $=0.3\mathrm{MB}/15\mathrm{ms}=20\mathrm{MB/s}$。
+\end{booktext}
+\organswer{B}{ex:external-memory-q09}
+\begin{booktext}
+磁盘转速是 10000 转/分，转一圈的时间为 6ms，因此平均查询扇区的时间为 3ms，平均寻道时间为 6ms，读取 4KB 扇区信息的时间为 $4\mathrm{KB}\div20\mathrm{MB/s}=0.2\mathrm{ms}$，磁盘控制器延迟为 0.2ms，总时间为 $3+6+0.2+0.2=9.4\mathrm{ms}$。
+\end{booktext}
+\organswer{B}{ex:external-memory-q10}
+\begin{booktext}
+RAID0 方案是无冗余和无校验的磁盘阵列技术，而 RAID1～RAID5 方案均是加入了冗余（镜像）或校验的磁盘阵列技术。因此，提高 RAID 可靠性的措施主要是对磁盘进行镜像和奇偶校验，其余选项不符合条件。条带化是一种将数据分片，分别存储至不同的磁盘，提高读/写速度的技术。条带化的优点是读/写速度快，缺点是没有冗余，若其中一块磁盘损坏，则数据就会丢失。因此，条带化通常和其他技术如磁盘镜像或奇偶校验结合使用，形成不同的 RAID 级别。
+\end{booktext}
+\organswer{B}{ex:external-memory-q11}
+\begin{booktext}
+存取时间 $=$ 寻道时间 $+$ 旋转等待时间 $+$ 传输时间。存取一个扇区的平均旋转等待时间为旋转半周的时间，即 $(60/7200)/2=4.17\mathrm{ms}$，传输时间为 $(60/7200)/1000=0.01\mathrm{ms}$，因此访问一个扇区的平均存取时间为 $4.17+0.01+8=12.18\mathrm{ms}$，保留一位小数则为 12.2ms。
+\end{booktext}
+\organswer{C}{ex:external-memory-q12}
+\begin{booktext}
+磁盘存储器的最小读/写单位为一个扇区，即磁盘按块存取。磁盘存储数据之前需要进行格式化，将磁盘分成扇区并写入信息，因此磁盘的格式化容量比非格式化容量小。磁盘扇区中包含数据、地址和校验等信息。磁盘存储器由磁盘控制器、磁盘驱动器和盘片组成。
+\end{booktext}
+\bookgroup{综合应用题}
+\organswer{【解答】}{ex:external-memory-practice01}
+\begin{booksteps}
+\item 有效存储区域 $=15.5-10=5.5\mathrm{cm}$，道密度 $=60$ 道/cm，因此每个面为 $60\times5.5=330$ 道，即有 330 个柱面，因此磁道总数 $=4\times330=1320$ 个磁道。
+\item 外层磁道的长度为 $2\pi R=2\times3.14\times15.5=97.34\mathrm{cm}$。
+
+每道信息量 $=600\mathrm{bit/cm}\times97.34\mathrm{cm}=58404\mathrm{bit}=7300\mathrm B$。
+
+利用 1）的结果，可得磁盘总容量 $=7300\mathrm{B}\times1320=9636000\mathrm B$（非格式化容量）。
+\item 若长度超过一个磁道容量的文件，将它记录在同一个柱面上是比较合理的，因为不需要重新寻找磁道，这样数据读/写速度快。
+\item 采用定长数据块格式，直接寻址的最小单位是一个扇区，每个扇区记录固定字节数目的信息，在定长记录的数据块中，活动头磁盘组的编址方式可用\bookxref{fig:disk-practice-address-fields}{如下格式}：
+\begin{bookmap}
+\orgmaptarget{fig:disk-practice-address-fields}{%
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.57bp,every node/.style={inner sep=0pt,font=\wdsize{7.8}{9}}]
+\draw(0,0)rectangle(255,15); \draw(92,0)--(92,15) (177,0)--(177,15);
+\node at(46,7.5){柱面号};\node at(134.5,7.5){盘面号};\node at(216,7.5){扇区号};
+\end{tikzpicture}}
+\end{bookmap}
+\item 读一个扇区中数据所用的时间 $=$ 找磁道的时间$+$找扇区的时间$+$磁头扫过一个扇区的时间。
+
+找磁道的时间是指磁头从当前所处磁道运动到目标磁道的时间，一般选用磁头在磁盘径

@@ -1,0 +1,37 @@
+% Source page: pages-192. The original ends after option A of question 14.
+\Needspace{47bp}
+\bookquestion{\bookkai{内存保护需要由（\enspace）完成，以保证进程空间不被非法访问。}}\label{ex:os-memory-fundamentals-mcq-03}
+\bookchoices[mode=two]{\bookkai{操作系统}}{\bookkai{硬件机构}}{\bookkai{操作系统和硬件机构合作}}{\bookkai{操作系统或者硬件机构独立完成}}
+\bookquestion{\bookkai{下列各种存储管理方式中，需要硬件地址变换机构的是（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-04}
+\noindent\hspace*{40bp}\makebox[115bp][l]{I.\quad\bookkai{单一连续分配}}\makebox[112bp][l]{II.\quad\bookkai{固定分区分配}}III.\quad\bookkai{页式存储管理}\par
+\noindent\hspace*{40bp}\makebox[115bp][l]{IV.\quad\bookkai{动态分区分配}}V.\quad\bookkai{页式虚拟存储管理}\par
+\bookchoices[mode=four]{I、III、V}{II、III、IV}{III、IV、V}{II、III、IV、V}
+\bookquestion{\bookkai{在固定分区分配中，每个分区的大小是（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-05}
+\bookchoices[mode=two]{\bookkai{随作业长度变化}}{\bookkai{可以不同但预先固定}}{\bookkai{相同}}{\bookkai{可以不同但根据作业长度固定}}
+\bookquestion{\bookkai{在动态分区分配方案中，某一进程完成后，系统回收其主存空间并与相邻空闲区合并，为此需修改空闲区表，造成空闲区数减 1 的情况是（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-06}
+\bookchoices[mode=two]{\bookkai{无上邻空闲区也无下邻空闲区}}{\bookkai{有上邻空闲区但无下邻空闲区}}{\bookkai{有下邻空闲区但无上邻空闲区}}{\bookkai{有上邻空闲区也有下邻空闲区}}
+\begin{ospairexercise}{73bp}{figures/os-mem-mcq07}{fig:os-memory-practice-best-fit}
+\bookquestion{\bookkai{设内存的分配情况如\bookxref{fig:os-memory-practice-best-fit}{右图}所示。若要申请一块 40KB 的内存空间，采用最佳适应算法，则所得到的分区首址为（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-07}
+\noindent\hspace*{40bp}\makebox[195bp][l]{A.\enspace 100K}B.\enspace 190K\par
+\noindent\hspace*{40bp}\makebox[195bp][l]{C.\enspace 330K}D.\enspace 410K\par
+\end{ospairexercise}
+\bookquestion{\bookkai{某分段存储管理系统中，段表内容如\bookxref{tab:os-memory-practice-segmented-translation}{下表}所示，逻辑地址的格式为（段号，段内偏移），则逻辑地址(2, 154)对应的物理地址是（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-08}
+\osmemorypracticegrid{tab:os-memory-practice-segmented-translation}{@{}C{50bp}|C{50bp}|C{62bp}@{}}{段\qquad 号&段 首 址&段\qquad 长\\\hline
+0&120K&40K\\\hline 1&760K&30K\\\hline 2&480K&20K\\\hline 3&370K&20K}
+\bookchoices[mode=four]{\(120\mathrm K+2\)}{\(480\mathrm K+154\)}{\(30\mathrm K+154\)}{\(480\mathrm K+2\)}
+\bookquestion{\bookkai{动态重定位是在作业的（\enspace）中进行的。}}\label{ex:os-memory-fundamentals-mcq-09}
+\bookchoices[mode=four]{\bookkai{编译过程}}{\bookkai{装入过程}}{\bookkai{链接过程}}{\bookkai{执行过程}}
+\bookquestion{\bookkai{下列关于程序装入的动态重定位方式的描述中，错误的是（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-10}
+\oslongchoice{A}{系统将程序装入内存后，程序在内存中的位置可能发生移动}
+\oslongchoice{B}{系统为每个进程分配一个重定位寄存器}
+\oslongchoice{C}{被访问单元的物理地址 \(=\) 逻辑地址 \(+\) 重定位寄存器的值}
+\oslongchoice{D}{逻辑地址到物理地址的映射过程在进程执行时发生}
+\bookquestion{\bookkai{动态重定位的过程依赖于（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-11}
+\noindent\hspace*{40bp}\makebox[101bp][l]{I.\quad\bookkai{可重定位装入程序}}\makebox[91bp][l]{II.\quad\bookkai{重定位寄存器}}\makebox[91bp][l]{III.\quad\bookkai{地址变换机构}}IV.\quad\bookkai{目标程序}\par
+\bookchoices[mode=four]{I\bookkai{和} II}{II\bookkai{和} III}{I、II\bookkai{和} III}{I、II、III\bookkai{和} IV}
+\bookquestion{\bookkai{为保证一个程序在主存中被改变存放位置后仍能正确执行，应采用（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-12}
+\bookchoices[mode=four]{\bookkai{静态重定位}}{\bookkai{动态重定位}}{\bookkai{动态分配}}{\bookkai{静态分配}}
+\bookquestion{\bookkai{下面的存储管理方案中，（\enspace）方式可以采用静态重定位。}}\label{ex:os-memory-fundamentals-mcq-13}
+\bookchoices[mode=four]{\bookkai{固定分区}}{\bookkai{可变分区}}{\bookkai{页式}}{\bookkai{段式}}
+\bookquestion{\bookkai{对重定位存储管理方式，应（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-14}
+\oslongchoice{A}{在整个系统中设置一个重定位寄存器}

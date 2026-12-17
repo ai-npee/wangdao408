@@ -1,0 +1,54 @@
+寄存器中的内容和指令地址码相加得到的是操作数的地址码。
+\end{booktext}
+\organswer{B}{ex:addressing-q08}
+\begin{booktext}
+变址寻址便于处理数组问题。基址寻址与变址寻址的区别见下\bookxref{tab:base-vs-index-addressing}{表}。
+\end{booktext}
+\bookgrid{\orgmaptarget{tab:base-vs-index-addressing}{\begin{tabular}{c|c|c}\toprule
+&\bookbold{基址寻址}&\bookbold{变址寻址}\\\midrule
+有效地址&$\mathrm{EA}=(\mathrm{BR})+\mathrm A$&$\mathrm{EA}=(\mathrm{IX})+\mathrm A$\\\hline
+访存次数&1&1\\\hline
+寄存器内容&由操作系统或管理程序确定&由用户设定\\\hline
+程序执行过程中值可变否&不可变&可变\\\hline
+特点&有利于多道程序设计和编制浮动程序&有利于处理数组问题和编制循环程序\\\bottomrule
+\end{tabular}}}
+\organswer{D}{ex:addressing-q09}
+\begin{booktext}
+相对寻址中，有效地址 $\mathrm{EA}=(\mathrm{PC})+\mathrm A$（A 为形式地址），执行本条指令时，PC 已完成加 1 操作，PC 中保存的是下一条指令的地址，因此以下一条指令的地址为基准位置的偏移量。
+\end{booktext}
+\organswer{C}{ex:addressing-q10}
+\begin{booktext}
+跳跃寻址通过转移类指令（如相对寻址）来实现，可用来实现程序的条件或无条件转移。
+\end{booktext}
+\organswer{B}{ex:addressing-q11}
+\begin{booktext}
+寄存器 R2 中的值是 1234H，内存单元 1234H 中的值是 56H，1235H 中的值是 78H，因为采用小端方式，所以实际存储的数据为 7856H，取出后存放到 R1，因此 R1 的值为 7856H。
+\end{booktext}
+\organswer{C}{ex:addressing-q12}
+\begin{booktext}
+主存按字编址，指令字长为 1 个字（2 字节），因此取出该指令后，PC 自动加 1，相对偏移量为 06H，所以该转移指令执行后的 PC 值为 $4000\text{H}+06\text{H}+1\text{H}=4007\text{H}$。
+\end{booktext}
+\organswer{D}{ex:addressing-q13}
+\begin{booktext}
+将指令 2222H 展开成二进制为 0010 00\underline{10} 0010 0010B，因此寻址特征位 $\mathrm X=10$，即使用 X2 进行变址寻址，其有效地址为 $1188\text{H}+22\text{H}=11\text{AAH}$。
+\end{booktext}
+\organswer{C}{ex:addressing-q14}
+\begin{booktext}
+指令字长为 16 位，2 字节，因此取指令后 PC 的内容为 $(\mathrm{PC})+2=2002\text{H}$；无条件转移指令将下一条指令的地址送至 PC，形式地址为 40H，指令执行后 $\mathrm{PC}=2002\text{H}+0040\text{H}=2042\text{H}$。
+\end{booktext}
+\organswer{A}{ex:addressing-q15}
+\begin{booktext}
+操作码位数固定，且能完成 97 种操作，则操作码位数是 $\lceil\log_2 97\rceil=7$ 位；具有六种寻址方式，则寻址特征位数是 $\lceil\log_2 6\rceil=3$ 位；指令字长为 16 位，因此地址码位数是 $16-3-7=6$ 位，6 位补码的表示范围为 $-32$～$+31$，即为相对寻址的偏移量范围。
+\end{booktext}
+\organswer{D}{ex:addressing-q16}
+\begin{booktext}
+直接寻址 200 访问的操作数是 300，选项 A 错误。寄存器间接寻址（R）的访问结果与 I 一样，选项 B 错误。存储器间接寻址（200）表示主存地址 200 中的内容为有效地址，有效地址为 300，访问的操作数是 400，选项 C 错误。寄存器寻址 R 表示寄存器 R 的内容为操作数，只有选项 D 正确。
+\end{booktext}
+\organswer{A}{ex:addressing-q17}
+\begin{booktext}
+寄存器间接寻址中操作数的有效地址 $\mathrm{EA}=(R_i)$，8 号寄存器内容为 1200H，因此 $\mathrm{EA}=1200\text{H}$。
+\end{booktext}
+\organswer{D、C}{ex:addressing-q18}
+\begin{booktext}
+首先需要讲解一下补码扩充的问题。补码的扩充只需使用符号位补足即可，也就是说正数补码的扩充只要补 0，负数补码的扩充只需补 1（这是由补码的性质决定的）。理解了该性质，这道题就变成了十进制数转换为十六进制数的简单问题。
+

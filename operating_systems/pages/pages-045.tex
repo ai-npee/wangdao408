@@ -1,0 +1,44 @@
+% Source page: pages-045
+行读或写操作，防止多个进程并发访问导致数据混乱；\osinlineitem{} \bookbold{同步}，指当管道满时，写进程自动阻塞，直到读进程取走部分数据；当管道空时，读进程自动阻塞，直到写进程向其中写入新数据；\osinlineitem{} \bookbold{写端关闭检测}，当写端关闭后，读端 read() 返回 0，表明无数据可读。
+
+在 Linux 系统中，管道是一种广泛使用的 IPC 机制。其主要特点包括：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{固定缓冲区大小}。管道使用内核中的环形缓冲区（如 64KB），不会像普通文件那样无限制增长。当缓冲区满时，后续的 write() 调用将被阻塞，直到有足够空间可用。
+\item \bookkai{自动阻塞与唤醒}。若读进程的消费速度快于写进程，则管道中的数据会被迅速读空。此时，任何 read() 调用将被阻塞，等待写进程再次写入数据。
+\end{booksteps}
+\begin{booktext}
+管道由父进程通过 pipe() 系统调用创建。由于子进程在创建时会继承父进程的文件描述符表，因此能够通过这些描述符访问同一管道，从而与父进程进行通信。
+\end{booktext}
+\begin{osnotice}{注 意}
+从管道中读取数据是一次性操作，数据一旦被读出，其占用的缓冲区空间即被释放，供后续写入使用；普通管道仅支持单向通信，若需双向通信，则必须创建两个管道，分别用于两个方向的数据传输。
+\end{osnotice}
+\bookpoint{信号}\label{point:os-ipc-signals}
+\begin{booktext}
+\bookkai{信号}（Signal）是一种用于通知进程某个事件已发生的机制。不同的系统事件对应不同的信号类型，每类信号对应一个序号。例如，Linux 内核实现了约 30 种信号，编号通常为 $1\sim30$。
+
+在进程的 PCB 中，用一个 $n$ 位向量（如 Linux 使用一个 32 位整型变量）记录该进程当前\bookbold{待处理的信号}。当向某进程发送一个信号时，内核会将该信号对应的位置为 1；一旦该信号被成功处理，对应位即被清零。此外，PCB 中还维护另一个 $n$ 位向量，用于记录\bookbold{被阻塞}（屏蔽）的信号。当某一位为 1 时，表示对应的信号\bookbold{不会被立即处理}，而是暂存起来，直到解除阻塞。
+
+信号的发送主要有以下两种方式：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{内核发送信号}。当内核检测到特定的系统事件时，会向相关进程发送相应的信号。例如，若进程执行了非法指令，则内核将向其发送 SIGILL 信号（序号为 4）。
+\item \bookkai{由进程发送信号}。一个进程可以通过调用 kill() 函数，请求内核向指定进程（需提供目标进程的 PID 和信号序号）发送信号。当然，进程也可以向自身发送信号。
+\end{booksteps}
+\begin{booktext}
+当操作系统\bookbold{从内核态返回用户态}时（如系统调用结束），会检查当前进程是否存在\bookbold{未被阻塞的待处理信号}。若存在，则立即处理其中一个信号（通常优先处理序号较小的信号）。
+
+信号的处理方式有两种：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{执行默认的信号处理程序}。操作系统为每类信号预设了默认操作。例如，收到 SIGILL 信号的默认操作是终止进程。
+\item \bookkai{执行进程自定义的信号处理程序}。进程可以为某类信号定义自己的处理函数。例如，可定义收到 SIGILL 时输出“hello world”，而不是终止进程。
+\end{booksteps}
+\begin{booktext}
+信号处理程序执行结束后，通常会返回到原程序被中断的位置，继续执行后续指令。
+\end{booktext}
+\booksubsection{线程和多线程模型}\label{subsec:os-threads-models}
+\bookpoint{线程的基本概念}\label{point:os-thread-concept}
+\begin{booktext}
+引入进程的目的是使多道程序能够并发执行，从而提高资源利用率和系统吞吐量；而引入线程（Thread）则是为了进一步\bookbold{降低程序并发执行时的时空开销}，提升操作系统的并发性能。
+\end{booktext}

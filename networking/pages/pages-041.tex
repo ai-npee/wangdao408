@@ -1,0 +1,48 @@
+% Source page: pages-041
+\wdsize{10}{14.2}\relax
+位无跳变（1），第 2 位有跳变（0），第 3 位无跳变（1），第 4 位无跳变（1），第 5 位有跳变（0），第 6 位有跳变（0），第 7 位有跳变（0），第 8 位无跳变（1），得到比特串为 1011 1001。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+在 ASK 调制中，4 个幅值表示 4 种信号状态（\(V=4\)），每个码元携带 \(\log_2 4=2\) 比特。根据奈奎斯特定理，最大数据传输速率 \(=2W\log_2 V\)，已知带宽 \(W=\mathrm{200kHz}\)，代入得 800kb/s。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+由奈奎斯特定理：最大数据传输速率 \(=2W\log_2 V\)，\(V\) 表示码元的信号状态数。已知带宽 \(W=\mathrm{4MHz}\)，最大速率为 48Mb/s，代入得 \(\log_2 V=6\)，求得 \(V=2^6=64\)，即采用 QAM-64 调制。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+FSK（Frequency Shift Keying，频移键控）使用两个不同频率的载波分别表示 0 和 1，是唯一需要两个载波频率的二进制调制方式。ASK（Amplitude Shift Keying，幅移键控）改变幅度，PSK（Phase Shift Keying，相移键控）和 DPSK（差分相移键控）改变相位，均使用单一频率载波。
+\end{booktext}
+\bookgroup{综合应用题}
+\bookquestion{\bookbold{【解答】}}
+\begin{booksteps}
+\item 每条链路的发送时延是 \(10000/(\mathrm{10Mb/s})=\mathrm{1000\,\mu s}\)。
+\par 总传送时间等于 \(2\times1000+2\times20+35=\mathrm{2075\,\mu s}\)。
+\item 解法一：作为两个分组发送时，下面列出了各种事件发生的时间表。
+\par\noindent\begingroup\renewcommand\arraystretch{.9}\begin{tabular}{@{}p{43bp}l@{}}
+\(T=0\)&开始\\
+\(T=500\)&A 完成分组 1 的发送，开始发送分组 2\\
+\(T=520\)&分组 1 完全到达 S\\
+\(T=555\)&分组 1 从 S 起程前往 B\\
+\(T=1000\)&A 结束分组 2 的发送\\
+\(T=1055\)&分组 2 从 S 起程前往 B\\
+\(T=1075\)&分组 2 的第 1 位开始到达 B\\
+\(T=1575\)&分组 2 的最后 1 位到达 B
+\end{tabular}\endgroup\par
+\end{booksteps}
+\begin{booktext}
+解法二：此题属于分组交换各个过程中时间不等长的情况，类似于流水段不等长的情况，为避免出错，建议画出对应的时空图。
+\end{booktext}
+\NetUnnumbered{figures/ch2_solution01_pipeline}{fig:ch2-solution01-pipeline}
+\begin{booktext}
+根据题意可分为 5 个流水段，各流水段的时间分别为 \(500\,\mu\mathrm{s}\)、\(20\,\mu\mathrm{s}\)、\(35\,\mu\mathrm{s}\)、\(500\,\mu\mathrm{s}\)、\(20\,\mu\mathrm{s}\)，共有 2 个分组，注意\underline{不同分组的相同流水段不能重叠}，画出的时空图如\bookxref{fig:ch2-solution01-pipeline}{下图}所示。本题只有 2 个分组，不用流水线的方法也可求得结果，但当分组数量更多时，采用流水线的方法并画出时空图得出计算规律，才不容易出错。
+\end{booktext}
+\bookquestion{\bookbold{【解答】}}
+\begin{booktext}
+整个传输过程的总时延 \(=\) 连接建立时延 \(+\) 源点发送时延 \(+\) 中间节点的发送时延 \(+\) 中间节点的处理时延 \(+\) 传播时延。
+
+虚电路的建立时延已给出，为 \(s\) 秒。
+
+\NetFitOriginalLine{源点要将 \(L\) 位报文分割成分组，分组数 \(=L/p\)，每个分组的长度为 \((h+p)\)，源点要发送的数据}\NetChapterBatchContinue%
+\NetChapterBatchEnd

@@ -1,0 +1,37 @@
+% Source page: pages-169
+Available 为\((2,7,5)\)可以满足 \(\mathrm P_0,\mathrm P_1,\mathrm P_3,\mathrm P_4\) 中任意一个进程的需求，所以系统不会出现死锁，处于安全状态。说法 II：当 Available 为\((0,6,2)\)时，可以满足进程 \(\mathrm P_0,\mathrm P_3\) 的需求；这两个进程结束后释放资源，Available 为\((0,6,7)\)，仅可以满足进程 4 的需求；\(\mathrm P_4\) 结束并释放后，Available 为\((0,6,8)\)，此时不能满足余下任意一个进程的需求，因此当前处在非安全状态。说法 III：当 Available 为\((1,1,1)\)时，可以满足进程 \(\mathrm P_0,\mathrm P_2\) 的需求；这两个进程结束后释放资源，Available 为\((2,4,9)\)，此时不能满足余下任意一个进程的需求，处于非安全状态。说法 IV：当 Available 为\((0,4,7)\)时，可以满足 \(\mathrm P_0\) 的需求，进程结束后释放资源，Available 为\((0,4,10)\)，此时不能满足余下任意一个进程的需求，处于非安全状态。综上分析：只有说法 I 处于安全状态。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+死锁定理是用于检测死锁的方法。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+按照银行家算法，只要保证系统中进程申请的最大资源数小于或等于 \(m\)，就一定存在一个安全序列。考虑最极端的情况，假如有 \(n-1\) 个进程都申请了 1 个资源，剩下一个进程申请了 \(m\) 个资源，则各进程的最大需求量之和为 \(m+n-1\)，此时能保证一定不会发生死锁。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+任何时刻都能保证至少有一个进程可以得到所需的全部资源，这意味着银行家算法可以保证系统中至少存在一个安全序列，使每个进程都能按该顺序得到所需的全部资源并正常结束，不会出现死锁的情况。这也是银行家算法避免死锁的核心思想。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+银行家算法要求，进程运行之前先声明它对各类资源的最大需求量，并保证它在任何时刻对每类资源的请求量不超过它所声明的最大需求量。当进程已占有的资源数与本次申请的资源数之和不超过对资源的最大需求量，并且现存资源量能满足尚需的最大资源量时，才分配资源。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+解除死锁的方法有两种：撤销死锁进程和剥夺死锁进程的资源。降低死锁进程的优先级是无效的方法，因为它不能改变死锁进程对资源的需求和占有，也不能打破循环等待条件。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+当 \(\mathrm P_1\) 和 \(\mathrm P_2\) 各自完成第一步后，均已持有 1 个 \(\mathrm R_1\)（共 2 个），\(\mathrm R_1\) 资源耗尽。无论哪个进程先申请到唯一的 \(\mathrm R_2\)，其在下一步申请第二个 \(\mathrm R_1\) 时都将因资源不足而阻塞；另一个进程则因无法获取 \(\mathrm R_2\) 而阻塞。
+\end{booktext}
+\begin{ospairexercise}{122bp}{figures/os-deadlock-two-resource-example}{fig:os-deadlock-two-resource-solution}
+例如，此时 \(\mathrm P_1\) 持有 \(\mathrm R_1\) 和 \(\mathrm R_2\) 并等待 \(\mathrm R_1\)，\(\mathrm P_2\) 持有 \(\mathrm R_1\) 并等待 \(\mathrm R_2\)，形成循环等待链，且资源不可剥夺，系统陷入死锁。根本原因在于：每个进程需两次使用 \(\mathrm R_1\)，而系统仅有 2 个 \(\mathrm R_1\) 单位，无法满足两个进程在交错执行时各自的第二次 \(\mathrm R_1\) 请求，故死锁源于 \(\mathrm R_1\) 资源不足。
+\end{ospairexercise}
+\begin{booktext}
+\bookbold{补充分析}：若 \(\mathrm R_1\) 无限、\(\mathrm R_2\) 为 1 个，则总有一个进程能完成并释放 \(\mathrm R_2\)，不会死锁；但若 \(\mathrm R_1\) 为 2 个、\(\mathrm R_2\) 无限，则仍可能死锁。例如：\(\mathrm P_1\) 申请到 \(\mathrm R_1\)、\(\mathrm R_2\) 后被切换，\(\mathrm P_2\) 申请 \(\mathrm R_1\)、\(\mathrm R_2\)，再申请 \(\mathrm R_1\) 时阻塞；\(\mathrm P_1\) 恢复执行后也因无法获得第二个 \(\mathrm R_1\) 而阻塞。此时，双方互相等待，死锁发生。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+当哲学家中同时存在左撇子（先取左侧筷子）和右撇子（先取右侧筷子）时，各进程请求资源的顺序不再一致，至少有一对相邻哲学家不会同时持有一根筷子并等待对方释放另一根，从而无法形成环形等待链，破坏了死锁的循环等待条件，避免了死锁的发生。
+\end{booktext}

@@ -1,0 +1,37 @@
+% Source page: pages-085
+序列分别是（\(+1,-1,-1,+1\)）、（\(-1,+1,-1,+1\)）和（\(+1,+1,+1,+1\)）。若 D 从链路上收到的序列是（\(3,-1,1,1\)），则 A、B、C 发送的数据分别是（\quad）。\par\nobreak
+\bookchoices[mode=four]{1, 0, 1}{0, 0, 1}{1, 0, 0}{0, 1, 0}
+\bookquestion{\bookbold{【2013 统考真题】}下列介质访问控制方法中，可能发生冲突的是（\quad）。}
+\bookchoices[mode=four]{CDMA}{CSMA}{TDMA}{FDMA}
+\bookquestion{\bookbold{【2014 统考真题】}站 A、B、C 通过 CDMA 共享链路，A、B、C 的码片序列分别是 \((1,1,1,1)\)、\((1,-1,1,-1)\)和\((1,1,-1,-1)\)。若 C 从链路上收到的序列是\((2,0,2,0,\allowbreak 0,-2,0,-2,\allowbreak 0,2,0,2)\)，则 C 收到 A 发送的数据是（\quad）。}
+\bookchoices[mode=four]{000}{101}{110}{111}
+\booksubsection{答案与解析}
+\NetSingleHeading
+\bookquestion{A}
+\begin{booktext}
+选项 B 是随机访问介质访问控制的特点，如 CSMA/CD 协议。选项 C 是集中式介质访问控制的特点，如主从式协议，它由一个主站控制所有从站的发送顺序，从站只能在主站允许时才能发送数据。选项 D 是轮询访问介质访问控制的特点，如令牌传递协议。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+介质访问控制（MAC）子层的主要功能是控制和协调所有站点对共享介质的访问。能否实现带确认的可靠传输服务与介质访问控制子层无关。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+在物理信道的可用带宽超过单个原始信号所需带宽的情况下，可将该物理信道的总带宽分割成若干与传输单个信号带宽相同（或略宽）的子信道，每个子信道传输一种信号，这就是\mbox{频分复用}。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+本题的关键是理解 TDM（时分复用）的原理和特点。TDM 在发送端将不同用户的信号相互交织在不同的时间片内，沿同一个信道传输，在接收端再将各个时间片内的信号提取出来，还原成原始信号。为了实现 TDM，必须满足如下条件：\NetCircled{1} 介质的位速率（每秒传输的二进制位数）大于单个信号的位速率；\NetCircled{2} 介质的带宽（所能传输信号的最高频率与最低频率之差）大于结合信号的带宽（所有信号经过调制后形成的复合信号的带宽）。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+TDM 与 FDM 相比，抗干扰能力强，可以逐级再生整形，能避免干扰的积累，而且数字信号比较容易实现自动转换，所以根据 FDM 和 TDM 的工作原理，FDM 适合传输模拟信号，TDM 适合传输数字信号。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+时分复用（TDM）分为同步时分复用和异步时分复用（也称统计时分复用）。同步时分复用是一种静态时分复用技术，它预先分配时间片（时隙），而异步时分复用则是一种动态时分复用技术，它动态地分配时间片（时隙）。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+TDM 属于静态划分信道的方法，各节点分时使用信道，不发生冲突。而 ALOHA 协议、CSMA 协议和 CSMA/CD 协议都属于动态分配信道的方法，都采用检测冲突的策略来应对冲突，因此都可能发生冲突。注意，随机访问介质访问控制和轮询访问介质访问控制，都属于动态分配信道的方法，但是随机访问介质访问控制可能发生冲突，而轮询访问介质访问控制不发生冲突。
+\end{booktext}

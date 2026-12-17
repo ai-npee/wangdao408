@@ -1,0 +1,35 @@
+% Source page: pages-214
+\NetProofPage
+\bookquestion{C}
+\begin{booktext}
+移动主机在原始本地网时，获得的是主地址，当它移动到一个外地网络时，需获得一个新的临时辅地址，主地址保持不变；当它移动到另一个外地网络或返回本地网络时，辅地址改变或撤销，而主地址仍然保持不变。选项 C 正确。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+当其他主机向该主机发送数据报时，使用永久地址 160.80.40.20/16 作为数据报的目的地址，因此会发往该主机的归属代理，归属代理知道该主机的转交地址，然后通过隧道技术将数据报发送到该主机的外地代理，由外地代理转交给该主机。当该主机向其他主机发送数据报时，使用永久地址 160.80.40.20/16 作为数据报的源地址，使用其他主机的 IP 地址作为数据报的目的地址，这个数据报显然没必然再通过该主机的归属代理进行转发，而直接通过外地代理转发。
+\end{booktext}
+\booksection{网络层设备}\label{sec:network-layer-equipment}
+\booksubsection{冲突域和广播域}\label{subsec:collision-and-broadcast-domains}
+\booktrack{网络设备对冲突域和广播域的影响（2010、2020）}
+\begin{booktext}
+这里的“域”表示冲突或广播在其中发生并传播的区域。
+\end{booktext}
+\bookpoint{冲突域}
+\begin{booktext}
+冲突域是指连接到同一物理介质上的所有节点的集合，这些节点之间存在介质争用的现象。在 OSI 参考模型中，\bookbold{冲突域属于第 1 层}（物理层）的概念。第 1 层设备（如集线器、中继器）仅复制和转发信号，不能划分冲突域，其所有端口属于同一个冲突域。\bookbold{第 2 层设备}（如网桥、交换机）和\bookbold{第 3 层设备}（如路由器）\bookbold{均可划分冲突域}。
+\end{booktext}
+\bookpoint{广播域}
+\begin{booktext}
+广播域是指能够接收同一广播帧的所有节点的集合。也就是说，该集合中任一节点发送广播帧，其他能收到该帧的节点均属于此广播域。在 OSI 参考模型中，\bookbold{广播域属于第 2 层}（数据链路层）的概念。第 1 层设备（如集线器）和第 2 层设备（如交换机）所连接的节点通常处于同一个广播域。路由器作为\bookbold{第 3 层设备，可以划分广播域}，即连接不同的广播域。
+
+通常所说的\bookbold{局域网}（LAN）在逻辑上等同于一个广播域。\bookbold{路由器}用于连接不同的 LAN，即分隔不同的广播域。
+\end{booktext}
+\booksubsection{路由器的组成和功能}\label{subsec:router-composition-and-functions}
+\booktrack{路由器的功能（2010）}
+\begin{booktext}
+路由器是一种具有\bookbold{多个输入/输出端口}的专用计算机，其任务是互连不同的网络（异构网络）并转发分组。在多个逻辑网络（多个广播域）互连时必须使用路由器，可用于连接不同的 LAN、不同的 VLAN、不同的 WAN，或实现 LAN 与 WAN 的互连。
+
+从\bookbold{结构}上看，路由器由路由选择（控制平面）和分组转发（数据平面）两部分构成，如\bookfigref{fig:router-functional-structure}所示。而从\bookbold{模型角度}看，路由器是工作在网络层的设备，其转发决策基于 IP 地址；为完成此功能，其端口还要具备物理层和数据链路层的处理能力。
+
+路由选择部分的核心是路由选择处理机，其任务是根据所选路由选择协议（如 RIP、OSPF）构建路由表，并周期性地与相邻路由器交换路由信息，以更新和维护路由表。
+\end{booktext}

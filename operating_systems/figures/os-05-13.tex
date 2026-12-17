@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.62bp,t/.style={font=\fontsize{7.2bp}{8.3bp}\selectfont,inner sep=0bp},>=Stealth]
+\foreach \x in {0,114}{
+ \draw(\x,0)rectangle({\x+99},65);
+ \foreach \i in {1,...,4}{\draw(\x,{13*\i})--({\x+99},{13*\i});}
+}
+\foreach \y/\txt in {6.5/{控制器标识符：controllerid},19.5/{控制器状态：忙/闲},32.5/与控制器连接的通道表指针,45.5/控制器队列的队首指针,58.5/控制器队列的队尾指针}{
+ \node[t,anchor=west]at(5,\y){\txt};
+}
+\foreach \y/\txt in {6.5/{通道标识符：channelid},19.5/{通道状态：忙/闲},32.5/与通道连接的控制器表首址,45.5/通道队列的队首指针,58.5/通道队列的队尾指针}{
+ \node[t,anchor=west]at(119,\y){\txt};
+}
+\draw(228.5,1.6)rectangle(265.2,64);
+\foreach \y in {14.7,32.7,45.6}{\draw(228.5,\y)--(265.2,\y);}
+\node[t]at(246.9,8.15){表目1}; \node[t]at(246.9,39.15){表目\(i\)};
+\node[t]at(246.9,22.8){\(\vdots\)}; \node[t]at(246.9,52.7){\(\vdots\)};
+\draw(296.6,6.9)rectangle(374.4,58.4);
+\foreach \i in {1,2,3}{\draw(296.6,{6.9+12.875*\i})--(374.4,{6.9+12.875*\i});}
+\foreach \y/\txt in {13.4/设备类型,26.2/设备标识符,39.1/DCT,52/驱动程序入口}{\node[t,anchor=west]at(303.5,\y){\txt};}
+\draw[->,dashed](265.2,32.7)--(296.6,6.9); \draw[->,dashed](265.2,45.6)--(296.6,58.4);
+\node[t]at(49.5,72.6){(a) 控制器控制表COCT}; \node[t]at(163.5,72.6){(b) 通道控制表CHCT}; \node[t]at(301.5,72.6){(c) 系统设备表SDT};
+\end{tikzpicture}

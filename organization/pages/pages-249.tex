@@ -1,0 +1,39 @@
+\booktrack{存在流水段寄存器时延的时钟周期的设计（2018）}
+\booknotice{流水段寄存器本身也引入一定时延。但在考试中，若无明确说明，则可忽略寄存器时延。}
+\bookpoint{流水线的时空图表示}
+\begin{booktext}
+流水线的执行过程常用\bookbold{时空图}直观表示，如\bookfigref{fig:five-stage-time-space} 所示。
+\end{booktext}
+\bookfigure{figures/five-stage-time-space}{一个 5 段指令流水线的时空图}{fig:five-stage-time-space}
+\booktrack{流水线执行 4 条指令所需的时钟周期数（2012）}
+\begin{booktext}
+\bookxref{fig:five-stage-time-space}{图}中，横轴表示时间（单位为时钟周期 $T$），纵轴表示流水段（空间）。指令 $I_1$ 在时刻 0 进入流水线，于时刻 $5T$ 完成；指令 $I_2$ 在时刻 $T$ 进入流水线，于时刻 $6T$ 完成；以此类推，从时刻 $5T$ 起，每个周期结束时均有一条指令完成。例如，到时刻 $10T$ 时，已有 $I_1$ 至 $I_6$ 共 \bookbold{6 条指令完成执行}。相比之下，若采用单周期实现（每条指令需约 3.75 个时钟周期，因 $750\mathrm{ps}\div200\mathrm{ps}=3.75$），在 $10T$ 内仅能完成约 2～3 条指令。可见，流水线通过重叠执行，显著提升了指令吞吐率。
+
+值得注意的是，流水线的高效性依赖于\bookbold{连续、无中断的指令流}。而程序执行天然具有顺序性和连续性，因此非常适合采用流水线技术。
+\end{booktext}
+\bookpoint{流水线的吞吐率分析}
+\booktrack{流水线吞吐率的计算（2013）}
+\begin{booktext}
+流水线的吞吐率（Throughput，TP）是指单位时间内流水线完成的任务数（或输出结果的数量），是衡量流水线性能的重要指标。其基本定义式为
+\begin{equation*}
+\mathrm{TP}=n/T_k
+\end{equation*}
+\noindent 其中，$n$ 为任务总数，$T_k$ 为完成这 $n$ 个任务所需的总时间。
+
+\begingroup\widowpenalty=10000
+设流水线共有 $k$ 段，时钟周期为 $\Delta t$。在理想条件下（任务连续输入、无阻塞），完成 $n$ 个任务所需的时间为 $(k+n-1)\Delta t$，因此吞吐率可表示为 $\mathrm{TP}=n/[(k+n-1)\Delta t]$。当任务数量 $n$ 趋于无穷大时，启动阶段（前 $k-1$ 个周期）的影响可忽略不计，此时吞吐率达到理论最大值 $1/\Delta t$。\par\endgroup
+\end{booktext}
+\booksubsection{MIPS 指令集的流水段分析}\label{subsec:mips-pipeline-stages}
+\begin{booktext}
+每条 MIPS 指令的前两个功能段相同：
+\end{booktext}
+\begin{orgbullets}
+\item \bookbold{取指}（IFetch）：从指令存储器中取出指令并计算 $\mathrm{PC}+4$。
+\item \bookbold{寄存器/译码}（Reg/Dec）：从寄存器堆中读取操作数并对指令进行译码。
+\end{orgbullets}
+\begin{booktext}
+后续功能段则根据具体指令类型有所不同。
+\end{booktext}
+\bookpoint{R 型指令的功能段划分}
+\begin{booktext}
+R 型指令属于寄存器–寄存器型（RR 型）指令，其操作数和结果均位于通用寄存器中。典型的 R 型指令从寄存器 Rs 和 Rt 读取源操作数，在 ALU 中完成指定运算，并将结果写入目的寄存

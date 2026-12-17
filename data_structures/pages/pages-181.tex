@@ -1,0 +1,44 @@
+% Source page: pages-181; continues Huffman tree definition and construction.
+\begin{booktext}
+若将各叶结点的权值视为其出现的频度或概率，则每个叶结点的路径长度以其权值为权重所计算出的加权平均值称为加权平均长度，记为
+\end{booktext}
+\begin{bookmap}
+\bookkai{加权平均长度} $=$ WPL/\bookkai{各叶结点的权值之和}
+\end{bookmap}
+\begin{booktext}
+在含有 $n$ 个带权叶结点的二叉树中，\textbf{WPL 最小的二叉树}称为\textbf{哈夫曼树}，也称\textbf{最优二叉树}。\bookfigref{fig:huffman-three-weighted-trees} 中的 3 棵二叉树均包含 4 个叶结点 $a,b,c,d$，权值分别为 $7,5,2,4$，对应的 WPL 分别为
+\end{booktext}
+\bookfigure{figures/huffman-three-weighted-trees}{具有不同带权路径长度的二叉树}{fig:huffman-three-weighted-trees}
+\begin{booktext}
+(a) $\mathrm{WPL}=7\times2+5\times2+2\times2+4\times2=36$。
+
+(b) $\mathrm{WPL}=4\times2+7\times3+5\times3+2\times1=46$。
+
+(c) $\mathrm{WPL}=7\times1+5\times2+2\times3+4\times3=35$。
+
+\noindent 其中，\booksubfigref{fig:huffman-three-weighted-trees}{3}树的 WPL 最小，可验证其恰好为对应权值集合的哈夫曼树。
+\end{booktext}
+\bookpoint{哈夫曼树的构造}\label{point:huffman-tree-construction}
+\begin{booktext}
+给定 $n$ 个权值分别为 $w_1,w_2,\ldots,w_n$ 的结点，\textbf{构造哈夫曼树的步骤如下}：
+\end{booktext}
+\begin{booksteps}
+\item 将这 $n$ 个结点分别视为 $n$ 棵仅含一个结点的二叉树，构成森林 $F$。
+\booktrack{分析哈夫曼树的路径上权值序列的合法性（2010）}
+\item \label{step:huffman-combine}构造一个新结点，从 $F$ 中\textbf{选取两棵根结点权值最小的树}作为其左右子树，并将新结点的权值设为左右子树根结点的权值之和。
+\item \label{step:huffman-replace}从 $F$ 中删除所选的两棵树，并将新生成的树加入 $F$。
+\item 重复步骤\bookxref{step:huffman-combine}{2）}和\bookxref{step:huffman-replace}{3）}，直至 $F$ 中仅剩一棵树为止，最终得到的树即为哈夫曼树。
+\end{booksteps}
+\booktrack{哈夫曼树的性质（2010、2019）}
+\begin{booktext}
+由上述构造过程可归纳出哈夫曼树的以下性质：
+\end{booktext}
+\begin{booksteps}
+\item 每个初始结点最终都成为叶结点，且\textbf{权值越小的结点，其到根的路径长度越大}。
+\item 构造过程中共\textbf{新建了 $\boldsymbol{n-1}$ 个结点}（双分支结点），因此哈夫曼树的\textbf{结点总数为 $\boldsymbol{2n-1}$}。
+\item 每次合并均选取两棵树，故哈夫曼树中\textbf{不存在度为 1 的结点}（为严格二叉树）。
+\end{booksteps}
+\begin{booktext}
+例如，权值集合 $\{7,5,2,4\}$ 的哈夫曼树构造过程如\bookfigref{fig:huffman-tree-construction} 所示。
+\end{booktext}
+\bookfigure{figures/huffman-tree-construction}{哈夫曼树的构造过程}{fig:huffman-tree-construction}

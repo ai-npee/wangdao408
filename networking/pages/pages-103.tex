@@ -1,0 +1,23 @@
+% Source page: pages-103
+\NetProofPage
+\bookquestion{在 802.11 协议中，MAC 帧首部中的地址字段的含义和作用取决于（\quad）。}
+\bookchoices[mode=two]{帧的类型和子类型}{帧的源和目的站点}{帧的去往 AP 和来自 AP 位}{帧的 BSSID 和 SSID 位}
+\bookquestion{在\bookxref{fig:ch3-lan-q31-addresses}{下图}所示的网络中，假定主机 A 给主机 B 发送数据，在 MAC 帧从接入点 AP2 转发到目的主机 B 的这段链路上，MAC 帧的地址 1、地址 2 和地址 3 分别是（\quad）。}
+\NetUnnumbered{figures/ch3_lan_q31_addresses}{fig:ch3-lan-q31-addresses}
+\bookchoices[mode=two]{BSSID2，BSSID1，\(\mathrm{MAC}_{\mathrm B}\)}{\(\mathrm{MAC}_{\mathrm B}\)，BSSID2，BSSID1}{BSSID2，\(\mathrm{MAC}_{\mathrm B}\)，\(\mathrm{MAC}_{\mathrm A}\)}{\(\mathrm{MAC}_{\mathrm B}\)，BSSID2，\(\mathrm{MAC}_2\)}
+\bookquestion{下列关于 802.1Q 帧的描述中，错误的是（\quad）。}
+\bookchoices[mode=vertical]{在原始的以太网帧中加入一个 4B 的标签字段，就构成 802.1Q 帧}{插入 VLAN 标签后，以太网的最大帧长也需要保持不变}{VLAN 标签中有标识符字段，称为 VID，标志该帧属于哪个 VLAN}{设置 VLAN 后，两台主机之间通信也不一定使用 802.1Q 帧}
+\bookquestion{下列关于虚拟局域网的叙述中，错误的是（\quad）。}
+\bookchoices[mode=vertical]{VLAN 使用的 802.1Q 帧的最大长度为 1522B}{属于不同 VLAN 的主机，若连在同一台交换机上，则可进行数据链路层的通信}{VLAN 是为局域网用户提供的一种服务，而不是一种新型的局域网}{同一个 VLAN 的主机可以处于不同的局域网中}
+\bookquestion{下列关于虚拟局域网（VLAN）的说法中，错误的是（\quad）。}
+\bookchoices[mode=vertical]{虚拟局域网建立在交换技术的基础上}{虚拟局域网通过硬件方式实现逻辑分组与管理}{虚拟网的划分与计算机的实际物理位置无关}{不同虚拟局域网的主机之间无法直接进行数据链路层的通信}
+\bookquestion{划分虚拟局域网（VLAN）有多种方式，（\quad）不是正确的划分方式。}
+\bookchoices[mode=two]{基于交换机接口划分}{基于网卡地址划分}{基于用户名划分}{基于网络层地址划分}
+\bookquestion{下列选项中，（\quad）不是虚拟局域网（VLAN）的优点。}
+\bookchoices[mode=two]{有效共享网络资源}{简化网络管理}{链路聚合}{提高网络安全性}
+\bookquestion{\bookbold{【2009 统考真题】}在一个采用 CSMA/CD 协议的网络中，传输介质是一根完整的电缆，传输速率为 1Gb/s，电缆中的信号传播速率是 200000km/s。若最小数据帧长减少 800 比特，则最远的两个站点之间的距离至少需要（\quad）。}
+\bookchoices[mode=four]{增加 160m}{增加 80m}{减少 160m}{减少 80m}
+\bookquestion{\bookbold{【2011 统考真题】}下列选项中，对正确接收到的数据帧进行确认的 MAC 协议是（\quad）。}
+\bookchoices[mode=four]{CSMA}{CDMA}{CSMA/CD}{CSMA/CA}
+\bookquestion{\bookbold{【2012 统考真题】}以太网的 MAC 协议提供的是（\quad）。}
+\bookchoices[mode=two]{无连接的不可靠服务}{无连接的可靠服务}{有连接的可靠服务}{有连接的不可靠服务}

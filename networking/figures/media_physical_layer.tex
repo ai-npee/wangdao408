@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,line join=round,every node/.style={font=\fontsize{7.6bp}{8.5bp}\selectfont,inner sep=1.2bp}]
+\node[draw=black!85,minimum width=35bp,minimum height=14bp] (left) at(20,0){物理层};
+\node[draw=black!85,minimum width=35bp,minimum height=14bp] (right) at(204,0){物理层};
+\draw[dashed,->,line width=.65bp] (left)--(right);
+\node at(112,15){比特流};
+\node at(112,5.5){100110101100};
+\draw[->,line width=.6bp](137,6.2)--(157,6.2);
+\draw[dashed,line width=.5bp](-6,-11.5)--(268,-11.5);
+\node at(246,-5.5){第一层};
+\node at(246,-18){0层};
+\draw[line width=.5bp](left.south)|-(46,-24) (right.south)|-(184,-24);
+\draw[fill=white,line width=.65bp](47,-33)--(177,-33)arc[start angle=-90,end angle=90,x radius=6,y radius=9]--(47,-15)arc[start angle=90,end angle=270,x radius=4,y radius=9]--cycle;
+\draw[line width=.6bp](47,-24)ellipse[x radius=4,y radius=9];
+\draw[line width=.55bp] plot[smooth,tension=.25] coordinates {
+(70,-25)(72,-22)(74,-27)(76,-19)(78,-29)(80,-20)(82,-30)(84,-20)(87,-29)(91,-18)(94,-30)(98,-20)(101,-28)(104,-21)(107,-29)(111,-19)(115,-26)(118,-19)(120,-29)(123,-23)(126,-25)(130,-21)(133,-25)(136,-22)(139,-24)(141,-21)(143,-29)(145,-20)(146,-27)(148,-19)(150,-29)(151,-23)};
+\node at(103,-40){传输介质};
+\draw[->,line width=.55bp](159,-45)--(140,-25);
+\node[anchor=west] at(161,-45){信号};
+\end{tikzpicture}%

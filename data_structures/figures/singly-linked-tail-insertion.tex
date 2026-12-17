@@ -1,0 +1,12 @@
+\begin{tikzpicture}[ds list diagram]
+\DSListNode{0}{0}{head}{dot}
+\DSListNode{63}{0}{$a_1$}{dot}
+\DSListNode{135}{0}{$a_j$}{}
+\DSListNode{208}{28}{$a_i$}{}
+\node at(-21,0){\texttt{L}};\draw[->](-17,0)--(0,0);
+\draw[->](36,0)--(63,0);\draw[->,dashed](99,0)--(127,0);
+\node at(134,21){\texttt{r}};\draw[->](136,19)--(148,7);
+\node at(208,48){\texttt{s}};\draw[->](210,47)--(221,35);
+\node at(150,37){每次将\texttt{s}所指的结点插在末端};
+\draw[->,dotted,line width=.91bp](169,7).. controls (172,27) and (177,32)..(208,28);
+\end{tikzpicture}%

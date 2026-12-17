@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line cap=round,line join=round,>=stealth,every node/.style={font=\fontsize{7.15bp}{8bp}\selectfont,inner sep=1bp}]
+\def\NetShadeStack{0}
+\input{figures/stack_shared.tex}
+\NetProtocolStack{0}{65}{H1}{0/物理层,1/链路层,2/网络层,3/传输层,4/应用层}
+\NetProtocolStack{71}{39}{R1}{0/物理层,1/链路层,2/网络层}
+\NetProtocolStack{142}{39}{R2}{0/物理层,1/链路层,2/网络层}
+\NetProtocolStack{213}{65}{H2}{0/物理层,1/链路层,2/网络层,3/传输层,4/应用层}
+\draw[black!80,line width=.55bp](14,0)--(14,-10)--(77,-10)--(77,0) (93,0)--(93,-10)--(148,-10)--(148,0) (164,0)--(164,-10)--(228,-10)--(228,0);
+\draw[->,line width=2.4bp,rounded corners=9bp] (27,62)--(27,-8)--(74,-8)--(74,37)--(99,37)--(99,-8)--(145,-8)--(145,37)--(170,37)--(170,-8)--(217,-8)--(217,62);
+\end{tikzpicture}%

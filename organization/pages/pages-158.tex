@@ -1,0 +1,36 @@
+位数限制了寻址范围，且地址固定，难以动态修改。
+
+例如，若形式地址字段占 24 位，则直接寻址范围为 $2^{24}=16\text{M}$。
+\end{booktext}
+\bookpoint{间接寻址}
+\booktrack{间接寻址 EA 的分析（2016）}
+\begin{booktext}
+间接寻址是相对于直接寻址而言的，指令中的形式地址 A 并不直接给出操作数的有效地址，而是指向一个主存单元，该单元中存放操作数的有效地址，即 $\mathrm{EA}=(\mathrm A)$，如\bookfigref{fig:indirect-addressing}所示。
+\end{booktext}
+\bookfigure{figures/indirect-addressing}{间接寻址示意图}{fig:indirect-addressing}
+\begin{booktext}
+优点是\bookbold{可扩大寻址范围}（有效地址 EA 的位数通常大于形式地址 A 的位数，由存储字长决定），并支持地址动态生成（如实现指针和转移表）；缺点是指令执行阶段需\bookbold{多次访存}（一次间址需 2 次访存）。由于访存开销较大，若需兼顾寻址范围与执行效率，通常采用寄存器间接寻址。
+\end{booktext}
+\bookpoint{寄存器寻址}
+\booktrack{寄存器编号位数与寄存器数量的关系（2022、2024）}
+\begin{booktext}
+与直接寻址类似，寄存器寻址将操作数存放在寄存器中，指令的地址字段给出的是操作数所在寄存器的编号，即 $\mathrm{EA}=R_i$，操作数位于由 $R_i$ 指定的寄存器内，如\bookfigref{fig:register-addressing}所示。例如，若 CPU 有 32 个通用寄存器，则寄存器编号需 5 位，形式地址字段仅需 5 位即可寻址全部寄存器。
+
+优点是执行阶段\bookbold{无须访存}，仅访问寄存器，\bookbold{执行速度快}；且因寄存器数量远少于内存单元，地址码位数较少，有助于缩短指令字长；缺点是寄存器成本高，CPU 中可用寄存器数量有限。
+\end{booktext}
+\bookpoint{寄存器间接寻址}
+\booktrack{寄存器间接寻址的取数操作（2010）}
+\begin{booktext}
+寄存器间接寻址结合了间接寻址和寄存器寻址的特点，指令中的 $R_i$ 所指寄存器中存放的不是一个操作数，而是操作数所在主存单元的地址，即 $\mathrm{EA}=(R_i)$，如\bookfigref{fig:register-indirect-addressing}所示。
+\end{booktext}
+\par\addvspace{3bp}\noindent
+\begin{minipage}[b]{.49\linewidth}\def\orgregisteraddressmode{1}\bookfigure{figures/register-addressing}{寄存器寻址示意图}{fig:register-addressing}\end{minipage}\hfill
+\begin{minipage}[b]{.49\linewidth}\def\orgregisteraddressmode{2}\bookfigure{figures/register-addressing}{寄存器间接寻址示意图}{fig:register-indirect-addressing}\end{minipage}
+\par\addvspace{4bp}
+\begin{booktext}
+相比间接寻址，寄存器间接寻址在执行阶段\bookbold{只需一次访存}，减少了访存开销；同时，由于该方式使用寄存器来存储有效地址，其寻址范围不受形式地址字段位数限制，从而扩大了寻址范围。相比寄存器寻址，这种方式在执行阶段需要从主存获取操作数，增加了访存需求。
+\end{booktext}
+\bookpoint{相对寻址}
+\booktrack{相对寻址的相关分析与计算（2009、2010、2013、2014、2019、2023）}
+\begin{booktext}
+相对寻址是指将程序计数器（PC）的内容与指令中的形式地址 A 相加，形成转移目标地址，

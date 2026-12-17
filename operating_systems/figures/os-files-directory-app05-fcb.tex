@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.65bp,t/.style={font=\fontsize{7.4bp}{8.5bp}\selectfont,inner sep=0bp}]
+\draw (0,0) rectangle(85,119.2);
+\foreach \y in {14.9,29.8,44.7,59.6,74.5,89.4,104.3}{\draw(0,\y)--(85,\y);}
+\node[t]at(42.5,7.45){该文件的有关描述信息};
+\foreach \y/\n in {22.35/1,37.25/2,52.15/3,81.95/11,96.85/12,111.75/13}{\node[t]at(42.5,\y){磁盘地址};\node[t]at(-7.5,\y){\n};}
+\node[t]at(42.5,67.05){\(\cdots\)}; \node[t]at(-7.5,66){\(\vdots\)};
+\end{tikzpicture}

@@ -1,0 +1,20 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,
+treen/.style={circle,draw,minimum size=13.8bp,inner sep=0pt,line width=.78bp}]
+\newcommand\dsRelationsTriangle[2]{%
+ \draw(#1,20)--({#1-9.5},46)--({#1+9.5},46)--cycle;
+ \node at(#1,38){$#2$};}
+\foreach \dsOffset/\dsNode/\dsLabel/\dsX/\dsLeaf in {0/a/a/-20/b,32/a/b/15/b,169/a/d/-20/b,201/b/e/15/a}{
+ \begin{scope}[shift={(\dsOffset,0)}]
+ \node[treen](root)at(0,7){$\dsNode$};
+ \ifnum\dsX<0\draw(root.south west)--(\dsX,20);\else\draw(root.south east)--(\dsX,20);\fi
+ \dsRelationsTriangle{\dsX}{\dsLeaf}
+ \node at({.55*\dsX},55){(\dsLabel)};
+ \end{scope}}
+\foreach \dsOffset/\dsLabel/\dsL/\dsR in {100/c/a/b,269/f/b/a}{
+ \begin{scope}[shift={(\dsOffset,0)}]
+ \node[treen](root)at(0,7){$x$};
+ \draw(root.south west)--(-16,20)(root.south east)--(16,20);
+ \dsRelationsTriangle{-16}{\dsL}\dsRelationsTriangle{16}{\dsR}
+ \node at(0,55){(\dsLabel)};
+ \end{scope}}
+\end{tikzpicture}%

@@ -1,0 +1,9 @@
+PriorityQueueElement dequeue(PriorityQueue *pq){
+    if(pq->size==0){
+        队列为空时直接退出；
+    }
+    获取堆顶元素（优先级最高的元素）；
+    将堆的最后一个元素放到堆顶；
+    向下调整堆；
+    返回出队元素；
+}

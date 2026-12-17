@@ -1,0 +1,12 @@
+% Source page: pages-252; equivalent binary tree and directed acyclic graph.
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,
+ every node/.style={draw,circle,minimum size=14bp,inner sep=0bp,line width=.65bp,font=\wdsize{7.6}{9.1}}]
+\foreach \id/\x/\y/\exp in {r/40/79/*,a/13/50/+,c/0/24/x,d/26/24/y,e/58/24/+,f/83/24/x,g/44/-2/x,h/69/-2/y}{
+ \ifx\id b\else\node(\id)at(\x,\y){$\exp$};\fi}
+\node(b)at(69,51){$/$};
+\foreach \a/\b in {r/a,r/b,a/c,a/d,b/e,b/f,e/g,e/h}{\draw[->](\a)--(\b);}
+\draw[line width=.55bp] (102,44)--(111,44)--(111,49)--(118,42)--(111,35)--(111,40)--(102,40)--cycle;
+\foreach \id/\x/\y/\val in {p/173/79/*,q/146/50/+,s/132/23/x,t/159/23/y}{\node(\id)at(\x,\y){$\val$};}
+\node(z)at(202,52){$/$};
+\foreach \a/\b in {p/q,p/z,q/s,q/t,z/q,z/s}{\draw[->](\a)--(\b);}
+\end{tikzpicture}

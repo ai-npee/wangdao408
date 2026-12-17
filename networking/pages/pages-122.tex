@@ -1,0 +1,19 @@
+% Source page: pages-122
+机和 2 台服务器产生的总吞吐量最大为（\quad）。若把所有以太网交换机都换成 100Mb/s 集线器，则这 9 台主机和 2 台服务器产生的总吞吐量最大为（\quad）。\par\nobreak
+\NetUnnumbered{figures/q13_campus_ethernet}{fig:ch3-switch-q13-campus-ethernet}
+\bookchoices[mode=two]{1100Mb/s, 500Mb/s, 100Mb/s}{500Mb/s, 500Mb/s, 100Mb/s}{1100Mb/s, 1100Mb/s, 500Mb/s}{500Mb/s, 1100Mb/s, 500Mb/s}
+\bookquestion{假设以太网 A 中 80\% 的通信量在本局域网内进行，其余 20\% 在本局域网与因特网之间进行，而以太网 B 正好相反。在这两个局域网中，一个使用集线器，另一个使用交换机，则交换机应放置的局域网是（\quad）。}
+\bookchoices[mode=four]{以太网 A}{以太网 B}{任意以太网}{都不合适}
+\bookquestion{在使用以太网交换机的局域网中，以下（\quad）是正确的。}
+\bookchoices[mode=two]{局域网中只包含一个冲突域}{交换机的多个接口可以并行传输}{交换机可以隔离广播域}{交换机根据 LLC 目的地址转发}
+\bookquestion{以太网交换机的自学习功能是指（\quad）。}
+\bookchoices[mode=vertical]{记录帧的源 MAC 地址与该帧进入交换机的接口号}{记录帧的目的 MAC 地址与该帧进入交换机的接口号}{记录分组的源 IP 地址与该分组进入交换机的接口号}{记录分组的目的 IP 地址与该分组进入交换机的接口号}
+\bookquestion{当以太网交换机某接口收到帧时，若在交换表中未找到目的 MAC 地址，则（\quad）。}
+\bookchoices[mode=two]{将帧发送到特定接口进行 ARP 查询}{丢弃该帧}{将帧发送到除本接口外的所有接口}{将帧发送给 DHCP 服务器}
+\bookquestion{某以太网\bookxref{fig:ch3-switch-q18-two-switches}{如下图所示}，假设交换机 1 和交换机 2 的交换表初始为空，各主机之间依次进行以下通信：A→B、H→A、E→X、X→E，则关于上述通信过程叙述错误的是（\quad）。}
+\NetUnnumbered{figures/q18_two_switches}{fig:ch3-switch-q18-two-switches}
+\bookchoices[mode=vertical]{当 A→B 时，除 A 外的全部主机都能收到 A 发送的帧}{当 H→A 时，仅 A 能收到 H 发送的帧}{当 E→X 时，仅 X 能收到 E 发送的帧}{当 X→E 时，交换机 2 收不到 X 发送的帧}
+\bookquestion{\bookbold{【2009 统考真题】}以太网交换机进行转发决策时使用的 PDU 地址是（\quad）。}
+\bookchoices[mode=two]{目的物理地址}{目的 IP 地址}{源物理地址}{源 IP 地址}
+\NetOpenQuestion \bookbold{【2013 统考真题】}对于 100Mb/s 的以太网交换机，当输出端口无排队、以直通交换方式%
+\NetSwitchTimeTail

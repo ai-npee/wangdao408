@@ -1,0 +1,28 @@
+% Source page: pages-274
+\NetProofPage
+\bookquestion{下列说法错误的是（\quad）。}
+\bookchoices[mode=vertical]{Internet 上提供客户访问的主机一定要有域名}{同一域名在不同时间可能解析出不同的 IP 地址}{多个域名可以指向同一台主机的 IP 地址}{IP 子网中的主机可以由不同的域名服务器来维护其映射}
+\bookquestion{DNS 是基于（\quad）模型的分布式系统。}
+\bookchoices[mode=four]{C/S}{B/S}{P2P}{以上均不正确}
+\bookquestion{域名系统（DNS）的组成不包括（\quad）。}
+\setcounter{wdoption}{0}
+\wdrow{\wdoptionbox{87bp}{域名空间}\wdoptionbox{237bp}{分布式数据库}}
+\wdrow{\wdoptionbox{87bp}{域名服务器}\wdoptionbox{237bp}{从内部 IP 地址到外部 IP 地址的翻译程序}}
+\bookquestion{互联网中域名解析依赖于由域名服务器组成的逻辑树。在域名解析过程中，主机上请求域名解析的软件不需要知道（\quad）信息。}
+\wdrow{I.\enspace 本地域名服务器的 IP}
+\wdrow{II.\enspace 本地域名服务器父节点的 IP}
+\wdrow{III.\enspace 域名服务器树根节点的 IP}
+\bookchoices[mode=four]{I 和 II}{I 和 III}{II 和 III}{I、II 和 III}
+\bookquestion{在 DNS 的递归查询中，由（\quad）给客户端返回地址。}
+\bookchoices[mode=two]{最开始连接的服务器}{最后连接的服务器}{目的地址所在服务器}{不确定}
+\bookquestion{当本地域名服务器向根域名服务器查询一个域名时，根域名服务器返回一个负责该域名的顶级域名服务器的 IP 地址，让本地域名服务器再向该域名服务器查询，这种查询方式称为（\quad）。}
+\bookchoices[mode=four]{递归查询}{迭代查询}{重定向查询}{广播查询}
+\bookquestion{一台主机要解析 www.cskaoyan.com 的 IP 地址，若这台主机配置的域名服务器为\hfil\break 202.120.66.68，互联网顶级域名服务器为 11.2.8.6，而存储 www.cskaoyan.com 的 IP 地址对应关系的域名服务器为 202.113.16.10，则这台主机解析该域名通常首先查询（\quad）。}
+\bookchoices[mode=vertical]{202.120.66.68 域名服务器}{11.2.8.6 域名服务器}{202.113.16.10 域名服务器}{可以从这 3 个域名服务器中任选一个}
+\bookquestion{（\quad）可以将其管辖的主机名转换为主机的 IP 地址。}
+\bookchoices[mode=two]{本地域名服务器}{根域名服务器}{权限域名服务器}{代理域名服务器}
+\bookquestion{若本地域名服务器无缓存，用户主机采用递归查询向本地域名服务器查询另一网络某主机域名对应的 IP 地址，而本地域名服务器采用迭代查询向其他域名服务器进行查询，则用户主机和本地域名服务器发送的域名请求条数分别为（\quad）。}
+\bookchoices[mode=four]{1 条, 1 条}{1 条, 多条}{多条, 1 条}{多条, 多条}
+\bookquestion{【2010 统考真题】若本地域名服务器无缓存，则在采用递归方法解析另一网络某主机域名时，用户主机和本地域名服务器发送的域名请求条数分别为（\quad）。}
+\bookchoices[mode=four]{1 条, 1 条}{1 条, 多条}{多条, 1 条}{多条, 多条}
+\bookquestion{【2016 统考真题】假设所有域名服务器均采用迭代查询方式进行域名解析。当主机访问}

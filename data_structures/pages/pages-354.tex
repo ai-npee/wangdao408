@@ -1,0 +1,30 @@
+% Source page: pages-354; max-heap insertion, Top-K, and choices 01–06.
+\bookfigure{figures/max-heap-insert-63}{大根堆的插入操作示例}{fig:max-heap-insert-63}
+\booktrack{堆在海量数据中选出最小 $k$ 个数的应用及效率分析（2022）}
+\begin{booktext}
+堆排序适用于大规模数据的排序场景，还常用于\DSUnderwave{解决 Top-K 问题}。例如，在 1 亿个数中选出最大的 100 个数。首先使用一个大小为 100 的数组，读入前 100 个数，构建小顶堆，而后依次读入后续数字，若小于堆顶则舍弃，否则用该数替换堆顶并向下调整，待数据读取完毕，堆中 100 个数为所求。此方法的时间复杂度为 $O(n\log_2 k)$，空间复杂度为 $O(k)$，效率远高于全排序。
+
+堆排序算法的性能分析如下。
+
+\textbf{空间效率：}仅使用了常数个辅助单元，空间复杂度为 $O(1)$。
+
+\textbf{时间效率：}建堆的时间复杂度为 $O(n)$，随后需进行 $n-1$ 次堆顶输出与调整操作，每次调整的时间复杂度为 $O(\log_2 n)$。因此，堆排序在最好、最坏和平均情况下的时间复杂度均为 $O(n\log_2 n)$。
+
+\textbf{稳定性：}在堆调整过程中，相等关键字的元素可能因交换而改变其原始相对位置，因此堆排序是不稳定的排序算法。例如，表 $L=\{1,\mathbf{2},2\}$，建堆时可能将 $\mathbf{2}$ 交换到堆顶，此时 $L=\{\mathbf{2},1,2\}$，最终排序序列为 $L=\{1,2,\mathbf{2}\}$，显然，$2$ 与 $\mathbf{2}$ 的相对次序已发生变化。
+
+\textbf{适用性：}堆排序依赖完全二叉树的随机访问特性，因此仅适用于顺序存储的线性表。
+\end{booktext}
+\booksubsection{本节试题精选}\label{subsec:selection-sort-questions}
+\bookgroup{单项选择题}
+\DSLongQuestion{在以下排序算法中，每趟从待排序记录中选出关键字最小的记录，并将其与当前待排序部分的首记录交换，从而使有序区从前向后逐步扩大的是（\quad）。}
+\DSGraphChoices[four]{简单选择排序}{冒泡排序}{堆排序}{直接插入排序}
+\DSLongQuestion{简单选择排序算法的比较次数和移动次数分别为（\quad）。}
+\bookchoices[mode=two]{$O(n),\ O(\log_2 n)$}{$O(\log_2 n),\ O(n^2)$}{$O(n^2),\ O(n)$}{$O(n\log_2 n),\ O(n)$}
+\DSLongQuestion{若只想得到 100000 个元素组成的序列中第 10 个最小元素之前的部分排序的序列，用（\quad）方法最快。}
+\DSGraphChoices[four]{冒泡排序}{快速排序}{归并排序}{堆排序}
+\DSLongQuestion{下列（\quad）是一个堆。}
+\bookchoices[mode=two]{19, 75, 34, 26, 97, 56}{97, 26, 34, 75, 19, 56}{19, 56, 26, 97, 34, 75}{19, 34, 26, 97, 56, 75}
+\DSLongQuestion{在含有 $n$ 个元素的小根堆中（下标从 1 开始），关键字最大的元素可能存储在（\quad）位置。}
+\bookchoices[mode=four]{$n/2$}{$n/2+2$}{1}{$n/2-1$}
+\DSLongQuestion{向具有 $n$ 个结点的堆中插入一个新元素的时间复杂度为（\quad），删除一个元素的时间复杂度为（\quad）。}
+\bookchoices[mode=four]{$O(1)$}{$O(n)$}{$O(\log_2 n)$}{$O(n\log_2 n)$}

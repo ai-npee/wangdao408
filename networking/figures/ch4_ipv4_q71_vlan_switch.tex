@@ -1,0 +1,36 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.56bp,font=\wdsize{7.65}{9},line join=round]
+\input{figures/ch4_exercise_devices}
+\draw[fill=black!14](-83,53)rectangle(115.5,93);
+\draw[dashed](-80.6,51)rectangle(-1.7,95)
+ (1.8,51)rectangle(46.2,95) (49.5,51)rectangle(112.8,95);
+\foreach \k in {1,...,12}{
+ \pgfmathsetmacro\xx{-72.8+16.11*(\k-1)}
+ \pgfmathtruncatemacro\topn{12+\k}
+ \foreach \yy/\val in {67/\k,77.6/\topn}{
+  \def\portfill{white}\ifnum\val=13 \def\portfill{black!28}\fi\ifnum\val=1 \def\portfill{black!28}\fi\ifnum\val=2 \def\portfill{black!28}\fi\ifnum\val=5 \def\portfill{black!28}\fi\ifnum\val=8 \def\portfill{black!28}\fi\ifnum\val=9 \def\portfill{black!28}\fi\ifnum\val=12 \def\portfill{black!28}\fi
+  \draw[fill=\portfill](\xx-4.75,\yy+3.5)--(\xx+4.75,\yy+3.5)--(\xx+4.75,\yy-.6)--(\xx+1.45,\yy-.6)--(\xx+1.45,\yy-3.1)--(\xx-1.45,\yy-3.1)--(\xx-1.45,\yy-.6)--(\xx-4.75,\yy-.6)--cycle;
+ }
+ \node[inner sep=0bp]at(\xx,59.4){\k};
+ \node[inner sep=0bp]at(\xx,86.1){\topn};
+}
+\draw(-27,95)--(-38,105) (30,95)--(14,105) (80,95)--(64,105) (114.5,76)--(132,89);
+\node[inner sep=0bp,anchor=south]at(-39,106.2){VLAN1};
+\node[inner sep=0bp,anchor=south]at(13,106.2){VLAN2};
+\node[inner sep=0bp,anchor=south]at(61,106.2){VLAN3};
+\node[inner sep=0bp,anchor=west]at(124,94){交换机};
+\draw(-72.8,77.6)--(-104.3,104) (-72.8,66.4)--(-103.7,68.3) (-56.69,66.5)--(-105,26.8) (-8.36,66.5)--(-47.4,31.8)
+ (39.97,66.5)--(8.3,29.8) (56.08,66.5)--(72.1,31) (104.4,66.5)--(133,29.8);
+\foreach \xx/\yy in {-107/102,-107/63,-107/24,13.3/26,74.4/26,134.5/24}{
+ \pic[scale=.78]at(\xx,\yy){reviewtower};
+}
+\begin{scope}[shift={(-48,31)}]
+\draw[fill=black!29](-5,-5)--(3,-7.3)--(10,-2.9)--(2,.3)--cycle;
+\draw[fill=black!9](-5,-5)--(3,-7.3)--(7.8,2.1)--(-1.7,4.5)--cycle;
+\fill[white](-3.8,-4.4)--(2.5,-6.1)--(6.3,1.2)--(-1,3.05)--cycle;
+\draw[fill=black!37](-5,-5)--(3,-7.3)--(-2,-11.5)--(-10.5,-9.2)--cycle;
+\end{scope}
+\node[align=center,anchor=east,inner sep=0bp]at(-101,91.8){H1\\192.168.3.91\\00-3E-C2-39-12-B5};
+\node[align=center,anchor=east,inner sep=0bp]at(-101,55.1){H2\\192.168.3.81\\00-18-A2-3B-36-21};
+\foreach \xx/\h/\ip/\mac in {-124/H3/125/00-E5-78-4A-09-B2,-57/H4/12/00-35-6A-B1-4C-92,8.5/H5/251/00-1A-39-5B-E4-45,74.7/H6/129/00-08-6E-05-A7-82,140/H7/190/00-51-48-C9-63-A3}{
+ \node[align=center,anchor=north,inner sep=0bp]at(\xx,17){\h\\192.168.3.\ip\\\mac};}
+\end{tikzpicture}

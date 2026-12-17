@@ -1,0 +1,43 @@
+% Source page: pages-140
+\NetProofPage
+\bookfigure{figures/classful_ipv4}{分类的 IP 地址}{fig:classful-ipv4}
+\booktrack{0.0.0.0 地址的作用（2017）}
+\begin{booktext}
+A 类、B 类和 C 类地址均为\bookbold{单播地址}（用于一对一通信），可分配给主机或路由器的接口。但以下\bookbold{特殊 IP 地址不能用作普通主机的地址}：
+\end{booktext}
+\begin{itemize}[nosep,leftmargin=36bp,labelwidth=15.4bp,labelsep=0pt,align=left,label=\NetBullet]
+\item 主机号全为 0：表示本网络本身（\bookbold{网络地址}），例如 202.98.174.0。
+\item 主机号全为 1：表示本网络的\bookbold{广播地址}，也称直接广播地址，例如 202.98.174.255。
+\item \(127.\times.\times.\times\)：保留用于\bookbold{本地环回测试}（Loopback Test），仅用于本机进程间的通信，目的地址为环回地址的 IP 数据报不会被发送到任何物理网络。
+\item 32 位全为 0，即 0.0.0.0：表示\bookbold{本网络上的本主机}（常用于 DHCP，见\bookxref{subsec:dhcp}{4.2.6 节}）。
+\item 32 位全为 1，即 255.255.255.255：表示\bookbold{受限广播地址}，仅在本网络内广播。
+\end{itemize}
+\begin{booktext}
+常用的三种类别 IP 地址的使用范围见\bookxref{tab:classful-ipv4-ranges}{表 4.2}。
+\end{booktext}
+\setcounter{footnote}{0}
+\NetTable{常用的三种类别 IP 地址的使用范围\footnotemark}{tab:classful-ipv4-ranges}{
+\setlength\tabcolsep{3.5bp}\setlength\aboverulesep{0pt}\setlength\belowrulesep{0pt}
+\begin{tabular}{c|c|c|c|c}
+\toprule
+\bookhei{网络类别}&\bookhei{最大可用网络数}&\bookhei{第一个可用的网络号}&\bookhei{最后一个可用的网络号}&\bookhei{每个网络中的最大主机数}\\
+\midrule
+A&\(2^7-2\)&1&126&\(2^{24}-2\)\\
+\midrule
+B&\(2^{14}\)&128.0&191.255&\(2^{16}-2\)\\
+\midrule
+C&\(2^{21}\)&192.0.0&223.255.255&\(2^8-2\)\\
+\bottomrule
+\end{tabular}}
+\footnotetext{B 类网络号 128.0 和 C 类网络号 192.0.0 早期标准规定不能指派，但现在都能指派[RFC6890]。}
+\begin{booktext}
+在\bookxref{tab:classful-ipv4-ranges}{表 4.2}中，A 类地址可用的网络数为 \(2^7-2\)，减 2 的原因如下：\NetCircled{1} 网络号为 0（\(0.\times.\times.\times\)），保留用于特殊用途；\NetCircled{2} 网络号为 127（\(127.\times.\times.\times\)），保留作为环回测试地址。每个网络中的最大主机数减 2 的原因是：\NetCircled{1} 主机号全为 0 的地址用作网络地址（标识本网络）；\NetCircled{2} 主机号全为 1 的地址用作直接广播地址（向本网络所有主机广播），这两个地址不能分配给主机使用。
+
+IP 地址具有以下\NetWavy{重要特点}：
+\end{booktext}
+\begin{booksteps}
+\item IP 地址由网络号和主机号两部分组成，是一种\bookbold{分等级的地址结构}。这种设计带来了两大优势：\NetCircled{1} IP 地址管理机构只分配网络号，主机号由获得该网络的单位自行分配，便于地址管理；\NetCircled{2} 路由器转发分组时仅依据目的地址的网络号，从而显著减小路由表规模。
+\item \bookbold{IP 地址标识的是网络接口，而非主机本身}。当一台主机同时连接到多个网络时，必须为每个接口配置一个 IP 地址，且各地址的网络号必须不同。因此，路由器至少拥有两个或更多的 IP 地址，每个接口对应一个不同网络号的 IP 地址。
+\item 通过集线器或交换机连接的多个网段在逻辑上仍然属于同一个网络（同一个广播域），因此，其中所有主机的 IP 地址必须具有相同的网络号，但主机号必须唯一。
+\item \bookbold{IP 地址是逻辑地址，与底层物理硬件}（如 MAC 地址）\bookbold{无关}。这使得网络层能够屏蔽链%
+\NetIpAddressTail

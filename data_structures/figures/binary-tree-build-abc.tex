@@ -1,0 +1,22 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,
+ treen/.style={circle,draw,minimum size=13.2bp,inner sep=0pt,line width=.78bp},
+ groupn/.style={treen,minimum size=22bp}]
+\node[treen](sA)at(31,8){$A$};
+\node[groupn](sBC)at(13,32){$BC$};
+\node[groupn,align=center](sDEF)at(49,32){$DEF$\\$GHI$};
+\draw(sBC)--(sA)--(sDEF);
+\node at(25,61){\booksubfig{}};
+\begin{scope}[shift={(79,0)}]
+\foreach \dsN/\dsX/\dsY in {A/31/8,B/6/16,C/23/27,D/56/16,E/39/27}
+ \node[treen](md\dsN)at(\dsX,\dsY){$\dsN$};
+\node[groupn,align=center](mdFG)at(69,39){$FG$\\$IH$};
+\foreach \dsP/\dsC in {A/B,A/D,B/C,D/E,D/FG}\draw(md\dsP)--(md\dsC);
+\node at(32,61){\booksubfig{}};
+\end{scope}
+\begin{scope}[shift={(182,0)}]
+\foreach \dsN/\dsX/\dsY in {A/31/4,B/6/12,C/23/23,D/56/12,E/39/23,F/73/23,G/57/36,I/89/36,H/73/49}
+ \node[treen](fn\dsN)at(\dsX,\dsY){$\dsN$};
+\foreach \dsP/\dsC in {A/B,A/D,B/C,D/E,D/F,F/G,F/I,G/H}\draw(fn\dsP)--(fn\dsC);
+\node at(43,61){\booksubfig{}};
+\end{scope}
+\end{tikzpicture}%

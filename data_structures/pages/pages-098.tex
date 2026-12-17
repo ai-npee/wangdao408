@@ -1,0 +1,57 @@
+% Source page: pages-098; first words continue answer 11 from p97.
+错误。通常使用栈来处理函数或过程调用，选项 C 错误。队列和栈都是操作受限的线性表，但只有队列允许在表的两端进行运算，而栈只允许在栈顶方向进行操作，选项 D 错误。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+在提取数据时必须保持原来数据的顺序，所以缓冲区的特性是先进先出。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+在中缀表达式转后缀表达式的过程中，扫描到操作数时直接输出，扫描到操作符时根据其优先级进行相应的出入栈操作。有几点需要注意：\bookcircled{1} 若遇到界限符“\texttt{(}”，则直接入栈；\bookcircled{2} 若遇到界限符“\texttt{)}”，则不入栈，且依次弹出栈顶运算符，直到遇到“\texttt{(}”为止，并删除“\texttt{(}”；\bookcircled{3} 若当前运算符的优先级高于栈顶运算符或遇到栈顶为“\texttt{(}”，则直接入栈；\bookcircled{4} 若当前运算符的优先级低于或等于栈顶运算符，则依次弹出栈中的运算符并加入后缀表达式，直到遇到一个优先级低于它的运算符或遇到“\texttt{(}”或栈空为止，之后将当前运算符入栈。
+
+求栈中操作符的最大个数时，为简单起见，可省略对操作数的处理。
+\end{booktext}
+\bookgrid{\setlength{\tabcolsep}{5bp}\booktargettop{tab:infix-operators-answer}{\begin{tabular}{c|>{\ttfamily}r|>{\ttfamily}c|>{\ttfamily}c|l}
+\toprule
+步&\multicolumn{1}{c|}{待处理运算符}&\multicolumn{1}{c|}{栈}&\multicolumn{1}{c|}{扫描运算符}&\multicolumn{1}{c}{动\quad 作}\\\hline
+1&+b-a*((c+d)/e-f)+g&&+&\texttt{+}入栈\\\hline
+2&-a*((c+d)/e-f)+g&+&-&\texttt{-}优先级等于栈顶\texttt{+}，弹出\texttt{+}，\texttt{-}入栈\\\hline
+3&*((c+d)/e-f)+g&-&*&\texttt{*}优先级高于栈顶\texttt{-}，\texttt{*}入栈\\\hline
+4&((c+d)/e-f)+g&-*&(&\texttt{(}直接入栈\\\hline
+5&(c+d)/e-f)+g&-*(&(&\texttt{(}直接入栈\\\hline
+6&+d)/e-f)+g&-*(( &+&栈顶为\texttt{(}，\texttt{+}直接入栈\\\hline
+7&)/e-f)+g&-*((+&)&遇到\texttt{)}，弹出\texttt{+}，删除\texttt{(}\\\hline
+8&/e-f)+g&-*(&/&栈顶为\texttt{(}，\texttt{/}直接入栈\\\hline
+9&-f)+g&-*(/&-&\texttt{-}优先级低于栈顶\texttt{/}，弹出\texttt{/}，\texttt{-}入栈\\\hline
+10&)+g&-*(-&)&遇到\texttt{)}，弹出\texttt{-}，删除\texttt{(}\\\hline
+11&+g&-*&+&\texttt{+}优先级低于栈顶\texttt{*}，等于\texttt{-}，依次弹出\texttt{*}和\texttt{-}；\texttt{+}入栈\\\hline
+12&&+&&\\\bottomrule
+\end{tabular}}}
+\begin{booktext}
+由\bookxref{tab:infix-operators-answer}{上述过程}可知，栈中操作符的最大个数为 5。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+中缀表达式 \texttt{a/b+(c*d-e*f)/g} 转换为后缀表达式的过程\bookxref{tab:infix-to-postfix-answer}{如下}：
+\end{booktext}
+\bookgrid{\setlength{\tabcolsep}{5bp}\booktargettop{tab:infix-to-postfix-answer}{\begin{tabular}{c|>{\ttfamily}r|>{\ttfamily}c|>{\ttfamily}l|>{\ttfamily}c|l}
+\toprule
+步&\multicolumn{1}{c|}{待处理序列}&\multicolumn{1}{c|}{栈}&\multicolumn{1}{c|}{后缀表达式}&\multicolumn{1}{c|}{扫描项}&\multicolumn{1}{c}{动\quad 作}\\\hline
+1&a/b+(c*d-e*f)/g&&&a&\texttt{a} 加入后缀表达式\\\hline
+2&/b+(c*d-e*f)/g&&a&/&\texttt{/}入栈\\\hline
+3&b+(c*d-e*f)/g&/&a&b&\texttt{b} 加入后缀表达式\\\hline
+4&+(c*d-e*f)/g&/&ab&+&\texttt{+}优先级低于栈顶的\texttt{/}，弹出\texttt{/}，\texttt{+}入栈\\\hline
+5&(c*d-e*f)/g&+&ab/&(&\texttt{(}入栈\\\hline
+6&c*d-e*f)/g&+(&ab/&c&\texttt{c} 加入后缀表达式\\\hline
+7&*d-e*f)/g&+(&ab/c&*&栈顶为\texttt{(}，\texttt{*}入栈\\\hline
+8&d-e*f)/g&+(*&ab/c&d&\texttt{d} 加入后缀表达式\\\hline
+9&-e*f)/g&+(*&ab/cd&-&\texttt{-}优先级低于栈顶的\texttt{*}，弹出\texttt{*}，\texttt{-}入栈\\\hline
+10&e*f)/g&+(-&ab/cd*&e&\texttt{e} 加入后缀表达式\\\hline
+11&*f)/g&+(-&ab/cd*e&*&\texttt{*}优先级高于栈顶的\texttt{-}，\texttt{*}入栈\\\hline
+12&f)/g&+(-*&ab/cd*e&f&\texttt{f} 加入后缀表达式\\\hline
+13&)/g&+(-*&ab/cd*ef&)&遇到\texttt{)}，依次弹出\texttt{*}、\texttt{-}加入表达式，删除\texttt{(}\\\hline
+14&/g&+&ab/cd*ef*-&/&\texttt{/}优先级高于栈顶的\texttt{+}，\texttt{/}入栈\\\hline
+15&g&+/&ab/cd*ef*-&g&\texttt{g} 加入后缀表达式\\\hline
+16&&+/&ab/cd*ef*-g&&扫描完毕，运算符依次弹出加入表达式\\\hline
+17&&&ab/cd*ef*-g/+&&完成\\\bottomrule
+\end{tabular}}}

@@ -1,0 +1,27 @@
+% Source page: pages-079
+\oschoicehalfnext{进程特点和进程调度策略}{进程完成什么功能}
+\bookquestion{在某单处理器系统中，若此刻有多个就绪态进程，则下列叙述中错误的是（\quad）。}\label{ex:os-scheduling-incorrect-uniprocessor}
+\bookchoices[mode=vertical]{进程调度的目标是让进程轮流使用处理器}{当一个进程运行结束后，会调度下一个就绪进程运行}{上下文切换是进程调度的实现手段}{处于临界区的进程在退出临界区前，无法被调度}
+\bookquestion{下列内容中，不属于进程上下文的是（\quad）。}\label{ex:os-not-process-context}
+\bookchoices[mode=four]{进程现场信息}{进程控制信息}{中断向量}{用户堆栈}
+\bookquestion{下列关于进程上下文切换的叙述中，错误的是（\quad）。}\label{ex:os-context-switch-incorrect}
+\bookchoices[mode=vertical]{进程上下文指进程的代码、数据以及支持进程执行的所有运行环境}{进程上下文切换机制实现了不同进程在一个处理器中交替运行的功能}{进程上下文切换过程中必须保存换下进程在切换处的程序计数器的值}{进程上下文切换过程中必须将换下进程的代码和数据从主存保存到磁盘}
+\bookquestion{在支持页式存储管理和多线程技术的系统中，当一个进程中的线程 \(\mathrm{T}_1\) 切换到同一个进程中的线程 \(\mathrm{T}_2\) 执行时，操作系统需要执行的操作是（\quad）。}\label{ex:os-thread-switch-register-updates}
+\osromangridtwo{更新程序计数器的值}{更新栈基址寄存器的值}{更新页基址寄存器的值}{更新进程打开文件表}
+\bookchoices[mode=four]{I、II、III、IV}{II、IV}{I、II}{I、III、IV}
+\bookquestion{（\quad）有利于 CPU 繁忙型的作业，而不利于 I/O 繁忙型的作业。}\label{ex:os-cpu-bound-advantage}
+\bookchoices[mode=two]{时间片轮转调度算法}{先来先服务调度算法}{短作业（进程）优先调度算法}{优先级调度算法}
+\bookquestion{下面有关选择进程调度算法的准则中，不正确的是（\quad）。}\label{ex:os-scheduling-incorrect-criterion}
+\bookchoices[mode=two]{尽快响应交互式用户的请求}{尽量提高处理器利用率}{尽可能提高系统吞吐量}{适当增长进程就绪队列的等待时间}
+\bookquestion{实时系统的进程调度，通常采用（\quad）调度算法。}\label{ex:os-realtime-scheduling-algorithm}
+\bookchoices[mode=two]{先来先服务}{时间片轮转}{抢占式的优先级高者优先}{高响应比优先}
+\bookquestion{支持多道程序设计的操作系统在运行过程中，不断地选择新进程运行来实现 CPU 的共享，但其中（\quad）不是引起操作系统选择新进程的直接原因。}\label{ex:os-new-process-scheduling-event-exception}
+\bookchoices[mode=two]{运行进程的时间片用完}{运行进程出错}{运行进程要等待某一事件发生}{有新进程被创建进入就绪态}
+\bookquestion{进程（线程）调度的时机有（\quad）。}\label{ex:os-thread-scheduling-opportunities}
+\osromanreset
+\osromanrow{\osromanwrapped{182bp}{运行的进程（线程）运行完毕}\osromanwrapped{197bp}{运行的进程（线程）所需资源未准备好}}
+\osromanrow{\osromanwrapped{182bp}{运行的进程（线程）的时间片用完}\osromanwrapped{197bp}{运行的进程（线程）自我阻塞}}
+\osromanrow{\osromanitem{运行的进程（线程）出现错误}}
+\bookchoices[mode=four]{II、III、IV 和 V}{I 和 III}{II、IV 和 V}{全部都是}
+\bookquestion{设有 4 个作业同时到达，每个作业的执行时间均为 2h，它们在一台处理器上按单道式运行，则平均周转时间为（\quad）。}\label{ex:os-four-jobs-mean-turnaround}
+\bookchoices[mode=four]{1h}{5h}{2.5h}{8h}

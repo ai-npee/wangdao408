@@ -1,0 +1,36 @@
+% Source p305 tail and printed p306.
+\begin{booktext}
+I/O 设备是指能够向计算机输入数据或接收其输出数据的外部设备。I/O 设备类型多样，可从不同角度进行分类。
+\end{booktext}
+\booksubpoint{按信息交换单位分类}
+\begin{booksteps}
+\item \bookkai{块设备}。以固定大小的数据块为单位进行信息交换，如磁盘等。其基本特征是传输速率较高、\bookbold{支持随机访问}（可寻址），允许对任意数据块进行读/写操作。
+\item \bookkai{字符设备}。以字符（或字节）为单位进行信息交换，如交互式终端、打印机等。其基本特征是传输速率较低、\bookbold{不可寻址}，通常采用中断方式实现异步通信。
+\end{booksteps}
+\booksubpoint{按传输速率分类}
+\begin{booksteps}
+\item \bookkai{低速设备}。传输速率仅为每秒几字节至数百字节，如键盘、鼠标等。
+\item \bookkai{中速设备}。传输速率为每秒数千字节至数十千字节，如激光打印机等。
+\item \bookkai{高速设备}。传输速率可达每秒数百千字节至数百兆字节（甚至更高），如磁盘等。
+\end{booksteps}
+\booksubpoint{按使用特性分类}
+\begin{booksteps}
+\item \bookkai{人机交互设备}。用于用户与计算机之间的信息交互，如键盘、显示器、打印机等。
+\item \bookkai{存储设备}。用于持久化存储数据，如磁盘、磁带、光盘等。
+\item \bookkai{网络通信设备}。用于计算机间通信，如网卡、调制解调器等。
+\end{booksteps}
+\booksubpoint{按共享属性分类}
+\begin{booksteps}
+\item \bookkai{独占设备}。任一时刻仅允许一个进程使用。一旦分配给某进程，即由该进程独占，直至使用完毕后释放。典型的独占设备多为低速设备，如打印机。
+\item \bookkai{共享设备}。允许多个进程在逻辑上并发访问。尽管物理访问仍需调度协调，系统可将其分配给多个进程分时交替使用。磁盘是典型的共享设备。
+\item \bookkai{虚拟设备}。通过 SPOOLing 技术，将独占设备改造为多个逻辑设备，使多个进程能并发使用。其实质是利用高速共享设备（如磁盘）作为缓冲区，\bookbold{实现独占设备的逻辑共享}。
+\end{booksteps}
+\bookpoint{I/O 接口}
+\begin{booktext}
+\bookkai{I/O 接口}（也称设备控制器）是 CPU 与设备之间的“桥梁”，用于实现计算机与设备之间的数据交换。它接收 CPU 发出的命令，控制设备工作，使 CPU 得以从烦琐的设备控制事务中解脱出来。设备控制器主要由如下三部分组成，如\bookfigref{fig:os-io-device-controller-parts}所示。
+\end{booktext}
+\bookfigure{figures/os-05-01}{设备控制器的组成}{fig:os-io-device-controller-parts}
+\begin{booksteps}
+\item \bookkai{设备控制器与 CPU 的接口}。用于实现 CPU 与设备控制器之间的通信。该接口包括三类信号线：数据线、地址线和控制线。数据线用于传输读/写数据、控制和状态信息；地址线用于指定 I/O 接口中的寄存器编号；控制线用于传送读/写等控制信号。
+\item \bookkai{设备控制器与设备的接口}。一个设备控制器可连接一个或多个设备，因此内部包含一个或多个设备接口。每个接口均可传输数据、控制和状态三类信号。
+\end{booksteps}

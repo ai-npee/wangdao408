@@ -1,0 +1,20 @@
+% Two representations of bit grouping, with original annotation and editable labels.
+\begin{tikzpicture}[x=1bp,y=-1bp,font=\wdsize{8}{9},>=Stealth]
+\foreach \y/\base/\mode [count=\n] in {0/8/3,0/16/4}{
+\ifnum\n=\orgbasemode
+\coordinate(t)at(0,0);
+\node at(10,0){高位补 0，凑足 \mode{} 位};
+\node at(104,0){分界点};
+\node at(167,0){低位补 0，凑足 \mode{} 位};
+\draw[->] (27,5)--(27,15); \draw[->](104,5)--(104,15); \draw[->](159,5)--(159,15);
+\ifnum\base=8
+\foreach \x/\b/\v in {27/001/1,50/111/7,73/000/0,94/010/2,122/011/3,146/010/2}{
+\node at(\x,24){\b};\draw (\x-5,29)--(\x+5,29);\node at(\x,34){\v};}
+\else
+\foreach \x/\b/\v in {27/0011/3,53/1100/C,81/0010/2,125/0110/6,151/1000/8}{
+\node at(\x,24){\b};\draw (\x-7,29)--(\x+7,29);\node at(\x,34){\v};}
+\fi
+\node at(104,24){.};
+\fi
+}
+\end{tikzpicture}%

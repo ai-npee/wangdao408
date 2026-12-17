@@ -1,0 +1,19 @@
+% Source page: pages-017
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={font=\fontsize{7.2bp}{8.7bp}\selectfont,inner sep=1bp,anchor=west}]
+ \tikzset{brace/.style={decorate,decoration={brace,amplitude=5bp},line width=.58bp}}
+ \node at (0,49){中断};
+ \node at (30,24){异常};
+ \node at (30,70){外中断（硬件）};
+ \node at (60,0){故障（Fault）};
+ \node at (60,24){自陷（Trap）};
+ \node at (60,46){终止（Abort）};
+ \node at (89,58){可屏蔽中断 INTR};
+ \node at (89,84){不可屏蔽中断 NMI};
+ \node at (112,13){软件中断};
+ \node at (162,63){硬件中断};
+ \draw[brace] (28,24)--(28,72);
+ \draw[brace] (58,0)--(58,47);
+ \draw[brace] (86,57)--(86,85);
+ \draw[brace] (107,26)--(107,-1);
+ \draw[brace] (157,86)--(157,39);
+\end{tikzpicture}%

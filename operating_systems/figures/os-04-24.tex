@@ -1,0 +1,36 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.64bp,>=Stealth,t/.style={font=\fontsize{7.6bp}{8.75bp}\selectfont,inner sep=0bp},graybox/.style={draw,fill=black!19,t,minimum width=49bp,minimum height=20.5bp,align=center}]
+\draw (136,44.4)ellipse(95.5bp and 44.4bp);
+\draw (277,67.5)ellipse(41.2bp and 18.3bp);
+\node[t]at(74,20){进程表}; \node[t]at(107,13.4){文件描述符}; \node[t]at(156,18.3){V 节点}; \node[t]at(203,30){函数指针};
+\node[t]at(136,80.5){虚拟文件系统（VFS）};
+\node[t]at(278,78.2){文件系统FS1};
+\node[t]at(284,41.5){从VFS调用FS1};
+\draw[->](259,43)--(243,49);
+\node[t]at(282,64.5){写功能};
+\draw[fill=black!18](254,60.4)rectangle(263,67.4);
+\draw[<-](263,64.5)--(270,64.5);
+\draw(58,31.5)--(58,50.2)--(77,50.2)--(77,31.5);
+\node[t]at(67.5,27){\(\vdots\)};
+\foreach \y in {33,35.5,38,40.5,43,45.5,48}{\draw(58,\y)--(77,\y);}
+\foreach \y/\n in {39/4,43.6/2,49.9/0}{\node[t]at(55,\y){\n};}
+\draw(97.4,19.6)rectangle(116.2,35);
+\draw(97.4,48.2)rectangle(116.2,63.5);
+\foreach \y in {22.2,24.8,27.4,30,32.6,50.8,53.4,56,58.6,61.2}{\draw(97.4,\y)--(116.2,\y);}
+\node[t]at(106.8,41.6){\(\vdots\)};
+\draw(146.5,24.2)rectangle(165.2,41.5);
+\draw(146.5,57.5)rectangle(165.2,74.8);
+\foreach \i in {1,...,11}{\draw(146.5,{24.2+1.43*\i})--(165.2,{24.2+1.43*\i}) (146.5,{57.5+1.43*\i})--(165.2,{57.5+1.43*\i});}
+\node[t]at(156,50.4){\(\vdots\)};
+\draw(193,37.6)rectangle(211.8,69.1);
+\foreach \y in {41.5,45.4,49.3,53.2,57.1,61,64.9}{\draw(193,\y)--(211.8,\y);}
+\foreach \y/\nm in {59.1/write,63/read,67/open}{\node[t,font=\fontsize{4.55bp}{5.1bp}\selectfont]at(202.4,\y){\nm};}
+\draw[->](69.5,42.5)--(97.4,48.2); \draw[->](112.6,60)--(146.5,24.2); \draw[->](156,30.6)--(193,37.6);
+\draw[->](211.8,59.8).. controls(231,52)and(245,49)..(256.2,60.3);
+\node[graybox](user)at(24.5,105.5){用户空间\\write()};
+\node[graybox](vfs)at(137,105.5){虚拟文件系统\\sys\_write()};
+\node[graybox](fs)at(270.2,105.5){文件系统\\写方法};
+\path[fill=black!19,draw](313,97.6) .. controls(313,92.7)and(346.5,92.7).. (346.5,97.6)--(346.5,112) .. controls(346.5,117.2)and(313,117.2)..(313,112)--cycle;
+\draw(329.75,97.6)ellipse(16.75bp and 3.4bp);
+\node[t]at(329.75,106.4){物理介质};
+\draw[->](user.east)--(vfs.west); \draw[->](vfs.east)--(fs.west); \draw[->](fs.east)--(313,105.5);
+\end{tikzpicture}

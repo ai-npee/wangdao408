@@ -1,0 +1,44 @@
+% Source page: pages-206; graph storage summary, basic operations, and questions 01–02.
+\DSTrackedTable{图的四种存储方式的总结}{tab:graph-storage-comparison}{%
+\setlength\tabcolsep{4.2bp}
+\begin{tabular}{>{\centering\arraybackslash}p{56bp}|>{\centering\arraybackslash}p{83bp}|>{\centering\arraybackslash}p{91bp}|>{\centering\arraybackslash}p{54bp}|>{\centering\arraybackslash}p{56bp}}
+\toprule
+&邻\enspace 接\enspace 矩\enspace 阵&邻\quad 接\quad 表&十\enspace 字\enspace 链\enspace 表&邻接多重表\\\midrule
+空间复杂度&$O(|V|^2)$&无向图：$O(|V|+2|E|)$\newline 有向图：$O(|V|+|E|)$&$O(|V|+|E|)$&$O(|V|+|E|)$\\\hline
+找相邻边&遍历对应行或列的时间复杂度为 $O(|V|)$&找有向图的入度必须遍历整个邻接表&很方便&很方便\\\hline
+删除边或顶点&删除边很方便，删除顶点需要大量移动数据&无向图中删除边或顶点都不方便&很方便&很方便\\\hline
+适用于&稠密图&稀疏图和其他&只能存有向图&只能存无向图\\\hline
+表示方式&唯一&不唯一&不唯一&不唯一\\\bottomrule
+\end{tabular}}
+\booksubsection{图的基本操作}\label{subsec:graph-basic-operations}
+\begin{booktext}
+图的基本操作独立于其存储结构，但不同存储方式下的具体实现算法性能会有所不同。在设计具体算法时，应根据需求选择合适的存储方式以提高效率。
+
+图的基本操作主要包括（仅抽象地考虑，所以忽略各变量的类型）：
+\end{booktext}
+\begin{bookbullets}
+\item \texttt{Adjacent(G,x,y)}：判断图 \texttt{G} 中是否存在边 \texttt{<x,y>} 或 \texttt{(x,y)}。
+\item \texttt{Neighbors(G,x)}：列出图 \texttt{G} 中与顶点 \texttt{x} 邻接的所有边。
+\item \texttt{InsertVertex(G,x)}：在图 \texttt{G} 中插入顶点 \texttt{x}。
+\item \texttt{DeleteVertex(G,x)}：从图 \texttt{G} 中删除顶点 \texttt{x} 及其相关的所有边。
+\item \texttt{AddEdge(G,x,y)}：若无向边 \texttt{(x,y)} 或有向边 \texttt{<x,y>} 不存在，则将其添加到图 \texttt{G} 中。
+\item \texttt{RemoveEdge(G,x,y)}：若无向边 \texttt{(x,y)} 或有向边 \texttt{<x,y>} 存在，则从图 \texttt{G} 中删除该边。
+\item \texttt{FirstNeighbor(G,x)}：查找图 \texttt{G} 中顶点 \texttt{x} 的第一个邻接点。若存在则返回顶点号；若 \texttt{x} 没有邻接点或图中不存在 \texttt{x}，则返回 \texttt{-1}。
+\item \texttt{NextNeighbor(G,x,y)}：假设顶点 \texttt{y} 是顶点 \texttt{x} 的一个邻接点，返回除 \texttt{y} 外顶点 \texttt{x} 的下一个邻接点的顶点号。若 \texttt{y} 是 \texttt{x} 的最后一个邻接点，则返回 \texttt{-1}。
+\item \texttt{Get\_edge\_value(G,x,y)}：获取图 \texttt{G} 中边 \texttt{(x,y)} 或 \texttt{<x,y>} 对应的权值。
+\item \texttt{Set\_edge\_value(G,x,y,v)}：设置图 \texttt{G} 中边 \texttt{(x,y)} 或 \texttt{<x,y>} 对应的权值为 \texttt{v}。
+\end{bookbullets}
+\begin{booktext}
+此外，还有图的遍历算法：按照某种顺序访问图中的每个顶点且仅访问一次。常见的图遍历算法包括\textbf{深度优先遍历}（DFS）和\textbf{广度优先遍历}（BFS），具体内容将在\bookxref{sec:graph-traversal}{下一节}详细讨论。
+\end{booktext}
+\Needspace{84bp}
+\booksubsection{本节试题精选}\label{subsec:graph-storage-questions}
+\bookgroup{单项选择题}
+\DSLongQuestion{下列关于图的存储结构的说法中，错误的是（\quad）。}
+\DSWrapChoices
+ {\bookkai{使用邻接矩阵存储一个图时，在不考虑压缩存储的情况下，所占用的存储空间大小只与图中的顶点数有关，与边数无关}}
+ {\bookkai{邻接表只用于有向图的存储，邻接矩阵适用于有向图和无向图}}
+ {\bookkai{若一个有向图的邻接矩阵的对角线以下的元素为 0，则该图的拓扑序列必定存在}}
+ {\bookkai{存储无向图的邻接矩阵是对称的，所以只需存储邻接矩阵的下（或上）三角部分}}
+\DSLongQuestion{若图的邻接矩阵中主对角线上的元素皆为 0，其余元素全为 1，则该图一定（\quad）。}
+\bookchoices[mode=four]{\bookkai{是无向图}}{\bookkai{是有向图}}{\bookkai{是完全图}}{\bookkai{不是带权图}}

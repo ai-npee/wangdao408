@@ -1,0 +1,39 @@
+% Source page: pages-190; completes multiple-choice answers in 5.5.4.
+\bookanswer{B}
+\begin{booktext}
+对于带权值的结点，构造出哈夫曼树的带权路径长度（WPL）最小，哈夫曼树的构造过程如\bookxref{fig:huffman-minimum-four-steps-answer}{下图}所示。求得其 $\mathrm{WPL}=(10+12)\times3+(30+16+21)\times2=200$。
+\end{booktext}
+\begin{bookmap}
+\booktargettop{fig:huffman-minimum-four-steps-answer}{\input{figures/huffman-minimum-four-steps-answer}}
+\end{bookmap}
+\bookanswer{D}
+\begin{booktext}
+可以画一个简单的特例来证明。\bookxref{fig:huffman-variable-depth-answer}{图 1} 是满足条件的二叉树 $T_1$，\bookxref{fig:huffman-fixed-depth-answer}{图 2} 是满足条件的二叉树 $T_2$，结点中有值表示这个结点是编码字符。$T_1$ 和 $T_2$ 的结点数不同，选项 A 错误。$T_1$ 的高度等于 $T_2$ 的高度，选项 B 错误。出现频次不同的字符在 $T_1$ 中也可能处于相同的层，选项 C 错误。对于定长编码集，所有字符一定都在 $T_2$ 中处于相同的层，而且都是叶结点。
+\end{booktext}
+\begin{bookmap}
+\DSAnswerPanel{117bp}{fig:huffman-variable-depth-answer}{%
+ \foreach \c/\x/\y/\v in {a/29/0/,b/10/24/,c/48/24/3,d/0/48/1,e/20/48/2}
+  \node[treen](n\c)at(\x,\y){\v};
+ \foreach \c/\p in {b/a,c/a,d/b,e/b}\draw(n\c)--(n\p);
+}\hspace{17bp}
+\DSAnswerPanel{117bp}{fig:huffman-fixed-depth-answer}{%
+ \foreach \c/\x/\y/\v in {a/29/0/,b/10/24/,c/48/24/,d/0/48/1,e/20/48/2,f/39/48/3}
+  \node[treen](n\c)at(\x,\y){\v};
+ \foreach \c/\p in {b/a,c/a,d/b,e/b,f/c}\draw(n\c)--(n\p);
+}
+\end{bookmap}
+\bookanswer{B}
+\begin{booktext}
+构建哈夫曼树的过程如\bookxref{fig:huffman-weighted-average-construction-answer}{下图}所示。
+\end{booktext}
+\begin{bookmap}
+\booktargettop{fig:huffman-weighted-average-construction-answer}{\input{figures/huffman-weighted-average-construction-answer}}
+\end{bookmap}
+\begin{booktext}
+对叶结点的哈夫曼编码，共有 4 个长度为 3 的叶结点、2 个长度为 2 的叶结点，编码的加权平均长度为 $[(3+4+5+6)\times3+(8+10)\times2]/(3+4+5+6+8+10)=2.5$。
+\end{booktext}
+\bookanswer{D}
+\begin{dssidetext}[311bp]
+哈夫曼编码的编码长度等于该字符在哈夫曼树中的路径深度（从根到该叶结点的边数）。\textbf{一个字符所在子树参与后续合并的轮数越多，其深度越大}。合并过程如下：\bookcircled{1} 合并 2 和 3\(\rightarrow\)新结点 5；\bookcircled{2} 合并 4 和 5\(\rightarrow\)新结点 9；\bookcircled{3} 合并 6 和 8\(\rightarrow\)新结点 14；\bookcircled{4} 合并 9 和 10\(\rightarrow\)新结点 19；\bookcircled{5} 合并 11 和 14\(\rightarrow\)新结点 25；\bookcircled{6} 合并 19 和 25\(\rightarrow\)根结点 44。最终构建的哈夫曼树如\bookxref{fig:huffman-seven-weights-2025-answer}{右图}所示。因此，编码长度不小于 3 的字符为 4、2、3、6、8，共 5 个。
+\end{dssidetext}%
+\DSSideUnnumbered{101bp}{fig:huffman-seven-weights-2025-answer}{\resizebox{101bp}{!}{\input{figures/huffman-seven-weights-2025-answer}}}

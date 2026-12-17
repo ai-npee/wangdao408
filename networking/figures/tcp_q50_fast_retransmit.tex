@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.54bp,font=\wdsize{7.3}{8.8},>=Stealth]
+\input{figures/ch4_exercise_devices}
+\pic[scale=.89]at(0,126){reviewpc};
+\draw[fill=white](156,121)--(156,142)--(164,146)--(174,142)--(174,125)--(164,117)--cycle;
+\draw[fill=black!12](156,142)--(164,138)--(174,142)--(164,146)--cycle;
+\draw(164,138)--(164,117) (157,139)--(162,137) (157,136.5)--(162,134.5);
+\draw[->](0,119)--(0,0) (164,118)--(164,0);
+\node at(0,146){客户};\node at(164,154){服务器};
+\draw[->](164,120)--node[pos=.65,sloped,above,inner sep=.5bp]{ack\_seq = 100}(0,94);
+\draw[->](9,93)--node[pos=.38,sloped,above,inner sep=.5bp]{seq = 100}(101,83);
+\node[anchor=west,inner sep=.35bp]at(105,84){丢失};
+\foreach \ya/\yb/\seq in {84/66/200,73/55/300,63/44/400}{
+\draw[->](0,\ya)--node[pos=.25,sloped,above,inner sep=.65bp]{seq = \seq}(164,\yb);}
+\foreach \ya/\yb in {66/42,55/32,44/21}{
+\draw[->](164,\ya)--node[pos=.79,sloped,above,inner sep=.7bp]{ack\_seq = 100}(0,\yb);}
+\foreach \n/\y in {0/94,1/42,2/32,3/21,4/11}{\fill(0,\y)circle(1.45bp);\node[anchor=east,inner sep=4bp]at(0,\y){\(t_\n\)};}
+\draw(0,11)--(7,14)--(16,14);
+\node[anchor=west,inner sep=.16bp]at(19,14){\(t_4\)时刻seq = 100段超时};
+\node[anchor=east]at(-1,0){时间};
+\end{tikzpicture}

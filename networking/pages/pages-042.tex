@@ -1,0 +1,29 @@
+% Source page: pages-042
+量 \(=(h+p)L/p\)，因此源点的发送时延 \(=(h+p)L/(pb)\)秒。
+
+每个中间节点的发送时延 \(=(h+p)/b\) 秒，源点和终点之间的线路数为 \(k\)，有 \(k-1\) 个中间节点，因此中间节点的发送时延 \(=(h+p)(k-1)/b\) 秒。
+
+中间节点的处理时延 \(=m(k-1)\)秒，传播时延 \(=kd\) 秒。因此，源节点开始发送数据直至终点收到全部数据所需的时间 \(=s+(h+p)L/(pb)+(h+p)(k-1)/b+m(k-1)+kd\) 秒。
+\end{booktext}
+\booksection{传输介质}\label{sec:transmission-media}
+\booksubsection{双绞线、同轴电缆、光纤与无线传输介质}\label{subsec:types-transmission-media}
+\begin{booktext}
+传输介质也称传输媒体，是数据传输系统中发送器和接收器之间的物理通路。传输介质可分为两类：\NetCircled{1} 导向传输介质，如铜线或光纤等，电磁波被约束沿固体介质传播；\NetCircled{2} 非导向传输介质，如自由空间（空气、真空或海水），电磁波在其中的传播称为无线传输。
+\end{booktext}
+\bookpoint{双绞线}
+\begin{booktext}
+双绞线是最常用的传输介质，在局域网和传统电话网中广泛使用。它由两根相互绝缘、按一定规则绞合在一起的铜导线组成。绞合结构可有效减少相邻导线间的电磁干扰。为进一步提升抗干扰能力，可在双绞线外加一层金属丝编织的屏蔽层，称为屏蔽双绞线（STP）；无屏蔽层的则称为非屏蔽双绞线（UTP）。双绞线的结构如\bookfigref{fig:twisted-pair-layers} 所示。
+
+双绞线价格低廉，既可用于模拟传输，也可用于数字传输，通信距离通常为几千米至数十千米。其带宽取决于铜线的粗细和传输的距离。距离太远时，对于模拟传输，要用放大器放大衰减的信号；对于数字传输，要用中继器来对失真的信号进行整形。
+\end{booktext}
+\bookfigure{figures/twisted_pair_layers}{双绞线的结构}{fig:twisted-pair-layers}
+\bookpoint{同轴电缆}
+\begin{booktext}
+同轴电缆由内导体、绝缘层、外导体屏蔽层和绝缘保护套层构成，如\bookfigref{fig:coaxial-layers} 所示。通常分为两类：\NetCircled{1} 50\(\Omega\) 同轴电缆，主要用于基带数字信号传输，曾广泛应用于早期局域网；\NetCircled{2} 75\(\Omega\) 同轴电缆，主要用于宽带信号传输，广泛应用于有线电视系统。得益于外导体的屏蔽作用，同轴电缆具有良好的抗干扰性能，适合较高速率的数据传输。
+
+随着交换技术和集线器的普及，局域网领域已基本采用双绞线作为主流传输介质。
+\end{booktext}
+\bookfigure{figures/coaxial_layers}{同轴电缆的结构}{fig:coaxial-layers}
+\bookpoint{光纤}
+\begin{booktext}
+\NetFitOriginalLine{光纤通信利用光导纤维（简称光纤）传输光脉冲来传递通信：有光脉冲表示 1，无光脉冲表}\vadjust{\penalty-10000}\hfil\break%

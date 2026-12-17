@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.35}{9.1},line width=.56bp,>=Stealth,
+ block/.style={draw,minimum width=73bp,minimum height=12bp,inner sep=0,fill=white}]
+\path[use as bounding box] (-64,0) rectangle (155,220);
+\draw[->] (0,218)--(0,207.4);
+\foreach \i/\y/\txt in {1/200/关中断,2/179/保存断点,3/158/中断服务程序寻址,4/137/保存现场和中断屏蔽字,5/116/开中断,6/90/执行中断服务程序,7/64/关中断,8/43/恢复现场和中断屏蔽字,9/22/开中断,10/1/中断返回}{
+ \ifnum\i=6 \node[block,minimum height=21bp] (b\i) at (0,\y){\txt};
+ \else \node[block] (b\i) at (0,\y){\txt};\fi
+}
+\foreach \i [evaluate=\i as \j using int(\i+1)] in {1,...,9}{\draw[->] (b\i.south)--(b\j.north);}
+\draw[decorate,decoration={brace,amplitude=5.7bp}] (42,152)--(42,206) node[right,midway,inner sep=9.4bp]{中断隐指令（硬件自动）完成};
+\draw[decorate,decoration={brace,amplitude=5.7bp}] (43,-5)--(43,143) node[right,midway,inner sep=9.4bp]{中断服务程序完成};
+\node[inner sep=0] at (-57,113){\shortstack{中\\断\\处\\理\\过\\程}};
+\draw[->] (-57,162)--(-57,211);
+\draw[->] (-57,74)--(-57,-5);
+\draw (-69,211)--(-28,211) (-65,-5)--(-48,-5);
+\end{tikzpicture}
+

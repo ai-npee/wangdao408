@@ -1,0 +1,41 @@
+% Figures 2.10 and 2.11, common artwork for unsigned and Booth multipliers.
+\begin{tikzpicture}[x=.39bp,y=-.39bp,line width=.6bp,
+ every node/.style={inner sep=0pt,outer sep=0pt,font=\wdsize{8}{9},align=center},
+ signal/.style={-{Stealth[length=5bp,width=2.55bp]}}]
+\draw(75,0) rectangle(225,36);\node at(150,18){被乘数寄存器$X$};
+\draw(41,82)--(96,82)--(111,96)--(126,82)--(181,82)--(145,133)--(76,133)--cycle;
+\node at(111,110){32位ALU};
+\draw[signal](150,36)--(150,82);
+\draw(63,185)rectangle(338,222);\draw[dashed](200,185)--(200,222);
+\node at(131,203){乘积寄存器$P$};
+\node at(267,203){乘数寄存器$Y$};
+\node at(200,170){64位};
+\draw[signal](278,175)--(337,175);
+\draw[signal](111,133)--(111,185);
+\draw[signal](111,222)--(111,240)--(-8,240)--(-8,41)--(63,41)--(63,82);
+\ifnum\orgmultiplymode=1
+ \draw(4,185)rectangle(39,222); \node at(22,203){$C$};
+ \draw[signal](65,117)--(22,117)--(22,185);
+ \draw[signal](39,203)--(63,203);
+ \def\orgalucontrol{加}\def\orgregisteredge{338}
+ \coordinate (input) at (325,222);
+\else
+ \draw(338,185)rectangle(358,222);
+ \draw(322,228)--(349,228)--(349,225);
+ \def\orgalucontrol{加/减}\def\orgregisteredge{358}
+ \coordinate(i)at(335,228);
+ \coordinate (input) at (i);
+\fi
+\foreach \x/\y in {63/57,150/57,111/151,111/233}{
+ \draw(\x-6,\y-6)--(\x+6,\y+6);\node[anchor=west]at(\x+8,\y){32};}
+\draw[rounded corners=10bp](444,174)rectangle(602,234);
+\node at(523,204){控制逻辑\\计数器$C_n$};
+\draw[signal,dashed](484,174)--(484,116)--(156,116);
+\node[anchor=south]at(206,109){\orgalucontrol};
+\draw[signal,dashed](444,196)--(\orgregisteredge,196);
+\draw[signal,dashed](444,209)--(\orgregisteredge,209);
+\node[anchor=south]at(395,188){右移};
+\node[anchor=north]at(395,214){写使能};
+\draw[signal](input)|-(484,270)--(484,234);
+\draw[signal](554,270)--(554,234);\node[anchor=west]at(562,266){时钟};
+\end{tikzpicture}%

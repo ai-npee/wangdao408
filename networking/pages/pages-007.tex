@@ -1,0 +1,30 @@
+% Source page: pages-007
+\NetProofPage
+\booksubsection{计算机网络的性能指标}
+\begin{booktext}
+性能指标从不同方面度量计算机网络的性能。常用的性能指标如下。
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{速率}（Speed）。连接到网络上的节点在数字信道上传送数据的速率，也称数据传输速率、数据率或比特率，单位为 bit/s（比特/秒）或 b/s（有时也写作 bps）。当数据率较高时，常用 kb/s（\(\mathrm{k}=10^3\)）、Mb/s（\(\mathrm{M}=10^6\)）或 Gb/s（\(\mathrm{G}=10^9\)）表示。
+\NetNote{在描述数据量时，K、M、G 常用 2 的幂次表示，如 \(\mathrm{1Kb}=2^{10}\mathrm{b}\)；在描述速率时，k、M、G 常用 10 的幂次表示，如 \(\mathrm{1kb/s}=10^3\mathrm{b/s}\)。通常，前者使用大写 K，后者使用小写 k，但其他前缀均为大写。}
+\item \bookkai{带宽}（Bandwidth）。在通信领域，带宽是指通信线路允许通过的信号频率范围，单位是赫兹（Hz）。但在计算机网络中，带宽表示网络通信线路所能传送数据的能力，指数字信道所能支持的\bookbold{最高数据传输速率}，单位为 b/s（比特/秒）。注意，节点间的实际可用带宽由双方网卡的性能、各段链路的带宽以及交换设备速率中的最小值决定。
+\booktrack{分组交换的吞吐量分析（2024）}
+\item \bookkai{吞吐量}（Throughput）。指单位时间内通过某个网络（或信道、接口）的\bookbold{实际数据量}。吞吐量常用于对实际网络进行测量，以评估\bookbold{真实可达到的数据传输能力}。
+\item \bookkai{时延}（Delay）。指数据（一个报文或分组）从网络（或链路）的一端传送到另一端所需的\bookbold{总时间}，它由四部分构成：发送时延、传播时延、处理时延和排队时延。
+\booktrack{网络时延的分析（2010、2013、2023、2025）}
+\begin{bookbullets}
+\item \bookkai{发送时延}（也称\bookkai{传输时延}）。节点将分组的所有比特推入链路所需的时间，即从发送分组的第一个比特开始，到最后一个比特发送完毕为止的时间。
+\[\text{发送时延}=\text{分组长度}/\text{发送速率}\]
+\item \bookkai{传播时延}。电磁波在信道（传输介质）中传播一定距离所需的时间，即一个比特从链路一端传播到另一端所需的时间。
+\[\text{传播时延}=\text{信道长度}/\text{电磁波在信道上的传播速率}\]
+\NetNote{区分传输时延和传播时延：前者取决于分组长度和发送速率，后者取决于链路距离和传输介质。}
+\item \bookkai{处理时延}。分组在交换节点为存储转发而进行必要处理所花费的时间。例如，解析分组的首部、进行差错检验或查找路由等。
+\item \bookkai{排队时延}。分组在路由器的输入队列或输出队列中等待处理或转发所花费的时间。
+\end{bookbullets}
+因此，数据在网络中经历的\bookbold{总时延}为上述四部分之和：
+\[\text{总时延}=\text{发送时延}+\text{传播时延}+\text{处理时延}+\text{排队时延}\]
+\end{booksteps}
+\begin{booktext}
+以\bookfigref{fig:two-link-network} 所示的分组交换网为例，该网络包含两段链路，其最大传输速率已在图中标注。假设主机 A 向主机 B 发送一个长度为 1000B 的分组，总时延在三种典型场景的分析如下。
+\end{booktext}
+\bookfigure{figures/two_link}{一个简单的分组交换网}{fig:two-link-network}

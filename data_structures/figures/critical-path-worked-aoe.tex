@@ -1,0 +1,28 @@
+% Source page: pages-236; weighted event graph and two editable time grids.
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,font=\wdsize{7.6}{9.4},every node/.style={inner sep=1bp}]
+\tikzset{dv/.style={circle,draw,minimum size=14bp,inner sep=0bp,line width=.65bp}}
+\node[dv](v1)at(0,0){$V_1$}; \node[dv](v2)at(38,37){$V_2$};
+\node[dv](v3)at(38,-37){$V_3$}; \node[dv](v4)at(63,0){$V_4$};
+\node[dv](v5)at(96,37){$V_5$}; \node[dv](v6)at(132,0){$V_6$};
+\draw[->](v1)--node[above left]{$a_1$=3}(v2);
+\draw[->](v1)--node[below left]{$a_2$=2}(v3);
+\draw[->](v2)--node[below left]{$a_3$=2}(v4);
+\draw[->](v2)--node[above]{$a_4$=3}(v5);
+\draw[->](v3)--node[above left]{$a_5$=4}(v4);
+\draw[->](v3)--node[below right]{$a_6$=3}(v6);
+\draw[->](v4)--node[above]{$a_7$=2}(v6);
+\draw[->](v5)--node[above right]{$a_8$=1}(v6);
+\node[anchor=west] at(148,33){\setlength\tabcolsep{4bp}\renewcommand\arraystretch{1.15}%
+ \begin{tabular}{|c|*{6}{c|}}\hline
+ \makebox[28bp]{} &$v_1$&$v_2$&$v_3$&$v_4$&$v_5$&$v_6$\\\hline
+ $v_e(i)$ &0&3&2&6&6&8\\\hline
+ $v_l(i)$ &0&4&2&6&7&8\\\hline
+ \end{tabular}};
+\node[anchor=west] at(148,-22){\booktargettop{tab:critical-path-worked-activity-times}{\setlength\tabcolsep{4bp}\renewcommand\arraystretch{1.15}%
+ \begin{tabular}{|c|*{8}{c|}}\hline
+ \makebox[28bp]{} &$a_1$&$a_2$&$a_3$&$a_4$&$a_5$&$a_6$&$a_7$&$a_8$\\\hline
+ $e(i)$ &0&0&3&3&2&2&6&6\\\hline
+ $l(i)$ &1&0&4&4&2&5&6&7\\\hline
+ $l(i)-e(i)$ &1&0&1&1&0&3&0&1\\\hline
+ \end{tabular}}};
+\end{tikzpicture}

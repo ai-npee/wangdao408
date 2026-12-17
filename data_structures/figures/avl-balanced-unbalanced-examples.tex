@@ -1,0 +1,12 @@
+% Source page: pages-282; balance factors, including the root factor 2 in the counterexample.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.8}{9.1},every node/.style={inner sep=1bp}]
+\tikzset{tn/.style={draw,circle,minimum size=14bp,line width=.65bp,inner sep=0bp}}
+\foreach \id/\x/\y/\val in {r/39/0/1,a/17/-22/-1,b/62/-22/1,c/0/-45/0,d/34/-45/1,e/51/-45/0,f/17/-67/0}{\node[tn](\id)at(\x,\y){$\val$};}
+\foreach \a/\b in {r/a,r/b,a/c,a/d,b/e,d/f}{\draw(\a)--(\b);}
+\node at(35,-81){\booksubfig{平衡二叉树}};
+\begin{scope}[shift={(130,0)}]
+ \foreach \id/\x/\y/\val in {r/39/0/2,a/17/-22/-1,b/62/-22/0,c/0/-45/0,d/34/-45/0,e/17/-67/0,f/52/-67/0}{\node[tn](\id)at(\x,\y){$\val$};}
+ \foreach \a/\b in {r/a,r/b,a/c,a/d,d/e,d/f}{\draw(\a)--(\b);}
+ \node at(35,-81){\booksubfig{不平衡的二叉树}};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,42 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,line join=round,every node/.style={font=\fontsize{7.35bp}{8.45bp}\selectfont,inner sep=1bp}]
+\newcommand\NetWanComputer{%
+ \filldraw[fill=black!23,line width=.39bp](-4,-.5)rectangle(4,6.8);
+ \filldraw[fill=white,line width=.36bp](-3.2,.35)rectangle(3.2,5.9);
+ \filldraw[fill=black!34,line width=.34bp](-4.3,-3.3)rectangle(4.3,-1.6);
+ \draw[line width=.36bp](0,-1.6)--(0,-.5);
+}
+\newcommand\NetWanRouter{%
+ \fill[black!72](0,-1.6)ellipse[x radius=9.5,y radius=3.2];
+ \fill[black!49](0,1.4)ellipse[x radius=9.5,y radius=3.3];
+ \draw[white,->,line width=.5bp](-4,-.5)--(5,3.3) (4,-.5)--(-5,3.3);
+}
+\draw[dash dot,rounded corners=28bp,line width=.58bp](0,0)rectangle(370,129);
+\node at(177,121){互联网};
+\draw[fill=black!16,draw=none](110,51)..controls(101,58)and(112,72)..(124,72)..controls(118,87)and(135,94)..(159,86)..controls(165,106)and(204,104)..(218,94)..controls(231,103)and(249,94)..(252,83)..controls(270,87)and(278,74)..(273,67)..controls(287,61)and(282,48)..(271,44)..controls(274,31)and(258,23)..(239,21)..controls(222,14)and(199,18)..(188,22)..controls(169,13)and(146,20)..(133,28)..controls(117,28)and(105,40)..cycle;
+\node at(192,30){广域网};
+\foreach \a/\b/\s/\t in {12/97/83/1,12/97/56/1,285/362/83/2,285/362/56/2}{
+ \draw[line width=1.12bp](\a,\s)--(\b,\s);
+ \foreach \x in {\a+14,\a+34,\a+52}{
+  \draw[line width=.59bp](\x,\s)--(\x,\s-5);
+  \begin{scope}[shift={(\x,\s-12)}]\NetWanComputer\end{scope}
+ }
+}
+\node at(41,91){局域网};
+\node at(326,91){局域网};
+\draw[line width=1.1bp](92,83)--(92,95) (90,56)--(90,45) (295,83)--(295,72) (295,56)--(295,42);
+\foreach \x/\y in {92/96,90/43,288/70,288/40}{
+  \begin{scope}[shift={(\x,\y)}]\NetWanRouter\end{scope}
+}
+\foreach \a/\b/\c/\d in {92/95/139/77,90/43/137/46,288/69/247/71,288/39/242/37,139/77/137/46,139/77/193/86,139/77/242/37,137/46/193/86,137/46/247/71,137/46/242/37,193/86/247/71,247/71/242/37}{
+ \draw[line width=.94bp](\a,\b)--(\c,\d);
+}
+\foreach \x/\y/\angle/\l/\k in {139/77/29/142/99,137/46/28/120/19,193/86/-1/190/103,247/71/13/262/95,242/37/-24/269/19}{
+ \draw[line width=.83bp](\x,\y)--(\l,\k);
+ \node[draw=black,fill=white,rotate=\angle,minimum width=13.7bp,minimum height=11.1bp,line width=.64bp] at(\x,\y){};
+ \begin{scope}[shift={(\l,\k-3)}]\NetWanComputer\end{scope}
+}
+\node at(82,20){路由器};
+\draw[->,line width=.55bp](81,26)--(89,37);
+\node at(251,112){节点交换机};
+\draw[->,line width=.55bp](248,108)--(246,80);
+\end{tikzpicture}%

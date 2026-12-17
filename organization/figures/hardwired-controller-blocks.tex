@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.55}{9.2},line width=.64bp,>={Stealth[length=4.2bp,width=3.25bp]},reg/.style={draw,inner sep=0,align=center,line width=.69bp},flow/.style={->}]
+\path[use as bounding box] (-1,-1) rectangle (185,143);
+\node[reg,minimum width=48bp,minimum height=16.3bp] (ir) at (120.2,134.5){IR};
+\node[reg,minimum width=48bp,minimum height=16.3bp] (dec) at (120.2,105){操作码译码};
+\draw (117.5,126.35)--(117.5,117.2)--(114.3,117.2)--(120.2,113.2)--(126.1,117.2)--(122.55,117.2)--(122.55,126.35);
+\node[anchor=west,inner sep=1bp] at (128.8,118.7){$n$位操作码};
+\node[reg,minimum width=56bp,minimum height=50.3bp] (cu) at (121.5,53.4){简化的CU};
+\node[reg,minimum width=21bp,minimum height=53.5bp] (pulse) at (58.7,52.1){节\\拍\\发\\生\\器};
+\draw[flow] (33,48.1)--(48.2,48.1);
+\node[align=center,inner sep=0] at (17.5,48.1){CLK\\（机器主频）};
+\foreach \x/\t in {104/0,115.6/1}{
+\draw[flow] (\x,96.85)--(\x,78.55);
+\node[anchor=east,inner sep=.8bp] at (\x,88.4){\(\t\)};}
+\draw[flow] (135,96.85)--(135,78.55);
+\node[anchor=west,inner sep=.7bp] at (135,88.4){\(2^n-1\)};
+\node at (125.2,89){\(\cdots\)};
+\foreach \yy/\t in {67.8/0,51.3/1,30/n}{
+\draw[flow] (69.2,\yy)--(93.5,\yy);
+\node at (78,{\yy+4.3}){\(T_{\t}\)};}
+\node at (76.2,43.3){\(\vdots\)};
+\draw[flow] (166.7,67.1)--(149.5,67.1); \draw[flow] (166.7,37.4)--(149.5,37.4);
+\node at (163.4,52.4){\(\vdots\)};\node[anchor=west,inner sep=0] at (170.6,52.4){标志};
+\foreach \x/\t in {99.1/0,107.6/1,140.2/n}{
+\draw[flow] (\x,28.25)--(\x,14.7);
+\node at (\x,10){\(C_{\t}\)};}
+\end{tikzpicture}

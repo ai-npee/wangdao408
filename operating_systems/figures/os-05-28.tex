@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.66bp,t/.style={font=\fontsize{7.45bp}{8.4bp}\selectfont,inner sep=0bp}]
+\foreach \x in {0,88}{
+ \draw(\x,0)circle(27.6bp);
+ \foreach \a in {0,45,...,315}{\draw(\x,0)--({\x+27.6*cos(\a)},{27.6*sin(\a)});}
+}
+\foreach \a/\leftn/\rightn in {22.5/7/7,67.5/6/3,112.5/5/6,157.5/4/2,202.5/3/5,247.5/2/1,292.5/1/4,337.5/0/0}{
+ \node[t]at({18*cos(\a)},{18*sin(\a)}){\leftn};
+ \node[t]at({88+18*cos(\a)},{18*sin(\a)}){\rightn};
+}
+\node[t]at(0,-36){(a)连续编号}; \node[t]at(88,-36){(b)交替编号};
+\end{tikzpicture}

@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.72bp,>=Stealth,t/.style={inner sep=0bp,font=\fontsize{7.65bp}{8.5bp}\selectfont}]
+\draw (112,0)rectangle(147.5,12);
+\node[t]at(129.75,6){/};
+\foreach \x/\nm in {36/dev,94.5/home,165/bin,224/usr}{
+ \draw ({\x-17.75},47.5)rectangle({\x+17.75},59.5);
+ \node[t]at(\x,53.5){\nm}; 
+ \draw (129.75,12)--(\x,47.5);
+}
+\foreach \x in {65.3,129.2,194.4}{\node[t]at(\x,53.5){\(\cdots\)};}
+\foreach \x/\p/\nm in {14.5/36/fd0,58/36/hda,140.4/165/ls,187.5/165/cp}{
+ \draw (\p,59.5)--(\x,82.6);
+ \draw (\x,95.1)circle(12.5bp);
+ \node[t]at(\x,95.1){\nm};
+}
+\foreach \x in {94.5,224}{\draw (\x,59.5)--({\x-12},82.6) (\x,59.5)--({\x+12},82.6);}
+\foreach \x in {36.25,94.5,164,224}{\node[t]at(\x,95.1){\(\cdots\)};}
+\end{tikzpicture}

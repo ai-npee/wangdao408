@@ -1,0 +1,28 @@
+的数据端口为 32 位，采用 DMA 方式，每次 DMA 传送块大小为 1000B，且 DMA 预处理和后处理的总时钟周期数为 500，则 CPU 用于该外设 I/O 的时间占 CPU 总时间的百分比是多少？
+\end{orgexample}
+\orgsolution
+\begin{booktext}
+DMA 每秒次数为 $40\mathrm{MB/s}\div1000\mathrm{B}=40000$，在 DMA 方式中，只有预处理和后处理需要 CPU 处理，数据传送全程由 DMA 控制。CPU 用于外设 I/O 的总时间为 $40000\times500=2\times10^7$ 个时钟周期，占 CPU 总时间的百分比为 $2\times10^7\div500\mathrm{M}=4\%$。
+\end{booktext}
+\bookpoint{DMA 的传送过程}
+\booktrack{DMA 方式的传送过程（2019）}
+\begin{booktext}
+\bookfigref{fig:dma-transfer-flow} 所示为 DMA 的数据传送流程，分为预处理、数据传送和后处理三个阶段。
+\end{booktext}
+\bookfigure{figures/dma-transfer-flow}{DMA 的数据传送流程}{fig:dma-transfer-flow}
+\orgcomponent{预处理}
+\begin{booktext}
+由 CPU 完成必要的初始化工作，包括设置 DMA 控制器中的主存起始地址、传送方向、传送数据个数，并启动 I/O 设备。随后，CPU 继续执行原程序。当 I/O 设备准备好待发送（输入）或接收（输出）的数据时，会向 DMA 控制器发出 DMA 请求；DMA 控制器随即向 CPU 发出总线请求，申请总线控制权。
+\end{booktext}
+\orgcomponent{数据传送}
+\begin{booktext}
+DMA 以数据块为单位进行传送。一旦获得总线控制权，DMA 控制器便通过硬件循环自动完成数据的输入或输出操作，整个过程无须 CPU 干预。
+\end{booktext}
+\orgcomponent{后处理}
+\booktrack{DMA 传送结束时的处理（2025）}
+\begin{booktext}
+数据块传送完成后，DMA 控制器向 CPU 发出中断请求。CPU 响应后执行中断服务程序，进行后处理工作，如校验数据完整性，若出错则转入诊断程序等。
+
+在 DMA 方式下，整个数据块的传送过程均由硬件完成，CPU 仅在预处理阶段进行初始化，在后处理阶段响应中断，因此用于 I/O 的开销极小。
+\end{booktext}
+

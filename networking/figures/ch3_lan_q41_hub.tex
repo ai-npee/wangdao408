@@ -1,0 +1,42 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,line join=round,every node/.style={font=\fontsize{7.5bp}{8.6bp}\selectfont,inner sep=1.1bp}]
+\newcommand\NetExamCRT{%
+ \filldraw[fill=black!18,line width=.49bp](-6,-2)rectangle(6,9);
+ \filldraw[fill=white,line width=.39bp](-4.5,-.5)rectangle(4.4,7.7);
+ \filldraw[fill=black,line width=.4bp](-7,-5)--(-5,-2)--(5,-2)--(8,-5)--cycle;
+ \draw[fill=black]( -8,-5)rectangle(8,-6.3);
+}
+\newcommand\NetExamSwitchBox{%
+ \filldraw[fill=white,line width=.6bp](-13,4)--(0,13)--(13,4)--(0,-5)--cycle;
+ \filldraw[fill=white,line width=.6bp](-13,4)--(0,-5)--(0,-13)--(-13,-5)--cycle;
+ \filldraw[fill=white,line width=.6bp](13,4)--(0,-5)--(0,-13)--(13,-5)--cycle;
+}
+\node[align=center] at(-1,4){};
+\draw[line width=.55bp](12,4)--(77,4) (103,4)--(149,4) (175,4)--(210,4);
+\draw[line width=.55bp](79,-3)--(58,-20) (101,-3)--(124,-20) (172,-4)--(210,-24);
+\begin{scope}[shift={(0,4)}]
+\filldraw[fill=white,line width=.65bp](-11,-5)arc[start angle=180,end angle=360,x radius=11,y radius=5]--(11,6)--(-11,6)--cycle;
+\filldraw[fill=white,line width=.65bp](0,6)ellipse[x radius=11,y radius=6];
+\draw[->,line width=.8bp](-6,2)--(6,9) (-6,10)--(6,2);
+\node at(0,-4.3){R2};
+\end{scope}
+\begin{scope}[shift={(90,4)}]
+\NetExamSwitchBox
+\draw[->,line width=.63bp](-7,4)--(6,-.5) (-1,7.8)--(9,4) (1,-.8)--(-8,2.6);
+\end{scope}
+\begin{scope}[shift={(162,4)}]
+\NetExamSwitchBox
+\draw[-{Triangle[length=5bp,width=5bp]},line width=1.5bp](-6,7)--(6,1);
+\end{scope}
+\foreach \x/\y/\lab in {57/-28/H1,125/-28/H2,211/-1/H4,211/-33/H3}{
+  \begin{scope}[shift={(\x,\y)}]\NetExamCRT\end{scope}
+  \ifnum\x=211 \node at(\x,\y+13){\lab};\else\node[anchor=west] at(\x+8,\y+2){\lab};\fi
+}
+\node at(76,18){Switch};
+\node at(149,17){Hub};
+\node[anchor=west] at(13,10){192.168.3.254};
+\node[anchor=west] at(13,-1){E1};
+\node at(57,-42){192.168.3.2};
+\node at(125,-42){192.168.3.3};
+\node[anchor=west] at(224,0){192.168.3.252};
+\node[anchor=west] at(224,-34){192.168.3.251};
+\end{tikzpicture}%

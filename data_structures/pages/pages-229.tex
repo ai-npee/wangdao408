@@ -1,0 +1,35 @@
+% Source page: pages-229; Dijkstra definitions and worked example.
+\begin{booktext}
+求解最短路径问题的算法通常基于其\textbf{最优子结构性质：两点间最短路径上的任意子路径，也是对应端点间的最短路径}。图的最短路径问题一般可分为两类：一是\textbf{单源最短路径}——求图中某个顶点到其余各顶点的最短路径，可使用经典的 Dijkstra（迪杰斯特拉）算法求解；二是\textbf{所有顶点对之间的最短路径}，可使用 Floyd（弗洛伊德）算法求解。
+\end{booktext}
+\bookpoint{Dijkstra 算法求单源最短路径问题}\label{pt:dijkstra-shortest-path}
+\begin{booktext}
+Dijkstra 算法使用一个集合 $S$ 记录已确定最短路径的顶点。初始时，将源点（顶点 0）放入 $S$；每当将一个新顶点 $i$ 加入 $S$ 后，需更新源点到所有\textbf{尚未确定最短路径的顶点}（集合 $V-S$ 中的顶点）的当前最短路径长度。算法执行过程中维护以下三个辅助数组：
+\begin{bookbullets}
+\item \textbf{final[]：}标记各顶点是否已找到最短路径（是否属于集合 $S$）。
+\item \textbf{dist[]：}记录从源点到各顶点的当前最短路径长度。初始化时，若存在从源点到顶点 $i$ 的直接边，则 dist[$i$]为该边的权值，否则置为 $\infty$。
+\item \textbf{path[]：}path[$i$]存储从源点到顶点 $i$ 的最短路径。算法结束后，可通过 path[]数组回溯，重构出完整的最短路径。
+\end{bookbullets}
+假设源点为顶点 0，集合 $S$ 初始仅含顶点 0。图以邻接矩阵 arcs 表示，其中 arcs[$i$][$j$]为有向边$\langle i,j\rangle$的权值；若该边不存在，则 arcs[$i$][$j$]为 $\infty$。
+
+\textbf{Dijkstra 算法的步骤}如下（暂不考虑对 path[]的操作）：
+\begin{booksteps}
+\item \textbf{初始化：}集合 $S=\{0\}$，dist[]的初始值为 dist[$i$] = arcs[0][$i$], $i=1,2,\cdots,n-1$。
+\item \textbf{选择最短路径顶点：}从不在 $S$ 中的顶点集合（$V-S$）中选出顶点 $j$，使得 dist[$j$]最小，此时，顶点 $j$ 即为当前从源点出发的最短路径的终点，将其加入集合 $S$。
+\item \textbf{松弛操作：}对每个从顶点 $j$ 出发的邻接顶点 $k$（arcs[$j$][$k$] $\ne\infty$），若 dist[$j$] + arcs[$j$][$k$] < dist[$k$]，则更新 dist[$k$] = dist[$j$] + arcs[$j$][$k$]。
+\item 重复步骤 2）～3）共 $n-1$ 次，直至所有顶点都包含在集合 $S$ 中。
+\end{booksteps}
+每个新顶点加入集合 $S$ 后，都可能发现到达其他尚未确定最短路径顶点的更短路径，从而需要更新相应的 dist[] 值。以\bookxref{fig:dijkstra-relaxation}{右图}为例，设源点为 $v_0$，初始时 $S=\{v_0\}$，dist[1] = 3，dist[2] = 7。
+\end{booktext}
+\begin{dssidetext}[286bp]
+\noindent 将 $v_1$ 加入集合 $S$ 后，发现路径 $v_0\to v_1\to v_2$ 的长度为 4（dist[1] + arcs[1][2] = 3 + 1 = 4），小于原来的 7，因此将 dist[2]更新为 4。
+
+思考：Dijkstra 算法与 Prim 算法有何异同之处？\DSCodeFootMark
+\end{dssidetext}%
+\DSSideUnnumbered{124bp}{fig:dijkstra-relaxation}{\input{figures/dijkstra-relaxation}}
+\DSCodeFootText{Dijkstra 算法的流程、操作与 Prim 算法的都很相似，都基于贪心策略。区别在于，i. 目的不同：Dijkstra 算法的目的是构建单源点的最短路径树；Prim 算法的目的是构建最小生成树。ii. 算法思路略有不同：Prim 算法从一个点开始，每次选择权值最小的边，将其连接到已构建的生成树上，直至所有顶点都已加入；而 Dijkstra 算法每次找出到源点距离最近且未归入集合的点，并把它归入集合，同时以这个点为基点，更新从源点到其他所有顶点的距离。iii. 适用的图不同：Prim 算法只能用于带权无向图；Dijkstra 算法可用于带权有向图或带权无向图。}
+\booktrack{Dijkstra 算法求解最短路径的实例（2012、2014、2016、2021）}
+\begin{booktext}
+例如，对\bookfigref{fig:dijkstra-worked-directed-graph} 中的图应用 Dijkstra 算法求从顶点 1 出发到其余各顶点的最短路径的过程，如\bookxref{tab:dijkstra-rounds}{表 6.2} 所示。算法执行过程的说明如下。
+\end{booktext}
+\bookfigure{figures/dijkstra-worked-directed-graph}{应用 Dijkstra 算法的图}{fig:dijkstra-worked-directed-graph}

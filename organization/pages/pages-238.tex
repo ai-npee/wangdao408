@@ -1,0 +1,38 @@
+\bookquestion{设 CPU 中各部件及其相互连接关系如\bookxref{fig:controller-comprehensive-cpu-q05}{下图}所示，其中 W 是写控制标志；R 是读控制标志；R1、R2 是暂存器。}\label{ex:controllers-comprehensive-q05}
+\bookgrid{\orgmaptarget{fig:controller-comprehensive-cpu-q05}{\input{figures/microoperation-control-question}}}
+\begin{booksteps}
+\item 写出指令 ADD \#a（\#为立即寻址特征，隐含的操作数在 ACC 寄存器中）在执行阶段所完成的微操作命令及节拍安排。
+\item 假设要求在取指周期实现(PC) $+1\to$PC，且由 ALU 完成此操作（ALU 能对它的一个源操作数完成加 1 运算）。以最少的节拍写出取指周期全部微操作命令及节拍安排。
+\end{booksteps}
+\booksubsection{答案与解析}\label{subsec:controllers-answers}
+\bookgroup{单项选择题}
+\organswer{D}{ex:controllers-q01}
+\begin{booktext}
+取指令阶段完成的任务是将现行指令从主存中取出并送至指令寄存器，这个操作是公共的操作，是每条指令都要进行的，与具体的指令无关，所以不需要操作码的控制。
+\end{booktext}
+\organswer{B}{ex:controllers-q02}
+\begin{booktext}
+CU 的输入信号来源如下：\bookcircled{1} 经指令译码器译码产生的指令信息；\bookcircled{2} 时序系统产生的节拍信号；\bookcircled{3} 来自执行单元的反馈信息即标志。前两者是主要因素。
+\end{booktext}
+\organswer{C}{ex:controllers-q03}
+\begin{booktext}
+执行公用的取指微程序从主存中取出机器指令后，由机器指令的操作码字段指出各个微程序的入口地址（初始微地址）。
+\end{booktext}
+\organswer{D}{ex:controllers-q04}
+\begin{booktext}
+微指令的设计目标和指令结构的设计目标类似，都是基于执行速度、灵活性和指令长度这三个主要方面考虑的。而控制存储器容量的大小与微指令的设计目标无关。
+\end{booktext}
+\organswer{D}{ex:controllers-q05}
+\begin{booktext}
+在微程序控制中，控制存储器中存放有微指令，在执行时需要从中读出相应的微指令，从而增加了时间消耗。
+\end{booktext}
+\organswer{C}{ex:controllers-q06}
+\begin{booktext}
+字段直接编码方式为了缩短微指令字长而牺牲了速度，当微命令个数为 4 时需要 3 位，2 位会导致每个编码都输出一个微命令，而不能表示不输出，说法 I 错误。说法 II 正确。垂直型微指令的缺点是微程序长、执行速度慢、工作效率低，说法 III 错误。在字段间接编码方式中，一个字段的某些微命令要由另一个字段的某些微命令来解释，即依赖另一个字段的译码输出，说法 IV 正确。
+\end{booktext}
+\organswer{C}{ex:controllers-q07}
+\begin{booktext}
+微程序控制存储器用来存放微程序，是微程序控制器的核心部件，属于 CPU 的一部分，而不属于主存。
+\end{booktext}\organswer{D}{ex:controllers-q08}
+\begin{booktext}
+硬布线控制器采用硬件电路，速度较快，但设计难度大、成本高。微程序控制器的速度较慢，

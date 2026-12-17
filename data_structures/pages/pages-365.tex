@@ -1,0 +1,30 @@
+% Source page: pages-365; LSD radix sorting and original illustrations for passes 1 and 2.
+\booksubsection{基数排序}\label{subsec:radix-sort}
+\begin{booktext}
+基数排序是一种很特别的排序算法，它\textbf{不依赖于元素间的比较}，而基于关键字各位的大小进行排序。基数排序是一种借助\textbf{多关键字排序的思想}对单逻辑关键字进行排序的方法。
+
+假设长度为 $n$ 的线性表中，每个结点 $a_j$ 的关键字由 $d$ 个分量（$k_j^{d-1},k_j^{d-2},\cdots,k_j^1,k_j^0$）组成，满足 $0\leqslant k_j^i\leqslant r-1$（$0\leqslant j<n,0\leqslant i\leqslant d-1$）。其中 $k_j^{d-1}$ 为最高位关键字，$k_j^0$ 为最低位关键字。
+
+为实现多关键字排序，通常有两种方法：第一种是最高位优先（MSD）法，按关键字位权重递减依次逐层划分成若干更小的子序列，最后将所有子序列依次连接成一个有序序列；第二种是最低位优先（LSD）法，按关键字位权重递增依次进行排序，最后形成一个有序序列。
+
+以下描述以基数 $r$ 进行的\textbf{最低位优先基数排序}过程。算法使用 $r$ 个队列 $Q_0,Q_1,\cdots,Q_{r-1}$。对每一位 $i=0,1,\cdots,d-1$，依次执行一次分配和收集操作（每轮本质上是一次稳定的排序）：
+\end{booktext}
+\begin{bookcircledsteps}
+\item 分配：初始化所有队列为空，然后依次扫描线性表中的每个结点 $a_j$（$j=0,1,\cdots,n-1$），若 $a_j$ 在当前位上的关键字值为 $k$，则将其加入队列 $Q_k$。
+\item 收集：按 $Q_0$，到 $Q_{r-1}$ 的顺序，依次将各队列中的结点连接起来，形成新的线性表。
+\end{bookcircledsteps}
+\booktrack{基数排序的中间过程的分析（2013、2021）}
+\begin{booktext}
+通常采用链式基数排序。例如，对\bookxref{fig:radix-example-initial-linked-sequence}{以下 10 个记录}进行排序：
+\end{booktext}
+\begin{center}
+\booktargettop{fig:radix-example-initial-linked-sequence}{\input{figures/radix-example-initial-linked-sequence}}
+\end{center}
+\begin{booktext}
+假设所有关键字均为小于 1000 的正整数，基数 $r=10$，在排序过程中需借助 10 个链队列，关键字由 3 位子关键字构成：$\mathrm{K}^1\mathrm{K}^2\mathrm{K}^3$，分别代表百位、十位和个位，共需进行三趟分配与收集操作。第一趟分配用最低位子关键字 $\mathrm{K}^3$（个位）进行，将所有记录按个位数字分配到 $Q_0$ 到 $Q_9$ 中，如\booksubfigref{fig:radix-first-pass-linked-queues}{1}所示，随后按队列顺序收集，结果如\booksubfigref{fig:radix-first-pass-linked-queues}{2}所示。
+\end{booktext}
+\bookfigure{figures/radix-first-pass-linked-queues}{第一趟链式基数排序操作}{fig:radix-first-pass-linked-queues}
+\begin{booktext}
+第二趟分配用次低位子关键字 $\mathrm{K}^2$（十位）进行，将所有十位相等的记录分配到同一个队列，如\booksubfigref{fig:radix-second-pass-linked-queues}{1}所示。第二趟收集后的结果如\booksubfigref{fig:radix-second-pass-linked-queues}{2}所示。
+\end{booktext}
+\bookfigure{figures/radix-second-pass-linked-queues}{第二趟链式基数排序操作}{fig:radix-second-pass-linked-queues}

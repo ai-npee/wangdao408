@@ -1,0 +1,8 @@
+% Source page: pages-041
+\begin{tikzpicture}[x=1bp,y=1bp,>=Stealth,line width=.65bp,
+ every node/.style={inner sep=.7bp,font=\fontsize{7.4bp}{9bp}\selectfont}]
+\draw[->](0,0)--(193,0) node[right=7bp]{\(t\)};\draw[->](0,0)--(0,57);
+\node[anchor=east]at(-4,7){分组1};\node[anchor=east]at(-4,21){分组2};
+\foreach \x/\w/\y/\s in {0/34/0/500,34/11/0/20,45/13/0/35,58/33/0/500,91/11/0/20,34/33/14/500,67/11/14/20,78/13/14/35,91/33/14/500,124/11/14/20}{
+ \draw(\x,\y)rectangle+(\w,14);\node at({\x+\w/2},{\y+7}){\s};}
+\end{tikzpicture}

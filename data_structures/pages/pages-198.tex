@@ -1,0 +1,46 @@
+% Source page: pages-198; questions 02–14, final choices continue in p199.
+\DSLongQuestion{若从无向图的任意顶点出发进行一次深度优先搜索即可访问所有顶点，则该图一定是（\quad）。}
+\bookchoices[mode=four]{\bookkai{强连通图}}{\bookkai{连通图}}{\bookkai{有回路}}{\bookkai{一棵树}}
+\DSLongQuestion{以下关于图的叙述中，正确的是（\quad）。}
+\DSWrapChoices
+ {\bookkai{图与树的区别在于图的边数大于或等于顶点数}}
+ {\bookkai{假设有图 $G=\{V,\{E\}\}$，顶点集 $V'\subseteq V$，$E'\subseteq E$，则 $V'$ 和 $\{E'\}$ 构成 $G$ 的子图}}
+ {\bookkai{无向图的连通分量是指无向图中的极大连通子图}}
+ {\bookkai{图的遍历就是从图中某一顶点出发访遍图中其余顶点}}
+\DSLongQuestion{以下关于图的叙述中，正确的是（\quad）。}
+\DSWrapChoices
+ {\bookkai{强连通有向图的任何顶点到其他所有顶点都有弧}}
+ {\bookkai{图的任意顶点的入度等于出度}}
+ {\bookkai{有向完全图一定是强连通有向图}}
+ {\bookkai{有向图的边集的子集和顶点集的子集都构成原有向图的子图}}
+\DSLongQuestion{一个有 28 条边的非连通无向图至少有（\quad）个顶点。}
+\bookchoices[mode=four]{7}{8}{9}{10}
+\DSLongQuestion{对于一个有 $n$ 个顶点的图：若是连通无向图，其边的个数至少为（\quad）；若是强连通有向图，则其边的个数至少为（\quad）。}
+\bookchoices[mode=four]{$n-1,n$}{$n-1,n(n-1)$}{$n,n$}{$n,n(n-1)$}
+\DSLongQuestion{无向图 $G$ 有 23 条边，度为 4 的顶点有 5 个，度为 3 的顶点有 4 个，其余都是度为 2 的顶点，则图 $G$ 有（\quad）个顶点。}
+\bookchoices[mode=four]{11}{12}{15}{16}
+\DSLongQuestion{在有 $n$ 个顶点的有向图中，顶点的度最大可达（\quad）。}
+\bookchoices[mode=four]{$n$}{$n-1$}{$2n$}{$2n-2$}
+\DSLongQuestion{具有 6 个顶点的无向图，当有（\quad）条边时能确保是一个连通图。}
+\bookchoices[mode=four]{8}{9}{10}{11}
+\DSLongQuestion{设有无向图 $G=(V,E)$ 和 $G'=(V',E')$，若 $G'$ 是 $G$ 的生成树，则下列不正确的是（\quad）。}
+\begin{dsromansteps}
+\item $G'$ 为 $G$ 的连通分量
+\item $G'$ 为 $G$ 的无环子图
+\item $G'$ 为 $G$ 的极小连通子图且 $V'=V$
+\end{dsromansteps}
+\bookchoices[mode=four]{I、II}{\bookkai{只有 III}}{II、III}{\bookkai{只有 I}}
+\DSLongQuestion{具有 51 个顶点和 21 条边的无向图的连通分量最多为（\quad）。}
+\bookchoices[mode=four]{33}{34}{45}{32}
+\begin{dssidetext}[309bp]
+\DSLongQuestion{在\bookxref{fig:directed-components-count-question}{右图}所示的有向图中，共有（\quad）个强连通分量。}
+\setcounter{wdoption}{0}
+\wdrow{\wdoptionbox{141bp}{1}\wdoptionbox{117bp}{2}}
+\wdrow{\wdoptionbox{141bp}{3}\wdoptionbox{117bp}{4}}
+\DSLongQuestion{若具有 $n$ 个顶点的图是一个环，则它有（\quad）棵生成树。}
+\setcounter{wdoption}{0}
+\wdrow{\wdoptionbox{141bp}{$n^2$}\wdoptionbox{117bp}{$n$}}
+\wdrow{\wdoptionbox{141bp}{$n-1$}\wdoptionbox{117bp}{1}}
+\end{dssidetext}%
+\DSSideUnnumbered{106bp}{fig:directed-components-count-question}{\input{figures/directed-components-count-question}}
+\DSLongQuestion{若一个具有 $n$ 个顶点、$e$ 条边的无向图是一个森林，则该森林中必有（\quad）棵树。}

@@ -1,0 +1,4 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.75bp,>=Stealth,b/.style={draw,font=\fontsize{7.55bp}{8.9bp}\selectfont,inner sep=0bp,align=center,minimum width=59bp,minimum height=23.6bp}]
+\node[b](a)at(0,0){传递系统\\调用参数}; \node[b](b)at(90.2,0){执行trap指令\\陷入内核态}; \node[b](c)at(180.4,0){执行相应的\\服务程序}; \node[b](d)at(270.6,0){返回用户态};
+\draw[->](a.east)--(b.west); \draw[->](b.east)--(c.west); \draw[->](c.east)--(d.west);
+\end{tikzpicture}

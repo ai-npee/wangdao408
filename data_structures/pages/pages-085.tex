@@ -1,0 +1,48 @@
+% Source page: pages-085; first line completes answer 1.
+选项 C 显然也错误。只有选项 D 才是栈和队列的本质区别，限定表中插入和删除操作位置的不同。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+队列“先进先出”的特性表现在：先入队列的元素先出队列，后入队列的元素后出队列，入队对应的是插入操作，出队对应的是删除操作。说法 I 和 IV 均正确。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+删除队首元素即出队，是队列的基本操作之一，所以选择选项 D。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+队列的入队顺序和出队顺序是一致的，这是和栈不同的。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+数组下标范围为 $0\sim n$，因此数组容量为 $n+1$。循环队列中元素入队的操作是\newline\texttt{rear=(rear+1) mod maxsize}，题中 \texttt{maxsize=n+1}。因此入队操作应为 \texttt{rear=(rear+1) mod (n+1)}。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+队列的长度为 \texttt{(rear-front+maxsize)\%maxsize=(rear-front+21)\%21=16}。这种情况和 \texttt{front} 指向当前元素，\texttt{rear} 指向队尾元素的下一个元素的计算是相同的。
+\end{booktext}
+\booknotice{数组 \texttt{A[n]} 的下标范围为 $0\sim n-1$。若写成 \texttt{A[0…n]}，则说明下标范围为 $0\sim n$。}
+\bookanswer{B}
+\begin{booktext}
+循环队列中，每删除一个元素，队首指针 \texttt{front=(front+1)\%6}，\allowbreak 每插入一个元素，队尾指针\allowbreak \texttt{rear=(rear+1)\%6}。上述操作后，\texttt{front=0}，\texttt{rear=3}。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+当队列中只有一个元素时，\texttt{front} 指向该元素的前一个位置，\texttt{rear} 指向该元素，因此当队列为空时，队首指针等于队尾指针，这样第一个元素入队后，才能符合题目要求。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+既然不能附加任何其他数据成员，只能采用牺牲一个存储单元的方法来区分是队空还是队满，约定以“队列头指针在队尾指针的下一位置作为队满的标志”，因此选择选项 C。选项 A 是判断队列是否空的条件，选项 B 和 D 都是干扰项。
+\end{booktext}
+\booknotice{对于这类具体问题，举一些特例判断往往比直接思考问题能更快得到答案。}
+\bookanswer{A}
+\begin{booktext}
+若用 \texttt{(rear+1)\%(n+1)==front} 作为队满标志，则说明题目采用了牺牲一个存储单元的方法来区分队空和队满，因此可用 \texttt{front==rear} 作为队空标志。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+虽然链式队列采用动态分配方式，但其长度也受内存空间的限制，不能无限制增长。顺序队列和链式队列的入队和出队时间复杂度均为 $O(1)$。顺序队列和链式队列都可以进行顺序访问。对于顺序队列，可通过队首指针和队尾指针计算队列中的元素个数，而链式队列则不能。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+因为队列需在双端进行操作，所以选项 C 和 D 的链表显然不太适合链队。对于选项 A，链表在完成入队和出队后还要修改为循环的，对于队列来讲这是多余的（画蛇添足）。对于选项 B，%

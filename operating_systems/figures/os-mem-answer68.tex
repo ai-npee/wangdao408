@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.64bp,t/.style={font=\fontsize{8bp}{9bp}\selectfont,inner sep=0bp}]
+\node[t,anchor=east]at(-2,0){2050 1225H =};
+\foreach \pos/\dig [count=\i from 0] in {0/0010,1/0000,2/0101,3/0000,4/0001,5/0010,6/0010,7/0101}
+ {\node[t]at({8.3+19.3*\pos},0){\dig};}
+\foreach \l/\m/\r/\lbl in {0/22.3/44.6/页目录号,48/70.2/92.4/页号,96.1/122.5/149.1/页内偏移}{
+ \draw (\l,5)..controls(\l,10)and({\m-2},5.4)..(\m,12)
+  ..controls({\m+2},5.4)and(\r,10)..(\r,5);
+ \node[t]at(\m,19.5){\lbl};
+}
+\end{tikzpicture}

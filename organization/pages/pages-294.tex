@@ -1,0 +1,25 @@
+\booksubsection{I/O 接口的功能}\label{subsec:io-interface-functions}
+\booktrack{I/O 接口的定义与特性（2021）}
+\begin{booktext}
+I/O 接口的主要功能如下：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{地址译码与设备选择}。当 CPU 发出 I/O 操作请求时，会同时提供目标外设的地址码。接口对地址进行译码，产生设备选择信号，确保主机仅与指定外设通信。
+\item \bookkai{通信联络与时序协调}。主机与外设的工作速度通常不匹配。接口通过握手信号或状态轮询机制，动态协调双方操作节奏，确保数据传输可靠有序。
+\item \bookkai{数据缓冲}。接口设有数据缓冲寄存器，用于暂存传输数据，避免因速度不匹配导致的数据丢失。
+\item \bookkai{信号格式转换}。主机与外设在电平标准、数据格式或信号类型上可能存在差异。接口需完成电平转换、并/串或串/并转换、模/数或数/模转换等，以实现物理兼容。
+\item \bookkai{控制命令与状态信息传递}。CPU 通过向接口的控制寄存器写入命令字（如“启动”）控制外设；外设通过状态寄存器反馈状态（如“就绪”）。当外设需要主动通知 CPU（如数据到达）时，接口可向 CPU 发出中断请求，由 CPU 适时响应处理。
+\end{booksteps}
+\booksubsection{I/O 接口的基本结构}\label{subsec:io-interface-structure}
+\booktrack{I/O 端口与 CPU 交换的内容（2015）}
+\begin{booktext}
+\bookfigref{fig:generic-io-interface} 所示为 I/O 接口的通用结构。I/O 接口在主机侧通过 I/O 总线与 CPU 和内存相连，其内部主要包括三类寄存器：\bookkai{数据缓冲寄存器}用于暂存 CPU 与外设之间传送的数据；\bookkai{状态寄存器}用于记录接口及外设的当前状态；\bookkai{控制寄存器}用于保存 CPU 发给外设的控制命令。由于状态寄存器仅被 CPU 读取，控制寄存器仅被 CPU 写入，二者的访问方向相反且访问时间错开，因此在某些设计中可复用同一端口地址：读操作访问状态，写操作访问控制。
+\end{booktext}
+\bookfigure{figures/generic-io-interface}{一个 I/O 接口的通用结构}{fig:generic-io-interface}
+\booktrack{I/O 接口的数据线上传输的内容（2012）}
+\begin{booktext}
+I/O 接口中的\bookbold{数据线}传送的是读/写数据、状态信息、控制信息以及中断类型号（在向量中断中）；\bookbold{地址线}指定要访问的 I/O 接口内部寄存器的端口地址；\bookbold{控制线}传送的是读/写控制信号（用于区分寄存器访问方向），以及中断请求与响应信号、总线仲裁信号和设备握手信号。
+
+I/O 接口中的 \bookbold{I/O 控制逻辑}的功能：\bookcircled{1} 对控制寄存器中的命令字进行译码，并将生成的控制信号经外设界面控制逻辑送至外设。\bookcircled{2} 输出时，将数据缓冲寄存器的内容发送给外设；输入时，将外设数据写入数据缓冲寄存器。\bookcircled{3} 实时采集外设状态，并更新至状态寄存器。
+\end{booktext}
+

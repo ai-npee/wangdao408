@@ -1,0 +1,39 @@
+% Source page: pages-014
+\enlargethispage{12bp}在转发该报文前需要完整接收，因此需经历两次发送过程：甲向路由器发送报文，发送时延 \(T=\mathrm{8Mb}\div\mathrm{10Mb/s}=\mathrm{0.8s}\)；路由器向乙转发该报文，同样需 0.8s。总时延为 1.6s，即 1600ms。
+
+\bookbold{分组交换}：分组大小为 10kb（\(\mathrm{1k}=10^3\)），忽略分组头开销，每个分组携带 10kb 数据。报文总长为 8Mb，分组数 \(m=\mathrm{8Mb}\div\mathrm{10kb}=800\)。参考 2010 年真题的流水线思路：甲与乙通过一个路由器相连，构成 2 段链路（2 个流水段），每段链路的发送时延 \(r=\mathrm{10kb}\div\mathrm{10Mb/s}=\mathrm{1ms}\)。第一个分组从甲发出后，需经过 2 段链路才能到达乙，耗时 \(2r\)；此后，流水线满载，每隔 \(r\) 时间就有一个分组到达乙。因此，传输 \(m=800\) 个分组所需的总时间为 \(t=2r+(m-1)r=2+(800-1)\times1=\mathrm{801ms}\)。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+文件大小为 1MB，分组长度为 1000B，分组数量为 \(\mathrm{1MB}\div\mathrm{1000B}=1000\)。一个分组从 H1 到 H2 所需的时间 \(=\) H1 的发送时延 \(t_1+\) H1 到路由器的传播时延 \(t_2+\) 路由器的发送时延 \(t_3+\) 路由器到 H2 的传播时延 \(t_4\)，其中 \(t_1=t_3=\mathrm{1000B}\div\mathrm{100Mb/s}=\mathrm{0.08ms}\)，\(t_2=t_4=\mathrm{1000b}\div\mathrm{100Mb/s}=\mathrm{0.01ms}\)。因此，一个分组从 H1 到 H2 的端到端时延为 \((0.08+0.01)\times2=\mathrm{0.18ms}\)。H1 发送前 999 个分组所需的时间为 \(999t_1=\mathrm{79.92ms}\)，此时，第 1000 个分组刚刚开始发送，它还需 0.18ms 才能到达 H2。因此，从 H1 开始发送到 H2 收到全部数据所需的最短时间为 \(79.92+0.18=\mathrm{80.10ms}\)。
+
+读者可以思考：若 H1 和 H2 之间有 2 个路由器，则所需的时间至少是多少？
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+H1 到 H2 有三条路径。H1 和 H2 各自连接路由器的链路带宽均为 10Mb/s，这是所有路径共有的端侧链路。现在假设每个数据段为 10Mb，分别分析各路径的吞吐量。
+
+\bookbold{路径一}：中间两段链路带宽均为 1000Mb/s，受限于 H1、H2 直连路由器的链路带宽 10Mb/s，无论中间链路有多快，数据从 H1 发出需 1s（\(\mathrm{10Mb}\div\mathrm{10Mb/s}\)，受限于自身的 10Mb/s 出口），到达 H2 前最后一跳也需 1s。吞吐量约为 10Mb/s。
+
+\bookbold{路径二}：中间一段链路带宽为 1Mb/s，H1 发送一个数据段需 1s，但经过中间 1Mb/s 链路时，转发时延为 \(\mathrm{10Mb}\div\mathrm{1Mb/s}=\mathrm{10s}\)（成为瓶颈），因此 H2 每隔 10s 收到一个数据段，吞吐量约为 1Mb/s。
+
+\bookbold{路径三}：中间两段链路带宽均为 100Mb/s，与路径一的分析类似，吞吐量约为 10Mb/s。由此可见，端到端的吞吐量由路径中带宽最小的链路（瓶颈）决定。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+采用电路交换时，\(T_{\mathrm{CS}}=\) 电路建立时间 \(\mathrm{32\,\mu s}+\) 文件传输时间 \(\mathrm{2MB}\div\mathrm{10Mb/s}=\mathrm{32\,\mu s}+\mathrm{1.6s}\)。采用报文交换时，整个报文需要逐跳存储转发，\(T_{\mathrm{MS}}=\mathrm{2MB}\div\mathrm{10Mb/s}+\mathrm{2MB}\div\mathrm{100Mb/s}+\mathrm{2MB}\div\mathrm{1000Mb/s}=\mathrm{1.776s}\)。采用分组交换时，分组数为 \(\mathrm{2MB}/\mathrm{400B}=5000\)，第一个分组从 H1 到 H2 的传输时延 \(=\mathrm{400B}\div\mathrm{10Mb/s}+\mathrm{400B}\div\mathrm{100Mb/s}+\mathrm{400B}\div\mathrm{1000Mb/s}=\mathrm{355.2\,\mu s}\)；之后，每 \(320\,\mu\mathrm{s}\) 到达一个分组，故 \(T_{\mathrm{PS}}=\mathrm{355.2\,\mu s}+320\times\mathrm{4999\,\mu s}=\mathrm{1.6s}+\mathrm{35.2\,\mu s}\)。因此 \(T_{\mathrm{MS}}>T_{\mathrm{PS}}>T_{\mathrm{CS}}\)。
+\end{booktext}
+\bookgroup{综合应用题}
+\bookquestion{\bookbold{【解答】}}
+\begin{booktext}
+设 \(D\) 是分组数据的大小，需要的分组数量 \(=10^6\div D\)，开销 \(=100N\)（被丢弃分组的首部也已计入开销），因此“开销 + 丢失” \(=100\times 10^6\div D+D\)。
+
+当 \(D=1000\) 时，“开销 + 丢失” \(=100\times10^6\div1000+1000=\mathrm{101000B}\)。
+
+当 \(D=20000\) 时，“开销 + 丢失” \(=100\times10^6\div20000+20000=\mathrm{25000B}\)。
+
+设“开销 + 丢失”字节总数量为 \(y\)，\(y=10^8\div D+D\)，求微分有 \(\mathrm{d}y\div\mathrm{d}D=1-10^8\div D^2\)。
+
+当 \(D=10^4\) 时，\(\mathrm{d}y\div\mathrm{d}D=0\)，所以分组数据大小的最佳值是 10000B。
+\end{booktext}
+\bookquestion{\bookbold{【解答】}}

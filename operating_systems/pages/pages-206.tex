@@ -1,0 +1,32 @@
+% Source pages: pages-205 tail and pages-206.
+\oskeepanswer{A}
+\begin{booktext}
+让不同页表的页表项指向同一个页帧，可以共享该页帧的代码，若代码是可重入的（如编辑软件、编译软件等），则这种方法可以节省大量的内存空间。实现内存“复制”操作时，不需要将页面的内容逐字节复制，而只需将页表中指向该页面的指针复制到目的地址的页表项中。越界保护是通过界地址寄存器实现的，说法 III 是干扰项。当多个进程需要通信时，可以采用共享内存的方式，它们是通过让各个进程页表的页表项指向相同的页帧实现的。
+\end{booktext}
+\oskeepanswer{A}
+\begin{booktext}
+每个进程都拥有自己独立的进程空间，若一个进程在运行时所产生的地址在其地址空间之外，则发生地址越界，因此需要进行界地址保护，即当程序要访问某个内存单元时，由硬件检查是否允许，若允许，则执行，否则产生地址越界中断。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+分段存储管理的逻辑地址分为段号和位移量两部分，段内位移的最大值就是最大段长。地址长度为 32 位，段号占 8 位，因此位移量占 \(32-8=24\) 位，因此最大段长为 \(2^{24}\mathrm B\)。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+最佳适配算法是指每次为作业分配内存空间时，总是找到能满足空间大小需要的最小空闲分区给作业，可以产生最小的内存空闲分区。\bookxref{fig:os-memory-solution-best-fit}{下图}显示了这个过程的主存空间变化。
+\end{booktext}
+\osproofexerciseimage{figures/os-mem-answer61}{fig:os-memory-solution-best-fit}
+\begin{booktext}
+\bookxref{fig:os-memory-solution-best-fit}{图中}，灰色部分为分配出去的空间，白色部分为空闲区。这样，容易发现，此时主存中最大空闲分区的大小为 9MB。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+页大小为 \(2^{10}\mathrm B\)，所以页内偏移量占 10 位，又因为页表项大小为 2B，一页可以存放 \(2^9\) 个页表项，所以页号占 9 位，根据逻辑地址空间共有 \(2^{16}\) 页可知，页目录号加页号共占 16 位，页目录号占 7 位，所以页目录表中包含表项的个数至少是 \(2^7=128\)。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+编译后的程序需要经过链接才能装载，而链接后形成的目标程序中的地址也就是逻辑地址。以 C 语言为例：C 程序经过预处理\(\to\)编译\(\to\)汇编\(\to\)链接产生了可执行文件，其中链接的前一步是产生可重定位的二进制目标文件。C 语言采用源文件独立编译的方法，如程序 main.c, file1.c, file2.c, file1.h, file2.h 在链接的前一步生成了 main.o, file1.o, file2.o，这些目标模块的逻辑地址都从 0 开始，但只是相对于该模块的逻辑地址。链接器将这三个文件、libc 和其库文件链接成一个可执行文件，从而形成整个程序的完整逻辑地址空间。
+
+例如，file1.o 的逻辑地址为 0～1023，main.o 的逻辑地址为 0～1023，假设链接时将 file1.o 链接在 main.o 之后，则链接之后 file1.o 对应的逻辑地址应为 1024～2047。
+\end{booktext}
+% Answer 64 crosses pp206–207.

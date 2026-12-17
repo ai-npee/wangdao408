@@ -1,0 +1,22 @@
+\bookchoices[mode=two]{I/O 接口与打印机交换信息}{CPU 与主存交换信息}{CPU 和 PCI 总线交换信息}{由统一时序信号控制方式下的设备}
+\bookquestion{假设某存储器总线采用同步通信方式，时钟频率为 50MHz，总线以突发方式传输 8 个字，以支持块长为 8 个字（每个字 4B）的 Cache 行的读/写。若全部访问都为读操作，访问顺序是 1 个时钟周期接收地址，3 个时钟周期等待存储器读数，8 个时钟周期用于传输 8 个字。则该存储器的数据传输速率为（\quad）。}\label{ex:bus-timing-q10}
+\bookchoices[mode=four]{114.3MB/s}{126MB/s}{133.3MB/s}{144.3MB/s}
+\bookquestion{某 I/O 设备采用异步串行通信方式向主机传送 7 位 ASCII 字符。通信规程要求每个字符后附加 1 位奇校验位。若要求每秒传送 480 个字符，则该设备在异步串行线路上每秒传输的比特数为（\quad）。}\label{ex:bus-timing-q11}
+\bookchoices[mode=four]{3360}{38400}{3840}{4800}
+\bookquestion{下列关于计算机总线的叙述中，正确的是（\quad）。}\label{ex:bus-timing-q12}
+\bookchoices[mode=vertical]{现代高速总线普遍采用并行同步方式以提高带宽}{突发传输过程中，CPU 需在每个时钟周期通过地址线发送待访问字的完整地址}{计算机系统中的所有总线共享同一时钟信号与控制协议}{采用总线事务分离技术可避免总线空闲等待，提升总线利用率}
+\bookquestion{【2012 统考真题】某同步总线的时钟频率为 100MHz，宽度为 32 位，地址/数据线复用，每传输一个地址或数据占用一个时钟周期。若该总线支持突发（猝发）传输方式，则一次“主存写”总线事务传输 128 位数据所需要的时间至少是（\quad）。}\label{ex:bus-timing-q13}
+\bookchoices[mode=four]{20ns}{40ns}{50ns}{80ns}
+\bookquestion{【2014 统考真题】一次总线事务中，主设备只需给出一个首地址，从设备就能从首地址开始的若干连续单元读出或写入多个数据。这种总线事务方式称为（\quad）。}\label{ex:bus-timing-q14}
+\bookchoices[mode=four]{并行传输}{串行传输}{突发传输}{同步传输}
+\bookquestion{【2015 统考真题】下列有关总线定时的叙述中，错误的是（\quad）。}\label{ex:bus-timing-q15}
+\bookchoices[mode=vertical]{异步通信方式中，全互锁协议最慢}{异步通信方式中，不互锁协议的可靠性最差}{同步通信方式中，同步时钟信号可由各设备提供}{半同步通信方式中，握手信号的采样由同步时钟控制}
+\bookquestion{【2016 统考真题】下列关于总线设计的叙述中，错误的是（\quad）。}\label{ex:bus-timing-q16}
+\bookchoices[mode=vertical]{并行总线传输比串行总线传输速度快}{采用信号线复用技术可减少信号线数量}{采用突发传输方式可提高总线数据传输速率}{采用分离事务通信方式可提高总线利用率}
+\bookquestion{【2017 统考真题】下列关于多总线结构的叙述中，错误的是（\quad）。}\label{ex:bus-timing-q17}
+\bookchoices[mode=two]{靠近 CPU 的总线速度较快}{存储器总线可支持突发传送方式}{总线之间须通过桥接器相连}{PCI-Express$\times16$ 采用并行传输方式}
+\bookquestion{【2018 统考真题】下列选项中，可提高同步总线数据传输速率的是（\quad）。}\label{ex:bus-timing-q18}
+\orgromantwo{增加总线宽度}{提高总线工作频率}{支持突发传输}{采用地址/数据线复用}
+\bookchoices[mode=four]{仅 I、II}{仅 I、II、III}{仅 III、IV}{I、II、III 和 IV}
+\bookquestion{【2021 统考真题】下列关于总线的叙述中，错误的是（\quad）。}\label{ex:bus-timing-q19}
+

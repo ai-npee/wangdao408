@@ -1,0 +1,50 @@
+% Source page: pages-108
+\begin{booktext}
+生产者-消费者进程的实现如下：
+\end{booktext}
+% Sub-point margin correction for the framed listing split.
+\enlargethispage{.3bp}
+\begin{bookcode}
+semaphore mutex=1;                           //互斥访问缓冲区
+semaphore empty=n;                           //空缓冲区数量
+semaphore full=0;                            //满缓冲区数量
+producer(){                                  //生产者进程
+    while(1){
+        生产一个产品
+        P(empty); （要用什么，P 一下）        //申请一个空缓冲区
+        P(mutex); （互斥夹紧）               //进入临界区
+        将产品放入缓冲区
+        V(mutex); （互斥夹紧）               //退出临界区
+        V(full); （提供什么，V 一下）         //满缓冲区数加 1
+    }
+}
+consumer(){                                  //消费者进程
+    while(1){
+        P(full);                             //申请一个满缓冲区
+        P(mutex);                            //进入临界区
+        从缓冲区中取出一个产品
+        V(mutex);                            //退出临界区
+        V(empty);                            //空缓冲区数加 1
+        消费产品
+    }
+}
+\end{bookcode}
+\begin{booktext}
+需特别注意：对 empty 和 full 的 P 操作必须置于对 mutex 的 P 操作之前。若顺序颠倒，例如生产者先执行 P(mutex)再执行 P(empty)，则消费者先执行 P(mutex)再执行 P(full)可能导致死锁。试想：当缓冲区已满（\(\text{empty}=0\)），若生产者先获取 mutex，随后因 P(empty)而阻塞；此时消费者欲取产品，却因 mutex 已被生产者持有而无法进入临界区执行 P(full)和消费操作。结果，生产者等待消费者释放空位，消费者等待生产者释放 mutex，双方互相阻塞，导致死锁。同理，当缓冲区为空（\(\text{full}=0\)）时，若消费者先获取 mutex 再执行 P(full)，也会因无法继续而阻塞，进而阻止生产者进入临界区放入产品，同样导致死锁。因此，必须先申请资源状态（empty 或 full），再申请互斥访问（mutex），以确保进程不会在持有互斥锁的同时等待资源，从而避免死锁。
+
+下面再看一个较为复杂的生产者-消费者问题。
+
+\noindent\hspace*{\parindent}\bookhei{问题描述：}
+
+桌上有一个盘子，最多只能容纳一个水果。爸爸专门向盘中放入苹果，妈妈专门放入橘子；女儿只吃盘中的苹果，儿子只吃盘中的橘子；只有当盘子为空时，爸爸或妈妈才能向其中放入一个水果；只有当盘中有自己所需的水果时，儿子或女儿才能从中取出并食用。
+
+\noindent\hspace*{\parindent}\bookhei{问题分析：}
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{关系分析}。爸爸和妈妈在向盘中放入水果时存在互斥关系；爸爸与女儿、妈妈与儿子之间分别构成同步关系（爸爸放苹果后，女儿才能取用；妈妈放橘子后，儿子才能取用）；儿子与女儿各自等待不同的水果，因此他们之间既无互斥也无同步关系。
+\item \bookkai{整理思路}。可抽象为两个生产者（爸爸、妈妈）和两个消费者（女儿、儿子），共享一个容量为 1 的缓冲区。由于不同类型的产品（苹果、橘子）需由不同的消费者消费，故不能仅使用一个 full 信号量来表示满状态，而需为每种产品设置独立的同步信号量。
+\item \bookkai{信号量设置}。互斥信号量 plate，控制对盘子的互斥访问，初值为 1；同步信号量 apple，表示盘中是否有苹果，初值为 0；同步信号量 orange，表示盘中是否有橘子，初值为 0。
+\end{booksteps}
+\begin{booktext}
+进程的实现如下：
+\end{booktext}

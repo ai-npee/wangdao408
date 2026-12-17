@@ -1,0 +1,27 @@
+% Source page: pages-214.
+\begin{booktext}
+各新增字段的说明如下：
+\end{booktext}
+\begin{bookbullets}
+\item \bookkai{状态位} \(P\)（\bookkai{存在位}）。标记该页是否已调入内存，供地址变换时判断是否触发缺页中断。
+\item \bookkai{访问字段} \(A\)。记录本页在一段时间内的访问次数，或记录自上次访问以来的时间间隔，供页面置换算法选择换出页面时参考。
+\item \bookkai{修改位} \(M\)（\bookkai{脏位}）。标记该页调入内存后是否被修改过，以决定换出时是否需写回外存。
+\item \bookkai{外存地址}。指示该页在外存中的存放位置（通常为物理块号），供调页时将其读入内存。
+\end{bookbullets}
+\bookpoint{缺页中断机构}\label{point:os-page-fault-handler}
+\booktrack{缺页处理的过程及效率分析（2011、2013、2014、2020、2022）}
+\booktrack{缺页异常导致进程状态的变化（2023）}
+\begin{booktext}
+在请求分页系统中，当进程访问的页面尚未调入内存时，硬件会自动触发\bookkai{缺页中断}，由操作系统的\bookkai{缺页中断处理程序}处理：将所需页面从外存调入内存（必要时先换出一页）。具体而言，若内存中有空闲页框，则分配一个页框，将所缺页面从外存装入，并更新页表中相应的表项；若无空闲页框，则需先由页面置换算法选择一个页面淘汰，若该页在内存中被修改过，则必须将其写回外存，否则可直接丢弃。由于页面调入通常涉及较长时间的磁盘 I/O 操作，系统在此期间可能会调度其他进程运行；待所需页面调入完成后，重新执行引发缺页的那条指令。
+
+缺页中断作为一种内中断，其处理过程与其他中断类似，也需经历保护 CPU 现场、分析中断原因、转入中断处理程序、恢复 CPU 现场等步骤。然而，它具有以下两个显著特点：
+\end{booktext}
+\begin{bookbullets}
+\item 在指令执行期间触发，由当前指令的地址访问直接引发，而非在指令执行完毕之后。
+\item 一条指令在执行过程中可能引发多次缺页中断。例如，在执行指令 copy A to B 时，若该指令本身及其两个操作数各自跨越两个页面，则最多可能引发 6 次缺页中断。
+\end{bookbullets}
+\bookpoint{地址变换机构}\label{point:os-demand-paging-address-translation}
+\begin{booktext}
+在基本分页系统地址变换机构的基础上，请求分页系统为支持虚拟存储器，增加了缺页中断触发机制。请求分页系统的地址变换过程如\bookfigref{fig:os-demand-paging-translation-flow}所示。
+\end{booktext}
+\bookfigure{figures/os-03-20}{请求分页中的地址变换过程}{fig:os-demand-paging-translation-flow}

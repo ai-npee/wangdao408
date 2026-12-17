@@ -1,0 +1,45 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line cap=round,line join=round,every node/.style={font=\fontsize{7.1bp}{8bp}\selectfont,inner sep=1bp}]
+\newcommand\NetTwistCore[1]{%
+  \draw[fill=white,line width=.7bp] (0,3) rectangle (#1,9);
+  \draw[fill=white,line width=.7bp] (0,-8) rectangle (#1,-2);
+  \foreach \y in {-5,6}{
+    \draw[line width=1.4bp] (#1,\y) .. controls +(7,5) and +(-7,-5) .. ++(28,0);
+    \draw[line width=1.4bp] (#1,\y) .. controls +(7,-5) and +(-7,5) .. ++(28,0);
+  }
+}
+\newcommand\NetOuterJacket{%
+  \fill (-43,-14) rectangle (-2,14);
+  \fill (-43,0) ellipse [x radius=6,y radius=14];
+  \draw[white,line width=1.25bp] (-47,7)--(-3,7);
+  \draw[fill=white,line width=.9bp] (-2,0) ellipse [x radius=5,y radius=14];
+}
+\begin{scope}[shift={(0,0)}]
+\NetOuterJacket
+\draw[line width=.7bp] (-2,0) ellipse [x radius=2.4,y radius=9];
+\NetTwistCore{43}
+\draw[black!65](-27,-13)--(-29,-20) (19,-8)--(19,-20) (55,-5)--(59,-20);
+\node[align=center,anchor=north] at(-29,-20){聚氯乙烯\\套层};
+\node[anchor=north] at (19,-20){绝缘层};
+\node[anchor=north] at(59,-20){铜线};
+\node at(14,-42){(a) 非屏蔽双绞线};
+\end{scope}
+\begin{scope}[shift={(148,0)}]
+\NetOuterJacket
+\filldraw[fill=white,line width=.7bp](-2,-10) rectangle (24,10);
+\begin{scope}
+\clip(-2,-10)rectangle(24,10);
+\foreach \x in {-4,-2,...,24}{
+  \draw[line width=.35bp] (\x,0) ellipse[x radius=3,y radius=10];
+  \draw[line width=.3bp] (\x-1,-10)--(\x+5,10);
+}
+\end{scope}
+\draw[fill=white,line width=.6bp](24,0)ellipse[x radius=3,y radius=10];
+\begin{scope}[shift={(24,0)}]\NetTwistCore{18}\end{scope}
+\draw[black!65](-27,-13)--(-29,-20) (10,-10)--(9,-20) (32,-8)--(34,-20) (54,-5)--(60,-20);
+\node[align=center,anchor=north] at(-29,-20){聚氯乙烯\\套层};
+\node[anchor=north] at (9,-20){屏蔽层};
+\node[anchor=north] at (35,-20){绝缘层};
+\node[anchor=north] at (60,-20){铜线};
+\node at(14,-42){(b) 屏蔽双绞线};
+\end{scope}
+\end{tikzpicture}%

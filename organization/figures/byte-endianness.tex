@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.62bp,
+ every node/.style={inner sep=0pt,outer sep=0pt,font=\wdsize{7.7}{9}}]
+ \foreach \y/\name/\a/\b/\c/\d
+ in {0/大端方式/01H/23H/45H/67H,38/小端方式/67H/45H/23H/01H}{
+   \draw (0,\y)--(263,\y) (0,\y+16)--(263,\y+16);
+   \foreach \x in {39,85,131,177,223}{\draw (\x,\y)--(\x,\y+16);}
+   \node[anchor=east] at(-6,\y+8){\name};
+   \node at(19,\y+8){$\cdots$};
+   \node at(243,\y+8){$\cdots$};
+   \foreach \x/\addr/\data in {62/0800H/\a,108/0801H/\b,154/0802H/\c,200/0803H/\d}{
+     \node[anchor=south] at(\x,\y-2){\addr};
+     \node at(\x,\y+8){\data};
+   }
+ }
+\end{tikzpicture}%
+

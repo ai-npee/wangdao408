@@ -1,0 +1,22 @@
+% Source page: pages-208
+\NetProofPage
+\begin{booksteps}
+\setcounter{enumi}{2}
+\item 对于网络 210.2.3.0/24：R14 直连该网络，启动后立即构建初始距离向量。首次交换（\(t=0\)）时，R14 将路由信息通告给 R11 和 R15，因此 R11、R14、R15 均立即获得正确的路由，如\bookxref{fig:ch4-routing-app6-rip-1}{图 1}所示。经过 30s 后（第二次交换），R11 通告给 R12，R15 通告给 R13 和 R16，至此 R11～R16 均获得正确的路由，如\bookxref{fig:ch4-routing-app6-rip-2}{图 2}所示，故至少需要 30s。
+\end{booksteps}
+\NetRipEvolutionPair{1}{2}
+\begin{booktext}
+\noindent\hangindent=36bp\hangafter=0 对于网络 210.2.4.0/24：R16 直连该网络。首次交换（\(t=0\)）时，R16 将路由信息通告给 R15，R15 获知路由，如\bookxref{fig:ch4-routing-app6-rip-3}{图 3}所示。30s 后，R15 通告给 R13 和 R14，此时 R16、R15、R13、R14 全部获知路由，如\bookxref{fig:ch4-routing-app6-rip-4}{图 4}所示；再经过 30s（共 60s），R14 通告给 R11，R13 通告给 R12，此时 R11～R16 全部获知路由，如\bookxref{fig:ch4-routing-app6-rip-5}{图 5}所示，故至少需要 60s。
+\end{booktext}
+\NetRipEvolutionPair{3}{4}
+\par\begingroup\centering\NetRipEvolutionItem{5}\par\endgroup\addvspace{4bp}
+\begin{booksteps}
+\setcounter{enumi}{3}
+\item R44 属于 AS4，R13 属于 AS1，二者位于不同的自治系统中，因此 R44 向 R13 通告路由通过 eBGP（外部 BGP）会话完成。使用 UPDATE 报文通告路由信息。R13 向同属 AS1 的 R14 和 R15 通告该路由，通过 iBGP（内部 BGP）会话完成。
+\item BGP 在无策略约束时，优先选择跳数最少的路由。依题意，从 R11 和 R13 离开都会经过 3 个 AS，从 R12 离开会经过 4 个 AS。从 R11 与 R13 离开的跳数相等。此时，应采用热土豆路由选择算法，让分组经过最少的转发次数离开 AS1。由于 AS1 采用的是 RIP，因此 R14 会选择距离最近的 R11 转发；类似地，R15 会选择距离最近的 R13 转发。
+\end{booksteps}
+\booksection{IP 多播}\label{sec:ip-multicast}
+\booksubsection{多播的概念}\label{subsec:multicast-concept}
+\begin{booktext}
+多播（也称组播）是让源主机一次发送的单个分组可以抵达用一个组地址标识的若干目的主
+\end{booktext}

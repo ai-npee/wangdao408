@@ -1,0 +1,44 @@
+% Source page: pages-016
+\begin{tikzpicture}[x=1bp,y=-1bp,>=Stealth,line width=.48bp,
+ every node/.style={font=\fontsize{7.25bp}{9bp}\selectfont,inner sep=1bp}]
+\path[use as bounding box](0,0)rectangle(339,125);
+\draw[fill=black!22](23,0)rectangle(44,14);\node at(33.5,7){数据};
+\foreach \i/\n/\t in {0/5/应用层,1/4/传输层,2/3/网络层,3/2/数据链路层,4/1/物理层}{
+ \pgfmathsetmacro\y{20+21*\i}
+ \draw(0,\y)rectangle(66,{\y+21});\node at(33.5,{\y+10.5}){\n\enspace\t};
+ \path[fill=black!22,draw,shift={(33.5,\y-5.5)}](-2,-1)--(2,-1)--(2,3)--(4.2,3)--(0,7)--(-4.2,3)--(-2,3)--cycle;
+}
+\draw[densely dotted,->](71,46)--(71,101);\node[align=center]at(79,74){封\\装};
+\foreach \i in {0,...,5}{
+ \pgfmathsetmacro\y{21.3*\i}
+ \begin{scope}[shift={(0,\y)}]
+ \ifnum\i<5
+ \draw[fill=black!22](145,0)rectangle(166,14);\node at(155.5,7){数据};
+ \path[fill=black!22,draw,shift={(155.5,17.4)}](-2,-3)--(2,-3)--(2,1)--(4.2,1)--(0,5)--(-4.2,1)--(-2,1)--cycle;
+ \ifnum\i>0
+ \foreach \j in {1,...,\i}{
+ \pgfmathsetmacro\x{145-10*\j}
+ \pgfmathtruncatemacro\n{6-\j}
+ \draw(\x,0)rectangle+ (10,14);\node at({\x+5},7){\(\mathrm{H}_{\n}\)};}
+ \fi
+ \ifnum\i=4 \draw(166,0)rectangle(176,14);\node at(171,7){\(\mathrm{T}_2\)};\fi
+ \else
+ \draw(105,0)rectangle(176,14);\node at(140.5,7){10100比特流110100};
+ \fi
+ \end{scope}}
+\draw[dashed](219,48)rectangle(339,124);
+\node[anchor=west]at(223,58){例如：};
+\foreach \x/\n in {256/3,266/4,276/5}{
+ \draw(\x,64)rectangle+(10,14);\node at({\x+5},71){\(\mathrm{H}_{\n}\)};
+ \draw({\x+10},108)rectangle+(10,14);\node at({\x+15},115){\(\mathrm{H}_{\n}\)};}
+\node[anchor=west]at(223,71){2-SDU};
+\draw[fill=black!22](286,64)rectangle+(21,14);\node at(296.5,71){数据};
+\node[anchor=west]at(223,93){2-PCI};
+\draw(256,85)rectangle+(10,14);\node at (261,92){\(\mathrm{H}_2\)};
+\node at (271,92){\&};
+\draw(276,85)rectangle+(10,14);\node at (281,92){\(\mathrm{T}_2\)};
+\node[anchor=west]at(223,115){2-PDU};
+\draw(256,108)rectangle+(10,14);\node at(261,115){\(\mathrm{H}_2\)};
+\draw[fill=black!22](296,108)rectangle+(21,14);\node at(306.5,115){数据};
+\draw(317,108)rectangle+(10,14);\node at(322,115){\(\mathrm{T}_2\)};
+\end{tikzpicture}

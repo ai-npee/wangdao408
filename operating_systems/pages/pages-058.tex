@@ -1,0 +1,36 @@
+% Source page: pages-058
+\bookquestion{【2025 统考真题】某系统中进程的虚拟地址空间包括内核区、用户栈、运行时堆、可读/写数据段、只读代码段等区域，其布局如\bookxref{fig:os-practice-virtual-memory-2025}{下图}所示，图中阴影部分表示未占用区域。现有 C 语言程序的部分代码如下。}\label{ex:os-process-virtual-space-2025}
+\oslockedtargetfigure{figures/os-ex-virtual-memory-2025}{fig:os-practice-virtual-memory-2025}
+\wdrow{请回答下列问题。}
+\begin{osquestionsteps}
+\item 上述程序执行时，其进程控制块位于哪个区域？执行 scanf()等待键盘输入时，该进程处于什么状态？
+\item main()函数的代码位于哪个区域？其直接调用的哪些函数的功能需通过执行驱动程序实现？
+\item 变量 ptr 被分配在哪个区域？若变量 length 未被分配在寄存器中，则会被分配在哪个区域？ptr 指向的字符串位于哪个区域？
+\end{osquestionsteps}
+\end{osquestions}
+\booksubsection{答案与解析}\label{subsec:os-process-and-thread-solutions}
+\bookgroup{单项选择题}
+\begin{osanswers}
+\osanswer{C}
+\begin{booktext}
+进程映像是 PCB、程序段和数据的组合，其中 PCB 是进程存在的唯一标志。
+\end{booktext}
+\osanswer{C}
+\begin{booktext}
+每个进程包含独立的地址空间，进程各自的地址空间是私有的，只能执行自己地址空间中的程序，且只能访问自己地址空间中的数据，相互访问会导致指针的越界错误（学完内存管理将有更好的认识）。因此，进程之间不能直接交换数据，但可利用操作系统提供的共享文件、消息传递、共享存储区等进行通信。
+\end{booktext}
+\osanswer{A}
+\begin{booktext}
+动态性是进程最重要的特性，以此来区分文件形式的静态程序。操作系统引入进程的概念，是为了从变化的角度动态地分析和研究程序的执行。
+\end{booktext}
+\osanswer{A}
+\begin{booktext}
+进程是一个独立的运行单位，也是操作系统进行资源分配和调度的基本单位，它包括 PCB、程序和数据以及执行栈区，仅仅说进程是在多程序环境下的完整程序是不合适的，因为程序是静态的，它以文件形式存放在计算机的硬盘内，而进程是动态的。
+\end{booktext}
+\osanswer{D}
+\begin{booktext}
+并发进程可能因等待资源或因被抢占 CPU 而暂停运行，其生命周期是不连续的。执行速度会影响进程之间的执行顺序和内存冲突问题，从而导致不同的操作结果。并发进程之间存在相互竞争和制约，导致每次运行可能得到不同的结果，选项 D 正确。
+\end{booktext}
+\osanswer{A}
+\begin{booktext}
+选项 B 错在优先级分静态和动态两种，动态优先级是根据运行情况而随时调整的。选项 C%

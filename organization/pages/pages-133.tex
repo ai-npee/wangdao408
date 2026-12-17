@@ -1,0 +1,30 @@
+\booktrack{TLB、Cache 和 Page 缺失组合的分析（2010）}
+\begin{booktext}
+CPU 一次访存操作可能涉及 TLB、页表、Cache、主存和磁盘的访问，访问过程如\bookfigref{fig:cpu-tlb-memory-flow}所示。可见，CPU 访存过程中存在三种缺失情况：
+\end{booktext}
+\begin{bookcircledsteps}
+\item \bookbold{TLB 缺失}：要访问的虚页号不在 TLB 中；
+\item \bookbold{Cache 缺失}：要访问的主存块不在 Cache 中；
+\item \bookbold{Page 缺失}：要访问的页面不在主存中。
+\end{bookcircledsteps}
+\begin{booktext}
+TLB 是页表项的缓存，因此 Page 缺失时，TLB 也必然缺失。同理，Cache 是主存的副本，因此 Page 缺失时，Cache 中也不可能有对应的数据。这三种缺失的组合情况见\booktabref{tab:tlb-page-cache-miss}。
+\end{booktext}
+\bookfigure{figures/cpu-tlb-memory-flow}{带 TLB 虚拟存储器的 CPU 访存过程}{fig:cpu-tlb-memory-flow}
+% The scan jumps from table 3.1 to table 3.3; no missing table is invented.
+\stepcounter{table}
+\orgbooktable{TLB、Page、Cache 三种缺失的可能组合情况}{tab:tlb-page-cache-miss}{%
+\begin{tabular}{c|c|c|c|l}
+\toprule
+\bookbold{序\quad 号}&\textbf{TLB}&\textbf{Page}&\textbf{Cache}&\multicolumn{1}{c}{\bookbold{说\quad 明}}\\\midrule
+1&命中&命中&命中&TLB 命中则 Page 一定命中，信息在主存，就可能在 Cache 中\\\hline
+2&命中&命中&缺失&TLB 命中则 Page 一定命中，信息在主存，也可能不在 Cache 中\\\hline
+3&缺失&命中&命中&TLB 缺失但 Page 可能命中，信息在主存，就可能在 Cache 中\\\hline
+4&缺失&命中&缺失&TLB 缺失但 Page 可能命中，信息在主存，也可能不在 Cache 中\\\hline
+5&缺失&缺失&缺失&TLB 缺失则 Page 也可能缺失，信息不在主存，也一定不在 Cache\\\bottomrule
+\end{tabular}}
+\begin{booktext}
+最好的情况是第 1 种组合，此时无须访问主存；第 2 种和第 3 种组合需要访问一次主存；第 4 种组合需要访问两次主存；第 5 种组合发生“缺页异常”，需要访问磁盘，并至少访问两次主存。Cache 缺失处理由硬件自动完成；缺页处理由操作系统通过“缺页异常处理程序”实现，具体步骤包括调入所需页面、更新页表等；TLB 缺失既可用硬件处理，也可用软件处理。
+\end{booktext}
+\booknotice{在《操作系统考研复习指导》的第 3 章中，介绍了在同时具有 TLB 和 Cache 的存储系统中虚实地址转换的实例，读者可以结合该内容进行学习。}
+

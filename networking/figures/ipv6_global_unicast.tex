@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.84bp,font=\wdsize{7.9}{9.3}]
+\foreach \y in {0,27.4,54.8}{\draw(0,\y)rectangle(298,\y+13.7);}
+\draw(160,27.4)--(160,41.1) (113.8,0)--(113.8,13.7) (192.3,0)--(192.3,13.7);
+\node[inner sep=0bp]at(149,61.7){节点地址（128位）};
+\node[inner sep=0bp]at(80,34.3){子网前缀（\(n\)位）};
+\node[inner sep=0bp]at(229,34.3){接口标识符（\(128-n\)位）};
+\node[inner sep=0bp]at(56.9,6.9){全球路由选择前缀（\(n\)位）};
+\node[inner sep=0bp]at(153.1,6.9){子网标识符（\(m\)位）};
+\node[inner sep=0bp]at(245.1,6.9){\scalebox{.92}[1]{接口标识符（\(128-n-m\)位）}};
+\end{tikzpicture}

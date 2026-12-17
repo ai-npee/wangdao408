@@ -1,0 +1,10 @@
+% Source page: pages-311; initial tree for 5 sequential insert/delete operations.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.65}{9}]
+\input{figures/b-tree-flow-tools}\tikzset{bnode/.append style={rounded corners=2bp,minimum height=11.5bp}}
+\btnode{r}{0}{0}{28}{50}
+\btnode{a}{-38}{-24}{28}{30}\btnode{b}{39}{-24}{28}{80}
+\btnode{c}{-61}{-48}{28}{8\enspace20}\btnode{d}{-22}{-48}{28}{35\enspace40}
+\btnode{e}{22}{-48}{28}{60}\btnode{f}{61}{-48}{28}{100}
+\draw(r.south)--(a.north) (r.south)--(b.north);
+\draw(a.south west)--(c.north) (a.south east)--(d.north) (b.south west)--(e.north) (b.south east)--(f.north);
+\end{tikzpicture}

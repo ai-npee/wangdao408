@@ -1,0 +1,63 @@
+\begin{booktext}
+ISA 规定的内容主要包括：
+\end{booktext}
+\begin{booksteps}
+\item 指令格式、寻址方式、操作类型，以及各操作所需操作数的个数、类型和寻址约束。
+\item 操作数的数据类型，以及是按大端还是小端方式存放。
+\item 程序可访问的寄存器编号、数量和位数，存储空间的大小及编址方式。
+\item 程序员可见的控制状态，如程序计数器、条件码的定义与行为等。
+\end{booksteps}
+\begin{booktext}
+ISA 规定了机器级程序的格式，因此机器语言或汇编语言程序员必须熟悉所用机器的 ISA。然而，大多数程序员使用高级语言（如 C/C++/Java）编程，因其开发效率高且不易出错。但高级语言的抽象层较高，隐藏了许多机器级细节，导致程序员难以利用与硬件结构相关的优化手段提升性能。若能充分理解 ISA 及底层硬件特性，则能开发出性能更优的程序。
+\end{booktext}
+\booksubsection{指令的基本格式}\label{subsec:instruction-format}
+\begin{booktext}
+一条指令是机器语言的一个语句，由一组有意义的二进制代码组成。其基本格式如下：
+\end{booktext}
+\bookgrid{\orgmaptarget{tab:instruction-format}{\begin{tabular}{|c|c|}\hline
+\makebox[82bp]{操作码字段}&\makebox[82bp]{地址码字段}\\\hline
+\end{tabular}}}
+\begin{booktext}
+其中，操作码指明指令应执行的操作及功能，是识别指令、理解其作用以及确定地址码含义的关键，例如指示算术加法或减法、程序转移或返回等。地址码给出被操作信息（指令或数据）的地址，包括源操作数地址、目的操作数地址、转移目标地址或子程序入口地址等。
+
+指令字长是指一条指令所包含的二进制位数，取决于操作码长度、地址码长度及地址码个数。在一个指令系统中，若所有指令字长相等，则称为\bookkai{定长指令字结构}。定长指令取指和译码简单，有利于流水线实现。若指令字长随功能而异，则称为\bookkai{变长指令字结构}。由于主存通常按字节编址，指令字长通常为字节的整数倍。
+
+根据指令中操作数地址码数目的不同，可将指令分为以下几种格式。
+\end{booktext}
+\booktrack{根据指令格式及相关编码条件组合成机器代码（2015）}
+\bookpoint{零地址指令}
+\bookgrid{\orgmaptarget{tab:instruction-zero-address}{\begin{tabular}{l|c|}
+\cline{2-2}\makebox[40bp][l]{零地址：}&\makebox[56bp]{OP}\\\cline{2-2}
+\end{tabular}}}
+\begin{booktext}
+仅包含操作码，无显式地址。此类指令有两种情况：
+\end{booktext}
+\begin{booksteps}
+\item 无须操作数的指令，如空操作、停机、关中断等。
+\item 用于堆栈计算机的运算指令，其操作数隐含从栈顶和次栈顶弹出，运算结果压回栈顶。
+\end{booksteps}
+\bookpoint{一地址指令}
+\bookgrid{\orgmaptarget{tab:instruction-one-address}{\begin{tabular}{l|c|c|}
+\cline{2-3}\makebox[40bp][l]{一地址：}&\makebox[36bp]{OP}&\makebox[36bp]{$A_1$}\\\cline{2-3}
+\end{tabular}}}
+\begin{booktext}
+其具体形式由操作码决定，常见有两种：
+\end{booktext}
+\begin{booksteps}
+\item 单操作数指令：按 $A_1$ 地址读取操作数，进执行 OP 操作后结果存回 $A_1$。
+
+指令含义：$\text{OP}(A_1)\to A_1$
+
+如加 1、减 1、求反、求补、移位等。
+\item 累加器型双操作数指令：$A_1$ 为源操作数地址，另一操作数隐含在 ACC，结果存入 ACC。
+
+指令含义：$(\text{ACC})\text{OP}(A_1)\to\text{ACC}$
+\end{booksteps}
+\begin{booktext}
+若地址码为主存地址，完成一条一地址指令需 3 次访存（取指 1 次，取数 1 次，存结果 1 次）。
+\end{booktext}
+\bookpoint{二地址指令}
+\bookgrid{\orgmaptarget{tab:instruction-two-address}{\begin{tabular}{l|c|c|c|}
+\cline{2-4}\makebox[40bp][l]{二地址：}&\makebox[36bp]{OP}&\makebox[36bp]{$A_1$}&\makebox[36bp]{$A_2$}\\\cline{2-4}
+\end{tabular}}}
+

@@ -1,0 +1,41 @@
+\bookpoint{R 型运算类指令数据通路}
+\begin{booktext}
+R 型指令指的是操作数全部来自通用寄存器、运算结果也写回通用寄存器的算术/逻辑运算指令。以加法指令为例：
+\end{booktext}
+\begin{bookcode}
+add rd, rs, rt          #R[rs]+R[rt]→R[rd]
+\end{bookcode}
+\noindent\begin{minipage}[t]{.43\linewidth}\vspace{0bp}
+\begin{booktext}
+\bookfigref{fig:r-type-datapath} 展示了 R 型指令相关的数据通路示意图。该数据通路能够对两个寄存器 Rs 和 Rt 的内容进行运算，并将结果写回 Rd 寄存器。例如，add 和 sub 等指令还需判断运算结果是否溢出，仅当不溢出时才将结果写回 Rd 寄存器；发生溢出时，会触发异常处理。
+
+指令中的 Rs 和 Rt 是两个源操作数寄存器的编号，Rd 是目的寄存器的编号。因此，
+\end{booktext}
+\end{minipage}\hfill\begin{minipage}[t]{.555\linewidth}\vspace{0bp}
+\bookfigure{figures/r-type-datapath}{R 型指令相关的数据通路示意图}{fig:r-type-datapath}
+\end{minipage}\par
+\begin{orgbullets}
+\item 寄存器堆的两个读地址端 Ra 和 Rb 应分别与 Rs 和 Rt 相连。
+\item 写地址端 Rw 应与 Rd 相连。
+\item ALU 的运算结果通过总线 busW 连至寄存器堆的写数据端。
+\end{orgbullets}
+\begin{booktext}
+控制信号 RegWr 作为寄存器堆的写使能信号，在 RegWr 为 1 且无溢出的情况下，运算结果才被写入寄存器堆。具体来说，RegWr 信号和溢出标志位 Overflow 通过“与”门组合后，决定是否允许写入寄存器堆。显然，在 R 型指令执行期间，RegWr 信号应始终为 1。
+
+此外，ALU 的操作类型由控制信号 ALUctr 决定。假设 ALU 支持 $N$ 种不同的运算，则 ALUctr 至少需要$\lceil\log_2 N\rceil$位来选择具体的运算类型。
+
+由于单周期处理器必须在一个时钟周期内完成指令，其\bookbold{数据通路中不设置指令寄存器（IR）}，而直接从指令存储器中取指令并解析执行，否则仅取指令到 IR 就需一个时钟周期。
+\end{booktext}
+\bookpoint{I 型运算指令的数据通路}
+\begin{booktext}
+I 型运算指令（立即数运算指令）的核心执行逻辑是，先将指令中的 16 位立即数扩展为 32 位，再将寄存器 Rs 的内容送入 ALU 运算，结果写回目的寄存器 Rt。以有符号加法指令为例：
+\end{booktext}
+\begin{bookcode}
+addi rt, rs, imm16      #R[rs]+SignExt[imm16]→R[rt]
+\end{bookcode}
+\noindent 其中，SignExt[imm16]表示对 16 位立即数进行符号扩展。
+\begin{booktext}
+\bookfigref{fig:i-type-datapath} 是在 R 型指令数据通路（见\bookfigref{fig:r-type-datapath}）基础上，增加支持 I 型指令的功能模块（如立即数扩展器和多路选择器）后形成的通用数据通路。该通路可同时执行 R 型和 I 型运算指令。
+\end{booktext}
+\bookfigure{figures/i-type-datapath}{I 型指令相关的数据通路示意图}{fig:i-type-datapath}
+

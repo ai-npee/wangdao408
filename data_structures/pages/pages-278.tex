@@ -1,0 +1,51 @@
+% Source page: pages-278; applied solutions 05–07 and Section 7.3 opening.
+意用链表实现时，在交换两个结点之前需要保存指向前一结点的指针。
+\end{booktext}
+\bookanswer{\bookhei{【解析】}}
+\begin{dsanswersteps}
+\DSAnswerStep{算法的基本设计思想：}
+\begin{booktext}
+从矩阵 $\boldsymbol A$ 的右上角（最右列）开始比较，若当前元素小于目标值，则向下寻找下一个更大的元素；若当前元素大于目标值，则从右往左依次比较，若目标值存在，则只可能在该行中。
+\end{booktext}
+\DSAnswerStep{算法的实现：}
+\begin{dsbalancedcode}
+bool findkey(int A[][],int n,int k){
+    int i=0,j=n-1;
+    while(i<n&&j>=0){                 //离开边界时查找结束
+        if(A[i][j]==k) return true;  //查找成功
+        else if(A[i][j]>k) j--;      //向左移动，在该行内寻找目标值
+        else i++;                    //向下移动，查找下一个更大的元素
+    }
+    return false;                    //查找失败
+}
+\end{dsbalancedcode}
+\DSAnswerStep{比较次数不超过 $2n$ 次，时间复杂度为 $O(n)$；空间复杂度为 $O(1)$。}
+\end{dsanswersteps}
+\bookanswer{\bookhei{【解答】}}
+\begin{dsanswersteps}
+\DSAnswerStep{折半查找要求元素有序顺序存储，字符串默认按字典序排序（字典序是一种比较两个字符串大小的方法，它按字母顺序从左到右逐个比较对应的字符，若某一位可以比较出大小，则不再继续比较后面的字符，如 $\mathrm{abd}<\mathrm{acd}$、$\mathrm{abc}<\mathrm{abcd}$ 等），对本题来说 $\mathrm{do}<\mathrm{for}<\mathrm{repeat}<\mathrm{while}$。若各个元素的查找概率不同，折半查找的性能不一定优于顺序查找。采用顺序查找时，元素按其查找概率的降序排列时查找长度最小。}
+\begin{booktext}
+\noindent\hspace*{36bp}采用顺序存储结构，数据元素按其查找概率降序排列。采用顺序查找方法。
+
+\noindent\hspace*{36bp}查找成功时的平均查找长度 $=0.35\times1+0.35\times2+0.15\times3+0.15\times4=2.1$。
+
+\noindent\hspace*{36bp}此时，显然查找长度比折半查找的更短。
+\end{booktext}
+\DSAnswerStep{答案 1：采用链式存储结构时，只能采用顺序查找，其性能和顺序表一样，类似于上题。数据元素按其查找概率降序排列，构成单链表。采用顺序查找方法。}
+\begin{booktext}
+\noindent\hspace*{36bp}查找成功时的平均查找长度 $=0.35\times1+0.35\times2+0.15\times3+0.15\times4=2.1$。
+
+\noindent\hspace*{36bp}答案 2：还可以构造二叉排序树的形式。采用二叉链表的存储结构，构造二叉排序树，元素的存储方式见\bookxref{fig:word-frequency-bst-applied-answer-07}{下图}。采用二叉排序树的查找方法。
+\end{booktext}
+\begin{bookmap}
+\booktargettop{fig:word-frequency-bst-applied-answer-07}{\input{figures/word-frequency-bst-applied-answer-07}}
+\end{bookmap}
+\begin{booktext}
+\noindent\hspace*{36bp}查找成功时的平均查找长度 $=0.15\times1+0.35\times2+0.35\times2+0.15\times3=2.0$。
+\end{booktext}
+\end{dsanswersteps}
+\booksection{树形查找}\label{sec:search-tree-avl}
+\booksubsection{二叉排序树（BST）}\label{subsec:binary-search-tree}
+\begin{booktext}
+构造一棵二叉排序树的主要目的并非直接输出有序序列，而是利用其有序结构\textbf{支持高效的动态查找、插入和删除操作}。这种非线性结构有利于实现快速的数据访问。
+\end{booktext}

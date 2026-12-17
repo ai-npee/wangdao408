@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.74bp,>=Stealth,b/.style={draw,font=\fontsize{7.45bp}{8.8bp}\selectfont,inner sep=0bp,align=center,minimum width=56.3bp,minimum height=22.4bp}]
+\node[b](a)at(0,0){用户进程P\\发起scanf请求};
+\node[b](b)at(91.5,0){进程P陷入内核态};
+\node[b,minimum width=75.6bp](c)at(185.7,0){执行系统调用服务例程\\初始化I/O参数};
+\node[b](d)at(268.7,0){进程P进入\\阻塞态};
+\node[b](e)at(268.7,37){用户按键};
+\node[b](f)at(185.7,37){键盘I/O接口\\向CPU发起中断};
+\node[b,minimum width=75.6bp](g)at(91.5,37){中断处理程序\\将字符送入内核缓冲区};
+\node[b](h)at(0,37){进程P被唤醒\\加入就绪队列};
+\node[b](i)at(0,76.6){进程P\\重新获得CPU};
+\node[b,minimum width=96.4bp](j)at(91.5,76.6){系统调用服务例程将数据从\\内核缓冲区复制到用户缓冲区};
+\node[b](k)at(185.7,76.6){系统调用返回};
+\node[b](l)at(268.7,76.6){scanf函数解析\\字符并存入变量d};
+\foreach \u/\v in {a/b,b/c,c/d,i/j,j/k,k/l}{\draw[->](\u.east)--(\v.west);}
+\foreach \u/\v in {d/e,h/i}{\draw[->](\u.south)--(\v.north);}
+\foreach \u/\v in {e/f,f/g,g/h}{\draw[->](\u.west)--(\v.east);}
+\end{tikzpicture}

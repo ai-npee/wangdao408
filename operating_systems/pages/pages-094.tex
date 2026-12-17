@@ -1,0 +1,26 @@
+% Source page: pages-094
+位于链表头部，调度程序只需访问头结点即可获得下一个待执行的进程，无须额外搜索，因此选择进程的操作时间复杂度为 \(O(1)\)。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+进程上下文切换需要\bookbold{隔离各进程的执行环境}，并确保新进程正确恢复运行，因此必须更新\bookbold{当前进程的上下文}。通用寄存器和程序计数器属于典型的进程私有状态：前者保存临时数据，后者指向下一条指令地址，两者都必须在切换时保存和恢复。页表基址寄存器存放当前进程页表的物理起始地址。在页式系统中，每个进程都拥有独立的虚拟地址空间和页表，切换时必须更新该寄存器，以激活新进程的地址映射。内核中断向量表基址寄存器指向操作系统内核维护的中断处理入口表，该表是全局共享的系统资源，用于响应中断和异常，其内容由内核统一管理，不随用户进程变化，因此在进程上下文切换时无须更新。
+\end{booktext}
+\end{osanswers}
+\bookgroup{综合应用题}
+\begin{osanswers}
+\oskeepanswer{【解答】}
+\begin{booktext}
+抢占式优先级调度算法，三个作业执行的顺序如\bookxref{fig:os-priority-three-device-solution}{下图}所示。
+
+作业 \(\mathrm{P}_1\) 的优先级最高，周转时间等于运行时间，\(T_1=80\mathrm{ms}\)；作业 \(\mathrm{P}_2\) 的等待时间为 10ms，运行时间为 80ms，周转时间 \(T_2=(10+80)\mathrm{ms}=90\mathrm{ms}\)；作业 \(\mathrm{P}_3\) 的等待时间为 40ms，运行时间为 50ms，因此周转时间 \(T_3=90\mathrm{ms}\)。
+
+三个作业从进入系统到全部运行结束，时间为 90ms。CPU 与外设都是独占设备，运行时间分别为各作业的使用时间之和。CPU 运行时间为 \([(10+10)+20+30]\mathrm{ms}=70\mathrm{ms}\)，\(\mathrm{D}_1\) 为 \((30+20+\allowbreak 20)\mathrm{ms}=70\mathrm{ms}\)，\(\mathrm{D}_2\) 为 \((30+40)\mathrm{ms}=70\mathrm{ms}\)，因此利用率均为 \(70/90=77.8\%\)。
+\end{booktext}
+\osanchoredgrid{fig:os-priority-three-device-solution}{\input{figures/os-ex-priority-three-device-solution}}
+\oskeepanswer{【解答】}
+\begin{booktext}
+作业 A、B、C 的优先级依次递减，采用不可抢占的优先级调度。
+
+在时刻 40，作业 C 释放 CPU，优先级较高的作业 A 获得 CPU；在时刻 60，作业 A 释放 CPU，优先级较高的作业 B 获得 CPU；在时刻 100，作业 B 释放 CPU，优先级高的作业 A 获得 CPU；在时刻 110，作业 A 释放 CPU，作业 C 获得 CPU；在时刻 130，作业 C 释放 CPU，作业 B 获得 CPU；在时刻 160，作业 B 释放 CPU，作业 A 获得 CPU。运行图如\bookxref{fig:os-three-job-merged-solution}{下}所示。
+\end{booktext}
+\osanchoredgrid{fig:os-three-job-merged-solution}{\input{figures/os-ex-three-job-merged-solution}}

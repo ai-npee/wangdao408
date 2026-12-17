@@ -1,0 +1,29 @@
+% Source page: pages-266; last paragraph continues at start of p267.
+\booksubsection{文件的操作}\label{subsec:os-file-operations}
+\begin{booktext}
+文件是一种抽象数据类型。为了正确定义文件，需要明确可对其执行的操作。操作系统提供一系列的系统调用来实现对文件的创建、删除、读/写、打开和关闭等操作。
+\end{booktext}
+\bookpoint{文件的基本操作}\label{point:os-file-basic-operations}
+\begin{booktext}
+最基本的文件操作包括创建文件、删除文件、读文件和写文件等。
+\end{booktext}
+\booksubpoint{创建文件}
+\booktrack{文件创建的过程（2025）}
+\begin{booktext}
+创建文件涉及元数据分配、存储空间预留与目录注册等多个步骤，具体过程如下：\bookcircled{1} \bookkai{合法性与权限校验}，检查文件名是否合法、是否与同目录下已有的文件重名，并验证用户对目标目录是否具有写权限。若任一条件不满足，则创建立即终止。\bookcircled{2} \bookkai{分配索引节点}，从空闲 inode（或 FCB）池中分配一个空闲项，初始化其元数据，包括文件类型、初始大小、访问权限、时间戳以及物理块指针等，并标记为已占用。\bookcircled{3} \bookkai{分配磁盘块}，根据文件预估大小，从空闲磁盘块管理结构中分配相应数量的物理块，并将块地址记录在 inode 中。\bookcircled{4} 在目录中\bookkai{新建目录项}，格式为\(<\)文件名，索引节点号\(>\)，使文件可被检索。\bookcircled{5} \bookkai{更新文件系统元数据}，包括空闲 inode 表、空闲磁盘块结构、目录大小以及修改时间等。\bookcircled{6} \bookkai{打开并返回文件描述符}（可选），若创建后立即打开（见\bookxref{point:os-file-open-close}{下节}），则系统将在进程的打开文件表中创建表项，分配文件描述符，并初始化读/写指针。
+\end{booktext}
+\booksubpoint{删除文件}
+\booktrack{文件删除的过程（2013、2021）}
+\begin{booktext}
+删除文件的步骤包括撤销目录可见性、回收元数据、释放存储空间等，具体过程如下：\bookcircled{1} \bookkai{路径解析与定位}，按路径名逐级查找目录，定位目标文件的目录项，获取其 inode（或 FCB），并验证用户对文件所在目录的写权限。\bookcircled{2} \bookkai{检查使用状态与硬链接计数}，若文件正被打开，则部分系统将延迟物理删除，待所有引用关闭后再回收资源；若硬链接计数（见\bookxref{subsec:os-file-sharing}{4.2.8 节}）大于 1，则仅删除当前目录项并将计数减 1，不回收 inode 与磁盘块；仅当计数为 1 时，才执行完整的删除流程。\bookcircled{3} \bookkai{移除目录中的目录项}，使文件在用户视角下“消失”，完成逻辑删除。\bookcircled{4} \bookkai{释放索引节点}，当链接计数降至 0 时，将 inode 标记为空闲，并归还至空闲管理结构，其元数据彻底失效。\bookcircled{5} \bookkai{释放磁盘块}，根据 inode 中的块指针，将所有数据块和索引块归还至空闲磁盘块管理结构。\bookcircled{6} \bookkai{释放内存临时资源}（可选），包括对应的缓冲区、打开文件表项及内核文件对象等。\bookcircled{7} \bookkai{更新文件系统元数据}，同步更新目录大小、空闲 inode 表及空闲块结构，确保一致性。
+\end{booktext}
+\booksubpoint{读文件}
+\begin{booktext}
+读文件时，首先根据文件名在目录中查找对应目录项，获取文件的索引节点号，进而定位其在外存中的数据块。随后，依据当前读指针的位置，从指定块中读数据，并更新读指针。
+\end{booktext}
+\booksubpoint{写文件}
+\begin{booktext}
+写文件时，系统同样先通过文件名查找目录项，获取索引节点号以定位外存数据块。然后，根据当前写指针的位置，将数据写入相应块，并更新写指针。若写入超出当前分配空间，系统将动态分配新磁盘块并更新 inode（或 FCB）中的块指针。
+\end{booktext}
+\bookpoint{文件的打开与关闭}\label{point:os-file-open-close}
+% Introductory paragraph crosses the source boundary.

@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,line join=round,every node/.style={font=\fontsize{7.5bp}{8.6bp}\selectfont,inner sep=1.1bp}]
+\input{figures/wifi_icons.tex}
+\begin{scope}[shift={(13,0)},scale=1.17]\NetWiLaptop\NetWiRadio\end{scope}
+\begin{scope}[shift={(278,0)},scale=1.17]\NetWiLaptop\NetWiRadio\end{scope}
+\begin{scope}[shift={(84,0)}]\NetWiAccessPoint\end{scope}
+\begin{scope}[shift={(202,0)}]\NetWiAccessPoint\end{scope}
+\draw[->,dashed,line width=.54bp](24,2)--(70,2);
+\draw[->,dashed,line width=.54bp](214,4)--(267,4);
+\draw[line width=.56bp](95,-.7)--(191,-.7);
+\fill[black!79](144,-3.3)ellipse[x radius=12,y radius=4.8];
+\fill[black!49](144,2.0)ellipse[x radius=12,y radius=4.8];
+\draw[white,->,line width=.57bp](138,.2)--(150,4.2) (150,.2)--(138,4.2);
+\node at(4,3){A};
+\node at(293,3){B};
+\node at(97,15){AP1};
+\node at(200,21){AP2};
+\node at(120,11){MAC1};
+\node at(168,11){MAC2};
+\node at(10,-14){地址MAC\(_{\mathrm A}\)};
+\node at(84,-18){地址BSSID1};
+\node at(201,-18){地址BSSID2};
+\node at(280,-14){地址MAC\(_{\mathrm B}\)};
+\end{tikzpicture}%

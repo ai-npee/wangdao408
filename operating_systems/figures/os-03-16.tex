@@ -1,0 +1,44 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.69bp,>=Stealth,
+ t/.style={inner sep=0bp,font=\fontsize{7.4bp}{8.3bp}\selectfont},
+ route/.style={->,line width=.55bp}]
+\node[t]at(283,4){主存};
+\node[t]at(234,24){页表};
+\node[t]at(146,33){段表};
+\draw (0,63)rectangle(29,141.5) (0,98.5)--(29,98.5) (0,122)--(29,122);
+\node[t]at(14.5,80.75){主程序}; \node[t]at(14.5,110.25){子程序}; \node[t]at(14.5,131.75){数据};
+\foreach \y/\N/\mid in {29.5/4/80.75,88.5/3/110.25,137.5/2/131.75}{
+ \pgfmathsetmacro{\bt}{\y+9.8*\N}
+ \pgfmathsetmacro{\ny}{\N-1}
+ \pgfmathsetmacro{\dest}{\y+4.9*\N}
+ \draw (48.5,\y)rectangle(78,\bt);
+ \foreach \zz in {1,...,\ny}{\draw[dashed] (48.5,{\y+9.8*\zz})--(78,{\y+9.8*\zz});}
+ \fill[pattern=north east lines] (48.8,{\bt-4})rectangle(77.7,{\bt-.3});
+ \draw[densely dashed,line width=.4bp] (48.5,{\bt-4})--(78,{\bt-4});
+ \draw[route] (29,\mid)--(48.5,\dest);
+}
+\draw (116.8,39.2)rectangle(201.8,94)
+  (150.7,39.2)--(150.7,94);
+\foreach \yy in {52.9,66.6,80.3}{\draw (116.8,\yy)--(201.8,\yy);}
+\node[t]at(103,46.05){段号};
+\node[t]at(133.7,46.05){页表长度}; \node[t]at(176.25,46.05){页表始址};
+\foreach \yy in {59.75,73.45,87.15}{\foreach \xx in {103,133.7,176.25}{\node[t]at(\xx,\yy){*};}}
+\foreach \y/\N/\mid in {29.5/4/59.75,88.5/3/73.45,137.5/2/87.15}{
+ \pgfmathsetmacro{\bt}{\y+9.8*\N}
+ \pgfmathsetmacro{\ny}{\N-1}
+ \draw (219,\y)rectangle(248.4,\bt);
+ \foreach \zz in {1,...,\ny}{\draw (219,{\y+9.8*\zz})--(248.4,{\y+9.8*\zz});}
+ \draw[route] (201.8,\mid)--(219,\y);
+}
+\foreach \i in {1,3,5,6,9,11,12,13,15}{
+ \fill[black!13] (268.2,{10+9.8*\i})rectangle(297.5,{10+9.8*(\i+1)});
+}
+\draw (268.2,194)..controls (273,199) and (279,199) ..(283,194)
+ ..controls (288,189) and (292,189)..(297.5,194)
+ --(297.5,10)--(268.2,10)--cycle;
+\foreach \i in {1,...,16}{\draw (268.2,{10+9.8*\i})--(297.5,{10+9.8*\i});}
+\foreach \a/\b in {34.4/63.9,44.2/121.85,54/44.3,63.8/73.7,93.4/24.7,103.2/103.1,113/132.5,142.4/142.3,152.2/161.9}{
+ \draw[route] (248.4,\a)--(268.2,\b);
+}
+\node[t]at(47,194){\booksubfig{程序的段页划分}};
+\node[t]at(178,194){\booksubfig{程序的段页表}};
+\end{tikzpicture}

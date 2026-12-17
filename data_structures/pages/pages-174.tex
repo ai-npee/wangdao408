@@ -1,0 +1,30 @@
+% Source page: pages-174; begins with the choices of p173's question 14.
+\bookchoices[mode=two]{\bookkai{$M$ 和 $N$ 有同一双亲}}{\bookkai{$M$ 和 $N$ 可能无公共祖先}}{\bookkai{$M$ 是 $N$ 的孩子}}{\bookkai{$M$ 是 $N$ 的左兄弟}}
+\DSLongQuestion{\bookhei{【2009 统考真题】}将森林转换为对应的二叉树，若在二叉树中，结点 $u$ 是结点 $v$ 的父结点的父结点，则在原来的森林中，$u$ 和 $v$ 可能具有的关系是（\quad）。}
+\wdrow{\bookkai{I.\enspace 父子关系\qquad II.\enspace 兄弟关系\qquad III.\enspace $u$ 的父结点与 $v$ 的父结点是兄弟关系}}
+\bookchoices[mode=four]{\bookkai{只有 II}}{\bookkai{I 和 II}}{\bookkai{I 和 III}}{\bookkai{I、II 和 III}}
+\DSLongQuestion{\bookhei{【2011 统考真题】}已知一棵有 2011 个结点的树，其叶结点数为 116，该树对应的二叉树中无右孩子的结点数是（\quad）。}
+\bookchoices[mode=four]{115}{116}{1895}{1896}
+\DSLongQuestion{\bookhei{【2014 统考真题】}将森林 $F$ 转换为对应的二叉树 $T$，$F$ 中叶结点的个数等于（\quad）。}
+\bookchoices[mode=two]{\bookkai{$T$ 中叶结点的个数}}{\bookkai{$T$ 中度为 1 的结点数}}{\bookkai{$T$ 中左孩子指针为空的结点数}}{\bookkai{$T$ 中右孩子指针为空的结点数}}
+\DSLongQuestion{\bookhei{【2019 统考真题】}若将一棵树 $T$ 转化为对应的二叉树 BT，则下列对 BT 的遍历中，其遍历序列与 $T$ 的后根遍历序列相同的是（\quad）。}
+\bookchoices[mode=two]{\bookkai{先序遍历}}{\bookkai{中序遍历}}{\bookkai{后序遍历}}{\bookkai{按层遍历}}
+\DSLongQuestion{\bookhei{【2020 统考真题】}已知森林 $F$ 及与之对应的二叉树 $T$，若 $F$ 的先根遍历序列是 $a,b,c,d,e,f$，后根遍历序列是 $b,a,d,f,e,c$，则 $T$ 的后序遍历序列是（\quad）。}
+\bookchoices[mode=two]{$b,a,d,f,e,c$}{$b,d,f,e,c,a$}{$b,f,e,d,c,a$}{$f,e,d,c,b,a$}
+\DSLongQuestion{\bookhei{【2021 统考真题】}某森林 $F$ 对应的二叉树为 $T$，若 $T$ 的先序遍历序列是 $a,b,d,c,e,g,f$，中序遍历序列是 $b,d,a,e,g,c,f$，则 $F$ 中树的棵数是（\quad）。}
+\bookchoices[mode=four]{1}{2}{3}{4}
+\DSLongQuestion{\bookhei{【2025 统考真题】}下列关于二叉树及森林的叙述中，正确的是（\quad）。}
+\DSWrapChoices
+ {\bookkai{完全二叉树中不存在度为 1 的结点}}
+ {\bookkai{任意一个森林都可以转换为一棵二叉树}}
+ {\bookkai{二叉树的分支结点数比叶结点数少}}
+ {\bookkai{表达式树的根中保存的是最先计算的运算符}}
+\bookgroup{综合应用题}
+\DSLongQuestion{给定一棵树的先根遍历序列和后根遍历序列，能否唯一确定一棵树？若能，请举例说明；若不能，请给出反例。}
+\DSLongQuestion{将\bookxref{fig:three-tree-forest-conversion-question}{下面}一个由 3 棵树组成的森林转换为二叉树。}
+\begin{bookmap}
+\booktargettop{fig:three-tree-forest-conversion-question}{\input{figures/three-tree-forest-conversion-question}}
+\end{bookmap}
+\DSLongQuestion{已知某二叉树的先序序列和中序序列分别为 \textit{ABDEHCFIMGJKL} 和 \textit{DBHEAIMFCGKLJ}，请画出这棵二叉树，并画出二叉树对应的森林。}
+\DSLongQuestion{编程求以孩子兄弟表示法存储的森林的叶结点数。}
+\DSLongQuestion{以孩子兄弟链表为存储结构，请设计递归算法求树的深度。}

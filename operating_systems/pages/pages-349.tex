@@ -1,0 +1,23 @@
+% Source printed p349; Q23 completes in p350.
+\bookquestion{\bookkai{下列算法中，用于磁盘调度的是（\enspace）。}}\label{ex:os-io-disk-mcq-12}
+\bookchoices[mode=two]{\bookkai{时间片轮转调度算法}}{\bookkai{LRU 算法}}{\bookkai{最短寻道时间优先算法}}{\bookkai{优先级高者优先算法}}
+\bookquestion{\bookkai{以下算法中，（\enspace）可能出现“饥饿”现象。}}\label{ex:os-io-disk-mcq-13}
+\bookchoices[mode=four]{\bookkai{电梯调度}}{\bookkai{最短寻道时间优先}}{\bookkai{循环扫描算法}}{\bookkai{先来先服务}}
+\bookquestion{\bookkai{在以下算法中，（\enspace）可能随时改变磁头的运动方向。}}\label{ex:os-io-disk-mcq-14}
+\bookchoices[mode=four]{\bookkai{电梯调度}}{\bookkai{先来先服务}}{\bookkai{循环扫描算法}}{\bookkai{以上答案都不对}}
+\bookquestion{\bookkai{假设磁盘有 256 个柱面，4 个磁头（盘面），每个磁道有 8 个扇区（编号均从 0 开始）。文件 A 在磁盘上连续存放。若文件 A 中的一个块存放在 5 号柱面、1 号磁头下的 7 号扇区，则文件 A 的下一块应存放在（\enspace）。}}\label{ex:os-io-disk-mcq-15}
+\bookchoices[mode=two]{\bookkai{5 号柱面、2 号磁头下的 7 号扇区}}{\bookkai{5 号柱面、2 号磁头下的 0 号扇区}}{\bookkai{6 号柱面、1 号磁头下的 7 号扇区}}{\bookkai{6 号柱面、1 号磁头下的 0 号扇区}}
+\bookquestion{\bookkai{假设磁盘有 100 个柱面，每个柱面上有 8 个磁道，每个磁道有 8 个扇区。文件 A 含有 6400 个逻辑记录，逻辑记录大小与扇区大小一致，该文件以顺序结构的形式存放在磁盘上。文件的第 0 个逻辑记录存放在磁盘地址（0 号柱面、0 号盘面、0 号扇区）中，则磁盘地址（78 号柱面、6 号盘面、6 号扇区）中存放了该文件的第（\enspace）个逻辑记录。}}\label{ex:os-io-disk-mcq-16}
+\bookchoices[mode=four]{5045}{5046}{5047}{5048}
+\bookquestion{\bookkai{已知某磁盘的平均转速为 \(r\) 秒/转，平均寻道时间为 \(T\) 秒，每个磁道可以存储的字节数为 \(N\)，现向该磁盘读/写 \(b\) 字节的数据，采用随机寻道的方法，每道的所有扇区组成一个簇，其平均访问时间是（\enspace）。}}\label{ex:os-io-disk-mcq-17}
+\bookchoices[mode=four]{\((r+T)b/N\)}{\(b/NT\)}{\((b/N+T)r\)}{\(bT/N+r\)}
+\bookquestion{\bookkai{设磁盘的转速为 3000 转/分，盘面划分为 10 个扇区，则读取一个扇区的时间为（\enspace）。}}\label{ex:os-io-disk-mcq-18}
+\bookchoices[mode=four]{20ms}{5ms}{2ms}{1ms}
+\bookquestion{\bookkai{一个磁盘的转速为 7200 转/分，每个磁道有 160 个扇区，每扇区有 512B，那么理想情况下，其数据传输率为（\enspace）。}}\label{ex:os-io-disk-mcq-19}
+\bookchoices[mode=four]{\(7200\times\text{160KB/s}\)}{7200KB/s}{9600KB/s}{19200KB/s}
+\bookquestion{\bookkai{设一个磁道访问请求序列为 55, 58, 39, 18, 90, 160, 150, 38, 184，磁头的起始位置为 100，若采用 SSTF（最短寻道时间优先）算法，则磁头移动（\enspace）个磁道。}}\label{ex:os-io-disk-mcq-20}
+\bookchoices[mode=four]{55}{184}{200}{248}
+\bookquestion{\bookkai{若当前磁头在 67 号磁道，依次有 4 个磁道号请求为 35, 77, 55, 121，则当采用（\enspace）调度算法时，下一次磁头才可能到达 55 号磁道。}}\label{ex:os-io-disk-mcq-21}
+\bookchoices[mode=two]{\bookkai{循环扫描（向大磁道号方向移动）}}{\bookkai{最短寻道时间优先}}{\bookkai{电梯调度（向小磁道号方向移动）}}{\bookkai{先来先服务}}
+\bookquestion{\bookkai{某磁盘有 1000 个磁道，编号从 0 到 999，当前磁头正在 734 号磁道，且向磁道号增大的方向移动。磁道请求依次为 164, 845, 911, 165, 788, 432, 396, 700, 25，若分别用 SCAN 算法（非 LOOK 调度）和 SSTF 算法完成上述请求后，磁头移过的磁道数分别是（\enspace）。}}\label{ex:os-io-disk-mcq-22}
+\bookchoices[mode=four]{1865, 1543}{1688, 1738}{1239, 1131}{1239, 1738}

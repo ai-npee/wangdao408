@@ -1,0 +1,33 @@
+以及 I/O 传输）最终仍需要通过前端总线汇聚至 CPU。因此，FSB 成为整个系统的唯一高性能通道，其共享式特性反而演变为新的性能瓶颈，严重制约了系统整体吞吐能力的进一步提升。
+\end{booktext}
+\bookpoint{现代集成化总线结构}
+\begin{booktext}
+自 Intel Core i7 处理器起，总线结构迎来新的转变：北桥芯片的核心功能（如内存控制器）被集成到 CPU 内部，传统北桥随之消失，系统互连方式转向\bookbold{片上集成}与\bookbold{点对点互连}。
+
+这一转变带来三大重要优势：
+\end{booktext}
+\begin{booksteps}
+\item \bookbold{内存访问路径缩短}。CPU 可通过片上存储器控制器直接访问主存，无须经过北桥中转。同时，普遍支持多通道 DDR 内存（如双通道、三通道），各通道并行工作，理论带宽近似为单通道的整数倍。例如，三通道 DDR3-1333 的峰值带宽可达单通道的 3 倍。
+\item \bookbold{处理器间高速互连}。多核 CPU 内核之间、多 CPU 芯片之间通过 QPI（QuickPath Interconnect）等点对点高速串行链路实现数据交换。QPI 不仅用于 CPU 间通信，还用于连接 CPU 与 IOH（输入/输出集线器，类似于早期的南桥），大幅提升了互连效率。
+\item \bookbold{I/O 通路直连}。高速外设（如显卡、SSD）通过 PCIe 通道直接接入 CPU，绕过南桥；低速设备则由集成度更高的 PCH（Platform Controller Hub，新一代南桥）统一管理。
+\end{booksteps}
+\booksubsection{本节习题精选}\label{subsec:bus-overview-exercises}
+\bookgroup{单项选择题}
+\bookquestion{挂接在总线上的多个部件（\quad）。}\label{ex:bus-overview-q01}
+\bookchoices[mode=vertical]{只能分时向总线发送数据，并只能分时从总线接收数据}{只能分时向总线发送数据，但可同时从总线接收数据}{可同时向总线发送数据，并同时从总线接收数据}{可同时向总线发送数据，但只能分时从总线接收数据}
+\bookquestion{在计算机系统中，多个系统部件之间信息传送的公共通路称为总线，就其所传送的信息的性质而言，下列（\quad）不是在公共通路上传送的信息。}\label{ex:bus-overview-q02}
+\bookchoices[mode=four]{数据信息}{地址信息}{系统信息}{控制信息}
+\bookquestion{系统总线用来连接（\quad）。}\label{ex:bus-overview-q03}
+\bookchoices[mode=two]{寄存器和运算器部件}{运算器和控制器部件}{CPU、主存和外设部件}{接口和外部设备}
+\bookquestion{计算机使用总线结构便于增减外设，同时（\quad）。}\label{ex:bus-overview-q04}
+\bookchoices[mode=two]{减少信息传输量}{提高信息的传输速度}{减少信息传输线的条数}{提高信息传输的并行性}
+\bookquestion{间址寻址第一次访问内存所得到的信息经系统总线的（\quad）传送到 CPU。}\label{ex:bus-overview-q05}
+\bookchoices[mode=four]{数据总线}{地址总线}{控制总线}{总线控制器}
+\bookquestion{系统总线中地址线的功能是（\quad）。}\label{ex:bus-overview-q06}
+\bookchoices[mode=two]{选择主存单元地址}{选择进行信息传输的设备}{选择外存地址}{指定主存和 I/O 设备接口电路的地址}
+\bookquestion{系统总线中控制线的主要功能是（\quad）。}\label{ex:bus-overview-q07}
+\setcounter{wdoption}{0}
+\wdrow{\wdoptionbox{379bp}{提供时序信号}}
+\wdrow{\wdoptionbox{379bp}{提供主存和 I/O 模块的回答信号}}
+\wdrow{\wdoptionbox{379bp}{提供定时信号、操作命令和各种请求/回答信号等}}
+

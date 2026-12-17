@@ -1,0 +1,38 @@
+% Source page: pages-276; closes the multiple-choice explanations and records applied answers 01–03.
+隔很远的距离，如依次查找下标为 $n/2,n/4,n/8,\cdots$ 的元素，若采用链表（或静态链表），则会使得时间复杂度非常高。\bookcircled{2}\enspace 有序，只有在有序的情况下才能根据上一次的比较情况舍弃一半的序列。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+本题可直接套用书中的\bookxref{eq:indexed-sequential-search-asl-uniform}{结论}“每块记录数 $=\sqrt n$ 时，平均查找长度最小”。解释如下：分块查找的平均查找长度（ASL）等于查找索引表的 ASL 与块内查找的 ASL 之和。设每块含 $s$ 个元素，则块数为 $k=400/s$。总 $\mathrm{ASL}=(k+1)/2+(s+1)/2=(k+s)/2+1$。要使 ASL 最小，需要最小化 $k+s=400/s+s$。根据均值不等式，当 $400/s=s$ 时取最小值，解得 $s=20$。
+\end{booktext}
+\bookgroup{综合应用题}
+\bookanswer{\bookhei{【解答】}}
+\begin{dsanswersteps}
+\DSAnswerStep{平均查找长度不同。因为有序顺序表查找到其关键字值比要查找值大的元素时就停止查找，并报告失败信息，不必查找到表尾；而无序顺序表必须查找到表尾才能确定查找失败。}
+\DSAnswerStep{平均查找长度相同。两者查找到表中元素的关键字值等于给定值时就停止查找。}
+\DSAnswerStep{平均查找长度不同。有序顺序表中关键字相等的元素相继排列在一起，只要查找到第一个就可以连续查找到其他关键字相同的元素。而无序顺序表必须查找全部表中的元素才能找出相同关键字的元素，因此所需的时间不同。}
+\end{dsanswersteps}
+\bookanswer{\bookhei{【解答】}}
+\begin{dsanswersteps}
+\DSAnswerStep{判定树如\bookxref{fig:binary-search-14-key-applied-answer-02}{下图}所示。}
+\begin{bookmap}
+\booktargettop{fig:binary-search-14-key-applied-answer-02}{\input{figures/binary-search-14-key-applied-answer-02}}
+\end{bookmap}
+\DSAnswerStep{若查找 275，依次与表中元素 509, 154, 275 进行比较，共比较 3 次。若查找 684，依次与表中元素 509, 677, 897, 765 进行比较，共比较 4 次。}
+\DSAnswerStep{在查找成功时，会找到图中的某个圆形结点，其平均查找长度为}
+\[
+\booktarget{eq:binary-search-14-success-applied-answer-02}
+\mathrm{ASL}_{\text{成功}}=\frac1{14}\sum_{i=1}^{14}C_i=\frac1{14}(1+2\times2+3\times4+4\times7)=\frac{45}{14}
+\]
+\begin{booktext}
+在查找失败时，会找到图中的某个方形结点，但这个结点是虚构的，最后一次的比较元素为其父结点（圆形结点），所以其平均查找长度为
+\[
+\booktarget{eq:binary-search-14-failure-applied-answer-02}
+\mathrm{ASL}_{\text{不成功}}=\frac1{15}\sum_{i=0}^{14}C_i'=\frac1{15}(3\times1+4\times14)=\frac{59}{15}
+\]
+\end{booktext}
+\end{dsanswersteps}
+\bookanswer{\bookhei{【解答】}}
+\begin{dsanswersteps}
+\DSAnswerStep{先在 \texttt{A[7],A[15],\ldots,A[8n-1]} 内顺序查找，再在区间内折半查找。相应的判定树如\bookxref{fig:block-and-binary-tree-applied-answer-03}{下图}所示。其中，每个关键字下的数字为其查找成功时的关键字比较次数。}
+\DSAnswerStep{等查找概率下，平均每个关键字查找成功的概率为 $1/8n$；0～7 之间的关键字，顺序比较 1 次后，进行折半查找，查找成功的平均查找长度为 $2+3\times2+4\times4$；8～15 之间的关键字，先顺序比较 2 次后，再进入折半查找；以此类推，$8(n-1)$～$8n-1$ 之间的关键字，先顺序比较 $n$ 次，再进入折半查找，如\bookxref{fig:block-and-binary-tree-applied-answer-03}{上图}所示。因此，查找成功的平均查找长度为}

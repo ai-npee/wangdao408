@@ -1,0 +1,36 @@
+程可以并行执行，模拟双核 CPU。当两个线程同时需要某个共享资源时，其中一个线程必须暂时挂起，直到这些资源空闲后才能继续运行。仅选项 B 正确。
+\end{booktext}
+\organswer{C}{ex:multiprocessor-q08}
+\begin{booktext}
+双核是指将两个 CPU 核心集成到一个封装中，核心也称内核，是 CPU 最重要的组成部分，选项 C 正确。主板上有两个 CPU 属于多处理器。超线程技术是模拟实体双核，不能算作真正意义上的双核。时间并行是指流水线技术，空间并行则是指硬件资源的重复，空间并行导致了两类并行机的产生，按 Flynn 分类法分为 SIMD 和 MIMD。
+\end{booktext}
+\organswer{D}{ex:multiprocessor-q09}
+\begin{booktext}
+多核 CPU 的核心通常都是对称的，因此 2.4GHz 双核 CPU 中两个核的主频也是 2.4GHz。早期 CPU 性能提升主要靠提高主频，导致功耗增大，发热量大，而且当主频提高到一定程度后，CPU 性能的提升不再明显，后来转到增加 CPU 核心的方向，将 2 个核心集成到一个芯片内，提供等同双 CPU 的性能，这显然也降低了 CPU 的体积。选项 C 显然正确。在多核 CPU 上运行一个不支持多线程的程序，显然不能发挥多核 CPU 的优势，选项 D 错误。
+\end{booktext}
+\organswer{C}{ex:multiprocessor-q10}
+\begin{booktext}
+多核 CPU 的各核心既可以有独自的 Cache，又可以共享同一个 Cache。只有支持多线程的并行处理程序才能同时在多个核心上运行，发挥多核的优势。选项 C 正确。多任务系统也称多道程序系统，可以运行在单核 CPU 上，宏观上并行，微观上串行。
+\end{booktext}
+\organswer{C}{ex:multiprocessor-q11}
+\begin{booktext}
+单线程程序只有一个执行流，因此多核处理器并不能使其执行速度加快。多核处理器属于 Flynn 分类法的 MIMD 系统。多核处理器是在一个 CPU 上集成了多个执行内核而非控制核心的处理器，选项 C 错误。多核处理器可在一个时钟周期内处理多个并行任务，因此能耗通常更高。
+\end{booktext}
+\organswer{C}{ex:multiprocessor-q12}
+\begin{booktext}
+MIMD 结构分为多计算机系统和多处理器系统。向量处理器是 SIMD 的变体，属于 SIMD 结构。硬件多线程技术在一个核中处理多个线程，可用于单核处理器，选项 C 错误。共享内存多处理器（SMP）具有共享的单一物理地址空间，所有核都可通过存取指令来访问同一片主存地址空间。
+\end{booktext}
+\booksection{本章小结}\label{sec:cpu-summary}
+\begin{booktext}
+本章开头提出的问题的参考答案如下。
+\end{booktext}
+\orgreviewquestion{指令和数据均存放在内存中，计算机如何从时间和空间上区分它们是指令还是数据？}
+\begin{booktext}
+指令和数据在计算机中均以\bookbold{二进制形式}共存于同一内存，内存本身无法区分二者。计算机通过 CPU 的\bookbold{工作阶段}从时间上区分指令与数据：取指发生在取指阶段，取操作数则发生在执行阶段。在\bookbold{空间上}，CPU 根据当前阶段将读出的内容送至\bookbold{不同部件}：取指阶段的数据锁存至指令寄存器供译码，执行阶段的数据写入通用寄存器并送入 ALU 运算。因此，指令与数据的区分并不由内存决定，而由 CPU 的控制信号在特定时序下引导其流向不同寄存器来实现。
+\end{booktext}
+\orgreviewquestion{什么是指令周期和时钟周期？它们之间有何关系？}
+\begin{booktext}
+\bookbold{指令周期}是指 CPU 从内存中取指并完成执行所需的全部时间。在多周期 CPU 中，它包含多个时钟周期；在单周期 CPU 中，则恰好等于一个时钟周期。\bookbold{时钟周期}是主时钟的一个节拍，也是 CPU 操作最基本的时序单位。因此，指令周期与时钟周期的关系取决于处理器结构。
+\end{booktext}
+\orgreviewquestion{什么是微指令？它和\bookxref{ch:instruction-system}{第 4 章}谈到的指令有什么关系？}
+

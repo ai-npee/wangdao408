@@ -1,0 +1,36 @@
+% Source page: pages-011
+\bookchoices[mode=two]{加大时间片}{采用静态页式管理}{优先级 $+$ 非抢占式调度算法}{代码可重入}
+\bookquestion{分时操作系统追求的目标是（\quad）。}\label{ex:os-evolution-time-sharing-goal}
+\bookchoices[mode=two]{充分利用 I/O 设备}{比较快速响应用户}{提高系统吞吐率}{充分利用内存}
+\bookquestion{在分时操作系统中，时间片一定时，（\quad），响应时间越长。}\label{ex:os-evolution-user-count}
+\bookchoices[mode=four]{内存越多}{内存越少}{用户数越多}{用户数越少}
+\bookquestion{在分时操作系统中，为使多个进程能够及时与系统交互，关键的问题是能在短时间内，使所有就绪进程都能运行。当就绪进程数为 100 时，为保证响应时间不超过 $2\mathrm{s}$，此时的时间片最大应为（\quad）。}\label{ex:os-evolution-time-slice-max}
+\bookchoices[mode=four]{$10\mathrm{ms}$}{$20\mathrm{ms}$}{$50\mathrm{ms}$}{$100\mathrm{ms}$}
+\bookquestion{操作系统有多种类型。允许多个用户以交互的方式使用计算机的操作系统，称为（\quad）；允许多个用户将若干作业提交给计算机系统集中处理的操作系统，称为（\quad）；在（\quad）的控制下，计算机系统能及时处理由过程控制反馈的数据，并及时做出响应；在 IBM-PC 中，操作系统称为（\quad）。}\label{ex:os-evolution-os-types}
+\bookchoices[mode=two]{批处理系统}{分时操作系统}{实时操作系统}{微型计算机操作系统}
+\bookquestion{下列各种系统中，（\quad）可以使多个进程并行执行。}\label{ex:os-evolution-parallel-types}
+\bookchoices[mode=four]{分时操作系统}{多处理器系统}{批处理系统}{实时操作系统}
+\bookquestion{下列关于操作系统的叙述中，正确的是（\quad）。}\label{ex:os-evolution-rt-correctness}
+\bookchoices[mode=vertical]{批处理操作系统必须在响应时间内处理完一个任务}{实时操作系统须在规定时间内处理完来自外部的事件}{分时操作系统必须在周转时间内处理完来自外部的事件}{分时操作系统必须在调度时间内处理完来自外部的事件}
+\bookquestion{引入多道程序设计技术的前提条件之一是系统具有（\quad）。}\label{ex:os-evolution-multiprogramming-precondition}
+\bookchoices[mode=four]{多个 CPU}{多个终端}{中断功能}{分时功能}
+\bookquestion{【2016 统考真题】下列关于批处理系统的叙述中，正确的是（\quad）。}\label{ex:os-evolution-2016}
+\begin{osromans}
+\item 批处理系统允许多个用户与计算机直接交互
+\item 批处理系统分为单道批处理系统和多道批处理系统
+\item 中断技术使得多道批处理系统的 I/O 设备可与 CPU 并行工作
+\end{osromans}
+\bookchoices[mode=four]{仅 II、III}{仅 II}{仅 I、II}{仅 I、III}
+\bookquestion{【2017 统考真题】与单道程序系统相比，多道程序系统的优点是（\quad）。}\label{ex:os-evolution-2017}
+\osromangridtwo{CPU 的利用率高}{系统开销小}{系统吞吐量大}{I/O 设备利用率高}
+\bookchoices[mode=four]{仅 I、III}{仅 I、IV}{仅 II、III}{仅 I、III、IV}
+\bookquestion{【2018 统考真题】下列关于多任务操作系统的叙述中，正确的是（\quad）。}\label{ex:os-evolution-2018}
+\begin{osromans}
+\item 具有并发和并行的特点
+\item 需要实现对共享资源的保护
+\item 需要运行在多 CPU 的硬件平台上
+\end{osromans}
+\bookchoices[mode=four]{仅 I}{仅 II}{仅 I、II}{I、II、III}
+\bookquestion{【2022 统考真题】下列关于多道程序系统的叙述中，不正确的是（\quad）。}\label{ex:os-evolution-2022}
+\bookchoices[mode=two]{支持进程的并发执行}{不必支持虚拟存储管理}{需要实现对共享资源的管理}{进程数越多，CPU 的利用率越高}
+\end{osquestions}

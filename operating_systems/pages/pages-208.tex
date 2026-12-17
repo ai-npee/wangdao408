@@ -1,0 +1,32 @@
+% Source pages: pages-207 tail and pages-208.
+\oskeepanswer{C}
+\begin{booktext}
+进程 R 和 S 共享数据 data，说明它们都映射了同一个共享内存段，于是这个段在物理内存中的位置（页框号）必然相同，但这两个段在不同进程的地址空间中的位置（页号）可以不同。因此，p1 和 p2 不一定相等，f1 和 f2 一定相等。
+\end{booktext}
+\oskeepanswer{A}
+\begin{booktext}
+伙伴算法在回收一个大小为 \(2^i\) 的空闲分区时，会检查其\bookbold{伙伴分区}（地址相邻、大小同为 \(2^i\) 的分区）是否也空闲。若是，则将两者合并为一个大小为 \(2^{i+1}\) 的空闲分区；随后，继续检查新生成的 \(2^{i+1}\) 分区是否存在同大小的伙伴，若有，则再次合并，以此类推。因此，伙伴算法在一次回收过程中可能触发多次合并，但每次合并仅发生在两个大小相等且互为伙伴的空闲分区之间。
+\end{booktext}
+\bookgroup{综合应用题}
+\oskeepanswer{【解答】}
+\begin{booktext}
+采用首次适应算法时，96KB 大小的作业进入 4 号空闲分区，20KB 大小的作业进入 1 号空闲分区，这时空闲分区如\bookxref{tab:os-memory-solution-first-fit-jobs}{下表}所示。
+\end{booktext}
+\osmemorypracticegrid{tab:os-memory-solution-first-fit-jobs}{@{}C{49bp}|C{80bp}|C{81bp}@{}}{分 区 号&大\enspace 小&始\enspace 址\\\hline
+1&12KB&120K\\\hline 2&10KB&150K\\\hline 3&5KB&200K\\\hline 4&122KB&316K\\\hline 5&96KB&530K}
+\begin{booktext}
+此时再无空闲分区可以满足 200KB 大小的作业，所以该作业序列请求无法满足。
+
+采用最佳适应算法时，作业序列分别进入 5, 1, 4 号空闲分区，可以满足其请求。分配处理之后的空闲分区表见\bookxref{tab:os-memory-solution-best-fit-jobs}{下表}：
+\end{booktext}
+\osmemorypracticegrid{tab:os-memory-solution-best-fit-jobs}{@{}C{49bp}|C{80bp}|C{81bp}@{}}{分 区 号&大\enspace 小&始\enspace 址\\\hline
+1&12KB&120K\\\hline 2&10KB&150K\\\hline 3&5KB&200K\\\hline 4&18KB&420K}
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item 最先适配的内存分配情况如\bookxref{fig:os-memory-solution-two-fit}{下图中的(a)}所示。
+\osproofexerciseimage{figures/os-mem-answer-app02}{fig:os-memory-solution-two-fit}
+\noindent 内存中的空块为：\par
+\noindent 第一块：始址 290K，大小 10KB；第二块：始址 400K，大小 112KB。
+\item 最佳适配的内存分配情况如\bookxref{fig:os-memory-solution-two-fit}{上图中的(b)}所示。内存中的空块为：\par
+\noindent 第一块：始址 240K，大小 60KB；第二块：超始地址 450K，大小 62KB。
+% Item 3 is joined on p209 in the same environment.

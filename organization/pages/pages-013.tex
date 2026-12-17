@@ -1,0 +1,21 @@
+% Source page: pages-013
+\booksubsection{本节习题精选}
+\bookgroup{单项选择题}
+\bookquestion{关于 CPU 主频、CPI、MIPS、MFLOPS，说法正确的是（\quad）。}\label{ex:performance-definitions}
+\bookchoices[mode=vertical]{\orgwrapped{CPU 主频是指 CPU 执行指令的频率，CPI 是执行一条指令平均使用的频率}}{\orgwrapped{CPI 是执行一条指令平均使用 CPU 时钟的个数，MIPS 描述一条 CPU 指令平均使用的 CPU 时钟周期数}}{\orgwrapped{MIPS 是描述 CPU 执行指令的频率，MFLOPS 是计算机系统的浮点数指令}}{\orgwrapped{CPU 主频是 CPU 使用的时钟频率，CPI 是执行一条指令平均使用的 CPU 时钟周期数}}
+\bookquestion{在用于科学计算的计算机中，标志系统性能的最有用的参数是（\quad）。}\label{ex:scientific-performance}
+\bookchoices[mode=four]{主时钟频率}{主存容量}{MFLOPS}{MIPS}
+\bookquestion{在计算机 M1 和计算机 M2 上分别运行功能完全相同的高级语言程序，程序在 M1 和 M2 上的平均 CPI 相等，则对于该类程序而言（\quad）。}\label{ex:same-cpi}
+\bookchoices[mode=vertical]{M1 和 M2 执行速度相等}{M1 和 M2 中主频高的计算机执行速度快}{M1 和 M2 中主频低的计算机执行速度快}{无法确定哪台机器的执行速度快}
+\bookquestion{计算机中，CPU 的 CPI 与下列（\quad）因素无关。}\label{ex:cpi-factors}
+\bookchoices[mode=four]{时钟频率}{系统结构}{指令集}{计算机组织}
+\bookquestion{某基准程序在机器 A 上运行的时间是 20s，而在机器 B 上运行的时间是 16s，那么相对来说，下列给出的结论中，（\quad）是正确的。}\label{ex:benchmark-ratio}
+\bookchoices[mode=vertical]{所有程序在机器 A 上都比在机器 B 上运行速度慢}{机器 B 的速度是机器 A 的 1.25 倍}{机器 A 的速度是机器 B 的 1.25 倍}{机器 A 比机器 B 慢 1.25 倍}
+\bookquestion{机器 A 的主频为 800MHz，某程序在机器 A 上运行需要 12s。现在硬件设计人员想设计机器 B，希望该程序在机器 B 上的运行时间能缩短为 8s，使用新技术后可使机器 B 的主频大幅度提高，但在机器 B 上运行该程序所需的时钟周期数为在机器 A 上的 1.5 倍，则机器 B 的主频至少应为（\quad）。}\label{ex:frequency-ratio}
+\bookchoices[mode=four]{800MHz}{1.2GHz}{1.5GHz}{1.8GHz}
+\bookquestion{下列可用于评价计算机系统性能的指标是（\quad）。}\label{ex:system-performance-measures}
+\orgromanitems{MIPS}{IPC}{CPI}{字长}
+\bookchoices[mode=four]{I、III}{I、III 和 IV}{I、II 和 III}{全部}
+\bookquestion{计算机的机器字长与下列（\quad）指标最密切相关。}\label{ex:word-length}
+\bookchoices[mode=four]{运算速度}{存取速度}{内存容量}{运算精度}
+\bookquestion{假定编译器对高级语言的某条语句可以编译生成两种不同的指令序列，A、B 和 C 三类指令的 CPI 和两种不同序列所含的三类指令条数如\bookxref{tab:two-sequences}{下表}所示，两个指令序列都在时钟周期为 2ns 的机器上运行，则下列结论中正确的是（\quad）。}\label{ex:sequence-comparison}

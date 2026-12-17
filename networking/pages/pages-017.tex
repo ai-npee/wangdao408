@@ -1,0 +1,39 @@
+% Source page: pages-017
+\NetProofPage
+\bookpoint{服务}
+\begin{booktext}
+\bookkai{服务}是指下层为紧邻的上层提供的功能调用，是垂直的。对等实体在协议的控制下协同工作，使得本层能够向上层提供服务；但要实现本层协议，又必须依赖下层所提供的服务。
+
+需注意，\bookbold{协议与服务在概念上有本质区别}。首先，只有本层协议的正确实现，才能保证向上一层提供服务。上层的服务用户只能感知到服务本身，而无法看到底层协议的细节，即\bookbold{下层协议对上层是透明的}。其次，\bookbold{协议是水平的}，用于规范对等实体之间的通信；\bookbold{服务是垂直的}，由下层通过层间接口向上层提供。此外，并非某一层完成的全部功能都能称为服务，只有那些能被上层实体感知并调用的功能，才构成服务。
+
+协议、接口、服务三者之间的关系如\bookfigref{fig:protocol-interface-service} 所示。
+\end{booktext}
+\bookfigure{figures/protocol_interface_service}{协议、接口、服务三者之间的关系}{fig:protocol-interface-service}
+\begin{booktext}
+计算机网络提供的服务可按以下三种方式分类。
+\end{booktext}
+\NetParenStart
+\NetParenPoint{面向连接服务与无连接服务}
+\begin{booktext}
+\bookkai{面向连接服务}要求通信双方在传输前先建立连接并分配资源（如缓冲区），传输结束后，释放连接与资源，全过程包括连接建立、数据传输和连接释放三个阶段，以保障通信可靠性。
+
+\bookkai{无连接服务}无须预先建立连接，发送方可直接发送包含目的地址的分组，由网络动态选择路径，各分组独立传输。该服务通常称为“尽最大努力交付”，属于不可靠服务。
+\end{booktext}
+\NetParenPoint{可靠服务和不可靠服务}
+\begin{booktext}
+\bookkai{可靠服务}是指网络具备检错、纠错和应答机制，能确保数据正确、完整、有序地送达目的地。\bookkai{不可靠服务}是指网络仅提供“尽最大努力交付”，不保证可靠性。
+
+对于提供不可靠服务的网络，数据的可靠性需由高层保障。例如，接收方校验数据完整性，出错时通知发送方重传，从而通过高层机制将不可靠服务转化为可靠服务。
+\end{booktext}
+\NetParenPoint{有应答服务和无应答服务}
+\begin{booktext}
+\bookkai{有应答服务}是指接收方在收到数据后，由传输系统自动向发送方返回应答（肯定或否定）。例如，文件传输通常采用有应答服务，以确保数据完整。
+
+\bookkai{无应答服务}是指接收方不自动返回应答；若需确认，须由高层协议或应用实现。例如，在 WWW 服务中，客户端收到网页后通常不向服务器发送应答。
+\end{booktext}
+\booksubsection{OSI 参考模型和 TCP/IP 模型}
+\bookpoint{OSI 参考模型}
+\booktrack{OSI 低三层的网络设备及其功能（2016）}
+\begin{booktext}
+国际标准化组织（ISO）提出的网络体系结构模型称为\bookkai{开放系统互连参考模型}（OSI/RM），简称 OSI 参考模型。该模型包含 7 层，自下而上（第 1～7 层）依次为：物理层、数据链路层、网络层、传输层、会话层、表示层、应用层。其层次结构如\bookfigref{fig:osi-stack} 所示。
+\end{booktext}

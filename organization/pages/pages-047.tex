@@ -1,0 +1,29 @@
+% Printed body page 47.
+\bookchoices[mode=vertical]{$\mathrm{x}=-65,\ \mathrm{y}=41,\ \mathrm{x}-\mathrm{y}$ 的机器数溢出}{$\mathrm{x}=-33,\ \mathrm{y}=65,\ \mathrm{x}-\mathrm{y}$ 的机器数为 FFFF FF9DH}{$\mathrm{x}=-33,\ \mathrm{y}=65,\ \mathrm{x}-\mathrm{y}$ 的机器数为 FFFF FF9EH}{$\mathrm{x}=-65,\ \mathrm{y}=41,\ \mathrm{x}-\mathrm{y}$ 的机器数为 FFFF FF96H}
+\bookquestion{【2018 统考真题】整数 x 的机器数为 1101 1000，分别对 x 进行逻辑右移 1 位和算术右移 1 位操作，得到的机器数各是（\quad）。}\label{ex:circuits-q30}
+\bookchoices[mode=two]{1110 1100、1110 1100}{0110 1100、1110 1100}{1110 1100、0110 1100}{0110 1100、0110 1100}
+\bookquestion{【2018 统考真题】减法指令“sub R1, R2, R3”的功能为“$(\mathrm{R1})-(\mathrm{R2})\to\mathrm{R3}$”，该指令执行后将生成进位/借位标志 CF 和溢出标志 OF。若 (R1) = FFFF FFFFH，(R2) = FFFF FFF0H，则该减法指令执行后，CF 与 OF 分别为（\quad）。}\label{ex:circuits-q31}
+\bookchoices[mode=four]{CF = 0, OF = 0}{CF = 1, OF = 0}{CF = 0, OF = 1}{CF = 1, OF = 1}
+\bookquestion{【2023 统考真题】已知 x, y 为 int 型，当 $\mathrm{x}=100,\,\mathrm{y}=200$ 时，执行“x 减 y”指令得到的溢出标志 OF 和借位标志 CF 分别为 0, 1，那么当 $\mathrm{x}=10,\,\mathrm{y}=-20$ 时，执行该指令得到的 OF 和 CF 分别为（\quad）。}\label{ex:circuits-q32}
+\bookchoices[mode=four]{OF = 0, CF = 0}{OF = 0, CF = 1}{OF = 1, CF = 0}{OF = 1, CF = 1}
+\bookquestion{【2024 统考真题】C 语言代码段如下，执行该代码段后，j 的值是（\quad）。}\label{ex:circuits-q33}
+\begin{bookcode}
+int i=32777;
+short si=i;
+int j=si;
+\end{bookcode}
+\bookchoices[mode=four]{$-32777$}{$-32759$}{32759}{32777}
+\bookquestion{【2024 统考真题】下列关于整数乘法运算的叙述中，错误的是（\quad）。}\label{ex:circuits-q34}
+\bookchoices[mode=vertical]{用阵列乘法器实现的乘运算可以在一个时钟周期内完成}{用 ALU 和移位器实现的乘运算无法在一个时钟周期内完成}{变量与常数的乘运算可编译优化为若干移位及加减运算指令}{两个变量的乘运算无法编译转换为移位及加法等指令的循环实现}
+\bookquestion{【2025 统考真题】假设在 8 位字长的计算机中，两个带符号整数 $x$ 和 $y$ 的补码表示分别为 $[x]_{\text{补}}=\mathrm{A3H}$、$[y]_{\text{补}}=\mathrm{75H}$，则通过补码加减运算器得到的 $x-y$ 的值及 OF 标志分别为（\quad）。}\label{ex:circuits-q35}
+\bookchoices[mode=four]{24, 0}{24, 1}{46, 0}{46, 1}
+\bookgroup{综合应用题}
+\bookquestion{已知 32 位寄存器 R1 中存放的变量 $x$ 的机器码为 8000 0004H，unsigned int 型的乘除法采用逻辑移位操作，int 型的乘除法采用算术移位操作，请问：}\label{ex:circuits-practice01}
+\begin{booksteps}
+\item 当 $x$ 是 unsigned int 型时，$x$ 的真值是多少？$x/2$ 存放在 R1 中的机器码是什么？$x/2$ 的真值是多少？$2x$ 存放在 R1 中的机器码是什么？$2x$ 的真值是多少？
+\item 当 $x$ 是 int 型时，$x$ 的真值是多少？$x/2$ 存放在 R1 中的机器码是什么？$x/2$ 的真值是多少？$2x$ 存放在 R1 中的机器码是什么？$2x$ 的真值是多少？
+\end{booksteps}
+\bookquestion{假设有两个整数 $x=-68$，$y=-80$，采用补码形式（含 1 位符号位）表示，$x$ 和 $y$ 分别存放在寄存器 A 和 B 中。另外，还有两个寄存器 C 和 D。A、B、C、D 都是 8 位的寄存器。请回答下列问题（要求最终用十六进制数表示二进制数字序列）：}\label{ex:circuits-practice02}
+\begin{booksteps}
+\item 寄存器 A 和 B 中的内容分别是什么？
+\item $x$ 和 $y$ 相加后的结果存放在寄存器 C 中，则寄存器 C 中的内容是什么？此时，溢出标志 OF、符号标志 SF 各是什么？

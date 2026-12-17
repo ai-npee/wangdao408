@@ -1,0 +1,11 @@
+% Source page: pages-126, comprehensive question 26.
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.75bp,>=stealth,
+ n/.style={draw,circle,inner sep=0pt,minimum size=13.4bp,font=\fontsize{7.4bp}{8.5bp}\selectfont}]
+\node[n](a)at(0,-15.6){A};
+\node[n](b)at(0,15.6){B};
+\node[n](c)at(33.2,-1.7){C};
+\node[n](d)at(70.8,-15.6){D};
+\node[n](e)at(70.8,15.6){E};
+\node[n](f)at(102,-1.7){F};
+\foreach \a/\b in {a/c,b/c,c/d,c/e,e/f}{\draw[->](\a)--(\b);}
+\end{tikzpicture}%

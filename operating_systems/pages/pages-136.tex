@@ -1,0 +1,68 @@
+% Source pages: pages-135 to pages-136 (one continued listing).
+\begin{bookcode}
+semaphore bridge=1;             //用于互斥地访问桥
+NtoS(){                          //从北向南
+    P(bridge);
+    通过桥;
+    V(bridge);
+}
+StoN(){                          //从南向北
+    P(bridge);
+    通过桥;
+    V(bridge);
+}
+\end{bookcode}
+\begin{oscontinuedsteps}{2}
+\item 桥上可以同方向多车行驶，需要设置 bridge，还需要对同方向车辆计数。为了防止同方向计数中同时申请 bridge 造成同方向不可同时行车的问题，要对计数过程加以保护，因此设置信号量 mutexSN 和 mutexNS。
+\end{oscontinuedsteps}
+\begin{bookcode}
+int countSN=0;                   //用于表示从南到北的汽车数量
+int countNS=0;                   //用于表示从北到南的汽车数量
+semaphore mutexSN=1;             //用于保护 countSN
+semaphore mutexNS=1;             //用于保护 countNS
+semaphore bridge=1;              //用于互斥地访问桥
+StoN(){                          //从南向北
+    P(mutexSN);
+    if(countSN==0)
+        P(bridge);
+    countSN++;
+    V(mutexSN);
+    过桥;
+    P(mutexSN);
+    countSN--;
+    if(countSN==0)
+        V(bridge);
+    V(mutexSN);
+}
+NtoS(){                          //从北向南
+    P(mutexNS);
+    if(countNS==0)
+        P(bridge);
+    countNS++;
+    V(mutexNS);
+    过桥;
+    P(mutexNS);
+    countNS--;
+    if(countNS==0)
+        V(bridge);
+    V(mutexNS);
+}
+\end{bookcode}
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item 这种机制不能实现资源的互斥访问。考虑如下情形。
+\end{booksteps}
+\begin{bookcircledsteps}
+\item 初始化时，flag 数组的两个元素值均为 FALSE。
+\item 线程 0 先执行，执行 while 循环语句时，因为 flag[1]为 FALSE，所以顺利结束，不会被卡住。假设这时来了一个时钟中断，打断了它的运行。
+\item 线程 1 去执行，执行 while 循环语句时，因为 flag[0]为 FALSE，所以顺利结束，不会被卡住，然后进入临界区。
+\item 后来当线程 0 再执行时，也进入临界区，这样就同时有两个线程在临界区。
+\end{bookcircledsteps}
+\begin{booktext}
+总结：不能成功的根本原因是无法保证 Enter\_Critical\_Section()函数执行的原子性。我们从上面的软件实现方法中可以看出，对于两个进程间的互斥，最主要的问题是标志的检查和修改不能作为一个整体来执行，因此容易导致无法保证互斥访问的问题。
+\end{booktext}
+\begin{oscontinuedsteps}{2}
+\item 可能出现死锁。考虑如下情形。
+\end{oscontinuedsteps}
+\begin{bookcircledsteps}
+\item 初始化时，flag 数组的两个元素值均为 FALSE。

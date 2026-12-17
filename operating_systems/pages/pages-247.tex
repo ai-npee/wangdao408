@@ -1,0 +1,31 @@
+% Source page: pages-247. Opening paragraph continues application answer 10.
+\begin{booktext}
+例如，合法驻留集大小为 4 时，对访问串 1, 2, 3, 4, 1, 2, 5，当 5 号页面调入主存时，应在 1, 2, 3, 4 页中选择一个替换，FIFO 选择 1，LRU 选择 3。原因在于 1 号页面虽然最先进入主存，但因为其进入主存后又被再次访问，所以它不是最久未被访问的页面。若去掉对 1 号页面的第二次访问，则 FIFO 与 LRU 的替换选择就会相同。同理，当 5 号页面调入主存后，若再访问新的 6 号页面，则 2 号页面会遇到同样的问题。因此，以此类推，访问串中的所有页面号都应不同，但要注意到，连续访问相同页面时不影响后面的替换选择，所以对访问串的要求是：\bookkai{不连续的页面号均不相同}。
+\end{booktext}
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item FIFO 算法选择最先进入内存的页面进行替换。由\bookxref{tab:os-vmem-practice-frame-replacement-info}{表中}装入时间可知，第 2 页最先进入内存，因此 FIFO 算法将选择第 2 页替换。
+\item LRU 算法选择最近最长时间未使用的页面进行替换。由\bookxref{tab:os-vmem-practice-frame-replacement-info}{表中}的上次引用时间可知，第 1 页是最长时间未使用的页面，因此 LRU 算法将选择第 1 页替换。
+\item 简单 CLOCK 算法从上一次位置开始扫描，选择第一个访问位为 0 的页面进行替换。由\bookxref{tab:os-vmem-practice-frame-replacement-info}{表中}的 \(R\)（读）标志位可知，依次扫描 2, 0（按装入顺序），页面 0 未被访问，扫描结束，因此简单 CLOCK 算法将选择第 0 页替换。
+\item 改进型 CLOCK 算法从上一次的位置开始扫描，首先寻找未被访问和修改的页面。由\bookxref{tab:os-vmem-practice-frame-replacement-info}{表中}的 \(R\)（读）标志位和 \(M\)（修改）标志位可知，只有页面 0 满足 \(R=0\) 和 \(M=0\)，因此改进型 CLOCK 算法将选择第 0 页替换。
+\end{booksteps}
+\oskeepanswer{【解答】}
+\begin{booktext}
+程序 1 按行优先的顺序访问数组元素，与数组在内存中存放的顺序一致，每个内存页面可存放 200 个数组元素。这样，程序 1 每访问两行数组元素就产生一次缺页中断，所以程序 1 的执行过程会发生 50 次缺页。
+
+程序 2 按列优先的顺序访问数组元素，每个内存页面存放两行数组元素，因此程序 2 每访问两个数组元素就产生一次缺页中断，整个执行过程会发生 5000 次缺页。
+
+若每页只能存放 100 个整数，则每页仅能存放一行数组元素，同理可以计算出：程序 1 的执行过程产生 100 次缺页；程序 2 的执行过程产生 10000 次缺页。
+
+以上说明缺页的次数与内存中数据存放的方式及程序执行的顺序有很大关系；同时说明，当缺页中断次数不多时，减小页面大小影响并不大，但缺页中断次数很多时，减小页面大小会带来很严重的影响。
+\end{booktext}
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item 页面大小为 4KB，每个页表项大小为 4B，因此在每个页表当中，共有 1024 个页表项，对每个层次的页表来说，都满足这一点，这样每级页表的索引均为 10 位，因为页面大小为 4KB，所以页内偏移地址为 12 位。逻辑地址被划分为 5 个部分：
+\osproofexerciseimage{figures/os-vmem-answer-app13-address}{fig:os-vmem-answer-address-64bit}
+\noindent 可访问的虚拟地址空间大小为 \(2^{42}\mathrm B=4\mathrm{TB}\)。
+\item 假定一个页面的大小为 \(2^Y\)，即页内偏移地址为 \(Y\) 位，每个页面可以包含 \(2^Y/8=2^{(Y-3)}\) 个页表项，因此每级页表的索引位为 \(Y-3\) 位，共有 4 级页表，所以 \(4(Y-3)+Y\leq64\)，\(Y\leq15.2\)，因此 \(Y=15\)。所以最大的页面大小为 \(2^{15}\mathrm B=32\mathrm{KB}\)。
+\end{booksteps}
+\begin{booktext}
+总结：求解这类题目的关键是清楚地划分逻辑地址，清楚地划分了逻辑地址的每个部分，这类题目就很容易求解。
+\end{booktext}

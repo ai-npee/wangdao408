@@ -1,0 +1,48 @@
+% Source page: pages-041
+\begin{booktext}
+下面介绍其主要组成部分及其工作原理。
+\end{booktext}
+\begin{booksteps}
+\item \bookbold{初始化}
+\begin{orgbullets}
+\item \bookbold{被乘数寄存器 $\boldsymbol{X}$}：存储 32 位被乘数，在整个乘法过程中保持不变。
+\item \bookbold{乘积寄存器 $\boldsymbol{P}$}：初始化为 0，用于存放累加的部分积（高 32 位结果）。
+\item \bookbold{乘数寄存器 $\boldsymbol{Y}$}：初始时存储 32 位乘数；在其右侧附加一个辅助位 $y_{-1}$，且初始化为 0。
+\item \bookbold{计数器 $\boldsymbol{C_n}$}：初始化为 $n$（本例为 32），表示需要进行 $n$ 次迭代。
+\end{orgbullets}
+\item \bookbold{执行过程}（循环 $n$ 次）
+\begin{bookcircledsteps}
+\item \bookbold{判断}：将 $Y$ 的最低位 $y_0$ 与辅助位 $y_{-1}$ 组合形成两位二进制码，送入控制逻辑。
+\item \bookbold{加减法}：若组合为 10，则执行 $P=P-X$（减去被乘数）；若为 01，则执行 $P=P+X$（加上被乘数）；若为 00 或 11，则执行空操作（Booth 算法的原理请参见教材）。
+\item \bookbold{移位}：将 $P$、$Y$ 和辅助位 $y_{-1}$ 视为一个整体，执行一次\bookbold{算术右移}。具体来说，$P$ 的最低位移入 $Y$ 的最高位；$Y$ 的最低位移入辅助位 $y_{-1}$；原辅助位 $y_{-1}$ 被丢弃。
+\item \bookbold{循环控制}：计数器 $C_n$ 减 1。若 $C_n\ne0$，则继续下一轮迭代；否则算法结束。
+\end{bookcircledsteps}
+\booktrack{有符号数乘法指令的溢出判断（2021）}
+\item \bookbold{结果与溢出判断}
+\begin{orgbullets}
+\item \bookbold{最终结果}：64 位乘积存储在寄存器对 $[P:Y]$ 中，其中 $P$ 为高 32 位，$Y$ 为低 32 位。
+\item \bookbold{溢出判断}：若高 32 位结果 $P$ 不是低 32 位结果 $Y$ 的符号扩展（$P$ 的所有位不等于 $Y$ 的符号位），则判定为溢出。此时，处理器将溢出标志 OF 与进位标志 CF 同时置 1。
+\end{orgbullets}
+\item \bookbold{溢出处理}
+\end{booksteps}
+\begin{booktext}
+其溢出处理同样\bookbold{由软件完成}。执行有符号乘法指令（如 imul）后，应检查 OF 标志位：若发生溢出，则可通过条件跳转进入错误处理程序，或者利用溢出自陷机制由硬件自动触发异常处理程序，以确保程序的健壮性；若已知操作数不会导致溢出，则也可选择忽略该标志。
+\end{booktext}
+\orgcomponent{乘法运算的三种实现方式}
+\begin{booksteps}
+\item \bookkai{迭代式乘法器}：即前文所述的经典实现结构，由 ALU、移位器、寄存器和控制逻辑构成。通过多次迭代完成乘法，每次迭代处理一位乘数，若一次 ALU 运算和一次移位各需 1 个时钟周期，则完成 $n$ 位乘法约需 $2n$ 个时钟周期。
+\item \bookkai{阵列乘法器}：一种全并行的快速乘法器。所有部分积同时生成，并以二维阵列形式组织，再通过加法器网络逐级压缩求和，从而直接得到最终乘积。由于整个数据通路为组合逻辑，在时钟周期足够长的前提下，可在单个时钟周期内完成一次乘法运算。
+\item \bookkai{移位-加减法}：利用移位与加法（或减法）的组合来模拟乘法运算（例如，乘以 13 可分解为 $X\ll3+X\ll2+X$）。该方法的硬件成本最低，但运算速度最慢。
+\end{booksteps}
+\bookpoint{除法运算}
+\begin{booktext}
+在进行定点数除法运算之前，需要先对被除数和除数的取值进行预判，以识别异常或确定结果是否为零。具体规则如下：
+\end{booktext}
+\begin{booksteps}
+\item 若被除数为 0、除数不为 0，或 $|\text{被除数}|<|\text{除数}|$，则商为 0，余数等于被除数。
+\item 若被除数不为 0、除数为 0，则发生“除数为 0”异常。
+\item 若被除数和除数均为 0，则发生除法错误异常。
+\end{booksteps}
+\begin{booktext}
+仅当被除数和除数均不为 0 且 $|\text{被除数}|\ge|\text{除数}|$ 时，才进入正式的除法计算过程。
+\end{booktext}

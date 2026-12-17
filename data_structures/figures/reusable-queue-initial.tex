@@ -1,0 +1,13 @@
+\begin{tikzpicture}[ds list diagram]
+\draw[rounded corners=6bp,line width=.7bp] (0,0) rectangle (46,13.5);
+\draw(24,0)--(24,13.5);
+\fill(36.5,6.35)circle[radius=1.7bp];
+\node[anchor=east] at(11.5,31){\texttt{front}};
+\node[anchor=west] at(36,31){\texttt{rear}};
+\draw(13.5,25.5)rectangle(22.5,34.5) (24.5,25.5)rectangle(33.5,34.5);
+\fill(18,30)circle[radius=1.65bp] (29,30)circle[radius=1.65bp];
+\draw[->](18,30)--(22.7,14) (29,30)--(24.6,14);
+\draw[->](36.5,6.35).. controls (101,-2) and (54,-11) .. (15,-8.3)
+  .. controls(-16,-5.5) and (-23,2) .. (0,6.35);
+\pgfresetboundingbox\path[use as bounding box](-14,-11) rectangle (68,36);
+\end{tikzpicture}%

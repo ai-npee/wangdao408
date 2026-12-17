@@ -1,0 +1,48 @@
+\booksubsection{复杂指令系统计算机（CISC）}\label{subsec:cisc}
+\begin{booktext}
+随着集成电路技术的发展，软件开发成本不断上升，促使设计者在指令系统中加入更多、更复杂的指令，以适应多样化的应用需求，从而形成了 CISC 架构。
+\end{booktext}
+\booktrack{CISC 的特点（2017）}
+\begin{booktext}
+CISC 的主要特点如下：
+\end{booktext}
+\begin{booksteps}
+\item 指令系统庞大复杂，指令数量通常超过 200 条。
+\item 指令长度不固定，指令格式和寻址方式种类繁多。
+\item 多数指令均可直接访问内存。
+\item 各类指令的使用频率差异显著。
+\item 指令执行时间相差较大，大多数指令需多个时钟周期才能完成。
+\item 控制器多采用微程序控制，部分复杂指令难以用硬连线逻辑实现。
+\item 难以通过优化编译生成高效的目标代码。
+\end{booksteps}
+\begin{booktext}
+如此庞大的指令系统，对设计提出了极高要求，导致研制周期变得很长。后续研究发现，一味追求指令系统的复杂和完备程度并非提升性能的有效途径。对传统 CISC 指令系统的统计分析表明：各种指令的使用频率相差悬殊，约 80\%的程序执行仅依赖于 20\%的简单指令，而其余 80\%的复杂指令使用频率极低。基于这一观察，设计者开始尝试仅保留高频使用的简单指令，并通过它们组合实现不常用的复杂指令功能，由此催生了 RISC 架构。
+\end{booktext}
+\booksubsection{精简指令系统计算机（RISC）}\label{subsec:risc}
+\begin{booktext}
+RISC 的核心思想是简化指令系统，强调“寄存器—寄存器”操作，并力求指令格式统一。
+\end{booktext}
+\booktrack{RISC 的特点（2009、2025）}
+\begin{booktext}
+RISC 的主要特点如下：
+\end{booktext}
+\begin{booksteps}
+\item 仅选取使用频率最高的简单指令，复杂功能由多条简单指令组合实现。
+\item 指令长度固定，指令格式和寻址方式种类较少。
+\item 仅 LOAD/STORE（取数/存数）指令可访问内存，其余运算均在寄存器之间进行。
+\item CPU 中配备大量通用寄存器。
+\item 普遍采用指令流水线技术，绝大多数指令在一个时钟周期内完成。
+\item 以硬布线控制为主，极少或完全不使用微程序控制。
+\item 高度依赖编译器优化，以缩短程序执行时间。
+\end{booksteps}
+\begin{booktext}
+此外，在指令系统兼容性方面，CISC 架构通常支持向后兼容，即新机型包含旧机型的全部指令并加以扩展。而 RISC 由于大幅简化指令集、改变指令格式，通常无法与老机型兼容。
+
+历史上，RISC 因其高效性和简洁性曾被视为未来处理器的发展方向。然而在现实中，x86 架构凭借庞大的软件生态占据主流地位，早期大量软件均基于 CISC 设计，纯 RISC 系统难以满足兼容性需求。此外，现代 CISC 处理器已在内部融合了大量 RISC 思想，使得两者在性能上的差距日益缩小。与此同时，CISC 能提供更丰富的指令功能，这是很多程序设计所需要的。
+\end{booktext}
+\booksubsection{CISC 和 RISC 的比较}\label{subsec:cisc-risc-comparison}
+\begin{booktext}
+与 CISC 相比，RISC 的优势主要体现在以下几个方面：
+\end{booktext}
+\begin{booksteps}
+\item 更高效利用芯片面积。CISC 采用微程序控制，其控制存储器占 CPU 芯片面积的 50\%以上，而 RISC 采用硬布线控制，逻辑电路仅占约 10\%，节省了宝贵的硅片资源。

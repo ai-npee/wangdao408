@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.1}{8.8},line width=.58bp,>=Stealth,
+ action/.style={draw,minimum width=56bp,minimum height=13.4bp,inner sep=0}]
+\path[use as bounding box] (-57,0) rectangle (58,229);
+\node[action] (a) at (0,207){预置传送参数};
+\node[action] (b) at (0,184){启动外设};
+\node[action] (c) at (0,157){取外设状态};
+\draw (0,141)--(32,127.5)--(0,114)--(-32,127.5)--cycle;
+\node[inner sep=0] at (0,127.5){外设准备就绪?};
+\node[action] (d) at (0,93.5){传送一次数据};
+\node[action] (e) at (0,71){修改传送参数};
+\draw (0,55.4)--(32.5,41.8)--(0,28.3)--(-32.5,41.8)--cycle;
+\node[inner sep=0] at (0,41.8){传送完否?};
+\node[action,minimum width=38.5bp] (f) at (0,10.7){结束};
+\draw[dashed] (-55,110) rectangle (57,174.2);
+\draw[->] (0,227.7)--(a.north); \draw[->] (a.south)--(b.north); \draw[->] (b.south)--(c.north);
+\draw[->] (c.south)--(0,141); \draw[->] (0,114)--(d.north) node[pos=.5,right,inner sep=3bp]{Y};
+\draw[->] (d.south)--(e.north); \draw[->] (e.south)--(0,55.4);
+\draw[->] (0,28.3)--(f.north) node[pos=.4,right,inner sep=2.5bp]{Y};
+\draw[->] (32,127.5)--(47,127.5)--(47,168.7)--(1.2,168.7);
+\node[inner sep=.8bp,above] at (42,127.5){N};
+\draw[->] (-32.5,41.8)--(-46.5,41.8)--(-46.5,168.7)--(-1.2,168.7);
+\node[inner sep=.8bp,above] at (-37.6,41.8){N};
+\end{tikzpicture}
+

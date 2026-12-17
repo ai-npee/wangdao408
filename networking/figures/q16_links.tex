@@ -1,0 +1,10 @@
+% Source page: pages-011
+\begin{tikzpicture}[line width=.55bp,x=1bp,y=1bp,every node/.style={font=\fontsize{7.7}{9}\selectfont,inner sep=1.2bp}]
+\input{figures/question_devices}
+\draw (0,0)--node[above]{10Mb/s}(56,0)--node[above,sloped]{1000Mb/s}(114,31)--node[above,sloped]{1000Mb/s}(168,0)--node[above]{10Mb/s}(232,0);
+\draw(56,0)--node[above]{1Mb/s}(168,0);
+\draw(56,0)--node[below,sloped]{100Mb/s}(114,-31)--node[below,sloped]{100Mb/s}(168,0);
+\pic at(0,1){laptop};\pic at(232,1){laptop};
+\foreach \X/\Y in {56/0,114/31,168/0,114/-31}{\pic[scale=.65] at(\X,\Y){router};\node at(\X,{\Y-11}){路由器};}
+\node at(0,-15){H1};\node at(232,-15){H2};
+\end{tikzpicture}

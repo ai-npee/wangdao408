@@ -1,0 +1,37 @@
+% Source page: pages-135; opening choices belong to question 29 on printed p134.
+\bookchoices[mode=four]{8}{7}{6}{5}
+\DSLongQuestion{【2025 统考真题】若二叉树的结点值均为正整数，采用顺序存储方式保存在数组 $\mathrm{R}$ 中，用 $-1$ 表示结点不存在，则下列数组中，不能表示一棵二叉树的是（\quad）。}
+\bookchoices[mode=two]{$\mathrm{R}[\ ]=\{20,15,40,-1,-1,35\}$}{$\mathrm{R}[\ ]=\{15,40,10,18,35,-1,-1\}$}{$\mathrm{R}[\ ]=\{15,40,10,-1,-1,-1,12\}$}{$\mathrm{R}[\ ]=\{17,20,35,-1,18,45,-1,-1,19,27\}$}
+\Needspace{58bp}
+\bookgroup{综合应用题}
+\DSLongQuestion{在一棵完全二叉树中，含有 $n_0$ 个叶结点，当度为 1 的结点数为 1 时，该树的高度是多少？当度为 1 的结点数为 0 时，该树的高度是多少？}
+\DSLongQuestion{一棵有 $n$ 个结点的满二叉树有多少个分支结点和多少个叶结点？该满二叉树的高度是多少？}
+\DSLongQuestion{已知完全二叉树的第 9 层有 240 个结点，则整个完全二叉树有多少个结点？有多少个叶结点？}
+\DSLongQuestion{一棵高度为 $h$ 的满 $m$ 叉树有如下性质：根结点所在层次为第 1 层，第 $h$ 层上的结点都是叶结点，其余各层上每个结点都有 $m$ 棵非空子树，若按层次自顶向下，同一层自左向右，顺序从 1 开始对全部结点进行编号，试问：}
+\begin{booksteps}
+\item \bookkai{各层的结点数是多少？}
+\item \bookkai{编号为 $i$ 的结点的双亲结点（若存在）的编号是多少？}
+\item \bookkai{编号为 $i$ 的结点的第 $k$ 个孩子结点（若存在）的编号是多少？}
+\item \bookkai{编号为 $i$ 的结点有右兄弟的条件是什么？其右兄弟结点的编号是多少？}
+\end{booksteps}
+\DSLongQuestion{已知一棵二叉树按顺序存储结构进行存储，设计一个算法，求编号分别为 $i$ 和 $j$ 的两个结点的最近的公共祖先结点的值。}
+\DSLongQuestion{【2016 统考真题】若一棵非空 $k$（$k\geq2$）叉树 $T$ 中的每个非叶结点都有 $k$ 个孩子，则称 $T$ 为正则 $k$ 叉树。请回答下列问题并给出推导过程。}
+\begin{booksteps}
+\item \bookkai{若 $T$ 有 $m$ 个非叶结点，则 $T$ 中的叶结点有多少个？}
+\item \bookkai{若 $T$ 的高度为 $h$（单结点的树 $h=1$），则 $T$ 的结点数最多为多少个？最少为多少个？}
+\end{booksteps}
+\Needspace{76bp}
+\booksubsection{答案与解析}\label{subsec:binary-tree-concepts-answers}
+\bookgroup{单项选择题}
+\bookanswer{C}
+\begin{booktext}
+在二叉树中，若某个结点只有一个孩子，则这个孩子的左右次序是确定的；而在度为 2 的有序树中，若某个结点只有一个孩子，则这个孩子就无须区分其左右次序，选项 A 错误。选项 B 仅当是完全二叉树时才有意义，对于任意一棵二叉树，高度可能为 $\lfloor\log_2n\rfloor+1\sim n$。在完全二叉树中，若有度为 1 的结点，则只可能有一个，且该结点只有左孩子而无右孩子，选项 C 正确。完全二叉树的高度为 $\lceil\log_2(n+1)\rceil$ 或 $\lfloor\log_2n\rfloor+1$，也可通过举例 $n=4$ 来排除，选项 D 错误。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+“二叉树为空”意味着二叉树中没有结点，但并不意味着二叉树不存在。注意，线性表可以是空表，树可以是空树，但图不能是空图（图中不能没有结点）。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+在完全二叉树中，叶结点的双亲的左兄弟的孩子一定在其前面（且一定存在），所以双亲的左兄弟（若存在）一定不是叶结点，选项 A 正确。$n_0$ 应等于 $n_2+1$，选项 B 错误。完全二叉树和满二叉树均可以采用顺序存储结构，选项 C 错误。第 $i$ 个结点的左孩子不一定存在，选项 D 错误。
+\end{booktext}

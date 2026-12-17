@@ -1,0 +1,51 @@
+% Source page: pages-130
+执行 A2, B2 前，x 的可能取值有两个，即 \(1,-3\)；这样，输出 z 的值可能是 \(1+2=3\) 或 \((-3)+2=-1\)；输出 c 的值可能是 \(1\times1=1\) 或 \((-3)(-3)=9\)。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+并发进程之间的关系没有必然的要求，只有执行时间上的偶然重合，可能无关也可能有交往。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+信号量的初值表示该类资源的总数，因此信号量的初值取 3。每分配一个该类资源，信号量减 1，当信号量等于 0 时，表示该类资源刚好被分完；当信号量小于 0 时，表示还有进程正在等待该类资源，信号量的绝对值就是等待进程的数量。因此，当没有进程使用时，信号量最大为 3；当有三个进程正在使用并有一个进程在等待时，信号量最小为\(-1\)。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+根据 Peterson 算法的原理，可知(1)和(2)处分别为 \(\text{turn}=1\) 和 \(\text{turn}=0\)。
+\end{booktext}
+\oskeepanswer{A}
+\begin{booktext}
+flag 数组用于标记各个线程想进入临界区的意愿。当一个线程想要进入临界区时，它将自己对应的 flag 值置为 true；当一个线程退出临界区时，它将自己对应的 flag 值置为 false。这样，若两个进程都争着想进入临界区，则可以让进程将进入临界区的机会谦让给对方。
+\end{booktext}
+\oskeepanswer{A}
+\begin{booktext}
+turn 变量用于指示允许进入临界区的线程编号。当一个线程想要进入临界区时，它将 turn 置为对方的编号，表示优先让对方先进入。当一个线程检查到对方的 flag 为 true 时，表示对方也想进入，这时就需要根据 turn 来决定谁先进入。若 turn 等于自己的编号，表示轮到自己进入，则可以直接进入。若 turn 等于对方的编号，表示轮到对方进入，则需等待对方退出。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+进程并发带来问题不仅包括同步互斥问题，还包括死锁等其他问题。生产者-消费者问题用于解决进程的同步和互斥问题。共享一个数据对象仅涉及互斥访问的问题。
+\end{booktext}
+\oskeepanswer{A}
+\begin{booktext}
+当缓冲区为空时，消费者进程取产品会被阻塞，此时需等待生产者进程生产新产品。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+生产者和消费者共享缓冲区，每次只允许一个生产者或消费者进入缓冲区，当有一个生产者或消费者进入缓冲区时，其他生产者或消费者就必须阻塞等待。因此，生产者有可能唤醒其他生产者或消费者，消费者也有可能唤醒其他生产者或消费者，四个选项均正确。
+\end{booktext}
+\oskeepanswer{A}
+\begin{booktext}
+所谓互斥使用某临界资源，是指在同一时间段只允许一个进程使用此资源，所以互斥信号量的初值都为 1。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+在生产者-消费者问题中，每次只能有一个生产者或消费者进入缓冲区，需要用一个互斥信号量来控制，当有一个生产者或消费者进入缓冲区时，其他申请进入缓冲区的消费者会被阻塞。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+在读者-写者问题中，写者和写者之间、写者和读者之间必须互斥访问共享对象，读者和读者之间则可以同时访问。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+信号量 seat 表示桌子上可以坐下的位置数，因为只有五个位置，所以每次只能有四位哲学家同时拿起左边的餐叉，才能保证不会发生死锁，所以 seat 的初值应该为 4。
+\end{booktext}

@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.64bp,>=Stealth,t/.style={font=\fontsize{7.55bp}{8.6bp}\selectfont,inner sep=0bp}]
+\draw(0,0)rectangle(186,113.5);
+\draw(0,25)--(186,25);
+\draw(28.5,13)circle(10.6bp); \draw(146,13)circle(10.6bp);
+\node[t,anchor=east,align=center] at(-11,15){用户进程\\（用户空间）};
+\node[t,anchor=east,align=center] at(-11,81){文件系统\\（内核空间）};
+\draw[->](-11,10.5)--(17.8,10.5); \draw[->](-11,75.5)--(27.5,75.5);
+\draw(86.5,44.5)ellipse(68.5bp and 12bp);
+\node[t]at(86.5,44.5){虚拟文件系统};
+\node[t]at(20,31.2){POSIX}; \draw[->](30.5,23.5)--(37.2,35.6);
+\node[t]at(150.7,61.5){VFS 接口};
+\foreach \x/\nm/\disk in {42.3/Ext2/硬盘1,84.5/NTFS/硬盘2,128.5/FAT/U盘}{
+ \draw(\x,75.5)ellipse(14.7bp and 7.6bp);
+ \draw[<->](\x,83.1)--(\x,94.9);
+ \draw(\x,96.8)ellipse(13.7bp and 2.25bp);
+ \draw({\x-13.7},96.8)--({\x-13.7},108) arc[start angle=180,end angle=360,x radius=13.7bp,y radius=2.25bp];
+ \draw({\x+13.7},96.8)--({\x+13.7},108);
+ \node[t]at(\x,105.4){\disk};
+}
+\draw[->](42.3,53.6)--(42.3,67.9); \draw[->](84.5,56.5)--(84.5,67.9); \draw[->](128.5,54.1)--(128.5,67.9);
+\node[t]at(42.3,75.5){Ext2/3}; \node[t]at(84.5,75.5){NTFS}; \node[t]at(128.5,75.5){FAT};
+\end{tikzpicture}

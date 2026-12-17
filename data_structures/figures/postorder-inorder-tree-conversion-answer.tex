@@ -1,0 +1,17 @@
+\begin{tikzpicture}[ds tree panels]
+\foreach \dsShift in {0,101}{
+ \begin{scope}[shift={(\dsShift,0)}]
+ \DSTreePictureNodes{a/47/4/1,b/21/34/2,c/47/34/3,d/74/34/4,e/1/65/5,f/21/65/6,g/43/65/7}
+ \DSTreePictureEdges{b/a,c/a,d/a,e/b,f/b,g/b}
+ \ifnum\dsShift>0
+ \draw[dashed](db)--(dc)--(dd)(de)--(df)--(dg);
+ \foreach \x/\y in {49/20,64/16,24/49,37/47}\node at(\x,\y){$\times$};
+ \fi
+ \end{scope}
+ \DSTreeOpenArrow[11]{\dsShift+87}{34}
+}
+\begin{scope}[shift={(210,0)}]
+\DSTreePictureNodes{a/38/0/1,b/15/20/2,c/38/32/3,d/61/43/4,e/-4/42/5,f/18/53/6,g/41/67/7}
+\DSTreePictureEdges{b/a,c/b,d/c,e/b,f/e,g/f}
+\end{scope}
+\end{tikzpicture}%

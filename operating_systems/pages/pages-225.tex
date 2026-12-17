@@ -1,0 +1,41 @@
+% Source pages: pages-224 tail and pages-225.
+\begin{bookbullets}
+\item 对于 0x03d4：组索引为 3，TLB 标记为 0x03。查 \bookxref{tab:os-address-example-tlb}{TLB} 第 3 组，存在标记为 03 且有效位为 1 的项，TLB 命中。对应物理页号为 0x0d（001101），拼接页内偏移 010100，得物理地址为 0x354（001101010100）。
+\item 对于 0x00f1：组索引为 3，TLB 标记为 0x00。查 \bookxref{tab:os-address-example-tlb}{TLB} 第 3 组，无匹配项，TLB 未命中，转而\bookxref{tab:os-address-example-page-table}{查询页表}。虚拟页号为 0x03，页表第 3 行有效位为 1，表明页面在主存中。物理页号为 0x02（000010），拼接页内偏移 110001，得物理地址为 0x0b1（000010110001）。
+\item 对于 0x0229：组索引为 0，TLB 标记为 0x02。查 \bookxref{tab:os-address-example-tlb}{TLB} 第 0 组，无匹配项。再查\bookxref{tab:os-address-example-page-table}{页表}，虚拟页号为 0x08，对应页表项有效位为 0，页面不在主存中，触发缺页中断。
+\end{bookbullets}
+\begin{booktext}
+获得主存中页面的物理地址后，需通过该地址访问数据，此时应检查其内容是否在 Cache 中，物理地址结构如\booktabref{tab:os-physical-example-structure}所示。
+\end{booktext}
+\osmemorynumberedtable{tab:os-physical-example-structure}{物理地址结构}{%
+ \begin{tabular}{@{}C{43bp}|*{11}{C{16.2bp}|}C{16.2bp}@{}}\toprule
+ 物理地址&\multicolumn{6}{c|}{\bfseries Cache 标记}&\multicolumn{4}{c|}{\bfseries Cache 索引}&\multicolumn{2}{c}{偏\enspace 移}\\\hline
+ &11&10&9&8&7&6&5&4&3&2&1&0\\\hline
+ 0x354&0&0&1&1&0&1&0&1&0&1&0&0\\\hline
+ 0x0b1&0&0&0&0&1&0&1&1&0&0&0&1\\\hline
+ &\multicolumn{6}{c|}{物理页号}&\multicolumn{6}{c}{页内偏移}\\\bottomrule
+ \end{tabular}}
+\begin{bookbullets}
+\item 对于 0x354：Cache 组索引为 5，标记为 0x0d。查 \bookxref{tab:os-address-example-cache}{Cache} 索引为 5 的行，标记为 0d 且有效位为 1，Cache 命中。偏移为 0（块 0），故\bookbold{虚拟地址 0x03d4 对应的数据为 36H}。
+\item 对于 0x0b1：Cache 组索引为 0xc，标记为 0x02。查 \bookxref{tab:os-address-example-cache}{Cache} 索引为 0xc 的行，有效位为 0，Cache 未命中，需从主存中读取物理页号为 0x2、偏移为 0x31 处的数据。
+\end{bookbullets}
+\begin{booktext}
+上述示例涵盖了从虚拟地址到 Cache 查找过程中可能出现的典型情形。完整的\bookbold{地址翻译与数据访问流程}如下：首先查询 \bookbold{TLB}；若 TLB 未命中，则需访问\bookbold{页表}以完成虚实地址转换。在此过程中，若发现所需页面尚未调入主存（页表项无效），则触发\bookbold{缺页中断}，从外存调入该页面。随后，利用所得物理地址访问 \bookbold{Cache}；若 Cache 未命中，则进一步从\bookbold{主存}读取所需数据。
+\end{booktext}
+\booksubsection{本节小结}\label{subsec:os-virtual-memory-recap}
+\begin{booktext}
+本节开头提出的问题的参考答案如下。
+
+\bookkai{1）为什么要引入虚拟内存？}
+
+上一节提到，多道程序并发执行使进程共享处理器和内存。随着并发进程数量的增加，每个进程获得的处理器时间会相对平滑地减少；然而，若同时运行的进程过多，则内存需求将急剧上升，当某个进程无法获得足够的内存时，甚至无法被加载运行。因此，在物理内存扩展受限的情况下，有必要通过其他方式在\bookbold{逻辑上扩充内存容量，虚拟内存技术}由此应运而生。
+
+\bookkai{2）虚拟内存（虚存）空间的大小由什么因素决定？}
+
+\bookbold{虚拟内存空间的大小主要由虚拟地址的位数决定}。例如，若虚拟地址为 32 位，且存储器按字节编址，则虚存空间最大为 \(2^{32}\mathrm B\)，即 4GB。系统试图定义超过 4GB 的虚拟地址空间时，由于 32 位地址最多只能寻址 4GB，超出部分将无法被访问。
+
+\bookkai{3）虚拟内存是怎么解决问题的？会带来什么问题？}
+
+虚拟内存利用外存空间在逻辑上扩充内存容量，通过\bookbold{页面的换入/换出机制}，使系统能够运行总规模远超物理内存的多个进程。然而，该机制也引入额外开销：\bookbold{每次缺页均需访问外存}，导致平均访存时间增加；采用不合适的页面置换算法，还可能引发频繁缺页，降低系统性能。
+\end{booktext}
+% The summary's final paragraph continues on p226.

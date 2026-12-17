@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.66bp,t/.style={inner sep=0bp,font=\fontsize{7.75bp}{8.7bp}\selectfont}]
+\foreach \i in {0,...,5}{\draw (0,{15.7*\i})--(145.5,{15.7*\i});}
+\draw (72.25,0)--(72.25,78.5);
+\node[t]at(108.9,7.85){索引节点编号};
+\foreach \osFileName [count=\i from 0] in {文件名,文件名1,文件名2,\(\vdots\),\(\vdots\)}{
+ \node[t]at(36.125,{(\i+.5)*15.7}){\osFileName};
+}
+\end{tikzpicture}

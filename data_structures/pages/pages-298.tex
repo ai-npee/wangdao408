@@ -1,0 +1,27 @@
+% Source page: pages-298; tree-search choice answers 22 continuation through 26.
+点 3 右旋旋转到结点 5 的位置，结点 2 和结点 5 分别成为结点 3 的左右孩子，然后将结点 3 染成黑色，结点 2 和结点 5 染成红色。因此，下一步应进行右旋操作。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+根据平衡二叉树的定义，任意结点的左右子树高度差的绝对值不超过 1。而其余 3 个答案均可以找到不满足条件的结点。答题时可以把每个非叶结点的平衡因子都写出来。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+插入 48 以后，该二叉树根结点的平衡因子由 $-1$ 变为 $-2$，在最小不平衡子树根结点的右子树（R）的左子树（L）中插入新结点引起的不平衡属于 RL 型平衡旋转（先右旋后左旋）。
+\end{booktext}
+\begin{bookmap}\booktargettop{fig:avl-insert-48-answer-24}{\input{figures/avl-insert-48-answer-24}}\end{bookmap}
+\begin{booktext}
+调整后，关键字 37 所在结点的左右子结点中保存的关键字分别是 24、53。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+在二叉排序树中，左子树结点值小于根结点，右子树结点值大于根结点。在选项 A 中，当查找到 91 后再向 24 查找，说明这一条路径（左子树）之后查找的数都要比 91 小，而后面却查找到了 94（解题过程中，建议配合画图），因此错误。
+
+画图法：各选项对应的查找过如\bookxref{fig:bst-path-invariants-answer-25}{下图}所示。选项 B、C、D 对应的查找树都是二叉排序树，选项 A 对应的查找树不是二叉排序树，因为在 91 为根的左子树中出现了比 91 大点的结点 94。
+\end{booktext}
+\begin{bookmap}\booktargettop{fig:bst-path-invariants-answer-25}{\input{figures/bst-path-invariants-answer-25}}\end{bookmap}
+\bookanswer{B}
+\begin{booktext}
+所有非叶结点的平衡因子均为 1，即平衡二叉树满足平衡的最少结点情况，如\bookxref{fig:avl-minimum-left-heavy-answer-26}{下图}所示。对于高度为 $n$、左右子树的高度分别为 $n-1$ 和 $n-2$、所有非叶结点的平衡因子均为 1 的平衡二叉树，计算总结点数的公式为 $C_n=C_{n-1}+C_{n-2}+1$，$C_1=1$，$C_2=2$，$C_3=2+1+1=4$，可推出 $C_6=20$。
+\end{booktext}
+\begin{bookmap}\booktargettop{fig:avl-minimum-left-heavy-answer-26}{\input{figures/avl-minimum-left-heavy-answer-26}}\end{bookmap}

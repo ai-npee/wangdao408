@@ -1,0 +1,30 @@
+% Source page: pages-015
+\bookanswer{B}\label{a:linear-list-02}
+\begin{booktext}
+线性表定义的要求为：相同数据类型、有限序列。选项 C 的元素个数是无穷个，错误；选项 A 集合中的元素没有前后驱关系，错误；选项 D 属于一种存储结构，本题要求选出的是一个具体的线性表，不要将二者混为一谈。只有选项 B 符合线性表定义的要求。
+\end{booktext}
+\bookanswer{A}\label{a:linear-list-03}
+\begin{booktext}
+线性表中，除最后一个（或第一个）元素外，每个元素都只有一个后继（或前驱）元素。
+\end{booktext}
+\bookanswer{A}\label{a:linear-list-04}
+\begin{booktext}
+线性表中的第一个元素没有直接前驱，最后一个元素没有直接后继；当线性表中仅有一个元素时，该元素既没有直接前驱，又没有直接后继。
+\end{booktext}
+\booksection{线性表的顺序表示}\label{sec:linear-list-sequential}
+\booksubsection{顺序表的定义}\label{subsec:sequential-list-definition}
+\booktrack{（算法题）顺序表的应用（2010、2011、2018、2020、2025）}
+\begin{booktext}
+线性表的顺序存储也称\bookkai{顺序表}。它是用一组\textbf{地址连续的存储单元}依次存储线性表中的数据元素，使得\textbf{逻辑上相邻的元素在物理位置上也相邻}。第 1 个元素存储在顺序表的起始位置，第 $i$ 个元素的存储位置之后紧接着存放的是第 $i+1$ 个元素，称 $i$ 为元素 $a_i$ 在顺序表中的\bookkai{位序}。因此，顺序表的特点是：表中元素的\textbf{逻辑顺序与其物理存储顺序完全一致}。
+
+设顺序表 \texttt{L} 的起始存储地址为 \texttt{LOC(A)}，每个数据元素占用的存储空间大小为 \texttt{sizeof(El\allowbreak{}emType)}，则顺序表的存储结构如\bookfigref{fig:sequential-list-memory} 所示。
+\end{booktext}
+\bookfigure{figures/sequential-list-memory}{线性表的顺序存储结构}{fig:sequential-list-memory}
+\begin{booktext}
+由于任意数据元素的存储地址与顺序表起始地址之间的偏移量与其位序呈线性关系，因此可在\textbf{$\boldsymbol{O(1)}$ 时间内直接访问表中任意位置的元素}，这种特性使得线性表的顺序存储结构属于随机存取。在高级程序设计语言中，通常使用数组来实现顺序表。
+\end{booktext}
+\booknotice{线性表中元素的位序从 1 开始，而数组中元素的下标从 0 开始，注意二者之间的转换。}
+\begin{booktext}
+假定线性表的元素类型为 \texttt{ElemType}，则静态分配的顺序表存储结构描述为
+\end{booktext}
+\bookcodefile{listings/sequential-list-static.c}

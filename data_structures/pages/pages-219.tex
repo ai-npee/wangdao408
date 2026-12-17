@@ -1,0 +1,37 @@
+% Source page: pages-219; finishes question 01, then includes questions 02–10.
+\item 实现图的广度优先算法时，使用的数据结构是队列
+\end{dsromansteps}
+\bookchoices[mode=four]{I、IV}{II、III、IV}{II、IV}{I、III、IV}
+\DSLongQuestion{下列关于图的说法中，错误的是（\quad）。}
+\begin{dsromansteps}
+\item 对一个无向图进行深度优先遍历时，得到的深度优先遍历序列是唯一的
+\item 若有向图不存在回路，即使不用访问标志位，同一顶点也不会被访问两次
+\item 采用深度优先遍历或拓扑排序算法可以判断一个有向图中是否有环（回路）
+\item 对任何非强连通图必须 2 次或以上调用广度优先遍历算法才可访问所有的顶点
+\end{dsromansteps}
+\bookchoices[mode=four]{I、II、III}{II、III}{I、II}{I、II、IV}
+\DSLongQuestion{对于一个非连通无向图 $G$，采用深度优先遍历访问所有顶点，在 \texttt{DFSTraverse} 函数（\bookxref{subsec:graph-depth-first-search}{见考点讲解 DFS 部分}）中调用 DFS 的次数正好等于（\quad）。}
+\bookchoices[mode=four]{\bookkai{顶点数}}{\bookkai{边数}}{\bookkai{连通分量数}}{\bookkai{不确定}}
+\DSLongQuestion{对一个有 $n$ 个顶点、$e$ 条边的图采用邻接表表示时，进行 DFS 遍历的时间复杂度为（\quad），空间复杂度为（\quad）；进行 BFS 遍历的时间复杂度为（\quad），空间复杂度为（\quad）。}
+\bookchoices[mode=four]{$O(n)$}{$O(e)$}{$O(n+e)$}{$O(1)$}
+\DSLongQuestion{图的广度优先遍历算法中使用队列作为其辅助数据结构，那么在算法执行过程中，每个顶点的入队次数最多为（\quad）。}
+\bookchoices[mode=four]{1}{2}{3}{4}
+\DSLongQuestion{对有 $n$ 个顶点、$e$ 条边的图采用邻接矩阵表示时，进行 DFS 遍历的时间复杂度为（\quad），进行 BFS 遍历的时间复杂度为（\quad）。}
+\bookchoices[mode=four]{$O(n^2)$}{$O(e)$}{$O(n+e)$}{$O(e^2)$}
+\DSLongQuestion{无向图 $G=(V,E)$，其中 $V=\{a,b,c,d,e,f\}$，$E=\{(a,b),\allowbreak (a,e),\allowbreak (a,c),\allowbreak (b,e),\allowbreak (c,f),\allowbreak (f,d),\allowbreak (e,d)\}$，对该图从 $a$ 开始进行深度优先遍历，得到的顶点序列正确的是（\quad）。}
+\bookchoices[mode=four]{$a,b,e,c,d,f$}{$a,c,f,e,b,d$}{$a,e,b,c,f,d$}{$a,e,d,f,c,b$}
+\begin{dssidetext}[321bp]
+\DSLongQuestion{如\bookxref{fig:depth-first-sequence-candidates-question}{右图}所示，在下面的 5 个序列中，符合深度优先遍历的序列个数是（\quad）。}
+\wdrow{1.\enspace \textit{aebfdc}\quad 2.\enspace \textit{acfdeb}\quad 3.\enspace \textit{aedfcb}\quad 4.\enspace \textit{aefdbc}\quad 5.\enspace \textit{aecfdb}}
+\setcounter{wdoption}{0}
+\wdrow{\wdoptionbox{147bp}{5}\wdoptionbox{126bp}{4}}
+\wdrow{\wdoptionbox{147bp}{3}\wdoptionbox{126bp}{2}}
+\end{dssidetext}%
+\DSSideUnnumbered{94bp}{fig:depth-first-sequence-candidates-question}{\input{figures/depth-first-sequence-candidates-question}}
+\DSLongQuestion{用邻接表存储的图的深度优先遍历算法类似于树的（\quad），而其广度优先遍历算法类似于树的（\quad）。}
+\bookchoices[mode=four]{\bookkai{中序遍历}}{\bookkai{先序遍历}}{\bookkai{后序遍历}}{\bookkai{按层次遍历}}
+\DSLongQuestion{一个有向图 $G$ 的邻接表存储如\bookxref{fig:graph-dfs-bfs-directed-adjacency-question}{下图}所示，从顶点 1 出发，对图 $G$ 调用深度优先遍历所得顶点序列是（\quad）；按广度优先遍历所得顶点序列是（\quad）。}
+\begin{bookmap}
+\booktargettop{fig:graph-dfs-bfs-directed-adjacency-question}{\input{figures/graph-dfs-bfs-directed-adjacency-question}}
+\end{bookmap}
+\bookchoices[mode=four]{125436}{124536}{124563}{362514}

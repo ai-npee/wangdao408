@@ -1,0 +1,28 @@
+% Source printed p316; Q25 is completed on p317.
+\bookquestion{\bookkai{一个计算机系统配置了 2 台相同类型的绘图机和 3 台相同类型的打印机，为了正确驱动这些设备，系统应该提供（\enspace）个设备驱动程序。}}\label{ex:os-io-overview-mcq-15}
+\bookchoices[mode=four]{5}{3}{2}{1}
+\bookquestion{\bookkai{将系统调用参数翻译成设备操作命令的工作由（\enspace）完成。}}\label{ex:os-io-overview-mcq-16}
+\bookchoices[mode=two]{\bookkai{用户层 I/O}}{\bookkai{设备无关的操作系统软件}}{\bookkai{中断处理}}{\bookkai{设备驱动程序}}
+\bookquestion{\bookkai{向设备寄存器的写命令是在 I/O 软件的（\enspace）中完成的。}}\label{ex:os-io-overview-mcq-17}
+\bookchoices[mode=four]{\bookkai{用户层软件}}{\bookkai{设备独立性软件}}{\bookkai{设备驱动程序}}{\bookkai{中断处理程序}}
+\bookquestion{\bookkai{一个典型的文本打印页面有 50 行，每行 80 个字符，假定一台标准的打印机每分钟能打印 6 页，向打印机的输出寄存器中写一个字符的时间很短，可忽略不计。若每打印一个字符都需要花费 \(50\,\mu\mathrm{s}\) 的中断处理时间（包括所有服务），则使用中断驱动 I/O 方式运行这台打印机，中断的系统开销占 CPU 的百分比为（\enspace）。}}\label{ex:os-io-overview-mcq-18}
+\bookchoices[mode=four]{2\%}{5\%}{20\%}{50\%}
+\bookquestion{\bookkai{在接收和处理一个输入设备的中断的过程中，一定不由硬件来完成的工作是（\enspace）。}}\label{ex:os-io-overview-mcq-19}
+\bookchoices[mode=two]{\bookkai{判断产生中断的类型}}{\bookkai{CPU 模式由用户态切换到内核态}}{\bookkai{主机获取设备输入}}{\bookkai{保存用户程序的断点}}
+\bookquestion{\bookkai{下列几种 I/O 方式中，会导致用户进程进入阻塞态的是（\enspace）。}}\label{ex:os-io-overview-mcq-20}
+\oslongchoice{I}{程序直接控制\qquad II.\enspace 中断方式\qquad III.\enspace DMA 方式}
+\bookchoices[mode=four]{II}{I、III}{II、III}{I、II、III}
+\bookquestion{\bookkai{当一个进程请求 I/O 操作时，该进程将被挂起，直到 I/O 设备完成 I/O 操作后，设备控制器便向 CPU 发送一个中断请求，CPU 响应后便转向中断处理程序，下列关于中断处理程序的说法中，错误的是（\enspace）。}}\label{ex:os-io-overview-mcq-21}
+\oslongchoice{A}{中断处理程序将设备控制器中的数据传送到内存的缓冲区（读入），或将要输出的数据传送到设备控制器（输出）。}
+\oslongchoice{B}{对于不同的设备，有不同的中断处理程序}
+\oslongchoice{C}{中断处理结束后，需要恢复 CPU 现场，此时一定会返回到被中断的进程}
+\oslongchoice{D}{I/O 操作完成后，驱动程序必须检查本次 I/O 操作中是否发生了错误}
+\bookquestion{\bookkai{在 I/O 系统与高层之间的接口中，根据设备类型的不同，又进一步分为若干类接口，若某设备的数据传输速率较高，且可寻址，则比较适合采用（\enspace）。}}\label{ex:os-io-overview-mcq-22}
+\bookchoices[mode=four]{\bookkai{块设备接口}}{\bookkai{网络设备接口}}{\bookkai{字符设备接口}}{\bookkai{流设备接口}}
+\bookquestion{\bookkai{【2010 统考真题】本地用户通过键盘登录系统时，首先获得键盘输入信息的程序是（\enspace）。}}\label{ex:os-io-overview-mcq-23}
+\bookchoices[mode=two]{\bookkai{命令解释程序}}{\bookkai{中断处理程序}}{\bookkai{系统调用服务程序}}{\bookkai{用户登录程序}}
+\bookquestion{\bookkai{【2011 统考真题】用户程序发出磁盘 I/O 请求后，系统的正确处理流程是（\enspace）。}}\label{ex:os-io-overview-mcq-24}
+\oslongchoice{A}{用户程序→系统调用处理程序→中断处理程序→设备驱动程序}
+\oslongchoice{B}{用户程序→系统调用处理程序→设备驱动程序→中断处理程序}
+\oslongchoice{C}{用户程序→设备驱动程序→系统调用处理程序→中断处理程序}
+\oslongchoice{D}{用户程序→设备驱动程序→中断处理程序→系统调用处理程序}

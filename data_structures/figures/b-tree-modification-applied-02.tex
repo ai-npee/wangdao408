@@ -1,0 +1,15 @@
+% Source pages: pages-316–317; five printed states tied to these exact operations.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.8}{9}]
+\input{figures/b-tree-stage-branches-tools}
+\ifcase\DSBTStage\or
+\btstage{0}{0}{r/0/0/26/50,a/-38/-23/27/30,b/37/-23/27/80,c/-55/-46/26/{8\enspace20},d/-19/-46/26/{35\enspace40},e/21/-46/26/60,f/59/-46/26/{90\enspace100}}{r/a,r/b,a/c,a/d,b/e,b/f}
+\or
+\btstage{0}{0}{r/0/0/26/50,a/-37/-23/27/{20\enspace30},b/37/-23/26/80,c/-65/-47/17/8,d/-41/-47/17/25,e/-14/-47/26/{35\enspace40},f/20/-47/26/60,g/58/-47/27/{90\enspace100}}{r/a,r/b,a/c,a/d,a/e,b/f,b/g}
+\or
+\btstage{0}{0}{r/0/0/27/{30\enspace50},a/-39/-24/17/20,b/0/-24/17/40,c/52/-24/27/80,d/-50/-48/17/8,e/-29/-48/17/25,f/-10/-48/17/35,g/10/-48/17/45,h/36/-48/27/60,i/67/-48/34/{90\enspace100}}{r/a,r/b,r/c,a/d,a/e,b/f,b/g,c/h,c/i}
+\or
+\btstage{0}{0}{r/0/0/27/{30\enspace50},a/-39/-24/17/20,b/0/-24/17/40,c/52/-24/27/90,d/-50/-48/17/8,e/-29/-48/17/25,f/-10/-48/17/35,g/10/-48/17/45,h/36/-48/27/80,i/74/-48/27/100}{r/a,r/b,r/c,a/d,a/e,b/f,b/g,c/h,c/i}
+\or
+\btstage{0}{0}{r/0/0/17/30,a/-29/-23/17/20,b/27/-23/27/{40\enspace50},c/-39/-45/17/8,d/-19/-45/17/25,e/4/-45/17/35,f/26/-45/17/45,g/52/-45/29/{90\enspace100}}{r/a,r/b,a/c,a/d,b/e,b/f,b/g}
+\fi
+\end{tikzpicture}

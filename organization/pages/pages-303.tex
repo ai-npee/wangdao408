@@ -1,0 +1,31 @@
+\begin{booktext}
+中断处理流程如下：
+\end{booktext}
+\begin{bookcircledsteps}
+\item \bookkai{关中断}。防止在保存关键信息过程中被新中断打断。
+\item \bookkai{保存断点}。由硬件自动将\bookbold{断点信息}保存至栈或专用寄存器。
+\item \bookkai{中断服务程序寻址}。通过中断类型号获取服务程序入口地址，并送入 PC。
+\item \bookkai{保存现场和中断屏蔽字}。通过软件指令将\bookbold{现场信息}和中断屏蔽字压入栈中，以便后续恢复。现场信息是指 CPU 中可能被中断服务程序修改且需恢复的寄存器内容。
+\end{bookcircledsteps}
+\booknotice{断点与现场信息均不可被中断服务程序破坏。由于现场信息用指令可直接访问，因此由软件在进入中断服务程序时显式保存。而断点信息由硬件在中断响应阶段自动保存。}
+\begin{bookcircledsteps}
+\setcounter{enumi}{4}
+\item \bookkai{开中断}。由开中断指令实现，允许更高优先级的中断请求被响应，从而实现中断嵌套。
+\item \bookkai{执行中断服务程序}。
+\item \bookkai{关中断}。由关中断指令实现，确保在恢复现场和中断屏蔽字的过程中不被中断。
+\item \bookkai{恢复现场和中断屏蔽字}。从栈中恢复寄存器内容及中断屏蔽状态。
+\item \bookkai{开中断、中断返回}。中断服务程序的最后一条指令通常为中断返回指令，用于恢复断点现场并返回原程序继续执行。
+\end{bookcircledsteps}
+\booktrack{中断隐指令的功能（2012）}
+\begin{booktext}
+其中，\bookcircled{1}～\bookcircled{3}由中断隐指令（硬件自动）完成；\bookcircled{4}～\bookcircled{9}由中断服务程序（软件）完成。
+\end{booktext}
+\booktrack{单重中断的处理流程（2010）}
+\booknotice{对于单重中断（不支持嵌套），上述流程中省略\bookcircled{5}（开中断）和\bookcircled{7}（关中断）即可。}
+\bookpoint{多重中断和中断屏蔽技术}
+\begin{booktext}
+在 CPU 执行中断服务程序的过程中，若出现新的更高优先级中断请求，而 CPU 不予响应，则称为\bookkai{单重中断}，如\bookxref{fig:single-interrupt}{图\,\bookrefnumber{fig:single-multiple-interrupt}(a)}所示；若 CPU 暂停当前中断服务程序，转去处理新中断，则称为\bookkai{多重中断}（也称中断嵌套），如\bookxref{fig:multiple-interrupt}{图\,\bookrefnumber{fig:single-multiple-interrupt}(b)}所示。
+\end{booktext}
+\bookfigure{figures/single-multiple-interrupt}{单重中断和多重中断示意图}{fig:single-multiple-interrupt}
+\begin{booktext}
+在\bookxref{fig:multiple-interrupt}{图\,\bookrefnumber{fig:single-multiple-interrupt}(b)}中，CPU 执行主程序时收到中断请求 1。由于主程序未屏蔽任何中断，CPU 响应中断该请求，将主程序断点保存至栈中，并转入中断服务程序 1。在执行中断服务程序 1 期间，若发生优先级更高的中断请求 2，CPU 会暂停中断服务程序 1，将其断点保存至栈中，并转入中

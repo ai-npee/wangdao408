@@ -1,0 +1,45 @@
+% Source page: pages-179
+\NetProofPage
+\noindent\hspace*{36bp}（子网 1 分配给局域网 2，子网 2 分配给局域网 1）\par
+{\par\centering\booktarget{tab:ch4-ipv4-solution13-route-two}\wdsize{7.8}{9.3}\setlength\tabcolsep{0bp}\setlength\aboverulesep{0pt}\setlength\belowrulesep{0pt}\renewcommand\arraystretch{1.23}%
+\begin{tabular}{c|c|c|c}
+\toprule
+\makebox[75bp]{\bookhei{目的网络 IP 地址}}&\makebox[87bp]{\bookhei{子网掩码}}&\makebox[104bp]{\bookhei{下一跳 IP 地址}}&\makebox[76bp]{\bookhei{接口}}\\
+\midrule
+202.118.1.128&255.255.255.128&—&E1\\
+\midrule
+202.118.1.0&255.255.255.128&—&E2\\
+\midrule
+202.118.3.2&255.255.255.255&202.118.2.2&L0\\
+\midrule
+0.0.0.0&0.0.0.0&202.118.2.2&L0\\
+\bottomrule
+\end{tabular}\par}
+\begin{booksteps}
+\setcounter{enumi}{2}
+\item 局域网 1 和局域网 2 的地址可以聚合为 202.118.1.0/24，而对于路由器 R2 来说，通往局域网 1 和局域网 2 的转发路径都是从 L0 接口转发的，因此采用路由聚合技术后，路由器 R2 到局域网 1 和局域网 2 的路由\bookxref{tab:ch4-ipv4-solution13-route-r2}{如下}：
+\end{booksteps}
+{\par\centering\booktarget{tab:ch4-ipv4-solution13-route-r2}\wdsize{7.8}{9.3}\setlength\tabcolsep{0bp}\setlength\aboverulesep{0pt}\setlength\belowrulesep{0pt}\renewcommand\arraystretch{1.23}%
+\begin{tabular}{c|c|c|c}
+\toprule
+\makebox[69bp]{\bookhei{目的网络 IP 地址}}&\makebox[82bp]{\bookhei{子网掩码}}&\makebox[104bp]{\bookhei{下一跳 IP 地址}}&\makebox[89bp]{\bookhei{接口}}\\
+\midrule
+202.118.1.0&255.255.255.0&202.118.2.1&L0\\
+\bottomrule
+\end{tabular}\par}
+\bookquestion{\bookbold{【解答】}}
+\begin{booksteps}
+\item DHCP 服务器可为主机 2～\(N\) 动态分配 IP 地址的最大范围是 111.123.15.5～111.123.15.254；主机 2 发送的封装 DHCP Discover 报文的 IP 分组的源 IP 地址和目的 IP 地址分别是 0.0.0.0 和 255.255.255.255。
+\item 主机 2 发出的第一个以太网帧的目的 MAC 地址是 \mbox{ff-ff-ff-ff-ff-ff}；封装主机 2 发往 Internet 的 IP 分组的以太网帧的目的 MAC 地址是 \mbox{00-a1-a1-a1-a1-a1}。
+\item 主机 1 能访问 WWW 服务器，但不能访问 Internet。因为主机 1 的子网掩码配置正确而默认网关 IP 地址被错误地配置为 111.123.15.2（正确 IP 地址是 111.123.15.1），所以主机 1 可以访问在同一个子网内的 WWW 服务器，但当主机 1 访问 Internet 时，主机 1 发出的 IP 分组会被路由到错误的默认网关（111.123.15.2），从而无法到达目的主机。
+\end{booksteps}
+\bookquestion{\bookbold{【解答】}}
+\begin{booksteps}
+\item 广播地址是网络地址中主机号全 1 的地址（主机号全 0 的地址代表网络本身）。销售部和技术部均被分配了 192.168.1.0/24 的 IP 地址空间，IP 地址的前 24 位为网络号。于是在后 8 位中划分部门的子网，选择前 1 位作为部门子网的网络号。根据已分配的 IP 地址，销售部子网的网络号为 0，技术部子网的网络号为 1，则技术部的子网地址为 192.168.1.128；销售部的子网地址为 192.168.1.0，广播地址为 192.168.1.127。\par
+每台主机仅分配一个 IP 地址，计算目前还可以分配的主机数，用技术部可以分配的主机数减去已分配的主机数，技术部总共可以分配的计算机主机数为 \(2^7-2=126\)（减去全 0 和全 1 的主机号）。已经分配了 \(208-129+1=80\) 台，此外还有 1 个 IP 地址（192.168.1.254）分配给了路由器的端口，因此还可以分配 \(126-80-1=45\) 台。
+\item 判断分片的大小，需要考虑各个网段的 MTU，而且注意分片的数据长度必须是 8B 的整数倍。由题可知，在技术部子网内，MTU = 800B，IP 分组首部长 20B，最大 IP 分片封装数据的字节数为 \(\lfloor(800-20)/8\rfloor\times8=776\)。至少需要的分片数为 \(\lceil(1500-20)/776\rceil=2\)。第 1 个分片的偏移量为 0；第 2 个分片的偏移量为 \(776/8=97\)。
+\end{booksteps}
+\bookquestion{\bookbold{【解答】}}
+\begin{booksteps}
+\item H2 和 H3 与 Web 服务器处于不同的局域网，路由器 R2、R3 具有 NAT 功能。当 R2 从 WAN 口收到来自 H2 或 H3 发来的 HTTP 请求时，根据 NAT 表发送给 Web 服务器的对应端口。为使外部主机能正常访问 Web 服务器，应在 R2 的 NAT 表中增加一项，外网的 IP%
+\NetIpvProblemSixteenTail

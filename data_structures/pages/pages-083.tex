@@ -1,0 +1,24 @@
+% Source page: pages-083; opening choices complete question 10.
+\bookchoices[mode=vertical]{可用 \texttt{front==rear} 作为队空标志}{队列中最多可有 \texttt{n+1} 个元素}{可用 \texttt{front>rear} 作为队空标志}{可用 \texttt{(front+1)\%(n+1)==rear} 作为队空标志}
+\bookquestion{与顺序队列相比，链式队列的（\quad）。}
+\bookchoices[mode=vertical]{优点是队列的长度不受限制}{优点是入队和出队时间效率更高}{缺点是不能进行顺序访问}{缺点是不能根据队首指针和队尾指针计算队列的长度}
+\bookquestion{下列描述的几种链表中，最适合用作队列的是（\quad）。}
+\bookchoices[mode=vertical]{带队首指针和队尾指针的循环单链表}{带队首指针和队尾指针的非循环单链表}{只带队首指针的非循环单链表}{只带队首指针的循环单链表}
+\bookquestion{下列描述的几种链表中，最不适合用作链式队列的是（\quad）。}
+\bookchoices[mode=two]{只带队首指针的非循环双链表}{只带队首指针的循环双链表}{只带队尾指针的循环双链表}{只带队尾指针的循环单链表}
+\bookquestion{在用单链表实现队列时，队头设在链表的（\quad）位置。}
+\bookchoices[mode=four]{链头}{链尾}{链中}{以上都可以}
+\bookquestion{用链式存储方式的队列进行删除操作时需要（\quad）。}
+\bookchoices[mode=two]{仅修改头指针}{仅修改尾指针}{头尾指针都要修改}{头尾指针可能都要修改}
+\DSLongQuestion{在一个链式队列中，假设队首指针为 \texttt{front}，队尾指针为 \texttt{rear}，\texttt{x} 所指向的元素需要入队，则需要执行的操作为（\quad）。}
+\bookchoices[mode=vertical]{\texttt{front=x, front=front->next}}{\texttt{x->next=front->next, front=x}}{\texttt{rear->next=x, rear=x}}{\texttt{rear->next=x, x->next=NULL, rear=x}}
+\DSLongQuestion{假设循环单链表表示的队列长度为 $n$，队头固定在链表尾，若只设头指针，则入队操作的时间复杂度为（\quad）。}
+\bookchoices[mode=four]{$O(n)$}{$O(1)$}{$O(n^2)$}{$O(n\log_2 n)$}
+\bookquestion{假设输入序列为 $1,2,3,4,5$，利用两个队列进行出入队操作，不可能输出的序列是（\quad）。}
+\bookchoices[mode=four]{$1,2,3,4,5$}{$5,2,3,4,1$}{$1,3,2,4,5$}{$4,1,5,2,3$}
+\DSLongQuestion{若以 $1,2,3,4$ 作为双端队列的输入序列，则既不能由输入受限的双端队列得到，又不能由输出受限的双端队列得到的输出序列是（\quad）。}
+\bookchoices[mode=four]{$1,2,3,4$}{$4,1,3,2$}{$4,2,3,1$}{$4,2,1,3$}
+\DSLongQuestion{【2010 统考真题】某队列允许在其两端进行入队操作，但仅允许在一端进行出队操作。若元素 $a,b,c,d,e$ 依次入此队列后再进行出队操作，则不可能得到的出队序列是（\quad）。}
+\bookchoices[mode=four]{$b,a,c,d,e$}{$d,b,a,c,e$}{$d,b,c,a,e$}{$e,c,b,a,d$}
+% Question 21 is completed by p84 before inclusion in a checkpoint.
+\DSLongQuestion{【2011 统考真题】已知循环队列存储在一维数组 \texttt{A[0…n-1]} 中，且队列非空时 \texttt{front} 和 \texttt{rear} 分别指向队首元素和队尾元素。若初始时队列为空，且要求第一个进入队列的元素存储在 \texttt{A[0]} 处，则初始时 \texttt{front} 和 \texttt{rear} 的值分别是（\quad）。}

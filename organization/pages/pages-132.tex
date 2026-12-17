@@ -1,0 +1,24 @@
+\bookpoint{快表（TLB）}
+\begin{booktext}
+由地址转换过程可知，每次访存需先访问主存中的页表以获取物理页号，再访问主存取得实际数据，因此采用虚拟存储机制后，\bookbold{平均访存次数增加，性能下降}。
+\end{booktext}
+\booktrack{TLB 的硬件实现（2018），TLB 和 Cache 的比较（2020）}
+\begin{booktext}
+根据程序访问的局部性原理，在一段时间内 CPU 往往集中访问少数页面。若将这些页面对应的页表项缓存在由\bookbold{高速 SRAM 构成}的快表（TLB）中，则可在地址转换时避免访问主存中的页表，从而显著提升效率。相应地，主存中的页表常被称为慢表（Page）。
+\end{booktext}
+\booktrack{TLB 映射方式、地址划分与标记字段的分析（2016、2021）}
+\begin{booktext}
+TLB 的工作原理类似于 Cache，通常采用全相联或组相联映射。TLB 表项包含\bookbold{虚拟页号}（作为标记）和对应的\bookbold{物理页号}及\bookbold{控制位}（如有效位、脏位等）。在全相联映射下，TLB 标记即为完整的虚拟页号；在组相联映射下，虚拟页号的高位作为标记，低位作为组索引。
+\end{booktext}
+\bookpoint{具有 TLB 和 Cache 的多级存储系统}
+\booktrack{具有 TLB 的虚拟存储系统的地址变换过程（2024）}
+\begin{booktext}
+\bookfigref{fig:tlb-cache-lookup}为一个具有 TLB 和 Cache 的多级存储系统，其中 Cache 采用 2 路组相联映射方式。CPU 给出一个 32 位的虚拟地址，TLB 采用全相联结构，每项均配备一个比较器。地址转换时，将虚拟地址中的虚页号与所有 TLB 项的标记字段并行比较；若某一项匹配且有效位为 1，则 TLB 命中，直接从中获取实页号，完成地址转换。若 TLB 未命中，则需访问主存中的页表（慢表）以获取对应的页表项，完成地址转换后将其装入 TLB；若 TLB 已满，则需执行替换算法。
+
+获得物理地址后，Cache 根据映射方式将其划分为标记、组号和块内地址三个字段。首先利用组号定位到对应的 Cache 组，再将该组中各 Cache 行的标记与物理地址的标记字段进行比较；若某一行匹配且有效位为 1，则 Cache 命中，再根据块内地址取出对应的数据送至 CPU。
+\end{booktext}
+\bookfigure{figures/tlb-cache-lookup}{TLB 和 Cache 的访问过程}{fig:tlb-cache-lookup}
+\begin{booktext}
+通过 TLB 缓存频繁访问的页表项，系统避免了每次地址转换都访问主存页表，从而在引入虚拟存储器的同时，几乎不降低访存性能。
+\end{booktext}
+

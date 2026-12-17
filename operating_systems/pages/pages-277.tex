@@ -1,0 +1,34 @@
+% Source printed p277; diagram for application Q03 is printed on p278.
+\bookquestion{\bookkai{【2020 统考真题】若多个进程共享同一个文件 F，则下列叙述中，正确的是（\enspace）。}}\label{ex:os-files-directory-mcq-64}
+\oslongchoice{A}{各进程只能用“读”方式打开文件 F}
+\oslongchoice{B}{在系统打开文件表中仅有一个表项包含 F 的属性}
+\oslongchoice{C}{各进程的用户打开文件表中关于 F 的表项内容相同}
+\oslongchoice{D}{进程关闭 F 时，系统删除 F 在系统打开文件表中的表项}
+\bookquestion{\bookkai{【2020 统考真题】下列选项中，支持文件长度可变、随机访问的磁盘存储空间分配方式是（\enspace）。}}\label{ex:os-files-directory-mcq-65}
+\bookchoices[mode=two]{\bookkai{索引分配}}{\bookkai{链接分配}}{\bookkai{连续分配}}{\bookkai{动态分区分配}}
+\bookquestion{\bookkai{【2021 统考真题】若目录 dir 下有文件 file1，则为删除该文件内核不必完成的工作是（\enspace）。}}\label{ex:os-files-directory-mcq-66}
+\oslongchoice{A}{删除 file1 的快捷方式}
+\oslongchoice{B}{释放 file1 的文件控制块}
+\oslongchoice{C}{释放 file1 占用的磁盘空间}
+\oslongchoice{D}{删除目录 dir 中与 file1 对应的目录项}
+\bookquestion{\bookkai{【2023 统考真题】若文件 F 仅被进程 P 打开并访问，则当进程 P 关闭 F 时，下列操作中，文件系统需要完成的是（\enspace）。}}\label{ex:os-files-directory-mcq-67}
+\bookchoices[mode=two]{\bookkai{删除目录中文件 F 的目录项}}{\bookkai{释放 F 的索引节点所占的内存空间}}{\bookkai{释放 F 的索引节点所占的外存空间}}{\bookkai{文件 F 磁盘索引节点中的链接计数减 1}}
+\bookquestion{\bookkai{【2024 统考真题】下列系统调用的实现中，包含文件按名查找功能的是（\enspace）。}}\label{ex:os-files-directory-mcq-68}
+\bookchoices[mode=four]{open()}{read()}{write()}{close()}
+\bookquestion{\bookkai{【2025 统考真题】在下列选项中，文件系统可用于记录外存空闲空间使用情况的是（\enspace）。}}\label{ex:os-files-directory-mcq-69}
+\bookchoices[mode=two]{\bookkai{目录}}{\bookkai{系统打开文件表}}{\bookkai{文件分配表（FAT）}}{\bookkai{文件控制块（FCB）}}
+\bookquestion{\bookkai{【2025 统考真题】某文件系统采用目录和索引节点管理文件，当用户在目录中新建文件 F 时，在下列操作中，文件系统不会做的是（\enspace）。}}\label{ex:os-files-directory-mcq-70}
+\bookchoices[mode=two]{\bookkai{对 F 的索引节点进行初始化}}{\bookkai{在目录文件中写入 F 的索引节点号}}{\bookkai{在目录文件中写入 F 的访问权限信息}}{\bookkai{在目录文件中增加一条 F 对应的目录项}}
+\bookgroup{综合应用题}
+\bookquestion{\bookkai{简述文件的外存分配中，连续分配、链接分配和索引分配各自的主要优缺点。}}\label{ex:os-files-directory-app-01}
+\bookquestion{\bookkai{在实现文件系统时，为加快文件目录的检索速度，可利用“FCB 分解法”。假设目录文件存放在磁盘上，每个盘块 512B。FCB 占 64B，其中文件名占 8B。通常将 FCB 分解成两部分，第一部分占 10B（包括文件名和文件内部号），第二部分占 56B（包括文件内部号和文件的其他描述信息）。}}\label{ex:os-files-directory-app-02}
+\begin{osquestionsteps}
+\item 假设某一目录文件共有 254 个 FCB，试分别给出采用分解法前和分解法后，查找该目录文件的某个 FCB 的平均访问磁盘次数（访问每个文件的概率相同）。
+\item 一般地，若目录文件分解前占用 \(n\) 个盘块，分解后改用 \(m\) 个盘块存放文件名和文件内部号，请给出访问磁盘次数减少的条件（假设 \(m\) 和 \(n\) 个盘块中都正好装满）。
+\end{osquestionsteps}
+\bookquestion{\bookkai{有文件系统如\bookxref{fig:os-files-directory-app03-tree}{下图}所示，图中的框表示目录，圆圈表示普通文件。}}\label{ex:os-files-directory-app-03}
+\begin{osquestionsteps}
+\item 可否建立 F 与 R 的链接？试加以说明。
+\item 能否删除 R？为什么？
+\item 能否删除 N？为什么？
+\end{osquestionsteps}

@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.62bp,font=\wdsize{7.75}{9}]
+\input{figures/ch4_exercise_devices}
+\draw(-94,36)--(14,36) (14,30)--(14,9)--(65,9);
+\node[cloud,cloud puffs=11,cloud puff arc=116,aspect=2.05,fill=blue!15!gray!38,inner sep=.7bp,minimum width=43bp,minimum height=18.5bp]at(-111.5,36){Internet};
+\pic[scale=.97]at(-59.6,37){reviewrouter={\strut/1}};
+\pic[scale=.97]at(14.5,37.5){reviewrouter={\strut/1}};
+\pic[scale=.76]at(13,9.8){reviewswitch=2};
+\pic[scale=1.01]at(78,5.3){reviewtower};
+\node[anchor=north,inner sep=0bp]at(-60.6,21){路由器};
+\node[anchor=east,inner sep=0bp]at(-1,40.2){192.168.1.1/30};
+\node[anchor=west,inner sep=0bp]at(15,21.9){192.168.1.62/27};
+\node[anchor=east,inner sep=0bp]at(-.8,2.2){交换机};
+\node[align=left,anchor=west,inner sep=0bp]at(85,3.4){H\\192.168.1.60};
+\end{tikzpicture}

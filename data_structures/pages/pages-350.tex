@@ -1,0 +1,20 @@
+% Source page: pages-350; Dutch flag program already owned by p349; balance partition listing spans p350–351.
+\begin{booktext}
+例如，将元素值正数、负数和零排序为前面都是负数，接着是 0，最后是正数，也用同样的方法。思考：为什么 \texttt{case RED} 语句不用考虑交换后 \texttt{a[j]} 仍为红色，而 \texttt{case BLUE} 语句中却需要考虑交换后 \texttt{a[j]} 仍为蓝色？
+\end{booktext}
+\bookanswer{【解答】}
+\begin{dsanswersteps}
+\DSAnswerStep{算法的基本设计思想}
+\begin{booktext}
+由题意可知，将最小的 $\lfloor n/2\rfloor$ 个元素放在 $A_1$ 中，其余的元素放在 $A_2$ 中，分组结果即可满足题目要求。仿照快速排序的思想，基于枢轴将 $n$ 个整数划分为两个子集。根据划分后枢轴所处的位置 $i$ 分别处理：
+
+\bookcircled{1} 若 $i=\lfloor n/2\rfloor$，则分组完成，算法结束。
+
+\bookcircled{2} 若 $i<\lfloor n/2\rfloor$，则枢轴及之前的所有元素均属于 $A_1$，继续对 $i$ 之后的元素进行划分。
+
+\bookcircled{3} 若 $i>\lfloor n/2\rfloor$，则枢轴及之后的所有元素均属于 $A_2$，继续对 $i$ 之前的元素进行划分。
+
+基于该设计思想实现的算法，无须对全部元素进行全排序，其平均时间复杂度是 $O(n)$，空间复杂度是 $O(1)$。
+\end{booktext}
+\DSAnswerStep{算法实现}
+\bookcodefile{listings/balance-set-partition.c}

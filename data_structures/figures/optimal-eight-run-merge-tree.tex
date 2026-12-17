@@ -1,0 +1,9 @@
+\input{figures/external-merge-tree-weight-tools}
+\begin{tikzpicture}[dsmergeweight]
+\foreach \x/\y/\name/\v in {0/0/a/0,19/0/b/2,38/0/c/3,38/-23/d/6,59/-23/e/9,82/-23/f/12,101/-23/g/17,120/-23/h/18,71/-44/i/24}
+ {\DSMergeWeightedLeaf{\name}{\x}{\y}{\v}}
+\DSMergeWeightedParent{j}{19}{-23}{5}{a}{b}{c}
+\DSMergeWeightedParent{k}{39}{-44}{20}{j}{d}{e}
+\DSMergeWeightedParent{l}{101}{-44}{47}{f}{g}{h}
+\DSMergeWeightedParent{m}{71}{-67}{91}{k}{i}{l}
+\end{tikzpicture}

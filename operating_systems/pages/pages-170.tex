@@ -1,0 +1,47 @@
+% Source page: pages-170
+\oskeepanswer{C}
+\begin{booktext}
+这类题可用到组合数学中鸽巢原理的思想。考虑最极端的情况，因为每个进程最多需要 3 台打印机，若每个进程已经占有了 2 台打印机，则只要还有多的打印机，总能满足一个进程达到 3 台的条件，然后顺利执行，所以将 8 台打印机分给 \(K\) 个进程，每个进程有 2 台打印机，这个情况就是极端情况，\(K\) 为 4。或者，假设 \(M\) 是打印机的数量，\(K\) 是进程的数量，\(R\) 是每个进程最多需要打印机的数量。根据死锁公式逆推可得，若 \(M\leq K(R-1)\)，则系统可能发生死锁。将本题的数据代入，得到 \(8\leq K(3-1)\)，即 \(K\geq4\)，因此系统可能发生死锁的 \(K\) 的最小值是 4。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+本题应采用排除法，逐个代入分析。剩余资源分配给 \(\mathrm P_1\)，待 \(\mathrm P_1\) 执行完后，可用资源数为\((2,2,1)\)，此时仅能满足 \(\mathrm P_4\) 的需求，排除选项 A、B；接着分配给 \(\mathrm P_4\)，待 \(\mathrm P_4\) 执行完后，可用资源数为\((2,2,2)\)，此时已无法满足任何进程的需求，排除选项 C。
+
+此外，本题还可以使用银行家算法求解（对选择题来说显得过于复杂）。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+首先求得各进程的需求矩阵 Need 与可利用资源向量 Available：
+\end{booktext}
+\bookgrid{%
+ \setlength{\tabcolsep}{4bp}
+ \begin{tabular}[b]{@{}>{\centering\arraybackslash}p{41bp}|c|c|c@{}}\toprule
+ \multirow{2}{*}{\bookhei{进\enspace 程\enspace 名}}&\multicolumn{3}{c@{}}{\bfseries Need}\\\cline{2-4}
+ &\(\mathrm R_1\)&\(\mathrm R_2\)&\(\mathrm R_3\)\\\hline
+ \(\mathrm P_0\)&2&3&7\\\hline
+ \(\mathrm P_1\)&1&3&3\\\hline
+ \(\mathrm P_2\)&0&0&6\\\hline
+ \(\mathrm P_3\)&2&2&1\\\hline
+ \(\mathrm P_4\)&1&1&0\\\bottomrule
+ \end{tabular}\hspace{13bp}%
+ \begin{tabular}[b]{@{}l|c|c|c@{}}\toprule
+ \multirow{2}{*}{\bfseries Available}&\(\mathrm R_1\)&\(\mathrm R_2\)&\(\mathrm R_3\)\\\cline{2-4}
+ &2&3&3\\\bottomrule
+ \end{tabular}}
+\begin{booktext}
+比较 Need 和 Available 发现，初始时进程 \(\mathrm P_1\) 与 \(\mathrm P_3\) 可满足需求，排除选项 A、C。尝试给 \(\mathrm P_1\) 分配资源时，\(\mathrm P_1\) 完成后 Available 将变为\((6,3,6)\)，无法满足 \(\mathrm P_0\) 的需求，排除选项 B。尝试给 \(\mathrm P_3\) 分配资源时，\(\mathrm P_3\) 完成后 Available 将变为\((4,3,7)\)，该向量能满足其他所有进程的需求。因此，以 \(\mathrm P_3\) 开头的所有序列都是安全序列。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+银行家算法是避免死锁的方法，选项 A、D 错。根据\bookxref{fig:os-deadlock-unsafe-example-37}{下图}，选项 B 对，选项 C 错。
+\end{booktext}
+\osproofexerciseimage{figures/os-deadlock-unsafe-subset}{fig:os-deadlock-unsafe-example-37}
+\oskeepanswer{B}
+\begin{booktext}
+根据死锁公式，当资源数量大于各个进程所需资源数\(-1\) 的总和时，不发生死锁，三个进程分别需要 3, 4, 5 台设备，即当资源数量大于 \((3-1)+(4-1)+(5-1)=9\) 时，不发生死锁。而当系统中只有 9 台设备时，第一个进程分配 2 台，第二个进程分配 3 台，第三个进程分配 4 台，这种情况下，三个进程均无法继续执行下去，发生死锁。当系统再增加 1 台设备，最后 1 台设备分配给任意一个进程都可以顺利执行完成，因此保证系统不发生死锁的最小设备数为 10。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+死锁的处理采用三种策略：死锁预防、死锁避免、死锁检测和解除。
+
+死锁预防采用破坏产生死锁的 4 个必要条件中的一个或几个来防止发生死锁。其中之一的“破坏循环等待条件”，一般采用顺序资源分配法，即限制了用户申请资源的顺序，因此说法 I 的前%

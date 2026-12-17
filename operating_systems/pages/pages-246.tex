@@ -1,0 +1,31 @@
+% Source page: pages-246. First paragraph continues the notice explanation.
+\begin{booktext}
+若快表命中，则首先考虑快表中的实际内容：快表存放经常被访问的页面对应的页表项，页表项中是完整的 \(48-12=36\) 位页面号，所以根据快表可以直接对虚拟地址进行转换。因此多级页表中，快表命中时同样只需要一次访问内存操作。根本原因在于，快表提供了进行地址转换的完整的页面号，而不是某一级的页面号。
+\end{booktext}
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item 物理块数为 3 时，缺页情况见\bookxref{tab:os-vmem-answer-lru3-app08}{下表}：
+\osproofexerciseimage{figures/os-vmem-answer-app08-lru3}{tab:os-vmem-answer-lru3-app08}
+\noindent 缺页次数为 6，缺页率为 \(6/12=50\%\)。
+\item 物理块数为 4 时，缺页情况见\bookxref{tab:os-vmem-answer-lru4-app08}{下表}：
+\osproofexerciseimage{figures/os-vmem-answer-app08-lru4}{tab:os-vmem-answer-lru4-app08}
+\noindent 缺页次数为 4，缺页率为 \(4/12=33\%\)。
+\end{booksteps}
+\booknotice{当分配给作业的物理块数为 4 时，注意到作业请求页面序列中只有 4 个页面，可以直接得出缺页次数为 4，而不需要按表列出缺页情况。}
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item FIFO 算法：最先进入的页帧号应最先替换，因此访问虚页 4 发生缺页时，应置换 3 号页帧中的 3 号虚页，因为它是最先进入存储器的。\par
+\noindent LRU 算法：应置换 1 号页帧中的 1 号虚页，因为它是最久未被访问和修改过的，又是最先进入存储器的。\par
+\noindent 改进型 CLOCK 算法：第一轮扫描淘汰访问位和修改位都为 0 的页面，因此淘汰 1 号页面。
+\item 采用 LRU 算法时缺页情况如\bookxref{tab:os-vmem-answer-lru-app09}{下表}，缺页次数为 3 次。
+\end{booksteps}
+\osmemorypracticegrid{tab:os-vmem-answer-lru-app09}{@{}C{51bp}|C{46bp}|*{10}{C{20.1bp}|}C{20.1bp}@{}}{页访问串&当前状态&4&0&0&0&2&4&2&1&0&3&2\\\hline
+标记&&*& & & & & & &*& &*&\\\hline
+\(\mathbf M_1\)&2&2&2&2&2&2&2&2&2&2&2&2\\\hline
+\(\mathbf M_2\)&1&4&4&4&4&4&4&4&4&4&3&3\\\hline
+\(\mathbf M_3\)&0&0&0&0&0&0&0&0&0&0&0&0\\\hline
+\(\mathbf M_4\)&3&3&3&3&3&3&3&3&1&1&1&1}
+\oskeepanswer{【解答】}
+\begin{booktext}
+由于驻留集大小任意，现要求两种算法的替换页面和缺页情况完全一样，就意味着要求 FIFO 与 LRU 的置换选择一致。FIFO 替换最早进入主存的页面，LRU 替换上次访问以来最久未被访问的页面，这两个页面一致。就是说，最先进入主存的页面在此次缺页之前不能再被访问，这样该页面也就同时是最久未被访问的页面。
+\end{booktext}

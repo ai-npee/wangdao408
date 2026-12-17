@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.62bp,
+ every node/.style={inner sep=0pt,outer sep=0pt,font=\wdsize{7.8}{9}}]
+ \draw (0,0) rectangle (173,15);
+ \draw (32,0)--(32,15) (72,0)--(72,15);
+ \node at(16,7.5){符号};
+ \node at(52,7.5){阶码};
+ \node at(125,7.5){尾数};
+ \foreach \pos/\bit in {15/0,36/1,68/7,76/8,166/31}
+   \node[anchor=south] at(\pos,-3){\bit};
+\end{tikzpicture}%
+

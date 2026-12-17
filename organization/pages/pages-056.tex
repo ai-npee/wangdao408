@@ -1,0 +1,56 @@
+% Printed body page 56.
+\begin{booksteps}
+\item \bookbold{全 0 阶码全 0 尾数：$+0/-0$。}符号 $s$ 决定其正负，通常情况下 $+0$ 和 $-0$ 是等效的。
+\item \bookbold{全 1 阶码全 0 尾数：$+\infty/-\infty$。}$+\infty$ 在数值上大于所有有限数，$-\infty$ 则小于所有有限数。引入无穷大数的目的是，使程序在溢出等异常情况下仍能继续执行。
+\item \bookbold{全 1 阶码非 0 尾数：NaN}（Not a Number）。表示一个没有定义的数，称为非数。
+\item \bookbold{全 0 阶码非 0 尾数：非规格化数。}非规格化数的特点是阶码为全 0，\bookbold{不使用隐藏位}，尾数字段不全为 0。因此，单精度和双精度浮点数的指数分别为 $-126$ 和 $-1022$。非规格化数用于实现渐进下溢，填补 0 与最小规格化数之间的数值间隙。
+\end{booksteps}
+\booktrack{实数与 IEEE 754 浮点数的相互转换（2011、2013、2020、2022、2023、2025）}
+% The printed sequence skips example 2.4 between p36 and p56; preserve the printed numbering.
+\stepcounter{orgexample}
+\begin{orgexample}{ex:float-encode-negative-eight}
+将十进制数 $-8.25$ 转换为 IEEE 754 单精度浮点数格式表示。
+\end{orgexample}\nobreak
+\orgsolution
+\begin{booktext}
+IEEE 754 单精度浮点数的偏置值是 127；尾数最高位的“1”是被隐藏的。
+
+先将 $-8.25$ 转换为二进制，即 $-1000.01=-1.000\ 01\times2^3$，尾数部分取小数点后的 23 位（00001 后补 0 至 23 位）；再计算阶码 $E$，$E-127=3$，因此 $E=130$，转换为二进制为 1000 0010。
+
+IEEE 754 单精度浮点数格式：符号（1 位）$+$ 阶码（8 位）$+$ 尾数（23 位），即为
+\[
+1;\ 1000\ 0010;\ 0000\ 1000\ 0000\ 0000\ 0000\ 000
+\]
+因此，其单精度浮点数格式表示为 $1100\ 0001\ 0000\ 0100\ 0000\ 0000\ 0000\ 0000=\mathrm{C104\ 0000H}$。
+\end{booktext}
+\begin{orgexample}{ex:float-decode-c640}
+求 IEEE 754 单精度浮点数 C640 0000H 的值是多少。
+\end{orgexample}\nobreak
+\orgsolution
+\begin{booktext}
+先将 C640 0000H 按二进制展开为
+\[
+1100\ 0110\ 0100\ 0000\ 0000\ 0000\ 0000\ 0000
+\]
+按 IEEE 754 单精度浮点数格式划分：
+\end{booktext}
+\bookgrid{%
+\orgmaptarget{tab:float-decode-c640}{%
+\begin{tabular}{>{\centering\arraybackslash}m{19bp}|>{\centering\arraybackslash}m{82bp}|>{\centering\arraybackslash}m{137bp}}
+\hline 符号&阶码&尾数\\\hline
+1&1000 1100&100 0000 0000 0000 0000 0000\\\hline
+\end{tabular}}}
+\begin{booktext}
+因此，符号 $=1$ 表示负数；阶码真值为 $1000\ 1100-0111\ 1111=(0000\ 1101)_2=13$；尾数真值为 $1+(0.1)_2=1.5$（注意，尾数含隐藏位 1）。因此，该单精度浮点数的值为 $-1.5\times2^{13}$。
+\end{booktext}
+\booksubsection{浮点数的加减运算}\label{subsec:float-add-subtract}
+\begin{booktext}
+浮点数运算的特点是阶码与尾数分开处理，浮点数加减运算分为以下几个步骤。
+\end{booktext}
+\booktrack{float 型能否通过左移实现乘以 2 运算（2017）；浮点数的加减运算（2009）}
+\bookpoint{对阶}
+\begin{booktext}
+对阶的目的是使两个操作数的小数点位置对齐，即令它们的阶码相等，以便尾数可以直接相加减。对阶的原则是：\bookbold{小阶向大阶看齐}，即将阶码较小的数的尾数右移，右移位数等于两阶码差的绝对值。对于 IEEE 754 标准的浮点数，对阶时需要进行\bookbold{移码减法运算}，以求得阶码差。尾数右移时，仅移动数值位，符号位不参与移位；对于规格化数，隐藏位 1 会随尾数右移而进入小数部分，空出的高位补 0。为保证运算精度，移出的低位不应丢弃，而应保留并参与后续尾数运算。
+\end{booktext}
+\booknotice{若采用大阶向小阶看齐，则需将尾数左移，导致最高有效位被移出，造成不可逆的精度错误。}
+

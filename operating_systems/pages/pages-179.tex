@@ -1,0 +1,23 @@
+% Source page: pages-179
+\begin{booktext}
+装入时，系统根据内存当前的空闲情况，为该模块分配一块\bookbold{连续的内存区域}，并将整个模块载入其中。随后，一次性将所有逻辑地址修改为对应的物理地址。这一地址转换过程称为\bookkai{重定位}。由于转换在装入时完成，且在程序运行期间不再改变，故称\bookkai{静态重定位}，如\booksubfigref{fig:os-relocation-types}{1}所示。
+
+进程必须在装入前一次性获得其所需的全部内存空间；若内存不足，则无法装入。一旦装入，进程在整个运行期间既不能移动位置，也不能动态申请额外内存，限制了内存管理的灵活性。
+\end{booktext}
+\booksubpoint{动态运行时装入}
+\begin{booktext}
+为克服静态重定位的局限，支持程序在内存中的移动，需采用\bookkai{动态重定位}方式。装入程序将装入模块载入内存后，并不立即转换地址，而是将地址转换推迟到指令实际执行时进行。为此，系统借助一个\bookkai{重定位寄存器}，用于存放该模块在内存中的起始物理地址。程序中保留的仍是逻辑地址，而实际物理地址则由硬件在运行时动态计算得出，如\booksubfigref{fig:os-relocation-types}{2}所示。
+
+动态重定位的优点：支持程序在内存中移动，便于操作系统进行\bookkai{紧凑}，从而有效减少外部碎片；提高内存分配的灵活性，允许运行期间根据需要动态调整进程的内存布局。
+\end{booktext}
+\bookfigure{figures/os-03-02}{重定位类型}{fig:os-relocation-types}
+\bookpoint{内存保护}\label{point:os-memory-protection}
+\booktrack{分区分配内存保护的措施（2009）}
+\begin{booktext}
+为确保各进程拥有独立的内存空间，内存保护机制需在内存分配前防止用户进程破坏操作系统，同时避免用户进程相互干扰。常用方法主要有以下两种。
+\end{booktext}
+\begin{booksteps}
+\item 在 CPU 中设置一对\bookkai{上、下限寄存器}，分别存放用户进程在内存中的下限和上限地址，每当 CPU 访问一个地址时，硬件自动将其与这两个寄存器的值进行比较，以判断是否越界。
+\item 采用\bookkai{重定位寄存器}（也称\bookkai{基地址寄存器}）和\bookkai{界地址寄存器}（也称\bookkai{限长寄存器}）实现越界检查。重定位寄存器存放进程在内存中的起始物理地址，界地址寄存器存放进程地址空间的长度。内存管理部件首先将逻辑地址与界地址寄存器的值进行比较，若未越界，则将逻辑地址加上重定位寄存器的值，得到物理地址，并据此访存，如\bookfigref{fig:os-relocation-bounds-hardware} 所示。
+\end{booksteps}
+\bookfigure{figures/os-03-03}{重定位寄存器和界地址寄存器的硬件支持}{fig:os-relocation-bounds-hardware}

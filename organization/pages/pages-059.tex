@@ -1,0 +1,30 @@
+% Printed body page 59; continues the first item in p58.
+为 32 位，当整数值的二进制有效位超过 24 位时，需做舍入处理，导致精度损失。
+\item int 或 float 转 double 时，因 double 的有效位更多，通常能精确表示原值。
+\item double 转 float 时，一方面 float 的表示范围较小，大数值转换时可能发生溢出；另一方面 float 的尾数有效位变少，高精度数转换时会发生舍入误差。
+\item float 或 double 转 int 时，由于 int 没有小数部分，小数部分被直接丢弃（向零截断）；同时，若浮点数值超出 int 的表示范围，则会发生整数溢出。
+\end{booksteps}
+\begin{booktext}
+不同数据类型之间的转换常隐藏不易察觉的精度损失或溢出风险，编程时需格外谨慎。
+\end{booktext}
+\booksubsection{数据的宽度和存储}\label{subsec:width-storage}
+\bookpoint{数据的宽度和单位}
+\begin{booktext}
+在计算机中，比特（bit，也称位，符号为 b）是最小的信息单位，表示一个二进制位（0 或 1）；字节（byte，符号为 B）是\bookbold{基本的存储和寻址单位}，1 字节 $=8$ 比特。随着信息规模增大，常在 B（字节）或 b（位）前添加前缀以表示更大的容量，如 KB、MB、GB 等。在传统计算机系统中，这些前缀通常按 2 的幂定义，如 $1\mathrm{KB}=2^{10}\mathrm{B}=1024\mathrm{B}$。
+
+此外，字（word）也是常用的数据组织单位。它是由体系结构定义的逻辑单位，通常用于表示整数、地址等基本数据类型的宽度，其长度因架构而异，常见的有 2、4 或 8 字节。
+
+与字不同，\bookbold{字长}（也称机器字长）指 CPU 内部整数运算的数据通路的宽度，通常等于通用寄存器的宽度。字长反映计算机一次能处理的整数数据的位数，是衡量机器性能的重要指标。日常所说的“32 位机”或“64 位机”，其中的 32 或 64 即指字长。例如，在 Intel x86 架构中，自 80386 起字长为 32 位（32 位机），但其体系结构仍将 16 位定义为一个字，32 位称为双字。这表明：字是架构层面的约定，而字长体现的是硬件的实际处理能力。
+\end{booktext}
+\bookpoint{数据的“大端方式”和“小端方式”存储}
+\begin{booktext}
+在存储数据时，数据从低位到高位可以按从左到右排列，也可以按从右到左排列。因此，不宜用最左或最右来表征数据的最高位或最低位，通常使用最低有效字节（LSB）和最高有效字节（MSB）来分别表示数据的最低位和最高位。例如，在 32 位计算机中，一个 int 型变量 i 的机器数为 01 23 45 67H，其最高有效字节 MSB $=\mathrm{01H}$，最低有效字节 LSB $=\mathrm{67H}$。
+\end{booktext}
+\booktrack{数据的大小端存储（2016、2018、2019、2024、2025）}
+\begin{booktext}
+现代计算机普遍采用\bookbold{字节编址}，即每个地址对应 1 字节。不同类型的数据占用不同字节数（如 int 和 float 占 4 字节，double 占 8 字节），而程序中每个变量仅分配一个起始地址。假设变量 i 的地址为 0800H，那么其 4 个字节 01H、23H、45H、67H 将占据连续的 4 个内存单元。这些字节在内存中的排列方式分为两种（见\bookfigref{fig:byte-endianness}）：
+\end{booktext}
+\bookfigure{figures/byte-endianness}{采用大端方式和小端方式存储数据}{fig:byte-endianness}
+\booktrack{根据存放顺序判断大小端方式（2019、2023）}
+\begin{booksteps}
+\item \bookkai{大端方式}（big endian）：MSB 存储在低地址，LSB 存储在高地址，字节顺序与数值的标准十六进制书写顺序一致。

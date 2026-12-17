@@ -1,0 +1,22 @@
+% Source page: pages-184
+页面数量增多，导致\bookbold{页表过长}，不仅占用大量内存，还会增加地址转换开销，降低页面换入/换出的效率；若页面过大，则页内碎片增多，同样会降低内存利用率。
+\end{booktext}
+\booksubpoint{地址结构}
+\booktrack{分页系统的逻辑地址结构（2009、2010、2013、2015、2017、2024）}
+\begin{booktext}
+在分页存储管理中，逻辑地址由两部分组成：\bookkai{页号} \(P\) 和\bookkai{页内偏移量} \(W\)，如\bookfigref{fig:os-paging-logical-address-32bits} 所示。
+\end{booktext}
+\bookfigure{figures/os-03-06}{某分页系统的 32 位逻辑地址结构}{fig:os-paging-logical-address-32bits}
+\begin{booktext}
+以 32 位地址为例，若页面大小为 \(2^{12}\text{B}\)（4KB），则低 12 位（\(0\sim11\) 位）为\bookkai{页内偏移量}，高 20 位（\(12\sim31\) 位）为\bookkai{页号}，最多可支持 \(2^{20}\) 个页面。
+\end{booktext}
+\booksubpoint{页表}
+\begin{booktext}
+为实现逻辑地址到物理地址的转换，系统为每个进程建立一张\bookkai{页表}（Page Table）。页表是一个按页号顺序排列的数组，每个页表项记录对应页面所驻留的\bookbold{物理页框号}，以及相关状态信息（如有效位、访问位等）。进程执行时，通过页号索引页表，即可获得该页所在的物理块号，从而完成地址映射，如\bookfigref{fig:os-page-table-mapping} 所示。因此，页表的作用是实现从\bookbold{页号到页框号的映射}。
+\end{booktext}
+\bookfigure{figures/os-03-07}{页表的作用}{fig:os-page-table-mapping}
+\bookpoint{基本地址变换机构}\label{point:os-paging-address-translation}
+\begin{booktext}
+地址变换机构的任务是将逻辑地址转换为内存中的物理地址，这一过程\bookbold{借助页表实现}。\bookfigref{fig:os-paging-translation-hardware} 展示了分页存储管理系统中的地址变换机构。
+\end{booktext}
+\bookfigure{figures/os-03-08}{分页存储管理系统中的地址变换机构}{fig:os-paging-translation-hardware}

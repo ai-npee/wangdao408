@@ -1,0 +1,39 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.6}{9.5},line width=.65bp,>={Stealth[length=4.3bp,width=3.5bp]},arrow/.style={->}]
+\path[use as bounding box] (0,-17) rectangle (256,85);
+\node[anchor=east,inner sep=0bp] at (41,29){IR[31 : 20]};
+\node[anchor=east,inner sep=0bp] at (101,69){A};
+\node[anchor=east,inner sep=0bp] at (101,49){B};
+\draw (66,21) rectangle (105,36);
+\node at (85.5,28.5){扩展器};
+\draw[arrow] (43,28)--(66,28);
+\draw[arrow] (105,28)--(128,28);
+\draw[arrow] (103,69)--(169,69);
+\draw[arrow] (103,49)--(128,49);
+\draw (128,19)--(128,57)--(146,47)--(146,29)--cycle;
+\node[rotate=270] at (140,38){MUX};
+\node at (132,49){0};\node at (132,28){1};
+\draw[arrow] (146,38)--(169,38);
+\draw (169,81)--(194,69)--(194,38)--(169,25)--(169,49)--(174,53)--(169,58)--cycle;
+\node[rotate=270] at (183,53){ALU};
+\foreach \y/\s in {67/OF,60/SF,46/ZF,39/CF}{\draw[arrow] (194,\y)--(209,\y); \node[anchor=west,inner sep=1.5bp] at (209,\y){\s};}
+\draw[arrow] (194,53)--(243,53);
+\node[anchor=west,inner sep=1.2bp] at (243,53){F};
+\foreach \x/\y/\s in {51/28/12,113/28/32,109/69/32,109/49/32,153/38/32,229/53/32}{
+\draw[line width=.47bp] (\x-2.1,\y+2.0)--(\x+2.1,\y-2.0);
+\node[above=0.6bp,inner sep=.5bp] at (\x+4.5,\y){\s};}
+\draw[dashed,arrow] (86,10)--(86,21);
+\draw[dashed,arrow] (137,9)--(137,24.5);
+\draw[dashed,arrow] (182,13)--(182,31.8);
+\draw[line width=.45bp] (179.5,21.5)--(184.5,18.5);
+\node at (186.5,22.8){3};
+\node at (86,4){Ext};
+\node at (141,4){ALUBsrc};
+\node at (182,4){ALUctr};
+\node[anchor=west,inner sep=0bp] at (19,14){0：零扩展};
+\node[anchor=west,inner sep=0bp] at (19,4){1：符号扩展};
+\node[anchor=west,inner sep=0bp] at (205,27){000：加};
+\node[anchor=west,inner sep=0bp] at (205,17.5){001：减};
+\node[anchor=west,inner sep=0bp] at (205,8){010：逻辑左移};
+\node[anchor=west,inner sep=0bp] at (205,.5){$\cdots$};
+\node at (129,-13){图(b)};
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,
+ treen/.style={circle,draw,minimum size=14.2bp,inner sep=0pt,line width=.78bp}]
+\foreach \dsN/\dsX/\dsY in {A/50/7,B/31/26,C/69/26,D/21/46,E/41/46,F/60/46,G/79/46,H/49/66,I/70/66}
+ \node[treen](ds\dsN)at(\dsX,\dsY){$\dsN$};
+\foreach \dsP/\dsC in {A/B,A/C,B/D,B/E,C/F,C/G,F/H,F/I}\draw(ds\dsP)--(ds\dsC);
+\foreach \dsN/\dsA/\dsB/\dsY in {1/20/75/4,2/13/88/23,3/-2/96/43,4/28/85/63}{
+ \draw[dashed,->](\dsA,\dsY)--(\dsB,\dsY);
+ \node[anchor=south]at({\dsA+3},\dsY){\dsN};
+}
+\end{tikzpicture}%

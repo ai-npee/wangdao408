@@ -1,0 +1,19 @@
+% Source page: pages-105
+\NetProofPage
+\NetUnnumbered{figures/ch3_lan_q46_ifs}{fig:ch3-lan-q46-ifs}
+\bookchoices[mode=four]{IFS1}{IFS2}{IFS3}{IFS4}
+\bookquestion{\bookbold{【2023 统考真题】}已知 10Base-T 以太网的争用时间片为 51.2\(\mu\)s。若网卡在发送某帧时发生了连续 4 次冲突，则基于二进制指数退避算法确定的再次尝试重发该帧前等待的最长时间是（\quad）。}
+\bookchoices[mode=four]{51.2\(\mu\)s}{204.8\(\mu\)s}{768\(\mu\)s}{819.2\(\mu\)s}
+\bookquestion{\bookbold{【2024 统考真题】}在采用 CSMA/CA 协议的 802.11 无线局域网中，DIFS \(=\) 128\(\mu\)s，SIFS \(=\) 28\(\mu\)s，RTS 帧、CTS 帧和 ACK 帧的传输时延分别是 3\(\mu\)s、2\(\mu\)s 和 2\(\mu\)s，忽略信号传播时延。若主机 A 要向 AP 发送一个总长度为 1998B 的数据帧，无线链路带宽为 54Mb/s，则隐蔽站 B 收到 AP 发送的 CTS 帧时，设置的网络分配向量 NAV 的值是（\quad）。}
+\bookchoices[mode=four]{326\(\mu\)s}{354\(\mu\)s}{385\(\mu\)s}{513\(\mu\)s}
+\bookquestion{\bookbold{【2025 统考真题】}在某个 10Base-T 以太网的冲突域内，若主机甲向主机乙发送数据帧时发生了连续 11 次冲突，则甲再次尝试发送该数据帧的最大间隔时间是（\quad）。}
+\bookchoices[mode=four]{0.512ms}{0.5632ms}{52.3776ms}{104.8064ms}
+\bookgroup{综合应用题}
+\bookquestion{以太网使用的 CSMA/CD 协议是以争用方式接入共享信道的，与传统的时分复用（TDM）相比，其优缺点如何？}
+\bookquestion{长度为 1km、数据传输速率为 10Mb/s 的 CSMA/CD 协议以太网，信号在电缆中的传播速率为 200000km/s。试求能够使该网络正常运行的最小帧长。}
+\bookquestion{考虑建立一个 CSMA/CD 协议网络，电缆长 1km，运行速率为 1Gb/s，电缆中的信号速率是 200000km/s，最小帧长是多少？}
+\bookquestion{构造一个 CSMA/CD 协议总线网，速率为 100Mb/s，信号在电缆中的传播速率为 \(2\times10^5\)km/s，数据帧的最小长度为 125B。试求总线电缆的最大长度（假设总线电缆中无中继器）。}
+\bookquestion{\bookbold{【2010 统考真题】}某局域网采用 CSMA/CD 协议实现介质访问控制，数据传输速率为 10Mb/s，主机甲和主机乙之间的距离是 2km，信号传播速率是 200000km/s。请回答下列问题，要求说明理由或写出计算过程。}
+\begin{enumerate}[nosep,label=\arabic*）,leftmargin=56.4bp,labelwidth=15.4bp,labelsep=0pt,align=left]
+\item 若主机甲和主机乙发送数据时发生冲突，则从开始发送数据的时刻起，到两台主机均检测到冲突为止，最短需要经过多长时间？最长需要经过多长时间（假设在主机甲和主机乙发送数据的过程中，其他主机不发送数据）？
+\item 若网络不存在任何冲突与差错，主机甲总以标准的最长以太网数据帧（1518B）向主\vadjust{\penalty-10000}\hfil\break%

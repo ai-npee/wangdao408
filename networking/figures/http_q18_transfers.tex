@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.2}{8.45},line width=.57bp,>=Stealth]
+\input{figures/ch4_exercise_devices}
+\pic[scale=.88]at(0,138){reviewpc};
+\begin{scope}[shift={(83,143)}]
+\draw[fill=black!22](-8,-7)--(-8,11)--(2,17)--(10,13)--(10,-3)--(0,-9)--cycle;
+\draw[fill=black!9](-8,11)--(0,7)--(10,13)--(2,17)--cycle;
+\draw[fill=black!24](0,7)--(0,-9)--(10,-3)--(10,13)--cycle;
+\draw(-6,8)--(-3,6.5) (-6,6)--(-3,4.5) (-6,-3)--(-3,-4.5);
+\end{scope}
+\node at(0,167){主机C};\node at(83,167){服务器S};
+\draw[->](0,131)--(0,17) (83,131)--(83,17);
+\draw[->](0,129)--(83,117);
+\draw[->](83,117)--(0,103);
+\draw[->](0,103)--(83,90);
+\draw[->](83,90)--(0,77);
+\draw[->](0,77)--(83,64);
+\draw[->](83,64)--(0,51);
+\draw[->](0,51)--(83,38);
+\draw[->](83,38)--(0,25);
+\foreach \y in {129,103,77,51,25}{\draw[dashed](0,\y)--(83,\y);}
+\foreach \y/\lab in {127/{发起\\TCP(SYN)},102/{ACK+HTTP\\请求},76/{ACK+HTTP\\请求},50/ACK}{
+\node[anchor=east,inner sep=3bp,align=center]at(0,\y){\lab};}
+\foreach \y/\lab in {115/{响应\\SYN+ACK},90/{发送窗口=1MSS\\发送html文件(1MSS)},64/{发送窗口=2MSS\\发送图像文件(2MSS)},39/{发送窗口=4MSS\\发送图像文件(1MSS)}}{
+\node[anchor=west,inner sep=3bp,align=center]at(83,\y){\lab};}
+\node at(0,11){时间};\node at(83,11){时间};
+\end{tikzpicture}
+

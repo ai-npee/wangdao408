@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.58bp,
+ every node/.style={inner sep=0pt,outer sep=0pt,align=center,font=\wdsize{7.8}{9}},
+ sig/.style={-{Stealth[length=4.7bp,width=2.4bp]}}]
+ \draw (0,0)rectangle(59,90) (118,0)rectangle(170,90);
+ \node at(28,47){CPU};\node at(144,45){主存};
+ \draw (6,6)rectangle(51,25) (6,66)rectangle(51,84);
+ \node at(28.5,15.5){MDR}; \node at(28.5,75){MAR};
+ \draw (51,15.5)--(64,10.5)--(64,14.1)--(105,14.1)--(105,10.5)--(118,15.5)--(105,20.5)--(105,16.9)--(64,16.9)--(64,20.5)--cycle;
+ \node[anchor=south]at(84,11.5){数据总线};
+ \draw[sig](59,38)--(118,38);\node[anchor=south]at(84,36){读};
+ \draw[sig](59,52)--(118,52);\node[anchor=south]at(84,50){写};
+ \draw(51,73.6)--(105,73.6)--(105,70)--(118,75)--(105,80)--(105,76.4)--(51,76.4)--cycle;
+ \node[anchor=south]at(80,72){地址总线};
+\end{tikzpicture}%
+

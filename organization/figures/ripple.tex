@@ -1,0 +1,28 @@
+% Carry direction is from the least significant stage (right) to the left.
+\begin{tikzpicture}[x=.375bp,y=-.375bp,line width=.5bp,
+  every node/.style={inner sep=0pt,outer sep=0pt,font=\fontsize{6.85bp}{7.9bp}\selectfont},
+  terminal/.style={-{Stealth[length=5.6bp,width=2.2bp]}}]
+  \foreach \x/\idx in {526/n,761/2,887/1} {
+    \begin{scope}[shift={(\x,0)}]
+      \draw (-36.5,0) rectangle (36.5,57);
+      \node at (0,28.5) {FA};
+      \draw[terminal] (0,0) -- (0,-29);
+      \node at (0,-41) {$S_{\idx}$};
+      \draw[terminal] (-20,95) -- (-20,57);
+      \draw[terminal] (18,95) -- (18,57);
+      \node at (-20,109) {$A_{\idx}$};
+      \node at (18,109) {$B_{\idx}$};
+    \end{scope}
+  }
+  \draw[terminal] (489.5,28.5) -- (452,28.5);
+  \draw[terminal] (612,28.5) -- (563,28.5);
+  \draw[terminal] (724.5,28.5) -- (686,28.5);
+  \draw[terminal] (850.5,28.5) -- (798,28.5);
+  \draw[terminal] (973,28.5) -- (924,28.5);
+  \node at (441,28.5) {$C_n$};
+  \node at (594,41) {$C_{n-1}$};
+  \node at (650,28.5) {$\cdots$};
+  \node at (710,43) {$C_2$};
+  \node at (831,43) {$C_1$};
+  \node at (986,28.5) {$C_0$};
+\end{tikzpicture}%

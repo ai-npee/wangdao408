@@ -1,0 +1,11 @@
+% Figure 1.4, editable flow chart.
+\begin{tikzpicture}[x=.4bp,y=-.4bp,line width=.65bp,
+every node/.style={inner sep=0pt,outer sep=0pt,font=\fontsize{8bp}{9.5bp}\selectfont},
+arrow/.style={-{Stealth[length=5bp,width=2.75bp]}}]
+\foreach \x/\y/\t in {89/0/{根据PC取指令},130/79/{指令译码，$\mathrm{PC}\leftarrow(\mathrm{PC})+1$},89/158/{取操作数并执行},50/237/{送结果}}{
+\draw (-\x,\y) rectangle (\x,\y+47);
+\node at (0,\y+23.5){\t};
+}
+\foreach \y in {0,79,158}{\draw[arrow](0,\y+47)--(0,\y+79);}
+\draw[arrow](0,284)--(0,305)--(149,305)--(149,-32)--(0,-32)--(0,0);
+\end{tikzpicture}%

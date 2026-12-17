@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.49bp,
+ every node/.style={inner sep=.55bp,outer sep=0pt,font=\wdsize{7.45}{8.15},align=center}]
+ \draw(0,0)rectangle(124.5,14.1);
+ \foreach\x in {39.4,49,58.6,68.2}{\draw(\x,0)--(\x,14.1);}
+ \node[anchor=south west]at(.1,-.9){15};\node[anchor=south east]at(38.6,-.9){11};
+ \node at(44.2,-4.9){10};\node at(53.8,-4.9){9};\node at(63.4,-4.9){8};
+ \node[anchor=south west]at(70.5,-.9){7};\node[anchor=south east]at(124.5,-.9){0};
+ \node at(19.7,7.05){0\,0\,0\,0\,0};
+ \ifnum\orgconditionalformatmode=1
+ \node at(44.2,7.05){C};\node at(53.8,7.05){Z};\node at(63.4,7.05){N};\node at(96.35,7.05){OFFSET};
+ \else
+ \node at(44.2,7.05){0};\node at(53.8,7.05){1};\node at(63.4,7.05){1};\node at(96.35,7.05){1\,1\,1\,0\,0\,0\,1\,1};
+ \fi
+\end{tikzpicture}%
+

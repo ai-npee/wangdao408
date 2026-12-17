@@ -1,0 +1,40 @@
+% Source page: pages-184.
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.54bp,>=stealth,
+ t/.style={inner sep=0bp,font=\fontsize{7.7bp}{8.7bp}\selectfont},
+ op/.style={inner sep=0bp,draw,circle,minimum size=16bp,line width=.84bp,font=\fontsize{7.7bp}{8.7bp}\selectfont}]
+\draw[line width=.77bp](0,0)rectangle(99.8,12.2) (57.2,0)--(57.2,12.2);
+\node[t]at(57.0,-6.0){页表寄存器};
+\node[t]at(28.6,6.1){页表始址 \(F\)};
+\node[t]at(78.4,6.1){页表长度\(M\)};
+\node[op](limit)at(136,6.7){\(>\)};
+\node[op](sum)at(28.6,32.0){\(+\)};
+\node[t](trap)at(136,-17.5){越界中断};
+\draw[->](99.8,6.7)--(limit.west);
+\draw[->](limit.north)--(trap.south);
+\draw[->](28.6,12.2)--(sum.north);
+\draw[line width=.77bp](187.8,4.4)rectangle(268.6,17.4) (218.7,4.4)--(218.7,17.4);
+\node[t]at(208.2,-3.0){逻辑地址\(A\)};
+\node[t]at(203.2,10.9){页号\(P\)};
+\node[t]at(243.5,10.9){页内偏移量\(W\)};
+\draw[->](192.5,17.4)--(192.5,32.0)--(sum.east);
+\fill(136,32)circle(1.5);
+\draw[->](136,32)--(limit.south);
+\draw[->](28.6,40.0)--(28.6,90.7)--(90.3,90.7);
+\draw[line width=.77bp](116.1,64.4)rectangle(141.5,107.2);
+\foreach \y in {75.1,85.8,96.5}{\draw(116.1,\y)--(141.5,\y);}
+\node[t]at(102.9,58.4){页号};
+\node[t]at(128.8,58.4){块号};
+\node[t,anchor=west]at(144.6,69.3){页表};
+\node[t]at(102.9,69.7){0};
+\node[t]at(102.9,80.4){\(\cdots\)};
+\node[t]at(102.9,91.1){\(P\)};
+\node[t]at(102.9,101.8){\(\cdots\)};
+\node[t]at(128.8,91.1){\(b\)};
+\foreach \y in {69.7,80.4,101.8}{\node[t]at(128.8,\y){\(\cdots\)};}
+\draw[line width=.77bp](200.6,84.9)rectangle(259.5,96.9) (223.9,84.9)--(223.9,96.9);
+\node[t]at(212.3,90.9){\(b\)};
+\node[t]at(241.7,90.9){\(W\)};
+\node[t]at(223.7,104.4){物理地址\(E\)};
+\draw[->](141.5,90.9)--(200.6,90.9);
+\draw[->](241.7,17.4)--(241.7,84.9);
+\end{tikzpicture}%

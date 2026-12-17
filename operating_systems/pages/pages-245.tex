@@ -1,0 +1,38 @@
+% Source page: pages-245. Begins with last trace of preceding solution.
+\noindent 缺页率为 \(10/12\)。\par
+\noindent \bookxref{tab:os-vmem-answer-lru4}{物理块数为 4 时}：
+\osproofexerciseimage{figures/os-vmem-answer-app04-lru4}{tab:os-vmem-answer-lru4}
+\noindent 缺页率为 \(8/12\)。\par
+\noindent 由上述结果可以看出，增加分配作业的内存块数可以降低缺页率。
+\end{booksteps}
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item 系统出现“抖动”现象。这时如果再增加并发进程数，那么反而会恶化系统性能。页式虚拟存储系统因“抖动”现象而未能充分发挥功用。
+\item 系统正常。不需要采取什么措施。
+\item CPU 没有充分利用。应该增加并发进程数。
+\end{booksteps}
+\oskeepanswer{【解答】}
+\begin{booktext}
+在缺页中断处理完成，调入请求页面后，还需 \(1\,\mu\mathrm s\) 的存取访问，即
+\end{booktext}
+\begin{booksteps}
+\item 当未缺页时，直接访问内存，用时 \(1\,\mu\mathrm s\)。
+\item 当缺页时，若未修改，则用时 \(8\,\mu\mathrm s+1\,\mu\mathrm s\)。
+\item 当缺页时，而且修改了，则用时 \(20\,\mu\mathrm s+1\,\mu\mathrm s\)。
+\end{booksteps}
+\begin{booktext}
+设最大缺页中断率为 \(p\)，有\((1-p)\times1\,\mu\mathrm s+(1-70\%)\times p\times(1\,\mu\mathrm s+8\,\mu\mathrm s)+70\%\times p\times(1\,\mu\mathrm s+20\,\mu\mathrm s)=2\,\mu\mathrm s\)，即 \(1\,\mu\mathrm s+(1-70\%)\times p\times8\,\mu\mathrm s+70\%\times p\times20\,\mu\mathrm s=2\,\mu\mathrm s\)，解得 \(p\approx0.061=6.1\%\)。
+\end{booktext}
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item 页面大小为 4KB，因此页内偏移为 12 位。系统采用 48 位虚拟地址，因此虚页号为 \(48-12=36\) 位。采用多级页表时，最高级页表项不能超出一页大小；每页能容纳的页表项数为 \(4\mathrm{KB}/8\mathrm B=512=2^9\)，\(36/9=4\)，因此应采用 4 级页表，最高级页表项正好占据一页空间。
+\item 系统进行页面访问操作时，首先读取页面对应的页表项，有 98\% 的概率可以在 TLB 中直接读取到，然后进行地址转换，访问内存读取页面；若 TLB 未命中，则要通过一次内存访问来读取页表项。页面平均访问时间为
+\[98\%\times(10+100)+(1-98\%)\times(10+100+100)=112\mathrm{ns}\]
+\item 二级页表的平均访问时间计算同理：
+\[98\%\times(10+100)+(1-98\%)\times(10+100+100+100)=114\mathrm{ns}\]
+\item 设快表命中率为 \(p\)，则应满足
+\[p\times(10+100)+(1-p)\times(10+100+100+100)\leq120\mathrm{ns}\]
+\noindent 解得 \(p\geq95\%\)。
+\item 系统采用 48 位虚拟地址，每段最大为 4GB，因此段内地址为 32 位，段号为 \(48-32=16\) 位。每个用户最多可以有 \(2^{16}\) 段。段内采用页式地址，与 1）中计算同理，\((32-12)/9\)，取上整为 3，因此段内应采用 3 级页表。
+\end{booksteps}
+\booknotice{在采用多级页表的页式存储管理中，若快表命中，则只需一次访问内存操作即可存取指令或数据，这一点需要注意和理解。以本题 1）中假设的条件为例，不考虑分段时，需要 4 级页表。若快表未命中，则要从虚地址的高位起，每 9 位逐级访问各级页表，第 5 次才能访问到指令或数据所在的内存页面。}

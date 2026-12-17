@@ -1,0 +1,20 @@
+% Source page: pages-254; all six original cycle-edge deletion states and markings.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.1}{8.5},every node/.style={inner sep=.45bp}]
+\tikzset{dv/.style={circle,draw,minimum size=13bp,inner sep=0bp,line width=.65bp}}
+\foreach \xx/\yy/\stage in {0/90/1,120/90/2,240/90/3,0/0/4,120/0/5,240/0/6}{
+ \begin{scope}[shift={(\xx,\yy)}]
+  \foreach \id/\x/\y in {A/29/35,B/0/14,C/58/14,D/29/-6,E/76/-6,F/0/-27,G/58/-27}{\node[dv](\id)at(\x,\y){$\id$};}
+  \draw(A)--node[above right]{5}(C); \draw(B)--node[above]{3}(C);
+  \draw(D)--node[below right]{2}(G); \draw(F)--node[above left]{6}(D);
+  \draw(C)--node[right]{7}(G);
+  \draw(E)--node[below right]{12\ifnum\stage=2 {$^{\times,\checkmark}$}\fi}(G);
+  \ifnum\stage<5 \draw(B)--node[above left]{\ifnum\stage=4 {$\times$}\fi8}(A);\fi
+  \ifnum\stage<6 \draw(B)--node[above right]{7\ifnum\stage=5 {$^\times$}\fi}(D);\fi
+  \ifnum\stage<4 \draw(F)--node[above]{\ifnum\stage=3 {$\times$}\fi9}(G);\fi
+  \ifnum\stage=1 \draw(C)--node[above right]{15$^\times$}(E);\fi
+ \end{scope}
+ \ifnum\stage=6\else
+  \draw[fill=black] (\xx+86,\yy-5)--(\xx+100,\yy-5)--(\xx+100,\yy-2)--(\xx+105,\yy-7)--(\xx+100,\yy-12)--(\xx+100,\yy-9)--(\xx+86,\yy-9)--cycle;
+ \fi
+}
+\end{tikzpicture}

@@ -1,0 +1,25 @@
+% Source printed p294; embedded course promotion omitted per project scope.
+\booksection{文件系统}\label{sec:os-file-system}
+\begin{booktext}
+在学习本节时，请读者思考以下问题：
+
+\bookkai{1）什么是文件系统？}\par
+\bookkai{2）文件系统要完成哪些功能？}\par
+本节除“外存空闲空间管理”外，其余内容均为 2022 年统考大纲新增考点。这些内容较为抽象，属于“看不见、摸不着”的底层原理，在常见的国内《操作系统》教材中鲜有涉及。
+\end{booktext}
+\booksubsection{文件系统布局}\label{subsec:os-file-system-layout}
+\bookpoint{文件系统在磁盘中的结构}
+\begin{booktext}
+文件系统存放在磁盘上。磁盘通常被划分为一个或多个分区，每个分区中有一个独立的文件系统。文件系统一般包含以下关键信息：引导操作系统的机制、磁盘总块数、空闲块的数量与位置、目录结构，以及所有具体文件的数据。\bookfigref{fig:os-file-system-disk-layout}展示了一种可能的文件系统布局。
+\end{booktext}
+\bookfigure{figures/os-04-20}{一个可能的文件系统布局}{fig:os-file-system-disk-layout}
+\begin{booktext}
+其主要组成部分简述如下：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{主引导记录}（Master Boot Record，MBR），位于磁盘的 0 号扇区，负责引导计算机。MBR 后紧随一个分区表，用于记录各分区的起始与结束地址，并标记其中一个为\bookbold{活动分区}。系统加电后，BIOS 将 MBR 读入内存并执行；MBR 首先识别活动分区，随后读取该分区的第一个扇区，即\bookbold{引导块}。
+\item \bookkai{引导块}（boot block），MBR 将控制权移交至引导块中的程序，由其负责加载并启动该分区中的操作系统。注意，\bookbold{每个分区均以引导块开头}，即使当前未安装可启动的操作系统，也保留此区域，以便未来部署系统。在 Windows 中，该区域称为\bookkai{分区引导扇区}。\par
+除引导块外，磁盘分区的后续布局因文件系统类型而异。UNIX/Linux 系统中的文件系统通常还包含以下组件（见\bookfigref{fig:os-file-system-disk-layout}）：
+\item \bookkai{超级块}（super block），存储文件系统的所有关键信息。当系统启动或首次挂载该文件系统时，超级块会被读入内存。超级块中的典型内容包括：分区的总块数、块大小、空闲块数量及其指针、空闲 i 节点（inode）数量及指针等。
+\item \bookkai{空闲块信息}，记录未分配的磁盘块，通常以位示图或空闲链表实现。紧随其后的是一组 i 节点，每个文件对应一个 i 节点，其中完整描述了文件的各种属性。之后是根目录，作为整个目录树的起点。磁盘的其余空间则用于存放所有其他文件和目录的实际数据。
+\end{booksteps}

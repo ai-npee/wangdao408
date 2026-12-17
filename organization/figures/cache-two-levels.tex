@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.53bp,
+ every node/.style={inner sep=.5bp,outer sep=0pt,font=\wdsize{7.7}{8.25},align=center},
+ wire/.style={-{Stealth[length=4bp,width=2bp]}}, both/.style={{Stealth[length=4bp,width=2bp]}-{Stealth[length=4bp,width=2bp]}}]
+ \draw(0,0)rectangle(42,30);\node at(21,15){CPU};
+ \draw(71,1)rectangle(109,19);\node at(90,10){L1 Cache};
+ \draw(130,0)rectangle(172,30);\node at(151,15){L2\\Cache};
+ \draw(210,0)rectangle(252,30);\node at(231,15){DRAM};
+ \draw[both](42,10)--(71,10);
+ \draw[wire](130,10)--(109,10);
+ \draw[both](172,15)--(210,15);
+ \draw(71,21)rectangle(109,31);
+ \foreach \x in {80.5,90,99.5}{\draw(\x,21)--(\x,31);}
+ \node[below]at(90,33){Write Buffer};
+ \draw[wire](60.5,10)--(60.5,26)--(71,26);
+ \draw[wire](109,26)--(130,26);
+\end{tikzpicture}%
+

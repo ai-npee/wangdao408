@@ -1,0 +1,24 @@
+% Source page: pages-171, solution 40.
+\begin{tikzpicture}[x=1bp,y=-1bp,>=stealth,line width=.66bp,
+ proc/.style={draw,circle,line width=.82bp,minimum size=15.9bp,inner sep=0pt,font=\fontsize{7.4bp}{8.5bp}\selectfont},
+ res/.style={draw,minimum width=17.5bp,minimum height=9.2bp,inner sep=0pt,line width=.75bp},
+ rr/.style={inner sep=0pt,font=\fontsize{7.0bp}{8.2bp}\selectfont}]
+\node[proc](p1)at(43,0){\(\mathrm P_1\)};
+\node[proc](p2)at(77,63){\(\mathrm P_2\)};
+\node[proc](p3)at(6,63){\(\mathrm P_3\)};
+\node[proc](p4)at(117,16.4){\(\mathrm P_4\)};
+\node[res](r1)at(2.5,25){};
+\node[res](r2)at(81,26){};
+\node[res](r3)at(42.5,83){};
+\foreach \xy in {(2.5,25),(81,26),(42.5,83)}{\draw[line width=.71bp] \xy circle (2.5);}
+\node[rr,anchor=west]at(12.8,25){\(\mathrm R_1\)};
+\node[rr,anchor=west]at(94.2,31){\(\mathrm R_2\)};
+\node[rr,anchor=west]at(54,88){\(\mathrm R_3\)};
+\draw[->](p1.west)..controls(24,2) and(12,13)..(r1.north);
+\draw[->](p1.east)..controls(63,3) and(74,14)..(r2.north);
+\draw[->](p3.north)..controls(0,47) and(-1,38)..(r1.south);
+\draw[->](p3.south east)..controls(17,75) and(23,80)..(r3.west);
+\draw[->](p2.north)..controls(83,46) and(84,36)..(r2.south);
+\draw[->](p2.south west)..controls(67,75) and(58,80)..(r3.east);
+\draw[->](p4.west)--(r2.east);
+\end{tikzpicture}%

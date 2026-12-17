@@ -1,0 +1,36 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.69bp,>=Stealth,t/.style={inner sep=0bp,font=\fontsize{7.8bp}{8.65bp}\selectfont},data/.style={draw,minimum width=31.5bp,minimum height=9bp,fill=black!15,t},route/.style={->,line width=.58bp}]
+\fill[black!13] (0,69.5)rectangle(61.8,182.3);
+\draw (0,0)rectangle(61.8,182.3);
+\foreach \j/\v [count=\i from 0] in {1/模式,2/拥有者(2),3/时间戳(3),4/块大小,5/计数}{
+ \node[t]at(30.9,{6.95+13.9*\i}){\v};
+ \draw(0,{13.9*\j})--(61.8,{13.9*\j});
+}
+\node[t]at(30.9,106){直接块}; \node[t]at(54.5,110.4){\(\vdots\)};
+\foreach \y/\l in {140.4/一级间址,154.4/二级间址,168.4/三级间址}{
+ \draw(0,\y)--(61.8,\y);
+ \node[t]at(30.9,{\y+7}){\l};
+}
+\foreach \y/\idx in {39.6/1,59.2/2,79.5/3,119.1/4,133.1/5,154.4/6}{
+ \node[data](osdata\idx)at(128.6,\y){数据};
+}
+\node[t]at(128.6,100){\(\vdots\)};
+\draw[route] (51.5,80.2)--(71.6,80.2)|-(osdata1.west);
+\draw[route] (51.5,90.3)--(81.9,90.3)|-(osdata2.west);
+\draw[route] (51.5,100.4)--(91.9,100.4)|-(osdata3.west);
+\draw[route] (51.5,130.4)--(71.6,130.4)|-(osdata4.west);
+\foreach \x/\y in {81.4/128.8,162.2/146.5,193.3/126.6,193.3/164.9}{
+ \fill[black!13] (\x,\y)rectangle({\x+12},{\y+31.1});
+ \draw (\x,\y)rectangle({\x+12},{\y+31.1});
+ \node[t]at({\x+6},{\y+15.55}){\(\vdots\)};
+}
+\draw[route] (51.5,146.1)--(81.4,146.1);
+\draw[route] (87.4,133.4)--(osdata5.west);
+\draw[route] (87.4,154.7)--(osdata6.west);
+\draw[route] (51.5,161.9)--(162.2,161.9);
+\draw[route] (167.7,151.2)--(193.3,151.2);
+\draw[route] (167.7,173)--(193.3,173);
+\foreach \y in {131.8,153.2,169.5,191.1}{
+ \node[data](osD)at(240,\y){数据};
+ \draw[route] (199.3,\y)--(osD.west);
+}
+\end{tikzpicture}

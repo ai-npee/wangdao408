@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.6bp,t/.style={inner sep=0bp,font=\fontsize{7.75bp}{8.7bp}\selectfont}]
+\node[t,anchor=west]at(0,0){0000 0001 1000 0000 01100000 0000 1000 B};
+\foreach \l/\m/\r/\txt in {0/20.5/41/页目录号,44/64.8/85.6/页号,88.6/113.2/137.8/页内地址}{
+ \draw(\l,6)..controls(\l,11)and({\m-2},7)..(\m,12.4)..controls({\m+2},7)and(\r,11)..(\r,6);
+ \node[t]at(\m,20.9){\txt};
+}
+\end{tikzpicture}

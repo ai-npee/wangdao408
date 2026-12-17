@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.55bp,font=\wdsize{7.6}{9}]
+\draw[line width=.8bp](0,0)rectangle(238,18);
+\foreach \n in {0,...,9}{\ifnum\n>0 \draw(\n*23.8,0)--(\n*23.8,18);\fi
+\node[inner sep=0bp]at(\n*23.8+11.9,9){\n};}
+\foreach \a/\b/\lab in {0/71.4/第一个报文段的数据,71.4/142.8/第二个,142.8/190.4/第三个,190.4/238/第四个}{
+\draw[decorate,decoration={brace,amplitude=3.2bp}](\a,18.5)--(\b,18.5);
+\node at({(.5*(\a+\b))},31.5){\lab};}
+\end{tikzpicture}

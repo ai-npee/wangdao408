@@ -1,0 +1,47 @@
+% Source page: pages-040
+\bookpoint{数据段}\label{point:os-process-data-segment}
+\begin{booktext}
+数据段包含进程运行所需的各种数据，既包括程序处理的原始输入，也包括执行过程中产生的中间结果和最终输出。与程序段不同，\bookbold{每个进程的数据段是私有的}，即使多个进程运行同一程序，它们的数据段也彼此隔离。这种设计有效保障了进程间的独立性与安全性。
+\end{booktext}
+\booksubsection{进程的内存映像}\label{subsec:os-process-memory-image}
+\begin{booktext}
+当程序被加载运行时，操作系统会为其建立一个\bookbold{虚拟地址空间}，该空间的逻辑布局称为进程的\bookkai{内存映像}。它反映了进程在运行时代码、数据、堆、栈等部分的组织方式。与磁盘上的静态可执行文件不同，内存映像是动态的。在虚拟内存机制（见 \bookxref{sec:os-virtual-memory}{3.2 节}）下，进程的整个地址空间无须全部驻留物理内存，只有在实际访问某一部分时，系统才会通过缺页中断将其从磁盘调入内存。
+\end{booktext}
+\booktrack{进程虚拟地址空间中各区域的存放内容（2025）}
+\begin{booktext}
+典型的进程虚拟地址空间由以下几个主要区域构成。
+\end{booktext}
+\bookpoint{代码段}\label{point:os-process-image-code}
+\begin{booktext}
+代码段是指存放程序的机器指令，即编译后的可执行代码。该段通常是\bookbold{只读的}，防止程序运行时意外修改指令，同时也允许多个进程共享同一份代码。代码段通常包含以下几个子区域。
+\end{booktext}
+\begin{bookbullets}
+\item .init：包含程序启动时由系统自动调用的初始化代码。
+\item .text：存放主程序的指令。如 main() 函数、自定义函数编译后的机器指令。
+\item .rodata：存放只读数据。如字符串常量“Hello World!”。
+\end{bookbullets}
+\bookpoint{数据段}\label{point:os-process-image-data}
+\begin{booktext}
+数据段用于存放全局变量和静态变量（static 变量），分为如下两部分。
+\end{booktext}
+\begin{bookbullets}
+\item .data：存放已初始化（已显式赋初值）的全局变量和静态变量，如“int x = 5;”。
+\item .bss：存放未初始化的全局变量和静态变量，如“int y;”。
+\end{bookbullets}
+\bookpoint{进程控制块（PCB）}\label{point:os-process-image-pcb}
+\begin{booktext}
+虽然 PCB 是管理进程的核心数据结构，但它\bookbold{并不属于进程的虚拟地址空间}。它由操作系统内核维护，存放在系统内核区中，对用户进程不可见。
+\end{booktext}
+\bookpoint{堆}\label{point:os-process-heap}
+\begin{booktext}
+堆是指程序运行时动态申请内存的区域。通过 malloc() 等函数从堆中申请内存，不再需要时通过 free() 释放。堆从低地址向高地址增长，大小不固定，适合存储生命周期不确定的数据。例如，C 语言语句“int *ptr = (int*)malloc(4);”会在堆上分配 4 字节内存，用于存储一个整数。
+\end{booktext}
+\bookpoint{栈}\label{point:os-process-stack}
+\begin{booktext}
+栈用于支持函数调用，存放局部变量、函数参数、返回地址等临时信息，由系统自动管理。遵循后进先出（LIFO）原则，\bookbold{栈从高地址向低地址扩展}。例如，调用函数 add(3,5) 时，参数 3、5 和返回地址会被压入栈；函数执行结束后，这些数据被弹出，栈指针自动回退。
+\end{booktext}
+\bookpoint{共享库的存储映射区}\label{point:os-process-shared-library}
+\begin{booktext}
+共享库用于提供进程所依赖的公共函数代码（如 printf() 等标准库函数）。它们在运行时被动态映射到进程的地址空间，\bookbold{代码是只读的，且可被多个进程共享}，从而节省内存资源。
+
+\bookxref{fig:os-process-virtual-memory-layout}{图 2.1} 所示为一个典型进程在内存中的映像。其中，最高地址处是用户栈，随函数调用向下增长；其下方是共享库的映射区域，用于加载动态库；再往下是堆，由 malloc() 等函数动态扩展；%

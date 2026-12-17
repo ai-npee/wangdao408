@@ -1,0 +1,41 @@
+% Source page: pages-016
+\organswer{D}{ex:same-cpi}
+\begin{booktext}
+CPU 执行时间 $=$ 指令条数$\times$CPI$\times$时钟周期，程序在 M1 和 M2 上的平均 CPI 相等，但影响 CPU 执行时间的因素还有指令条数和时钟周期，此外相同的高级语言程序在不同计算机上编译生成的机器指令条数可能不同，因此无法确定哪台机器执行该类程序的速度快。
+\end{booktext}
+\organswer{A}{ex:cpi-factors}
+\begin{booktext}
+CPI 是执行一条指令所需的时钟周期数，系统结构、指令集、计算机组织都会影响 CPI，而时钟频率并不会影响 CPI，但可加快指令的执行速度。例如，执行一条指令需要 10 个时钟周期，则一台主频为 1GHz 的 CPU，执行这条指令要比一台主频为 100MHz 的 CPU 快。
+\end{booktext}
+\organswer{B}{ex:benchmark-ratio}
+\begin{booktext}
+机器的速度与基准程序在该机器上的运行时间呈相反关系，因此可知：机器 B 的速度/机器 A 的速度 $=$ 基准程序在机器 A 上的运行时间/基准程序在机器 B 上的运行时间 $=20\mathrm{s}\div16\mathrm{s}=1.25$。因此，可以说，机器 B 的速度是机器 A 的 1.25 倍，或者机器 A 的速度是机器 B 的 0.8 倍。
+\end{booktext}
+\organswer{D}{ex:frequency-ratio}
+\begin{booktext}
+该程序在机器 A 上需要的时钟周期数为 $12\times800\mathrm{M}=9600\mathrm{M}$，因为在机器 B 上运行该程序需的时钟周期数为在机器 A 上的 1.5 倍，故在机器 B 上需要的时钟周期数为 $9600\mathrm{M}\times1.5=14400\mathrm{M}=14.4\mathrm{G}$，要求运行时间为 8s，故机器 B 的时钟频率为 $14.4\mathrm{G}\div8=1.8\mathrm{GHz}$。
+\end{booktext}
+\organswer{D}{ex:system-performance-measures}
+\begin{booktext}
+显然，MIPS、CPI、字长都是评价计算机系统性能的指标。IPC 表示每个时钟周期运行多少条指令，它是 CPI 的倒数。
+\end{booktext}
+\organswer{D}{ex:word-length}
+\begin{booktext}
+机器字长越长，数据的位数越多，定点数或浮点数所表示及运算的精度就越高，选项 D 正确。机器字长与运算速度的关系不大，机器字长与存取速度和内存容量基本没有关系。
+\end{booktext}
+\organswer{D}{ex:sequence-comparison}
+\begin{booktext}
+MIPS $=$ 主频$\div(\mathrm{CPI}\times10^6)$，主频 $=1/$时钟周期 $=1/2\mathrm{ns}=500\mathrm{MHz}$，序列一的 CPI $=(1\times1+1\times2+4\times3)\div6=15\div6=2.5$，序列二的 CPI $=(2\times1+1\times2+2\times3)\div5=10\div5=2$，故序列一的 MIPS $=500\times10^6\div(2.5\times10^6)=200$，序列二的 MIPS $=500\times10^6\div(2\times10^6)=250$。CPU 执行时间 $=$ 指令条数$\times$CPI$\times$时钟周期 $=$ 程序的时钟周期数$\times$时钟周期，序列一所需的时钟周期数是 15，序列二所需的时钟周期数是 10，所以序列一的执行时间为 $15\times2\mathrm{ns}=30\mathrm{ns}$，序列二的执行时间为 $10\times2\mathrm{ns}=20\mathrm{ns}$。
+\end{booktext}
+\organswer{C}{ex:test-program-time}
+\begin{booktext}
+标准测试程序共包含 4 种指令，CPI 是这 4 种指令的数学期望，平均 CPI $=1\times60\%+2\times18\%+4\times12\%+8\times10\%=2.24$。程序的执行时间 $T=\mathrm{CPI}\times\mathrm{T\_IC}\times I$，其中 T\_IC 是一个时钟周期（它是主频 $f$ 的倒数），$I$ 是指令条数，因此 $T=\mathrm{CPI}\times\mathrm{T\_IC}\times I=\mathrm{CPI}\times(1/f)\times I=5.6\times10^{-6}\mathrm{s}$。
+\end{booktext}
+\organswer{D}{ex:performance-improvements}
+\begin{booktext}
+采用更快的处理器，可以减少单条指令的执行时间；增加处理器的个数，可以增加程序执行的并行性，缩短程序的执行时间；优化编译代码，可以减少指令之间的各种冲突；访存时间占指令执行的大部分时间，减少访存时间同样可以大大加快指令的执行时间。
+\end{booktext}
+\organswer{D}{ex:speed-2010}
+\begin{booktext}
+CPU 时钟频率（主频）越高，完成指令的一个执行步骤所用的时间就越短，执行指令的速度就越快，说法 I 正确。数据通路的功能是实现 CPU 内部的运算器和寄存器及寄存器之间的数据交换，优化数据通路结构，可以有效提高计算机系统的吞吐量，从而加快程序的执行，说法 II 正确。计算机程序需要先转化成机器指令序列才能最终得到执行，通过对程序进行编译优化可以得到更优的指令序列，从而使得程序的执行时间也越短，说法 III 正确。
+\end{booktext}

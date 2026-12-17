@@ -1,0 +1,36 @@
+说明，而 x86 指令则更常作为默认考查对象。因此，本节重点介绍 x86 汇编指令。
+\end{booktext}
+\booksubsection{常用汇编指令介绍}\label{subsec:common-assembly}
+\bookpoint{相关寄存器}
+\begin{booktext}
+x86 处理器中有 8 个 32 位通用寄存器，主要寄存器及说明如\bookfigref{fig:x86-general-registers}所示。为向后兼容早期的 16 位和 8 位架构，EAX、EBX、ECX 和 EDX 的低 16 位可作为独立寄存器使用（分别记为 AX、BX、CX、DX），而每个 16 位寄存器又可进一步拆分为两个 8 位寄存器（如 AX 分为 AH 和 AL）。其中，E 表示 Extended，用于标识 32 位寄存器。
+\end{booktext}
+\bookfigure{figures/x86-general-registers}{x86 处理器中的主要寄存器及说明}{fig:x86-general-registers}
+\begin{booktext}
+除 EBP（基址指针）和 ESP（栈指针）外，其余通用寄存器的用途是比较灵活的。
+\end{booktext}
+\bookpoint{常用指令}
+\begin{booktext}
+汇编指令通常可分为数据传送指令、算术与逻辑运算指令和控制流指令，下面以 Intel 格式为例，介绍一些常用指令。以下用于操作数的标记分别表示寄存器、内存和常数。
+\end{booktext}
+\begin{orgbullets}
+\item \textless reg\textgreater: 表示任意寄存器，若其后带有数字，则指定其位数，如 \textless reg32\textgreater 表示 32 位寄存器（eax, ebx, ecx, edx, esi, edi, esp 或 ebp）；\textless reg16\textgreater 表示 16 位寄存器（ax, bx, cx 或 dx）；\textless reg8\textgreater 表示 8 位寄存器（ah, al, bh, bl, ch, cl, dh, dl）。
+\item \textless mem\textgreater: 表示内存地址（如 [eax]、[var $+$ 4] 或 dword ptr [eax $+$ ebx]）。
+\item \textless con\textgreater: 表示 8 位、16 位或 32 位常数。\textless con8\textgreater 表示 8 位常数；\textless con16\textgreater 表示 16 位常数；\textless con32\textgreater 表示 32 位常数。
+\end{orgbullets}
+\booktrack{分析汇编指令对应的二进制代码（2010）}
+\begin{booktext}
+x86 指令采用变长编码，其操作码通常为 1 字节，但整条指令长度可变。同一指令（如 mov）因操作数类型或寄存器不同，可能对应多种机器码编码，例如，
+\end{booktext}
+\begin{bookcode}
+mov ax, <con16>                     #机器码为B8H
+mov al, <con8>                      #机器码为B0H
+mov <reg16>, <reg16>/<mem16>        #机器码为89H
+mov <reg8>/<mem8>, <reg8>           #机器码为8AH
+mov <reg16>/<mem16>, <reg16>        #机器码为8BH
+\end{bookcode}
+\booktrack{模仿写出简单语句的机器级指令（2012）}
+\orgcomponent{数据传送指令}
+\begin{booksteps}
+\item \bookbold{mov 指令}。将第二个操作数（寄存器内容、内存内容或常数值）复制到第一个操作数（寄存器或内存）。其语法如下：
+

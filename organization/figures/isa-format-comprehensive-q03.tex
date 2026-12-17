@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.48bp,
+ every node/.style={inner sep=.45bp,outer sep=0pt,font=\wdsize{7.8}{8.5},align=center}]
+ \draw(0,0)rectangle(226,12.5);
+ \draw(42,0)--(42,12.5) (133,0)--(133,12.5);
+ \node[above]at(21,-.6){3};
+ \node[above]at(87.5,-.6){15};
+ \ifcase\orginstructiondiagrammode\or
+   \draw(192,0)--(192,12.5);
+   \node[above]at(162.5,-.6){15}; \node[above]at(209,-.6){3};
+   \node at(21,6.25){OP}; \node at(87.5,6.25){addr1}; \node at(162.5,6.25){addr2}; \node at(209,6.25){addr3};
+   \node at(21,17.5){000}; \draw(21,24)--(21,31.5); \node at(21,39){110};
+ \or
+   \draw(192,0)--(192,12.5);
+   \node[above]at(162.5,-.6){15}; \node[above]at(209,-.6){3};
+   \node at(21,6.25){OP1}; \node at(87.5,6.25){OP2}; \node at(162.5,6.25){addr1}; \node at(209,6.25){addr2};
+   \node at(21,29){111};
+   \node at(87.5,17.5){000000000000000}; \draw(87.5,24)--(87.5,31.5); \node at(87.5,41){000000111110011};
+ \or
+   \node[above]at(177.5,-.6){18};
+   \node at(21,6.25){OP1}; \node at(87.5,6.25){OP2}; \node at(21,29){111};
+   \node at(80.6,17.5){000000111110100}; \node at(80.6,41){000001000100101};
+   \node[anchor=west]at(130.5,17.5){0000...00000\quad（18 个 0）};
+   \node[anchor=west]at(130.5,41){0000...00000\quad（18 个 0）};
+   \draw(133,25)--(133,32.5);
+ \fi
+\end{tikzpicture}%
+

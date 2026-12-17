@@ -1,0 +1,35 @@
+\wdrow{\wdoptionbox{379bp}{为了提高指令吞吐率，流水段个数应无限制地增加}}
+\wdrow{\wdoptionbox{379bp}{增加流水段个数，可以提高处理器的时钟频率}}
+\wdrow{\wdoptionbox{379bp}{随着流水段个数的增加，流水段之间缓存开销的比例增大}}
+\bookquestion{下列关于超标量流水线的描述中，不正确的是（\quad）。}\label{ex:pipeline-q17}
+\bookchoices[mode=vertical]{在一个时钟周期内一条流水线可执行一条以上的指令}{一条指令分为多段指令由不同电路单元完成}{超标量通过内置多条流水线来同时执行多个处理器，其实质是以空间换取时间}{超标量流水线仅仅是指运算操作并行}
+\bookquestion{关于流水线技术的说法中，错误的是（\quad）。}\label{ex:pipeline-q18}
+\bookchoices[mode=vertical]{超标量技术需要配置多个功能部件和指令译码电路等}{\orgwrapped{与超标量技术和超流水线技术相比，超长指令字技术对优化编译器要求更高，而无其他硬件要求}}{在按序流动的流水线中，只可能出现 RAW 相关}{超流水线技术相当于将流水线再分段，从而提高每个周期内功能部件的使用次数}
+\bookquestion{【2009 统考真题】某计算机的指令流水线由 4 个功能段组成，指令流经各功能段的时间（忽略各功能段之间的缓存时间）分别为 90ns、80ns、70ns 和 60ns，则该计算机的 CPU 周期至少是（\quad）。}\label{ex:pipeline-q19}
+\bookchoices[mode=four]{90ns}{80ns}{70ns}{60ns}
+\bookquestion{【2010 统考真题】下列不会引起指令流水线阻塞的是（\quad）。}\label{ex:pipeline-q20}
+\bookchoices[mode=four]{数据旁路}{数据相关}{条件转移}{资源冲突}
+\bookquestion{【2011 统考真题】下列指令系统的特点中，有利于实现指令流水线的是（\quad）。}\label{ex:pipeline-q21}
+\orgromantwo{指令格式规整且长度一致}{指令和数据按边界对齐存放}{只有 LOAD/STORE 指令才能对操作数进行存储访问}{}
+\bookchoices[mode=four]{仅 I、II}{仅 II、III}{仅 I、III}{I、II、III}
+\bookquestion{【2013 统考真题】某 CPU 主频为 1.03GHz，采用 4 级指令流水线，每个流水段的执行需要 1 个时钟周期。假定 CPU 执行了 100 条指令，在其执行过程中，没有发生任何流水线阻塞，此时流水线的吞吐率为（\quad）。}\label{ex:pipeline-q22}
+\bookchoices[mode=two]{$0.25\times10^9$ 条指令/秒}{$0.97\times10^9$ 条指令/秒}{$1.0\times10^9$ 条指令/秒}{$1.03\times10^9$ 条指令/秒}
+\bookquestion{【2014 统考真题】采用指令 Cache 与数据 Cache 分离的主要目的是（\quad）。}\label{ex:pipeline-q23}
+\bookchoices[mode=two]{降低 Cache 的缺失损失}{提高 Cache 的命中率}{降低 CPU 平均访存时间}{减少指令流水线资源冲突}
+\bookquestion{【2016 统考真题】在无转发机制的五段基本流水线（取指、译码/读寄存器、运算、访存、写回寄存器）中，下列指令序列存在数据冒险的指令对是（\quad）。}\label{ex:pipeline-q24}
+\begin{booktext}
+\hspace*{20.4bp}\begin{tabular}{@{}l@{\enspace}l@{\enspace}l@{}}
+I1：add & R1, R2, R3; & (R2) $+$ (R3) $\to$ R1\\
+I2：add & R5, R2, R4; & (R2) $+$ (R4) $\to$ R5\\
+I3：add & R4, R5, R3; & (R5) $+$ (R3) $\to$ R4\\
+I4：add & R5, R2, R6; & (R2) $+$ (R6) $\to$ R5
+\end{tabular}
+\end{booktext}
+\bookchoices[mode=four]{I1 和 I2}{I2 和 I3}{I2 和 I4}{I3 和 I4}
+\bookquestion{【2017 统考真题】下列关于超标量流水线特性的叙述中，正确的是（\quad）。}\label{ex:pipeline-q25}
+\begin{orgromanlist}
+\item 能缩短流水线功能段的处理时间
+\item 能在一个时钟周期内同时发射多条指令
+\item 能结合动态调度技术提高指令执行并行性
+\end{orgromanlist}
+

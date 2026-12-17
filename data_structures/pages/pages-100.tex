@@ -1,0 +1,54 @@
+% Source page: pages-100; first paragraph completes answer 20.
+未超过栈容量。对于选项 B，括号序列为\texttt{[(())]}，最大深度为 3，依次入栈\texttt{[((}，栈容量足够。对于选项 C，括号序列为\texttt{[(())]}，同样最大深度为 3，栈容量足够。对于选项 D，括号序列为\texttt{[([()])]}，最大嵌套深度达到 4。扫描至\texttt{*}后的\texttt{(}时，栈中已有\texttt{[([}三个左括号，此时，需要将第四个左括号 \texttt{(}入栈，但栈容量仅为 3，无法继续入栈，因此该表达式无法被正确处理。
+\end{booktext}
+\bookgroup{综合应用题}
+\bookanswer{【解答】}
+\begin{booktext}
+括号匹配是栈的一个典型应用，给出这道题是希望读者好好掌握栈的应用。算法的基本思想是扫描每个字符，遇到花、方、圆的左括号时入栈，遇到花、方、圆的右括号时检查栈顶元素是否为相应的左括号，若是，出栈，否则配对错误。最后栈若不为空也为错误。
+\end{booktext}
+\begin{dsbalancedcode}
+bool BracketsCheck(char *str){
+    InitStack(S);             //初始化栈
+    int i=0;
+    while(str[i]!='\0'){
+        switch(str[i]){
+            //左括号入栈
+            case '(': Push(S,'('); break;
+            case '[': Push(S,'['); break;
+            case '{': Push(S,'{'); break;
+            //遇到右括号，检测栈顶
+            case ')': Pop(S,e);
+                if(e!='(') return false;
+            break;
+            case ']': Pop(S,e);
+                if(e!='[') return false;
+            break;
+            case '}': Pop(S,e);
+                if(e!='{') return false;
+            break;
+            default:
+            break;
+        }//switch
+        i++;
+    }//While
+    if(!StackEmpty(S)){
+        printf("括号不匹配\n");
+        return false;
+    }
+    else {
+        printf("括号匹配\n");
+        return true;
+    }
+}
+\end{dsbalancedcode}
+
+\Needspace{99bp}
+\booksection{数组和特殊矩阵}\label{sec:arrays-special-matrices}
+\begin{booktext}
+矩阵在图形学、工程计算等领域占有重要地位。在数据结构中，关注的重点并非矩阵本身的数学性质及其运算，而是如何以最小的内存空间高效存储矩阵，并支持对元素的便捷访问。
+\end{booktext}
+\Needspace{49bp}
+\booksubsection{数组的定义}\label{subsec:array-definition}
+\begin{booktext}
+数组是由 $n$（$n\geqslant 1$）个相同类型的数据元素组成的有限序列。每个元素称为数组元素，其在线性序列中的位置由下标标识，下标的取值范围称为维界。
+\end{booktext}

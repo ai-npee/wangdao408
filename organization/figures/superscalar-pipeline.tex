@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.65}{9.3},line width=.47bp,>={Stealth[length=4.1bp,width=3.1bp]}]
+\path[use as bounding box] (-4,-11) rectangle (232,82);
+\draw[->] (0,0)--(227,0);
+\draw[->] (0,0)--(0,79);
+\foreach \g in {0,1,2}{
+  \fill[black!18] ({(\g+2)*16},{\g*20.4}) rectangle ++(16,20.4);
+  \draw ({\g*16},{\g*20.4}) grid[xstep=16bp,ystep=6.8bp] ({(\g+4)*16},{(\g+1)*20.4});
+}
+\foreach \i in {0,...,13}{
+ \draw (\i*16,0)--++(0,2.5);
+ \node[anchor=north,inner sep=1.5bp] at (\i*16,0){\i};
+}
+\node[anchor=north,inner sep=1.5bp] at (222.5,0){\(t\)};
+\fill[black!18] (181,67) rectangle ++(16,6.8);
+\draw (149,67) rectangle (213,73.8);
+\foreach \i in {1,2,3}{\draw ({149+\i*16},67)--++(0,6.8);}
+\foreach \st [count=\i from 0] in {IF,ID,EX,WB}{
+ \node[anchor=north,inner sep=2.3bp] at ({149+(\i+.5)*16},67){\st};
+}
+\end{tikzpicture}
+

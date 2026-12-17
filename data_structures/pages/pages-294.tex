@@ -1,0 +1,36 @@
+% Source page: pages-294; remaining tree-search choices and applied questions 01–02.
+\item 若 $v$ 是 $T_1$ 的叶结点，则 $T_1$ 与 $T_3$ 相同
+\item 若 $v$ 不是 $T_1$ 的叶结点，则 $T_1$ 与 $T_3$ 不同
+\item 若 $v$ 不是 $T_1$ 的叶结点，则 $T_1$ 与 $T_3$ 相同
+\end{dsromansteps}
+\DSGraphChoices[four]{仅 I、III}{仅 I、IV}{仅 II、III}{仅 II、IV}
+\DSLongQuestion{\bookhei{【2013 统考真题】}若将关键字 1, 2, 3, 4, 5, 6, 7 依次插入初始为空的平衡二叉树 $T$，则 $T$ 中平衡因子为 0 的分支结点的个数是（\quad）。}
+\bookchoices[mode=four]{0}{1}{2}{3}
+\DSLongQuestion{\bookhei{【2015 统考真题】}现有一棵无重复关键字的平衡二叉树（AVL），对其进行中序遍历可得到一个降序序列。下列关于该平衡二叉树的叙述中，正确的是（\quad）。}
+\DSGraphChoices[two]{根结点的度一定为 2}{树中最小元素一定是叶结点}{最后插入的元素一定是叶结点}{树中最大元素一定是无左子树}
+\begin{dssidetext}[320bp]
+\DSLongQuestion{\bookhei{【2018 统考真题】}已知二叉排序树如\bookxref{fig:bst-node-order-question-30}{右图}所示，元素之间应满足的大小关系是（\quad）。}
+\setcounter{wdoption}{0}\wdrow{\wdoptionbox{179bp}{$x_1<x_2<x_5$}\wdoptionbox{91bp}{$x_1<x_4<x_5$}}\wdrow{\wdoptionbox{179bp}{$x_3<x_5<x_4$}\wdoptionbox{91bp}{$x_4<x_3<x_5$}}
+\end{dssidetext}\DSSideUnnumbered{90bp}{fig:bst-node-order-question-30}{\input{figures/bst-node-order-question-30}}
+\DSLongQuestion{\bookhei{【2019 统考真题】}在任意一棵非空平衡二叉树（AVL 树）$T_1$ 中，删除某结点 $v$ 之后形成平衡二叉树 $T_2$，再将 $v$ 插入 $T_2$ 形成平衡二叉树 $T_3$。下列关于 $T_1$ 与 $T_3$ 的叙述中，正确的是（\quad）。}
+\begin{dsromansteps}
+\item 若 $v$ 是 $T_1$ 的叶结点，则 $T_1$ 与 $T_3$ 可能不相同
+\item 若 $v$ 不是 $T_1$ 的叶结点，则 $T_1$ 与 $T_3$ 一定不相同
+\item 若 $v$ 不是 $T_1$ 的叶结点，则 $T_1$ 与 $T_3$ 一定相同
+\end{dsromansteps}
+\DSGraphChoices[two]{仅 I}{仅 II}{仅 I、II}{仅 I、III}
+\begin{dssidetext}[336bp]
+\DSLongQuestion{\bookhei{【2020 统考真题】}下列给定的关键字输入序列中，不能生成\bookxref{fig:bst-input-order-question-32}{右边}二叉排序树的是（\quad）。}
+\setcounter{wdoption}{0}\wdrow{\wdoptionbox{179bp}{4, 5, 2, 1, 3}\wdoptionbox{110bp}{4, 5, 1, 2, 3}}\wdrow{\wdoptionbox{179bp}{4, 2, 5, 3, 1}\wdoptionbox{110bp}{4, 2, 1, 3, 5}}
+\end{dssidetext}\DSSideUnnumbered{80bp}{fig:bst-input-order-question-32}{\input{figures/bst-input-order-question-32}}
+\begin{dssidetext}[336bp]
+\DSLongQuestion{\bookhei{【2021 统考真题】}给定平衡二叉树如\bookxref{fig:avl-insert-23-question-33}{右图}所示，插入关键字 23 后，根中的关键字是（\quad）。}
+\setcounter{wdoption}{0}\wdrow{\wdoptionbox{179bp}{16}\wdoptionbox{110bp}{20}}\wdrow{\wdoptionbox{179bp}{23}\wdoptionbox{110bp}{25}}
+\end{dssidetext}\DSSideUnnumbered{80bp}{fig:avl-insert-23-question-33}{\input{figures/avl-insert-23-question-33}}
+\begin{dssidetext}[336bp]
+\DSLongQuestion{\bookhei{【2024 统考真题】}一棵二叉搜索树如\bookxref{fig:bst-key-range-question-34}{右图}所示，$k_1$、$k_2$、$k_3$ 分别是对应结点中保存的关键字。子树 $T$ 的任一结点中保存的关键字 $x$ 满足的是（\quad）。}
+\setcounter{wdoption}{0}\wdrow{\wdoptionbox{179bp}{$x<k_1$}\wdoptionbox{110bp}{$x>k_2$}}\wdrow{\wdoptionbox{179bp}{$k_1<x<k_3$}\wdoptionbox{110bp}{$k_3<x<k_2$}}
+\end{dssidetext}\DSSideUnnumbered{80bp}{fig:bst-key-range-question-34}{\input{figures/bst-key-range-question-34}}
+\bookgroup{综合应用题}
+\DSLongQuestion{一棵二叉排序树按先序遍历得到的序列为(50, 38, 30, 45, 40, 48, 70, 60, 75, 80)，试画出该二叉排序树，并求出等概率下查找成功和查找失败的平均查找长度。}
+\DSLongQuestion{按照序列(40, 72, 38, 35, 67, 51, 90, 8, 55, 21)建立一棵二叉排序树，画出该树，并求出在等概率的情况下，查找成功的平均查找长度。}

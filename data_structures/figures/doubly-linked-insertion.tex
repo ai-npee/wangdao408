@@ -1,0 +1,18 @@
+\begin{tikzpicture}[ds list diagram]
+\DSDListNode{0}{0}{\texttt{a}}
+\DSDListNode{137}{0}{\texttt{c}}
+\DSDListNode{69}{-33}{\texttt{x}}
+\draw[->](-17,4)--(8,4);
+\draw[->](8,-4)--(-21,-4);
+\draw[->](54,4)--(145,4);
+\draw[->](143,-4)--(53,-4);
+\draw[->](191,4)--(215,4);
+\draw[->](215,-4)--(189,-4);
+\draw[->,dashed](120,-33)--(167,-33)--(167,-8);
+\draw[->,dashed](147,0).. controls (147,-16) and (133,-27)..(120,-33);
+\draw[->,dashed](76,-33)--(29,-33)--(29,-8);
+\draw[->,dashed](50,0).. controls (50,-16) and (65,-28)..(77,-33);
+\foreach \x/\y/\i in {174/-30/1,137/-15/2,22/-30/3,61/-15/4}\node at(\x,\y){\bookcircled{\i}};
+\node at(29,20){\texttt{p}};\draw[->](29,15)--(29,7);
+\node at(60,-52){\texttt{s}};\draw[->](64,-49)--(79,-40);
+\end{tikzpicture}%

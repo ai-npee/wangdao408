@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.75bp,font=\wdsize{7.6}{9},>=Stealth]
+\foreach \x in {0,148}{
+\draw[fill=white](\x-15.5,88)rectangle++(31,15.5);
+\draw[fill=black!12](\x-19,49)rectangle++(38,18.5);
+\draw[fill=white](\x-19,0)rectangle++(38,18.5);
+\node at(\x,95.75){用户};
+\node at(\x,58.25){MIME};\node at(\x,9.25){SMTP};
+\draw[<->,line width=.48bp](\x,67.5)--(\x,88);
+\draw[<->,line width=.48bp](\x,18.5)--(\x,49);}
+\node[anchor=west,inner sep=5bp]at(0,79){非ASCII码};
+\node[anchor=east,inner sep=5bp]at(148,79){非ASCII码};
+\node[anchor=west,inner sep=5bp]at(0,34){7位ASCII码};
+\node[anchor=east,inner sep=5bp]at(148,34){7位ASCII码};
+\draw[<->,line width=.52bp](19,9.25)--(129,9.25)
+  node[midway,above,inner sep=2.6bp]{7位ASCII码};
+\end{tikzpicture}
+

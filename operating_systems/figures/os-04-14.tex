@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.65bp,>=Stealth,t/.style={inner sep=0bp,font=\fontsize{7.6bp}{8.4bp}\selectfont}]
+\draw (0,0)rectangle(51,100.4);
+\foreach \y in {11.3,22.6,33.9,45.2,56.5}{\draw(0,\y)--(51,\y);}
+\node[t]at(25.5,5.65){211}; \node[t]at(25.5,16.95){985}; \node[t]at(25.5,78.5){\(\vdots\)};
+\node[t]at(25.5,114.7){主索引};
+\foreach \start/\a/\b/\c/\tagv in {10/101/102/231/211,81/361/362/{}/985}{
+ \draw (107,\start)rectangle(158.7,{\start+50});
+ \foreach \y in {11.35,22.7,34.05}{\draw (107,{\start+\y})--(158.7,{\start+\y});}
+ \node[t]at(132.85,{\start-5}){\tagv};
+ \node[t]at(132.85,{\start+5.675}){\a}; \node[t]at(132.85,{\start+17.025}){\b};
+ \node[t]at(132.85,{\start+28.375}){\c};
+}
+\node[t]at(132.85,141.5){\(\vdots\)}; \node[t]at(132.85,163){第二级索引};
+\draw (219.7,0)rectangle(271.4,162.5);
+\foreach \y in {11.2,22.5,43.3,54.6,65.9,87.6,98.9,118.1,129.4,140.7}{\draw(219.7,\y)--(271.4,\y);}
+\foreach \y/\v in {5.6/0,16.85/1,32.9/\(\vdots\),48.95/101,60.25/102,76.75/\(\vdots\),93.25/231,108.5/\(\vdots\),123.75/361,135.05/362,151.6/\(\vdots\)}{
+ \node[t]at(245.55,\y){\v};
+}
+\node[t]at(245.55,171.6){磁盘空间};
+\draw[->] (46.5,5.65)--(107,10);
+\draw[->] (46.5,16.95)--(107,81);
+\foreach \from/\to in {15.675/43.3,27.025/54.6,38.375/87.6,86.675/118.1,98.025/129.4}{
+ \draw[->] (154.8,\from)--(219.7,\to);
+}
+\end{tikzpicture}

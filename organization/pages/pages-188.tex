@@ -1,0 +1,31 @@
+\organswer{B}{ex:machine-code-q08}
+\begin{booktext}
+子程序调用指令属于控制转移类指令，其执行时必须完成两个关键操作：一是保存返回地址（调用指令的下一条指令地址），通常压入主存中的栈；二是将子程序的入口地址送入 PC，以实现转移。选项 A 仅完成转移，缺失返回地址保存，无法正确返回。选项 C 和 D 的描述不准确或不完整。因此，选项 B 正确且完整地描述了子程序调用的本质功能。
+\end{booktext}
+\organswer{D}{ex:machine-code-q09}
+\begin{booktext}
+在 if 语句的机器级代码中，comp\_A 后面紧接着有一个条件转移指令，条件成立则转移到 statement\_B，statement\_B 中有一个无条件转移指令，会转移到 if-else 的下一条语句，选项 A、B 和 C 正确。statement\_B 不一定在 statement\_C 之前，这取决于条件转移指令的类型和方向，选项 D 错误。
+\end{booktext}
+\organswer{D}{ex:machine-code-q10}
+\begin{booktext}
+循环结构循环体内最后会有一条条件转移指令，判断是否跳出循环，可以用比较指令（CMP）来实现，选项 A 和 C 正确，选项 D 错误。循环结构不一定包含无条件转移指令，选项 B 正确。
+\end{booktext}
+\organswer{D}{ex:machine-code-q11}
+\begin{booktext}
+为了能保证从被调用过程返回到调用过程继续执行，必须确定并保存返回地址，这个地址是调用指令随后的指令的地址，返回地址只能由调用指令来计算并保存，因为执行调用指令后就转移到了被调用过程，因此无法获取返回地址。为了保证嵌套调用时能够返回到调用过程，必须将返回地址压栈，若不压栈而保存在特定寄存器中，则后面执行的调用指令会将前面调用指令保存的返回地址覆盖掉。调用指令执行时将无条件转移到目标地址处，这个目标地址就是被调用过程第一条指令的地址，它一定在调用指令中明显给出，因此选项 D 错误。
+\end{booktext}
+\organswer{C}{ex:machine-code-q12}
+\begin{booktext}
+过程调用的具体过程已在\bookxref{subsec:machine-level-procedure-calls}{4.3.4 节}中介绍。
+\end{booktext}\bookgroup{综合应用题}
+\organswer{【解答】}{ex:machine-code-comprehensive-q01}
+\begin{booksteps}
+\item M 为 CISC。M 的指令长短不一，不符合 RISC 指令系统的特点。
+\item f1 的机器代码占 96B。因为 f1 的第一条指令“push ebp”所在的虚拟地址为 0040 1020H，最后一条指令“ret”所在的虚拟地址为 0040 107FH，所以 f1 的机器指令代码长度为 0040 107FH $-$ 0040 1020H $+1=$ 60H $=$ 96B。
+\item $\mathrm{CF}=1$。cmp 指令实现 i 与 $\mathrm n-1$ 的比较功能，进行的是减法运算。在执行 f1(0)的过程中，$\mathrm{n}=0$，当 $\mathrm{i}=0$ 时，$\mathrm i=$ 0000 0000H，并且 $\mathrm n-1=$ FFFF FFFFH。因此，执行\bookxref{line:machine-code-c01-cmp}{第 20 条指令}时，在补码加/减运算器中执行“0 减 FFFF FFFFH”操作，即 0000 0000H $+$ 00000000H $+1=$ 0000 0001H，此时进位输出 $C_{\mathrm{out}}=0$，低位进位 $\mathrm{Sub}=1$，$\mathrm{CF}=C_{\mathrm{out}}\oplus\mathrm{Sub}=0\oplus1=1$。
+\item f2 中不能用 shl 指令实现 power*2。因为 shl 指令把一个整数的所有有效数位整体左移，而 f2 中的变量 power 是 float 型，其机器数中不包含最高有效数位，但包含了阶码部分，将其作为一个整体左移时并不能实现“乘以 2”的功能，因此 f2 中不能用 shl 指令实现 power *2。浮点数运算比整型运算要复杂，耗时也较长。
+\end{booksteps}
+\organswer{【解答】}{ex:machine-code-comprehensive-q02}
+\begin{booksteps}
+\item 计算 $f(10)$需要调用函数 f1 共 10 次，执行\bookxref{line:factorial-c02-call}{第 16 行的 call 指令}会递归调用 f1。
+\item \bookxref{line:factorial-c02-jle}{第 12 行的 jle 指令}是条件转移指令，其含义为小于或等于时转移，本行代码的意义为：当 $n\leqslant1$ 时，转移至地址 0040 1035H。\bookxref{line:factorial-c02-call}{第 16 行的 call 指令}为函数调用指令，\bookxref{line:factorial-c02-jmp}{第 20 行的 jmp 指令}为无条件转移指令，\bookxref{line:factorial-c02-ret}{第 30 行的 ret 指令}为子程序的返回指令，这三条指令一定会使

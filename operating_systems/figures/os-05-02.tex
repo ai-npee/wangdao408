@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.72bp,>=Stealth,t/.style={font=\fontsize{7.5bp}{8.2bp}\selectfont,inner sep=0bp}]
+\node[t]at(30,-7){两个地址空间}; \node[t]at(136,-7){一个地址空间};
+\draw(14,10)rectangle(41,68);
+\draw[fill=black!22](45,59)rectangle(71.5,68);
+\draw(122.5,1)rectangle(149,68);
+\draw[fill=black!22](122.5,1)rectangle(149,10);
+\node[t,anchor=east]at(11,13){0xFFFF\(\cdots\)};
+\node[t,anchor=east]at(11,67){0};
+\node[t,anchor=west]at(53,13){内存}; \draw[->](52,17)--(41,23.8);
+\node[t,anchor=west]at(55,41){I/O端口}; \draw[->](65,47)--(59.5,59);
+\end{tikzpicture}

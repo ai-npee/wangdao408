@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{8.4}{9.8},line width=.62bp]
+\path[use as bounding box] (0,0) rectangle (264,25);
+\draw (0,0) rectangle (264,14.5);
+\foreach \x in {50,100,150}{\draw (\x,0)--++(0,14.5);}
+\foreach \x/\field in {25/OP,75/Rs,125/Rd,207/OFFSET}{
+ \node[inner sep=0] at (\x,7){\field};
+}
+\foreach \x/\bit in {25/31,48/26,66/25,89/21,107/20,135/16,153/15,227/0}{
+ \node[inner sep=0] at (\x,20.6){\bit};
+}
+\end{tikzpicture}
+

@@ -1,0 +1,59 @@
+% Source page: pages-025.
+\begin{booktext}
+本题代码如下：
+\end{booktext}
+\begin{bookcode}
+bool Merge(SeqList A,SeqList B,SeqList &C){
+    //将有序顺序表 A 与 B 合并为一个新的有序顺序表 C
+    if(A.length+B.length>C.maxSize)    //大于顺序表的最大长度
+        return false;
+    int i=0,j=0,k=0;
+    while(i<A.length&&j<B.length){    //循环，两两比较，小者存入结果表
+        if(A.data[i]<=B.data[j])
+            C.data[k++]=A.data[i++];
+        else
+            C.data[k++]=B.data[j++];
+    }
+    while(i<A.length)                 //还剩一个没有比较完的顺序表
+        C.data[k++]=A.data[i++];
+    while(j<B.length)
+        C.data[k++]=B.data[j++];
+    C.length=k;
+    return true;
+}
+\end{bookcode}
+\booknotice{本算法的方法非常典型，需要牢固掌握。}
+\bookanswer{【解答】}\label{a:sequential-applied-07}
+\begin{booktext}
+算法思想：首先将数组 $\mathrm{A}[m+n]$ 中的全部元素 $(a_1,\allowbreak a_2,\allowbreak a_3,\allowbreak\cdots,\allowbreak a_m,\allowbreak b_1,\allowbreak b_2,\allowbreak b_3,\allowbreak\cdots,\allowbreak b_n)$ 原地逆置为 $(b_n,\allowbreak b_{n-1},\allowbreak b_{n-2},\allowbreak\cdots,\allowbreak b_1,\allowbreak a_m,\allowbreak a_{m-1},\allowbreak a_{m-2},\allowbreak\cdots,\allowbreak a_1)$，然后对前 $n$ 个元素和后 $m$ 个元素分别使用逆置算法，即可得到 $(b_1,\allowbreak b_2,\allowbreak b_3,\allowbreak\cdots,\allowbreak b_n,\allowbreak a_1,\allowbreak a_2,\allowbreak a_3,\allowbreak\cdots,\allowbreak a_m)$，从而实现顺序表的位置互换。
+
+本题代码如下：
+\end{booktext}
+\begin{bookannotatedcode}
+typedef int DataType;
+void Reverse(DataType A[],int left,int right,int arraySize){
+//逆转(aleft,aleft+1,aleft+2,¤DSCodeDots«»,aright)为(aright,aright-1,¤DSCodeDots«»,aleft)
+    if(left>=right||right>=arraySize)
+        return;
+    int mid=(left+right)/2;
+    for(int i=0;i<=mid-left;i++){
+        DataType temp=A[left+i];
+        A[left+i]=A[right-i];
+        A[right-i]=temp;
+    }
+}
+void Exchange(DataType A[],int m,int n,int arraySize){
+/*数组 A[m+n]中，从 0 到 m-1 存放顺序表(a1,a2,a3,¤DSCodeDots«»,am)，
+从 m 到 m+n-1 存放顺序表(b1,b2,b3,¤DSCodeDots«»,bn)，算法将这两个表的位置互换*/
+    Reverse(A,0,m+n-1,arraySize);
+    Reverse(A,0,n-1,arraySize);
+    Reverse(A,n,m+n-1,arraySize);
+}
+\end{bookannotatedcode}
+\bookanswer{【解答】}\label{a:sequential-applied-08}
+\begin{booktext}
+算法思想：顺序存储的线性表递增有序，可以顺序查找，也可以折半查找。题目要求“用最少的时间在表中查找数值为 $x$ 的元素”，这里应使用折半查找法。
+
+本题代码如下：
+\end{booktext}
+\bookcodefile{listings/search-exchange-insert.c}

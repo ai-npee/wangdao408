@@ -1,0 +1,51 @@
+% Source page: pages-141
+路层的异构性，支持跨不同物理网络的统一通信。
+\end{booksteps}
+\begin{booktext}
+近年来，随着无分类编址的广泛应用，这种传统分类的 IP 地址已逐渐退出历史舞台。
+\end{booktext}
+\bookpoint{划分子网}
+\NetParenStart
+\NetParenPoint{划分子网}
+\begin{booktext}
+传统的两级 IP 地址结构（仅含网络号和主机号）存在以下主要缺点。
+\end{booktext}
+\begin{itemize}[nosep,leftmargin=36bp,labelwidth=15.4bp,labelsep=0pt,align=left,label=\NetBullet]
+\item \bookkai{地址空间利用率低：}为每个物理网络分配一个完整网络号，导致大量主机号未被使用。
+\item \bookkai{路由表规模过大：}网络数量增长使路由表膨胀，从而影响转发性能。
+\item \bookkai{地址分配缺乏灵活性：}无法根据实际需求，对网络进行更细粒度的划分。
+\end{itemize}
+\begin{booktext}
+为克服上述问题，从 1985 年起，在 IP 地址中增加“\bookkai{子网号}”字段，形成\NetWavy{三级结构}：
+\end{booktext}
+{\centering IP 地址::=\{\textless 网络号\textgreater, \textless 子网号\textgreater, \textless 主机号\textgreater\}\par}
+\begin{booktext}
+这一机制称为划分子网，现已成为互联网的正式标准。
+
+划分子网的\NetWavy{基本思想}如下。
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{对外透明：}单位对外仍表现为单一网络，外部路由器无须感知其内部子网结构。
+\item \bookkai{内部灵活划分：}从原主机号中借用若干位作为子网号，主机号位数相应减少。
+\item \bookkai{分层转发：}外部路由器根据网络号转发数据报至该单位边界路由器；边界路由器再结合\bookbold{子网号}，将数据报交付至具体子网，最终送到目的主机。
+\end{booksteps}
+\begin{booktext}
+例如，将一个 C 类网络 \mbox{208.115.21.0} 划分为 4 个子网，需借用 2 位作为子网号（因为 \(2^2=4\)），主机号剩余 6 位，每个子网中的最大主机数为 \(2^6-2=62\)（扣除网络地址和广播地址），各子网的网络地址为：\mbox{208.115.21.0}、\mbox{208.115.21.64}、\mbox{208.115.21.128}、\mbox{208.115.21.192}。
+\end{booktext}
+\NetNote{\NetCircled{1} 划分子网仅对 IP 地址的主机号部分再划分，不改变原网络号，因此无法从 IP 地址本身判断是否划分子网。\NetCircled{2} 划分子网提升了地址分配的灵活性，但也使特定网络的可分配主机总数略有减少。}
+\NetParenPoint{子网掩码}
+\booktrack{网络地址的确定方法（2022）}
+\begin{booktext}
+子网掩码是一个与 IP 地址对应的 32 位二进制串，由一串 \bookbold{1} 后跟一串 \bookbold{0} 组成。其中，1 对应 IP 地址中的\bookbold{网络号和子网号}，而 0 对应\bookbold{主机号}。主机或路由器通过将 IP 地址与其子网掩码进行逐位\bookbold{“与”（AND）运算}，即可得出该地址所在子网的子网地址。
+
+现在的互联网标准规定：每个网络都需配置子网掩码。对于未划分子网的传统分类网络，应使用其默认子网掩码。A、B、C 类地址的\bookbold{默认子网掩码}分别为 255.0.0.0、255.255.0.0、255.255.255.0。例如，某主机的 IP 地址为 192.168.5.56，子网掩码为 255.255.255.0，通过逐位“与”运算，可得出其所在子网的子网地址为 192.168.5.0。
+
+子网掩码是网络的关键属性。路由器交换路由信息时，必须同时通告\bookbold{目的网络地址和子网掩码}。转发分组时，路由器将分组的目的 IP 地址与某条路由的子网掩码进行逐位“与”运算，若结果等于该路由的目的网络地址，则匹配成功，并将分组转发至对应的下一跳。
+
+在使用子网掩码时，需遵循\NetWavy{以下原则}：
+\end{booktext}
+\begin{booksteps}
+\item 主机在配置 IP 地址时，必须同时设置子网掩码。
+\item 同一子网内的所有主机及路由器接口，必须配置相同的子网掩码。
+\item 路由器的路由表中通常包含三项核心信息：目的网络地址、子网掩码、下一跳地址。
+\end{booksteps}

@@ -1,0 +1,15 @@
+% Printed body page 76; chapter 2 ends after FAQ 4.
+低 $n$ 位（结果对 $2^n$ 取模），舍去高位，导致截断后的值不等于真实结果，这种现象称为无符号溢出。在运算器中，通常通过\bookbold{进位标志}（CF）来检测无符号溢出。
+\end{booktext}
+\orgfaq{对于位数相同的定点数和浮点数，可表示的浮点数个数比定点数多吗？}{faq:float-count}
+\begin{booktext}
+不是。$n$ 位编码最多表示 $2^n$ 个不同比特模式。定点数（如 $n$ 位补码）通常能表示 $2^n$ 个互异的有效数值；浮点数中，部分编码用于表示 $\pm0$、$\pm\infty$ 和 NaN 等特殊值，\bookbold{实际可表示的有效实数个数少于 $2^n$}。因此，在相同位数下，\bookbold{定点数通常能表示更多有效数值}。
+\end{booktext}
+\orgfaq{现代计算机中是否要考虑原码加减运算？如何实现？}{faq:sign-magnitude}
+\begin{booktext}
+现代计算机一般不实现原码加减运算。尽管 IEEE 754 浮点数的尾数采用原码表示，但\bookbold{尾数本身是无符号的}，符号由独立的符号位表示。在加减运算时，硬件根据操作数符号和运算类型，将尾数作为无符号整数送入通用 ALU 进行加或减运算，结果符号由控制逻辑生成。
+
+因此，浮点\bookbold{尾数运算本质上是无符号整数运算}，无须原码加减机制。
+\end{booktext}
+% Lower-half promotional art and non-content QR are excluded under the common scope.
+

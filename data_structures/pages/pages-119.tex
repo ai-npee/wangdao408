@@ -1,0 +1,73 @@
+% Source page: pages-119; opening display belongs to question 1 on printed p118.
+\[
+\booktarget{eq:kmp-question-next-definition}\texttt{next[j]}=\left\{\begin{array}{ll}
+0,&\texttt{j=1}\\
+\max\{k\mid 1<k<j\text{ 且 }\text{'}p_1\cdots p_{k-1}\text{'}=\text{'}p_{j-k+1}\cdots p_{j-1}\text{'}\},&\text{集合不为空}\\
+1,&\text{其他情况}
+\end{array}\right.
+\]
+\begin{booksteps}
+\item 当 \texttt{j=1} 时，为什么要取 \texttt{next[1]=0}？
+\item 为什么要取 \texttt{max\{k\}}，\texttt{k} 最大是多少？
+\item 其他情况是什么情况，为什么取 \texttt{next[j]=1}？
+\end{booksteps}
+\bookquestion{设有字符串 \texttt{S='aabaabaabaac', P='aabaac'}。}
+\begin{booksteps}
+\item 求出 \texttt{P} 的 \texttt{next} 数组。
+\item 若 \texttt{S} 作为主串，\texttt{P} 作为模式串，试给出 KMP 算法的匹配过程。
+\end{booksteps}
+\Needspace{75bp}
+\booksubsection{答案与解析}\label{subsec:kmp-answers}
+\bookgroup{单项选择题}
+\bookanswer{C}
+\begin{booktext}
+求子串操作是从串 $\mathrm{S}$ 中截取第 $i$ 个字符起长度为 $l$ 的子串，选项 A 错误。选项 B、D 明显错误。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+在 KMP 算法的比较过程中，主串不会回溯，所以主串的指针不会变小。
+\end{booktext}
+\bookanswer{C、D}
+\begin{booktext}
+尽管实际应用中，一般情况下简单的模式匹配算法的时间复杂度近似为 $O(m+n)$，但它的理论时间复杂度还是 $O(mn)$。KMP 算法的时间复杂度为 $O(m+n)$。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+在 KMP 算法中，当主串的第 \texttt{i} 个字符和模式串的第 \texttt{j} 个字符不匹配时，主串的位指针 \texttt{i} 不变，将主串的第 \texttt{i} 个字符与模式串的第 \texttt{next[j]} 个字符比较，即 \texttt{j=next[j]}。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+在 KMP 算法中，当主串的第 \texttt{i} 个字符和模式串的第 \texttt{j} 个字符失配时，主串指针 \texttt{i} 不回溯。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+本题采用先求串 \texttt{S='ababaaababaa'} 的部分匹配值，再求 \texttt{next} 数组的方法。
+\end{booktext}
+\begin{bookbullets}
+\item \texttt{'a'} 的前后缀都为空，最长相等前后缀长度为 0。
+\item \texttt{'ab'} 的前缀 \texttt{\{a\}}$\cap$ 后缀 \texttt{\{b\}}$=\varnothing$，最长相等前后缀长度为 0。
+\item \texttt{'aba'} 的前缀 \texttt{\{a,ab\}}$\cap$ 后缀 \texttt{\{a,ba\}}$\,=$\texttt{\{a\}}，最长相等前后缀长度为 1。
+\item \texttt{'abab'} 的前缀 \texttt{\{a,ab,aba\}}$\cap$ 后缀 \texttt{\{b,ab,bab\}}$\,=$\texttt{\{ab\}}，最长相等前后缀长度为 2。
+\item ……
+\end{bookbullets}
+\begin{booktext}
+依次求出的部分匹配值见\bookxref{tab:kmp-answer-pm}{下表}第 3 行，将其整体右移一位，低位用$-1$填充，见\bookxref{tab:kmp-answer-pm}{下表}第 4 行。
+\end{booktext}
+\bookgrid{\booktargettop{tab:kmp-answer-pm}{\begin{tabular}{c|*{11}{c|}c}
+\toprule 编号&1&2&3&4&5&6&7&8&9&10&11&12\\\hline
+\texttt{S}&a&b&a&b&a&a&a&b&a&b&a&a\\\hline
+\texttt{PM}&0&0&1&2&3&1&1&2&3&4&5&6\\\hline
+\texttt{next}&$-1$&0&0&1&2&3&1&1&2&3&4&5\\\bottomrule
+\end{tabular}}}
+\begin{booktext}
+选项中 \texttt{next[1]} 等于 0，所以将 \texttt{next} 数组整体加 1。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+假设位序从 1 开始，手工计算出 \texttt{T} 的 \texttt{next} 数组\bookxref{tab:kmp-answer-aaab-next}{如下}。
+\end{booktext}
+\bookgrid{\booktargettop{tab:kmp-answer-aaab-next}{\begin{tabular}{c|*{3}{>{\centering\arraybackslash}p{31bp}|}>{\centering\arraybackslash}p{31bp}}
+\toprule 编号&1&2&3&4\\\hline
+\texttt{S}&a&a&a&b\\\hline
+\texttt{next}&0&1&2&3\\\bottomrule
+\end{tabular}}}

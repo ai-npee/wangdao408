@@ -1,0 +1,40 @@
+\bookchoices[mode=vertical]{总线是在两个或多个部件之间进行数据交换的传输介质}{同步总线由时钟信号定时，时钟频率不一定等于工作频率}{异步总线由握手信号定时，一次握手过程完成一位数据交换}{突发（Burst）传送总线事务可以在总线上连续传送多个数据}
+\bookquestion{【2023 统考真题】某存储器总线宽度为 64 位，总线时钟频率为 1GHz，在总线上传输一个数据或地址需要一个时钟周期，不支持突发传送方式。若通过该总线连接 CPU 和主存，主存每次准备一个 64 位数据需要 6ns，主存块大小为 32B，则读取一个主存块所需的时间是（\quad）。}\label{ex:bus-timing-q20}
+\bookchoices[mode=four]{8ns}{11ns}{26ns}{32ns}
+\booksubsection{答案与解析}\label{subsec:bus-timing-solutions}
+\orgquestiongroup{单项选择题}
+\organswer{D}{ex:bus-timing-q01}
+\begin{booktext}
+同步总线事务通常包括地址/命令阶段和数据阶段，需要多个时钟周期完成；事务开始时，主设备先将地址和读/写命令发送到总线；地址与数据一般分时传输，不会同时出现在总线上。现代同步总线支持突发传输，允许一次总线事务连续传输多个数据单元，因此选项 D 错误。
+\end{booktext}
+\organswer{C}{ex:bus-timing-q02}
+\begin{booktext}
+在不同速度的设备之间传送数据时，既可采用同步方式，又可采用异步方式。异步方式主要用于在不同的设备间进行通信，两种速度不同的设备使用同一时钟进行控制时，采用同步控制方式同样可以进行数据的传送，但不能发挥快速设备的高速性能。
+\end{booktext}
+\organswer{C}{ex:bus-timing-q03}
+\begin{booktext}
+同步控制是指由统一时序控制的通信方式，同步通信采用公共时钟，有统一的时钟周期。同步控制既可用于 CPU 控制，又可用于高速的外部设备控制。
+\end{booktext}
+\organswer{D}{ex:bus-timing-q04}
+\begin{booktext}
+同步通信采用统一的时钟，每个部件发送或接收信息都在固定的总线传送周期中，一个总线传送周期结束，开始下一个总线传送周期。它适用于总线长度较短且各部件的存取时间较接近的情况，因此具有较高的传输速率。选项 A、B、C 都是正确原因。
+\end{booktext}
+\organswer{B}{ex:bus-timing-q05}
+\begin{booktext}
+各部件的存取时间比较接近时，最适合采用同步传输，以发挥其优势。
+\end{booktext}
+\organswer{D}{ex:bus-timing-q06}
+\begin{booktext}
+异步总线即采用异步通信方式的总线。在异步方式下，没有公用的时钟，完全依靠传送双方相互制约的“握手”信号来实现定时控制。传送操作是由双方按需求分配时间的。
+\end{booktext}
+\organswer{C}{ex:bus-timing-q07}
+\begin{booktext}
+异步通信方式也称应答方式，没有公用的时钟信号，也没有固定的时间间隔，完全依靠传送双方相互制约的“握手”信号来实现定时控制。
+\end{booktext}
+\organswer{C}{ex:bus-timing-q08}
+\begin{booktext}
+在全互锁、半互锁和不互锁三种“握手”方式中，只有不互锁方式的请求信号和回答信号没有相互的制约关系，主设备发出请求信号后，不必等待回答信号的到来，便自己撤销了请求信号，所以速度最快。
+\end{booktext}
+\organswer{A}{ex:bus-timing-q09}
+\begin{booktext}
+异步通信方式依靠“握手”信号来实现定时控制，能保证两个工作速度相差很大的部件或设

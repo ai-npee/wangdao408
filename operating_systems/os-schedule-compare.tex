@@ -1,0 +1,12 @@
+% Chapter 2 comparison table and its visibly marked continuation.
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{J}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand\oscompareheading{&\multicolumn{1}{c|}{\bookhei{先来先服务}}&\multicolumn{1}{c|}{\bookhei{短作业优先}}&\multicolumn{1}{c|}{\bookhei{高响应比优先}}&\multicolumn{1}{c|}{\bookhei{时间片轮转}}&\multicolumn{1}{c@{}}{\bookhei{多级反馈队列}}\\\hline}
+\newenvironment{oscomparegrid}{\setlength{\tabcolsep}{2bp}\begin{tabular}{@{}C{41bp}|J{57bp}|J{65bp}|J{56bp}|J{79bp}|J{78bp}@{}}}{\end{tabular}}
+\newcommand\oscomparecontinued[1]{%
+  \Needspace{67bp}%
+  \bookgrid{\begin{oscomparegrid}
+    \multicolumn{6}{@{}r@{}}{\bookhei{续表}\hspace*{12bp}}\\\toprule
+    \oscompareheading
+    #1\bottomrule
+  \end{oscomparegrid}}}

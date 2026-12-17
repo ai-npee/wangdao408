@@ -1,0 +1,35 @@
+% Source page: pages-022
+\osromanrow{\makebox[193bp][l]{\osromanitem{初始化中断向量表}}\osromanitem{保存中断屏蔽字}}
+\bookchoices[mode=four]{仅 I、II}{仅 I、II、IV}{仅 III、IV}{仅 II、III、IV}
+\bookquestion{【2021 统考真题】下列指令中，只能在内核态执行的是（\quad）。}\label{ex:os-runtime-2021-kernel-only}
+\bookchoices[mode=four]{Trap 指令}{I/O 指令}{数据传送指令}{设置断点指令}
+\bookquestion{【2021 统考真题】下列选项中，通过系统调用完成的操作是（\quad）。}\label{ex:os-runtime-2021-system-call}
+\bookchoices[mode=four]{页置换}{进程调度}{创建新进程}{生成随机整数}
+\bookquestion{【2022 统考真题】下列关于 CPU 模式的叙述中，正确的是（\quad）。}\label{ex:os-runtime-2022-cpu-mode}
+\bookchoices[mode=vertical]{CPU 处于用户态时只能执行特权指令}{CPU 处于内核态时只能执行特权指令}{CPU 处于用户态时只能执行非特权指令}{CPU 处于内核态时只能执行非特权指令}
+\bookquestion{【2022 统考真题】执行系统调用的过程涉及下列操作，其中由操作系统完成的是（\quad）。}\label{ex:os-runtime-2022-call-operations}
+\osromangridtwo{保存断点和程序状态字}{保存通用寄存器的内容}{执行系统调用服务例程}{将 CPU 模式改为内核态}
+\bookchoices[mode=four]{仅 I、III}{仅 II、III}{仅 II、IV}{仅 II、III、IV}
+\bookquestion{【2023 统考真题】在操作系统内核中，中断向量表适合采用的数据结构是（\quad）。}\label{ex:os-runtime-2023}
+\bookchoices[mode=four]{数组}{队列}{单向链表}{双向链表}
+\bookquestion{【2024 统考真题】下列关于中断、异常和系统调用的叙述中，错误的是（\quad）。}\label{ex:os-runtime-2024}
+\bookchoices[mode=vertical]{中断或异常发生时，CPU 处于内核态}{每个系统调用都有对应的内核服务例程}{中断处理程序开始执行时，CPU 处于内核态}{系统添加新类型设备时，需要注册相应的中断服务例程}
+\end{osquestions}
+\booksubsection{答案与解析}\label{subsec:os-runtime-answers}
+\osproblemgroup{单项选择题}
+\begin{osanswers}
+\osanswer{B}\label{ans:os-runtime-os-claims}
+\begin{booktext}
+说法 I 错误：通用操作系统使用时间片轮转调度算法，用户运行程序并不需要预先预订运行时间。说法 II 正确：操作系统执行程序时，必须从起始地址开始执行。说法 III 错误：编译器是操作系统的上层软件，不是操作系统需要提供的功能。说法 IV 正确：操作系统是计算机资源的管理者，管理计算机系统资源是操作系统关心的主要问题。
+\end{booktext}
+\osanswer{C}\label{ans:os-runtime-correct-claims}
+\begin{booktext}
+说法 I 错误：批处理的主要缺点是缺少交互性。批处理系统的主要缺点是常考点，读者对此要非常敏感。说法 II 正确：输入/输出指令属于特权指令，只能由操作系统使用，因此必须在内核态下执行。说法 III 错误：多道性是为了提高系统利用率和吞吐量而提出的。说法 IV 正确：I/O 通道实际上是一种特殊的处理器，它具有执行 I/O 指令的能力，并通过执行通道程序来控制 I/O 操作。
+\end{booktext}
+\osanswer{C}\label{ans:os-runtime-system-call-claims}
+\begin{booktext}
+系统调用需要触发陷入指令，如基于 x86 的 Linux 系统，该指令为 int 0x80 或 sysenter，说法 I 正确。程序设计无法形成屏蔽中断指令，说法 II 错误。用户程序通过系统调用进行进程控制，说法 III 正确。执行系统调用时 CPU 状态要从用户态转到内核态，这是通过中断来实现的，当系统调用返回后，继续执行用户程序，同时 CPU 状态也从内核态转到用户态，说法 IV 正确。
+\end{booktext}
+\osanswer{C}\label{ans:os-runtime-mandatory-function}
+\begin{booktext}
+中断是操作系统必须提供的功能，因为计算机的各种错误都需要中断处理，内核态与用户态%

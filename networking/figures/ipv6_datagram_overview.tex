@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.60bp,font=\wdsize{7.7}{9.1},>=stealth]
+\draw[line width=.73bp](0,36)rectangle(223,57);
+\fill[black!38](39.3,36.4)rectangle(222.6,56.6);
+\draw(39.3,36)--(39.3,57);
+\node[inner sep=0bp]at(19.6,46.7){基本首部};
+\node[inner sep=0bp]at(135,46.7){有\hspace{13bp}效\hspace{13bp}载\hspace{13bp}荷};
+\draw[stealth-](0,64.5)--(90,64.5);
+\draw[-stealth](132,64.5)--(223,64.5);
+\draw(0,60)--(0,69) (223,60)--(223,69);
+\node[inner sep=0bp]at(110.8,64.5){IPv6数据报};
+\draw[-{Stealth[length=11bp,width=7bp]},line width=3.1bp] (0,46.7)--(-28.1,46.7);
+\node[anchor=east,inner sep=0bp]at(-5.3,56.4){发送在前};
+\node[inner sep=0bp]at(19.6,28.4){40 字节};
+\draw[stealth-](39.3,27)--(102,27);\draw[-stealth](158.4,27)--(223,27);
+\draw[dashed](39.3,36)--(39.3,20) (223,36)--(223,20);
+\node[inner sep=0bp]at(130.3,27){不超过65535字节};
+\draw(39.3,-1.7)rectangle(223,19.4);
+\draw(65.6,-1.7)--(65.6,19.4) (82.5,-1.7)--(82.5,19.4) (109.7,-1.7)--(109.7,19.4);
+\node[align=center,inner sep=0bp]at(52.5,8.6){扩展\\首部1};
+\node[inner sep=0bp]at(73.9,8.8){\(\cdots\)};
+\node[align=center,inner sep=0bp]at(96.4,8.6){扩展\\首部\(N\)};
+\node[inner sep=0bp]at(165.2,8.8){数\hspace{8bp}据\hspace{8bp}部\hspace{8bp}分};
+\end{tikzpicture}

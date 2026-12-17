@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.65}{9.3},line width=.58bp,>={Stealth[length=4.15bp,width=3.2bp]},obj/.style={draw,minimum height=12.7bp,minimum width=34bp,inner sep=0,line width=.74bp},flow/.style={->}]
+\path[use as bounding box] (-1,-1) rectangle (188,112);
+\node[obj,minimum width=65.4bp] (ins) at (97,105.6){一条机器指令};
+\node[obj,minimum width=65.4bp] (program) at (97,83.2){一个微程序};
+\draw[flow] (ins.south)--(program.north);
+\node[obj,minimum width=40bp] (u1) at (26.9,54.5){微指令1};
+\node[obj,minimum width=40bp] (u2) at (73.5,54.5){微指令2};
+\node at (120,54.5){\(\cdots\cdots\)};
+\node[obj,minimum width=40bp] (un) at (166.5,54.5){微指令\(n\)};
+\draw (program.south)--(97,71.1);
+\draw (26.9,71.1)--(166.5,71.1);
+\foreach \x in {26.9,73.5,120,166.5}{\draw[flow] (\x,71.1)--(\x,60.85);}
+\node[obj] (a) at (17,26.9){微命令1};
+\node[obj] (b) at (54.5,26.9){微命令2};
+\node at (92.2,26.9){\(\cdots\cdots\)};
+\node[obj] (m) at (129.7,26.9){微命令\(m\)};
+\draw (u2.south)--(73.5,43.05);
+\draw (17,43.05)--(129.7,43.05);
+\foreach \x in {17,54.5,92.2,129.7}{\draw[flow] (\x,43.05)--(\x,33.25);}
+\foreach \x in {17,54.5,129.7}{
+\node[obj] at (\x,7.3){微操作};
+\draw[densely dotted] (\x,20.55)--(\x,13.65);}
+\end{tikzpicture}

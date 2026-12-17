@@ -1,0 +1,46 @@
+% Source page: pages-110
+\NetProofPage
+\begin{booktext}
+有关最短帧长的题要抓住两个公式来分析：\NetCircled{1} 发送帧的时间\(\ge\)争用期的时间；\NetCircled{2} 最短帧长\(=\)数据传输速率\(\times\)争用期的时间。题中，最短帧长减少 800 比特，则发送帧的时间减少 0.8\(\mu\)s，要使\NetCircled{1}和\NetCircled{2}依然成立，就需要至少将争用期（信号的往返时间）的时间减少 0.8\(\mu\)s，所以往返传播的总距离至少需要减少 \(\mathrm{200000km/s}\times\mathrm{0.8\mu s}=\)160m，即单程距离至少需要减少 80m。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+CSMA/CA 协议是无线局域网标准 802.11 中的协议，它在 CSMA 协议的基础上增加了冲突避免的功能。ACK 帧是 CSMA/CA 协议避免冲突的机制之一，也就是说，只有当发送方收到接收方发回的 ACK 帧时，才确认发出的数据帧已正确到达目的地。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+考虑到局域网信道质量好，以太网采取了两项重要的措施来使通信更简单：\NetCircled{1} 采用无连接的工作方式；\NetCircled{2} 不对发送的数据帧进行编号，也不要求对方发回确认。因此，以太网提供的服务是不可靠的服务，即尽最大努力的交付。差错的纠正由高层完成。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+CSMA/CD 协议适用于有线网络，CSMA/CA 协议广泛应用于无线局域网。选项 A、C 关于 CSMA/CD 协议专业词库的描述都是正确的。对于选项 D，因为在 CSMA/CD 协议中，信号传播时延会影响冲突检测的效率，若信号传播时延趋于零，则冲突检测就会非常及时，从而减少重传的时间和次数，提高信道利用率。当信号传播时延趋于零时，信道利用率也趋于 100\%。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+有关最短帧长的题，要抓住两个公式来分析：\NetCircled{1} 发送帧的时间\(\ge\)争用期的时间；\NetCircled{2} 最短帧长 \(=\) 数据传输速率\(\times\)争用期时间。要使公式\NetCircled{1}恒成立，就要考虑在最短帧长的情况下公式\NetCircled{1}仍成立。对于本题，发送最短帧的时间为 \(\mathrm{64B}\div\mathrm{100Mb/s}=\)5.12\(\mu\)s，根据公式\NetCircled{1}可知，该时间即为争用期时间（往返时延）的最大值。本题的特点在于往返时延由两部分组成，即传播时延和 Hub 产生的转发时延。单程总时延为 2.56\(\mu\)s，Hub 产生的转发时延为 1.535\(\mu\)s，所以传播时延为 \(2.56-1.535=\)1.025\(\mu\)s，从而 H3 与 H4 之间理论上可以相距的最大距离为 \(\mathrm{200m/\mu s}\times\mathrm{1.025\mu s}=\)205m。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+802.11 帧首部的地址字段最常用的两种情况如\bookxref{tab:ch3-lan-q42-addresses}{下表}所示。
+\end{booktext}
+\par\begingroup\centering\booktarget{tab:ch3-lan-q42-addresses}
+\wdsize{7.7}{9.2}\setlength\tabcolsep{9bp}\setlength\aboverulesep{0pt}\setlength\belowrulesep{0pt}\renewcommand\arraystretch{1.14}
+\begin{tabular}{c|c|c|c|c|c}
+\toprule
+\bookhei{去往AP}&\bookhei{来自AP}&\bookhei{地 址 1}&\bookhei{地 址 2}&\bookhei{地 址 3}&\bookhei{地 址 4}\\
+\midrule
+0&1&接收地址 \(=\) 目的地址&发送地址 \(=\) AP地址&源地址&——\\
+\midrule
+1&0&接收地址 \(=\) AP地址&发送地址 \(=\) 源地址&目的地址&——\\
+\bottomrule
+\end{tabular}\par\endgroup\addvspace{3bp}
+\begin{booktext}
+帧 F 是由 H 站发送到 AP 的，即“去往 AP\(=1\)”而“来自 AP\(=0\)”。因此，地址 1 是 AP 的 MAC 地址，地址 2 是 H 站的 MAC 地址，地址 3 是 R 站的 MAC 地址。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+当 CSMA/CA 协议进行信道预约时，主要使用的是请求发送 RTS 帧和清除发送 CTS 帧。当一台主机想要发送信息时，先向无线站点发送一个 RTS 帧，说明要传输的数据及相应的时间。无线站点收到 RTS 帧后，将广播一个 CTS 帧作为对此的响应，既给发送方发送许可，又指示其他主机不要在这个时间内发送数据，从而预约信道，避免冲突。发送确认帧的目的主要是保证信息的可靠传输。二进制指数退避算法是 CSMA/CD 协议中的一种冲突处理方法。选项 C 与预约信道无关。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+\NetFitOriginalLine{有关最短帧长的题，要抓住两个公式来分析：\NetCircled{1} 发送帧的时间\(\ge\)争用期的时间；\NetCircled{2} 最短帧}\vadjust{\penalty-10000}\hfil\break%

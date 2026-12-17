@@ -1,0 +1,49 @@
+% Source page: pages-186. Original TLB and page-table translation paths.
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.57bp,>=stealth,
+ t/.style={inner sep=0bp,font=\fontsize{7.45bp}{8.65bp}\selectfont},
+ op/.style={inner sep=0bp,draw,circle,minimum size=14.4bp,line width=.83bp,font=\fontsize{7.5bp}{8.7bp}\selectfont}]
+\draw[line width=.74bp](0,0)rectangle(94.5,9) (54.4,0)--(54.4,9);
+\node[t]at(54.4,-4.9){页表寄存器};
+\node[t]at(27.2,4.5){页表始址 \(F\)};
+\node[t]at(74.6,4.5){页表长度\(M\)};
+\node[op](gt)at(129.1,4.3){\(>\)};
+\node[op](add)at(27.2,28.4){\(+\)};
+\node[t](trap)at(129.1,-17.6){越界中断};
+\draw[->](94.5,4.3)--(gt.west);
+\draw[->](gt.north)--(trap.south);
+\draw[->](27.2,9)--(add.north);
+\draw[line width=.74bp](178.4,5.5)rectangle(251.5,14.6) (207.6,5.5)--(207.6,14.6);
+\node[t]at(199.8,-.2){逻辑地址\(A\)};
+\node[t]at(192.9,10.05){页号\(P\)};
+\node[t]at(229.6,10.05){页内偏移量\(W\)};
+\draw[->](182.5,14.6)--(182.5,28.4)--(add.east);
+\fill(129.1,28.4)circle(1.5);
+\draw[->](129.1,28.4)--(gt.south);
+\draw[line width=.74bp](165.7,46.5)rectangle(213.7,77.1) (189.7,46.5)--(189.7,77.1);
+\foreach \y in {56.7,66.9}{\draw (165.7,\y)--(213.7,\y);}
+\node[t]at(177.7,41.8){页号};
+\node[t]at(201.7,41.8){块号};
+\node[t]at(178.1,61.6){\(P\)};
+\node[t]at(201.3,61.6){\(b\)};
+\node[t]at(189.7,83){快表};
+\foreach \y in {51.6,72.0}{\foreach \x in {177.7,201.7}{\node[t]at(\x,\y){\(\cdots\)};}}
+\draw[->](192.9,14.6)--(192.9,34.7)--(157.5,34.7)--(157.5,61.0)--(165.7,61.0);
+\draw[line width=.74bp](110.2,77.1)rectangle(134.0,118.5);
+\foreach \y in {87.45,97.8,108.15}{\draw (110.2,\y)--(134,\y);}
+\node[t]at(97.9,71.8){页号};
+\node[t]at(122.1,71.8){块号};
+\node[t]at(97.9,82.2){0};
+\node[t]at(97.9,103.0){\(P\)};
+\node[t]at(122.1,103.0){\(b\)};
+\node[t]at(110,123.6){慢表};
+\foreach \y in {82.2,92.6,113.3}{\node[t]at(122.1,\y){\(\cdots\)};}
+\foreach \y in {92.6,113.3}{\node[t]at(97.9,\y){\(\cdots\)};}
+\draw[->](27.2,35.6)--(27.2,103.0)--(85.0,103.0);
+\draw[line width=.74bp](190.2,96.7)rectangle(246.6,107.4) (211.9,96.7)--(211.9,107.4);
+\node[t]at(201.08,102.1){\(b\)};
+\node[t]at(229.7,102.1){\(W\)};
+\node[t]at(211.0,113.3){物理地址\(E\)};
+\draw[->](134.0,102.1)--(190.2,102.1);
+\draw[->](213.7,60.8)--(221.9,60.8)--(221.9,86.1)--(201.1,86.1)--(201.1,96.7);
+\draw[->](229.3,14.6)--(229.3,96.7);
+\end{tikzpicture}%

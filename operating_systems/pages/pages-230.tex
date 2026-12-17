@@ -1,0 +1,30 @@
+% Source page: pages-230. Starts with Q42 choices; Q52 choices continue to p231.
+\bookchoices[mode=four]{I\bookkai{和} III}{I\bookkai{和} IV}{I、II\bookkai{和} III}{II\bookkai{和} III}
+\bookquestion{\bookkai{【2011 统考真题】在缺页处理过程中，操作系统执行的操作可能是（\enspace）。}}\label{ex:os-virtual-memory-mcq-43}
+\noindent\hspace*{40bp}\makebox[88bp][l]{I.\enspace\bookkai{修改页表}}\makebox[92bp][l]{II.\enspace\bookkai{磁盘 I/O}}III.\enspace\bookkai{分配页框}\par
+\bookchoices[mode=four]{\bookkai{仅} I、II}{\bookkai{仅} II}{\bookkai{仅} III}{I、II\bookkai{和} III}
+\bookquestion{\bookkai{【2011 统考真题】当系统发生抖动时，可以采取的有效措施是（\enspace）。}}\label{ex:os-virtual-memory-mcq-44}
+\noindent\hspace*{40bp}\makebox[180bp][l]{I.\enspace\bookkai{撤销部分进程}}II.\enspace\bookkai{增加磁盘交换区的容量}\par
+\noindent\hspace*{40bp}III.\enspace\bookkai{提高用户进程的优先级}\par
+\bookchoices[mode=four]{\bookkai{仅} I}{\bookkai{仅} II}{\bookkai{仅} III}{\bookkai{仅} I、II}
+\bookquestion{\bookkai{【2012 统考真题】下列关于虚拟存储器的叙述中，正确的是（\enspace）。}}\label{ex:os-virtual-memory-mcq-45}
+\bookchoices[mode=two]{\bookkai{虚拟存储只能基于连续分配技术}}{\bookkai{虚拟存储只能基于非连续分配技术}}{\bookkai{虚拟存储容量只受外存容量的限制}}{\bookkai{虚拟存储容量只受内存容量的限制}}
+\bookquestion{\bookkai{【2013 统考真题】若用户进程访问内存时产生缺页，则在下列选项中，操作系统可能执行的操作是（\enspace）。}}\label{ex:os-virtual-memory-mcq-46}
+\noindent\hspace*{40bp}\makebox[88bp][l]{I.\enspace\bookkai{处理越界错}}\makebox[92bp][l]{II.\enspace\bookkai{置换页}}III.\enspace\bookkai{分配内存}\par
+\bookchoices[mode=four]{\bookkai{仅} I、II}{\bookkai{仅} II、III}{\bookkai{仅} I、III}{I、II\bookkai{和} III}
+\bookquestion{\bookkai{【2014 统考真题】下列措施中，能加快虚实地址转换的是（\enspace）。}}\label{ex:os-virtual-memory-mcq-47}
+\noindent\hspace*{40bp}\makebox[180bp][l]{I.\enspace\bookkai{增大快表（TLB）容量}}II.\enspace\bookkai{让页表常驻内存}\par
+\noindent\hspace*{40bp}III.\enspace\bookkai{增大交换区（swap）}\par
+\bookchoices[mode=four]{\bookkai{仅} I}{\bookkai{仅} II}{\bookkai{仅} I、II}{\bookkai{仅} II、III}
+\bookquestion{\bookkai{【2014 统考真题】在页式虚拟存储管理系统中，采用某些页面置换算法会出现 Belady 异常现象，即进程的缺页次数会随着分配给该进程的页框个数的增加而增加。下列算法中，可能出现 Belady 异常现象的是（\enspace）。}}\label{ex:os-virtual-memory-mcq-48}
+\noindent\hspace*{40bp}\makebox[88bp][l]{I.\enspace\bookkai{LRU 算法}}\makebox[92bp][l]{II.\enspace\bookkai{FIFO 算法}}III.\enspace\bookkai{OPT 算法}\par
+\bookchoices[mode=four]{\bookkai{仅} II}{\bookkai{仅} I、II}{\bookkai{仅} I、III}{\bookkai{仅} II、III}
+\bookquestion{\bookkai{【2015 统考真题】在请求分页系统中，页面分配策略与页面置换策略不能组合使用的是（\enspace）。}}\label{ex:os-virtual-memory-mcq-49}
+\bookchoices[mode=two]{\bookkai{可变分配，全局置换}}{\bookkai{可变分配，局部置换}}{\bookkai{固定分配，全局置换}}{\bookkai{固定分配，局部置换}}
+\bookquestion{\bookkai{【2015 统考真题】系统为某进程分配了 4 个页框，该进程已访问的页号序列为 2, 0, 2, 9, 3, 4, 2, 8, 2, 4, 8, 4, 5。若进程要访问的下一页的页号为 7，则依据 LRU 算法，应淘汰页的页号是（\enspace）。}}\label{ex:os-virtual-memory-mcq-50}
+\bookchoices[mode=four]{2}{3}{4}{8}
+\bookquestion{\bookkai{【2016 统考真题】某系统采用改进型 CLOCK 算法，页表项中字段 \(A\) 为访问位，\(M\) 为修改位。\(A=0\) 表示页最近没有被访问，\(A=1\) 表示页最近被访问过。\(M=0\) 表示页未被修改过，\(M=1\) 表示页被修改过。按\((A,M)\)所有可能的取值，将页分为 \((0,0),(1,0),(0,1)\) 和\((1,1)\)四类，则该算法淘汰页的次序为（\enspace）。}}\label{ex:os-virtual-memory-mcq-51}
+\bookchoices[mode=two]{\((0,0),(0,1),(1,0),(1,1)\)}{\((0,0),(1,0),(0,1),(1,1)\)}{\((0,0),(0,1),(1,1),(1,0)\)}{\((0,0),(1,1),(0,1),(1,0)\)}
+\bookquestion{\bookkai{【2016 统考真题】某进程访问页面的序列\bookxref{fig:os-vmem-practice-working-timeline}{如下所示}（注意，抖动和工作集已从最新大纲中删除）。}}\label{ex:os-virtual-memory-mcq-52}
+\osproofexerciseimage{figures/os-vmem-q52-working-set}{fig:os-vmem-practice-working-timeline}
+\osmemoryextext{若工作集的窗口大小为 6，则在 \(t\) 时刻的工作集为（\enspace）。}

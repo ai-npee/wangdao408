@@ -1,0 +1,39 @@
+% Source page: pages-259
+\NetProofPage
+\bookquestion{C}
+\begin{booktext}
+若在拥塞窗口为 34KB 时发生了超时事件，则慢开始门限值就被设定为 17KB，且 cwnd 重新设为 1KB。按照慢开始算法，第 1 个 RTT 后，cwnd\(=2\)KB，第 2 个 RTT 后，cwnd\(=4\)KB，第 3 个 RTT 后，cwnd\(=8\)KB。当第 4 个 RTT 发出去的 8 个报文段的确认都收到后，cwnd\(=16\)KB（此时还未超过慢开始门限值）。注意，题中“这些报文段均得到确认后”这句话很重要。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+接收窗口等于 10KB。发生超时后，拥塞窗口重设为 1，经过 10RTT 后，拥塞窗口一定大于 10KB。但甲的发送窗口取拥塞窗口和接收窗口中的较小值，即 10KB。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+在慢开始和拥塞避免算法中，拥塞窗口初始为 1，窗口大小开始按指数增长。当拥塞窗口大于慢开始门限后停止慢开始算法，改用拥塞避免算法。此处慢开始的门限值初始为 8，当拥塞窗口增大到 8 时改用拥塞避免算法，窗口大小按线性增长，每次增加 1 个报文段，当增加到 12 时，出现超时，重新设门限值为 6（12 的一半），拥塞窗口再重新设为 1，执行慢开始算法，到门限值 6 时执行拥塞避免算法。因此，拥塞窗口大小的变化为 1, 2, 4, 8, 9, 10, 11, 12, 1, 2, 4, 6, 7, 8, 9, \(\ldots\)，其中第 13 次传输时（第 12 个传输轮次后）拥塞窗口的大小为 7。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+当拥塞窗口小于 ssthresh 时，拥塞窗口以指数方式增长，拥塞窗口从 2KB 到 16KB 需经过 3RTT，超过 16KB 后，每经过 1RTT，拥塞窗口加 1MSS，所以从 16KB 到 20KB 经过了 2RTT，共经过 5RTT，RTT\(=10\)ms，故经过 50ms 后甲的发送窗口第一次为 20KB。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+在慢开始阶段，每收到一个对新报文段的确认，拥塞窗口就加 1，因此每经过 1RTT，拥塞窗口就加倍。在 \(t\)RTT 时刻到\((t+1)\)RTT 时刻之间发送了 \(k\) 个数据段，因此在这个 RTT 后，拥塞窗口由 \(k\) 变为 \(2k\)，所以在下一个 RTT 内预期将发送 \(2k\) 个数据段。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+超时发生时，新门限值通常设置为此时拥塞窗口值的一半，而不是旧门限值的一半。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+条件“收到了 3 个冗余 ACK 报文”说明此时应执行快恢复算法，因此慢开始门限值设为 17KB，并且此时 cwnd 也被设为 17KB，第 1 个 RTT 后，cwnd\(=18\)KB，第 2 个 RTT 后，cwnd\(=19\)KB，第 3 个 RTT 后，cwnd\(=20\)KB，第 4 个 RTT 后，发出的报文全部得到确认，cwnd 再增加 1KB，变为 21KB。注意 cwnd 的增加都发生在收到确认报文后。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+本题中出现了拥塞窗口和接收端窗口，为了保证 B 的接收缓存不发生溢出，发送窗口应该取两者的最小值。先看拥塞窗口，由于慢开始门限值为 2KB，第 1 个 RTT 中 A 拥塞窗口为 4KB，按照拥塞避免算法，收到 B 的确认报文后，拥塞窗口增长为 5KB。再看接收端窗口，B 通过确认报文中窗口字段向 A 通知接收端窗口，则接收端窗口为 2KB。因此在下一次发送数据时，A 的发送窗口应该为 2KB，即 1RTT 内最多发送 2KB。所以选项 A 正确。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+按照慢开始算法，发送窗口的初始值为拥塞窗口的初始值，即 MSS 的大小 2KB，然后依次增大为 4KB、8KB、16KB，然后是接收窗口的大小 24KB，即达到第一个完全窗口。因此达到第一个完全窗口所需要的时间为 4RTT\(=40\)ms。
+\end{booktext}
+\bookquestion{B}

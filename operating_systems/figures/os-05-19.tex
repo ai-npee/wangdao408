@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.7bp,>=Stealth,t/.style={font=\fontsize{7.45bp}{8.65bp}\selectfont,inner sep=0bp}]
+\fill[black!12] (0,0)circle(57.4bp);
+\foreach \r in {41.8,50}{\draw[white,line width=2.1bp](0,0)circle(\r bp);}
+\foreach \a in {0,45,...,315}{\draw[white,line width=2bp](0,0)--(\a:57.1);}
+\draw(0,0)circle(57.4bp);
+\filldraw[fill=white](0,0)circle(20.5bp);
+\draw[<->](130:56.3) arc[start angle=130,end angle=93,radius=56.3bp];
+\draw[<->](130:45.6) arc[start angle=130,end angle=93,radius=45.6bp];
+\draw[<->](83:56.3)--(83:50); \draw[<->](82:49)--(82:42.7);
+\node[t]at(-63,53.4){扇区间隙}; \draw[->](-63,48.3)--(-24,24.3);
+\node[t]at(-19,71.3){扇区}; \draw[->](-19,66.4)--(-22,49.6); \draw[->](-19,66.4)--(-16,39.6);
+\node[t]at(25,71.3){磁道}; \draw[->](25,66.4)--(8,55); \draw[->](25,66.4)--(8.3,44.5);
+\node[t]at(63,53.6){磁道间隙}; \draw[->](63,48.3)--(27.3,40.6);
+\end{tikzpicture}

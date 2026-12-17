@@ -1,0 +1,55 @@
+\begin{booktext}
+注：Y 是与 ALU 的一个输入端相连接的暂存器。
+\end{booktext}
+\organswer{【解答】}{ex:datapath-comprehensive-q03}
+\begin{booktext}
+指令 ADD (R0), R1 的功能是把 R0 的内容作为地址送到主存中取得一个操作数，再与 R1 中的内容相加，最后将结果送回主存，即实现((R0)) $+$ (R1)$\to$(R0)。其流程和控制信号如下。
+\end{booktext}
+\begin{booksteps}
+\item 取指周期：公共操作。
+\end{booksteps}
+\bookgrid{\setlength{\tabcolsep}{5bp}\orgmaptarget{tab:datapath-comprehensive-add-q03-fetch}{\begin{tabular}{c|c|c|p{175bp}}
+\toprule
+\makebox[29bp]{时\quad 序}&\makebox[71bp]{微\enspace 操\enspace 作}&\makebox[81bp]{有效控制信号}&\centering\arraybackslash 具体功能\\\midrule
+1&(PC)$\to$MAR&PCout, MARin&将 PC 经内部总线送至 MAR\\\hline
+2&M(MAR)$\to$MDR, Read&MemR, MARout, MDRinE&主存通过数据总线将 MAR 所指单元的内容送至 MDR\\\hline
+3&(MDR)$\to$IR&MDRout, IRin&将 MDR 的内容送至 IR\\\hline
+4&指令译码&--&操作字开始控制 CU\\\hline
+5&(PC)$+1\to$PC&--&当 PC 加 1 有效时，使 PC 内容加 1\\\bottomrule
+\end{tabular}}}
+\begin{booksteps}\setcounter{enumi}{1}
+\item 取数周期：完成取数操作，被加数在主存中，加数已经放在寄存器 R1 中。
+\end{booksteps}
+\bookgrid{\orgmaptarget{tab:datapath-comprehensive-add-q03-read}{\begin{tabular}{c|c|c|p{175bp}}
+\toprule
+\makebox[29bp]{时\quad 序}&\makebox[65bp]{微\enspace 操\enspace 作}&\makebox[87bp]{有效控制信号}&\centering\arraybackslash 具体功能\\\midrule
+1&(R0)$\to$MAR&R0out, MARin&将 R0 中的地址（形式地址）送至存储器地址寄存器\\\hline
+2&M(MAR)$\to$MDR&MemR, MARout, MDRinE&主存通过数据总线将 MAR 所指单元的内容（有效地址）送至 MDR 中\\\hline
+3&(MDR)$\to$Y&MDRout, Yin&将 MDR 中数据通过数据总线送至 Y\\\bottomrule
+\end{tabular}}}
+\begin{booksteps}\setcounter{enumi}{2}
+\item 执行周期：完成加法运算，并将结果返回主存。
+\end{booksteps}
+\bookgrid{\orgmaptarget{tab:datapath-comprehensive-add-q03-execute}{\begin{tabular}{c|c|>{\centering\arraybackslash}p{87bp}|p{175bp}}
+\toprule
+\makebox[29bp]{时\quad 序}&\makebox[65bp]{微\enspace 操\enspace 作}&有效控制信号&\centering\arraybackslash 具体功能\\\midrule
+1&(R1) $+$ (Y)$\to$Z&R1out, ALUin，CU 向 ALU 发 ADD 控制信号&R1 的内容和 Y 的内容相加，结果送至寄存器 Z\\\hline
+2&(Z)$\to$MDR&Zout, MDRin&将运算结果送至 MDR\\\hline
+3&(MDR)$\to$M(MAR)&MemW, MDRoutE, MARout&向主存写入数据\\\bottomrule
+\end{tabular}}}
+\organswer{【解答】}{ex:datapath-comprehensive-q04}
+\begin{booksteps}
+\item b 单向连接微控制器，由微控制器的作用可以推出 b 是 IR；a 和 c 直接连接主存，只可能是 MDR 和 MAR，c 到主存是单向连接，a 和主存双向连接，根据指令执行的特点，MAR 只单向给主存传送地址，而 MDR 既存放从主存中取出的数据，又存放将要写入主存的数据，因此 c 为 MAR，a 为 MDR。d 具有自动加 1 的功能，且单向连接 MAR，为 PC。因此，a 为 MDR，b 为 IR，c 为 MAR，d 为 PC。
+\item 将指令地址从 PC 送入 MAR，在相关的控制下从主存中取出指令送至 MDR，然后将 MDR 中的指令送至 IR，最后流向微控制器。取指令的数据通路为
+\[
+  \mathrm{PC}\to\mathrm{MAR}\to\text{主存}\to\mathrm{MDR}\to\mathrm{IR}
+\]
+\item 根据 MAR 中的地址从主存取数据，将取出的数据送至 MDR，然后将 MDR 中的数据送至 ALU 进行运算，运算的结果送至 ACC。存储器读的数据通路为
+\[
+  \mathrm{MAR} \text{（先置数据地址），主存}\to\mathrm{MDR}\to\mathrm{ALU}\to\mathrm{ACC}
+\]
+将 ACC 中的结果送至 MDR，再将 MDR 中的数据写入主存。存储器写的数据通路为
+\[
+  \mathrm{MAR} \text{（先置数据地址），}\mathrm{ACC}\to\mathrm{MDR}\to\text{主存}
+\]
+\item 指令 LDA X 的数据通路为

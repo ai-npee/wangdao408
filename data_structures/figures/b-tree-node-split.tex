@@ -1,0 +1,20 @@
+% Source page: pages-307; 3-way B-tree leaf overflow and split.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.75}{9},>=stealth,every node/.style={inner sep=.45bp}]
+\input{figures/b-tree-flow-tools}
+\btnode{a}{0}{0}{22}{30}\btnode{b}{-18}{-28}{22}{20}\btnode{c}{18}{-28}{32}{50\quad52}
+\draw[->](a)--(b) (a)--(c);
+\node at(0,-44){\booksubfig{插入前}};
+\draw[->](28,-9)--(87,-9);\node at(56,-3){插入60后，溢出};
+\begin{scope}[shift={(105,0)}]
+\btnode{a}{0}{0}{22}{30}\btnode{b}{-18}{-28}{22}{20}\btnode{c}{24}{-28}{44}{50\quad52\quad60}
+\draw[->](a)--(b) (a)--(c);
+\node at(7,-44){\booksubfig{插入后，结点溢出}};
+\end{scope}
+\draw[->](141,-9)--(178,-9);\node at(159,-3){结点分裂};
+\begin{scope}[shift={(207,0)}]
+\btnode{a}{0}{0}{32}{30\quad52}\btnode{b}{-26}{-28}{22}{20}
+\btnode{c}{0}{-28}{22}{50}\btnode{d}{27}{-28}{22}{60}
+\draw[->](a.south west)--(b.north) (a.south)--(c.north) (a.south east)--(d.north);
+\node at(0,-44){\booksubfig{结点分裂}};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,35 @@
+% Source page: pages-049
+删结点，\texttt{q=h->next;} 然后将 \texttt{q} 从链表中断开，\texttt{h->next=q->next}（这一步也可写成 \texttt{h->next=}\allowbreak\texttt{h->next->next}）；此时要考虑一种特殊情况，若待删结点是链表的尾结点，即循环单链表中只有一个元素（\texttt{p} 和 \texttt{q} 指向同一个结点），如\bookfigref{fig:answer-circular-one} 所示，则在删除后要将尾指针指向头结点，即 \texttt{if(p==q) p=h;} 最后释放 \texttt{q} 结点即可，答案选择选项 D。
+\end{booktext}
+\begin{bookmap}
+\begin{minipage}[t]{.60\linewidth}\centering
+\DSAnswerFigure{fig:answer-circular-many}{figures/answer-circular-many}
+\end{minipage}\hfill
+\begin{minipage}[t]{.31\linewidth}\centering
+\DSAnswerFigure{fig:answer-circular-one}{figures/answer-circular-one}
+\end{minipage}
+\end{bookmap}
+\bookanswer{C}\label{a:linked-list-35}
+\begin{booktext}
+链表的插入操作要保证不会造成断链，画图再依次判断选项。执行语句“\bookcircled{1}\texttt{s->next=\allowbreak{}p->next;} \bookcircled{2}\texttt{p->next=s;}”后的结构如\bookxref{fig:answer-insert-first}{下图}所示（虚线表示 \texttt{prev}，实线表示 \texttt{next}）。
+\end{booktext}
+\begin{bookmap}
+\leavevmode\booktarget{fig:answer-insert-first}\def\DSInsertFirstState{1}\input{figures/answer-insert-arrows}
+\end{bookmap}
+\begin{booktext}
+对于选项 A，\texttt{s->next->prev=p}，错误。对于选项 B，\texttt{p->next->prev=s}，让 \texttt{s} 的 \texttt{prev} 指向 \texttt{s}，错误。对于选项 D，两句代码均错误。对于选项 C，执行语句“\bookcircled{3}\texttt{s->prev=\allowbreak{}s->next->prev;} \bookcircled{4}\texttt{s->next->prev=s;}”后的结构如\bookxref{fig:answer-insert-final}{下图}所示，满足插入的要求。
+\end{booktext}
+\begin{bookmap}
+\leavevmode\booktarget{fig:answer-insert-final}\def\DSInsertFirstState{3}\input{figures/answer-insert-arrows}
+\end{bookmap}
+\bookanswer{D}\label{a:linked-list-36}
+\begin{booktext}
+假设单链表 \texttt{L} 的初始状态如\hyperlink{ds-move-1}{图\bookcircled{1}}所示。执行 \texttt{q=p->next} 后的状态如\hyperlink{ds-move-2}{图\bookcircled{2}}所示，\texttt{q} 指向 \texttt{p} 的后继结点。执行 \texttt{p->next=q->next} 后的状态如\hyperlink{ds-move-3}{图\bookcircled{3}}所示，结点 \texttt{p} 的 \texttt{next} 指向 \texttt{q} 的后继结点。执行 \texttt{q->next=h->next} 后的状态如\hyperlink{ds-move-4}{图\bookcircled{4}}所示，结点 \texttt{q} 的 \texttt{next} 指向 \texttt{h} 的后继结点。执行 \texttt{h->next=q} 后的状态如\hyperlink{ds-move-5}{图\bookcircled{5}}所示，\texttt{q} 所指结点移至 \texttt{L} 的头结点 \texttt{h} 之后，选项 D 正确。
+\end{booktext}
+\begin{bookmap}
+\input{figures/answer-move-five-states}
+\end{bookmap}
+\bookgroup{综合应用题}
+\bookanswer{【解答】}\label{a:linked-applied-01}
+\begin{booktext}
+解法 1：用 \texttt{p} 从头至尾扫描单链表，\texttt{pre} 指向\texttt{*p} 结点的前驱。若 \texttt{p} 所指结点的值为 \texttt{x}，则删%

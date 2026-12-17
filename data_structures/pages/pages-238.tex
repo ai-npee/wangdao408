@@ -1,0 +1,44 @@
+% Source page: pages-238; graph application choice 07 remainder and questions 08–17.
+\DSWrapChoice{\bookkai{Dijkstra 算法可以正确处理含有负权边的图}}
+\DSLongQuestion{下列关于图的最短路径的相关叙述中，正确的是（\quad）。}
+\begin{dsromansteps}
+\item Dijkstra 算法求单源最短路径不允许边的权为负
+\item Dijkstra 算法求每对顶点间的最短路径的时间复杂度为 $O(n^2)$
+\item Floyd 算法求每对顶点间的最短路径允许边的权为负，但不允许含有负权的回路
+\end{dsromansteps}
+\DSGraphChoices[four]{I、II 和 III}{仅 I}{I 和 III}{II 和 III}
+\DSLongQuestion{已知带权连通无向图 $G=(V,E)$，其中 $V=\{v_1,v_2,v_3,v_4,v_5,v_6,v_7\}$，$E=\{(v_1,v_2)10,\allowbreak (v_1,v_3)2,\allowbreak (v_3,v_4)2,\allowbreak (v_3,v_6)11,\allowbreak (v_2,v_5)1,\allowbreak (v_4,v_5)4,\allowbreak (v_4,v_6)6,\allowbreak (v_5,v_7)7,\allowbreak (v_6,v_7)3\}$（注：顶点偶对括号外的数据表示边上的权值），从源点 $v_1$ 到顶点 $v_7$ 的最短路径上经过的顶点序列是（\quad）。}
+\DSGraphChoices{$v_1,v_2,v_5,v_7$}{$v_1,v_3,v_4,v_6,v_7$}{$v_1,v_3,v_4,v_5,v_7$}{$v_1,v_2,v_5,v_4,v_6,v_7$}
+\DSLongQuestion{用 Dijkstra 算法求一个带权有向图的从顶点 0 出发的最短路径，在算法执行的某个时刻，已求得的最短路径的顶点集合 $S=\{0,2,3,4\}$，下一个选取的目标顶点是顶点 1，则可能修改的最短路径是（\quad）。}
+\DSGraphChoices{从顶点 0 到顶点 3 的最短路径}{从顶点 0 到顶点 2 的最短路径}{从顶点 2 到顶点 4 的最短路径}{从顶点 0 到顶点 1 的最短路径}
+\DSLongQuestion{下面的（\quad）方法可以判断出一个有向图是否有环（回路）。}
+\wdrow{\bookkai{I.\enspace 深度优先遍历\quad II.\enspace 拓扑排序\quad III.\enspace 求最短路径\quad IV.\enspace 广度优先遍历}}
+\DSGraphChoices[four]{I、II、IV}{I、III、IV}{I、II、III}{全部可以}
+\DSLongQuestion{在有向图 $G$ 的拓扑序列中，若顶点 $v_i$ 在顶点 $v_j$ 之前，则不可能出现的情形是（\quad）。}
+\DSGraphChoices{$G$ 中有弧 $\langle v_i,v_j\rangle$}{$G$ 中有一条从 $v_i$ 到 $v_j$ 的路径}{$G$ 中没有弧 $\langle v_i,v_j\rangle$}{$G$ 中有一条从 $v_j$ 到 $v_i$ 的路径}
+\DSLongQuestion{下列关于拓扑排序的说法中，错误的是（\quad）。}
+\begin{dsromansteps}
+\item 若某有向图存在环路，则该有向图一定不存在拓扑排序
+\item 在拓扑排序算法中为暂存入度为零的顶点，可以使用栈，也可以使用队列
+\item 若有向图的拓扑有序序列唯一，则图中每个顶点的入度和出度最多为 1
+\item 若有向图的拓扑有序序列唯一，则图中入度为 0 和出度为 0 的顶点都仅有 1 个
+\end{dsromansteps}
+\DSGraphChoices[four]{I、III、IV}{III、IV}{II、IV}{III}
+\DSLongQuestion{下列关于拓扑排序的说法中，正确的是（\quad）。}
+\begin{dsromansteps}
+\item 顶点数大于 1 的强连通图不能进行拓扑排序
+\item 在一个有向图的拓扑序列中，若顶点 $a$ 在顶点 $b$ 之前，则图中必有一条弧 $\langle a,b\rangle$
+\item 若有向无环图的拓扑序列唯一，则可以唯一确定该图
+\end{dsromansteps}
+\DSGraphChoices[four]{I 和 II}{I、II 和 III}{仅 I}{I 和 III}
+\DSLongQuestion{若一个有向图的顶点不能排成一个拓扑序列，则判定该有向图（\quad）。}
+\DSGraphChoices{含有多个出度为 0 的顶点}{是个强连通图}{含有多个入度为 0 的顶点}{含有顶点数大于 1 的强连通分量}
+\begin{dssidetext}[263bp]
+\DSLongQuestion{\bookxref{fig:topological-order-count-question}{右图}所示有向图的所有拓扑序列共有（\quad）个。}
+\setcounter{wdoption}{0}
+\wdrow{\wdoptionbox{137bp}{4}\wdoptionbox{72bp}{6}}
+\wdrow{\wdoptionbox{137bp}{5}\wdoptionbox{72bp}{7}}
+\end{dssidetext}%
+\DSSideUnnumbered{153bp}{fig:topological-order-count-question}{\input{figures/topological-order-count-question}}
+\begin{dsflowquestion}
+已知有向图 $G=(V,E)$，其中 $V=\{v_1,v_2,v_3,v_4,v_5,v_6,%

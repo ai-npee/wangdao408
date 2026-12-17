@@ -1,0 +1,46 @@
+% Printed body page 93.
+\organswer{B}{ex:primary-memory-q13}
+\begin{booktext}
+EPROM 可多次改写，但改写较为烦琐，写入时间过长，且改写的次数有限，速度较慢，因此不能作为需要频繁读/写的 RAM 使用。
+\end{booktext}
+\organswer{C}{ex:primary-memory-q14}
+\begin{booktext}
+动态半导体存储器利用电容存储电荷的特性记录信息，电容会放电，因此必须在电荷流失前对电容充电，即刷新。方法是每隔一定的时间，根据原存内容重新写入一遍，因此说法 I 错误。这里的读并不是把信息读入 CPU，也不是从 CPU 向主存存入信息，它只是把信息读出，通过一个刷新放大器后又重新存回存储单元，而刷新放大器是集成在 RAM 上的。因此，这里只进行了一次访存，也就是占用一个存取周期，说法 II、IV 正确，说法 III 错误。
+\end{booktext}
+\organswer{C}{ex:primary-memory-q15}
+\begin{booktext}
+Flash 存储器的读速接近 RAM，但写/擦除速度慢，类似 ROM，读写性能显著不对称。存储器层次结构以局部性原理为设计基础，通过缓冲机制有效缓解各级存储器间的速率差异。Cache 虽位于 CPU 与主存之间且访问速度快，但其容量远小于主存，并非“大于主存”，选项 C 错误。辅存（如机械硬盘）因速度慢，不参与 CPU 实时访存，仅用于主存扩展或持久性存储。
+\end{booktext}
+\organswer{C}{ex:primary-memory-q16}
+\begin{booktext}
+Flash 存储器是非易失性存储器，断电后数据不会丢失。其读操作速度较快（接近 RAM），但写入和擦除必须以块为单位进行，且需要先擦除再写入，因此写速显著慢于读速，选项 C 正确。此外，Flash 存储器广泛应用于电脑、手机、智能手表等设备的内部存储，而非限于 U 盘等辅助存储器。
+\end{booktext}
+\organswer{D}{ex:primary-memory-q17}
+\begin{booktext}
+刷新也是一个读取的过程，根据读出内容对相应单元进行重写，因此会和 CPU 的访存冲突，会有访存“死时间”。刷新是指每隔一定的时间必须向栅极电容补充一次电荷，并以行为单位。
+\end{booktext}
+\organswer{C}{ex:primary-memory-q18}
+\begin{booktext}
+SDRAM（同步 DRAM）与 SRAM 不同，其与 CPU 采用同步方式交换数据。SDRAM 也是 DRAM 的一种，需要定期刷新。行缓冲器用来缓存指定行中整行的数据，通常用 SRAM 实现。
+\end{booktext}
+\organswer{B}{ex:primary-memory-q19}
+\begin{booktext}
+DRAM 芯片采用地址线复用技术，行地址和列地址分时复用，每增加 1 根地址线，则行地址和列地址各增加 1 位，所以行数和列数各增加 1 倍，因此容量至少提高到原来的 4 倍。
+\end{booktext}
+\organswer{B}{ex:primary-memory-q20}
+\begin{booktext}
+DRAM 芯片的容量 $=$ 位平面数$\times$行数$\times$列数，即由位平面数、存储阵列的行数和列数决定。因此，一个 DRAM 芯片的容量为 $4096\times4096\times4\mathrm{b}=8\mathrm{MB}$，内存条的总容量为 $8\mathrm{MB}\times16=128\mathrm{MB}$。
+\end{booktext}
+\organswer{C}{ex:primary-memory-q21}
+\begin{booktext}
+$4\mathrm{M}\times4$ 位 DRAM 芯片需 22 位地址，采用地址复用技术，行、列地址分时共用引脚，地址引脚数为 $22/2=11$。行地址位数为 11 位，刷新计数器位数与行地址位数相同。行缓冲器需暂存整行数据，每行包含 $2048\times4$ 位 $=8\mathrm{Kb}$ 数据，选项 C 错误。芯片字长为 4 位，对应 4 个数据引脚。
+\end{booktext}
+\organswer{D}{ex:primary-memory-q22}
+\begin{booktext}
+低位交叉编址多模块存储器，采用轮流启动的方式时，类似于流水线的工作方式，为保证某个模块再次启动时，其上次的存取操作已完成（流水线不间断），要求两次启动间隔的时间必须大于或等于一个存取周期，即“模块数$\times$总线周期$\ge$存取周期”，得出存储体数应大于或等于 11。
+\end{booktext}
+\organswer{B}{ex:primary-memory-q23}
+\begin{booktext}
+低位交叉存储器采用流水线技术，可以在一个存取周期内连续访问 4 个模块，32 位$\times4=128$ 位。本题答案为 B。
+\end{booktext}
+

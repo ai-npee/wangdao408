@@ -1,0 +1,40 @@
+% Source page: pages-351; first three lines are owned by p350's reusable balance-partition listing.
+\DSAnswerStep{本算法的平均时间复杂度是 $O(n)$，空间复杂度是 $O(1)$。}
+\end{dsanswersteps}
+\booksection{选择排序}\label{sec:selection-sort}
+\begin{booktext}
+选择排序的基本思想是：每一趟（如第 $i$ 趟）在后面 $n-i+1$（$i=1,2,\cdots,n-1$）个待排序元素中选取关键字最小的元素，作为有序子序列的第 $i$ 个元素。直到第 $n-1$ 趟排序完成，待排序元素只剩下 1 个，无须再选。选择排序中的\textbf{堆排序}是历年统考考查的重点。
+\end{booktext}
+\booksubsection{简单选择排序}\label{subsec:simple-selection-sort}
+\begin{booktext}
+根据上述选择排序的思想，可直观得出简单选择排序的算法思想：假设排序表为 \texttt{L[1…n]}，第 $i$ 趟排序从 \texttt{L[i…n]} 中选出关键字最小的元素，并将其与 \texttt{L(i)} 交换。\textbf{每一趟排序均可确定一个元素的最终位置}，经过 $n-1$ 趟排序后，整个表即有序。
+
+简单选择排序的过程较为直观，具体示例可参考配套视频。其代码实现\bookxref{code:simple-selection-sort}{如下}：
+\end{booktext}
+\Needspace{36bp}\leavevmode\booktarget{code:simple-selection-sort}\par
+\bookcodefile{listings/simple-selection-sort.c}
+\begin{booktext}
+简单选择排序算法的性能分析如下。
+
+\textbf{空间效率：}仅使用常数个辅助单元，空间复杂度为 $O(1)$。
+\end{booktext}
+\booktrack{简单选择排序的性能分析（2025）}
+\begin{booktext}
+\textbf{时间效率：}排序过程中，总移动次数很少，最多不超过 $3(n-1)$次，最好情况下为 0 次，即序列初始有序；但总比较次数与序列初态无关，始终为 $n(n-1)/2$ 次，因此时间复杂度恒为 $O(n^2)$。
+
+\textbf{稳定性：}在交换过程中，若被选中的最小元素与当前位置元素之间存在相同关键字的记录，则会改变其相对顺序。例如，表 $L=\{2,\mathbf{2},1\}$，经过一趟排序后 $L=\{1,\mathbf{2},2\}$，也是最终排序结果，显然，$2$ 与 $\mathbf{2}$ 的相对次序已发生改变。因此，简单选择排序是不稳定的排序算法。
+
+\textbf{适用性：}简单选择排序适用于顺序存储和链式存储的线性表，尤其适合关键字较少的情况。
+\end{booktext}
+\booksubsection{堆排序}\label{subsec:heap-sort}
+\begin{booktext}
+\textbf{堆的定义}如下，$n$ 个关键字序列 \texttt{L[1…n]} 称为堆，当且仅当该序列满足以下条件之一：
+
+\leavevmode\booktarget{eq:max-heap-condition}\bookcircled{1} \texttt{L(i)} $\geqslant$ \texttt{L(2i)} 且 \texttt{L(i)} $\geqslant$ \texttt{L(2i+1)} 或
+
+\leavevmode\booktarget{eq:min-heap-condition}\bookcircled{2} \texttt{L(i)} $\leqslant$ \texttt{L(2i)} 且 \texttt{L(i)} $\leqslant$ \texttt{L(2i+1)} （$1\leqslant i\leqslant\lfloor n/2\rfloor$）
+\end{booktext}
+\booktrack{堆的性质与特点（2020）}
+\begin{booktext}
+可将堆视为一棵完全二叉树。满足条件\bookxref{eq:max-heap-condition}{\bookcircled{1}}的堆称为大根堆（大顶堆），其\textbf{最大元素位于根结点}，且任意非根结点的值均不大于其双亲结点。满足条件\bookxref{eq:min-heap-condition}{\bookcircled{2}}的堆称为小根堆（小顶堆），其最小元素位于根结点，性质与大根堆恰好相反。\bookfigref{fig:max-heap-tree-and-array} 所示为一个大根堆。
+\end{booktext}

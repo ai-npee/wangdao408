@@ -1,0 +1,33 @@
+% Source page: pages-112
+\NetProofPage
+\bookquestion{\bookbold{【解答】}}
+\begin{booktext}
+对于 1km 长的电缆，单程传播时间为 \(1/200000=\)5\(\mu\)s，来回路程传播时间为 \(\mathrm{10\mu s}=10^{-5}\mathrm{s}\)。
+
+为了使该网络能按照 CSMA/CD 协议工作，最小的发送时间不能小于 10\(\mu\)s。当以 10Mb/s 速率工作时，\(10^{-5}\mathrm{s}\) 内可发送的比特数为\((10\times10^6\mathrm{b/s})\times10^{-5}\mathrm{s}=\)100bit，因此最小帧长为 100bit。
+\end{booktext}
+\bookquestion{\bookbold{【解答】}}
+\begin{booktext}
+对于 1km 的电缆，单程传播时延是 \(1/200000=5\times10^{-6}\mathrm{s}\)，即 5\(\mu\)s，往返传播时延是 10\(\mu\)s。要能按照 CSMA/CD 协议工作，最小帧的发送时间不能小于 10\(\mu\)s。当以 1Gb/s 速率工作时，10\(\mu\)s 内可以发送的比特数为 \((10\times10^{-6})/(1\times10^{-9})=10000\)，因此最小帧长为 10000bit。
+\end{booktext}
+\NetNote{假设现在传了一个帧，还未到往返时延就发送完毕，而且在中途出现冲突，这样就检测不出错误；若中途发生冲突，且这个帧还未发送完，则可检测出错误。因此，要保证 CSMA/CD 协议正常工作，就必须使发送时间大于或等于来回往返时延（争用期）。}
+\bookquestion{\bookbold{【解答】}}
+\begin{booktext}
+设总线电缆的长度为 \(L\)，则
+\[
+ \frac{125\times8}{100\times10^6}=2\times\frac{L}{2\times10^8},
+ \quad L=\frac{125\times8\times10^8}{100\times10^6}\mathrm m=\mathrm{1000m}
+\]
+\end{booktext}
+\bookquestion{\bookbold{【解答】}}
+\begin{booksteps}
+\item 题目问的是当两台主机均检测到冲突时的最短时间和最长时间。首先要理解一个概念，即什么叫“主机检测到冲突”。假设主机甲和主机乙通信，双方发送的数据帧在中途相遇，此时发生了冲突，但甲方要检测到此次冲突，就必须收到乙方发送来的数据帧；同理，乙方要检测到此次冲突，就必须收到甲方发送来的数据帧。若仅考虑一方，则最短时间显然趋于 0（一方在发送数据时，对方的数据即将到达），最长时间显然是往返时延（争用期）。若同时考虑两台主机，则不难发现，从开始发送数据的时刻起，假设甲方检测到冲突发生的时间为 \(T_1\)，乙方检测到冲突发生的时间为 \(T_2\)，则 \(T_1+T_2=\)往返时延。显然，当甲方和乙方同时向对方发送数据时，信号在信道中间发生冲突后，冲突信号继续向两个方向传播。这种情况下两台主机均检测到冲突的时间最短：
+\[
+ T_{\mathrm{(A)}}=\mathrm{1km/200000km/s}\times2=\mathrm{0.01ms}=\text{单程传播时延 }t_0
+\]
+设甲方（或乙方）先发送数据，当数据即将到达乙方（或甲方）时，乙方（或甲方）才开始发送数据。此时，乙方（或甲方）将立即检测到冲突，而甲方（或乙方）要检测到冲突，还需等待冲突信号从乙方（或甲方）传播到甲方（或乙方）。两台主机均检测到冲突的时间最长：
+\[
+ T_{\mathrm{(B)}}=\mathrm{2km/200000km/s}\times2=\mathrm{0.02ms}=\text{双程传播时延 }2t_0
+\]
+\NetUnnumbered{figures/ch3_lan_solution05_collision_time}{fig:ch3-lan-solution05-collision-time}
+\item 甲方发送一个数据帧的时间即发送时延 \(t_1=1518\times\mathrm{8bit}\div\mathrm{10Mb/s}=\)1.2144ms；乙方每成功收到一个数据帧，就向甲方发送一个确认帧，确认帧的发送时延 \(t_2=64\times\mathrm{8bit}\div\mathrm{10Mb/s}=\)\vadjust{\penalty-10000}\hfil\break%

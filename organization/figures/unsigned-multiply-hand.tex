@@ -1,0 +1,18 @@
+% Unnumbered hand calculation for 1101 times 1011.
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.35bp,
+  every node/.style={font=\wdsize{8}{9},inner sep=0pt,outer sep=0pt}]
+\node at (55,0){$1\;1\;0\;1$};
+\node at (55,14){$1\;0\;1\;1$};\node at(28,14){$\times$};
+\draw(2,23)--(77,23);
+\node[anchor=west] at (125,0){被乘数 $X=x_4x_3x_2x_1=1\;1\;0\;1\quad(13)$};
+\node[anchor=west] at (125,14){乘数 $Y=y_4y_3y_2y_1=1\;0\;1\;1\quad(11)$};
+\foreach \y/\x/\v/\k/\t in {32/55/{1\;1\;0\;1}/0/{X\times1},47/47/{1\;1\;0\;1}/1/{X\times1\text{左移1位}},62/39/{0\;0\;0\;0}/2/{X\times0\text{左移2位}},77/31/{1\;1\;0\;1}/3/{X\times1\text{左移3位}}}{
+ \node at(\x,\y){$\v$};
+ \draw[dashed] (\x+16,\y)--(113,\y);
+ \node[anchor=west] at (116,\y){$X\times y_{\number\numexpr\k+1\relax}\times 2^{\k}$};
+ \node[anchor=west] at (187,\y){$\t$};
+}
+\draw(2,86)--(86,86);
+\node at (37,97){$1\;0\;0\;0\;1\;1\;1\;1$};
+\node[anchor=west] at (116,97){(143)};
+\end{tikzpicture}%

@@ -1,0 +1,9 @@
+\ProvidesPackage{net_questions}[2026/12/17 Network proof question labels and figures]
+\newcounter{netpick}
+\newcommand\NetPickMark{\stepcounter{netpick}\llap{\NetCircled{\arabic{netpick}}\hspace{16bp}}}
+\newcommand\NetPickThree[3]{\bookthreechoices{\NetPickMark#1}{#2}{#3}}
+\newcommand\NetPickFour[5][mode=two]{\bookchoices[#1]{\NetPickMark#2}{#3}{#4}{#5}}
+\newcommand\NetUnnumbered[2]{\par\begingroup\centering\booktarget{#2}\input{#1}\par\endgroup}
+\newcommand\NetOpenQuestion{\par\refstepcounter{wdquestion}\noindent\hangindent=41bp\hangafter=1\hspace*{20.6bp}\makebox[20.4bp][l]{\bfseries\ifnum\value{wdquestion}<10 0\fi\arabic{wdquestion}.}\ignorespaces}
+\renewcommand\bookquestion[1]{\NetOpenQuestion #1\par\nobreak}
+\endinput

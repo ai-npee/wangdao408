@@ -1,0 +1,19 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,
+ treen/.style={circle,draw,minimum size=14bp,inner sep=0pt,line width=.75bp}]
+\newcommand\dsSpecialShape[1]{%
+ \foreach \dsN/\dsX/\dsY in {1/66.5/7,2/28.5/27,3/104.5/27,4/9.5/49,5/47.5/49,6/85.5/49,7/123.5/49,8/0/71,9/19/71,10/38/71,11/57/71,12/76/71,13/95/71,14/114/71,15/133/71}{%
+  \ifnum\dsN<#1
+   \node[treen](ds\dsN)at(\dsX,\dsY){\dsN};
+   \ifnum\dsN>1
+    \pgfmathtruncatemacro\dsPN{floor(\dsN/2)}
+    \draw(ds\dsPN)--(ds\dsN);
+   \fi
+  \fi
+ }}
+\dsSpecialShape{16}
+\node at(66.5,88){\booksubfig{满二叉树}};
+\begin{scope}[shift={(162,0)}]
+\dsSpecialShape{13}
+\node at(66.5,88){\booksubfig{完全二叉树}};
+\end{scope}
+\end{tikzpicture}%

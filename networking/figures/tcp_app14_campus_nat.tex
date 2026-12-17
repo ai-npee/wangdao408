@@ -1,0 +1,42 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.62bp,font=\wdsize{7.15}{8.6}]
+\input{figures/ch4_exercise_devices}
+\newcommand\qcampusnet[5]{
+ \node[cloud,cloud puffs=10,cloud puff arc=117,aspect=#5,minimum width=#3,minimum height=20.8bp,align=center,fill=black]at(#1+.95,#2-2.35){#4};
+ \node[cloud,cloud puffs=10,cloud puff arc=117,aspect=#5,minimum width=#3,minimum height=20.8bp,align=center,draw=black!70,fill=black!15]at(#1,#2){#4};}
+\draw(-71,141)--(-55,141) (-33.6,141)--(28.4,141)--(28.4,96) (-44.2,133)--(-44.2,100)
+ (-103,91)--(-55,91) (-33,91)--(18,91) (40,91)--(69,91)
+ (-117,78)--(-117,60) (-44.2,84)--(-44.2,59)
+ (-34,48)--(21,48) (-51,41)--(-72,23) (-37,41)--(-16,23) (33,46)--(74,46) (29,40)--(71,16);
+\qcampusnet{-111}{139}{83bp}{Internet\\130.18.10.1\\Web服务器S}{1.85}
+\qcampusnet{-117}{91}{60bp}{201.1.2.0/24}{2.15}
+\qcampusnet{78}{91}{52bp}{201.1.2.0/25}{2.15}
+\pic[scale=.91]at(-44.2,144){reviewrouter={R1/0}};
+\pic[scale=.91]at(-44.2,92){reviewrouter={R2/0}};
+\pic[scale=.91]at(29,92.7){reviewrouter={R3/0}};
+\pic[scale=.91]at(-44.2,50.8){reviewswitch=0};
+\pic[scale=.91]at(24,50.8){reviewswitch=1};
+\pic[scale=.89]at(-72,16){reviewpc};
+\pic[scale=.89]at(-14,16){reviewpc};
+\pic[scale=.89]at(69,14){reviewpc};
+\pic[scale=.89]at(69,44){reviewpc};
+\filldraw[fill=white,line width=.55bp](-123,40)rectangle(-116,58);
+\draw[fill=black!10](-123,58)--(-119,61)--(-111,61)--(-116,58)--cycle;
+\draw[fill=black!5](-116,40)--(-111,44)--(-111,61)--(-116,58)--cycle;
+\draw[line width=.52bp](-122,54.5)--(-117,54.5) (-122,56.2)--(-117,56.2);
+\node[align=center,inner sep=0bp,anchor=north]at(-117,35){DNS服务器\\201.1.1.1};
+\node[inner sep=0bp,anchor=west]at(-41.3,126.3){201.1.3.9};
+\node[inner sep=0bp,anchor=west]at(-41.1,107){L0};
+\node[inner sep=0bp,anchor=east]at(-47,106.4){NAT};
+\node[inner sep=0bp,anchor=east]at(-56.6,95.4){E0};
+\node[inner sep=0bp,anchor=west]at(-32,95.4){L1};
+\node[inner sep=0bp,anchor=east]at(-46,75){E1};
+\node[inner sep=0bp,anchor=west]at(-40.5,75){192.168.3.254};
+\node[inner sep=0bp,anchor=west]at(-9.5,96.4){201.1.3.1};
+\node[inner sep=0bp,anchor=south]at(-57,58){Switch};
+\node[inner sep=0bp,anchor=south]at(12,56.5){Hub};
+\node[inner sep=0bp,anchor=west]at(-64,20){H1};\node[inner sep=0bp,anchor=west]at(-5.6,20){H2};
+\node[inner sep=0bp,anchor=south]at(69,26){H3};\node[inner sep=0bp,anchor=south]at(69,56.8){H4};
+\node[inner sep=0bp,anchor=north]at(-72,5.5){192.168.3.2};\node[inner sep=0bp,anchor=north]at(-14,5.5){192.168.3.3};
+\node[inner sep=0bp,anchor=west]at(81,14.1){192.168.3.251};\node[inner sep=0bp,anchor=west]at(81,45){192.168.3.252};
+\node[align=left,draw=black!60,inner xsep=3.1bp,inner ysep=2.9bp,anchor=north west] at(31.7,165){图中：\\R1～R3为路由器；\\Switch为100Base-T交换机；\\Hub为100Base-T集线器；\\主机H1～H3的默认域名服务\\器均配置为201.1.1.1。};
+\end{tikzpicture}

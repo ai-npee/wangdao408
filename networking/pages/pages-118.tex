@@ -1,0 +1,37 @@
+% Source page: pages-118
+它根据帧首部的目的地址及自身的帧转发表，决定是转发还是丢弃所收到的帧，从而有效过滤通信量。网桥是早期的数据链路层设备，现已被以太网交换机取代，最新大纲中已将其删除。
+\end{booktext}
+\booksubsection{以太网交换机}\label{subsec:ethernet-switches}
+\bookpoint{交换机的原理和特点}
+\begin{booktext}
+以太网交换机也称二层交换机，其中“二层”指其工作在数据链路层。从实质上讲，它是一个\bookbold{多端口的网桥}，能够将网络划分为多个\bookbold{较小的冲突域}，从而为每个用户提供更高的带宽。
+
+在\bookbold{使用集线器}构建的传统共享式以太网中，所有用户共享同一传输介质。例如，在 10Mb/s 网络中，若有 $N$ 个用户，则每个用户的平均可用带宽仅为总带宽的 $1/N$，且在通信过程中极易发生冲突。而\bookbold{使用以太网交换机}构建的交换式以太网则完全不同：每个端口提供独立的信道，主机通信时独占端口带宽（如 10Mb/s），无须与其他用户竞争介质。因此，一台有 $N$ 个端口的交换机的\bookbold{总吞吐容量可达 \ensuremath{\boldsymbol{N\times}}10Mb/s}，这正是交换机的最大优势所在。
+\end{booktext}
+\booktrack{以太网交换机的特点（2015）}
+\begin{booktext}
+以太网交换机的特点：
+\end{booktext}
+\begin{booksteps}
+\item 当交换机端口直接连接主机或其他交换机时，\bookbold{通常工作在全双工方式}。
+\item 交换机具有\bookbold{并行性}，可同时连通多对端口，使每对通信主机都能无冲突地传输数据，因此无须使用 \bookbold{CSMA/CD 协议}。
+\item 当交换机端口\bookbold{连接集线器}时，由于集线器连接的所有设备均处于同一冲突域中，\bookbold{必须使用 CSMA/CD 协议}，且只能工作在半双工方式。
+\item 交换机是一种\bookbold{即插即用设备}，其内部的帧转发表是通过\bookbold{自学习算法}，基于网络中各主机间的实际通信自动建立和更新。
+\item 交换机采用专用交换结构芯片，因此交换速率较高。
+\end{booksteps}
+\booktrack{直通交换的转发时延分析（2013）}
+\begin{booktext}
+以太网交换机主要采用两种交换模式：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{直通交换方式}。\bookbold{接收到帧的目的 MAC 地址后，立即决定转发端口}，无须等待整个帧接收完毕。该方式的转发时延非常小，缺点是\bookbold{不进行差错检测}，因此可能将一些无效帧转发给其他站。因此，直通交换不适用于需要速率匹配、协议转换或差错检测的场景。
+\item \bookkai{存储转发交换方式}。先完整接收并缓存整个帧，然后检查帧是否正确（可能还需要进行速率匹配或协议转换），若帧正确，则根据目的 MAC 地址转发；若帧出错，则直接丢弃。其优点是可靠性高，且支持不同速率端口之间的通信；缺点是转发时延较大。
+\end{booksteps}
+\begin{booktext}
+交换机通常配备多种速率的端口，如 10Mb/s、100Mb/s 端口，以及\bookbold{多速率自适应端口}。
+\end{booktext}
+\bookpoint{交换机的自学习功能}
+\booktrack{以太网交换机基于 MAC 地址的转发机制（2009）}
+\begin{booktext}
+以太网交换机的转发和过滤决策基于\bookbold{帧的 MAC 地址}。其中，过滤是指决定是否丢弃一个帧，而转发则是指决定将帧从哪个端口送出。这两项功能依赖于交换机的交换表。每个表项至少包含\bookbold{两个字段}：主机的 MAC 地址；该主机所连接的交换机端口号。例如，在\bookfigref{fig:ethernet-switch-self-learning}中，一台 4 端口的交换机分别连接四台计算机，其 MAC 地址分别为 A、B、C 和 D。交换表初始为空。
+\end{booktext}

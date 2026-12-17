@@ -1,0 +1,26 @@
+\begin{tikzpicture}[ds list diagram]
+\fill[black!18]({3*16.2},0)rectangle({4*16.2},-26.6);
+\foreach \dsOptLabel[count=\dsOptR from 0] in {主串,模式串,\texttt{j},\texttt{next[j]},\texttt{nextval[j]}}{
+ \draw(-78,{-13.3*\dsOptR})rectangle(0,{-13.3*(\dsOptR+1)});
+ \node at(-39,{-13.3*(\dsOptR+.5)}){\dsOptLabel};
+}
+\foreach \dsOptEntry[count=\dsOptC from 0] in {a,a,a,b,a,a,a,a,b}{
+ \draw({16.2*\dsOptC},0)rectangle({16.2*(\dsOptC+1)},-13.3);
+ \node at({16.2*(\dsOptC+.5)},-6.65){\texttt{\dsOptEntry}};
+}
+\foreach \dsOptLetter/\dsOptNext/\dsOptNextval[count=\dsOptC from 0] in {a/0/0,a/1/0,a/2/0,a/3/0,b/4/4}{
+ \foreach \dsOptR in {1,...,4}{
+  \draw({16.2*\dsOptC},{-13.3*\dsOptR})rectangle({16.2*(\dsOptC+1)},{-13.3*(\dsOptR+1)});
+ }
+ \pgfmathtruncatemacro\dsOptNum{1+\dsOptC}
+ \node at({16.2*(\dsOptC+.5)},-19.95){\texttt{\dsOptLetter}};
+ \node at({16.2*(\dsOptC+.5)},-33.25){\texttt{\dsOptNum}};
+ \node at({16.2*(\dsOptC+.5)},-46.55){\texttt{\dsOptNext}};
+ \node at({16.2*(\dsOptC+.5)},-59.85){\texttt{\dsOptNextval}};
+}
+\foreach \dsOptC in {5,...,8}{
+ \foreach \dsOptR in {1,...,4}{
+  \draw[dashed]({16.2*\dsOptC},{-13.3*\dsOptR})rectangle({16.2*(\dsOptC+1)},{-13.3*(\dsOptR+1)});
+ }
+}
+\end{tikzpicture}%

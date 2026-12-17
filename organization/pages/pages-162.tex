@@ -1,0 +1,16 @@
+\bookquestion{某计算机的主存容量为 $4\text{M}\times16$ 位，且存储字长等于指令字长，若该机能完成 97 种操作，操作码位数固定，且有直接、间接、基址、变址、相对、立即六种寻址方式，则相对寻址的偏移量范围为（\quad）。}\label{ex:addressing-q15}
+\bookchoices[mode=four]{$(-32,+31)$}{$(-64,+63)$}{$(-128,+127)$}{$(-256,+255)$}
+\bookquestion{假设寄存器 R 中的数值为 200，主存地址为 200 和 300 的地址单元中存放的内容分别是 300 和 400，则（\quad）方式下访问到的操作数为 200。}\label{ex:addressing-q16}
+\bookchoices[mode=two]{直接寻址 200}{寄存器间接寻址（R）}{存储器间接寻址（200）}{寄存器寻址 R}
+\bookquestion{假设某条指令的第一个操作数采用寄存器间接寻址方式，指令中给出的寄存器编号为 8，8 号寄存器的内容为 1200H，地址为 1200H 的单元中的内容为 12FCH，地址为 12FCH 的单元中的内容为 38D8H，而地址为 38D8H 的单元中的内容为 88F9H，则该操作数的有效地址为（\quad）。}\label{ex:addressing-q17}
+\bookchoices[mode=four]{1200H}{12FCH}{38D8H}{88F9H}
+\bookquestion{设相对寻址的转移指令占 3B，第 1 字节为操作码，第 2、3 字节为相对位移量（补码表示），数据在存储器中采用以低字节为字地址的存放方式。每当 CPU 从存储器取出一字节时，即自动完成 $(\mathrm{PC})+1\to\mathrm{PC}$。若 PC 的当前值为 240（十进制），要求转移到 290（十进制），则转移指令的第 2、3 字节的机器代码是（\quad）；若 PC 的当前值为 240（十进制），要求转移到 200（十进制），则转移指令的第 2、3 字节的机器代码是（\quad）。}\label{ex:addressing-q18}
+\bookchoices[mode=four]{2FH、FFH}{D5H、00H}{D5H、FFH}{2FH、00H}
+\bookquestion{某计算机按字节编址，采用大端方式，某指令的一个操作数的机器数为 ABCD 00FFH，该操作数采用基址寻址方式，指令中形式地址（用补码表示）为 FF00H，当前基址寄存器的内容为 C000 0000H，则该操作数的 LSB（FFH）存放的地址是（\quad）。}\label{ex:addressing-q19}
+\bookchoices[mode=four]{C000 FF00H}{C000 FF03H}{BFFF FF00H}{BFFF FF03H}
+\bookquestion{下列关于指令的功能及分类的叙述中，正确的是（\quad）。}\label{ex:addressing-q20}
+\bookchoices[mode=vertical]{算术与逻辑运算指令，通常完成算术运算或逻辑运算，都需要两个数据}{移位操作指令，通常用于把指定的两个操作数左移或右移一位}{转移指令、子程序调用与返回指令，用于解决数据调用次序的需求}{特权指令，通常仅用于实现系统软件，这类指令一般不提供给用户}
+\bookquestion{某计算机字长为 16 位，标志寄存器中存在 ZF、SF、OF 和 CF 标志位，采用双字节字长指令字。假定 bgt（大于零转移）指令的第一个字节指明操作码和寻址方式，第二个字节为立即数 Imm8，用补码表示。指令功能是：若转移条件成立，则 $\mathrm{PC}=\mathrm{PC}+2+\mathrm{Imm8}\times2$；否则，$\mathrm{PC}=\mathrm{PC}+2$。则下列叙述中错误的是（\quad）。}\label{ex:addressing-q21}
+\bookchoices[mode=vertical]{该计算机按字节编址}{若 bgt 指令是无符号整数的比较，则转移条件可以是 $\mathrm{ZF}+\mathrm{CF}=0$}{若 bgt 指令是有符号整数的比较，则转移条件可以是 $\mathrm{SF}\oplus\mathrm{OF}=0$}{转移目标地址的范围是相对于 bgt 指令的前 127 条指令到后 128 条指令之间}
+\bookquestion{下列关于指令寻址与数据寻址的描述中，错误的是（\quad）。}\label{ex:addressing-q22}
+\bookchoices[mode=vertical]{中断响应时，中断隐指令的执行不属于指令寻址的范畴}{指令格式中，每个操作数字段均需通过显式编码或隐含约定确定其寻址方式}{在含 Cache 的系统中，指令访存遵循“Cache 优先”原则，未命中时再访问主存}{数据寻址方式不属于指令集体系结构（ISA）规定的内容}

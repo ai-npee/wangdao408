@@ -1,0 +1,38 @@
+\orgromantwo{指令字格式和指令类型}{CPU 的时钟周期}{通用寄存器个数和位数}{加法器的进位方式}
+\bookchoices[mode=four]{仅 I、II}{仅 I、III}{仅 II、IV}{仅 I、III、IV}
+\bookquestion{【2022 统考真题】设计某指令系统时，假设采用 16 位定长指令字格式，操作码使用扩展编码方式，地址码为 6 位，包含零地址、一地址和二地址 3 种格式的指令。若二地址指令有 12 条，一地址指令有 254 条，则零地址指令的条数最多为（\quad）。}\label{ex:isa-format-q15}
+\bookchoices[mode=four]{0}{2}{64}{128}
+\bookquestion{【2025 统考真题】在下列选项中，由指令集体系结构（ISA）规定的是（\quad）。}\label{ex:isa-format-q16}
+\bookchoices[mode=two]{是否采用阵列乘法器}{是否采用定长指令字格式}{是否采用微程序控制器}{是否采用单总线数据通路}
+\bookgroup{综合应用题}
+\bookquestion{一个处理器中共有 32 个寄存器，使用 16 位立即数，其指令系统结构中共有 142 条指令。在某个给定的程序中，20\% 的指令带有一个输入寄存器和一个输出寄存器；30\% 的指令带有两个输入寄存器和一个输出寄存器；25\% 的指令带有一个输入寄存器、一个输出寄存器、一个立即数寄存器；其余 25\% 的指令带有一个立即数输入寄存器和一个输出寄存器。}\label{ex:isa-format-comprehensive-q01}
+\begin{booksteps}
+\item 对于以上 4 种指令类型中的任意一种指令类型来说，共需要多少位？假定指令系统结构要求所有指令长度必须是 8 的整数倍。
+\item 与使用定长指令集编码相比，当采用变长指令集编码时，该程序能够少占用多少存储器空间？
+\end{booksteps}
+\bookquestion{假设指令字长为 16 位，操作数的地址码为 6 位，指令有零地址、一地址、二地址 3 种格式。}\label{ex:isa-format-comprehensive-q02}
+\begin{booksteps}
+\item 设操作码固定，若零地址指令有 $M$ 种，一地址指令有 $N$ 种，则二地址指令最多有几种？
+\item 采用扩展操作码技术，二地址指令最多有几种？
+\item 采用扩展操作码技术，若二地址指令有 $P$ 条，零地址指令有 $Q$ 条，则一地址指令最多有几种？
+\end{booksteps}
+\bookquestion{在一个 36 位长的指令系统中，设计一个扩展操作码，使之能表示下列指令：}\label{ex:isa-format-comprehensive-q03}
+\begin{booksteps}
+\item 7 条具有两个 15 位地址和一个 3 位地址的指令。
+\item 500 条具有一个 15 位地址和一个 3 位地址的指令。
+\item 50 条无地址指令。
+\end{booksteps}
+\booksubsection{答案与解析}
+\bookgroup{单项选择题}
+\organswer{D}{ex:isa-format-q01}
+\begin{booktext}
+指令集体系结构（ISA）完整定义了软件和硬件之间的接口，是机器语言或汇编语言程序员所应熟悉的。指令系统是计算机硬件的语言系统，这显然和机器语言有关。
+\end{booktext}
+\organswer{A}{ex:isa-format-q02}
+\begin{booktext}
+指令集体系结构（ISA）是软件和硬件之间接口的一个完整定义，包含了基本数据类型、指令集、寄存器、寻址模式、存储体系、中断和异常处理及外部 I/O。ISA 规定了执行每条指令时所需要的操作码、操作数、寻址方式等信息，以及指令的功能和效果。控制信号是由控制单元根据 ISA 生成的，它属于微架构层面的实现细节，而不是 ISA 层面的抽象定义。
+\end{booktext}
+\organswer{A}{ex:isa-format-q03}
+\begin{booktext}
+运算型指令寻址的是操作数，而转移型指令寻址的是下次欲执行的指令的地址。
+\end{booktext}

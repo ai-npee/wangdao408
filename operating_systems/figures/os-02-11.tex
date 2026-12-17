@@ -1,0 +1,12 @@
+% Source page: pages-106.
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.73bp,
+   sq/.style={circle,draw,minimum size=16.4bp,inner sep=0bp,font=\fontsize{8.2bp}{9bp}\selectfont}]
+\node[sq] (s1) at (86,0){\(\mathrm S_1\)};
+\node[sq] (s2) at (48,12){\(\mathrm S_2\)};
+\node[sq] (s3) at (116.3,33.7){\(\mathrm S_3\)};
+\node[sq] (s4) at (0,32.6){\(\mathrm S_4\)};
+\node[sq] (s5) at (57.3,34.2){\(\mathrm S_5\)};
+\node[sq] (s6) at (40,60.3){\(\mathrm S_6\)};
+\foreach \a/\b in {s1/s2,s1/s3,s2/s4,s2/s5,s3/s6,s4/s6,s5/s6}{
+ \draw[->,>=stealth,line width=.64bp] (\a)--(\b);}
+\end{tikzpicture}%

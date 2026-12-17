@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.48bp,font=\wdsize{6.9}{8.2},>=stealth]
+\draw[dashed](-111,71) -- (103,71);
+\draw(-109,86)rectangle(-43,117);
+\foreach \y/\a/\lab in {111/3/网络层,101/2/数据链路层,91/1/物理层}{\node[inner sep=0bp,anchor=west]at(-102,\y){\a——\lab};}
+\draw(-37,83)rectangle(26,124);
+\node at(-5.5,119){路由选择处理机};
+\node[draw,inner sep=2bp]at(-5.5,107){路由选择协议};
+\node[draw,inner sep=2bp]at(-5.5,93){路由表};
+\draw[fill=white](-11,79)--(-6,83)--(-.5,79)--(-3.4,79)--(-3.4,63.5)--(-.5,63.5)--(-6,59)--(-11,63.5)--(-8.4,63.5)--(-8.4,79)--cycle;
+\draw(-37,59)rectangle(26,0);
+\draw(-29,54)rectangle(17,19);
+\node at(-6,44){分组处理};
+\node[draw,fill=white,inner sep=2.2bp]at(-6,30.8){转发表};
+\node at(-6,11){交换结构};
+\foreach \y in {50,10}{
+\draw[line width=.9bp,draw=black!63](-102,\y-9)rectangle(-41,\y+9) (29,\y-9)rectangle(90,\y+9);
+\foreach \x/\lab in {-90/1,-71/2,-52/3,42/3,61/2,80/1}{\draw[fill=white](\x-6,\y-4)rectangle(\x+6,\y+4);\node[inner sep=0bp]at(\x,\y){\lab};}
+\foreach \a/\b in {-106/-96,-84/-77,-65/-58,-46/-37,26/36,48/55,67/74,86/93}{\draw[->](\a,\y)--(\b,\y);}
+\node at(-72,\y+15){输入端口};\node at(60,\y+15){输出端口};
+}
+\draw[->,dashed](-21,33)--(-48,46) (-21,27)--(-48,13);
+\node at(-72,34){\(\vdots\)};\node at(60,34){\(\vdots\)};
+\draw[<->](103,72)--(103,141); \draw[<->](103,0)--(103,70);
+\node[fill=white,align=center,inner sep=1bp]at(103,109){路由\\选择};
+\node[fill=white,align=center,inner sep=1bp]at(103,35){分组\\转发};
+\end{tikzpicture}

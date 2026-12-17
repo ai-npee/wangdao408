@@ -1,0 +1,39 @@
+% Source page: pages-301; choice 34 and applied answers 01, 02, 03 steps 1–2.
+\bookanswer{D}
+\begin{booktext}
+在二叉搜索树中，每个结点的左子树中的所有关键字都小于该结点的关键字，右子树中的所有关键字都大于该结点的关键字。$k_2$、$k_3$ 所在结点都在 $k_1$ 所在结点的右子树中，因此 $k_2>k_1$、$k_3>k_1$；$k_3$ 所在结点在 $k_2$ 所在结点的左子树中，因此 $k_3<k_2$；子树 $T$ 是 $k_3$ 所在结点的右子树，因此子树 $T$ 中任意结点的关键字 $x$ 满足 $x>k_3$。综合可得，$k_3<x<k_2$。
+\end{booktext}
+\bookgroup{综合应用题}
+\bookanswer{\bookhei{【解答】}}
+\noindent\begin{minipage}[t]{166bp}\vspace{0pt}\centering
+\booktargettop{fig:bst-asl-with-external-leaves-applied-01}{\input{figures/bst-asl-with-external-leaves-applied-01}}
+\end{minipage}\hfill
+\begin{minipage}[t]{245bp}\vspace{0pt}\setlength{\parindent}{20.6bp}
+先序序列为(50, 38, 30, 45, 40, 48, 70, 60, 75, 80)，二叉树的中序序列是一个有序序列，所以为(30, 38, 40, 45, 48, 50, 60, 70, 75, 80)，由先序序列和中序序列可以构造出对应的二叉树，如\bookxref{fig:bst-asl-with-external-leaves-applied-01}{左图}所示。
+
+查找成功的平均查找长度为
+\[\mathrm{ASL}=(1\times1+2\times2+3\times4+4\times3)/10=2.9\]
+\bookxref{fig:bst-asl-with-external-leaves-applied-01}{图中}的方块结点为虚构的查找失败结点，其查找路径为从根结点到其父结点（圆形结点）的结点序列，所以对应的查找失败平均长度为
+\end{minipage}\par
+\[\mathrm{ASL}=(3\times5+4\times6)/11=39/11\]
+\bookanswer{\bookhei{【解答】}}
+\begin{booktext}
+根据二叉排序树的定义，该序列所对应的二叉排序树如\bookxref{fig:bst-asl-sequence-construction-applied-02}{下图}所示。
+\end{booktext}
+\begin{bookmap}\booktargettop{fig:bst-asl-sequence-construction-applied-02}{\input{figures/bst-asl-sequence-construction-applied-02}}\end{bookmap}
+\begin{booktext}
+平均查找长度为 $\mathrm{ASL}=(1+2\times2+3\times3+4\times2+5\times2)/10=3.2$。
+\end{booktext}
+\bookanswer{\bookhei{【解答】}}
+\begin{bookmap}
+\def\DSAvlMixedStep{1}\input{figures/avl-insert-mixed-steps-one-two-applied-03}
+\end{bookmap}
+\begin{booktext}
+第一步：插入结点 34, 23, 15 后，需要根结点 34 的子树做 LL 调整。
+\end{booktext}
+\begin{bookmap}
+\def\DSAvlMixedStep{2}\input{figures/avl-insert-mixed-steps-one-two-applied-03}
+\end{bookmap}
+\begin{booktext}
+第二步：插入结点 98, 115 后，需要根结点 34 的子树做 RR 调整。
+\end{booktext}

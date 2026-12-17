@@ -1,0 +1,38 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.7}{9.3},line width=.63bp,>={Stealth[length=4.1bp,width=3.4bp]},flow/.style={->},reg/.style={draw,inner sep=0,minimum width=31.7bp,minimum height=15bp,line width=.7bp}]
+\path[use as bounding box] (-1,-1) rectangle (269,204);
+\draw (0,192)--(11.4,202.8)--(11.4,195.4)--(256.8,195.4)--(256.8,202.8)--(267.9,192)--(256.8,181.4)--(256.8,188.9)--(11.4,188.9)--(11.4,181.4)--cycle;
+\node[reg] (ir) at (46.6,163.8){IR};
+\node[reg] (sh) at (126.4,163.8){移位器};
+\node[reg] (mdr) at (214,163.8){MDR};
+\node[reg,minimum height=28.9bp] (mem) at (214,121.3){M};
+\node[reg] (mar) at (214,78.7){MAR};
+\node[reg] (la) at (92,106.2){LA};
+\node[reg] (lb) at (160.1,106.2){LB};
+\draw[flow] (46,188.9)--(46,171.3);
+\draw[flow] (127,171.3)--(127,188.9);
+\draw[<->] (214,171.3)--(214,188.9);
+\draw[<->] (mdr.south)--(mem.north);
+\draw[flow] (mar.north)--(mem.south);
+\draw[flow] (237,188.9)--(237,63.7)--(214,63.7)--(mar.south);
+\draw[line width=.72bp] (84.1,127.9)--(108.9,149)--(145.7,149)--(169.6,127.9)--(138.5,127.9)--(127,138.9)--(115.1,127.9)--cycle;
+\node at (127,144.1){ALU};
+\node at (107.5,135.3){A};
+\node at (143,135.3){B};
+\draw[flow] (127,149)--(sh.south);
+\draw[flow] (la.north)--(92.8,127.9);
+\draw[flow] (lb.north)--(159.9,127.9);
+\draw[<-] (156.2,140.4)--(162,140.4);
+\draw[->] (164.9,140.4)--(171.2,140.4);
+\node at (163.2,140.4){1};\node[anchor=west,inner sep=.5bp] at (171.9,140.4){C0};
+\draw[flow] (68.9,188.9)--(68.9,84.9)--(84,84.9)--(84,98.7);
+\draw[flow] (185.2,188.9)--(185.2,83.1)--(169,83.1)--(169,98.7);
+\draw (107.3,7) rectangle (146,78.9);
+\foreach \y/\v in {7/PC,21.4/R3,35.8/R2,50.2/R1,64.6/R0}{
+ \draw (107.3,\y)--(146,\y);
+ \node at (126.65,\y+7.15){\v};}
+\draw[flow] (126.65,78.9)--(126.65,92.3);
+\draw[flow] (126.65,92.3)--(92,92.3)--(92,98.7);
+\draw[flow] (126.65,92.3)--(160.1,92.3)--(160.1,98.7);
+\draw[flow] (191.4,2.1)--(191.4,188.9);
+\draw[flow] (191.4,2.1)--(126.65,2.1)--(126.65,7);
+\end{tikzpicture}

@@ -1,0 +1,37 @@
+% Source page: pages-049
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.48bp,every node/.style={inner sep=.4bp,font=\fontsize{7.6bp}{9bp}\selectfont}]
+\def\osmodelbox{%
+ \draw (0,14) rectangle (75,98);
+ \draw (0,56)--(75,56);
+ \draw (78,15) .. controls (81,15) and (81,22) .. (81,35) .. controls (81,37) and (83,37) .. (83,37) .. controls (81,37) and (81,42) .. (81,45) .. controls (81,52) and (80,56) .. (78,56);
+ \draw (78,56) .. controls (81,56) and (81,63) .. (81,76) .. controls (81,78) and (83,78) .. (83,78) .. controls (81,78) and (81,83) .. (81,86) .. controls (81,93) and (80,98) .. (78,98);
+ \node[anchor=west] at (86,36){用户空间};
+ \node[anchor=west] at (86,77){内核空间};
+}
+\def\osuser#1{\draw (#1-2.7,24) rectangle (#1+2.7,46);\draw[->,>=stealth] (62,7)--(#1,24);}
+\def\oskt#1{\draw (#1-2.7,66) rectangle (#1+2.7,88);\draw[->,>=stealth] (62,103)--(#1,88);}
+\osmodelbox
+\node[anchor=west] at (63,4){用户线程};
+\foreach \x in {24,34,44}{\osuser{\x}\draw (\x,46)--(\x,51);}
+\draw (24,51)--(44,51) (34,51)--(34,66);
+\draw (31.3,66) rectangle (36.7,88);
+\draw[->,>=stealth] (62,106)--(36.7,78);
+\node[anchor=west] at (63,109){核心线程};
+\node at (46,119){\booksubfig{多对一模型}};
+\begin{scope}[xshift=126bp]
+\osmodelbox
+\node at (65,3){用户线程};
+\foreach \x in {14,24.5,35,45.5}{\osuser{\x}\oskt{\x}\draw (\x,46)--(\x,66);}
+\node[anchor=west] at (63,107){核心线程};
+\node at (46,119){\booksubfig{一对一模型}};
+\end{scope}
+\begin{scope}[xshift=249bp]
+\osmodelbox
+\node at (54,3){用户线程};
+\foreach \x in {14,24.5,35,45.5,56}{\osuser{\x}\draw (\x,46)--(\x,51);}
+\draw (14,51)--(56,51) (35,51)--(35,66) (24.5,66)--(24.5,62)--(45.5,62)--(45.5,66);
+\foreach \x in {24.5,35,45.5}{\oskt{\x}}
+\node[anchor=west] at (63,107){核心线程};
+\node at (46,119){\booksubfig{多对多模型}};
+\end{scope}
+\end{tikzpicture}%

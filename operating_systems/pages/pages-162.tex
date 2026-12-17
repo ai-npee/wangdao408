@@ -1,0 +1,35 @@
+% Source pages: pages-161 to pages-162 (continued options for 29).
+\bookchoices[mode=vertical]{\bookkai{可以抢夺已分配的资源}}{\bookkai{能及时为各进程分配资源}}{\bookkai{任何时刻都能保证每个进程能得到所需的资源}}{\bookkai{任何时刻都能保证至少有一个进程可以得到所需的全部资源}}
+\bookquestion{\bookkai{用银行家算法避免死锁时，检测到（\enspace）时才分配资源。}}\label{ex:os-deadlock-mcq-30}
+\oslongchoice{A}{进程首次申请资源时对资源的最大需求量超过系统现存的资源量}
+\oslongchoice{B}{进程已占有的资源数与本次申请的资源数之和超过对资源的最大需求量}
+\oslongchoice{C}{进程已占有的资源数与本次申请的资源数之和不超过对资源的最大需求量，且现存资源量能满足尚需的最大资源量}
+\oslongchoice{D}{进程已占有的资源数与本次申请的资源数之和不超过对资源的最大需求量，且现存资源量能满足本次申请量，但不能满足尚需的最大资源量}
+\bookquestion{\bookkai{下列各种方法中，可用于解除已发生死锁的是（\enspace）。}}\label{ex:os-deadlock-mcq-31}
+\bookchoices[mode=two]{\bookkai{撤销部分或全部死锁进程}}{\bookkai{剥夺部分或全部死锁进程的资源}}{\bookkai{降低部分或全部死锁进程的优先级}}{\bookkai{A 和 B 都可以}}
+\bookquestion{\bookkai{假定某计算机系统有两类可使用资源：\(\mathrm R_1\)（\(\mathrm R_1\) 共 2 个单位）和 \(\mathrm R_2\)（\(\mathrm R_2\) 共 1 个单位），由进程 \(\mathrm P_1\) 和 \(\mathrm P_2\) 共享。两个进程均按如下顺序使用资源：申请 \(\mathrm R_1\to\)申请 \(\mathrm R_2\to\)申请 \(\mathrm R_1\to\)释放 \(\mathrm R_1\to\)释放 \(\mathrm R_2\to\)释放 \(\mathrm R_1\)，则在系统运行过程中（\enspace）。}}\label{ex:os-deadlock-mcq-32}
+\bookchoices[mode=two]{\bookkai{不可能产生死锁}}{\bookkai{有可能产生死锁，因为 \(\mathrm R_1\) 资源不足}}{\bookkai{有可能产生死锁，因为 \(\mathrm R_2\) 资源不足}}{\bookkai{只有一种进程执行序列可能导致死锁}}
+\bookquestion{\bookkai{在哲学家就餐问题中，若同时存在左撇子和右撇子（将先拿起左侧筷子的人称为左撇子，而将先拿起右侧筷子的人称为右撇子），则不会发生死锁，因为破坏了（\enspace）。}}\label{ex:os-deadlock-mcq-33}
+\bookchoices[mode=four]{\bookkai{互斥条件}}{\bookkai{请求与保持条件}}{\bookkai{不剥夺条件}}{\bookkai{循环等待条件}}
+\bookquestion{\bookkai{【2009 统考真题】某计算机系统中有 8 台打印机，由 \(K\) 个进程竞争使用，每个进程最多需要 3 台打印机。该系统可能发生死锁的 \(K\) 的最小值是（\enspace）。}}\label{ex:os-deadlock-mcq-34}
+\bookchoices[mode=four]{2}{3}{4}{5}
+\bookquestion{\bookkai{【2011 统考真题】某时刻进程的资源使用情况见\bookxref{tab:os-deadlock-safe-sequence-2011}{下表}，此时的安全序列是（\enspace）。}}\label{ex:os-deadlock-mcq-35}
+\bookchoices[mode=two]{\(\mathrm P_1,\mathrm P_2,\mathrm P_3,\mathrm P_4\)}{\(\mathrm P_1,\mathrm P_3,\mathrm P_2,\mathrm P_4\)}{\(\mathrm P_1,\mathrm P_4,\mathrm P_3,\mathrm P_2\)}{\bookkai{不存在}}
+\osbankpracticetable{tab:os-deadlock-safe-sequence-2011}{\bookhei{已分配资源}}{\bookhei{尚需分配}}{\bookhei{可用资源}}{%
+ \(\mathrm R_1\)&\(\mathrm R_2\)&\(\mathrm R_3\)&\(\mathrm R_1\)&\(\mathrm R_2\)&\(\mathrm R_3\)&\(\mathrm R_1\)&\(\mathrm R_2\)&\(\mathrm R_3\)}{%
+ \(\mathrm P_1\)&2&0&0&0&0&1&\multirow{4}{*}{0}&\multirow{4}{*}{2}&\multirow{4}{*}{1}\\\cline{1-7}
+ \(\mathrm P_2\)&1&2&0&1&3&2&&&\\\cline{1-7}
+ \(\mathrm P_3\)&0&1&1&1&3&1&&&\\\cline{1-7}
+ \(\mathrm P_4\)&0&0&1&2&0&0&&&\\}
+\bookquestion{\bookkai{【2012 统考真题】假设 5 个进程 \(\mathrm P_0,\mathrm P_1,\mathrm P_2,\mathrm P_3,\mathrm P_4\) 共享三类资源 \(\mathrm R_1,\mathrm R_2,\mathrm R_3\)，这些资源总数分别为 18, 6, 22。\(T_0\) 时刻的资源分配情况如\bookxref{tab:os-deadlock-safe-sequence-2012}{下表}所示，此时存在的一个安全序列是（\enspace）。}}\label{ex:os-deadlock-mcq-36}
+\bookgrid{%
+ \setlength{\tabcolsep}{6bp}
+ \begin{tabular}{@{}>{\centering\arraybackslash}p{47bp}|c|c|c|c|c|c@{}}\toprule
+ \multirow{2}{*}{\booktarget{tab:os-deadlock-safe-sequence-2012}\bookhei{进\enspace 程\enspace 名}} & \multicolumn{3}{c|}{\bookhei{已分配资源}}&\multicolumn{3}{c@{}}{\bookhei{资源最大需求}}\\\cline{2-7}
+ &\(\mathrm R_1\)&\(\mathrm R_2\)&\(\mathrm R_3\)&\(\mathrm R_1\)&\(\mathrm R_2\)&\(\mathrm R_3\)\\\hline
+ \(\mathrm P_0\)&3&2&3&5&5&10\\\hline
+ \(\mathrm P_1\)&4&0&3&5&3&6\\\hline
+ \(\mathrm P_2\)&4&0&5&4&0&11\\\hline
+ \(\mathrm P_3\)&2&0&4&4&2&5\\\hline
+ \(\mathrm P_4\)&3&1&4&4&2&4\\\bottomrule
+ \end{tabular}}

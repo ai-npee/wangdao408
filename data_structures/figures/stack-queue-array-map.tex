@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.36bp,
+  ds branch/.style={decorate,decoration={brace,amplitude=3.6bp,mirror}},
+  every node/.style={font=\fontsize{7.5bp}{9bp}\selectfont,inner sep=0pt,anchor=west}]
+\node at(0,72){线性表};
+\draw(25,72)--(68,40) (25,72)--(72,100);
+\node at(25,40){操作受限};
+\node at(29,92){推广};
+\draw[ds branch](81,19)--(81,67);
+\node at(84,19){栈};
+\node at(84,67){队列};
+\draw[ds branch](100,3)--(100,35);
+\node at(103,3){顺序栈}; \node at(103,18){链栈}; \node at(103,32){共享栈};
+\draw[ds branch](110,51)--(110,88);
+\node at(113,53){循环队列}; \node at(113,67){链式队列}; \node at(113,83){双端队列};
+\node at(84,104){数组};
+\draw[ds branch](110,94)--(110,115);
+\node at(113,96){一维数组}; \node at(113,115){多维数组：压缩存储、稀疏矩阵};
+\end{tikzpicture}%

@@ -1,0 +1,27 @@
+% Source printed p341; section partitioning paragraph finished on p342.
+\begin{booktext}
+如\bookfigref{fig:os-disk-spindle-assembly}所示，多个盘片垂直堆叠形成盘组，每个盘面对应一个磁头，所有磁头安装在同一磁头臂上，同步径向移动。所有盘片上半径相同的磁道构成一个\bookkai{柱面}。磁盘地址用“柱面号\(\boldsymbol{\cdot}\)盘面号\(\boldsymbol{\cdot}\)扇区号”表示，总存储容量由柱面数、盘面数和每磁道扇区数共同决定。
+\end{booktext}
+\par\noindent\begin{minipage}[t]{189bp}
+\vspace{0bp}\bookfigure{figures/os-05-19}{磁盘盘片}{fig:os-disk-structure}
+\end{minipage}\hfill%
+\begin{minipage}[t]{220bp}
+\vspace{0bp}\bookfigure{figures/os-05-20}{磁盘的结构}{fig:os-disk-spindle-assembly}
+\end{minipage}\par
+\begin{booktext}
+读/写磁盘数据块的过程如下：\bookcircled{1} 根据柱面号移动磁头臂，使磁头定位到目标柱面；\bookcircled{2} 激活对应盘面的磁头；\bookcircled{3} 等待目标扇区随盘片旋转至磁头下方，完成读/写操作。
+
+磁盘可按结构分为不同类型：\bookkai{固定头磁盘}为每个磁道配备一个磁头，磁头位置固定；\bookkai{活动头磁盘}的磁头可沿径向移动，通过磁头臂定位到目标磁道；\bookkai{固定盘磁盘}的盘片永久密封在驱动器内，不可拆卸；而\bookkai{可换盘磁盘}则允许盘片拆卸和更换。最早的磁盘由 IBM 公司于 1973 年推出，称为\bookkai{温彻斯特磁盘}（温盘），其采用活动磁头与固定盘片结构，是现代机械硬盘的雏形。
+
+在操作系统中，每类资源的管理都涉及相应的调度算法。用户访问文件时，操作系统需完成权限检查、逻辑地址到物理地址的转换等步骤，最终将请求转化为对磁盘的读/写操作。当多个 I/O 请求同时到达时，系统需决定服务顺序，这正是\bookbold{磁盘调度算法}所要解决的核心问题。
+\end{booktext}
+\booksubsection{磁盘的管理}\label{subsec:os-io-disk-management}
+\bookpoint{磁盘初始化}
+\booktrack{物理格式化的内容（2017、2021）}
+\begin{booktext}
+一个新的磁盘只是一个涂有磁性材料的空白盘。在磁盘能够存储数据之前，必须将其划分为扇区，以便磁盘控制器进行读/写操作，这一过程称为\bookkai{低级格式化}（也称物理格式化）。每个扇区通常由头部、数据区域和尾部组成。头部和尾部包含了一些磁盘控制器的使用信息，其中利用磁道号、磁头号和扇区号来标志一个扇区，利用 CRC 字段对扇区进行校验。
+
+大多数磁盘在出厂时作为制造过程的一部分已完成低级格式化，这使制造商能够测试磁盘，并建立\bookbold{逻辑块地址到物理扇区的初始映射}。对于许多磁盘，控制器在低级格式化时还可指定扇区中数据区域的大小，通常为 256 字节、512 字节或 4KB 等。
+\end{booktext}
+\bookpoint{分区}
+\booktrack{逻辑格式化的内容（2017、2021）}

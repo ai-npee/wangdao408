@@ -1,0 +1,52 @@
+% Printed body page 72.
+\organswer{A}{ex:float-q41}
+\begin{booktext}
+short 型变量是补码表示的 16 位有符号整数。x 是负数，可先求出 8190 的机器数，$8190=8192-2=2^{13}-2^1$，8190 的机器数为 $0010\ 0000\ 0000\ \mathrm{0000B}-0000\ 0000\ 0000\ \mathrm{0010B}=0001\ 1111\ 1111\ \mathrm{1110B}$，因此 $-8190$ 的机器数为 $1110\ 0000\ 0000\ \mathrm{0010B}=\mathrm{E002H}$（按位取反，末位加 1）。
+\end{booktext}
+\organswer{A}{ex:float-q42}
+\begin{booktext}
+把 x 的机器数按二进制展开，$\mathrm{8020\ 0000H}=\underline{1}000\ 0000\ 0\underline{010\ 0000\ 0000\ 0000\ 0000\ 0000}\mathrm{B}$，符号为负，阶码全为 0，尾数不全为 0，由\bookxref{tab:subnormal-float-q42}{下表}可知，这是非规格化数，对于 32 位非规格化负数，若尾数的二进制为 $f$，则真值为 $-2^{-126}\times0.f=-2^{-126}\times0.01=-2^{-128}$。
+\end{booktext}
+\bookgrid{%
+\orgmaptarget{tab:subnormal-float-q42}{%
+\begin{tabular}{>{\centering\arraybackslash}m{66bp}|*{3}{>{\centering\arraybackslash}m{30bp}|}>{\centering\arraybackslash}m{64bp}}
+\hline 值的类型&\multicolumn{4}{c}{单精度（32 位）}\\\cline{2-5}
+&符号&阶码&尾数&值\\\hline
+非规格化正数&0&0&$f\ne0$&$2^{-126}(0.f)$\\\hline
+非规格化负数&1&0&$f\ne0$&$-2^{-126}(0.f)$\\\hline
+\end{tabular}}}
+\organswer{C}{ex:float-q43}
+\begin{booktext}
+表示整数时，相同位数的浮点型的精度不如整型，因此在能满足 $\alpha$、$\beta$ 的取值范围的前提下，应优先选择整型；否则，才选择浮点型。32 位补码整数的表示范围为 $-2^{31}$～$2^{31}-1$，满足 $\alpha$ 的取值范围，因此 $\alpha$ 应采用 32 位整数。双精度浮点数的精度比单精度浮点数的更高，$-2^{40}$～$2^{40}$ 超出了单精度浮点数可以表示的精度（由尾数位数$+$隐含位决定），因此 $\beta$ 应采用双精度浮点数。
+\end{booktext}
+\organswer{D}{ex:float-q44}
+\begin{booktext}
+根据 IEEE 754 单精度浮点数格式，机器数 4730 0000H 对应的二进制数为 0, 100 0111 0, 011 0000 0000 0000 0000 0000。符号位为 0，表示正数；8 位阶码 10001110 的十进制值为 142，减去偏置 127，得到实际指数为 15；23 位尾数为 011 0000 0000 0000 0000 0000，规格化形式隐含了前导 1，故有效数字为 1.011（二进制），即十进制数 1.375，因此 $x$ 的值为 $1.375\times2^{15}$。
+\end{booktext}
+\organswer{C}{ex:float-q45}
+\begin{booktext}
+首先分析结构体 record 的内存布局：int id 占 4 字节；char name[10] 占 10 字节，为使后续 int salary 对齐到 4 字节边界，需要在 name 后填充 2 字节，使 salary 从 4 的整数倍偏移处开始。因此结构体总大小为 $4+10+2+4=20$ 字节。employee[1]的首地址为 0000A0B0H $+20=$ 0000A0C4H，id 为其第一个成员，起始地址即为 0000A0C4H。已知 id 的值为 12345678H，在小端方式下，字节按 78H、56H、34H、12H 的顺序存放，故 56H 位于 0000A0C5H。
+\end{booktext}
+\bookgroup{综合应用题}
+\organswer{【解答】}{ex:float-practice01}
+\begin{booksteps}
+\item 最高位为符号位，符号位为 1，表示是一个负数，对应真值的二进制为
+\[
+-111\ 0000\ 0001\ 0000\ 0100\ 0000\ 0000\ 0000\quad\text{（数值位取反，末位加 1）}
+\]
+对应的十进制值为 $-(2^{30}+2^{29}+2^{28}+2^{20}+2^{14})$。
+\item 全部 32 位均为数值位，按权相加可知其十进制值为
+\[
+\begin{aligned}
+2^{31}+2^{27}+2^{26}+2^{25}+2^{24}+2^{23}+2^{22}+2^{21}
+&+2^{19}+2^{18}+2^{17}+2^{16}+2^{15}+2^{14}
+\end{aligned}
+\]
+\item 表示一个 IEEE 754 标准的单精度浮点数：
+\begin{bookmap}
+\begin{tabular}{ccccc}
+符号&&阶码&&尾数\\
+1&;&00011111&;&11011111100000000000000
+\end{tabular}
+\end{bookmap}
+因为阶码为 00011111，所以对应的十进制数为 31。IEEE 754 标准中的阶码用移码表示，其

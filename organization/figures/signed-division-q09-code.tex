@@ -1,0 +1,6 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.15}{9.2},line width=.5bp]
+\path[use as bounding box] (-2,-20) rectangle (151,105);
+\draw (0,0) rectangle (149,96);
+\foreach \y/\t in {88/{\textbf{\ldots}},74/{//x 在 R2 中， i 在 R4 中},60/{//数组 d 的首地址在 R3 中},46/{mov\quad R1, (R3+R4*4)\qquad // R1$\leftarrow$d[i]},32/{scov\quad R1\qquad\quad // \{R0, R1\}$\leftarrow$SEXT(R1)},18/{idiv\quad R1, R2\qquad // R1$\leftarrow$\{R0, R1\}/R2},5/{\textbf{\ldots}}}{\node[anchor=west,inner sep=0] at (5,\y){\t};}
+\node at (74.5,-13){(a)};
+\end{tikzpicture}

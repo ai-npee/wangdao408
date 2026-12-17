@@ -1,0 +1,39 @@
+\booksection{I/O 方式}\label{sec:io-methods}
+\begin{booktext}
+输入/输出系统实现主机与 I/O 设备之间的数据传送，可采用不同的控制方式。各种方式在硬件代价、系统性能及适用场景等方面各有侧重。常用的 I/O 方式包括程序查询、程序中断和 DMA 等，其中前两种方式高度依赖 CPU 执行程序指令来完成控制。
+\end{booktext}
+\booksubsection{程序查询方式}\label{subsec:io-polling}
+\begin{booktext}
+在程序查询方式中，数据交换的控制完全由 CPU 通过执行程序实现。接口电路通常包含一个\bookbold{数据缓冲寄存器}（数据端口）和一个\bookbold{设备状态寄存器}（状态端口）。主机进行 I/O 操作时，首先读取设备状态，并据此决定是立即传送数据还是继续等待。
+\end{booktext}
+\booktrack{程序查询方式的特点（2023）}
+\noindent\begin{minipage}[t]{282bp}\vspace{0bp}
+\begin{booktext}
+程序查询方式的工作流程如下（见\bookfigref{fig:programmed-polling-flow}）：
+\end{booktext}
+\begin{bookcircledsteps}
+\item CPU 执行初始化程序，预置传送参数（如起始地址、数据量等）。
+\item 向 I/O 接口发送命令字，启动外设。
+\item 循环读取外设状态寄存器。
+\item 若设备未就绪，则继续查询；若就绪，执行一次数据传送。
+\item 修改地址和计数器参数。
+\item 判断传送是否完成，若未完成则返回步骤\bookcircled{3}，直至计数器归零。
+\end{bookcircledsteps}
+\begin{booktext}
+根据查询策略的不同，程序查询方式可分为两类：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{独占查询}。一旦启动外设，CPU 便连续不断地查询其状态，直至操作完成。在此期间，CPU 无法执行其他任务，处于\bookbold{忙等待}状态，导致 CPU 与外设完全串行工作。
+\item \bookkai{定时查询}。CPU 以固定时间间隔周期性地查询外设状态。每次查询时，若设备已就绪，则传送一个数据单元，随后返回用户程序继续执行。查询间隔需根据外设的数据传输速率合理设置，以避免数据丢失。
+\end{booksteps}
+\end{minipage}\hfill
+\begin{minipage}[t]{130bp}\vspace{0bp}
+\bookfigure{figures/programmed-polling-flow}{\wdsize{8.25}{10.3}程序查询方式的工作流程}{fig:programmed-polling-flow}
+\end{minipage}\par
+\booktrack{定时查询的特点、效率分析及计算（2011、2018）}
+\begin{orgexample}{ex:timed-io-polling}
+假设计算机主频为 500MHz，CPI 为 4，某外设的数据传输速率为 2MB/s，其 I/O 接口配备一个 32 位数据缓冲寄存器。采用定时查询方式，每次查询操作执行 10 条指令。问：CPU 最多间隔多长时间查询一次，才能避免数据丢失？此时 CPU 用于该外设 I/O 的时间占总时间的百分比至少为多少？
+\end{orgexample}
+\orgsolution
+\begin{booktext}
+由于端口缓冲区容量有限，必须在外设填满该缓冲区前完成读取，否则新数据将覆盖未读取的旧数据，造成丢失。外设填满（4 字节）缓冲区所需时间为 $4\mathrm{B}\div2\mathrm{MB/s}=2\mu\mathrm{s}$。因此，CPU 最多每隔 $2\mu\mathrm{s}$ 就需查询一次，即每秒至少查询 $1\mathrm{s}\div2\mu\mathrm{s}=5\times10^5$ 次。每次查询执行 10 条指令，每条指令

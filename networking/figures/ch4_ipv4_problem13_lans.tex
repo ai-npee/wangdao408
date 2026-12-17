@@ -1,0 +1,31 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.62bp,font=\wdsize{7.8}{9.2}]
+\input{figures/question_devices}
+\draw(-83.3,65)--(-83.3,47)--(-45,47) (-37.5,41)--(-37.5,12)--(-81,12) (-28,47)--(47,47) (59,55)--(80,55) (59,41)--(80,41);
+\node[cloud,cloud puffs=11,cloud puff arc=112,aspect=1.48,draw=black!70,fill=white,minimum width=33.6bp,minimum height=17.7bp,inner sep=.5bp] at(-83.3,67.3){互联网};
+\pic[scale=.99]at(-87.5,8.2){pc};
+\node[anchor=north,inner sep=0bp]at(-89,-1.8){域名服务器};
+\node[anchor=west,inner sep=0bp]at(-78.5,6.3){202.118.3.2};
+\node[anchor=north,inner sep=0bp]at(-69,45.7){130.11.120.1};
+\newcommand\conrouter[2]{
+ \begin{scope}[shift={(#1,0)}]
+ \filldraw[fill=black!25](-7.2,40)arc(180:360:7.2 and 3.5)--(7.2,56)--(-7.2,56)--cycle;
+ \draw[fill=black!30](0,56)ellipse(7.2 and 3.7);
+ \foreach \xx/\yy in {-4.6/2,4.6/2,-4.6/-2,4.6/-2}{\draw[-stealth,line width=.68bp](0,56)--++(\xx,\yy);}
+ \node[anchor=south,inner sep=0bp]at(0,60.5){#2};
+ \end{scope}}
+\conrouter{-41.3}{R2}
+\conrouter{53.5}{R1}
+\node[anchor=east,inner sep=0bp]at(-48.5,51.5){L1};
+\node[anchor=west,inner sep=0bp]at(-40.3,32.3){E0};
+\node[anchor=west,inner sep=0bp]at(-40.3,23.6){202.118.3.1};
+\node[anchor=west,inner sep=0bp]at(-32.7,58.4){L0};
+\node[anchor=west,inner sep=0bp]at(-32.7,51.3){202.118.2.2};
+\node[anchor=east,inner sep=0bp]at(45.5,43){L0};
+\node[anchor=east,inner sep=0bp]at(46,35.6){202.118.2.1};
+\node[anchor=west,inner sep=0bp]at(65.5,58){E1};
+\node[anchor=west,inner sep=0bp]at(65.5,44.5){E2};
+\draw[fill=white,line width=.85bp](98,55.2)ellipse(18 and 6.4);
+\draw[fill=white,line width=.85bp](98,41.7)ellipse(18 and 6.4);
+\node[inner sep=0bp]at(98,55.2){局域网1};
+\node[inner sep=0bp]at(98,41.7){局域网2};
+\end{tikzpicture}

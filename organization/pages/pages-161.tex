@@ -1,0 +1,24 @@
+\bookquestion{为了缩短指令中某个地址段的位数，有效的方法是采取（\quad）。}\label{ex:addressing-q03}
+\bookchoices[mode=four]{立即寻址}{变址寻址}{间接寻址}{寄存器寻址}
+\bookquestion{简化地址结构的基本方法是尽量采用（\quad）。}\label{ex:addressing-q04}
+\bookchoices[mode=four]{寄存器寻址}{隐含寻址}{直接寻址}{间接寻址}
+\bookquestion{在指令寻址的各种方式中，获取操作数最快的方式是（\quad）。}\label{ex:addressing-q05}
+\bookchoices[mode=four]{直接寻址}{立即寻址}{寄存器寻址}{间接寻址}
+\bookquestion{假定指令中地址码所给出的是操作数的有效地址，则该指令采用（\quad）。}\label{ex:addressing-q06}
+\bookchoices[mode=four]{直接寻址}{立即寻址}{寄存器寻址}{间接寻址}
+\bookquestion{设指令中的地址码为 A，变址寄存器为 X，程序计数器为 PC，则变址间址寻址方式的操作数的有效地址 EA 是（\quad）。}\label{ex:addressing-q07}
+\bookchoices[mode=four]{$((\mathrm{PC})+\mathrm A)$}{$((\mathrm X)+\mathrm A)$}{$(\mathrm X)+(\mathrm A)$}{$(\mathrm X)+\mathrm A$}
+\bookquestion{（\quad）便于处理数组问题。}\label{ex:addressing-q08}
+\bookchoices[mode=four]{间接寻址}{变址寻址}{相对寻址}{基址寻址}
+\bookquestion{相对寻址方式中，指令所提供的相对地址实质上是一种（\quad）。}\label{ex:addressing-q09}
+\bookchoices[mode=vertical]{立即数}{内存地址}{以本条指令在内存中首地址为基准位置的偏移量}{以下条指令在内存中首地址为基准位置的偏移量}
+\bookquestion{指令寻址方式有顺序和跳跃两种，采用跳跃寻址方式可以实现（\quad）。}\label{ex:addressing-q10}
+\bookchoices[mode=two]{程序浮动}{程序的无条件浮动和条件浮动}{程序的无条件转移和条件转移}{程序的调用}
+\bookquestion{寄存器 R1、R2 均为 16 位，指令 MOV R1, [R2] 的功能是把内存数据传送至寄存器 R1，寻址方式为寄存器间接寻址。R2 的值为 1234H，内存单元 1234H 存放数据 56H，内存单元 1235H 存放数据 78H，采用小端方式存储。则执行指令后 R1 的值为（\quad）。}\label{ex:addressing-q11}
+\bookchoices[mode=four]{5678H}{7856H}{8765H}{6587H}
+\bookquestion{某计算机的字长为 16 位，主存按字编址。转移指令由两个字节组成，采用相对寻址，第一个字节为操作码字段，第二个字节为相对偏移量字段。若某转移指令所在的主存地址为 4000H，相对偏移量字段的内容为 06H，则该转移指令执行后的 PC 值为（\quad）。}\label{ex:addressing-q12}
+\bookchoices[mode=four]{4002H}{4004H}{4007H}{4008H}
+\bookquestion{某计算机的指令字长为 16 位，由低到高第 0～7 位是形式地址 D，第 8～9 位为寻址特征位 X，第 10～15 位为操作码。当 $\mathrm X=00$ 时为直接寻址；当 $\mathrm X=01$ 时使用 X1 进行变址寻址；当 $\mathrm X=10$ 时使用 X2 进行变址寻址；当 $\mathrm X=11$ 时为相对寻址。设 $(\mathrm{PC})=1234\text{H}$，$(\mathrm{X1})=0005\text{H}$，$(\mathrm{X2})=1188\text{H}$，则指令 2222H 的有效地址是（\quad）。}\label{ex:addressing-q13}
+\bookchoices[mode=four]{1256H}{0027H}{2222H}{11AAH}
+\bookquestion{某机器指令字长为 16 位，主存按字节编址，取指令时，每取一字节，PC 自动加 1。当前指令地址为 2000H，指令内容为相对寻址的无条件转移指令，指令中的形式地址为 40H。则取指令后及指令执行后 PC 的内容为（\quad）。}\label{ex:addressing-q14}
+\bookchoices[mode=two]{2000H，2042H}{2002H，2040H}{2002H，2042H}{2000H，2040H}

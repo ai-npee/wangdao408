@@ -1,0 +1,30 @@
+% Source page: pages-003
+\item 图状结构（或网状结构）：结构中的数据元素之间存在多对多的关系［见\booksubfigref{fig:basic-structure-relations}{4}］。
+\end{booksteps}
+\end{booktext}
+\bookpoint{数据的存储结构}
+\begin{booktext}
+存储结构是指数据结构在计算机中的表示形式，也称物理结构，包括数据元素的表示及其相互关系的表示。它是逻辑结构在计算机中的具体实现，依赖于所采用的编程语言。常见的存储结构有\textbf{顺序存储、链式存储、索引存储}和\textbf{散列存储}。
+\begin{booksteps}
+\item 顺序存储：将逻辑上相邻的数据元素存储在物理位置也相邻的存储单元中，元素间的关系由存储单元的邻接关系体现。优点是可以实现随机存取，每个元素占用最少的存储空间；缺点是要求使用连续的存储空间，可能导致较多的外部碎片。
+\item 链式存储：不要求逻辑上相邻的元素在物理位置上也相邻，而是通过指针指示元素的存储地址来表示其逻辑关系。优点是不会出现碎片现象，能充分利用所有存储单元；缺点是每个元素因存储指针而额外占用存储空间，且只能顺序存取。
+\item 索引存储：在存储元素信息的同时，额外建立索引表。索引表中的每一项称为索引项，通常包含关键字和地址。优点是检索速度快；缺点是需要额外的存储空间用于索引表，且增加或删除数据时需更新索引表，带来额外的时间开销。
+\item 散列存储：根据元素的关键字直接计算出其存储地址，也称哈希（Hash）存储。优点是检索、插入和删除操作都非常快速；缺点是如果散列函数设计不当，可能会产生冲突（也称哈希冲突），解决冲突会增加时间和空间成本。
+\end{booksteps}
+\end{booktext}
+\bookpoint{数据的运算}
+\begin{booktext}
+数据的运算包括\textbf{定义}与\textbf{实现}两个方面：定义针对逻辑结构，说明运算的功能；实现则基于存储结构，描述具体的操作步骤。
+\end{booktext}
+\booksubsection{本节试题精选}\label{subsec:basic-questions}
+\bookgroup{单项选择题}
+\bookquestion{\bookkai{一个完整的数据结构通常应包含以下哪些要素（\quad）？}}\label{q:basics-01}
+\bookchoices[mode=vertical]{\bookkai{数据元素及其存储方式}}{\bookkai{数据的逻辑结构和物理结构}}{\bookkai{数据的逻辑结构、存储结构以及在其上定义的基本操作}}{\bookkai{数据对象和数据元素之间的关系}}
+\bookquestion{\bookkai{下列四种数据结构中，（\quad）是非线性数据结构。}}\label{q:basics-02}
+\bookchoices[mode=two]{\bookkai{树}}{\bookkai{字符串}}{\bookkai{队列}}{\bookkai{栈}}
+\bookquestion{\bookkai{下列选项中，属于逻辑结构的是（\quad）。}}\label{q:basics-03}
+\bookchoices[mode=four]{\bookkai{顺序表}}{\bookkai{哈希表}}{\bookkai{有序表}}{\bookkai{单链表}}
+\bookquestion{\bookkai{下列关于数据结构的说法中，正确的是（\quad）。}}\label{q:basics-04}
+\bookchoices[mode=vertical]{\bookkai{数据的逻辑结构独立于其存储结构}}{\bookkai{数据的存储结构独立于其逻辑结构}}{\bookkai{数据的逻辑结构唯一决定其存储结构}}{\bookkai{数据结构仅由其逻辑结构和存储结构决定}}
+\bookquestion{\bookkai{在存储数据时，通常不仅要存储各数据元素的值，还要存储（\quad）。}}\label{q:basics-05}
+\bookchoices[mode=two]{\bookkai{数据的操作方法}}{\bookkai{数据元素的类型}}{\bookkai{数据元素之间的关系}}{\bookkai{数据的存取方法}}

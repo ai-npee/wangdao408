@@ -1,0 +1,49 @@
+\bookquestion{假设 P 为调用过程，Q 为被调用过程，程序在 32 位 x86 处理器上执行，以下是 C 语言程序中过程调用所涉及的操作：}\label{ex:machine-code-q12}
+\begin{bookcircledsteps}
+\item 过程 Q 保存 P 的现场，并为非静态局部变量分配空间
+\item 过程 P 将实参存放到 Q 能访问到的地方
+\item 过程 P 将返回地址存放到特定处，并转移到 Q 执行
+\item 过程 Q 取出返回地址，并转移回到过程 P 执行
+\item 过程 Q 恢复 P 的现场，并释放局部变量所占空间
+\item 执行过程 Q 的函数体
+\end{bookcircledsteps}
+\orgquestioncontinues{过程调用的正确执行步骤是（\quad）。}
+\bookchoices[mode=two]{\bookcircled{2}$\to$\bookcircled{3}$\to$\bookcircled{4}$\to$\bookcircled{1}$\to$\bookcircled{5}$\to$\bookcircled{6}}{\bookcircled{2}$\to$\bookcircled{3}$\to$\bookcircled{1}$\to$\bookcircled{4}$\to$\bookcircled{6}$\to$\bookcircled{5}}{\bookcircled{2}$\to$\bookcircled{3}$\to$\bookcircled{1}$\to$\bookcircled{6}$\to$\bookcircled{5}$\to$\bookcircled{4}}{\bookcircled{2}$\to$\bookcircled{3}$\to$\bookcircled{1}$\to$\bookcircled{5}$\to$\bookcircled{6}$\to$\bookcircled{4}}
+\bookgroup{综合应用题}
+\bookquestion{【2017 统考真题】在按字节编址的计算机 M 上，f1 的部分源程序（阴影部分）如下。将 f1 中的 int 都改成 float，可得到计算 f(n) 的另一个函数 f2。}\label{ex:machine-code-comprehensive-q01}
+\begin{bookcode}
+int f1(unsigned n){
+int sum=1, power=1;
+for(unsignedi=0;i<=n-1;i++){
+power *=2;
+sum += power;
+    }
+return sum;
+}
+\end{bookcode}
+\orgquestioncontinues{对应的机器级代码（包括指令的虚拟地址）如下：}
+\bookgrid{\begin{tabular}{rlll}
+&\multicolumn{3}{l}{int f1( unsigned n )}\\
+1&00401020&55&push ebp\\
+&$\cdots$&$\cdots$&$\cdots$\\
+&\multicolumn{3}{l}{\qquad for( unsigned i=0; i <= n -1; i++ )}\\
+&$\cdots$&$\cdots$&$\cdots$\\
+\booktarget{line:machine-code-c01-cmp}20&0040105E&39 4D F4&cmp dword ptr [ebp-0Ch],ecx\\
+&$\cdots$&$\cdots$&$\cdots$\\
+&\multicolumn{3}{l}{\qquad\{\qquad power * = 2;}\\
+&$\cdots$&$\cdots$&$\cdots$\\
+\booktarget{line:machine-code-c01-shl}23&00401066&D1 E2&shl\quad edx,1\\
+&$\cdots$&$\cdots$&$\cdots$\\
+&\multicolumn{3}{l}{\qquad return sum;}\\
+&$\cdots$&$\cdots$&$\cdots$\\
+35&0040107F&C3&ret\\
+\end{tabular}}
+\orgquestioncontinues{其中，机器级代码行包括行号、虚拟地址、机器指令和汇编指令。}
+\begin{booksteps}
+\item 计算机 M 是 RISC 还是 CISC？为什么？
+\item f1 的机器指令代码共占多少字节？要求给出计算过程。
+\item \bookxref{line:machine-code-c01-cmp}{第 20 条指令 cmp} 通过 i 减 n$-1$ 实现对 i 和 n$-1$ 的比较。执行 f1(0) 的过程中，当 $\mathrm i=0$ 时，cmp 指令执行后，进位/借位标志 CF 的内容是什么？要求给出计算过程。
+\item \bookxref{line:machine-code-c01-shl}{第 23 条指令 shl} 通过左移操作实现了 power *2 运算，在 f2 中能否用 shl 指令实现 power *2？为什么？
+\end{booksteps}
+\bookquestion{【2019 统考真题】已知 $f(n)=n!=n\times(n-1)\times(n-2)\times\cdots\times2\times1$，计算 $f(n)$ 的 C 语言函数 f1 的源程序（阴影部分）及其在 32 位计算机 M 上的部分机器级代码如下：}\label{ex:machine-code-comprehensive-q02}
+

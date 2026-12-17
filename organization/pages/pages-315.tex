@@ -1,0 +1,34 @@
+\wdrow{\wdoptionbox{179bp}{设备接口和主存之间}\wdoptionbox{200bp}{设备接口和 DMA 控制器之间}}
+\bookquestion{【2025 统考真题】下列设备中，适合采用 DMA 输入/输出方式的是（\quad）。}\label{ex:io-methods-q54}
+\noindent\hspace*{41bp}\setcounter{orgcandidate}{0}\makebox[94bp][l]{\orgcandidate{键盘}}\makebox[94bp][l]{\orgcandidate{网卡}}\makebox[94bp][l]{\orgcandidate{固态硬盘}}\orgcandidate{针式打印机}\par
+\bookchoices[mode=four]{仅 I、II}{仅 II、III}{仅 II、IV}{仅 III、IV}
+\bookquestion{【2025 统考真题】下列选项中，会触发外部中断请求的事件是（\quad）。}\label{ex:io-methods-q55}
+\setcounter{wdoption}{0}
+\wdrow{\wdoptionbox{100bp}{DMA 传送结束}\wdoptionbox{92bp}{总线事务结束}\wdoptionbox{100bp}{页故障处理结束}\wdoptionbox{87bp}{执行断点指令}}
+\bookgroup{综合应用题}
+\bookquestion{在 DMA 方式下，主存和 I/O 设备之间有一条物理通路相连吗？}\label{ex:io-methods-comprehensive-q01}
+\bookquestion{假定某 I/O 设备向 CPU 传送信息的最高频率为 4 万次/秒，而相应中断处理程序的执行时间为 $40\mu\mathrm{s}$，则该 I/O 设备是否可采用中断方式工作？为什么？}\label{ex:io-methods-comprehensive-q02}
+\bookquestion{在程序查询方式的输入/输出系统中，假设不考虑处理时间，每个查询操作需要 100 个时钟周期，CPU 的时钟频率为 50MHz。现有鼠标和硬盘两个设备，而且 CPU 必须每秒对鼠标进行 30 次查询，硬盘以 32 位字长为单位传输数据，即每 32 位被 CPU 查询一次，传输速率为 $2\times2^{20}\mathrm{B/s}$。求 CPU 对这两个设备查询所花费的时间比率，由此可得出什么结论？}\label{ex:io-methods-comprehensive-q03}
+\bookquestion{设某计算机有 4 个中断源 1、2、3、4，其硬件排队优先次序按 $1\to2\to3\to4$ 降序排列，各中断源的服务程序中所对应的屏蔽字如\bookxref{tab:io-methods-comprehensive-irq-mask}{下表}所示。}\label{ex:io-methods-comprehensive-q04}
+\bookgrid{\orgmaptarget{tab:io-methods-comprehensive-irq-mask}{%
+\wdsize{8}{10}\begin{tabular}{c|c|c|c|c}
+\toprule
+\raisebox{-5.4bp}[0bp][0bp]{中 断 源}&\multicolumn{4}{c}{屏 蔽 字}\\\cline{2-5}
+\makebox[83bp]{}&\makebox[42bp]{\bfseries 1}&\makebox[42bp]{\bfseries 2}&\makebox[42bp]{\bfseries 3}&\makebox[42bp]{\bfseries 4}\\\midrule
+1&1&1&0&1\\\hline
+2&0&1&0&0\\\hline
+3&1&1&1&1\\\hline
+4&0&1&0&1\\\bottomrule
+\end{tabular}}}
+\begin{booksteps}
+\item 给出上述 4 个中断源的中断处理次序。
+\item 若 4 个中断源同时有中断请求，画出 CPU 执行程序的轨迹。
+\end{booksteps}
+\bookquestion{一个 DMA 接口可采用周期窃取方式把字符（字节）传送到存储器，它支持的最大批量为 400B。若存储周期为 $0.2\mu\mathrm{s}$，每处理一次中断需 $5\mu\mathrm{s}$，现有的字符设备的传输速率为 9600b/s。假设字符之间的传输是无间隙的，试问 DMA 方式每秒因数据传输占用处理器多少时间？若完全采用中断方式，又需占处理器多少时间（忽略预处理所需时间）？}\label{ex:io-methods-comprehensive-q05}
+\bookquestion{假设磁盘传输数据以 32 位的字为单位，传输速率为 1MB/s，CPU 的时钟频率为 50MHz。回答以下问题：}\label{ex:io-methods-comprehensive-q06}
+\begin{booksteps}
+\item 采取程序查询方式，假设查询操作需要 100 个时钟周期，求 CPU 为 I/O 查询所花费的时间比率（假设进行足够的查询以避免数据丢失）。
+\item 采用中断方式进行控制，每次传输的开销（包括中断处理）为 80 个时钟周期。求 CPU 为传输硬盘所花费的时间比率。
+\item 采用 DMA 的方式，假定 DMA 的启动需要 1000 个时钟周期，DMA 完成时后处理需要 500 个时钟周期。若平均传输的数据长度为 4KB（此处 K $=1000$），试问硬盘工作时 CPU 将用多少时间比率进行输入/输出操作？忽略 DMA 申请总线的影响。
+\end{booksteps}
+\bookquestion{【2009 统考真题】某计算机的 CPU 主频为 500MHz，CPI 为 5（执行每条指令平均需 5 个时钟周期）。假定某外设的数据传输速率为 0.5MB/s，采用中断方式与主机进行数据传送，以 32 位为传输单位，对应的中断服务程序包含 18 条指令，中断服务的其他开销相当于 2 条指令的执行时间。回答下列问题，要求给出计算过程。}\label{ex:io-methods-comprehensive-q07}

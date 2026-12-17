@@ -1,0 +1,52 @@
+% Source pages: pages-200 tail and pages-201 (answer 1 crosses the scan boundary).
+\booksubsection{答案与解析}\label{subsec:os-memory-fundamentals-solutions}
+\bookgroup{单项选择题}
+\oskeepanswer{D}
+\begin{booktext}
+内存的物理存取速度是由硬件决定的，而不是由操作系统管理的。操作系统可以通过虚拟内存、缓存等技术提高数据的逻辑存取速度，但不能改变内存的物理特性。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+内存保护需要硬件和软件的配合，不能仅靠操作系统来实现。通常需要在 CPU 中设置上下限寄存器、重定位寄存器、界地址寄存器等寄存器，以记录进程在内存中的合法范围。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+内存保护是内存管理的一部分，是操作系统的任务，但是出于安全性和效率考虑，必须由硬件实现，所以需要操作系统和硬件机构的合作来完成。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+硬件地址变换机构一般用于动态重定位的情况。而单一连续分配和固定分区分配采用的是静态重定位，不需要硬件地址变换机构，而由装入程序或操作系统来完成地址转换。因此，只有页式存储管理、动态分区分配和页式虚拟存储管理需要硬件地址变换机构。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+在固定分区分配中，每个分区的大小是在系统启动时就确定了的，不会随着作业的长度而变化。分区的大小可以不同，也可以相同，但是一旦确定，就不会改变。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+将上邻空闲区、下邻空闲区和回收区合并为一个空闲区，因此空闲区数反而减少了一个。而仅有上邻空闲区或下邻空闲区时，空闲区数并不减少。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+最佳适配算法是指，每次为作业分配内存空间时，总是找到能满足空间大小需要的最小空闲分区给作业，可以产生最小的内存空闲分区。从\bookxref{fig:os-memory-practice-best-fit}{图中}可以看出应选择大小为 60KB 的空闲分区，其首地址为 330K。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+段号为 2，其对应的首地址为 480K，段长度为 20K，大于 154，所以逻辑地址(2, 154)对应的物理地址为 \(480\mathrm K+154\)。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+静态装入是指在编程阶段就把物理地址计算好。可重定位是指在装入时把逻辑地址转换成物理地址，但装入后不能改变。动态重定位是指在执行时再决定装入的地址并装入，装入后有可能换出，所以同一个模块在内存中的物理地址是可能改变的，在作业运行过程中，当执行到一条访存指令时，再把逻辑地址转换为主存的物理地址，实际上是通过地址变换机构实现的。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+动态重定位允许程序在内存中移动，系统中只有一个重定位寄存器，每次切换进程时，都要保存和恢复该寄存器的值，不会为每个进程分配一个重定位寄存器，选项 B 错误。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+可重定位装入程序在重定位的过程中执行，重定位寄存器（也称基址寄存器）用于存放进程的基地址，地址变换机构用于将指令中的逻辑地址与重定位寄存器中的基地址相加得到物理地址。目标程序是装入内存后执行的，动态重定位不依赖于目标程序。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+动态重定位可以在程序加载或运行时，根据程序的实际存放位置，对程序中的地址进行修改，使其与物理地址相符。静态重定位只能在程序加载时进行一次地址修改，若程序在运行过程中改变了存放位置，则会出错。动态分配和静态分配是指内存的分配方式，与重定位无关。
+\end{booktext}
+% Answer 13 paragraph starts here in the original and is joined on p202.

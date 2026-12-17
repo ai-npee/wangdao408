@@ -1,0 +1,22 @@
+% Source page: pages-259; precise linked-router and link/network records with pointer fields.
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,font=\wdsize{7.8}{9},every node/.style={inner sep=0bp}]
+\foreach \row/\rid/\peerA/\ownA/\costA/\peerB/\ownB/\costB/\sub in {
+ 0/10.1.1.1/10.1.1.2/10.1.1.1/3/10.1.1.5/10.1.1.9/2/192.1.1.0,
+ 1/10.1.1.2/10.1.1.1/10.1.1.2/3/10.1.1.6/10.1.1.13/4/192.1.6.0,
+ 2/10.1.1.5/10.1.1.6/10.1.1.5/6/10.1.1.1/10.1.1.10/2/192.1.5.0,
+ 3/10.1.1.6/10.1.1.5/10.1.1.6/6/10.1.1.2/10.1.1.14/4/192.1.7.0}{
+ \begin{scope}[shift={(0,{-59*\row})}]
+  \draw(0,0)rectangle(44,-36)(0,-12)--(44,-12)(0,-24)--(44,-24);
+  \node at(22,-6){\rid};
+  \draw[->](22,-18)--(60,-18);
+  \ifnum\row<3 \draw[->](22,-30)--(22,-59);\fi
+  \foreach \x/\flag/\data/\own/\cost in {60/1/\peerA/\ownA/\costA,135/1/\peerB/\ownB/\costB,210/2/\sub/255.255.255.0/1}{
+   \begin{scope}[shift={(\x,-12)}]
+    \draw(0,0)rectangle(59,-48)(0,-12)--(59,-12)(0,-24)--(59,-24)(0,-36)--(59,-36)(29.5,0)--(29.5,-12);
+    \node at(14.75,-6){Flag=\flag};\node at(29.5,-18){\data};\node at(29.5,-30){\own};\node at(29.5,-42){\cost};
+    \ifnum\flag=1 \draw[->](44.25,-6)--(75,-6);\else\node at(44.25,-6){\char94};\fi
+   \end{scope}
+  }
+ \end{scope}
+}
+\end{tikzpicture}

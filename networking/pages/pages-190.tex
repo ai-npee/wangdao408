@@ -1,0 +1,39 @@
+% Source page: pages-190
+\NetProofPage
+\begin{booktext}
+现对 R6 的路由表进行更新。先把 R4 发来的路由表［\bookxref{tab:rip-r4-sent}{表 4.4(b)}］中各项的距离都加 1，并把下一跳路由器都改为 R4，得到\bookxref{tab:rip-r4-adjusted}{表 4.5(a)}。这么做的意义是：R4 是 R6 的相邻路由器，R6 可通过 R4 到达这些网络，但距离比 R4 到达这些网络的距离大 1。将该表与 R6 的原路由表逐项比较。
+\end{booktext}
+\NetRipTablePair{rip-r4-adjusted}{修改 R4 发来的路由表}{Net1&4&R4\\\midrule Net2&5&R4\\\midrule Net3&2&R4\\}{rip-r6-updated}{更新后 R6 的路由表}{Net1&4&R4\\\midrule Net2&5&R4\\\midrule Net3&2&R4\\\midrule \(\cdots\)&\(\cdots\)&\(\cdots\)\\}
+\begin{booktext}
+第一行的 Net1 在\bookxref{tab:rip-r6-original}{表 4.4(a)}中没有。这表明：R6 此前没有到达 Net1 的路由，现在知道可通过 R4 到达 Net1。因此，要把这条 Net1 的路由表项添加到 R6 的路由表中。
+
+第二行的 Net2 在\bookxref{tab:rip-r6-original}{表 4.4(a)}中已有，且下一跳路由器也是 R4。这表明：R6 到达 Net2 的最佳路由仍然是通过 R4，但距离发生了变化（通常由网络拓扑变化引起）。因此，要更新目的网络 Net2 的路由表项（无论距离是变大还是变小，都需要更新）。
+
+第三行的 Net3 在\bookxref{tab:rip-r6-original}{表 4.4(a)}中已有，但下一跳路由器不同。此时比较距离，新路由信息的距离为 2，小于原表中的 4。这表明：R6 通过 R4 到达 Net3 的路径比原来经由 R5 的更短，因此应更新 Net3 的路由表项（新路由的距离更大时，不更新）。
+
+更新后的 R6 的路由表如\bookxref{tab:rip-r6-updated}{表 4.5(b)}所示。
+\end{booktext}
+\bookpoint{RIP 的优缺点}
+\booktrack{RIP 的优缺点（2024）}
+\begin{booktext}
+RIP 的优点：
+\end{booktext}
+\begin{booksteps}
+\item 实现简单、开销小、收敛过程较快。
+\item 若一个路由器发现更短的路由，该更新信息会迅速传播，在较短时间内即可传至所有路由器，俗称“好消息传播得快”。
+\end{booksteps}
+\begin{booktext}
+RIP 的缺点：
+\end{booktext}
+\begin{booksteps}
+\item RIP 限制了网络的规模，其最大有效距离为 15（距离 16 表示不可达）。
+\item 路由器之间交换的是完整的路由表，因此网络规模越大，通信开销也越大。
+\item 当网络出现故障时，路由器需反复多次交换信息才能完成收敛，故障信息传递缓慢，导致\bookbold{慢收敛}现象，俗称“坏消息传播得慢”。
+\end{booksteps}
+\begin{booktext}
+下面举例说明 RIP“好消息传播得快，坏消息传播得慢”的特点。假设\bookfigref{fig:rip-cost-change}中的路由器均采用 RIP 交换路由信息，初始时 R1 到网络 \(N\) 的距离为 4，且 R1 和 R2 均已收敛。为简化讨论，此处仅考虑到达网络 \(N\) 的路由条目：R1 中为\textless \(N\), 4, 直接\textgreater，R2 中为\textless \(N\), 5, R1\textgreater。
+\end{booktext}
+\bookfigure{figures/rip_cost_change_examples}{RIP 举例：链路开销改变}{fig:rip-cost-change}
+\begin{booktext}
+在\booksubfigref{fig:rip-cost-change}{1}中，某时刻，R1 检测到一条“到 \(N\) 更短的链路”（距离由 4 变为 1），于是将到 \(N\) 的距离更新为 1，并通知 R2（即便 R1 先收到 R2 发来的更新报文，也不会修改自身到 \(N\) 的路由）。R2 收到后，将到 \(N\) 的距离更新为 2，并通知 R1；R1 收到后，不再修改自己的路由，算法进入静止状态。可见，R2 到 \(N\) 的距离减少的好消息通过 RIP 得到了迅速传播。
+\end{booktext}

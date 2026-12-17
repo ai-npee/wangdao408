@@ -1,0 +1,40 @@
+% Source page: pages-039
+\bookpoint{查找、插入和删除操作}
+\begin{booktext}
+对于\textbf{按值查找}，若表无序，则两者的时间复杂度均为 $O(n)$；若表有序，则顺序表可以采用折半查找，时间复杂度为 $O(\log_2 n)$。对于\textbf{按序号查找}，顺序表的时间复杂度为 $O(1)$，链表则为 $O(n)$。对于\textbf{插入/删除操作}，顺序表平均需移动约一半的元素，开销较大；链表只需修改指针，无须移动元素，但前提是已知操作位置（否则仍需 $O(n)$ 的时间定位）。
+\end{booktext}
+\bookpoint{空间分配}
+\begin{booktext}
+顺序表在静态分配下需预先设定容量：过大造成内存浪费，过小则易在插入时溢出。动态分配虽支持运行时扩容，但需要申请新的连续内存块并复制全部原有数据，不仅耗时，还可能因系统缺乏足够连续空闲空间而失败。相比之下，链表采用动态结点分配，按需扩展，灵活性高，但每个结点需额外存储指针域，导致\textbf{存储密度小于 1}，空间利用率较低。
+
+\bookkai{在实际应用中，该如何选择合适的存储结构呢？}
+\end{booktext}
+\stepcounter{wdsummary}
+\booksummarypoint{基于存储的考虑}
+\begin{booktext}
+当线性表的长度或规模难以预估时，顺序表因需预先分配固定容量而不适用；而链表无须预设容量，可按需动态扩展，但每个结点需额外存储指针，带来一定的空间开销。
+\end{booktext}
+\booksummarypoint{基于运算的考虑}
+\begin{booktext}
+若应用中频繁进行按序号访问（随机访问），顺序表具有 $O(1)$ 的优势，明显更高效；而对于以插入和删除为主的操作，链表在定位目标位置后仅需调整指针，开销较小。尽管定位过程本身仍需 $O(n)$ 时间，但在增删密集的场景下，链表的整体性能通常更优。
+\end{booktext}
+\booksummarypoint{基于环境的考虑}
+\begin{booktext}
+顺序表基于数组实现，几乎所有高级语言都支持，实现简单；链表则依赖指针操作，在部分环境中实现较为复杂。因此，开发语言和运行环境也是重要的考量因素。
+
+综上所述，两种结构各有优劣。对于规模稳定、以随机访问为主的场景，宜采用顺序存储；而动态性强、频繁进行插入和删除操作的场景，则更适合链式存储。
+\end{booktext}
+\booknotice{只有熟练掌握线性表的顺序存储和链式存储，才能深刻理解它们的优缺点。}
+\booksubsection{本节试题精选}\label{subsec:linked-list-questions}
+\bookgroup{单项选择题}
+\DSLongQuestion{下列关于线性表的存储结构的描述中，正确的是（\quad）。}\label{q:linked-list-01}
+\begin{dsromansteps}
+\item 线性表的顺序存储结构优于其链式存储结构
+\item 链式存储结构比顺序存储结构能更方便地表示各种逻辑结构
+\item 若频繁使用插入和删除结点操作，则顺序存储结构更优于链式存储结构
+\item 顺序存储结构和链式存储结构都可以进行顺序存取
+\end{dsromansteps}
+\bookchoices[mode=four]{I、II、III}{II、IV}{II、III}{III、IV}
+\DSLongQuestion{对于一个线性表，既要求能进行较快速地插入和删除，又要求存储结构能反映数据之间的逻辑关系，则应该用（\quad）。}\label{q:linked-list-02}
+\bookchoices[mode=four]{\bookkai{顺序存储方式}}{\bookkai{链式存储方式}}{\bookkai{散列存储方式}}{\bookkai{以上均可以}}
+\DSLongQuestion{链式存储设计时，结点内的存储单元地址（\quad）。}\label{q:linked-list-03}

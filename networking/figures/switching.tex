@@ -1,0 +1,52 @@
+% Source page: pages-003
+% Editable paths, station labels and switch ports. The labels are live text.
+\begin{tikzpicture}[
+  x=0.375bp,y=-0.375bp,
+  line cap=round,line join=round,
+  cable/.style={line width=.52bp},
+  circuit/.style={line width=.83bp},
+  ink/.style={line width=.46bp},
+  every node/.style={inner sep=0pt,outer sep=0pt,font=\fontsize{7.45bp}{9bp}\selectfont},
+  pics/phone/.style={code={
+    \fill[black] (-16,-3) .. controls (-17,-12) and (-11,-13) .. (0,-13)
+      .. controls (11,-13) and (17,-12) .. (16,-3)
+      .. controls (15,-.5) and (11,-1) .. (8,-3) -- (7,-8)
+      .. controls (4,-9.5) and (-4,-9.5) .. (-7,-8) -- (-8,-3)
+      .. controls (-10,-1) and (-15,-.5) .. (-16,-3) -- cycle;
+    \fill[black] (-6,-8) -- (-3,-8) -- (-3,-4) -- (3,-4)
+      -- (3,-8) -- (6,-8) -- (6,-3) -- (12,7) -- (12,13)
+      -- (-12,13) -- (-12,7) -- (-6,-3) -- cycle;
+    \foreach \xx in {-4,0,4} {\foreach \yy in {1.0,4.8,8.6} {
+      \fill[white] (\xx,\yy) circle[radius=.365bp];
+    }}
+  }}]
+  \path[use as bounding box] (0,0) rectangle (698,184);
+  \foreach \xx in {148,324,502}{
+    \draw[ink] (\xx,52) rectangle +(52,104);
+    \node[align=center] at ({\xx+26},23) {电话\\交换机};
+    \foreach \yy in {59,81,103,125,147}{
+      \draw[ink] ({\xx-3.8},\yy) circle[radius=1.39bp];
+      \draw[ink] ({\xx+55.8},\yy) circle[radius=1.39bp];
+    }
+  }
+  \draw[cable] (62,52) -- (140,59);
+  \draw[cable] (30,105) -- (140,103);
+  \draw[cable] (63,170) -- (140,147);
+  \draw[cable] (562,103) -- (668,103);
+  \node[rotate=-13] at (103,41) {用户线};
+  \node at (83,89) {用户线};
+  \node[rotate=17] at (101,140) {用户线};
+  \node at (614,89) {用户线};
+  \draw[circuit] (148,59) -- (200,81);
+  \draw[circuit] (148,103) .. controls (177,111) and (177,138) .. (148,147);
+  \draw[circuit] (208,81) -- (316.5,125);
+  \node[rotate=-22] at (267,91) {中继线};
+  \draw[circuit] (324,125) -- (376,81);
+  \draw[circuit] (383.5,81) -- (494.5,59);
+  \node[rotate=12] at (430,59) {中继线};
+  \draw[circuit] (502,59) -- (554,103);
+  \pic at (52,42) {phone};
+  \pic at (18,105) {phone};
+  \pic at (52,167) {phone};
+  \pic at (679,103) {phone};
+\end{tikzpicture}

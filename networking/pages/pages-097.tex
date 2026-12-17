@@ -1,0 +1,43 @@
+% Source page: pages-097
+其指定的时段内暂时发送，以预防冲突；而 CSMA/CD 协议则是“\bookbold{边发边听，撞了就停}”，发送前先监听信道，发送过程中持续检测信号，一旦发现冲突，就立即停发，并启动退避重传机制。
+\end{booktext}
+\bookpoint{802.11 局域网的 MAC 帧}
+\begin{booktext}
+802.11 局域网的帧共有三种类型：\bookbold{数据帧、控制帧和管理帧}。其中，数据帧以及三种常用的控制帧（RTS 帧、CTS 帧和 ACK 帧）的格式如\bookfigref{fig:wifi-mac-frame-types} 所示。
+
+802.11 帧由以下三部分组成：
+\end{booktext}
+\begin{booksteps}
+\item MAC 首部，共 30B。帧的复杂性主要体现在 MAC 首部。
+\item 帧主体，即数据部分，最大长度不超过 2312B，远大于以太网帧的数据载荷。
+\item 帧检验序列（FCS），作为 MAC 尾部，共 4B。
+\end{booksteps}
+\bookfigure{figures/wifi_mac_frame_types}{数据帧以及三种常用的控制帧（RTS 帧、CTS 帧和 ACK 帧）的格式}{fig:wifi-mac-frame-types}
+\booktrack{802.11 帧前三地址字段的作用（2017、2022）}
+\begin{booktext}
+802.11 帧首部中最关键的部分是\bookbold{四个地址字段}（均为 MAC 地址），此处仅讨论前三个（地址 4 用于自组网络）。这三个地址的具体含义由帧控制字段中的两个标志位“去往 AP”和“来自 AP”共同决定。\bookxref{tab:wifi-mac-address-use}{表 3.4} 列出了 802.11 帧的地址字段最常用的两种情况。
+\end{booktext}
+\NetTable{802.11 帧的地址字段最常用的两种情况}{tab:wifi-mac-address-use}{
+\setlength\tabcolsep{8bp}\setlength\aboverulesep{0pt}\setlength\belowrulesep{0pt}
+\begin{tabular}{c|c|c|c|c|c}
+\toprule
+\bookhei{去往AP}&\bookhei{来自AP}&\bookhei{地 址 1}&\bookhei{地 址 2}&\bookhei{地 址 3}&\bookhei{地 址 4}\\
+\midrule
+0&1&接收地址 \(=\) 目的地址&发送地址 \(=\) AP地址&源地址&——\\
+\midrule
+1&0&接收地址 \(=\) AP地址&发送地址 \(=\) 源地址&目的地址&——\\
+\bottomrule
+\end{tabular}}
+\begin{booktext}
+其中，地址 1 是直接接收该帧的节点地址，地址 2 是实际发送该帧的节点地址。
+
+现假定在同一个 BSS 中，A 站向 B 站发送数据，该过程分为两个阶段。
+
+\bookbold{第一阶段：A 站\(\to\)AP}
+
+A 站构造一个 802.11 帧发送给 AP。该帧首部字段设置如下：
+
+“去往 AP\(=1\)”而“来自 AP\(=0\)”；
+
+地址 1 为 AP 的 MAC 地址。地址 2 为 A 站的 MAC 地址。地址 3 为 B 站的 MAC 地址。
+\end{booktext}

@@ -1,0 +1,41 @@
+% Source page: pages-284
+\NetProofPage
+\begin{booktext}
+电子邮件的发送与接收过程可简化为如\bookfigref{fig:email-transfer}所示。
+\end{booktext}
+\bookfigure{figures/email_transfer}{电子邮件的发送、接收过程}{fig:email-transfer}
+\begin{booktext}
+下面简单介绍电子邮件的收发过程。
+\end{booktext}
+\begin{NetCircledSteps}
+\item 发件人通过用户代理撰写和编辑待发送的邮件。
+\item 邮件撰写完后，发件人点击“发送”按钮，后续发送工作由用户代理自动完成。用户代理使用 SMTP 协议将邮件传送给发送端的邮件服务器。
+\item 发送端邮件服务器将邮件暂存在邮件缓存队列中，等待发送。
+\item 发送端邮件服务器的 SMTP 客户端与接收端邮件服务器的 SMTP 服务器建立 TCP 连接，并依次将缓存队列中的邮件直接发送至接收端邮件服务器。
+\item 接收端邮件服务器中的 SMTP 服务器进程收到邮件后，将其存入对应收件人的邮箱，等待收件人读取。
+\item 当收件人准备查收邮件时，启动用户代理，通过 POP3（或 IMAP）协议从接收端邮件服务器的邮箱中下载邮件（前提是邮箱中有新邮件）。
+\end{NetCircledSteps}
+\booksubsection{电子邮件格式与 MIME}\label{subsec:email-format-mime}
+\bookpoint{电子邮件格式}
+\begin{booktext}
+一封电子邮件由信封和内容两大部分组成，其中邮件内容又分为首部和主体两部分。RFC 822 规定了邮件首部的格式，而主体部分则由用户自由撰写。用户只需填写首部信息，邮件系统便会自动从中提取所需信息并生成信封，无须用户手动填写信封内容。
+
+邮件内容的首部由若干首部行构成，每行由一个关键字、冒号及对应的值组成。其中有些关键字是必需的，有些则是可选的。最重要的关键字包括 To 和 Subject。
+
+To 是必填关键字，用于指定一个或多个收件人的电子邮件地址。电子邮件地址的格式为：\bookbold{收件人邮箱名@邮箱所在主机的域名}，例如 abc@cskaoyan.com。其中，邮箱名 abc 在 cskaoyan.com 所对应的邮件服务器上必须是唯一的，从而确保该地址在整个互联网范围内是唯一的。
+
+Subject 是可选关键字，用于标明邮件的主题，简要反映邮件的主要内容。
+
+此外，还有一个必填的关键字是 From，但通常由邮件系统自动填充，用户一般无须手动输入。首部与主体之间以一个空行分隔。典型的邮件内容示例如下：
+\end{booktext}
+\par\noindent\hspace*{20.6bp}%
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{10.2}{15.25},baseline=(top.base)]
+\node[anchor=west,inner sep=0bp](top)at(0,0){From: fh@hit.edu.cn};
+\node[anchor=west,inner sep=0bp]at(0,-15.25){To: abc@cskaoyan.com};
+\node[anchor=west,inner sep=0bp]at(0,-30.5){Subject: Say hello to Internet};
+\node[anchor=west,inner sep=0bp]at(0,-60.75){blahblah\(\cdots\)};
+\node[anchor=west,inner sep=0bp]at(0,-75.75){\(\cdots\)};
+\draw[decorate,decoration={brace,amplitude=4bp},line width=.53bp](131,4)--(131,-33) node[midway,right=9bp]{首部};
+\draw[decorate,decoration={brace,amplitude=4bp},line width=.53bp](131,-56)--(131,-77) node[midway,right=9bp]{主体};
+\end{tikzpicture}\par
+

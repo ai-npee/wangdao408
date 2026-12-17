@@ -1,0 +1,22 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,
+treen/.style={circle,draw,minimum size=13.5bp,inner sep=0pt,line width=.78bp},
+ subtreen/.style={ellipse,draw,line width=.75bp,minimum height=17bp,inner xsep=4bp}]
+\node[treen](dsA)at(31,7){$A$};
+\node[treen](dsB)at(0,26){$B$};
+\node[subtreen,minimum width=64bp](dsAll)at(61,30){$D$、$C$、$F$、$E$};
+\draw(dsB)--(dsA)--(dsAll);
+\node at(32,77){(a) 确定根结点};
+\begin{scope}[shift={(128,0)}]
+ \foreach \dsN/\dsX/\dsY in {A/31/7,B/11/23,C/52/23,D/33/43}
+  \node[treen](ds\dsN)at(\dsX,\dsY){$\dsN$};
+ \node[subtreen,minimum width=33bp](dsEF)at(77,43){$E$、$F$};
+ \draw(dsB)--(dsA)--(dsC)--(dsD)(dsC)--(dsEF);
+ \node at(44,77){(b) 确定右子树的根结点};
+\end{scope}
+\begin{scope}[shift={(254,0)}]
+ \foreach \dsN/\dsX/\dsY in {A/21/7,B/2/25,C/41/25,D/20/43,E/61/43,F/44/62}
+  \node[treen](ds\dsN)at(\dsX,\dsY){$\dsN$};
+ \draw(dsB)--(dsA)--(dsC)--(dsD)(dsC)--(dsE)--(dsF);
+ \node at(29,77){(c) 确定剩下的子树};
+\end{scope}
+\end{tikzpicture}%

@@ -1,0 +1,32 @@
+% Source page: pages-364; merge step and recursive mergesort algorithms.
+\Needspace{36bp}\leavevmode\booktarget{code:merge-sorted-adjacent-runs}\par
+\bookcodefile{listings/merge-sorted-adjacent-runs.c}
+\booknotice{在上述代码中，最后两个 \texttt{while} 循环仅有一个会执行。}
+\begin{booktext}
+在非递归的归并排序中，一趟归并操作是指：将当前序列划分为若干长度为 $h$ 的有序段，然后两两归并，形成长度为 $2h$ 的有序段。若序列总长度为 $n$，则每趟需调用 $\lceil n/(2h)\rceil$ 次 \bookxref{code:merge-sorted-adjacent-runs}{\texttt{Merge()}} 函数。整个排序过程共需进行 $\lceil\log_2 n\rceil$ 趟归并。
+
+递归形式的 2 路归并排序基于\textbf{分治策略}，其过程\bookxref{proc:two-way-merge-divide-and-conquer}{如下}。
+
+\leavevmode\booktarget{proc:two-way-merge-divide-and-conquer}\textbf{分解：}将含 $n$ 个元素的待排序表从中间分为两个子表，每个子表含约 $n/2$ 个元素。
+
+\textbf{递归求解：}对两个子表分别递归地进行归并排序。
+
+\textbf{合并：}合并两个已排序的子表得到排序结果。
+
+2 路归并排序的递归实现\bookxref{code:merge-sort-recursive}{如下}：
+\end{booktext}
+\Needspace{36bp}\leavevmode\booktarget{code:merge-sort-recursive}\par
+\bookcodefile{listings/merge-sort-recursive.c}
+\booktrack{2 路归并比较次数的分析（2024）}
+\begin{booktext}
+2 路归并排序算法的性能分析如下：
+
+\textbf{空间效率：}归并操作需要一个与待排序表等长的辅助数组，因此空间复杂度为 $O(n)$。
+
+\textbf{时间效率：}每趟归并需要遍历所有 $n$ 个元素，时间复杂度为 $O(n)$；共需进行 $\lceil\log_2 n\rceil$ 趟，总时间复杂度为 $O(n\log_2 n)$。
+
+\textbf{稳定性：}在归并过程中，当两个元素关键字相等时，优先取自前一段，从而保持了相同关键字元素的相对次序。因此 2 路归并排序是稳定的排序算法。
+
+\textbf{适用性：}归并排序仅需顺序访问元素，因此适用于顺序存储和链式存储的线性表。
+\end{booktext}
+\booknotice{一般而言，对 $N$ 个元素进行 $k$ 路归并排序时，排序的趟数 $m$ 满足 $k^m=N$，从而 $m=\log_k N$，又考虑到 $m$ 为整数，因此 $m=\lceil\log_k N\rceil$。这与前述的 2 路归并排序算法是一致的。}

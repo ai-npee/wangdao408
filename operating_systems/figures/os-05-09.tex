@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=.95bp,y=-1bp,line width=.65bp,t/.style={font=\fontsize{7.35bp}{8.45bp}\selectfont,inner sep=0bp,align=center},>=Stealth]
+\foreach \x/\machine in {0/A,51/B}{
+ \draw(\x,0)rectangle({\x+35},57.7);
+ \node[t]at({\x+17.5},-5.2){\machine 机};
+ \draw({\x+14},23)rectangle({\x+23.4},35);
+ \node[t]at({\x+18.7},40.8){缓冲区};
+}
+\draw(23.4,29)--(65,29);
+\node[t]at(43,66){(a) 单缓冲区};
+\foreach \x/\machine in {117/A,178/B}{
+ \draw(\x,0)rectangle({\x+44.3},57.7);
+ \node[t]at({\x+22.15},-5.2){\machine 机};
+}
+\foreach \x/\y/\lx/\word in {144.8/4.2/131.8/发送,144.8/39.6/131.8/接收,187.3/4.2/210.2/接收,187.3/39.6/210.2/发送}{
+ \draw(\x,\y)rectangle({\x+9.2},{\y+12.3});
+ \node[t]at(\lx,{\y+6.15}){\word\\缓冲区};
+}
+\draw[->](154,10.35)--(187.3,10.35); \draw[->](187.3,45.75)--(154,45.75);
+\node[t]at(169.5,66){(b) 双缓冲区};
+\end{tikzpicture}

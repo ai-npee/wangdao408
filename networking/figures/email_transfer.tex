@@ -1,0 +1,36 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.58bp,font=\wdsize{7.3}{8.65},>=Stealth]
+\input{figures/ch4_exercise_devices}
+\foreach \x/\y/\s in {142/39/1.08,153/37/1.06,156/36/1,150/36/.87}{
+\node[cloud,cloud puffs=12,cloud puff arc=111,draw,fill=white,minimum width=64bp,minimum height=41bp,inner sep=0pt,scale=\s]at(\x,\y){};}
+\node at(148,35){因特网};
+\draw(92,38)--(114,38) (185,38)--(200,38);
+\foreach \x in {76,222}{
+\draw[fill=black!8](\x,38)circle(21);
+\draw[fill=white](\x-8,41)rectangle++(15,15);
+\foreach \i in {1,...,4}{\draw[line width=.25bp](\x-8+\i*3,41)--++(0,15) (\x-8,41+\i*3)--++(15,0);}
+\draw[fill=white](\x-12,23)rectangle++(25,14);
+\draw[fill=black!7](\x-8,25.6)rectangle++(14,9);
+\draw(\x-8,34.6)--(\x-1,29.6)--(\x+6,34.6) (\x-8,25.6)--(\x-3,30.8) (\x+6,25.6)--(\x+1,30.8);
+\draw(\x+6,34.6)--(\x+9,34.6)--(\x+9,26.8)--(\x+6,26.8);}
+\foreach \x/\s in {24/1,269/-1}{
+\begin{scope}[xshift=\x bp,xscale=\s]
+\pic[scale=.75]at(0,39){reviewpc};
+\draw(7,36)--(-13,34)--(-14,19) (7,36)--(9,18)--(-8,17)--(-6,34);
+\draw[fill=black!57](-17,44)circle(2.5);
+\draw[fill=black!28](-17,41)--(-13,38)--(-9,37)--(-10,34)--(-16,34)--(-17,29)--(-22,31)--(-22,37)--cycle;
+\draw[line width=2bp](-19,30)--(-13,29)--(-14,22);
+\draw(-23,35)--(-23,24)--(-16,24) (-21,24)--(-21,18);
+\end{scope}}
+\draw[->](25,44) to[bend left=21] (68,33);
+\draw[->](83,34) to[bend left=31] (221,51);
+\draw[->](224,51) to[bend left=25] (267,44);
+\draw(21,18)--(21,13) (68,22)--(53,9) (79,18)--(97,5)
+ (222,54)--(205,72) (219,18)--(193,4) (264,40)--(260,22);
+\node at(37,64){发件人(发送邮件)};\node at(46,55){SMTP};
+\node at(150,82){(发送邮件)};\node at(150,73){SMTP};
+\node at(202,78){用户邮箱};\node at(239,73){(读取邮件)};\node at(239,64){POP3};
+\node at(278,68){收件人};
+\node at(17,7){用户代理};\node at(52,1.5){邮件缓存};\node at(103,-1){发送端邮件服务器};
+\node at(185,-1){接收端邮件服务器};\node at(261,16){用户代理};
+\end{tikzpicture}
+

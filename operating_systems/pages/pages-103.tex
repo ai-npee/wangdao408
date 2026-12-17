@@ -1,0 +1,48 @@
+% Source page: pages-103
+\ossubpoint{硬件指令方法——Swap 指令}
+\begin{booktext}
+Swap 指令的功能是原子地交换两个变量的值。其功能描述如下：
+\end{booktext}
+\begin{bookcode}
+void Swap(boolean *a, boolean *b){
+    boolean temp=*a;
+    *a=*b;
+    *b=temp;
+}
+\end{bookcode}
+\booknotice{以上对 TS 和 Swap 指令的描述仅为功能示意，实际由硬件逻辑实现，不会被中断。}
+\booktrack{Swap 指令实现互斥的原理与分析（2018、2023）}
+\begin{booktext}
+使用 Swap 指令管理临界区时，需要为每个临界资源设置一个共享布尔变量 lock（初值为 false）；并在每个进程中定义一个局部布尔变量 key，\bookbold{每次尝试进入临界区前将其初始化为 true}。其工作原理与 TS 指令本质相同：通过一次原子操作，既获取锁的当前状态，又将锁置为占用。具体过程如下：进程执行 Swap(\&lock,\&key)后，key 中保存了 lock 的旧值。若 \(\text{key}=\text{false}\)，说明此前无进程持有锁，当前进程成功获得访问权；若 \(\text{key}=\text{true}\)，说明锁已被占用，进程需继续循环等待。因此，进入临界区的条件是 key 变为 false。典型实现如下：
+\end{booktext}
+\begin{bookcode}
+boolean key=true;
+while(key!=false)
+    Swap(&lock, &key);
+进程的临界区代码段;
+lock=false;
+进程的其他代码;
+\end{bookcode}
+\begin{booktext}
+硬件指令方法实现互斥的\bookbold{优点}：\bookcircled{1} 实现简单，正确性易于验证。\bookcircled{2} 支持任意数量的进程，并适用于多处理器系统。\bookcircled{3} 系统中可存在多个临界区，只需为每个临界区分配独立的 lock 变量。\bookbold{缺点}：\bookcircled{1} 等待进程持续执行 Swap 指令，形成\bookbold{忙等待}，\bookbold{无法实现“让权等待”}，造成 CPU 资源浪费。\bookcircled{2} 锁的获取顺序不确定，可能导致某些进程长期无法获得访问机会，产生“饥饿”现象。
+
+无论是软件还是硬件实现方法，都应重点理解其执行逻辑与同步思想。需注意：上述代码并非实际编程接口，而是描述进程间同步与互斥的\bookbold{抽象模型}。在真实操作系统中，这些底层机制已被封装在信号量、互斥锁等高级同步原语中，用户通常无须直接编写忙等待循环。
+\end{booktext}
+\booksubsection{互斥锁}\label{subsec:os-mutex-lock}
+\begin{booktext}
+解决临界区问题最简单的工具是\bookkai{互斥锁}（mutex lock）。一个进程在进入临界区前调用 \mbox{acquire()}以获得锁；在退出临界区时调用 \mbox{release()}以释放锁。每个互斥锁包含一个布尔变量 \mbox{available}，用于表示锁是否可用。若锁可用，则调用 \mbox{acquire()}会成功，并将锁置为不可用。当一个进程试图获取不可用的锁时，它将被阻塞，直到锁被释放。其过程描述如下：
+\end{booktext}
+\Needspace{99bp}
+\begin{bookcode}
+acquire(){                   //获得锁的定义
+    while(!available)
+        ;                    //忙等待
+    available=false;         //获得锁
+}
+release(){                   //释放锁的定义
+    available=true;          //释放锁
+}
+\end{bookcode}
+\begin{booktext}
+acquire()或 release()的执行必须是原子操作，因此互斥锁通常采用硬件机制来实现。
+\end{booktext}

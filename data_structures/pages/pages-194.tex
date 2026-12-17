@@ -1,0 +1,26 @@
+% Source page: pages-194; Chapter 6 opens, with graph definition.
+\bookchapter{图}\label{ch:graphs}
+\bookrole{考纲内容}
+\begin{bookoutline}
+\item 图的基本概念
+\item 图的存储及基本操作
+\bookdetail{邻接矩阵；邻接表；邻接多重表；十字链表}
+\item 图的遍历
+\bookdetail{深度优先搜索；广度优先搜索}
+\item 图的基本应用
+\bookdetail{最小（代价）生成树；最短路径；拓扑排序；关键路径}
+\end{bookoutline}
+\bookrole{知识框架}
+\begin{bookmap}
+\input{figures/graphs-chapter-map}
+\end{bookmap}
+\bookrole{复习提示}
+\begin{booktext}
+图算法整体难度较大，应重点掌握深度优先搜索与广度优先搜索。理解图的基本概念与性质，掌握邻接矩阵、邻接表、邻接多重表和十字链表等存储结构及其特点，并能进行结构间的转换。掌握基于这些结构的遍历操作及典型应用，如拓扑排序、最小生成树、最短路径和关键路径等。图算法较多，通常只需掌握其核心思想与实现步骤，代码实现并非重点。
+\end{booktext}
+\Needspace{85bp}
+\booksection{图的基本概念}\label{sec:graph-basics}
+\booksubsection{图的定义}\label{subsec:graph-definition}
+\begin{booktext}
+图 $G$ 由\textbf{顶点集} $V$ 和\textbf{边集} $E$ 组成，记为 $G=(V,E)$。其中，$V(G)$ 表示图 $G$ 中顶点的\textbf{有限非空集}；$E(G)$ 表示图 $G$ 中顶点之间的关系（边）集合。若 $V=\{v_1,v_2,\ldots,v_n\}$，则用 $|V|$ 表示图 $G$ 中顶点的数量，$E=\{(u,v)\mid u\in V,v\in V\}$，用 $|E|$ 表示图 $G$ 中边的数量。
+\end{booktext}

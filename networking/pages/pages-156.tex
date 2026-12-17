@@ -1,0 +1,21 @@
+% Source page: pages-156
+\NetProofPage
+\bookquestion{下列关于 ICMP 报文的说法中，错误的是（\quad）。}
+\bookchoices[mode=vertical]{ICMP 报文封装在数据链路层帧中发送}{ICMP 报文可以用于报告 IP 数据报发送错误}{ICMP 报文封装在 IP 数据报中发送}{对于已经携带 ICMP 差错报文的分组，不再产生 ICMP 差错报文}
+\bookquestion{下列关于 ICMP 差错报文的描述中，错误的是（\quad）。}
+\bookchoices[mode=vertical]{ICMP 报文分为差错报告报文和询问报文两类}{对于已经分片的分组，只对第一个分片产生 ICMP 差错报文}{PING 使用了 ICMP 差错报文}{对于多播的分组，不产生 ICMP 差错报文}
+\bookquestion{\bookbold{【2010 统考真题】}某网络的 IP 地址空间为 192.168.5.0/24，采用定长子网划分，子网掩码为 255.255.255.248，则该网络中的最大子网个数、每个子网内的最大可分配地址个数分别是（\quad）。}
+\bookchoices[mode=four]{32，8}{32，6}{8，32}{8，30}
+\bookquestion{\bookbold{【2010 统考真题】}若路由器 R 因为拥塞丢弃 IP 分组，则此时 R 可向发出该 IP 分组的源主机发送的 ICMP 报文类型是（\quad）。}
+\bookchoices[mode=four]{路由重定向}{目的不可达}{源点抑制}{超时}
+\bookquestion{\bookbold{【2011 统考真题】}在子网 192.168.4.0/30 中，能接收目的地址为 192.168.4.3 的 IP 分组的最大主机数是（\quad）。}
+\bookchoices[mode=four]{0}{1}{2}{4}
+\bookquestion{\bookbold{【2011 统考真题】}某网络拓扑\bookxref{fig:ch4-ipv4-q53-routing}{如下图所示}，路由器 R1 只有到达子网 192.168.1.0/24 的路由。为使 R1 可以将 IP 分组正确地路由到图中的所有子网，在 R1 中需要增加的一条路由（目的网络，子网掩码，下一跳）是（\quad）。}
+\NetUnnumbered{figures/ch4_ipv4_q53_routing}{fig:ch4-ipv4-q53-routing}
+\bookchoices[mode=vertical]{\makebox[70bp][l]{192.168.2.0}\makebox[94bp][l]{255.255.255.128}192.168.1.1}{\makebox[70bp][l]{192.168.2.0}\makebox[94bp][l]{255.255.255.0}192.168.1.1}{\makebox[70bp][l]{192.168.2.0}\makebox[94bp][l]{255.255.255.128}192.168.1.2}{\makebox[70bp][l]{192.168.2.0}\makebox[94bp][l]{255.255.255.0}192.168.1.2}
+\bookquestion{\bookbold{【2012 统考真题】}某主机的 IP 地址为 180.80.77.55，子网掩码为 255.255.252.0。若该主机向其所在子网发送广播分组，则目的地址可以是（\quad）。}
+\bookchoices[mode=four]{180.80.76.0}{180.80.76.255}{180.80.77.255}{180.80.79.255}
+\bookquestion{\bookbold{【2012 统考真题】}ARP 的功能是（\quad）。}
+\bookchoices[mode=two]{根据 IP 地址查询 MAC 地址}{根据 MAC 地址查询 IP 地址}{根据域名查询 IP 地址}{根据 IP 地址查询域名}
+\bookquestion{\bookbold{【2012 统考真题】}在 TCP/IP 体系结构中，直接为 ICMP 提供服务的协议是（\quad）。}
+\bookchoices[mode=four]{PPP}{IP}{UDP}{TCP}

@@ -1,0 +1,11 @@
+% Source page: pages-289; deletion case 2, with indeterminate white nodes.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.5}{9},>=stealth,every node/.style={inner sep=.3bp}]
+\input{figures/red-black-figure-tools}\input{figures/red-black-deletion-rotation-tools}
+\def\rbdeletestylee{rbgray}
+\rbdeleteinit{rbwhite}{rbwhite}{rbblack}
+\draw[dashed,->](82,-11)--(119,-11);\node at(100,-3){情况2};
+\begin{scope}[shift={(201,0)}]
+\rbdeleteleft{rbwhite}{rbblack}{rbblack}{rbwhite}{rbblack}
+\end{scope}
+\rbdeletelegend{-61}{-61}
+\end{tikzpicture}

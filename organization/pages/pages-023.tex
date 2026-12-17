@@ -1,0 +1,65 @@
+% Source page: pages-023
+\bookpoint{机器数的定点表示}
+\begin{booktext}
+根据小数点位置是否固定，计算机中的数值表示分为定点表示和浮点表示。
+
+定点表示用于表示\bookbold{定点小数}和\bookbold{定点整数}。
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{定点小数}。表示纯小数，约定小数点位于符号位之后、数值部分最高位之前。若数据 $X=x_0x_1x_2\cdots x_n$（其中 $x_0$ 为符号位，$x_1\sim x_n$ 为数值位，$x_1$ 为最高有效位），其在计算机中的表示形式如\bookfigref{fig:fixed-fraction} 所示。
+\item \bookkai{定点整数}。表示纯整数，约定小数点位于数值部分最低位之后。若数据 $X=x_0x_1x_2\cdots x_n$（其中 $x_0$ 为符号位，$x_1\sim x_n$ 为数值位，$x_n$ 为最低有效位），其表示形式如\bookfigref{fig:fixed-integer} 所示。
+\end{booksteps}
+\orgfixedpair
+\begin{booktext}
+事实上，在机器内部并没有小数点，只是人为约定了小数点的位置。因此，在定点数的编码和运算中，无须区分该数表示的是小数还是整数，而只需关心符号位和数值位即可。
+
+定点数的编码表示法主要有四种：原码、补码、反码和移码。
+\end{booktext}
+\bookpoint{原码、补码、反码、移码}
+\orgcomponent{原码表示法}
+\begin{booktext}
+用机器数的最高位表示数的符号，其余各位表示数的绝对值。原码的定义如下。
+\[
+[x]_{\text{原}}=
+\begin{cases}
+0,x,&0\le x<2^n\\
+2^n-x=2^n+|x|,&-2^n<x\le0
+\end{cases}
+\quad (x\text{ 是真值，字长为 }n+1)
+\]
+例如，若字长为 8 位，$x_1=+1110$，$x_2=-1110$，则其原码表示分别为 $[x_1]_{\text{原}}=\mathbf{0},0001110$，$[x_2]_{\text{原}}=2^7+1110=\mathbf{1},0001110$。
+
+对于 $n+1$ 位原码整数，其表示范围为 $-(2^n-1)\le x\le 2^n-1$（关于原点对称）。
+\end{booktext}
+\booknotice{零的原码表示有正零和负零两种形式，即 $[+0]_{\text{原}}=\mathbf{0},0000000$ 和 $[-0]_{\text{原}}=\mathbf{1},0000000$。}
+\begin{booktext}
+原码表示的\bookbold{优点}：\bookcircled{1} 与真值的对应关系简单、直观，转换简便；\bookcircled{2} 用原码实现乘除运算比较简便。\bookbold{缺点}：\bookcircled{1} 零的表示不唯一，存在$\pm0$ 两种编码；\bookcircled{2} 用原码实现加减运算比较复杂。
+\end{booktext}
+\orgcomponent{补码表示法}
+\begin{booktext}
+补码表示法的\bookbold{加法和减法运算均可通过加法器统一实现}。正数的补码与原码相同，负数的补码等于\bookbold{模}（$n+1$ 位补码的模为 $2^{n+1}$）与该负数绝对值之差。补码的定义如下。
+\[
+[x]_{\text{补}}=
+\begin{cases}
+0,x,&0\le x<2^n\\
+2^{n+1}+x=2^{n+1}-|x|,&-2^n\le x<0
+\end{cases}
+\quad(\mathrm{mod}\ 2^{n+1})
+\]
+等价地，无论是正数还是负数，$[x]_{\text{补}}=2^{n+1}+x$（$-2^n\le x<2^n,\ \mathrm{mod}\ 2^{n+1}$）。
+
+例如，若字长为 8 位，$x_1=+1010$，$x_2=-1101$，则其补码表示分别为 $[x_1]_{\text{补}}=\mathbf{0},0001010$，$[x_2]_{\text{补}}=2^8-|x_2|=\mathbf{1},1110011$。
+\end{booktext}
+\booktrack{补码的表示范围（2010、2013、2014、2022）}
+\begin{booktext}
+对于 $n+1$ 位补码整数，其表示范围为 $-2^n\le x\le2^n-1$（比原码多表示一个负数，即 $-2^n$）。
+\end{booktext}
+\begin{orgbullets}
+\item 几个特殊值的补码（$n+1$ 位）：
+\end{orgbullets}
+\begin{booksteps}
+\item $[+0]_{\text{补}}=[-0]_{\text{补}}=\mathbf{0},00\cdots0$（全 0），\bookbold{零的补码表示是唯一的}。
+\item $[-1]_{\text{补}}=2^{n+1}-1=\mathbf{1},11\cdots1$（全 1）。
+\item \bookbold{最大正整数}：$[2^n-1]_{\text{补}}=\mathbf{0},11\cdots1$（符号位为 0，数值位全 1）。
+\item \bookbold{最小负整数}：$[-2^n]_{\text{补}}=\mathbf{1},00\cdots0$（符号位为 1，数值位全 0）。
+\end{booksteps}

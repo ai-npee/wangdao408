@@ -1,0 +1,11 @@
+% Source page: pages-123; advertising and QR are excluded.
+\Needspace{80bp}
+\booksummarytitle{归纳总结}{sec:kmp-summary}
+\begin{booktext}
+学习 KMP 算法时，应从暴力匹配的低效性入手：主串指针的回溯会导致大量重复比较。实际上，已匹配的部分恰好是模式串的一个前缀，而每次回溯相当于将模式串与其自身的某个前缀反复比对。为了提升效率，需要深入分析模式串自身的结构。当某个字符失配时，若已匹配部分存在一个与模式串前缀相等的后缀（最长相等前后缀），则可将模式串滑动至该前后缀对齐的位置（对齐部分显然无须重新比较），直接从主串当前失配位置继续匹配即可。KMP 算法的核心是通过预计算每个失配位置的最佳跳转位置（如 \texttt{next} 数组），避免无效比较，从而实现高效匹配。
+\end{booktext}
+\Needspace{55bp}
+\booksummarytitle{思维拓展}{sec:kmp-extension}
+\begin{booktext}
+编程实现：模式串在主串中有多少个完全匹配的子串？\bookkai{注意，统考应不会考 KMP 算法题。}
+\end{booktext}

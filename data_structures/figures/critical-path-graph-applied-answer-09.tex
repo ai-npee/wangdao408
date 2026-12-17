@@ -1,0 +1,10 @@
+% Source page: pages-258; same original graph is shown twice, then with doubled critical arrows.
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,font=\wdsize{7.8}{9.2},every node/.style={inner sep=1bp}]
+\tikzset{dv/.style={circle,draw,minimum size=14bp,inner sep=0bp,line width=.65bp}}
+\foreach \id/\x/\y in {0/0/19,1/0/-19,2/46/0,3/93/19,4/93/-19,5/140/0}{\node[dv](v\id)at(\x,\y){\id};}
+\foreach \a/\b/\w/\side/\critical in {0/1/4/left/1,0/2/6/above right/0,1/2/5/below right/1,2/3/4/above left/1,2/4/3/below left/0,3/5/3/above right/1,4/5/3/below right/0}{
+ \ifnum\critical=\DSCriticalHighlight\relax\ifnum\critical=1
+   \draw[->,double=white,double distance=.65bp,line width=.35bp](v\a)--node[\side]{\w}(v\b);
+ \else\draw[->](v\a)--node[\side]{\w}(v\b);\fi
+ \else\draw[->](v\a)--node[\side]{\w}(v\b);\fi}
+\end{tikzpicture}

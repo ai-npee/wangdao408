@@ -1,0 +1,34 @@
+% Source printed p271; Q06 completed on printed p272 and entered there.
+\begin{booktext}
+对于多级目录结构而言，保护需求不仅限于单个文件，还需要涵盖子目录及其全部内容。由于目录操作与文件操作存在较大差异，系统还必须提供专门的目录保护机制。
+\end{booktext}
+\booksubsection{本节小结}\label{subsec:os-files-directory-summary}
+\begin{booktext}
+本节开头提出的问题的参考答案如下。
+
+\bookkai{1）目录管理的基本要求是什么？}
+
+\bookcircled{1} 实现\bookbold{“按名存取”}，这是目录管理最基本的功能。\bookcircled{2} \bookbold{提高目录检索速度}，从而加快文件的存取效率。\bookcircled{3} 为\bookbold{支持安全共享}，目录需要提供访问控制信息，以管理不同用户对文件的使用权限。\bookcircled{4} \bookbold{支持重名}，允许不同用户为各自的文件使用相同的名称。
+
+\bookkai{2）在目录中查找某个文件可采用哪些方法？}
+
+可采用线性列表法或哈希表法。\bookbold{线性列表法}将文件名组织成一个线性表，查找时依次与各表项比较；若文件名有序，则可采用折半查找。但插入新文件需要维护有序性，带来额外开销。\bookbold{哈希表法}通过哈希函数将文件名映射为指向目录项的指针，查找迅速，但需要妥善处理哈希冲突。
+
+\bookkai{3）单个文件的逻辑结构与物理结构之间是否存在制约关系？}
+
+文件的逻辑结构是用户可见的组织形式，即从用户视角所见的文件全貌；而物理结构则是文件在存储器上的实际存放方式，与存取方法及存储介质特性密切相关。二者虽无直接制约关系，\bookbold{但若物理结构选择不当，则难以体现逻辑结构的特点}。例如，一个逻辑上为顺序结构的文件，若采用隐式链接的物理结构，即使理论上能快速定位某条记录，实际仍需在磁盘上逐块查找。
+
+学到这里，读者应能体会到：现代操作系统的设计思想中，处处可见面向对象程序设计的影子。本章所学的“文件”，实质上是一种\bookbold{抽象数据类型}，即一种数据结构。若读者在此之前已学完数据结构，则面对新数据结构时，自然会关注其逻辑结构、物理结构及所支持的操作。
+\end{booktext}
+\booksubsection{本节习题精选}\label{subsec:os-files-directory-practice}
+\bookgroup{单项选择题}
+\bookquestion{\bookkai{当文件被打开时，需要将磁盘索引节点拷贝到内存的索引节点，下列属于内存索引节点中有而磁盘索引节点中没有的内容是（\enspace）。}}\label{ex:os-files-directory-mcq-01}
+\bookchoices[mode=four]{\bookkai{访问计数值}}{\bookkai{文件物理地址}}{\bookkai{文件长度}}{\bookkai{文件类型}}
+\bookquestion{\bookkai{目录文件存放的信息是（\enspace）。}}\label{ex:os-files-directory-mcq-02}
+\bookchoices[mode=two]{\bookkai{某一文件存放的数据信息}}{\bookkai{某一文件的文件目录}}{\bookkai{该目录中所有数据文件目录}}{\bookkai{该目录中所有子目录和数据文件的目录}}
+\bookquestion{\bookkai{FAT32 的文件目录项不包括（\enspace）。}}\label{ex:os-files-directory-mcq-03}
+\bookchoices[mode=two]{\bookkai{文件名}}{\bookkai{文件访问权限说明}}{\bookkai{文件控制块的物理位置}}{\bookkai{文件所在的物理位置}}
+\bookquestion{\bookkai{有些操作系统中将文件描述信息从目录项中分离出来，这样做的好处是（\enspace）。}}\label{ex:os-files-directory-mcq-04}
+\bookchoices[mode=two]{\bookkai{减少读文件时的 I/O 信息量}}{\bookkai{减少写文件时的 I/O 信息量}}{\bookkai{减少查找文件时的 I/O 信息量}}{\bookkai{减少复制文件时的 I/O 信息量}}
+\bookquestion{\bookkai{下列选项中，（\enspace）不是为了提升文件系统性能的操作。}}\label{ex:os-files-directory-mcq-05}
+\bookchoices[mode=four]{\bookkai{目录项分解}}{\bookkai{文件高速缓存}}{\bookkai{磁盘调度算法}}{\bookkai{异步 I/O}}

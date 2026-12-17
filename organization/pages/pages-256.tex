@@ -1,0 +1,54 @@
+\wdrow{\wdoptionbox{379bp}{取指令阶段和指令译码阶段不需要控制信号的控制}}
+\bookquestion{下列关于结构冒险的叙述中，正确的是（\quad）。}\label{ex:pipeline-q09}
+\begin{orgromanlist}
+\item 结构冒险是指多条指令在同一时钟周期争用同一个硬件资源
+\item 规定每条指令只能在指定流水段访问特定功能部件，可减少结构冒险
+\item 通过重复设置功能部件（如多个 ALU）可以避免结构冒险
+\item 将数据 Cache 与指令 Cache 分离，可解决取指和取数同时访存引起的结构冒险
+\end{orgromanlist}
+\bookchoices[mode=four]{I、II、IV}{I、II、III}{I、III、IV}{I、II、III 和 IV}
+\bookquestion{指令流水线中出现数据相关时流水线将受阻，（\quad）可部分解决数据相关问题。}\label{ex:pipeline-q10}
+\bookchoices[mode=two]{增加硬件资源}{采用旁路技术}{采用分支预测技术}{以上都可以}
+\bookquestion{下列关于数据冒险和转发技术的叙述中，正确的是（\quad）。}\label{ex:pipeline-q11}
+\begin{orgromanlist}
+\item 并非所有数据冒险都能通过转发技术解决
+\item 五段流水线中 load-use 数据冒险会引起至少一个时钟周期的阻塞
+\item 前面的分支指令和后面的 ALU 运算指令之间肯定不会发生数据冒险
+\end{orgromanlist}
+\bookchoices[mode=four]{I、II}{I、III}{II、III}{I、II、III}
+\bookquestion{下列关于数据冒险的叙述中，正确的是（\quad）。}\label{ex:pipeline-q12}
+\begin{orgromanlist}
+\item 数据冒险是指后面指令用到的数据还未来得及由前面的指令产生
+\item 在发生数据冒险的指令之间插入空操作指令能避免数据冒险
+\item 采用转发（旁路）技术可以解决一部分数据冒险现象
+\item 通过编译器调整指令顺序可解决部分数据冒险
+\end{orgromanlist}
+\bookchoices[mode=four]{I、II、IV}{I、II、III}{I、III、IV}{I、II、III 和 IV}
+\bookquestion{下列指令序列中，指令 I1 和 I3、I2 和 I3 之间发生数据相关。假定采用“取指、译码/取数、执行、访存、写回”五段流水线方式，那么在采用转发技术时，需要在指令 I3 之前加入（\quad）条空操作指令才能使这段程序不发生数据冒险。}\label{ex:pipeline-q13}
+\bookgrid{\begin{tabular}{@{}l@{\qquad}l@{}}
+I1：add\quad r1, r0, 1 & \# (r1) $\gets$ (r0) $+$ 1\\
+I2：load\quad r3, 12(r2) & \# (r3) $\gets$ M[(r2) $+$ 12]\\
+I3：add\quad r5, r3, r1 & \# (r5) $\gets$ (r3) $+$ (r1)
+\end{tabular}}
+\bookchoices[mode=four]{3}{2}{0}{1}
+\bookquestion{下面关于控制冒险的描述中，错误的是（\quad）。}\label{ex:pipeline-q14}
+\begin{orgromanlist}
+\item 无条件转移指令不会发生控制冒险
+\item 在分支指令加入若干空操作指令可以避免控制冒险
+\item 采用转发（旁路）技术，可以解决部分控制冒险
+\item 中断或异常也会引起控制冒险
+\item 流水段的数量与控制冒险引发的开销无关
+\end{orgromanlist}
+\bookchoices[mode=four]{I、IV、V}{III、V}{I、III、IV}{I、III、V}
+\bookquestion{下列关于分支预测的叙述中，正确的是（\quad）。}\label{ex:pipeline-q15}
+\begin{orgromanlist}
+\item 分支预测技术可用于处理控制冒险和数据冒险
+\item 使用静态预测技术时，每次的预测结果是一样的
+\item 动态预测技术通常比静态预测技术的预测成功率高
+\item 若预测错误，已被错误放入流水线执行的指令必须被舍弃
+\end{orgromanlist}
+\bookchoices[mode=four]{I、II、III}{I、II、IV}{II、III、IV}{I、II、III、IV}
+\bookquestion{下列关于指令流水线和指令执行效率的叙述中，错误的是（\quad）。}\label{ex:pipeline-q16}
+\setcounter{wdoption}{0}
+\wdrow{\wdoptionbox{379bp}{加倍增加流水段个数不能成倍提高指令执行效率}}
+

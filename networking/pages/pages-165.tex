@@ -1,0 +1,45 @@
+% Source page: pages-165
+\NetProofPage
+\begin{NetPracticeSteps}
+\setcounter{enumi}{2}
+\item 若公司总部为工程部网络分配的 IP 地址空间是 10.10.10.0/24，工程部进一步将该 IP 地址空间分配给 3 个子网，其中生活区子网可分配 IP 地址数不少于 120 个，作业区子网和管理区子网可分配 IP 地址数均不少于 60 个，且主机 H 已正确配置了 IP 地址，则作业区子网、管理区子网和生活区子网的子网地址分别是什么（给出 CIDR 形式）？
+\end{NetPracticeSteps}
+\booksubsection{答案与解析}\label{subsec:ipv4-practice-solutions}
+\bookgroup{单项选择题}
+\setcounter{wdquestion}{0}
+\bookquestion{C}
+\begin{booktext}
+TCP 和 UDP 是传输层协议，IP、ICMP、ARP、RARP（逆地址解析协议）是网络层协议。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+协议字段表示使用 IP 的上层协议，如值为 6 表示 TCP，值为 17 表示 UDP。版本字段表示 IP 的版本，值为 4 表示 IPv4，值为 6 表示 IPv6。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+在首部中有三个关于长度的标记：首部长度、总长度和片偏移，基本单位分别为 4B、1B 和 8B。IP 分组的首部长度必须是 4B 的整数倍，取值范围是 5～15（默认值是 5）。因为 IP 分组的首部长度是可变的，所以首部长度字段必不可少。总长度字段给出 IP 分组的总长度，单位是字节，包括分组首部和数据部分的长度。数据部分的长度可以从总长度减去分组首部长度计算。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+检验和字段只检查 IP 数据报的首部，不包括数据部分，选项 A 错误。计算检验和的方法是：先把 IP 数据报的首部划分为许多 16 比特的序列，用反码算术运算把所有 16 比特相加后，将得到的和的反码写入检验和字段，选项 B 正确。IP 并不要求源主机重传有差错的 IP 数据报，保证无差错传输是由 TCP 完成的。另一方面，首部检验和只能检验 IP 数据报的首部是否出错，但不知道首部中的源地址字段是否出错，若源地址出现差错，则将差错报文传送到错误的地址是没有任何意义的，因此接收方的网络层发现检验和出错后，就丢弃该数据报，但不会发送差错报文，选项 C 错误。IP 数据报的检验和的计算不需要加入伪首部，伪首部用于计算 UDP 或 TCP 检验和，选项 D 错误。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+在数据链路层，MAC 地址用来标识主机或路由器，数据报到达具体的目的网络后，需要知道目的主机的 MAC 地址才能成功送达，因此需要将 IP 地址转换成对应的 MAC 地址，即物理地址。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+数据报被分片后，每个分片都独立地传输到目的地，其间有可能会经过不同的路径，而最后在目的端主机分组才能被重组。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+在 IP 首部中，标识字段的用途是让目标机器确认一个新到达的分片是否属于同一个数据报，用于重组分片后的 IP 数据报。标志字段中的 DF 表示是否允许分片，MF 表示后面是否还有分片。片偏移则指出分组在分片后某片在原分组中的相对位置。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+片偏移标识该分片所携带数据在原始分组所携带数据中的相对位置，以 8B 为单位。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+片偏移以 8B 为偏移单位，它指出数据报在分片后，某片在原数据报中的相对位置。若片偏%
+\NetBridgeBatchContinue

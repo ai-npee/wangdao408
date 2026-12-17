@@ -1,0 +1,19 @@
+\begin{tikzpicture}[ds list diagram]
+\DSStringBlock{0}{0}{A,B,C,D,{}}
+\DSStringBlock{93}{0}{E,F,G,H,{}}
+\DSStringBlock{186}{0}{I,\#,\#,\#,\texttt{\char94}}
+\draw[->](-19,7)--(-19,-.8)--(0,-.8)
+ (72.5,0)--(93,0) (165.5,0)--(186,0);
+\node[anchor=south]at(-19,7.8){head};
+\node at(127,-15.5){\booksubfig{结点大小为4的链表}};
+
+\DSStringBlock{0}{-37}{A,{}}
+\DSStringBlock{48}{-37}{B,{}}
+\DSStringBlock{96}{-37}{C,{}}
+\DSStringBlock{171}{-37}{I,\texttt{\char94}}
+\draw[->](-19,-30)--(-19,-37.8)--(0,-37.8)
+ (27,-37)--(48,-37) (75,-37)--(96,-37) (121,-37)--(142,-37) (156,-37)--(171,-37);
+\node[anchor=south]at(-19,-29.2){head};
+\node at(149,-37){$\cdots$};
+\node at(127,-52.5){\booksubfig{结点大小为1的链表}};
+\end{tikzpicture}%

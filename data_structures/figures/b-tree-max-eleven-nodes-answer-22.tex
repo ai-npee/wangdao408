@@ -1,0 +1,12 @@
+% Source page: pages-315; 11-node B-tree extremal example.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.65}{9},>=stealth]
+\input{figures/b-tree-flow-tools}\tikzset{bnode/.append style={rounded corners=2bp,minimum height=11.5bp}}
+\btnode{r}{0}{0}{39}{A\qquad B}
+\btnode{a}{-75}{-28}{29}{C\enspace D}\btnode{b}{0}{-28}{22}{E}\btnode{c}{70}{-28}{22}{F}
+\btnode{d}{-109}{-53}{22}{G}\btnode{e}{-74}{-53}{22}{H}\btnode{f}{-39}{-53}{22}{I}
+\btnode{g}{-13}{-53}{22}{J}\btnode{h}{13}{-53}{22}{K}\btnode{i}{57}{-53}{22}{L}\btnode{j}{84}{-53}{22}{M}
+\draw[->](r.south west)--(a.north east) (r.south)--(b.north) (r.south east)--(c.north west);
+\draw[->](a.south west)--(d.north east) (a.south)--(e.north) (a.south east)--(f.north west)
+ (b.south west)--(g.north) (b.south east)--(h.north)
+ (c.south west)--(i.north) (c.south east)--(j.north);
+\end{tikzpicture}

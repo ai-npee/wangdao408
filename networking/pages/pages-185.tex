@@ -1,0 +1,39 @@
+% Source page: pages-185
+\NetProofPage
+\wdrow{\wdoptionbox{379bp}{0008:0000:0000:0000:00D0:0123:CDEF:089A}}
+\bookquestion{下列关于 IPv6 的描述中，错误的是（\quad）。}
+\bookchoices[mode=vertical]{IPv6 的首部长度是不可变的}{IPv6 不允许在中间路由器进行分片}{IPv6 采用了 16B 的地址，在可预见的将来不会用完}{IPv6 使用了首部检验和来保证传输的正确性}
+\bookquestion{若一个路由器收到的 IPv6 数据报因太大而不能转发到链路上，则路由器将把该数据报（\quad）。}
+\bookchoices[mode=two]{丢弃}{暂存}{分片}{转发至能支持该数据报的链路上}
+\bookquestion{\bookbold{【2023 统考真题】}下列关于 IPv4 和 IPv6 的叙述中，正确的是（\quad）。}
+\wdrow{I.\quad IPv6 地址空间是 IPv4 地址空间的 96 倍}
+\wdrow{II.\quad IPv4 首部和 IPv6 基本首部的长度均可变}
+\wdrow{III.\quad IPv4 向 IPv6 过渡可以采用双协议栈和隧道技术}
+\wdrow{IV.\quad IPv6 首部的 Hop Limit 字段等价于 IPv4 首部的 TTL 字段}
+\bookchoices[mode=four]{仅 I、II}{仅 I、IV}{仅 II、III}{仅 III、IV}
+\booksubsection{答案与解析}\label{subsec:ipv6-practice-solutions}
+\NetSingleHeading
+\bookquestion{D}
+\begin{booktext}
+IPv6 的地址用 16B（128 比特）表示，比 IPv4 长得多，地址空间是 IPv4 的 \(2^{96}\) 倍。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+IPv6 采用 128 位地址。IPv6 减少了首部字段数量，仅包含 8 个字段。IPv6 支持 QoS（指在有限的带宽资源下，为业务提供端到端的服务质量保证），以满足实时、多媒体通信的需要。因为目前网络传输介质的可靠性较高，所以出现比特错误的可能性很低，且数据链路层和传输层有自己的检验，为了效率，IPv6 没有检验和字段。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+使用零压缩法时，双冒号“::”（表示零压缩）在一个地址中只能出现一次。也就是说，当有多处不相邻的 0 时，只能用“::”代表其中的一处。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+冒号十六进制记法表示 IPv6 地址的规则：\NetCircled{1} 多个连续区域为 0，可进行零压缩，但一个地址仅可出现一次零压缩。\NetCircled{2} 每个区域开头的 0 可省略，结尾的 0 不可省略。按照规则先将题中零压缩的部分展开，得到 \mbox{8:0000:0000:0000:D0:123:CDEF:89A}；每个区域应该有 4 位十六进制数，不足 4 位则表示开头的 0 被省略，补充后得到 \mbox{0008:0000:0000:0000:00D0:0123:CDEF:089A}。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+IPv6 的首部长度是固定的，因此不需要首部长度字段。IPv6 取消了检验和字段，这样就加快了路由器处理数据报的速度。我们知道，数据链路层会丢弃检测出差错的帧，传输层也有相应的差错处理机制，因此网络层的差错检测可以精简掉。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+IPv6 中不允许在中间路由器进行分片。因此，若路由器发现到来的数据报太大而不能转发到%
+\NetIpvSixAnswerTail

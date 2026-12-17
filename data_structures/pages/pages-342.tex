@@ -1,0 +1,46 @@
+% Source page: pages-342; four continuation scan stages, pass results, and Fig. 8.4.
+\input{figures/quicksort-partition-scan-stages}
+\begin{center}
+\DSQuickScanStage{{\textbf{27}},38,65,97,76,13,{},{$\overline{49}$}}{0/i,1.98/i,6.10/j}{\draw[->](2.14,-8)--(2.14,-16)--(6.0,-16)--(6.0,-8);\draw[->](.15,-21)--(1.78,-21);}
+\end{center}
+\begin{booktext}
+\texttt{j} 继续向左扫描，找到小于枢轴的元素 13，将其复制到 \texttt{i} 所指位置。
+\end{booktext}
+\begin{center}
+\DSQuickScanStage{27,38,{},97,76,13,{\textbf{65}},{$\overline{49}$}}{1.92/i,5.08/j,6/j}{\draw[->](4.93,-8)--(4.93,-16)--(2.1,-16)--(2.1,-8);\draw[->](5.87,-21)--(5.36,-21);}
+\end{center}
+\begin{booktext}
+\texttt{i} 继续向右扫描，找到大于枢轴的元素 97，将其复制到 \texttt{j} 所指位置。
+\end{booktext}
+\begin{center}
+\DSQuickScanStage{27,38,{\textbf{13}},97,76,{},65,{$\overline{49}$}}{2/i,2.99/i,5.10/j}{\draw[->](3.14,-8)--(3.14,-15)--(4.95,-15)--(4.95,-8);\draw[->](2.15,-21)--(2.79,-21);}
+\end{center}
+\begin{booktext}
+如此交替进行，直到 \texttt{i} 与 \texttt{j} 相遇（\texttt{i==j}）。
+\end{booktext}
+\begin{center}
+\DSQuickScanStage{27,38,13,{},76,{\textbf{97}},65,{$\overline{49}$}}{2.79/i,3.15/j,5.03/j}{\draw[->](4.94,-21)--(3.45,-21);}
+\end{center}
+\booktrack{快速排序的中间过程的分析（2014、2019、2023）}
+\begin{booktext}
+此时，\texttt{i} 左侧的所有元素均小于 49，右侧的所有元素均大于或等于 49。将枢轴 49 放入 \texttt{i} 所指位置，即完成第一趟划分。原序列被分割为两个子序列，分别位于枢轴的左右两侧。
+\end{booktext}
+\begin{center}
+\begin{tabular}{@{}l*{8}{@{\hspace{10.5bp}}c}@{}}
+第一趟后：&\{27&38&13\}&\textbf{49}&\{76&97&65&$\overline{49}$\}
+\end{tabular}
+\end{center}
+\begin{booktext}
+接下来，对这两个子序列分别递归地应用同样的快速排序过程。若某子序列仅包含一个元素，则该子序列自然有序，无须进一步处理。
+\end{booktext}
+\begin{center}
+\begin{tabular}{@{}l*{8}{@{\hspace{10.5bp}}c}@{}}
+第二趟后：&\{13\}&\textbf{27}&\{38\}&\textbf{49}&\{$\overline{49}$&65\}&\textbf{76}&\{97\}\\
+第三趟后：&\textbf{13}&\textbf{27}&\textbf{38}&\textbf{49}&$\overline{\mathbf{49}}$&\{65\}&\textbf{76}&\textbf{97}\\
+第四趟后：&\textbf{13}&\textbf{27}&\textbf{38}&\textbf{49}&$\overline{\mathbf{49}}$&\textbf{65}&\textbf{76}&\textbf{97}
+\end{tabular}
+\end{center}
+\begin{booktext}
+整个递归调用的层次结构可以用一棵二叉树来表示，如\bookfigref{fig:quicksort-recursive-tree-stages} 所示。
+\end{booktext}
+\bookfigure{figures/quicksort-recursive-tree-stages}{快速排序的递归执行过程}{fig:quicksort-recursive-tree-stages}

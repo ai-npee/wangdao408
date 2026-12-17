@@ -1,0 +1,36 @@
+% Source page: pages-228; completes MST then opens weighted shortest path.
+同的连通分量（可通过并查集判断），则将该边加入 $T$；否则，舍弃此边，继续考察下一条权值最小的边。重复这一过程，直到所有顶点都属于同一个连通分量，此时得到的 $T$ 即为最小生成树。\bookfigref{fig:graph-kruskal-construction-stages} 展示了 Kruskal 算法构造最小生成树的过程。
+
+Kruskal 算法步骤如下：
+
+假设 $G=(V,E)$ 是连通图，其最小生成树 $T=(U,E_T)$，$E_T$ 是 $T$ 中的边集合。
+
+\textbf{初始化}：$U=V,E_T=\varnothing$。即每个顶点构成一棵独立的树，$T$ 此时是一个仅含 $|V|$ 个顶点的森林。
+
+\textbf{循环}（重复，直至 $T$ 成为一棵树）：按照边权值递增的顺序，从 $E-E_T$ 中选择一条边。若该边加入 $T$ 后不构成回路，则将其加入 $E_T$；否则舍弃，直到 $E_T$ 包含 $n-1$ 条边为止。
+\end{booktext}
+\bookfigure{figures/graph-kruskal-construction-stages}{Kruskal 算法构造最小生成树的过程}{fig:graph-kruskal-construction-stages}
+\begin{booktext}
+Kruskal 算法的简单实现如下：
+\end{booktext}
+\begin{bookannotatedcode}
+void Kruskal(V,T){
+    T=V;                           //初始化树 T，仅含顶点
+    numS=n;                        //连通分量数
+    while(numS>1){                 //若连通分量数大于 1
+        从 E 中取出权值最小的边(v,u);
+        if(v 和 u 属于 T 中不同的连通分量){
+        T=T¤DSGraphUnion«»{(v,u)};              //将此边加入生成树中
+        numS--;                   //连通分量数减 1
+        }
+    }
+}
+\end{bookannotatedcode}
+\begin{booktext}
+在 Kruskal 算法中，每当选择一条连接两棵不同树的边时，这两棵树将通过这条边合并为一棵更大的树，随着算法的进行，整个森林逐渐合并成一棵树。考虑到算法效率，在最坏情况下需要对所有的 $|E|$ 条边各扫描一次。通常，边会存储在一个堆（\bookxref{ch:searching}{见第 7 章}）中，每次从中选出最小权值的边所需时间为 $O(\log_2|E|)$。同时，使用并查集来快速确定两个顶点是否属于同一集合的时间复杂度为 $O(\alpha(|V|))$，这里 $\alpha(|V|)$ 增长极其缓慢，可视为常数。因此，Kruskal 算法的总时间复杂度为 $O(|E|\log_2|E|)$，不依赖于 $|V|$，这使得它特别适合于处理\textbf{边稀疏但顶点较多}的图。
+\end{booktext}
+\booksubsection{最短路径}\label{subsec:graph-shortest-paths}
+\booktrack{最短路径的分析与举例以及相关的算法（2009、2023）}
+\begin{booktext}
+在\bookxref{sec:graph-traversal}{6.3 节}中讨论的广度优先搜索算法适用于求解无权图的最短路径。当图是带权图时，从一个顶点 $v_0$ 到图中任意另一个顶点 $v_i$ 的路径上所有边的权值之和，称为该路径的带权路径长度；其中，\textbf{带权路径长度最小}的路径（可能存在多条）称为\textbf{最短路径}。
+\end{booktext}

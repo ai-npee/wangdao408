@@ -1,0 +1,12 @@
+% Source page: pages-248; graph and spanning tree for statement III.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.9}{9.4},every node/.style={inner sep=1bp}]
+\tikzset{dv/.style={circle,draw,minimum size=14bp,inner sep=0bp,line width=.65bp}}
+\foreach \off in {0,115}{
+ \begin{scope}[shift={(\off,0)}]
+  \foreach \id/\x/\y in {1/0/32,2/55/32,3/0/0,4/55/0}{\node[dv](v\id)at(\x,\y){\id};}
+  \draw(v1)--node[left]{1}(v3); \draw(v3)--node[below]{2}(v4); \draw(v2)--node[right]{4}(v4);
+  \ifnum\off=0 \draw(v1)--node[above]{5}(v2);\draw(v1)--node[below left]{3}(v4);\fi
+ \end{scope}
+}
+\node[overlay,anchor=base west,inner sep=0pt,outer sep=0pt] at (108,41){\leavevmode\booktarget{fig:mst-minimum-weight-edge-answer-21-tree}};
+\end{tikzpicture}

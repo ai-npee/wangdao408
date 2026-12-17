@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.54bp,font=\wdsize{7.4}{9},>=stealth]
+\path[use as bounding box](-53,-1)rectangle(59,98);
+\node[draw,inner sep=2.5bp,minimum width=36bp](ip)at(0,8){IP层};
+\node[draw,inner sep=2.5bp,minimum width=36bp](udp)at(0,38){UDP分用};
+\foreach \x/\n in {-38/1,0/2,39/3}{\node[draw,inner sep=2.5bp,minimum width=28bp](p\n)at(\x,69){端口\n};}
+\draw[->](ip.north)--(udp.south);
+\draw[->](-10,44)--(p1.south);
+\draw[->](udp.north)--(p2.south);
+\draw[->](10,44)--(p3.south);
+\node[anchor=west,inner sep=0bp]at(5,23){UDP数据报到达};
+\end{tikzpicture}

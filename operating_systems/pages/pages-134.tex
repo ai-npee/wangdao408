@@ -1,0 +1,48 @@
+% Source page: pages-134
+\begin{bookcode}
+while(1){
+    生产一个产品 A;
+    P(empty1);                         //判断货架 F1 是否有空
+    P(mutex1);                         //互斥访问货架 F1
+    将产品 A 存放到货架 F1 上;
+    V(mutex1);                         //释放货架 F1
+    V(full1);                          //货架 F1 上的零件 A 的个数加 1
+}
+\end{bookcode}
+\begin{booktext}
+B 车间的工作过程可描述为：
+\end{booktext}
+\enlargethispage{1.18bp}
+\begin{bookcode}
+while(1){
+    生产一个产品 B;
+    P(empty2);                         //判断货架 F2 是否有空
+    P(mutex2);                         //互斥访问货架 F2
+    将产品 B 存放到货架 F2 上;
+    V(mutex2);                         //释放货架 F2
+    V(full2);                          //货架 F2 上的零件 B 的个数加 1
+}
+\end{bookcode}
+\begin{booktext}
+装配车间的工作过程可描述为：
+\end{booktext}
+\begin{bookcode}
+while(1){
+    P(full1);                          //判断货架 F1 上是否有产品 A
+    P(mutex1);                         //互斥访问货架 F1
+    从货架 F1 上取一个 A 产品;
+    V(mutex1);                         //释放货架 F1
+    V(empty1);                         //货架 F1 上的空闲空间数加 1
+    P(full2);                          //判断货架 F2 上是否有产品 B
+    P(mutex2);                         //互斥访问货架 F2
+    从货架 F2 上取一个 B 产品;
+    V(mutex2);                         //释放货架 F2
+    V(empty2);                         //货架 F2 上的空闲空间数加 1
+    将取得的 A 产品和 B 产品组装成产品;
+}
+\end{bookcode}
+\oskeepanswer{【解答】}
+\begin{booktext}
+从井中取水并放入水缸是一个连续的动作，可视为一个进程；从缸中取水可视为另一个进程。设水井和水缸为临界资源，引入 well 和 vat；三个水桶无论是从井中取水还是将水倒入水缸都是一次一个，应该给它们一个信号量 pail，抢不到水桶的进程只好等待。水缸满时，不可以再放水，设置 empty 信号量来控制入水量；水缸空时，不可以取水，设置 full 信号量来控制。本题需要设置 5 个信号量来进行控制：
+\end{booktext}
+% One listing starts here and spans the next original page.

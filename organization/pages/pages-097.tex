@@ -1,0 +1,34 @@
+% Printed body page 97.
+\begin{booksteps}
+\item 因为每个体的存取周期是 200ns。四体交叉工作，每两个体间读出操作的延时为 $1/4$ 个存取周期，理想情况是每个存取周期平均可读出 4 个数据字，读出一个数据字的时间平均为 $200\mathrm{ns}/4=50\mathrm{ns}$。数据字长为 32 位，数据传输速率为 $32\text{ 位}/50\mathrm{ns}=640\mathrm{Mb/s}=80\mathrm{MB/s}$。
+\item 若对多体结构的存储器选用高位地址交叉，通常起不到提高存储器读/写速度的作用，因为它不符合程序运行的局部性原理，一次连续读出彼此地址相差一个存储体容量的 4 个字的机会太少。因此，通常只有一个存储模块在不停地忙碌，其他存储模块是空闲的。
+\item 若把存储器的字长扩大为原来的 4 倍，实现的则是一个单体 4 字结构的存储器，每次读可以同时读出 4 个字的内容，有利于提高存储器每个字的平均读/写速度，但其灵活性不如多体单字结构的存储器，还会多用到几个缓冲寄存器。
+\item 多端口存储器是对同一个存储体使用多套读/写电路实现的，扩大存储容量的难度显然比多体结构的存储器要大，而且不能对多端口存储器的同一个存储单元同时执行多个写入操作，而多体结构的存储器则允许在同一个存取周期对几个存储体执行写入操作。
+\end{booksteps}
+\organswer{【解答】}{ex:primary-memory-practice05}
+\begin{booktext}
+对于四体交叉访问的存储系统，每个存储模块的地址分布如下：
+\end{booktext}
+\par\noindent\hspace*{41bp}\begin{tabular}{@{}l@{\ }l@{}}
+Bank0:& 0, 4, 8, 12, 16, $\cdots$\\
+Bank1:& 1, 5, 9, 13, 17, $\cdots$, 37, $\cdots$, 41, $\cdots$\\
+Bank2:& 2, 6, 10, 14, 18, $\cdots$\\
+Bank3:& 3, 7, 11, 15, 19, $\cdots$, 51, $\cdots$, 67
+\end{tabular}\par
+\begin{booktext}
+若给定的访存地址在相邻的 4 次访问中出现在同一个模块内，则可能发生访存冲突。所以 17 和 9、37 和 17、13 和 37、8 和 4 可能发生冲突。\bookkai{\underline{易错点}}：虽然 41 和 13 号单元也在同一个模块内，并且访问间隔小于 4，但是由于访问 8 号单元发生冲突而使其访问延迟 3 个间隔，进而使 41 号单元的访问也延迟 3 个间隔，因此其访问不会和 13 号单元的访问发生冲突。
+\end{booktext}
+\booksection{主存储器与 CPU 的连接}\label{sec:cpu-to-memory}
+\booksubsection{连接原理}\label{subsec:cpu-to-memory-principle}
+\begin{booktext}
+主存储器通过\bookbold{数据总线、地址总线和控制总线}与 CPU 相连，三者协同完成数据传输、地址定位与操作控制。数据总线的位数与其工作频率共同决定数据传输速率，其乘积正比于理论带宽；地址总线的位数决定了 CPU 可寻址的最大内存空间。控制线因存储器类型而异：SRAM 芯片通常包含片选和读/写控制信号线；ROM 芯片仅需片选线；DRAM 芯片一般不设独立片选线，其芯片选择可通过行/列地址选通或外部译码逻辑实现。主存储器与 CPU 的连接如\bookfigref{fig:cpu-main-memory} 所示。
+\end{booktext}
+\bookfigure{figures/cpu-main-memory}{主存储器与 CPU 的连接}{fig:cpu-main-memory}
+\begin{booktext}
+由于单个存储芯片的容量有限，实际系统中需通过\bookbold{存储器扩展技术}将多个芯片集成在内存条上，并结合主板上的 ROM，共同构成计算机所需的主存空间，再经由系统总线与 CPU 连接。
+\end{booktext}
+\booksubsection{主存容量的扩展}\label{subsec:main-memory-expansion}
+\begin{booktext}
+当单个存储芯片的字数（存储单元数量）或字长（每个存储单元的位数）无法满足实际主存需求时，需要在位和字两个方向进行扩展，以构建所需容量的存储器。
+\end{booktext}
+

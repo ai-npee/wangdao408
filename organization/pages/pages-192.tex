@@ -1,0 +1,35 @@
+\item 更高的运算速度。RISC 指令数量少、格式统一、寻址方式简单，配合大量通用寄存器和流水线技术，使大多数指令可在单周期内完成，显著提升执行效率。
+\item 更易设计与维护。RISC 指令系统结构简单，设计周期短；其逻辑清晰，出错概率低，且便于调试和验证，从而提高了系统可靠性。
+\item 更利于编译优化。由于指令类型和寻址方式有限，编译器更容易选择最优指令序列、调整指令调度，生成高效的目标代码。
+\end{booksteps}
+\begin{booktext}
+CISC 与 RISC 的对比如\booktabref{tab:cisc-risc-comparison}所示。
+\end{booktext}
+\orgbooktable{CISC 与 RISC 的对比}{tab:cisc-risc-comparison}{%
+\begin{tabular}{p{64bp}|p{137bp}|p{150bp}}
+\toprule
+\multicolumn{1}{c|}{\raisebox{-5.5bp}[0bp][0bp]{对比项目}}&\multicolumn{2}{c}{类\quad 别}\\\cline{2-3}
+&\multicolumn{1}{c|}{\bookbold{CISC}}&\multicolumn{1}{c}{\bookbold{RISC}}\\\midrule
+指令系统&复杂，庞大&简单，精简\\\hline
+指令数目&一般大于 200 条&一般小于 100 条\\\hline
+指令字长&不固定&定长\\\hline
+可访存指令&不加限制&只有 LOAD/STORE 指令\\\hline
+各种指令执行时间&相差较大&绝大多数在一个周期内完成\\\hline
+各种指令使用频度&相差很大&都比较常用\\\hline
+通用寄存器数量&较少&多\\\hline
+目标代码&难以用优化编译生成高效的目标代码程序&采用优化的编译程序，生成代码较为高效\\\hline
+控制方式&绝大多数为微程序控制&绝大多数为组合逻辑控制\\\hline
+指令流水线&可以通过一定方式实现&必须实现\\\bottomrule
+\end{tabular}}
+\booksubsection{本节习题精选}\label{subsec:cisc-risc-exercises}
+\orgquestiongroup{单项选择题}
+\bookquestion{下列关于 RISC 的叙述中，正确的是（\quad）。}\label{ex:cisc-risc-q01}
+\bookchoices[mode=two]{RISC 机一定采用流水技术}{采用流水技术的机器一定是 RISC 机}{RISC 机的兼容性优于 CISC 机}{CPU 配备很少的通用寄存器}
+\bookquestion{下列描述中，不符合 RISC 指令系统特点的是（\quad）。}\label{ex:cisc-risc-q02}
+\bookchoices[mode=vertical]{指令长度固定，指令种类少}{寻址方式种类尽量减少，指令功能尽可能强}{增加寄存器的数目，以尽量减少访存次数}{选取使用频率最高的一些简单指令，以及很有用但不复杂的指令}
+\bookquestion{以下有关 RISC 的描述中，正确的是（\quad）。}\label{ex:cisc-risc-q03}
+\bookchoices[mode=vertical]{\orgwrapped{为了实现兼容，新设计的 RISC 是从原来 CISC 系统的指令系统中挑选一部分实现的}}{采用 RISC 技术后，计算机的体系结构又恢复到了早期的情况}{\orgwrapped{RISC 的主要目标是减少指令数，因此允许以增加每条指令的功能的方法来减少指令系统所包含的指令数}}{以上说法都不对}
+\bookquestion{下列关于 RISC 和 CISC 的说法中，不正确的是（\quad）。}\label{ex:cisc-risc-q04}
+\bookchoices[mode=vertical]{\orgwrapped{RISC 指令格式种类少，寻址方式少，指令长度固定，更容易用硬布线电路实现}}{CISC 指令功能强大，寻址方式多，便于汇编程序员编程}{CISC 指令格式种类多，所以更有利于编译优化}{RISC 多数指令能够在一个时钟周期内完成，特别适合流水线工作}
+\bookquestion{【2009 统考真题】下列关于 RISC 的说法中，错误的是（\quad）。}\label{ex:cisc-risc-q05}
+

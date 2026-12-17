@@ -1,0 +1,17 @@
+% Source page: pages-303; leading answer 06 code continuation held in the same listing under p302.
+\bookanswer{\bookhei{【解答】}}
+\begin{booktext}
+设置二叉树的平衡标记 \texttt{balance}，以标记返回二叉树 \texttt{bt} 是否为平衡二叉树，若为平衡二叉树，则返回 1，否则返回 0；\texttt{h} 为二叉树 \texttt{bt} 的高度。采用后序遍历的递归算法：
+\begin{booksteps}
+\item 若 \texttt{bt} 为空，则高度为 0，\texttt{balance=1}。
+\item 若 \texttt{bt} 仅有根结点，则高度为 1，\texttt{balance=1}。
+\item 否则，对 \texttt{bt} 的左右子树执行递归运算，返回左右子树的高度和平衡标记，\texttt{bt} 的高度为最高子树的高度加 1。若左右子树的高度差大于 1，则 \texttt{balance=0}；若左右子树的高度差小于或等于 1，且左右子树都平衡时，\texttt{balance=1}，否则 \texttt{balance=0}。
+\end{booksteps}
+算法如下：
+\end{booktext}
+\bookcodefile{listings/judge-postorder-avl-applied-07.c}
+\bookanswer{\bookhei{【解答】}}
+\begin{booktext}
+在一棵二叉排序树中，最左下结点即关键字最小的结点，最右下结点即关键字最大的结点，本算法只要找出这两个结点即可，而不需要比较关键字。算法如下：
+\end{booktext}
+\bookcodefile{listings/bst-min-max-applied-08.c}

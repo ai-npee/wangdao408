@@ -1,0 +1,45 @@
+\item \bookbold{增加硬件资源：}例如，将寄存器堆的读口与写口分离，支持在一个周期的前半拍写、后半拍读；或将指令存储器与数据存储器分离。现代处理器的 L1 Cache 通常采用指令 Cache 与数据 Cache 分离的设计，从根本上消除了取指与数据访存之间的资源竞争。
+\end{booksteps}
+\bookpoint{数据冒险}
+\booktrack{指令流水的数据冒险（2012、2014、2016、2019、2023）}
+\begin{booktext}
+数据冒险又称\bookkai{数据相关}，其根本原因是：后面指令用到前面指令的结果时，前面指令的结果还未产生或写回。在按序发射、按序完成的流水线中，所有数据冒险都是因为前一条指令写结果之前，后面指令就需要读取而造成的，称为\bookkai{写后读}（Read After Write，RAW）冲突。
+\end{booktext}
+\booknotice{在非乱序执行\bookxref{fn:pipeline-in-order}{\textsuperscript{\orgfnsymbol{1}}}的流水线中（统考常涉及这种方式），只可能出现 RAW 冲突。}
+\begingroup
+\renewcommand{\thefootnote}{\orgfnsymbol{1}}
+\footnotetext[1]{\booktarget{fn:pipeline-in-order}统考只考查过“\bookbold{按序发射，按序完成}”的方式，即指令按顺序进入流水线，先流入的指令先流出流水线。}
+\endgroup
+\begin{booktext}
+例如，考虑下列两条指令：
+\end{booktext}
+\begin{bookannotatedcode}
+I1   add R1,R2,R3                      # (R2)+(R3)¤ensuremath«¤to»R1
+I2   sub R4,R1,R5                      # (R1)-(R5)¤ensuremath«¤to»R4
+\end{bookannotatedcode}
+\begin{booktext}
+在 RAW 冲突中，I2 的源操作数 R1 正是 I1 的目的操作数。在非流水线中，I1 先写入 R1，I2 再读取 R1，顺序自然成立。但在流水线中，I2 在 ID 流水段就要读取 R1，而 I1 要到 WB 段才将结果写回寄存器堆，导致 I2 读取的是 R1 的旧值，如\booktabref{tab:pipeline-raw-hazard} 所示。
+\end{booktext}
+\orgbooktable{add 和 sub 指令发生写后读（RAW）冲突}{tab:pipeline-raw-hazard}{%
+\input{figures/pipeline-raw-hazard-table}}
+\begin{booktext}
+可采用以下方法解决 RAW 冲突。
+\end{booktext}
+\booktrack{解决数据冲突的办法（2024）}
+\orgcomponent{延迟执行相关指令}
+\begin{booktext}
+将数据相关的指令及其后续指令都暂停若干时钟周期，直至前一条指令的结果可被安全读取。可分为\bookbold{软件插入空操作（nop）指令}和\bookbold{硬件自动插入气泡}（阻塞）两种方法。
+
+由\booktabref{tab:pipeline-raw-hazard} 可见，add 指令在第 5 个时钟周期才将结果写回 R1，而 sub 指令在第 3 个时钟周期就需读取 R1，发生 RAW 冲突。若不采取措施，sub 指令将使用错误的旧值。为此，可让 sub 指令延迟 3 个时钟周期，使其 ID 段发生在 add 指令的 WB 段之后，如\booktabref{tab:pipeline-raw-three-stalls} 所示。
+\end{booktext}
+\orgbooktable{用延迟相关指令的办法来解决 RAW 冲突}{tab:pipeline-raw-three-stalls}{%
+\setlength{\tabcolsep}{3bp}
+\begin{tabular}{c|*{8}{c|}c}
+\toprule
+\raisebox{-5.4bp}[0pt][0pt]{指\quad 令}&\multicolumn{9}{c}{时钟周期}\\\cline{2-10}
+\makebox[39bp]{}&\makebox[34bp]{\bfseries1}&\makebox[34bp]{\bfseries2}&\makebox[34bp]{\bfseries3}&\makebox[34bp]{\bfseries4}&\makebox[34bp]{\bfseries5}&\makebox[34bp]{\bfseries6}&\makebox[34bp]{\bfseries7}&\makebox[34bp]{\bfseries8}&\makebox[34bp]{\bfseries9}\\\midrule
+add&IF&ID&EX&MEM&\orgpipeboxed{WB}&&&&\\\hline
+sub&&阻塞&阻塞&阻塞&IF&\orgpipeboxed{ID}&EX&MEM&WB\\\bottomrule
+\end{tabular}}
+\begin{booktext}
+此外，若寄存器堆支持\bookbold{在一个时钟周期的前半个时钟周期写入、后半个时钟周期读出}，则 add

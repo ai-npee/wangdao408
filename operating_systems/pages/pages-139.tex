@@ -1,0 +1,75 @@
+% Source pages: pages-138 to pages-139 (one continued code listing).
+\begin{bookannotatedcode}
+int waiting=0;                           //等候理发的顾客数
+int chairs=n;                            //为顾客准备的椅子数
+semaphore customers=0,barbers=0,mutex=1;
+¤textbf«barber»(){                              //理发师进程
+  while(1){                              //理完一人，还有顾客吗？
+      P(customers);                      //若无顾客，理发师睡眠
+      P(mutex);                          //进程互斥
+      waiting=waiting-1;                 //等候顾客数少一个
+      V(barbers);                        //理发师去为一名顾客理发
+      V(mutex);                          //开放临界区
+      Cut_hair();                        //正在理发
+  }
+}
+¤textbf«customer»(){                            //顾客进程
+  P(mutex);                              //进程互斥
+  if(waiting<chairs){                     //若有空的椅子，就找到椅子坐下等待
+      waiting=waiting+1;                 //等候顾客数加 1
+      V(customers);                      //呼唤理发师
+      V(mutex);                          //开放临界区
+      P(barbers);                        //无理发师，顾客坐着
+      get_haircut();                     //一名顾客坐下等待理发
+  }
+  else
+      V(mutex);                          //人满，离开
+}
+\end{bookannotatedcode}
+\oskeepanswer{【解答】}
+\begin{booktext}
+电影院一次只能放映一部影片，希望观看的观众可能有不同的爱好，但每次只能满足部分观众的需求，即希望观看另外两部影片的用户只能等待。分别为三部影片设置三个信号量 s0, s1, s2，初值分别为 1, 1, 1。电影院一次只能放一部影片，因此需要互斥使用。观看影片的观众有多个，因此必须分别设置三个计数器（初值都是 0），用来统计观众个数。当然，计数器是个共享变量，需要互斥使用。
+\end{booktext}
+\begin{bookannotatedcode}
+semaphore s=1,s0=1,s1=1,s2=1;
+int count0=0,count1=0,count2=0;
+¤textbf«process videoshow1»{                //看第一部影片的观众
+  P(s0);
+  count0=count0+1;
+  if(count0==1)
+      P(s);
+  V(s0);
+  看影片;
+  P(s0);
+  count0=count0-1;
+  if(count0==0)                     //没人看了，就结束放映
+      V(s);
+  V(s0);
+}
+¤textbf«process videoshow2»{                //看第二部影片的观众
+  P(s1);
+  count1=count1+1;
+  if(count1==1)
+      P(s);
+  V(s1);
+  看影片;
+  P(s1);
+  count1=count1-1;
+  if(count1==0)                     //没人看了，就结束放映
+      V(s);
+  V(s1);
+}
+¤textbf«process videoshow3»{                //看第三部影片的观众
+  P(s2);
+  count2=count2+1;
+  if(count2==1)
+      P(s);
+  V(s2);
+  看影片;
+  P(s2);
+  Count2=count2-1;
+  if(count2==0)                     //没人看了，就结束放映
+      V(s);
+  V(s2);
+}
+\end{bookannotatedcode}

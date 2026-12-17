@@ -1,0 +1,6 @@
+% Source page: pages-241; choice 33 undirected weighted graph.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.3}{8.8},every node/.style={inner sep=1bp}]
+\tikzset{dv/.style={circle,draw,minimum size=15bp,inner sep=0bp,line width=.65bp}}
+\foreach \id/\x/\y in {1/0/40,2/49/40,3/0/0,4/49/0}{\node[dv](v\id)at(\x,\y){$V_{\id}$};}
+\foreach \a/\b/\w/\side/\place in {1/2/10/above/.5,1/3/8/left/.5,2/4/11/right/.5,3/4/8/below/.5,1/4/5/below left/.24,3/2/8/below right/.73}{\draw(v\a)--node[pos=\place,\side]{\w}(v\b);}
+\end{tikzpicture}

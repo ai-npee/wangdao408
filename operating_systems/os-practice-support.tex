@@ -1,0 +1,5 @@
+% Anchor in the same horizontal line as the display so a page break cannot separate them.
+\newcommand\oslockedtargetfigure[2]{%
+  \par\addvspace{3bp}\begingroup\centering
+  \noindent\booktarget{#2}\input{#1}\par
+  \endgroup\addvspace{3bp}}

@@ -1,0 +1,47 @@
+% Source page: pages-189
+\NetProofPage
+\booktrack{RIP 中跳数为 16 的含义（2010）}
+\begin{booksteps}
+\setcounter{enumi}{2}
+\item RIP 规定一条路径最多包含 15 个路由器，因此\bookbold{跳数为 16 表示目的网络不可达}。由此可见，RIP 仅适用于小型自治系统。
+\item 每个路由表项包含三个关键字段：\bookbold{\textless 目的网络 \(N\)，距离 \(d\)，下一跳路由器地址 \(X\) \textgreater}，其含义是“我通过下一跳路由器 \(X\) 到达目的网络 \(N\) 的距离为 \(d\)”。
+\item 网络中的每个路由器都需维护一个\bookbold{距离向量}，即其到所有目的网络的距离记录。
+\end{booksteps}
+\bookpoint{RIP 的特点}
+\begin{booktext}
+RIP 要求每个路由器持续与其他路由器交换信息，其工作特点主要体现在以下三个方面。
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{和谁交换信息：}仅和\bookbold{直接相邻的路由器}交换信息。
+\item \bookkai{交换什么信息：}交换的是本路由器当前的\bookbold{完整路由表}，即全部路由信息。
+\item \bookkai{何时交换信息：}按\bookbold{固定的时间间隔}（默认为 30 秒）交换路由信息，路由器据此更新自己的路由表。当网络拓扑发生变化时，路由器也及时向相邻路由器通告最新路由信息。
+\end{booksteps}
+\begin{booktext}
+路由器刚开始工作时，它的路由器表是空的。然后，路由器得知到几个直连网络的距离为 1。接着，它周期性地与邻居交换并更新路由信息。经过若干轮的交换和更新后，所有路由器最终都会获知到达本自治系统内任意网络的最少跳数和对应的下一跳地址，这一过程称为\NetWavy{收敛}。
+\end{booktext}
+\booktrack{RIP 使用的下层协议（2017）}
+\begin{booktext}
+RIP 是应用层协议，它使用 UDP 传送数据（端口 520）。需要注意的是，RIP 选择的路径不一定是时延最短，但一定是\bookbold{跳数最少}的路径，因为它仅依据跳数进行路径选择。
+\end{booktext}
+\bookpoint{RIP 的基本工作原理}
+\begin{booktext}
+对于\bookbold{每个相邻路由器}发来的 RIP 报文，执行以下步骤：
+\end{booktext}
+\begin{booksteps}
+\item 对来自地址为 \(X\) 的相邻路由器的 RIP 报文，首先修改其中所有项目：将所有“下一跳”字段都置为 \(X\)，并将所有“距离”字段的值加 1。
+\item 对修改后的每个项目，按如下规则处理：\par
+IF（若原路由表中没有目的网络 \(N\)）\par
+\noindent\hspace*{10.3bp}则将该项目加入路由表（表示发现新网络）。\par
+ELSE IF（若原路由表中已有目的网络 \(N\)，且原下一跳地址是 \(X\)）\par
+\noindent\hspace*{10.3bp}用新收到的项目替换原表项（要以最新的消息为准）。\par
+ELSE IF（若原路由表中已有目的网络 \(N\)，但原下一跳地址不是 \(X\)）\par
+\noindent\hspace*{10.3bp}若新收到的项目中的距离 \(d\) 小于当前记录的距离，则替换原表项（表示找到更优路径）。\par
+ELSE 什么也不做。
+\item 若连续 180 秒（RIP 默认超时时间）未收到某相邻路由器的更新报文，则将其标记为不可达，即将对应路由项的距离置为 16（表示不可达）。
+\item 处理完毕，返回。
+\end{booksteps}
+\booktrack{RIP 路由收敛机制（2024）}
+\begin{booktext}
+下面举例说明 RIP 路由表项的更新过程。已知路由器 R6 和 R4 互为相邻路由器，\bookxref{tab:rip-r6-original}{表 4.4(a)}所示为 R6 的路由表。现在收到相邻路由器 R4 发来的路由表，如\bookxref{tab:rip-r4-sent}{表 4.4(b)}所示。
+\end{booktext}
+\NetRipTablePair{rip-r6-original}{R6 的路由表}{Net2&3&R4\\\midrule Net3&4&R5\\\midrule \(\cdots\)&\(\cdots\)&\(\cdots\)\\}{rip-r4-sent}{R4 发来的路由表}{Net1&3&R1\\\midrule Net2&4&R2\\\midrule Net3&1&直接交付\\}

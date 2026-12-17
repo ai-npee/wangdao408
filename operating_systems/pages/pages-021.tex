@@ -1,0 +1,39 @@
+% Source page: pages-021
+\bookquestion{【2012 统考真题】中断处理和子程序调用都需要压栈，以便保护现场，中断处理一定会保存而子程序调用不需要保存其内容的是（\quad）。}\label{ex:os-runtime-2012-stack}
+\bookchoices[mode=two]{程序计数器}{程序状态字寄存器}{通用数据寄存器}{通用地址寄存器}
+\bookquestion{【2013 统考真题】下列选项中，会导致用户进程从用户态切换到内核态的操作是（\quad）。}\label{ex:os-runtime-2013}
+\osromanreset
+\osromanrow{\makebox[83bp][l]{\osromanitem{整数除以零}}\makebox[94bp][l]{\osromanitem{sin() 函数调用}}\osromanitem{read 系统调用}}
+\bookchoices[mode=four]{仅 I、II}{仅 I、III}{仅 II、III}{I、II 和 III}
+\bookquestion{【2014 统考真题】下列指令中，不能在用户态执行的是（\quad）。}\label{ex:os-runtime-2014}
+\bookchoices[mode=four]{Trap 指令}{跳转指令}{压栈指令}{关中断指令}
+\bookquestion{【2015 统考真题】处理外中断时，应该由操作系统保存的是（\quad）。}\label{ex:os-runtime-2015-save}
+\bookchoices[mode=two]{程序计数器（PC）的内容}{通用寄存器的内容}{快表（TLB）中的内容}{Cache 中的内容}
+\bookquestion{【2015 统考真题】假定下列指令已装入指令寄存器，则执行时不可能导致 CPU 从用户态变为内核态（系统态）的是（\quad）。}\label{ex:os-runtime-2015-op}
+\bookchoices[mode=vertical]{\makebox[80bp][l]{DIV R0, R1}；(R0)/(R1)$\to$R0}{\makebox[80bp][l]{INT n}；产生软中断}{\makebox[80bp][l]{NOT R0}；寄存器 R0 的内容取非}{\makebox[80bp][l]{MOV R0, addr}；把地址 addr 处的内存数据放入寄存器 R0}
+\bookquestion{【2016 统考真题】异常是指令执行过程中在处理器内部发生的特殊事件，中断是来自处理器外部的请求事件。下列关于中断或异常情况的叙述中，错误的是（\quad）。}\label{ex:os-runtime-2016}
+\bookchoices[mode=two]{“访存时缺页”属于中断}{“整数除以零”属于异常}{“DMA 传送结束”属于中断}{“存储保护错”属于异常}
+\bookquestion{【2017 统考真题】执行系统调用的过程包括如下主要操作：}\label{ex:os-runtime-2017}
+\oscircledreset
+\osromanrow{\makebox[147bp][l]{\osinlineitem{} 返回用户态}\osinlineitem{} 执行陷入（Trap）指令}
+\osromanrow{\makebox[147bp][l]{\osinlineitem{} 传递系统调用参数}\osinlineitem{} 执行相应的服务程序}
+\osromanrow{正确的执行顺序是（\quad）。}
+\bookchoices[mode=two]{\oschoicearrow{2}{3}{1}{4}}{\oschoicearrow{2}{4}{3}{1}}{\oschoicearrow{3}{2}{4}{1}}{\oschoicearrow{3}{4}{2}{1}}
+\bookquestion{【2018 统考真题】定时器产生时钟中断后，由时钟中断服务程序更新的部分内容是（\quad）。}\label{ex:os-runtime-2018}
+\begin{osromans}
+\item 内核中时钟变量的值
+\item 当前进程占用 CPU 的时间
+\item 当前进程在时间片内的剩余执行时间
+\end{osromans}
+\bookchoices[mode=four]{仅 I、II}{仅 II、III}{仅 I、III}{I、II、III}
+\bookquestion{【2019 统考真题】下列关于系统调用的叙述中，正确的是（\quad）。}\label{ex:os-runtime-2019}
+\begin{osromans}
+\item 在执行系统调用服务程序的过程中，CPU 处于内核态
+\item 操作系统通过提供系统调用避免用户程序直接访问外设
+\item 不同的操作系统为应用程序提供了统一的系统调用接口
+\item 系统调用是操作系统内核为应用程序提供服务的接口
+\end{osromans}
+\bookchoices[mode=four]{仅 I、IV}{仅 II、III}{仅 I、II、IV}{仅 I、III、IV}
+\bookquestion{【2020 统考真题】下列与中断相关的操作中，由操作系统完成的是（\quad）。}\label{ex:os-runtime-2020}
+\osromanreset
+\osromanrow{\makebox[193bp][l]{\osromanitem{保存被中断程序的中断点}}\osromanitem{提供中断服务}}

@@ -1,0 +1,28 @@
+% Source page: pages-149; opening choices continue question 24 from printed p148.
+\bookchoices[mode=two]{\texttt{p!=NULL}}{\texttt{p->rchild!=NULL}}{\texttt{p->rtag==0}}{\texttt{p->rtag==1}}
+\DSLongQuestion{一棵左子树为空的二叉树在先序线索化后，其中空的链域的个数是（\quad）。}
+\bookchoices[mode=four]{\bookkai{不确定}}{\bookkai{0 个}}{\bookkai{1 个}}{\bookkai{2 个}}
+\DSLongQuestion{在线索二叉树中，下列说法不正确的是（\quad）。}
+\DSWrapChoices{\bookkai{在中序线索树中，若某结点有右孩子，则其后继结点是它的右子树的最左下结点}}{\bookkai{在中序线索树中，若某结点有左孩子，则其前驱结点是它的左子树的最右下结点}}{\bookkai{线索二叉树是利用二叉树的 $n+1$ 个空指针来存放结点的前驱和后继信息的}}{\bookkai{每个结点通过线索都可以直接找到它的前驱和后继}}
+\DSLongQuestion{二叉树在线索化后，仍不能有效求解的问题是（\quad）。}
+\bookchoices[mode=two]{\bookkai{先序线索二叉树中求先序后继}}{\bookkai{中序线索二叉树中求中序后继}}{\bookkai{中序线索二叉树中求中序前驱}}{\bookkai{后序线索二叉树中求后序后继}}
+\DSLongQuestion{若 $X$ 是二叉中序线索树中一个有左孩子的结点，且 $X$ 不为根，则 $X$ 的前驱为（\quad）。}
+\bookchoices[mode=two]{\bookkai{$X$ 的双亲}}{\bookkai{$X$ 的右子树中最左的结点}}{\bookkai{$X$ 的左子树中最右的结点}}{\bookkai{$X$ 的左子树中最右的叶结点}}
+\DSLongQuestion{若 $X$ 是后序线索二叉树中的叶结点，且 $X$ 存在左兄弟 $Y$，则 $X$ 的右线索指向的是（\quad）。}
+\bookchoices[mode=two]{\bookkai{$X$ 的双亲}}{\bookkai{以 $Y$ 为根的子树的最左下结点}}{\bookkai{$X$ 的左兄弟 $Y$}}{\bookkai{以 $Y$ 为根的子树的最右下结点}}
+\Needspace{48bp}
+\DSLongQuestion{某二叉树的先序序列和后序序列正好相反，则该二叉树一定是（\quad）。}
+\bookchoices[mode=two]{\bookkai{空或只有一个结点}}{\bookkai{高度等于其结点数}}{\bookkai{任意一个结点无左孩子}}{\bookkai{任意一个结点无右孩子}}
+\DSLongQuestion{某非空二叉树的先序序列和中序序列正好相反，则下列叙述中正确的是（\quad）。}
+\bookchoices[mode=vertical]{\bookkai{该二叉树一定只有一个结点}}{\bookkai{只有一个叶结点的二叉树一定满足条件}}{\bookkai{任意一个结点无左孩子的二叉树一定满足条件}}{\bookkai{任意一个结点无右孩子的二叉树一定满足条件}}
+\begin{dssidetext}[345bp]
+\DSLongQuestion{【2009 统考真题】给定二叉树如\bookxref{fig:binary-traversal-order-question-tree}{右图}所示。设 N 代表二叉树的根，L 代表根结点的左子树，R 代表根结点的右子树。若遍历后的结点序列是 3175624，则其遍历方式是（\quad）。}
+\end{dssidetext}%
+\DSSideUnnumbered{72bp}{fig:binary-traversal-order-question-tree}{\input{figures/binary-traversal-order-question-tree}}
+\bookchoices[mode=four]{LRN}{NRL}{RLN}{RNL}
+\DSLongQuestion{【2010 统考真题】\bookxref{fig:binary-threaded-postorder-question}{下列}线索二叉树中（用虚线表示线索），符合后序线索树定义的是（\quad）。}
+\begin{bookmap}
+\booktargettop{fig:binary-threaded-postorder-question}{\input{figures/binary-threaded-postorder-question}}
+\end{bookmap}
+\DSLongQuestion{【2011 统考真题】一棵二叉树的先序遍历序列和后序遍历序列分别为 $1,2,3,4$ 和 $4,3,2,1$，该二叉树的中序遍历序列不会是（\quad）。}
+\bookchoices[mode=four]{$1,2,3,4$}{$2,3,4,1$}{$3,2,4,1$}{$4,3,2,1$}

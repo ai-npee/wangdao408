@@ -1,0 +1,37 @@
+% Source page: pages-304; applied answers 09–10, then 7.4 with the title footnote.
+\bookanswer{\bookhei{【解答】}}
+\begin{booktext}
+由二叉排序树的性质可知，右子树中所有的结点值均大于根结点值，左子树中所有的结点值均小于根结点值。为了从大到小输出，先遍历右子树，再访问根结点，后遍历左子树。算法如下：
+\end{booktext}
+\bookcodefile{listings/bst-descending-threshold-applied-09.c}
+\begin{booktext}
+本题也可采用中序遍历加辅助栈的方法实现。
+\end{booktext}
+\bookanswer{\bookhei{【解答】}}
+\begin{booktext}
+设二叉排序树的根结点为\texttt{*t}，根据结点存储的信息，有以下几种情况：
+
+当 \texttt{t->lchild} 为空时，情况如下：
+\end{booktext}
+\begin{dsanswersteps}
+\DSAnswerStep{若 \texttt{t->rchild} 非空且 \texttt{k==1}，则\texttt{*t} 即第 \texttt{k} 小的元素，查找成功。}
+\DSAnswerStep{若 \texttt{t->rchild} 非空且 \texttt{k!=1}，则第 \texttt{k} 小的元素必在\texttt{*t} 的右子树。}
+\end{dsanswersteps}
+\begin{booktext}
+当 \texttt{t->lchild} 非空时，情况如下：
+\end{booktext}
+\begin{dsanswersteps}
+\DSAnswerStep{\texttt{t->lchild->count==k-1}，\texttt{*t} 即第 \texttt{k} 小的元素，查找成功。}
+\DSAnswerStep{\texttt{t->lchild->count>k-1}，第 \texttt{k} 小的元素必在\texttt{*t} 的左子树，继续到\texttt{*t} 的左子树中查找。}
+\DSAnswerStep{\texttt{t->lchild->count<k-1}，第 \texttt{k} 小的元素必在右子树，继续搜索右子树，寻找第 \texttt{k-(t->}\allowbreak\texttt{lchild->count+1)} 小的元素。}
+\end{dsanswersteps}
+\begin{booktext}
+对左右子树的搜索采用相同的规则，递归实现的算法描述如下：
+\end{booktext}
+\bookcodefile{listings/bst-search-kth-applied-10.c}
+\begin{booktext}
+最大查找长度取决于树的高度。由于二叉排序树是随机生成的，其高度应是 $O(\log_2 n)$，算法的时间复杂度为 $O(\log_2 n)$。
+\end{booktext}
+\DSSectionInlineNote{B 树和 B+树}{B 树}{和 B+树}{sec:b-tree-and-b-plus-tree}{也可写成“B-树”，注意这里的“-”是连接词，不能读作“减”。}
+\begin{booktext}
+考研大纲对 B 树和 B+树的要求各不相同：\textbf{重点考查 B 树}，不仅要求理解其基本特点，还要%

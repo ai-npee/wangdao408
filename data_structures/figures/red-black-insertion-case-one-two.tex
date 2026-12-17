@@ -1,0 +1,28 @@
+% Source page: pages-287; red-black insertion cases 1 and 2.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.4}{8.9},>=stealth,every node/.style={inner sep=.35bp}]
+\input{figures/red-black-figure-tools}
+\begin{scope}
+ \node[rbblack](c)at(36,0){$C$};\node[rbgray](a)at(12,-11){$A$};\node[rbgray](b)at(31,-30){$B$};
+ \rbbush{1}{-22}{t1}{1}\rbbush{22}{-44}{t2}{2}\rbbush{40}{-44}{t3}{3}\rbbush{49}{-8}{t4}{4}
+ \draw(c)--++(0,13) (c)--(a)--(b)--(t2) (b)--(t3) (a)--(t1) (c)--(t4);
+ \node at(20,4){$z.p.p$};\node at(-2,-10){$z.p$};\node at(43,-29){$z$};\node at(57,-9){$y$};
+ \node at(24,-66){情况1};
+\end{scope}
+\draw[dashed,->](71,-12)--(100,-12);
+\begin{scope}[shift={(122,0)}]
+ \node[rbblack](c)at(34,0){$C$};\node[rbgray](b)at(10,-11){$B$};\node[rbgray](a)at(-8,-30){$A$};
+ \rbbush{-17}{-44}{t1}{1}\rbbush{1}{-44}{t2}{2}\rbbush{21}{-21}{t3}{3}\rbbush{49}{-8}{t4}{4}
+ \draw(c)--++(0,13) (c)--(b)--(a)--(t1) (a)--(t2) (b)--(t3) (c)--(t4);
+ \node at(18,4){$z.p.p$};\node at(-5,-10){$z.p$};\node at(-20,-29){$z$};\node at(57,-9){$y$};
+ \node at(16,-66){情况2};
+\end{scope}
+\draw[dashed,->](194,-12)--(222,-12);
+\begin{scope}[shift={(271,0)}]
+ \node[rbblack](b)at(0,0){$B$};\node[rbgray](a)at(-27,-11){$A$};\node[rbgray](c)at(29,-11){$C$};
+ \rbbush{-36}{-26}{t1}{1}\rbbush{-18}{-26}{t2}{2}\rbbush{20}{-26}{t3}{3}\rbbush{38}{-26}{t4}{4}
+ \draw(b)--++(0,13) (b)--(a)--(t1) (a)--(t2) (b)--(c)--(t3) (c)--(t4);
+ \node at(-8,-54){注：.p表示父结点；.p.p表示爷结点};
+ \node[rbleggray]at(-45,-68){};\node[anchor=west]at(-37,-68){红结点};
+ \node[rblegblack]at(4,-68){};\node[anchor=west]at(12,-68){黑结点};
+\end{scope}
+\end{tikzpicture}

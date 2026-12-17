@@ -1,0 +1,14 @@
+% Source page: pages-281; three BST deletion examples and search efficiency.
+\begin{booktext}
+\bookfigref{fig:bst-deletion-cases} 展示了分别删除结点 45, 78, 78 的过程。
+\end{booktext}
+\bookfigure{figures/bst-deletion-cases}{3 种情况下的删除过程}{fig:bst-deletion-cases}
+\booktrack{二叉排序树中删除并插入某结点的分析（2013）}
+\begin{booktext}
+思考：若在二叉排序树中删除某结点，再重新插入，所得的二叉排序树是否与原树相同？
+\end{booktext}
+\bookpoint{二叉排序树的查找效率分析}
+\begin{booktext}
+二叉排序树的查找效率\textbf{主要取决于树的高度}。若左右子树高度之差的绝对值不超过 1（见\bookxref{subsec:search-tree-avl}{下一节的平衡二叉树}），其平均查找长度为 $O(\log_2n)$。在最坏情况下，若构造二叉排序树的输入序列是有序的，则会形成一个只有右孩子（或只有左孩子）的单支树，此时树的高度为 $n$，性能显著下降，平均查找长度退化为 $(n+1)/2$，如\booksubfigref{fig:bst-balanced-vs-chain}{2}所示。
+\end{booktext}
+\bookfigure{figures/bst-balanced-vs-chain}{相同关键字组成的不同二叉排序树}{fig:bst-balanced-vs-chain}

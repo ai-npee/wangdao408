@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.55bp,font=\wdsize{6.75}{8.3},>=stealth]
+\input{figures/question_devices}
+\pic[scale=.66]at(-75,150){pc};\pic[scale=.66]at(75,150){pc};
+\foreach \x/\y/\lab in {-75/165/客户,75/165/服务器,-63/154/A,63/154/B,-75/131/{ESTAB-\\LISHED},75/119/{ESTAB-\\LISHED},-75/98/{FIN-\\WAIT-1},75/82/{CLOSE-\\WAIT},-75/63/{FIN-\\WAIT-2},75/48/{LAST-\\ACK},-75/32/{TIME-\\WAIT},75/17/CLOSED,-75/8/CLOSED}{\node[align=center,inner sep=0bp]at(\x,\y){\lab};}
+\draw[dashed](-93,143)--(92,143) (-93,141)--(92,141);
+\draw(-90,121)rectangle(-61,140) (-90,76)rectangle(-61,119) (-90,51)rectangle(-61,74) (-90,18)rectangle(-61,49) (-90,1)rectangle(-61,16)
+(61,98)rectangle(90,140) (61,71)rectangle(90,96) (61,26)rectangle(90,69) (61,11)rectangle(90,24);
+\draw[->](-82,152)--(-122,152)--(-122,121)--(-90,121);\node at(-109,126){主动关闭};
+\draw[->](81,154)--(124,154)--(124,72)--(90,72);\node at(111,77){被动关闭};
+\draw[->](-61,120)--node[midway,above,sloped,inner sep=1bp]{FIN=1, seq=\(u\)}(61,98);
+\draw[->](61,96)--node[midway,above,sloped,inner sep=1bp]{ACK=1, seq=\(v\), ack=\(u+1\)}(-61,76);
+\draw[->](61,71)--node[midway,above,sloped,inner sep=1bp]{FIN=1, ACK=1, seq=\(w\), ack=\(u+1\)}(-61,50);
+\draw[->](-61,50)--node[midway,above,sloped,inner sep=1bp]{ACK=1, seq=\(u+1\), ack=\(w+1\)}(61,26);
+\draw(-34,131)--(-26,135)--(-26,133)--(26,133)--(26,135)--(35,131)--(26,127)--(26,129)--(-26,129)--(-26,127)--cycle;
+\node[draw,fill=white,inner sep=2bp]at(0,131){数据传送};
+\begin{scope}[shift={(-1,81)},rotate=11]
+\draw[<-](-27,0)--(23,0);\node[draw,fill=white,inner sep=1.5bp]at(6,0){数据传送};
+\end{scope}
+\draw[->](-91,50)--(-126,50)--(-126,18)--(-91,18);
+\node[inner sep=0bp]at(-109,44){等待2MSL};
+\draw(-110,36)circle(4.3bp) (-110,36)--(-110,39.2) (-110,36)--(-107.5,36);
+\draw(81,150).. controls(108,149)and(106,144)..(102,106).. controls(101,99)and(97,97)..(90,97);
+\node[align=center,inner sep=0bp]at(111,124){通知\\应用\\进程};
+\end{tikzpicture}

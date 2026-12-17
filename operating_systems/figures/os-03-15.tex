@@ -1,0 +1,47 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.69bp,>=Stealth,
+  t/.style={inner sep=0bp,font=\fontsize{7.3bp}{8.15bp}\selectfont},
+  calc/.style={circle,draw,inner sep=0bp,minimum size=15bp,font=\fontsize{8.5bp}{9.5bp}\selectfont},
+  route/.style={->,line width=.58bp}, every path/.style={}]
+\node[t]at(42.5,16){段表寄存器};
+\draw (0,21)rectangle(84.5,32) (43,21)--(43,32);
+\node[t]at(21.5,26.5){段表始址\(F\)};
+\node[t]at(64,26.5){段表长度\(M\)};
+\node[calc](gt)at(118.5,26.5){\(>\)};
+\node[calc](a)at(22.3,49.5){\(+\)};
+\node[calc](b)at(218,58.5){\(+\)};
+\node[t]at(118.5,2){越界};
+\draw[route] (84.5,26.5)--(gt.west);
+\draw[route] (gt.north)--(118.5,6);
+\draw[route] (22.3,32)--(a.north);
+\draw (169,21)rectangle(238.5,31) (198,21)--(198,31);
+\node[t]at(184,16){段号\(S\)}; \node[t]at(219,16){偏移量\(W\)};
+\node[t]at(184,26){2}; \node[t]at(219,26){100};
+\node[t,anchor=west]at(241,26){逻辑地址\(A\)};
+\foreach \lo/\md/\hi in {169/183.5/198,198/218/238.5,197/218/238.5}{
+ \pgfmathsetmacro{\topzero}{ifthenelse(\lo==197,88.5,31)}
+ \draw (\lo,\topzero) ..controls ({\lo+.2},{\topzero+3}) and ({\md-5},{\topzero+2.4}).. (\md,{\topzero+4.5})
+   ..controls ({\md+5},{\topzero+2.4}) and ({\hi-.2},{\topzero+3})..(\hi,\topzero);
+}
+\draw[route] (183.5,35.5)|-(a.east);
+\draw[route] (118.5,49.5)--(gt.south);
+\fill (118.5,49.5)circle(.9bp);
+\draw[route] (218,35.5)--(b.north);
+\draw (74.5,67.5)rectangle(126,112) (100,67.5)--(100,112);
+\foreach \yy in {78.625,89.75,100.875}{\draw (74.5,\yy)--(126,\yy);}
+\node[t]at(66,62.4){段号}; \node[t]at(91.5,62.4){段长\(C\)}; \node[t]at(118.5,62.4){基址\(b\)};
+\foreach \i/\len/\base in {0/1KB/6KB,1/600/4KB,2/500/8KB,3/200/9200}{
+ \pgfmathsetmacro{\yy}{73.05+11.125*\i}
+ \node[t]at(66,\yy){\i}; \node[t]at(87.25,\yy){\len}; \node[t]at(113,\yy){\base};
+}
+\draw[route] (a.south)|-(63,95.3);
+\draw[route] (126,95.3)--(157.4,95.3)|-(b.west);
+\draw[route] (b.south)--(218,78.5);
+\draw (197,78.5)rectangle(238.5,88.5);
+\node[t]at(218,83.5){8292};
+\node[t,anchor=west]at(241,83.5){物理地址\(E\)};
+\draw[route] (218,93)--(167.3,93)|-(175.5,123);
+\draw (197,97.5)rectangle(238.5,144) (197,107)--(238.5,107) (197,134)--(238.5,134);
+\foreach \yy in {115.75,125}{\draw[dashed] (197,\yy)--(238.5,\yy);}
+\node[t]at(184,112.1){8KB}; \node[t]at(184,123){8292}; \node[t]at(184,134){8692};
+\node[t]at(218,150){主\quad 存};
+\end{tikzpicture}

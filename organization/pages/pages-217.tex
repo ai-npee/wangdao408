@@ -1,0 +1,20 @@
+\bookgrid{\orgmaptarget{fig:datapath-comprehensive-add-q03}{\input{figures/single-bus-add-control-question}}}
+\noindent\begin{minipage}[t]{.56\linewidth}\vspace{0bp}
+\bookquestion{\bookxref{fig:datapath-comprehensive-cpu-memory-q04}{右图}是一个简化的 CPU 与主存连接结构示意图（图中省略了所有的多路选择器）。其中有一个累加寄存器（ACC）、一个状态寄存器和其他 4 个寄存器：存储器地址寄存器（MAR）、存储器数据寄存器（MDR）、程序计数器（PC）和指令寄存器（IR），各部件及其之间的连线表示数据通路，箭头表示信息传递方向。}\label{ex:datapath-comprehensive-q04}
+\orgquestioncontinues{要求：}
+\begin{booksteps}
+\item 请写出图中 a、b、c、d 四个寄存器的名称。
+\item 简述图中取指令的数据通路。
+\end{booksteps}
+\end{minipage}\hfill\begin{minipage}[t]{.42\linewidth}\vspace{0bp}
+\bookgrid{\orgmaptarget{fig:datapath-comprehensive-cpu-memory-q04}{\input{figures/cpu-memory-datapath-question}}}
+\end{minipage}\par
+\begin{booksteps}\setcounter{enumi}{2}
+\item 简述数据在运算器和主存之间进行存/取访问的数据通路（假设地址已在 MAR 中）。
+\item 简述完成指令 LDA X 的数据通路（X 为主存地址，LDA 的功能为(X)$\to$ACC）。
+\item 简述完成指令 ADD Y 的数据通路（Y 为主存地址，ADD 的功能为(ACC) $+$ (Y)$\to$ACC）。
+\item 简述完成指令 STA Z 的数据通路（Z 为主存地址，STA 的功能为(ACC)$\to$Z）。
+\end{booksteps}
+\bookquestion{某机主要功能部件如\bookxref{fig:datapath-comprehensive-components-q05}{下图}所示，其中 M 为主存，MDR 为存储器数据寄存器，MAR 为存储器地址寄存器，IR 为指令寄存器，PC 为程序计数器（并假设当前指令地址在 PC 中），R0$\sim$R3 为通用寄存器，C、D 为暂存器。}\label{ex:datapath-comprehensive-q05}
+\bookgrid{\orgmaptarget{fig:datapath-comprehensive-components-q05}{\input{figures/draw-datapath-components-question}}}
+

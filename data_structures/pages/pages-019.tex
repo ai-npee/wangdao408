@@ -1,0 +1,32 @@
+% Source page: pages-019
+\bookchoices[mode=vertical]{\bookkai{查找值为 $x$ 的元素的时间与顺序表中元素个数 $n$ 无关}}{\bookkai{查找值为 $x$ 的元素的时间与顺序表中元素个数 $n$ 有关}}{\bookkai{查找序号为 $i$ 的元素的时间与顺序表中元素个数 $n$ 无关}}{\bookkai{查找序号为 $i$ 的元素的时间与顺序表中元素个数 $n$ 有关}}
+\DSLongQuestion{一个顺序表所占用的存储空间大小与（\quad）无关。}\label{q:sequential-list-04}
+\bookchoices[mode=two]{\bookkai{表的长度}}{\bookkai{元素的存放顺序}}{\bookkai{元素的类型}}{\bookkai{元素中各字段的类型}}
+\DSLongQuestion{若线性表最常用的操作是存取第 $i$ 个元素及其前驱和后继元素的值，为了提高效率，应采用（\quad）的存储方式。}\label{q:sequential-list-05}
+\bookchoices[mode=four]{\bookkai{单链表}}{\bookkai{双链表}}{\bookkai{循环单链表}}{\bookkai{顺序表}}
+\DSLongQuestion{一个线性表最常用的操作是存取任意一个指定序号的元素并在最后进行插入、删除操作，则利用（\quad）存储方式可以节省时间。}\label{q:sequential-list-06}
+\bookchoices[mode=two]{\bookkai{顺序表}}{\bookkai{双链表}}{\bookkai{带头结点的循环双链表}}{\bookkai{循环单链表}}
+\DSLongQuestion{在 $n$ 个元素的线性表的数组表示中，时间复杂度为 $O(1)$ 的操作是（\quad）。}\label{q:sequential-list-07}
+\begin{dsromansteps}
+\item 访问第 $i$（$1\leqslant i\leqslant n$）个结点和求第 $i$（$2\leqslant i\leqslant n$）个结点的直接前驱
+\item 在最后一个结点后插入一个新的结点
+\item 删除第 1 个结点
+\item 在第 $i$（$1\leqslant i\leqslant n$）个结点后插入一个结点
+\end{dsromansteps}
+\bookchoices[mode=four]{I}{II、III}{I、II}{I、II、III}
+\DSLongQuestion{设线性表有 $n$ 个元素，严格说来，以下操作中，（\quad）在顺序表上实现要比在链表上实现的效率高。}\label{q:sequential-list-08}
+\begin{dsromansteps}
+\item 输出第 $i$（$1\leqslant i\leqslant n$）个元素值
+\item 交换第 3 个元素与第 4 个元素的值
+\item 顺序输出这 $n$ 个元素的值
+\end{dsromansteps}
+\bookchoices[mode=four]{I}{I、III}{I、II}{II、III}
+\DSLongQuestion{在一个长度为 $n$ 的顺序表中删除第 $i$（$1\leqslant i\leqslant n$）个元素时，需向前移动（\quad）个元素。}\label{q:sequential-list-09}
+\bookchoices[mode=four]{$n$}{$i-1$}{$n-i$}{$n-i+1$}
+\DSLongQuestion{对于顺序表，访问第 $i$ 个位置的元素和在第 $i$ 个位置插入一个元素的时间复杂度为（\quad）。}\label{q:sequential-list-10}
+\bookchoices[mode=four]{$O(n)$，$O(n)$}{$O(n)$，$O(1)$}{$O(1)$，$O(n)$}{$O(1)$，$O(1)$}
+\DSLongQuestion{对于顺序存储的线性表，其算法时间复杂度为 $O(1)$ 的运算应该是（\quad）。}\label{q:sequential-list-11}
+\bookchoices[mode=vertical]{\bookkai{将 $n$ 个元素从小到大排序}}{\bookkai{删除第 $i$（$1\leqslant i\leqslant n$）个元素}}{\bookkai{改变第 $i$（$1\leqslant i\leqslant n$）个元素的值}}{\bookkai{在第 $i$（$1\leqslant i\leqslant n$）个元素后插入一个新元素}}
+\DSLongQuestion{顺序表的插入算法中，当 $n$ 个空间已满时，可再申请增加分配 $m$ 个空间，若申请失败，则说明系统没有（\quad）可分配的存储空间。}\label{q:sequential-list-12}
+\bookchoices[mode=two]{\bookkai{$m$ 个}}{\bookkai{$m$ 个连续}}{\bookkai{$n+m$ 个}}{\bookkai{$n+m$ 个连续}}
+\DSLongQuestion{【2023 统考真题】在下列对顺序存储的有序表（长度为 $n$）实现给定操作的算法中，平均时间复杂度为 $O(1)$ 的是（\quad）。}\label{q:sequential-list-13}

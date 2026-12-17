@@ -1,0 +1,46 @@
+% Source page: pages-152
+算法，一旦发现死锁，便采取相应措施（如终止部分进程或剥夺其资源）予以解除。
+\end{booksteps}
+\begin{booktext}
+\bookbold{预防与避免死锁均属于事前防范策略}。死锁预防的限制条件较为严格，实现相对简单，但往往导致系统效率和资源利用率较低；死锁避免的限制条件相对宽松，但需在每次资源分配前通过算法判断系统是否仍处于安全状态，实现较为复杂。各类策略的对比如\booktabref{tab:os-deadlock-strategy-comparison} 所示。
+\end{booktext}
+\Needspace{105bp}
+\booktable{死锁处理策略的比较}{tab:os-deadlock-strategy-comparison}{%
+ \setlength{\tabcolsep}{3bp}
+ \begin{tabular}{@{}>{\centering\arraybackslash}p{27bp}|p{91bp}|p{79bp}|p{86bp}|p{102bp}@{}}\toprule
+ & \multicolumn{1}{c|}{\bookhei{资源分配策略}} & \multicolumn{1}{c|}{\bookhei{各种可能模式}} & \multicolumn{1}{c|}{\bookhei{主要优点}} & \multicolumn{1}{c}{\bookhei{主要缺点}}\\ \hline
+ 死锁\newline 预防 & 保守，宁可资源闲置 & 一次请求所有资源，资源剥夺，资源按序分配 & 无须运行时检测，实现简单 & 资源利用率低；剥夺可能很频繁；不适用于动态请求 \\ \hline
+ 死锁\newline 避免 & 是预防和检测的折中（运行时判断是否可能死锁） & 每次分配前，寻找可能的安全允许顺序 & 无须资源剥夺，资源利用率较高 & 须预知最大资源需求；进程可能因长期不安全而被无限期推迟 \\ \hline
+ 死锁\newline 检测 & 宽松，只要允许就分配资源 & 定期检测死锁，发现后采取解除措施 & 不限制资源申请，无启动延迟；支持灵活分配 & 检测与解除带来额外开销；终止或剥夺可能导致工作丢失 \\ \bottomrule
+ \end{tabular}}
+\booksubsection{死锁预防}\label{subsec:os-deadlock-prevention}
+\booktrack{死锁预防的特点（2019）}
+\begin{booktext}
+预防死锁的发生，只需破坏死锁产生的四个必要条件之一即可。
+\end{booktext}
+\bookpoint{破坏互斥条件}\label{point:os-deadlock-prevention-mutual-exclusion}
+\begin{booktext}
+若将原本只能互斥使用的资源改造为允许多个进程共享访问，则可避免死锁。然而，许多资源（如打印机、磁带机等临界资源）本质上不支持并发访问，否则会导致数据不一致或设备冲突。因此，互斥性通常是保障系统正确性的基本要求，\bookbold{破坏该条件在实践中并不可行}。
+\end{booktext}
+\bookpoint{破坏不可剥夺条件}\label{point:os-deadlock-prevention-no-preemption}
+\begin{booktext}
+当一个已占有某些不可剥夺资源的进程请求新资源而无法满足时，系统强制释放其已占有的所有资源，待后续需要时再重新申请。这意味着，资源被临时剥夺，从而破坏不可剥夺条件。
+
+该策略实现复杂且代价高昂：对于打印机等不可剥夺的外部设备，强制释放可能导致已完成的工作失效，甚至引发设备状态混乱。此外，频繁的申请与释放会显著增加系统开销，延长进程周转时间，降低系统吞吐量。因此，\bookbold{该方法在实际系统中极少采用}。
+\end{booktext}
+\bookpoint{破坏请求并保持条件}\label{point:os-deadlock-prevention-hold-and-wait}
+\begin{booktext}
+要求进程在请求新资源时不得持有任何不可剥夺资源。可通过以下方式实现。
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{静态资源分配}：进程在运行前一次性申请所需全部资源。若系统无法满足，则进程暂不投入运行。运行期间不再提出新请求，从而避免“请求并保持”行为。
+\item \bookkai{动态释放后申请}：作为对方法一的改进，进程在获得初期所需资源后即可开始执行；但在运行过程中，必须先释放所有已使用完毕的资源，才能申请新资源。
+\end{booksteps}
+\begin{booktext}
+方法一的\bookbold{优点}是实现简单，但存在明显\bookbold{缺点}：\bookcircled{1} \bookbold{资源浪费严重}：进程在运行初期即占有全部所需资源，其中部分资源可能仅在运行末期才使用，甚至从未被使用，导致长期闲置；\bookcircled{2} \bookbold{易引发饥饿现象}：由于某些资源长期被其他进程占有，等待这些资源的进程可能迟迟无法启动。
+\end{booktext}
+\bookpoint{破坏循环等待条件}\label{point:os-deadlock-prevention-circular-wait}
+\begin{booktext}
+采用\bookkai{资源有序分配法}：为系统中每类资源赋予唯一的编号，并规定进程必须按编号递增的顺序请求不同类资源，且同类资源须一次性申请。换言之，进程只有在未持有任何资源，或仅持有较小编号的资源时，才被允许申请更大编号的资源。按此规则，任何已持有大编号资源的进程都无法再申请小编号资源，从而确保\bookbold{资源分配图中不可能出现环}，从根本上杜绝死锁。
+
+该方法的\bookbold{缺点}：\bookcircled{1} 资源编号需相对稳定，不利于新增设备类型。\bookcircled{2} 尽管在编号时已尽量考%

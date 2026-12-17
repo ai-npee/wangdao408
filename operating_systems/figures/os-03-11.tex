@@ -1,0 +1,52 @@
+% Source page: pages-187. Directory, indirection, physical memory strip.
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.56bp,>=stealth,
+ t/.style={inner sep=0bp,font=\fontsize{7.05bp}{8.3bp}\selectfont}]
+\draw[line width=.71bp](0,0)rectangle(42.65,54.5);
+\foreach \y in {10.6,21.2,31.8}{\draw(0,\y)--(42.65,\y);}
+\node[t]at(21.35,-5.0){第0块};
+\foreach \row/\block in {0/3,1/4,2/2}{
+ \node[t]at(21.35,{(\row+.5)*10.6}){第\block 块};
+ \node[t,anchor=east]at(-2.5,{(\row+.5)*10.6}){\row};
+}
+\node[t,anchor=east]at(-2.5,42.0){\(\cdots\)};
+\node[t]at(21.35,43.5){\(\vdots\)};
+\node[t]at(21.35,61.5){外层页表};
+\foreach \top/\block/\one/\two in {0/2/1/5,67/3/6/55,131.5/4/24/234}{
+ \draw[line width=.71bp](80.4,\top)rectangle(123.0,{\top+54.5});
+ \draw(80.4,{\top+10.6})--(123.0,{\top+10.6});
+ \draw(80.4,{\top+21.2})--(123.0,{\top+21.2});
+ \node[t]at(101.7,{\top-5}){第\block 块};
+ \node[t,anchor=east]at(78.0,{\top+5.3}){0};
+ \node[t,anchor=east]at(78.0,{\top+15.9}){1};
+ \node[t,anchor=east]at(78.0,{\top+36.4}){\(\cdots\)};
+ \node[t]at(101.7,{\top+5.3}){第\one 块};
+ \node[t]at(101.7,{\top+15.9}){第\two 块};
+ \node[t]at(101.7,{\top+36.4}){\(\vdots\)};
+}
+\node[t]at(101.7,192.3){页表};
+\draw[->](42.65,5.3)--(80.4,67);
+\draw[->](42.65,15.9)--(80.4,131.5);
+\draw[->](42.65,26.5)--(80.4,0);
+\foreach \top/\block in {1.9/1,47/5,93/6}{
+ \draw[line width=.71bp](150,\top)rectangle(191,{\top+32.5});
+ \node[t]at(170.6,{\top-4.7}){第\block 块};
+ \node[t]at(170.6,{\top+16.2}){\(\cdots\)};
+}
+\node[t]at(170.6,131.8){数据块};
+\draw[->](123,6.2)--(150,1.9);
+\draw[->](123,16.9)--(150,47);
+\draw[->](123,71.3)--(150,93);
+\draw[line width=.72bp](253,-1.3)rectangle(303,198.5);
+\foreach \y in {9.2,19.8,30.4,40.9,51.5,62,83.2,93.8,104.4,125.6,136.2,146.8,167.9}{
+ \draw(253,\y)--(303,\y);}
+\foreach \y/\v in {4/第3块,14.5/第4块,25.1/第325块,35.7/{\(\cdots\)},46.2/{\(\cdots\)},56.7/{\(\cdots\)},72.5/{\(\cdots\)},88.5/第1块,99.1/第5块,115/{\(\cdots\)},130.9/第6块,141.5/第55块,157.5/{\(\cdots\)},183.5/{\(\cdots\)}}{
+ \node[t]at(278,\y){\v};
+}
+\foreach \lo/\hi/\yy/\title in {-1.3/40.9/19.8/{第0块\\（外层页表）},40.9/83.2/61.9/{第1块\\（数据）},83.2/125.6/104.4/{第2块\\（页表）},125.6/167.9/146.8/{第3块\\（页表）}}{
+ \draw[decorate,decoration={brace,mirror,amplitude=3.1bp}](253,\lo)--(253,\hi);
+ \node[t,anchor=east,align=right]at(247,\yy){\title};
+}
+\node[t,anchor=east]at(247,-.4){00000000H};
+\node[t,anchor=east]at(247,198.5){FFFFFFFFH};
+\node[t]at(278,204.6){内存空间};
+\end{tikzpicture}%

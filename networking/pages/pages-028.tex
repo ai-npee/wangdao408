@@ -1,0 +1,51 @@
+% Source page: pages-028
+\NetProofPage
+\wdsize{10.2}{15.2}
+\begin{booksteps}
+\item 物理层。物理层负责正确、透明地传输比特流（0, 1）。
+\item 数据链路层。数据链路层的 PDU 称为帧，帧的差错检测是数据链路层的功能。
+\item 应用层。打印机是向用户提供服务的，运行的是应用层的程序。
+\end{booksteps}
+\bookquestion{B}
+\begin{booktext}
+在 OSI 参考模型中，传输层是自下而上第一个提供端到端服务的层，通过端口号实现应用进程间的逻辑通信。数据链路层仅负责相邻节点（如交换机、路由器等中间设备）之间的通信，而网络层提供主机到主机的通信，不提供面向应用进程的服务。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+网络体系结构是指各层及其协议的集合，涵盖网络的层次划分、每层的功能及所用的协议，因此选项 A、B、D 均属于描述内容。而协议的内部实现细节属于实现问题，不由体系结构规定。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+在 OSI 参考模型中，应用层的相邻下层是表示层（第 6 层），负责处理与数据表示相关的问题。其主要功能包括数据字符集转换、数据格式转换、文本压缩以及加密与解密等。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+在 OSI 参考模型中，各层直接为其上一层提供服务，而会话层的下一层是传输层。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+集线器（Hub）是多端口中继器，工作在物理层（第 1 层）；以太网交换机（Switch）是多端口网桥，工作在数据链路层（第 2 层）；路由器是网络层设备，最高工作在第 3 层。因此，三者实现的最高功能层分别为网络层、数据链路层和物理层。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+OSI 参考模型共 7 层，除了物理层和应用层，中间 5 层每层引入 20B 开销，共增加 100B 开销。原始数据为 400B，总传输量为 500B，故传输效率为 \(\mathrm{400B}\div\mathrm{500B}=80\%\)。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+OSI 参考模型自下而上的第 5 层为会话层，主要功能是管理和协调不同主机上各种进程之间的通信（对话），即负责建立、管理和终止应用程序间的会话。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+协议由语法、语义和时序三要素组成：语法规定数据格式，语义定义控制信息含义，时序规定交互顺序。题图中发送方与接收方按特定顺序交互，体现了协议的时序要素。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+在 TCP/IP 模型中，传输层的下一层是网际层，其主要功能是为分组选择路由并转发，即实现路由选择；它提供无连接、不可靠的尽力而为的服务，不保证有序交付。端到端报文段传输属于传输层功能，对话管理由应用层处理。TCP/IP 网际层不提供节点到节点的流量控制功能。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+在 OSI 参考模型中，流量控制功能在多个层次存在：数据链路层实现相邻节点之间的流量控制，网络层关注整个网络中的拥塞与流量调节，传输层则提供端到端的流量控制。本题明确要求“两个相邻节点间”的流量控制，因此由数据链路层实现。
+\end{booktext}
+\booksection{本章小结及疑难点}\label{sec:chapter-one-summary}
+\begin{booktext}
+\NetSummaryOpen{\kaishu 互联网使用的 IP 是无连接的，因此其传输是不可靠的。这容易让人觉得互联网很不可靠。\NetProofContinue%

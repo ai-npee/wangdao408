@@ -1,0 +1,42 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,line join=round,every node/.style={font=\fontsize{7.55bp}{8.7bp}\selectfont,inner sep=.9bp}]
+\newcommand\NetGbnTimeAxis[2]{%
+ \draw[->,line width=.59bp](0,168)--(0,1.5);
+ \node at(0,174){甲方};
+ \foreach \y/\tag in {161/0,#1/1}{\fill(0,\y)circle[radius=1.2bp];\node[anchor=east] at(-3,\y+1){\(t_\tag\)};}
+ \node at(0,-5){时间};
+ \node at(33,-15){(#2)};
+}
+\newcommand\NetActionSend[2]{\draw[->,line width=.56bp](0,#1)--(68,#1-7.1)node[pos=.47,above]{#2};}
+\newcommand\NetActionReceive[2]{\draw[->,line width=.56bp](68,#1)--(0,#1-12)node[pos=.55,above]{#2};}
+\begin{scope}
+\NetGbnTimeAxis{33}{a}
+\NetActionSend{155}{\(S_{0,0}\)}
+\NetActionSend{143.3}{\(S_{1,0}\)}
+\NetActionSend{131.6}{\(S_{2,0}\)}
+\NetActionSend{119.9}{\(S_{3,0}\)}
+\NetActionReceive{108}{\(R_{0,1}\)}
+\NetActionSend{88}{\(S_{4,1}\)}
+\NetActionReceive{73}{\(R_{1,3}\)}
+\NetActionReceive{59.7}{\(R_{3,3}\)}
+\NetActionSend{33}{?}
+\NetActionSend{14.9}{?}
+\node at(34,23){\(\cdots\cdots\)};
+\end{scope}
+\begin{scope}[xshift=120bp]
+\NetGbnTimeAxis{40}{b}
+\NetActionSend{155}{\(S_{0,0}\)}
+\NetActionSend{143.3}{\(S_{1,0}\)}
+\NetActionSend{131.6}{\(S_{2,0}\)}
+\NetActionReceive{119.6}{\(R_{0,1}\)}
+\NetActionReceive{107.7}{\(R_{1,2}\)}
+\NetActionSend{89}{\(S_{3,2}\)}
+\NetActionSend{77.3}{\(S_{4,2}\)}
+\NetActionReceive{65.1}{\(R_{2,2}\)}
+\draw[line width=.48bp](0,40)--(19,45);
+\draw[fill=black!12,line width=.55bp](40,45)ellipse[x radius=24.5bp,y radius=8bp];
+\node at(40,45){\(S_{2,0}\) 超时};
+\NetActionSend{28}{?}
+\NetActionSend{10}{?}
+\node at(34,19){\(\cdots\cdots\)};
+\end{scope}
+\end{tikzpicture}%

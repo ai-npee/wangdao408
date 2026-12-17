@@ -1,0 +1,47 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.48bp,
+ every node/.style={inner sep=0pt,outer sep=0pt,align=center,font=\wdsize{7.2}{8.0}},
+ signal/.style={-{Stealth[length=4bp,width=2.4bp]}}]
+ \draw[dashed] (0,0) rectangle (65,142);
+ \draw (90,0) rectangle (338,142);
+ \node at(18,92){CPU}; \node at(197,13){MM};
+ \draw (21,22) rectangle(65,36); \node at(42,29){MDR}; \node at(41,16){读/写的数据};
+ \draw (21,62) rectangle(65,76); \node at(42,69){MAR}; \node at(41,56){主存地址};
+ \draw[{Stealth[length=4bp,width=2.4bp]}-] (65,29)--(159,29);
+ \draw[signal] (159,29)--(159,38);
+ \draw[signal] (65,69)--(95,69);
+ \draw[signal] (65,110)--(134,110);
+ \node[anchor=west] at(67,17){数据线\\(64位)};
+ \node[anchor=west] at(67,58){地址线\\(36位)};
+ \node[anchor=west] at(67,104){控制线};
+ \node[anchor=west] at(18,107){读/写控制信号};
+ \draw (95,46) rectangle (108,92); \node at(101.5,69){地\\址\\寄\\存\\器};
+ \draw (115,46) rectangle (128,92); \node at(121.5,69){地\\址\\译\\码\\器};
+ \draw[signal] (108,69)--(115,69);
+ \draw (144,38) rectangle(179,95);
+ \foreach \x in {149,154,159,164,169,174}{
+   \draw(\x,38)--(\x,64) (\x,88)--(\x,95);}
+ \foreach \y in {42,45.6,49.2,52.8,56.4,60,64,88,91.5}{
+   \draw(144,\y)--(179,\y);}
+ \foreach \a/\b in {47/40,51/44,55/48,59/52,86/90,90/94}
+   {\draw(128,\a)--(144,\b);}
+ \node at(160,77){$\vdots$};
+ \draw (134,104) rectangle (188,117);
+ \node at(161,110.5){读/写控制电路};
+ \draw[signal] (161,104)--(161,95);
+ \draw (176,44)--(188,35); \node at(188,30){记忆单元};
+ \draw[dashed] (263,70.5) ellipse (69 and 68);
+ \draw(252,16) rectangle(296,125);
+ \foreach \y in {23.5,31,38.5,46,53.5,61,68.5,76,83.5,91,110,117.5}{
+   \draw(252,\y)--(296,\y);}
+ \foreach \pos/\label in {19.75/00000,27.25/00001,34.75/00010,42.25/00011,49.75/00100,113.75/11110,121.25/11111}
+    \node[anchor=east] at(249,\pos){\label};
+ \node at(274,27.25){01101001};
+ \node at(274,49.75){10101010};
+ \node at(241,78){$\vdots$};
+ \node at(274,101){$\vdots$};
+ \draw[rounded corners=1.5bp](230,16)--(228,16)--(228,67)--(225,69)--(228,71)--(228,125)--(230,125);
+ \node at(215.5,68){存储\\单元\\地址};
+ \draw(292,49.9)--(307,65);
+ \node at(311,70){存储内容};
+\end{tikzpicture}%
+

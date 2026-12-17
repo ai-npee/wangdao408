@@ -1,0 +1,45 @@
+% Source page: pages-216; finishes the example and 6.3.1, including shortest path and BFS tree.
+接点 $h$，并入队；继续处理 $f,g,h$，均无新邻接点可访问；最终队列为空，遍历结束。遍历结果为 \textit{abcdefgh}。
+\end{dssidetext}%
+\DSSideFigure[101bp]{figures/graph-bfs-traversal-example}{一个无向图 $G$}{fig:graph-bfs-traversal-example}
+\begin{booktext}
+上述过程与二叉树的层序遍历完全一致，说明\textbf{图的 BFS 是树层序遍历算法的自然推广}。
+\end{booktext}
+\bookpoint{BFS 算法的性能分析}
+\begin{booktext}
+无论采用邻接表还是邻接矩阵存储，BFS 算法都需要借助一个辅助队列 $Q$ 来实现逐层访问。每个顶点最多入队一次，在最坏的情况下，空间复杂度为 $O(|V|)$。
+\booktrack{基于邻接表存储的 BFS 的效率（2012）}
+遍历图的过程实质上是对每个顶点查找其邻接点的过程，耗费的时间取决于所采用的存储结构。\textbf{采用邻接表存储时}：每个顶点均需搜索（或入队）一次，时间复杂度为 $O(|V|)$；在搜索每个顶点的邻接点时，每条边均需访问一次，时间复杂度为 $O(|E|)$；总的时间复杂度为 $O(|V|+|E|)$。\textbf{采用邻接矩阵存储时}：查找每个顶点的邻接点所需的时间为 $O(|V|)$，总时间复杂度为 $O(|V|^2)$。
+\end{booktext}
+\bookpoint{BFS 算法求解单源最短路径问题}
+\begin{booktext}
+若图 $G=(V,E)$ 为非带权图，定义从顶点 $u$ 到顶点 $v$ 的最短路径 $d(u,v)$ 为所有从 $u$ 到 $v$ 的路径中所含边数的最小值；若从 $u$ 到 $v$ 不可达，则 $d(u,v)=\infty$。
+
+利用 BFS 可求解\textbf{非带权图的单源最短路径问题}，这是因为广度优先搜索总是按照距离由近到远的顺序遍历图中顶点，从而保证每个顶点首次被访问时，所经过的路径即为最短路径。
+
+BFS 求解单源最短路径的实现如下：
+\end{booktext}
+\vspace{-1bp}
+\begin{bookannotatedcode}
+void BFS MIN Distance(Graph G,int u){
+    //d[i]表示从 u 到 i 的最短路径
+    for(i=0;i<G.vexnum;++i)
+        d[i]=¤DSInfinity«»;                        //初始化路径长度
+    visited[u]=TRUE; d[u]=0;
+    EnQueue(Q,u);
+    while(!QueueEmpty(Q)){               //BFS 算法主过程
+        DeQueue(Q,u);                    //队头元素 u 出队
+        for(w=FirstNeighbor(G,u);w>=0;w=NextNeighbor(G,u,w))
+            if(!visited[w]){             //w 为 u 的尚未访问的邻接顶点
+                visited[w]=TRUE;        //设已访问标记
+                d[w]=d[u]+1;            //路径长度加 1
+                EnQueue(Q,w);           //顶点 w 入队
+            }
+    }
+}
+\end{bookannotatedcode}
+\bookpoint{广度优先生成树}
+\begin{booktext}
+在广度优先遍历的过程中，所经过的边与访问的顶点共同构成一棵树，称为广度优先生成树，如\bookfigref{fig:breadth-first-spanning-tree} 所示。需要注意的是：若图采用\textbf{邻接矩阵存储}，由于其表示是唯一的，因此从同一源点出发得到的广度优先生成树也是唯一的。而若采用\textbf{邻接表存储}时，其表示不唯一，导致遍历时邻接点的访问顺序不确定，因此生成的广度优先生成树也可能不唯一。
+\end{booktext}
+\bookfigure{figures/breadth-first-spanning-tree}{图的广度优先生成树}{fig:breadth-first-spanning-tree}

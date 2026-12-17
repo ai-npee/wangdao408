@@ -1,0 +1,14 @@
+% Source page: pages-159
+\NetProofPage
+\bookchoices[mode=two]{168.16.80.1，168.16.84.254}{168.16.80.1，168.16.95.254}{168.16.84.1，168.16.84.254}{168.16.84.1，168.16.95.254}
+\bookquestion{\bookbold{【2024 统考真题】}\bookxref{fig:ch4-ipv4-q71-vlan-switch}{如下图所示}的支持 VLAN 划分的交换机，已按端口划分了 3 个 VLAN，部分端口连接主机的 IP 地址和 MAC 地址\bookxref{fig:ch4-ipv4-q71-vlan-switch}{如图中所示}，ARP 表结构为\textless IP 地址，MAC 地址，TTL\textgreater。下列选项中，不会出现在 H4 的 ARP 表中的是（\quad）。}
+\NetUnnumbered{figures/ch4_ipv4_q71_vlan_switch}{fig:ch4-ipv4-q71-vlan-switch}
+\bookchoices[mode=vertical]{192.168.3.81，00-18-A2-3B-36-21，14:32:00}{192.168.3.91，00-3E-C2-39-12-B5，14:37:00}{192.168.3.125，00-E5-78-4A-09-B2，14:45:00}{192.168.3.129，00-08-6E-05-A7-82，14:52:00}
+\bookquestion{\bookbold{【2025 统考真题】}一台新接入网络的主机 H 在通过 DHCP 服务器动态请求 IP 地址的过程中，与 DHCP 服务器交换 DHCP 报文的部分过程\bookxref{fig:ch4-ipv4-q72-dhcp-request}{如下图所示}。封装 DHCPREQUEST 报文的 IP 数据报的目的 IP 地址和源 IP 地址分别是（\quad）。}
+\NetUnnumbered{figures/ch4_ipv4_q72_dhcp_request}{fig:ch4-ipv4-q72-dhcp-request}
+\bookchoices[mode=two]{192.168.5.1, 0.0.0.0}{192.168.5.1, 192.168.5.9}{255.255.255.255, 0.0.0.0}{255.255.255.255, 192.168.5.9}
+\bookgroup{综合应用题}
+\setcounter{wdquestion}{0}
+\bookquestion{一个数据报长度为 4000B（首部长度固定为 20B）。现经过一个网络传送，但此网络能够传送的最大数据长度为 1500B。IP 分片时，首部长度不变。试问应当划分为几个短一些的数据报片？各数据报片的数据字段长度、片段偏移字段和 MF 标志应为何值？}
+\bookquestion{某网络的一台主机产生了一个 IP 数据报，首部长度为 20B，数据部分长度为 2000B。该数据报需要经过两个网络到达目的主机，这两个网络所允许的数据链路层的最大传输单元（MTU）分别为 1500B 和 576B。问原 IP 数据报到达目的主机时分成了几个 IP 小报文？每个报文的数据部分长度分别是多少？}
+\bookquestion{到达的分组的片偏移值为 100，分组首部中的首部长度字段值为 5，总长度字段值为 100，数据部分第一个字节的编号是多少？能确定数据部分最后一个字节的编号吗？}

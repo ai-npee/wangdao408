@@ -1,0 +1,43 @@
+% Source page: pages-236; critical-path definitions, algorithm steps and worked example.
+\[
+\booktarget{eq:critical-earliest-activity-time}e(i)=v_e(k)\text{。}
+\]
+\end{booktext}
+\bookpoint{活动 $a_i$ 的最迟开始时间 $l(i)$}\label{pt:critical-latest-activity}
+\begin{booktext}
+指在不延误工程总工期的前提下，活动 $a_i$ 最迟必须开始的时间，等于其终点事件的最迟发生时间与该活动所需时间之差。若边 $\langle v_k,v_j\rangle$表示活动 $a_i$，则有
+\[
+\booktarget{eq:critical-latest-activity-time}l(i)=v_l(j)-\operatorname{Weight}(v_k,v_j)\text{。}
+\]
+\end{booktext}
+\bookpoint{一个活动 $a_i$ 的最迟开始时间 $l(i)$ 与其最早开始时间 $e(i)$ 的差额：}\label{pt:critical-activity-slack}
+\begin{booktext}
+\[
+\booktarget{eq:critical-activity-slack}d(i)=l(i)-e(i)
+\]
+或称活动 $a_i$ 的时间余量。该值表示在不延长整个工程总工期的前提下，活动 $a_i$ 可以拖延的时间。\textbf{若一个活动的时间余量为零，则该活动必须如期完成}，否则将导致整个工程延期。因此，满足 $l(i)-e(i)=0$［即 $l(i)=e(i)$］的活动称为关键活动。
+\booktrack{求关键路径的实例（2019、2022、2025）}
+求关键路径的算法步骤如下：
+\begin{dsgraphcircledsteps}
+\item 从源点出发，令 $v_e(\text{源点})=0$，按拓扑有序求其余顶点的最早发生时间 $v_e()$。
+\item 从汇点出发，令 $v_l(\text{汇点})=v_e(\text{汇点})$，按逆拓扑有序求其余顶点的最迟发生时间 $v_l()$。
+\item 根据各顶点的 $v_e()$ 值，求所有弧的最早开始时间 $e()$。
+\item 根据各顶点的 $v_l()$ 值，求所有弧的最迟开始时间 $l()$。
+\item 求 AOE 网中所有活动的时间余量 $d()$，找出所有 $d()=0$ 的活动构成关键路径。
+\end{dsgraphcircledsteps}
+\bookfigref{fig:critical-path-worked-aoe} 所示为求解关键路径的具体过程，简单说明如下：
+\begin{dsgraphcircledsteps}
+\item 求 $v_e()$：初始时 $v_e(1)=0$。在拓扑排序输出顶点的过程中，依次求得 $v_e(2)=3$，$v_e(3)=2$，$v_e(4)=\max\{v_e(2)+2,\allowbreak v_e(3)+4\}=\max\{5,6\}=6$，$v_e(5)=6$，$v_e(6)=\max\{v_e(5)+1,\allowbreak v_e(4)+2,\allowbreak v_e(3)+3\}=\max\{7,8,5\}=8$。\par
+\noindent 若本题为选择题，仅凭上述 $v_e()$ 的计算过程，通常已可推断出关键路径。
+\item 求 $v_l()$：初始时 $v_l(6)=8$。在逆拓扑排序（通过栈回溯）过程中，依次求得 $v_l(5)=7$，$v_l(4)=6$，$v_l(3)=\min\{v_l(4)-4,\allowbreak v_l(6)-3\}=\min\{2,5\}=2$，$v_l(2)=\min\{v_l(5)-3,\allowbreak v_l(4)-2\}=\min\{4,4\}=4$，$v_l(1)$必然为 0，无须额外计算。
+\item 弧的最早开始时间 $e()$等于该弧的起点顶点的 $v_e()$值，结果见\bookxref{tab:critical-path-worked-activity-times}{下表}。
+\item 弧的最迟开始时间 $l(i)$等于该弧的终点顶点的 $v_l()$值减去该弧的权值，结果见\bookxref{tab:critical-path-worked-activity-times}{下表}。
+\item 由 $l(i)-e(i)=0$ 可确定关键活动，最终得到的关键路径为 $(v_1,v_3,v_4,v_6)$。
+\end{dsgraphcircledsteps}
+\end{booktext}
+\bookfigure{figures/critical-path-worked-aoe}{求解关键路径的过程}{fig:critical-path-worked-aoe}
+\booktrack{缩短工期的相关分析（2013、2025）}
+\begin{booktext}
+对于关键路径，需要注意以下几点：
+\begin{booksteps}
+\item \textbf{关键路径上的所有活动均为关键活动}，它们共同决定了整个工程的工期。因此，\begingroup\bfseries 加快关%

@@ -1,0 +1,50 @@
+% Source page: pages-112
+\begin{bookcode}
+semaphore chopstick[5]={1,1,1,1,1};    //初始化 5 根筷子的信号量
+Pi(){                                   //i 号哲学家进程
+    do{
+        P(chopstick[i]);                //拿起左侧筷子
+        P(chopstick[(i+1)%5]);          //拿起右侧筷子
+        进餐
+        V(chopstick[i]);                //放回左侧筷子
+        V(chopstick[(i+1)%5]);          //放回右侧筷子
+        思考
+    } while(1);
+}
+\end{bookcode}
+\begin{booktext}
+假设 5 名哲学家同时饥饿，并几乎同时执行完 P(chopstick[i])。此时，每位哲学家各持一根左侧筷子，且均在等待右侧筷子，系统进入\bookbold{循环等待状态}，所有进程阻塞，形成死锁。
+
+为防止死锁发生，可对哲学家进程施加一些\bookbold{限制条件}：\bookcircled{1} 限制最多 4 名哲学家同时尝试进餐，确保至少有一人能获得两根筷子，这样在其用餐完毕后释放他的两根筷子，从而使更多的哲学家能够进餐；\bookcircled{2} 对哲学家编号，规定奇数号哲学家先拿左筷、再拿右筷，偶数号则相反，打破循环等待条件；\bookcircled{3} 仅当左右两根筷子均空闲时，才允许哲学家同时拿起。
+
+假设采用第三种方法，当一名哲学家左右两侧的筷子都可用时，才允许他拿起筷子。
+\end{booktext}
+\begin{bookcode}
+semaphore chopstick[5]={1,1,1,1,1};    //初始化 5 根筷子的信号量
+semaphore mutex=1;                      //设置取筷子的信号量
+Pi(){                                   //i 号哲学家的进程
+    do{
+        P(mutex);                       //申请取筷子的信号量
+        P(chopstick[i]);                 //拿起左侧筷子
+        P(chopstick[(i+1)%5]);           //拿起右侧筷子
+        V(mutex);                       //释放取筷子的信号量
+        进餐
+        V(chopstick[i]);                 //放回左侧筷子
+        V(chopstick[(i+1)%5]);           //放回右侧筷子
+        思考
+    } while(1);
+}
+\end{bookcode}
+\begin{booktext}
+哲学家进餐问题是经典的进程同步案例，其本质在于预防循环等待。尽管大部分习题和真题通过消费者-生产者模型或读者-写者问题就能求解，但对哲学家进餐问题仍然要熟悉。考研复习的关键在于反复多次和全面，“偷工减料”是要吃亏的。
+\end{booktext}
+\booksubsection{管程}\label{subsec:os-monitors}
+\begin{booktext}
+在信号量机制中，每个访问临界资源的进程都需自行编写 P/V 操作。分散的同步代码不仅增加了编程复杂度，还极易因操作顺序不当而引发死锁。为简化同步控制，操作系统引入了更高层的抽象机制——\bookbold{管程}：它将共享资源及其操作封装于一体，\bookbold{自动保证互斥访问}，程序员无须显式编写互斥代码；同时，通过\bookbold{条件变量}实现灵活的进程同步，有效降低死锁风险。
+\end{booktext}
+\bookpoint{管程的定义}\label{point:os-monitor-definition}
+\booktrack{管程的特点（2016）}
+\begin{booktext}
+系统中的各类硬件资源和软件资源，均可通过数据结构进行抽象描述：即用少量状态信息和一组对资源的操作来表征该资源，而忽略其内部结构与实现细节。
+
+管程正是基于这一思想构建的。它利用一个共享数据结构来表示系统中的共享资源，并将对该数据结构的所有操作封装为一组过程。进程对共享资源的申请、释放等操作，都必须通过调用%

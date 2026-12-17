@@ -1,0 +1,23 @@
+% Source page: pages-367; opening code lines are owned by p366's listing; question 01 options are in p368.
+\begin{booktext}
+第一个 \texttt{for} 循环将计数数组 \texttt{C} 初始化为 \texttt{0}。第二个 \texttt{for} 循环遍历输入数组 \texttt{A}，对每个元素 \texttt{x=A[i]}，将 \texttt{C[x]} 加 \texttt{1}；循环结束后，\texttt{C[x]} 保存的是值等于 \texttt{x} 的元素个数。第三个 \texttt{for} 循环通过累加计算后，使 \texttt{C[x]} 变为\textbf{小于或等于 \texttt{x} 的元素总数}，即 \texttt{x} 在最终有序序列中的\textbf{最后可能出现的位置（从 1 开始计数）}。第四个 \texttt{for} 循环从后往前遍历 A：对于每个 \texttt{A[i]}，将其放入输出数组 \texttt{B} 的 \texttt{C[A[i]]-1} 位置（下标从 \texttt{0} 开始），然后将 \texttt{C[A[i]]} 减 \texttt{1}。若 \texttt{A} 中无重复元素，则 \texttt{C[A[i]]-1} 即为 \texttt{A[i]} 在 \texttt{B} 中的唯一正确位置；若存在重复元素，“从后往前遍历+计数递减”的策略确保\textbf{在 \texttt{A} 中先出现的相同元素，在 \texttt{B} 中仍排在前面}，从而保证排序的稳定性。
+
+假设输入数组 \texttt{A[]=}\{2, 4, 3, 0, 2, 3\}，第二个 \texttt{for} 循环结束后，辅助数组 \texttt{C} 的状态如\booksubfigref{fig:counting-sort-iteration-states}{1}所示；第三个 \texttt{for} 循环结束后，\texttt{C} 的状态如\booksubfigref{fig:counting-sort-iteration-states}{2}所示。\booksubfigref{fig:counting-sort-iteration-states}{3}至\booksubfigref{fig:counting-sort-iteration-states}{8}分别展示了第四个 \texttt{for} 循环每次迭代后，输出数组 \texttt{B} 和辅助数组 \texttt{C} 的变化情况。
+\end{booktext}
+\bookfigure{figures/counting-sort-iteration-states}{计数排序的过程}{fig:counting-sort-iteration-states}
+\begin{booktext}
+由上述过程可知，计数排序利用了数组下标天然有序的特性：将元素值映射为辅助数组的下标，通过统计频次并累加，再反向填充输出数组，从而完成排序。
+
+计数排序算法的性能分析如下。
+
+\textbf{空间效率：}计数排序是一种以空间换时间的算法。输出数组 B 的长度为 $n$；计数数组 C 的长度为 $k$，空间复杂度为 $O(n+k)$。若不将输出数组视为辅助空间，则空间复杂度为 $O(k)$。算法要求待排序元素为非负整数，取值范围（如 $0\sim k-1$）不宜过大，否则会导致辅助空间浪费。
+
+\textbf{时间效率：}上述代码的第 1 和第 3 个 \texttt{for} 循环耗时 $O(k)$，第 2 和第 4 个 \texttt{for} 循环耗时 $O(n)$，总时间复杂度为 $O(n+k)$。因此，当 $k=O(n)$ 时，计数排序可达线性时间 $O(n)$；但当 $k\gg O(n\log_2 n)$ 时，其效率反而不如基于比较的排序算法（如快速排序、堆排序等）。
+
+\textbf{稳定性：}上述代码的第 4 个 \texttt{for} 循环从后往前遍历输入数组，相同元素在输出数组中的相对次序得以保持，因此计数排序是稳定的排序算法。
+
+\textbf{适用性：}计数排序适用于顺序存储的线性表。
+\end{booktext}
+\booksubsection{本节试题精选}\label{subsec:merge-radix-counting-questions}
+\bookgroup{单项选择题}
+\DSLongQuestion{以下排序算法中，（\quad）在一趟结束后不一定能选出一个元素放在其最终位置上。}

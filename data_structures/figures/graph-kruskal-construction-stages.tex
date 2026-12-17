@@ -1,0 +1,15 @@
+\begin{tikzpicture}[ds tree panels]
+\foreach \dsStage in {0,...,5}{
+ \pgfmathtruncatemacro\dsColumn{mod(\dsStage,3)}
+ \pgfmathtruncatemacro\dsRow{int(\dsStage/3)}
+ \begin{scope}[shift={({96*\dsColumn},{74*\dsRow})}]
+ \DSGraphMSTVertices
+ \ifnum\dsStage=0\DSGraphMSTAllEdges\fi
+ \ifnum\dsStage>0\DSGraphMSTEdges{a/c/31/15/1}\fi
+ \ifnum\dsStage>1\DSGraphMSTEdges{d/f/54/37/2}\fi
+ \ifnum\dsStage>2\DSGraphMSTEdges{b/e/1/36/3}\fi
+ \ifnum\dsStage>3\DSGraphMSTEdges{c/f/39/38/4}\fi
+ \ifnum\dsStage>4\DSGraphMSTEdges{b/c/15/21/5}\fi
+ \node at(28,64){\booksubfig{}};
+ \end{scope}}
+\end{tikzpicture}%

@@ -1,0 +1,23 @@
+% Source page: pages-014. The printed diagram has no caption or ordinal.
+\begin{tikzpicture}[x=1.04bp,y=1bp,every node/.style={font=\fontsize{6.75bp}{8bp}\selectfont,inner sep=1.4bp}]
+ \draw[->,>=stealth,line width=.65bp] (0,0) -- (320,0);
+ \draw[->,>=stealth,line width=.65bp] (0,0) -- (0,66);
+ \foreach \x in {50,100,...,300}{\draw[gray!85!black,dashed,line width=.4bp] (\x,0)--(\x,66);}
+ \foreach \x in {0,50,...,300}{\node[anchor=north] at (\x,0){\x};}
+ \node[anchor=north] at (315,0){ms};
+ \node[anchor=east] at (0,66){活动};
+ \node[anchor=east] at (0,52){进程A};
+ \node[anchor=east] at (0,26){进程B};
+ \foreach \from/\to/\y in {0/50/52,150/200/52,50/100/26,200/300/26}
+   {\draw[line width=.45bp] (\from,\y)--(\to,\y);}
+ \foreach \from/\to in {50/150,200/300}
+   {\draw[dash dot,line width=.45bp] (\from,52)--(\to,52);}
+ \draw[densely dotted,line width=.45bp] (100,26)--(180,26);
+ \node[anchor=south] at (25,62){CPU};
+ \node[anchor=south] at (100,62){打印};
+ \node[anchor=south] at (175,62){CPU};
+ \node[anchor=south] at (250,62){打印};
+ \node[anchor=south] at (75,26){CPU};
+ \node[anchor=south] at (140,26){输入};
+ \node[anchor=south] at (250,26){CPU};
+\end{tikzpicture}%

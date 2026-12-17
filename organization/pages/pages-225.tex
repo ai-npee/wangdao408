@@ -1,0 +1,41 @@
+\[
+  \mathrm{X}\to\mathrm{MAR}\to\text{主存}\to\mathrm{MDR}\to\mathrm{ALU}\to\mathrm{ACC}
+\]
+\item 指令 ADD Y 的数据通路为
+\begin{center}
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{10.0}{12},line width=.56bp,>=Stealth]
+\node[anchor=east,inner sep=0] at (0,11.4){Y$\to$MAR$\to$主存$\to$MDR};
+\node[anchor=east,inner sep=0] at (-2,-11.4){ACC};
+\draw[->] (9,8)--(18,8)--(18,1.7)--(30,1.7);
+\draw[->] (6,-9.5)--(16,-9.5)--(16,-1.7)--(30,-1.7);
+\node[anchor=west,inner sep=0] at (36,0){ALU$\to$ACC};
+\end{tikzpicture}
+\end{center}
+\item 指令 STA Z 的数据通路为（ACC 中的数据需放在主存中）
+\[
+  \mathrm{Z}\to\mathrm{MAR}\text{，}\mathrm{ACC}\to\mathrm{MDR}\to\text{主存}
+\]
+\end{booksteps}
+\organswer{【解答】}{ex:datapath-comprehensive-q05}
+\begin{booksteps}
+\item 各功能部件的连接关系及数据通路如\bookxref{fig:datapath-comprehensive-components-q05-solution}{下图}所示。
+\end{booksteps}
+\bookgrid{\orgmaptarget{fig:datapath-comprehensive-components-q05-solution}{\input{figures/draw-datapath-components-solution}}}
+\begin{booksteps}\setcounter{enumi}{1}
+\item 分析过程如下：
+\end{booksteps}
+\begin{orgbullets}
+\item 取指令地址送到 IR 并译码。
+\item 取源操作数和目的操作数。
+\item 将源操作数和目的操作数相加送到 MAR，随之送到以前目的操作数所在内存的地址。
+\item 将寄存器 R2 的内容加 1。
+\end{orgbullets}
+\begin{booktext}
+取指周期流程如\bookxref{fig:datapath-comprehensive-flow-q05-solution}{下图}所示。
+\end{booktext}
+\bookgrid{\orgmaptarget{fig:datapath-comprehensive-flow-q05-solution}{\input{figures/draw-datapath-flow-solution}}}
+\organswer{【解答】}{ex:datapath-comprehensive-q06}
+\begin{booktext}
+ADD X, D 指令周期信息流程和相应的控制信号见\bookxref{tab:datapath-comprehensive-indexed-q06-solution}{下表}。
+\end{booktext}
+

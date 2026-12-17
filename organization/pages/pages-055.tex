@@ -1,0 +1,56 @@
+% Printed body page 55.
+\bookpoint{IEEE 754 格式浮点数的表示范围}
+\booktrack{IEEE 754 浮点数的表示范围和有效位（2017、2018、2024）}
+\begin{booktext}
+IEEE 754 规格化浮点数的表示范围见\booktabref{tab:ieee754-normal-range}。
+\end{booktext}
+\booktable{IEEE 754 规格化浮点数的表示范围}{tab:ieee754-normal-range}{%
+\begin{tabular}{>{\centering\arraybackslash}m{30bp}|>{\centering\arraybackslash}m{92bp}|>{\centering\arraybackslash}m{238bp}}
+\hline 格\quad 式 & 最 小 值 & 最 大 值\\\hline
+单精度 & \shortstack{$e=1,\ f=0$\\$1.0\times2^{1-127}=2^{-126}$}
+ & $e=254,\ f=.111\ldots,\ 1.111\ldots 1\times2^{254-127}=2^{127}\times(2-2^{-23})$\\\hline
+双精度 & \shortstack{$e=1,\ f=0$\\$1.0\times2^{1-1023}=2^{-1022}$}
+ & $e=2046,\ f=.1111\ldots,\ 1.111\ldots 1\times2^{2046-1023}=2^{1023}\times(2-2^{-52})$\\\hline
+\end{tabular}}
+\begin{booktext}
+当浮点运算结果的绝对值超过最大规格化数时，发生上溢（也称溢出），可分为：
+\end{booktext}
+\begin{orgbullets}
+\item \bookbold{正上溢}：若结果为正且大于最大规格化正数。
+\item \bookbold{负上溢}：若结果为负且小于最小规格化负数（绝对值过大）。
+\end{orgbullets}
+\begin{booktext}
+IEEE 754 对上溢的处理规则：\bookcircled{1} 将结果设为 $+\infty$ 或 $-\infty$；\bookcircled{2} 置位浮点\bookbold{溢出异常标志}，IEEE 754 规定，默认情况下不触发异常中断，程序继续执行，除非显式开启此类异常响应。
+
+当运算结果的绝对值小于最小规格化正数但不为零时，发生下溢，可分为：
+\end{booktext}
+\begin{orgbullets}
+\item \bookbold{正下溢}：若结果为正，且处在 0 到最小规格化正数之间。
+\item \bookbold{负下溢}：若结果为负，且处在最大规格化负数到 0 之间。
+\end{orgbullets}
+\begin{booktext}
+对下溢的处理采用\bookbold{渐进下溢}机制：\bookcircled{1} 若结果落在非规格化数可表示范围内，则以非规格化形式存储，保留部分有效精度；\bookcircled{2} 若结果过于接近零（舍入后为零），则存储为 $+0$ 或 $-0$，并置位浮点\bookbold{下溢异常标志}。同样，默认不响应下溢异常，程序继续运行，除非显式启用异常处理。
+
+IEEE 754 标准的单精度浮点数的表示范围如\bookfigref{fig:single-precision-range} 所示。
+\end{booktext}
+\bookfigure{figures/single-precision-range}{IEEE 754 标准的单精度浮点数的表示范围}{fig:single-precision-range}
+\bookpoint{几种特殊的 IEEE 754 浮点数}
+\booktrack{IEEE 754 标准中的特殊浮点数（2017、2023）}
+\begin{booktext}
+在 IEEE 754 标准中，当阶码全为 0 或全为 1 时，浮点数具有特殊含义，如\booktabref{tab:ieee754-special} 所示。
+\end{booktext}
+\booktable{阶码全为 0 或全为 1 时 IEEE 754 浮点数的解释}{tab:ieee754-special}{%
+\setlength{\tabcolsep}{3.5bp}%
+\begin{tabular}{m{66bp}|c|c|c|c|c|c|c|c}
+\hline
+\centering 值的类型 & \multicolumn{4}{c|}{单精度（32 位）} & \multicolumn{4}{c}{双精度（64 位）}\\\cline{2-9}
+ & 符号 & 阶码 & 尾数 & 值 & 符号 & 阶码 & 尾数 & 值\\\hline
+正零 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0\\\hline
+负零 & 1 & 0 & 0 & $-0$ & 1 & 0 & 0 & $-0$\\\hline
+正无穷大 & 0 & 255（全 1） & 0 & $\infty$ & 0 & 2047（全 1） & 0 & $\infty$\\\hline
+负无穷大 & 1 & 255（全 1） & 0 & $-\infty$ & 1 & 2047（全 1） & 0 & $-\infty$\\\hline
+无定义数（非数） & 0 或 1 & 255（全 1） & $f\ne0$ & NaN & 0 或 1 & 2047（全 1） & $f\ne0$ & NaN\\\hline
+非规格化正数 & 0 & 0 & $f\ne0$ & $2^{-126}(0.f)$ & 0 & 0 & $f\ne0$ & $2^{-1022}(0.f)$\\\hline
+非规格化负数 & 1 & 0 & $f\ne0$ & $-2^{-126}(0.f)$ & 1 & 0 & $f\ne0$ & $-2^{-1022}(0.f)$\\\hline
+\end{tabular}}
+

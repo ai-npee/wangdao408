@@ -1,0 +1,10 @@
+\begin{tikzpicture}[ds list diagram]
+\DSListNode{0}{0}{$a_1$}{}
+\DSListNode{66}{0}{$a_2$}{}
+\DSListNode{153}{0}{$a_n$}{end}
+\node[anchor=east]at(-23,0){\texttt{front}};
+\draw[->](-22,0)--(0,0) (36,0)--(66,0) (103,0)--(121,0) (136,0)--(153,0);
+\node at(128.5,0){$\cdots$};
+\node[anchor=east]at(159,24){\texttt{rear}};
+\draw[->](156,18)--(166,7.3);
+\end{tikzpicture}%

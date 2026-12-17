@@ -1,0 +1,39 @@
+% Source page: pages-286; minimum AVL shape and red-black tree definition.
+有 $n$ 个结点的平衡二叉树的最大深度为 $O(\log_2 n)$，因此平均查找时间复杂度为 $O(\log_2 n)$。
+\end{booktext}
+\bookfigure{figures/avl-minimum-node-trees}{结点个数 $n$ 最少的平衡二叉树}{fig:avl-minimum-node-trees}
+\booknotice{该结论可用于求解给定结点数的平衡二叉树在查找时所需的最多比较次数（树的最大深度）。例如，含有 12 个结点的平衡二叉树中查找某个结点的最多比较次数？}
+\begin{booktext}
+深度为 $h$ 的平衡二叉树中所含的最多结点数显然是满二叉树的情况。
+\end{booktext}
+\booksubsection{红黑树}\label{subsec:red-black-tree}
+\bookpoint{红黑树的定义}
+\begin{booktext}
+为了保持 AVL 树的平衡性，在插入和删除操作后，会非常频繁地调整全树的整体拓扑结构，代价较大。为此，在 AVL 树的平衡标准基础上进一步放宽条件，引入了红黑树的结构。
+
+一棵红黑树是满足如下\textbf{红黑性质}的二叉排序树：
+\end{booktext}
+\begin{dsgraphcircledsteps}
+\item \booktarget{prop:red-black-node-color}每个结点或是红色，或是黑色的。
+\item \booktarget{prop:red-black-root}根结点是黑色的。
+\item \booktarget{prop:red-black-null-leaves}叶结点（虚构的外部结点、NULL 结点）都是黑色的。
+\item \booktarget{prop:red-black-red-adjacency}不存在两个相邻的红结点（红结点的父结点和孩子结点均是黑色的）。
+\item \booktarget{prop:red-black-black-height}对每个结点，从该结点到任意一个叶结点的简单路径上，所含黑结点的数量相同。
+\end{dsgraphcircledsteps}
+\begin{booktext}
+与折半查找树和 B 树类似，为了便于对红黑树的实现和理解，引入了 $n+1$ 个\textbf{外部叶结点}，这些结点被视为黑色，以保证每个内部结点的左右子树均非空。\bookfigref{fig:red-black-tree-example} 所示是一棵红黑树。
+
+从某个结点出发（不含该结点）到达一个叶结点的任意一个简单路径上的黑结点总数称为该结点的\textbf{黑高}（记为 bh），黑高的概念是由性质\bookxref{prop:red-black-black-height}{\bookcircled{5}}确定的。根结点的黑高称为红黑树的黑高。
+\end{booktext}
+\begin{dssidetext}[244bp]
+\leavevmode\booktarget{ex:red-black-longest-path-bound}\textbf{结论 1：从根到叶结点的最长路径不大于最短路径的 2 倍。}
+
+根据性质\bookxref{prop:red-black-black-height}{\bookcircled{5}}，从根到任意一个叶结点的最短路径必然全由黑结点构成。根据性质\bookxref{prop:red-black-red-adjacency}{\bookcircled{4}}，当某条路径最长时，这条路径必然是由黑结点和红结点交替构成的，此时黑结点的数量固定，红结点的数量最多等于黑结点的数量。\bookfigref{fig:red-black-tree-example} 中的 6--2 和 6--15--18--20 就是这样的两条路径。
+
+\leavevmode\booktarget{ex:red-black-height-bound}\textbf{结论 2：有 $n$ 个内部结点的红黑树的高度 $h\le 2\log_2(n+1)$。}
+\end{dssidetext}\DSSideFigure[168bp]{figures/red-black-tree-example}{一棵红黑树}{fig:red-black-tree-example}
+\begin{booktext}
+\textbf{证明：}根据\bookxref{ex:red-black-longest-path-bound}{结论 1}，从根到叶结点（不含叶结点）的任意一条简单路径上都至少有一半是黑结点，因此根的黑高至少为 $h/2$。由此得出 $n\ge 2^{h/2}-1$，从而得到结论。
+
+由\bookxref{ex:red-black-height-bound}{结论 2}也可推出，黑高为 $h$ 的红黑树的内部结点数最少是 $2^h-1$，最多是 $2^{2h}-1$。
+\end{booktext}

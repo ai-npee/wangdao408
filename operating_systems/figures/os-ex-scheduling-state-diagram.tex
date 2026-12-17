@@ -1,0 +1,23 @@
+% Source page: pages-085, comprehensive exercise 03.
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.55bp,
+  osed/.style={->,>=stealth},every node/.style={inner sep=.6bp,font=\fontsize{7.4bp}{9bp}\selectfont}]
+\node[draw,fill=white,minimum width=35bp,minimum height=12bp] (running) at (35,2) {运行};
+\node[draw,fill=white,minimum width=57bp,minimum height=15bp] (disk) at (46.5,65.6) {等待磁盘读文件};
+\node[draw,fill=white,minimum width=57bp,minimum height=15bp] (printer) at (46.5,87.2) {等待打印机输出};
+\node[draw,fill=white,minimum width=10.5bp,minimum height=26bp,anchor=north] (one) at (82.5,21.9) {1};
+\node[draw,fill=white,minimum width=10.5bp,minimum height=26bp,anchor=north] (two) at (116.5,21.9) {2};
+\node[draw,fill=white,minimum width=10.5bp,minimum height=26bp,anchor=north] (last) at (173.5,21.9) {\(N\)};
+\draw[osed] (77.25,38)--(35,38)--(35,8);
+\draw[osed] (111.25,38)--(87.75,38);
+\draw[osed] (132,38)--(121.75,38);
+\draw[dashed] (154,38)--(132,38);
+\draw[osed] (168.25,38)--(154,38);
+\draw[osed] (52.5,0)--(200.8,0)--(200.8,38)--(178.75,38);
+\draw (17.5,0)--(0,0)--(0,88);
+\draw[osed] (0,66)--(18,66);
+\draw[osed] (0,88)--(18,88);
+\draw (75,65.6)--(200.8,65.6) (75,87.2)--(200.8,87.2);
+\draw[osed] (200.8,87.2)--(200.8,44)--(178.75,44);
+\node at (32,22){1};\node at (7.5,62){2};\node at (7.5,84){3};
+\node at (81.6,83.5){4};\node at (83.3,61.5){5};\node at (79, -3.75){6};
+\end{tikzpicture}%

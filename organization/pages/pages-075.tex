@@ -1,0 +1,51 @@
+% Printed body page 75, continues fifth comprehensive solution.
+精度格式表示的最大阶码。因此使 f2 结果不溢出的最大 n 值为 126。
+
+当 $\mathrm{n}=23$ 时，f(23)为 24 个 1，float 型数有 24 位有效位，所以不需要舍入，结果精确。因此使 f2 获得精确结果的最大 n 值为 23。
+\end{booksteps}
+\booksection{本章小结}\label{sec:data-summary}
+\begin{booktext}
+\bookxref{ch:data-representation}{本章开头}提出的问题的参考答案如下：
+\end{booktext}
+\orgreviewquestion{在计算机中，为什么要采用二进制来表示数据？}
+\begin{booktext}
+答案已在\bookxref{ch:data-representation}{本章开头}给出。
+\end{booktext}
+\orgreviewquestion{计算机在字长足够的情况下能够精确地表示每个数吗？若不能，请举例说明。}
+\begin{booktext}
+不能。对于\bookbold{整数}，只要其数值在当前字长可表示的范围内，即可精确表示。但对于\bookbold{小数（实数）}，由于采用二进制表示，只能精确表示形如若干个 $1/(2^k)$（$k$ 为正整数）之和的有理数。许多十进制有限小数在二进制下是无限循环小数，无法用有限位精确表示。例如，$0.1=(0.0001100110011\cdots)_2$。因此，即使字长很长，这类数值也只能被近似表示。
+\end{booktext}
+\orgreviewquestion{字长相同的情况下，浮点数和定点数的表示范围与精度有什么区别？}
+\begin{booktext}
+在相同字长下，浮点数与定点数存在“范围 vs 精度”的权衡：
+\end{booktext}
+\begin{orgbullets}
+\item \bookbold{表示范围}：浮点数通过阶码可表示极大或极小的数值，远大于定点数。
+\item \bookbold{表示精度}：定点数将所有位用于数值本身，具有恒定且较高的绝对精度；而浮点数需分配部分位给阶码，导致尾数位数减少，有效精度降低，且精度随数值增大而下降。
+\end{orgbullets}
+\begin{booktext}
+因此，浮点数以牺牲精度换取更大的表示范围，定点数以固定精度为代价限制其数值范围。
+\end{booktext}
+\orgreviewquestion{用移码表示浮点数的阶码有什么好处？}
+\begin{booktext}
+IEEE 754 标准采用移码表示阶码，主要有以下优势：
+\end{booktext}
+\begin{bookcircledsteps}
+\item \bookbold{便于阶码比较}。浮点数加减运算时需比较两个数的阶码大小，而移码比较更方便。
+\item \bookbold{支持特殊值的统一编码}。\bookbold{阶码全 0}：当尾数也为 0 时，表示 $\pm0$；尾数非零时，表示非规格化数。\bookbold{阶码全 1}：保留作特殊用途——当尾数为 0 时，表示 $\pm\infty$；尾数非零时，表示 NaN（如 $0/0$、$\infty-\infty$ 等无效运算结果）。
+\end{bookcircledsteps}
+\booksection{常见问题和易混淆知识点}\label{sec:data-faq}
+\orgfaq{如何表示一个数值数据？计算机中的数值数据都是二进制数吗？}{faq:binary-data}
+\begin{booktext}
+在计算机内部，数值数据主要有两类表示方式：
+\end{booktext}
+\begin{bookcircledsteps}
+\item \bookbold{二进制数值表示}：包括无符号数（如地址）、有符号数（通常用补码表示）和浮点数。
+\item \bookbold{二进制编码的十进制数（BCD 码）}：用 4 位二进制编码一位十进制数。
+\end{bookcircledsteps}
+\begin{booktext}
+需要强调的是，所有数据在物理存储上都是二进制比特序列，区别仅在于解释规则。BCD 并非真正的“十进制表示”，而是按十进制语义解释的二进制编码。
+\end{booktext}
+\orgfaq{什么称为无符号整数的“溢出”？}{faq:unsigned-overflow}
+\begin{booktext}
+对于 $n$ 位无符号整数，其表示范围为 0 到 $2^n-1$。当运算结果大于或等于 $2^n$ 时，硬件仅保留

@@ -1,0 +1,40 @@
+% Source page: pages-150
+\DSLongQuestion{【2012 统考真题】若一棵二叉树的先序遍历序列为 $a,e,b,d,c$，后序遍历序列为 $b,\allowbreak c,\allowbreak d,\allowbreak e,\allowbreak a$，则根结点的孩子结点（\quad）。}
+\bookchoices[mode=four]{\bookkai{只有 $e$}}{\bookkai{有 $e$、$b$}}{\bookkai{有 $e$、$c$}}{\bookkai{无法确定}}
+\DSLongQuestion{【2013 统考真题】若 $X$ 是后序线索二叉树中的叶结点，且 $X$ 存在左兄弟结点 $Y$，则 $X$ 的右线索指向的是（\quad）。}
+\bookchoices[mode=two]{\bookkai{$X$ 的父结点}}{\bookkai{以 $Y$ 为根的子树的最左下结点}}{\bookkai{$X$ 的左兄弟结点 $Y$}}{\bookkai{以 $Y$ 为根的子树的最右下结点}}
+\begin{dssidetext}[347bp]
+\DSLongQuestion{【2014 统考真题】若对\bookxref{fig:binary-threaded-inorder-question}{右图}所示的二叉树进行中序线索化，则结点 $X$ 的左右线索指向的结点分别是（\quad）。}
+\DSNarrowFour{$e,c$}{$e,a$}{$d,c$}{$b,a$}
+\DSLongQuestion{【2015 统考真题】先序序列为 $a,b,c,d$ 的不同二叉树的个数是（\quad）。}
+\DSNarrowFour{13}{14}{15}{16}
+\end{dssidetext}%
+\DSSideUnnumbered{70bp}{fig:binary-threaded-inorder-question}{\input{figures/binary-threaded-inorder-question}}
+\begin{dssidetext}[346bp]
+\DSLongQuestion{【2017 统考真题】某二叉树的树形如\bookxref{fig:binary-order-level-question}{右图}所示，其后序序列为 $e,\allowbreak a,\allowbreak c,\allowbreak b,\allowbreak d,\allowbreak g,\allowbreak f$，树中与结点 $a$ 同层的结点是（\quad）。}
+\DSNarrowFour{$c$}{$d$}{$f$}{$g$}
+\DSLongQuestion{【2017 统考真题】要使一棵非空二叉树的先序序列与中序序列相同，其所有非叶结点须满足的条件是（\quad）。}
+\DSNarrowTwo{\bookkai{只有左子树}}{\bookkai{只有右子树}}{\bookkai{结点的度均为 1}}{\bookkai{结点的度均为 2}}
+\end{dssidetext}%
+\DSSideUnnumbered{71bp}{fig:binary-order-level-question}{\input{figures/binary-order-level-question}}
+\DSLongQuestion{【2022 统考真题】若结点 $p$ 与 $q$ 在二叉树 $T$ 的中序遍历序列中相邻，且 $p$ 在 $q$ 之前，则下列 $p$ 与 $q$ 的关系中，不可能的是（\quad）。}
+\begin{booktext}
+\noindent\hspace*{41bp}\makebox[175bp][l]{\bookkai{I.\enspace $q$ 是 $p$ 的双亲}}\bookkai{II.\enspace $q$ 是 $p$ 的右孩子}\par
+\noindent\hspace*{41bp}\makebox[175bp][l]{\bookkai{III.\enspace $q$ 是 $p$ 的右兄弟}}\bookkai{IV.\enspace $q$ 是 $p$ 的双亲的双亲}
+\end{booktext}
+\bookchoices[mode=four]{仅 I}{仅 III}{仅 II、III}{仅 II、IV}
+\begin{dssidetext}[344bp]
+\DSLongQuestion{【2023 统考真题】已知一棵二叉树的树形如\bookxref{fig:binary-post-to-pre-question}{右图}所示，若其后序遍历序列为 \textit{fdbeca}，则其先（前）序遍历序列是（\quad）。}
+\DSNarrowTwo{\textit{aedfbc}}{\textit{acebdf}}{\textit{cabefd}}{\textit{dfebac}}
+\end{dssidetext}%
+\DSSideUnnumbered{73bp}{fig:binary-post-to-pre-question}{\input{figures/binary-post-to-pre-question}}
+\DSLongQuestion{【2024 统考真题】若 $p$、$q$ 和 $v$ 均为二叉树 $T$ 中的结点，$v$ 有两个孩子结点，$T$ 的中序遍历序列形如“$\cdots,p,v,q,\cdots$”，则在下列叙述中，正确的是（\quad）。}
+\bookchoices[mode=two]{\bookkai{$p$ 没有右孩子，$q$ 没有左孩子}}{\bookkai{$p$ 没有右孩子，$q$ 有左孩子}}{\bookkai{$p$ 有右孩子，$q$ 没有左孩子}}{\bookkai{$p$ 有右孩子，$q$ 有左孩子}}
+\Needspace{61bp}
+\bookgroup{综合应用题}
+\DSLongQuestion{若某非空二叉树的先序序列和后序序列正好相反，则该二叉树的形态是什么？}
+\DSLongQuestion{若某非空二叉树的先序序列和后序序列正好相同，则该二叉树的形态是什么？}
+\DSLongQuestion{假设二叉树采用二叉链表存储结构，设计一个非递归算法求二叉树的高度。}
+\DSLongQuestion{二叉树按二叉链表形式存储，试编写一个判别给定二叉树是否是完全二叉树的算法。}
+\DSLongQuestion{假设二叉树采用二叉链表存储结构存储，试设计一个算法，计算一棵给定二叉树的所有双分支结点数。}
+\DSLongQuestion{设树 $B$ 是一棵采用链式结构存储的二叉树，编写一个把树 $B$ 中所有结点的左右子树进行交换的函数。}

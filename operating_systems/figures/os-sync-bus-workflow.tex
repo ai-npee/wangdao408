@@ -1,0 +1,19 @@
+% Source page: pages-123; arrows mark the two repeated workflows.
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.55bp,>=stealth,
+   busnode/.style={inner sep=1.3bp,font=\fontsize{7.2bp}{8.7bp}\selectfont}]
+\foreach \x/\t/\a/\b/\c/\w in {0/驾驶员/启动车辆/正常行车/到站停车/east,67/售票员/关车门/售票/开车门/west}{
+  \begin{scope}[shift={(\x,0)}]
+  \node[busnode,anchor=\w] at ({\x==0 ? -2.8 : 2.8},4){\t};
+  \node[busnode] (a) at (0,22){\a};
+  \node[busnode] (b) at (0,50){\b};
+  \node[busnode] (c) at (0,78){\c};
+  \draw[->] (0,0)--(a.north);
+  \draw[->] (a.south)--(b.north);
+  \draw[->] (b.south)--(c.north);
+  \draw[->] (c.south)--(0,95);
+  \draw[->] (0,95)--(-32,95);
+  \draw[->] (-32,95)--(-32,22);
+  \draw[->] (-32,22)--(a.west);
+  \end{scope}
+}
+\end{tikzpicture}%

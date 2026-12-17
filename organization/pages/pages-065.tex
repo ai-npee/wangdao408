@@ -1,0 +1,41 @@
+% Printed body page 65.
+\bookquestion{【2021 统考真题】下列数值中，不能用 IEEE 754 浮点格式精确表示的是（\quad）。}\label{ex:float-q39}
+\bookchoices[mode=four]{1.2}{1.25}{2.0}{2.5}
+\bookquestion{【2022 统考真题】$-0.4375$ 的 IEEE 754 单精度浮点数表示为（\quad）。}\label{ex:float-q40}
+\bookchoices[mode=four]{BEE0 0000H}{BF60 0000H}{BF70 0000H}{C0E0 0000H}
+\bookquestion{【2023 统考真题】若 short 型变量 $\mathrm{x}=-8190$，则 x 的机器数是（\quad）。}\label{ex:float-q41}
+\bookchoices[mode=four]{E002H}{E001H}{9FFFH}{9FFEH}
+\bookquestion{【2023 统考真题】已知 float 型变量用 IEEE 754 单精度浮点数格式表示。若 float 型变量 x 的机器数为 8020 0000H，则 x 的值是（\quad）。}\label{ex:float-q42}
+\bookchoices[mode=four]{$-2^{-128}$}{$-1.01\times2^{-127}$}{$-1.01\times2^{-126}$}{非数（NaN）}
+\bookquestion{【2024 统考真题】某科学实验中，需要使用大量的整型参数，为了在保证表数精度的基础上提高运算速度，需要选择合理的数据表示方法。若整型参数 $\alpha$、$\beta$ 的取值范围分别为 $-2^{20}$～$2^{20}$、$-2^{40}$～$2^{40}$，则在下列选项中，$\alpha$、$\beta$ 最适合采用的数据表示方法分别是（\quad）。}\label{ex:float-q43}
+\bookchoices[mode=two]{32 位整数、32 位整数}{单精度浮点数、单精度浮点数}{32 位整数、双精度浮点数}{单精度浮点数、双精度浮点数}
+\bookquestion{【2025 统考真题】已知 float 型变量用 IEEE 754 单精度浮点数格式表示。若 float 型变量 $x$ 的机器数为 4730 0000H，则 $x$ 的值是（\quad）。}\label{ex:float-q44}
+\bookchoices[mode=four]{$0.375\times2^{14}$}{$1.375\times2^{14}$}{$0.375\times2^{15}$}{$1.375\times2^{15}$}
+\bookquestion{【2025 统考真题】某 32 位计算机按字节编址，采用小端方式存放数据，编译器按边界对齐方式为下列 C 语言结构型数组变量 employee 分配存储空间。}\label{ex:float-q45}
+\begin{bookcode}
+struct record {
+    int  id;
+    char name[10];
+    int  salary;
+}employee[200];
+\end{bookcode}
+\orgquestioncontinues{若 employee 的首地址为 0000 A0B0H，employee[1].id 的机器数为 1234 5678H，则该机器数中的 56H 所在存储单元的地址是（\quad）。}
+\bookchoices[mode=four]{0000 A0C3H}{0000 A0C4H}{0000 A0C5H}{0000 A0C6H}
+\bookgroup{综合应用题}
+\bookquestion{现有一计算机字长 32 位（$\mathrm{D}_{31}$～$\mathrm{D}_0$），符号位是最高位。}\label{ex:float-practice01}
+\orgquestioncontinues{对于二进制 1000 1111 1110 1111 1100 0000 0000 0000，}
+\begin{booksteps}
+\item 表示一个补码整数，其十进制值是多少？
+\item 表示一个无符号整数，其十进制值是多少？
+\item 表示一个 IEEE 754 标准的单精度浮点数，其值是多少？
+\end{booksteps}
+\bookquestion{假定变量 i 是一个 32 位的 int 型整数，f 和 d 分别为 float 型（32 位）和 double 型（64 位）实数。分析下列各布尔表达式，说明结果是否在任何情况下都是“true”。}\label{ex:float-practice02}
+\begin{booksteps}
+\item i == (int) ((double) i)
+\item f == (float) ((int) f)
+\item f == (float) ((double) f)
+\item d == (double) ((float) d)
+\end{booksteps}
+\bookquestion{已知两个实数 $\mathrm{x}=-68$，$\mathrm{y}=-8.25$，它们在 C 语言中定义为 float 型变量，分别存放在寄存器 A 和 B 中。另外，还有两个寄存器 C 和 D。A、B、C、D 都是 32 位的寄存器。请问（要求用十六进制表示二进制序列）：}\label{ex:float-practice03}
+\begin{booksteps}
+\item 寄存器 A 和 B 中的内容分别是什么？

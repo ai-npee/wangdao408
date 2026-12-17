@@ -1,0 +1,30 @@
+% Source page: pages-160
+\bookquestion{\bookkai{采用资源剥夺法可以解除死锁，还可以采用（\enspace）方法解除死锁。}}\label{ex:os-deadlock-mcq-13}
+\bookchoices[mode=two]{\bookkai{执行并行操作}}{\bookkai{撤销进程}}{\bookkai{拒绝分配新资源}}{\bookkai{修改信号量}}
+\bookquestion{\bookkai{在下列死锁的解决方法中，属于死锁预防策略的是（\enspace）。}}\label{ex:os-deadlock-mcq-14}
+\bookchoices[mode=two]{\bookkai{银行家算法}}{\bookkai{资源有序分配算法}}{\bookkai{死锁检测算法}}{\bookkai{资源分配图化简法}}
+\bookquestion{\bookkai{三个进程共享四个同类资源，这些资源的分配与释放只能一次一个。已知每个进程最多需要两个该类资源，则该系统（\enspace）。}}\label{ex:os-deadlock-mcq-15}
+\bookchoices[mode=two]{\bookkai{有些进程可能永远得不到该类资源}}{\bookkai{必然有死锁}}{\bookkai{进程请求该类资源必然能得到}}{\bookkai{必然是死锁}}
+\bookquestion{\bookkai{以下有关资源分配图的描述中，正确的是（\enspace）。}}\label{ex:os-deadlock-mcq-16}
+\bookchoices[mode=vertical]{\bookkai{有向边包括进程指向资源类的分配边和资源类指向进程申请边两类}}{\bookkai{矩形框表示进程，其中圆点表示申请同一类资源的各个进程}}{\bookkai{圆圈节点表示资源类}}{\bookkai{资源分配图是一个有向图，用于表示某时刻系统资源与进程之间的状态}}
+\bookquestion{\bookkai{死锁的四个必要条件中，无法破坏的是（\enspace）。}}\label{ex:os-deadlock-mcq-17}
+\bookchoices[mode=two]{\bookkai{环路等待资源}}{\bookkai{互斥使用资源}}{\bookkai{占有且等待资源}}{\bookkai{非抢夺式分配}}
+\bookquestion{\bookkai{死锁与安全状态的关系是（\enspace）。}}\label{ex:os-deadlock-mcq-18}
+\bookchoices[mode=two]{\bookkai{死锁状态有可能是安全状态}}{\bookkai{安全状态有可能成为死锁状态}}{\bookkai{不安全状态就是死锁状态}}{\bookkai{死锁状态一定是不安全状态}}
+\bookquestion{\bookkai{死锁检测时检查的是（\enspace）。}}\label{ex:os-deadlock-mcq-19}
+\bookchoices[mode=four]{\bookkai{资源有向图}}{\bookkai{前驱图}}{\bookkai{搜索树}}{\bookkai{安全图}}
+\bookquestion{\bookkai{某系统采用如下资源分配策略：当一个进程提出资源请求而暂时无法满足时，若当前没有其他进程因等待资源而被阻塞，则该进程自行阻塞；若已有因等待资源而被阻塞的进程，则系统检查所有被阻塞的进程，若其中某些进程所占有的资源恰好是当前申请进程所需的，则立即剥夺这些资源并分配给申请进程。该策略可能导致（\enspace）。}}\label{ex:os-deadlock-mcq-20}
+\bookchoices[mode=four]{\bookkai{系统死锁}}{\bookkai{系统陷入死循环}}{\bookkai{进程回退}}{\bookkai{进程饥饿}}
+\bookquestion{\bookkai{系统的资源分配图在下列情况下，无法判断是否处于死锁状态的有（\enspace）。}}\label{ex:os-deadlock-mcq-21}
+\osromangridtwo{\bookkai{出现了环路}}{\bookkai{没有环路}}{\bookkai{每种资源只有一个，并出现环路}}{\bookkai{每个进程节点至少有一条请求边}}
+\bookchoices[mode=two]{I、II、III、IV}{I、III、IV}{I、IV}{\bookkai{以上答案都不正确}}
+\bookquestion{\bookkai{下列关于死锁的说法中，正确的有（\enspace）。}}\label{ex:os-deadlock-mcq-22}
+\begin{osromans}
+\item \bookkai{死锁状态一定是不安全状态}
+\item \bookkai{产生死锁的根本原因是系统资源分配不足和进程推进顺序非法}
+\item \bookkai{资源的有序分配策略可以破坏死锁的循环等待条件}
+\item \bookkai{采用资源剥夺法可以解除死锁，还可以采用撤销进程方法解除死锁}
+\end{osromans}
+\bookchoices[mode=four]{I、III}{II}{IV}{\bookkai{四个说法都对}}
+\bookquestion{\bookkai{\bookxref{ex:os-deadlock-paired-code}{下面}是并发进程的程序代码，正确的是（\enspace）。}}\label{ex:os-deadlock-mcq-23}
+% The original paired code listing continues across the page break in pages-161.tex.

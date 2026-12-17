@@ -1,0 +1,51 @@
+% Source page: pages-217; DFS definitions and all three source listings.
+\booksubsection{深度优先搜索}\label{subsec:graph-depth-first-search}
+\begin{booktext}
+与广度优先搜索不同，深度优先搜索（Depth-First-Search, DFS）\textbf{类似于树的先序遍历}。正如其名称所暗示的那样，这种搜索算法遵循尽可能“深”地探索一个图的策略。
+
+其\textbf{基本思想}是：首先访问图中的某一起始顶点 $v$，然后从 $v$ 出发，访问 $v$ 的一个未访问邻接顶点 $w_1$，再访问 $w_1$ 的一个未访问邻接顶点 $w_2$……以此类推。当无法继续向下访问时，回退至上一顶点（递归返回），检查其是否还有未访问的邻接顶点。若有，则从该顶点开始继续上述搜索过程，直到图中所有顶点均被访问为止。
+
+一般而言，其递归形式的算法非常简洁，具体过程如下：
+\end{booktext}
+\begin{bookannotatedcode}
+bool visited[MAX_VERTEX_NUM];         //访问标记数组
+void DFSTraverse(Graph G){             //对图 G 进行深度优先遍历
+    for(i=0;i<G.vexnum;i++)
+        visited[i]=FALSE;              //初始化已访问标记数组
+    for(i=0;i<G.vexnum;i++)            //本代码从 ¤DSVisitedVertexZero«» 开始遍历
+        if(!visited[i])                //对尚未访问的顶点调用 DFS()
+            DFS(G,i);
+}
+\end{bookannotatedcode}
+\begin{booktext}
+基于邻接表的深度优先搜索实现如下：
+\end{booktext}
+\begin{dswidecode}[20bp]
+void DFS(ALGraph G,int i){
+    visit(i);                      //访问初始顶点 i
+    visited[i]=TRUE;               //对 i 做已访问标记
+    for(p=G.vertices[i].firstarc;p;p=p->nextarc){ //检测 i 的所有邻接点
+        j=p->adjvex;
+        if(visited[j]==FALSE)
+            DFS(G,j);              //j 为 i 的尚未访问的邻接点，递归访问 j
+    }
+}
+\end{dswidecode}
+\begin{booktext}
+基于邻接矩阵的深度优先搜索实现如下：
+\end{booktext}
+\begin{dsbalancedcode}
+void DFS(MGraph G,int i){
+    visit(i);                     //访问初始顶点 i
+    visited[i]=TRUE;              //对 i 做已访问标记
+    for(j=0;j<G.vexnum;j++){       //检测 i 的所有邻接点
+        if(visited[j]==FALSE&&G.edge[i][j]==1)
+            DFS(G,j);             //j 为 i 的尚未访问的邻接点，递归访问 j
+    }
+}
+\end{dsbalancedcode}
+\booktrack{深度优先遍历的过程（2015、2016）}
+\begin{booktext}
+以\bookfigref{fig:graph-bfs-traversal-example} 的图 $G$ 为例，DFS 的执行过程如下：首先访问顶点 $a$，并置 $a$ 访问标记。接着访问与 $a$ 邻接且未被访问的 $b$，置 $b$ 访问标记；随后访问与 $b$ 邻接且未被访问的 $d$，置 $d$ 访问标记。此时，由于 $d$ 没有更多未被访问的邻接顶点，因此返回上一个访问的 $b$，继续访问其未被访问的邻接顶点 $e$，置 $e$ 访问标记，以此类推，直至图中所有顶点都被访问一次。遍历结果为 \textit{abdehcfg}。
+\end{booktext}
+\booknotice{图的邻接矩阵表示是唯一的，这意味着基于邻接矩阵和同一源点出发遍历得到的 DFS 和 BFS 序列是唯一的。然而，对邻接表来说，若边的输入顺序不同，则生成的邻接表也会不同。因此，对同一个图，基于邻接表的遍历得到的 DFS 序列和 BFS 序列可能不是唯一的。}

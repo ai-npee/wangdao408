@@ -1,0 +1,44 @@
+% Source page: pages-250; answer 29 table and solutions 30–35.
+\bookgrid{\booktargettop{tab:dijkstra-rounds-answer-29}{%
+\begin{tabular}{c|c|c|c|c|c}
+\noalign{\hrule height .8bp}
+顶点&\textbf{第 1 轮}&\textbf{第 2 轮}&\textbf{第 3 轮}&\textbf{第 4 轮}&\textbf{第 5 轮}\\\hhline{-|-|-|-|-|-}
+$b$&\cellcolor{black!12}$(a,b)\,2$&&&&\\\hhline{-|-|-|-|-|-}
+$c$&$(a,c)\,5$&\cellcolor{black!12}$(a,b,c)\,3$&&&\\\hhline{-|-|-|-|-|-}
+$d$&$\infty$&$(a,b,d)\,5$&$(a,b,d)\,5$&\cellcolor{black!12}$(a,b,d)\,5$&\\\hhline{-|-|-|-|-|-}
+$e$&$\infty$&$\infty$&$(a,b,c,e)\,7$&$(a,b,c,e)\,7$&\cellcolor{black!12}$(a,b,d,e)\,6$\\\hhline{-|-|-|-|-|-}
+$f$&$\infty$&$\infty$&\cellcolor{black!12}$(a,b,c,f)\,4$&&\\\hhline{-|-|-|-|-|-}
+集合 $S$&$\{a,b\}$&$\{a,b,c\}$&$\{a,b,c,f\}$&$\{a,b,c,f,d\}$&$\{a,b,c,f,d,e\}$\\
+\noalign{\hrule height .8bp}
+\end{tabular}}}
+\begin{booktext}
+\noindent 后续目标顶点依次为 $f,d,e$。
+
+本题也可用排除法：对于选项 A，若下一个顶点为 $d$，路径 $a,b,d$ 的长度为 5，而 $a,b,c,f$ 的长度仅为 4，显然错误。同理可排除选项 B。将 $f$ 加入集合 $S$ 后，采用上述方法也可排除选项 D。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+对角线以下元素均为零，表明只有顶点 $i$ 到 $j$（$i<j$）可能有边，而顶点 $j$ 到 $i$ 一定没有边，即有向图是一个无环图，因此一定存在拓扑序列。对于拓扑序列是否唯一，试举一例：设有向图的邻接矩阵 $\begin{bmatrix}0&1&1\\0&0&0\\0&0&0\end{bmatrix}$，存在两个拓扑序列，因此该图存在可能不唯一的拓扑序列。
+
+结论：对于任一有向图，若它的邻接矩阵中对角线以下（或以上）的元素均为零，则存在拓扑序列（可能不唯一）。反之，若图存在拓扑序列，却不一定能满足邻接矩阵中主对角线以下的元素均为零，但是可以通过适当地调整顶点编号，使其邻接矩阵满足前述性质。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+找出 AOE 网的全部关键路径为 \textit{bdcg}、\textit{bdeh} 和 \textit{bfh}。根据性质，只有当所有关键路径的活动时间同时减少时，才能缩短工期。即正确选项中的路径必须能涵盖所有的关键路径。选项 A 和 B 不能涵盖 \textit{bfh} 这条路径，选项 D 不能涵盖 \textit{bdcg} 这条路径，只有选项 C 能涵盖所有关键路径，因此只有加快 $f$ 和 $d$ 的进度才能缩短工期（建议\bookxref{fig:critical-shortening-2013-question}{在图中}检验）。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+按照拓扑排序的算法，每次都选择入度为 0 的顶点从图中删除，此图中一开始只有顶点 3 的入度为 0；删除顶点 3 后，只有顶点 1 的入度为 0；删除顶点 1 后，只有顶点 4 的入度为 0；删除顶点 4 后，顶点 2 和顶点 6 的入度都为 0，此时选择删除不同的顶点，会得出不同的拓扑序列，分别处理完毕后可知可能的拓扑序列为 $3,1,4,2,6,5$ 和 $3,1,4,6,2,5$。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+从 $V_4$ 开始，Kruskal 算法选中的第一条边一定是权值最小的 $(V_1,V_4)$，B 错误。$V_1$ 和 $V_4$ 已经可达，因此含有 $V_1$ 和 $V_4$ 的权值为 8 的第二条边一定符合 Prim 算法，排除选项 A 和选项 D。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+第一个顶点和最后一个顶点相同的路径称为回路；序列中顶点不重复出现的路径称为简单路径；回路显然不是简单路径，说法 I 错误。稀疏图是边比较少的情况，邻接矩阵存储的空间复杂度为 $O(n^2)$，必将浪费大量的空间，而邻接表存储的空间复杂度为 $O(n+e)$，所以应选用邻接表，说法 II 错误。存在回路的有向图不存在拓扑序列，若拓扑排序输出结束后所余下的顶点都有前驱，则说明只得到了部分顶点的拓扑有序序列，图中存在回路，说法 III 正确。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+根据 Dijkstra 算法，从顶点 1 到其余各顶点的最短路径如\bookxref{tab:dijkstra-rounds-answer-35}{下表}所示。
+\end{booktext}

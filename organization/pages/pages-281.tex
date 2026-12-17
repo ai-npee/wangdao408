@@ -1,0 +1,57 @@
+据的设备不会对总线产生“干扰”。
+\end{booktext}
+\organswer{C}{ex:bus-overview-q02}
+\begin{booktext}
+总线包括数据线、地址线和控制线，传送的信息分别为数据信息、地址信息和控制信息。
+\end{booktext}
+\organswer{C}{ex:bus-overview-q03}
+\begin{booktext}
+系统总线用于连接计算机中的各个功能部件（如 CPU、主存和 I/O 设备）。
+\end{booktext}
+\organswer{C}{ex:bus-overview-q04}
+\begin{booktext}
+计算机使用总线结构便于增减外设，同时减少信息传输线的条数。但相对于专线结构，其实际上也降低了信息传输的并行性及信息的传输速度。
+\end{booktext}
+\organswer{A}{ex:bus-overview-q05}
+\begin{booktext}
+间址寻址首次访问内存所得到的信息是操作数的有效地址，该地址作为数据通过数据总线传送至 CPU，地址总线是用于 CPU 选择主存单元地址和 I/O 端口地址的单向总线，不能回传。
+
+地址总线由单向的多根信号线组成，可用于 CPU 向主存、外设传送地址信息；数据总线由双向的多根信号线组成，CPU 既可以沿着这些线从主存或外设读入数据，又可以发送数据；控制总线上传输控制信息，包括控制命令和反馈信号等。
+\end{booktext}
+\organswer{D}{ex:bus-overview-q06}
+\begin{booktext}
+地址总线上的代码用来指明 CPU 要访问的存储单元或 I/O 端口的地址。
+\end{booktext}
+\organswer{C}{ex:bus-overview-q07}
+\begin{booktext}
+系统总线中控制线的主要功能是提供定时信号、操作命令和各种请求/回答信号等。
+\end{booktext}
+\organswer{A}{ex:bus-overview-q08}
+\begin{booktext}
+串行传输是指数据的传输在一条线路上按位进行，并行传输是指每个数据位有一条单独的传输线，所有数据位同时传输。不同信号在同一条信号线上分时传输的方式，称为总线复用。
+\end{booktext}
+\organswer{A}{ex:bus-overview-q09}
+\begin{booktext}
+地址和数据在不同的总线上传输，根据总线传输信息的内容进行区分，地址在地址总线上传输，数据在数据总线上传输。
+\end{booktext}
+\organswer{B}{ex:bus-overview-q10}
+\begin{booktext}
+总线带宽 $=$ 总线宽度$\times$总线频率，本题中的总线宽度为 32 位，即 4B，总线频率为 $500\mathrm{MHz}/5=100\mathrm{MHz}$，因此总线的数据传输速率为 $4\mathrm{B}\times(500\mathrm{MHz}/5)=400\mathrm{MB/s}$。
+\end{booktext}
+\organswer{D}{ex:bus-overview-q11}
+\begin{booktext}
+$65536=2^{16}$ 色，因此颜色深度为 16 位，占据的存储空间为 $640\times480\times16=4915200$ 位。有效传输时间 $=4915200\div(56\times10^3)\mathrm{s}\approx87.77\mathrm{s}$。
+\end{booktext}
+\organswer{C}{ex:bus-overview-q12}
+\begin{booktext}
+数据总线 32 根，因此每次传输 32 位，即 4B 数据，总线工作频率为 33MHz，因此理论最大传输速率为 $33\times4=132\mathrm{MB/s}$。
+\end{booktext}
+\organswer{B}{ex:bus-overview-q13}
+\begin{booktext}
+时钟频率为 100MHz，因此时钟周期 $=1/100\mathrm{MHz}=0.01\mu\mathrm{s}$，总线周期 $=$ 5 个时钟周期 $=5\times0.01\mu\mathrm{s}=0.05\mu\mathrm{s}$，总线工作频率 $=1/0.05=20\mathrm{MHz}$，因总线是 16 位的，即 2B，因此总线带宽 $=20\times(16/8)=40\mathrm{MB/s}$。
+\end{booktext}
+\organswer{B}{ex:bus-overview-q14}
+\begin{booktext}
+控制总线主要用来传输计算机内各种控制信号，控制信号包括存储器和 I/O 设备的时序信号和响应信号，说法 II、III 正确。存储器和 I/O 设备的地址信息通过地址总线传输，说法 I 错误。存储器中存放的数据通过数据总线传输，说法 IV 错误。
+\end{booktext}
+

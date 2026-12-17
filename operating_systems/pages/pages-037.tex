@@ -1,0 +1,35 @@
+% Source page: pages-037
+\bookchapter{进程与线程}\label{ch:os-processes-threads}
+\bookrole{考纲内容}
+\begin{bookoutline}
+\item 进程与线程
+\bookdetail{进程与线程的基本概念；进程/线程的状态与转换}
+\bookdetail{线程的实现：内核支持的线程，线程库支持的线程}
+\bookdetail{进程与线程的组织与控制}
+\bookdetail{进程间通信：共享内存，消息传递，管道，信号}
+\item CPU 调度与上下文切换
+\bookdetail{调度的基本概念；调度的目标；}
+\bookdetail{调度的实现：调度器/调度程序（scheduler），调度的时机与调度方式（抢占式/非抢占式），闲逛进程，内核级线程与用户级线程调度}
+\bookdetail{CPU 调度算法}
+\bookdetail{多处理机调度}
+\bookdetail{上下文及其切换机制}
+\item 同步与互斥
+\bookdetail{同步与互斥的基本概念}
+\bookdetail{基本的实现方法：软件方法；硬件方法}
+\bookdetail{锁；信号量；条件变量}
+\bookdetail{经典同步问题：生产者-消费者问题，读者-写者问题；哲学家进餐问题}
+\item 死锁
+\bookdetail{死锁的基本概念；死锁预防}
+\bookdetail{死锁避免；死锁检测和解除}
+\end{bookoutline}
+\bookrole{复习提示}
+\begin{booktext}
+进程管理是操作系统的核心，也是每年必考的重点。其中，进程的概念、进程调度、信号量机制实现同步与互斥、死锁问题等更是重中之重，必须深入掌握。需要注意的是，本章除常考选择题外，还易出现综合题，尤其是利用信号量实现进程同步、进程调度算法分析及死锁相关问题，均可能作为综合题考查，例如“利用信号量进行进程同步”在历年统考中就频繁出现。
+\end{booktext}
+\booksection{进程与线程简介}\label{sec:os-processes-threads-intro}
+\begin{booktext}
+在学习本节时，请读者思考以下问题：
+\end{booktext}
+\begin{booksteps}
+\item 为什么要引入进程？
+\item 什么是进程？进程由什么组成？

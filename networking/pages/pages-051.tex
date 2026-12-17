@@ -1,0 +1,29 @@
+% Source page: pages-051
+\NetProofPage
+\item \bookkai{广播信道}：一对多通信，单个节点发送的数据可被连接在同信道上的所有节点接收。
+\end{booksteps}
+\booksubsection{数据链路层所处的地位}\label{subsec:data-link-position}
+\begin{booktext}
+以两台主机通过互联网通信为例（见\bookfigref{fig:hosts-send-data}）：局域网 1 中的主机 H1 经路由器 R1、广域网及路由器 R2，连接到局域网 2 中的主机 H2。
+
+主机 H1 和 H2 均具备完整的五层协议栈；路由器在转发分组时仅使用协议栈的下三层。当 H1 向 H2 发送数据时，数据在各节点的协议栈中\bookbold{多次上下流动}（见\bookfigref{fig:stack-data-flow}）：进入路由器后，先从物理层上至网络层，在转发表中确定下一跳地址，再下至物理层转发出去。
+\end{booktext}
+\bookfigure{figures/hosts_send_data}{主机 H1 向 H2 发送数据}{fig:hosts-send-data}
+\bookfigure{figures/stack_data_flow}{从协议的层次上看数据的流动}{fig:stack-data-flow}
+\begin{booktext}
+然而，在学习数据链路层时，我们通常\bookbold{聚焦于水平方向的数据链路层交互}。此时可将通信过程简化为：H1 的链路层\(\to\)R1 的链路层\(\to\)R2 的链路层\(\to\)H2 的链路层（见\bookfigref{fig:link-only-data-flow}）。这三段链路可能采用\bookbold{不同的数据链路层协议}，但每一段都独立完成帧的传输任务。
+\end{booktext}
+\bookfigure{figures/link_only_data_flow}{只考虑数据在数据链路层的流动}{fig:link-only-data-flow}
+\begin{booktext}
+下面介绍点对点信道的基本概念，其中部分也适用于广播信道。
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{链路}。指从一个节点到相邻节点的一段\bookbold{物理线路}，是通信路径的组成部分。
+\item \bookkai{数据链路}。在物理链路上添加实现通信协议的软硬件后所形成的\bookbold{逻辑通信通道}。
+\item \bookkai{帧}。数据链路层对等实体间通信的\bookbold{协议数据单元}。发送方将网络层交下的数据封装为帧发送；接收方从帧中提取数据并上交网络层。
+\end{booksteps}
+\booksubsection{链路管理}\label{subsec:link-management}
+\begin{booktext}
+链路管理是指数据链路层连接的\bookbold{建立、维持和释放}过程，主要用于面向连接的服务。
+
+通信双方必须首先确认对方处于就绪状态，并交换必要信息（如初始化帧序号），才能建立\vadjust{\penalty-10000}\hfil\break%

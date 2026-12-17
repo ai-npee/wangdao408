@@ -1,0 +1,42 @@
+% Source printed p328.
+\booktrack{设备驱动程序的特点（2022）}
+\begin{booktext}
+相比于普通应用程序和系统程序，设备驱动程序具有以下特点：\bookcircled{1} 它在抽象 I/O 请求与具体设备操作之间实现双向转换，并将设备状态及操作完成情况及时反馈给请求进程；\bookcircled{2} 其实现与设备所采用的 I/O 控制方式（如中断驱动方式、DMA 方式）紧密相关；\bookcircled{3} 由于直接操作硬件，不同类型的设备必须配备相应的专用驱动程序；\bookcircled{4} 部分底层驱动功能可能由设备固件或系统 ROM 提供；\bookcircled{5} 驱动程序应设计为可重入的，以支持多个进程对同一设备的并发调用。
+
+为使各类设备驱动程序具有统一的接口，操作系统要求：\bookcircled{1} 所有驱动程序与内核之间遵循相同或相近的接口规范，便于新增和维护；\bookcircled{2} 通过设备管理模块将逻辑设备名映射为物理设备名，并定位到对应的驱动程序入口；\bookcircled{3} 对设备访问实施权限控制，防止未授权用户非法使用设备。
+\end{booktext}
+\booksubsection{I/O 操作举例}\label{subsec:os-io-operation-example}
+\begin{booktext}
+由于统考对 I/O 的考查日益深入，本节以 C 语言中的库函数 scanf()为例，从执行“scanf (\textquotedbl\%c\textquotedbl, \&d)”开始，到键盘输入的字符最终存入变量 d，介绍 I/O 操作的具体执行过程。
+
+在讨论之前，先补充两个概念：\bookkai{内核缓冲区}（位于内核空间）和与之对应的\bookkai{用户缓冲区}（位于用户空间）。这两个地址空间相互隔离：内核空间存放操作系统代码和数据，供所有进程共享；而用户程序运行在用户空间。由于系统调用在内核态执行，因此必须先将 I/O 设备的数据复制到内核缓冲区，在系统调用返回前，再将数据从内核缓冲区复制到用户缓冲区。
+
+当程序调用“scanf(\textquotedbl\%c\textquotedbl, \&d)”时，试图通过键盘输入为变量 d 赋值。scanf()会关联一个由 C 标准库在用户空间管理的缓冲区 buf。scanf()函数的执行分为两个阶段。
+
+第一阶段的工作是在 C 标准库中完成的：
+\end{booktext}
+\begin{booksteps}
+\item 检查与 scanf()函数关联的用户缓冲区 buf。若其中已有数据，则直接读取；若缓冲区为空，则触发系统调用 read，从内核缓冲区中读取数据。
+\item 执行 read 系统调用。在执行 trap 指令前，需要传入三个参数：
+\begin{bookbullets}
+\item fd：文件描述符，标识输入设备（此处为标准输入）。
+\item buf：用户空间的缓冲区，用于接收从内核复制的数据。
+\item count：期望读取的最大字节数。
+\end{bookbullets}
+\end{booksteps}
+\begin{booktext}
+第二阶段的工作是系统调用，在内核中完成。read 系统调用通过一段包含陷阱指令的代码，使 CPU 从用户态陷入内核态，执行相应的系统调用服务例程。系统调用的大致过程如\bookfigref{fig:os-io-system-call-process}所示。
+\end{booktext}
+\bookfigure{figures/os-05-16}{系统调用的大致过程}{fig:os-io-system-call-process}
+\begin{booktext}
+进入内核态后，系统调用服务例程访问内核缓冲区，并转至真正执行 I/O 操作的设备驱动层。在中断驱动方式下，系统调用服务例程的执行过程大致如下。
+\end{booktext}
+\begin{booksteps}
+\item 设置相应的 I/O 参数后，发起 I/O 的进程 P 进入阻塞态，CPU 调度其他进程运行。
+\item 用户通过键盘输入字符，该字符被送入键盘 I/O 接口的数据端口。
+\item 键盘 I/O 接口向 CPU 发出中断请求。
+\item CPU 响应中断，执行键盘中断处理程序，读取字符并将其从 I/O 端口送入内核缓冲区。
+\item 进程 P 被唤醒，并加入就绪队列，等待调度。
+\item 进程 P 再次获得 CPU 后，系统调用服务例程将字符从内核缓冲区复制到用户缓冲区。
+\item 进程 P 从系统调用返回，随后 scanf()对缓冲区中的字符进行解析，最终将其存入变量 d。
+\end{booksteps}

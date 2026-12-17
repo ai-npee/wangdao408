@@ -1,0 +1,49 @@
+% Printed body page 49, begins the explanation for answer 03 from p48.
+\begin{booktext}
+该数是一个正数（最高位为 0），按照补码算术移位规则，算术左移两位后，移出了最高位 01，低位补 0，因此算术左移两位后的结果是 0101 0100。虽然移位后该数的符号位仍为 0，但是移出了有效位 1，所以本次算术移位发生了溢出。
+\end{booktext}
+\organswer{D}{ex:circuits-q04}
+\begin{booktext}
+$\mathrm{80H}=(1000\ 0000)\ll1=00000000$，左移前的符号位为 1，左移后的符号位为 0，溢出。$\mathrm{90H}=(1001\ 0000)\ll1=0010\ 0000$，左移前的符号位为 1，左移后的符号位为 0，溢出。$\mathrm{B0H}=(1011\ 0000)\ll1=0110\ 0000$，左移前的符号位为 1，左移后的符号位为 0，溢出。$\mathrm{C0H}=(1100\ 0000)\ll1=10000000$，左移前的符号位为 1，左移后的符号位为 1，未溢出，选项 D 正确。
+\end{booktext}
+\organswer{D}{ex:circuits-q05}
+\begin{booktext}
+该数是一个负数（最高位为 1），按照算术补码移位规则，负数右移添 1，负数左移添 0，所以 1001 0101 右移一位后的值为 1100 1010。
+\end{booktext}
+\organswer{C}{ex:circuits-q06}
+\begin{booktext}
+在十六进制数的加减法中，逢十六进一，因此有 $\mathrm{7E5\ H}+\mathrm{4D3\ H}=\mathrm{CB8\ H}$。
+\end{booktext}
+\organswer{C}{ex:circuits-q07}
+\begin{booktext}
+算术左移时，低位补 0；算术右移时，高位补符号位。$\mathrm{BAH}=(1011\ 1010)_2$，算术左移 1 位得 $(0111\ 0100)_2=\mathrm{74H}$，左移前后的符号位不同，溢出；算术右移 1 位得 $(1101\ 1101)_2=\mathrm{DDH}$。
+\end{booktext}
+\organswer{C}{ex:circuits-q08}
+\begin{booktext}
+三种溢出判别方法，均须有溢出判别电路，可用“异或”门来实现。
+\end{booktext}
+\organswer{A}{ex:circuits-q09}
+\begin{booktext}
+机器运算发生溢出的根本原因是计算机的字长有限，所以不能表示超过一定范围的数据。
+\end{booktext}
+\organswer{C}{ex:circuits-q10}
+\begin{booktext}
+首先将 $r_1$ 和 $r_2$ 转换为真值，F5H = 1111 0101，转换为原码是 1000 1011，真值为 $-11$；EEH = 1110 1110，转换为原码是 1001 0010，真值为 $-18$，8 位补码的表示范围为 $[-128,127]$，$r_1\times r_2$ 的结果为 198，超出了 8 位补码的表示范围，发生溢出。
+\end{booktext}
+\organswer{B}{ex:circuits-q11}
+\begin{booktext}
+模 4 补码具有模 2 补码的全部优点且更易检查加减运算中的溢出问题，选项 A 错。需要注意的是，存储模 4 补码仅需一个符号位，因为任何一个正确的数值，模 4 补码的两个符号位总是相同的，选项 B 正确。只在把两个模 4 补码的数送往 ALU 完成加减运算时，才把每个数的符号位的值同时送到 ALU 的双符号位中，即只在 ALU 中采用双符号位，选项 C、D 错误。
+\end{booktext}
+\organswer{B}{ex:circuits-q12}
+\begin{booktext}
+采用双符号位时，第一符号位表示最终结果的符号，第二符号位表示运算结果是否溢出。若第二位和第一位符号相同，则未溢出；若不同，则溢出。若发生正溢出，则双符号位为 01，若发生负溢出，则双符号位为 10。
+\end{booktext}
+\organswer{D}{ex:circuits-q13}
+\begin{booktext}
+采用进位位来判断溢出时，当最高有效位进位和符号位进位的值不相同时才产生溢出。两正数相加，当最高有效位产生进位（$C_1=1$）而符号位不产生进位（$C_0=0$）时，发生正溢出；两负数相加，当最高有效位不产生进位（$C_1=0$）而符号位产生进位（$C_0=1$）时产生负溢出。因此溢出条件为 $\overline{C_0}C_1+C_0\overline{C_1}=C_0\oplus C_1$。
+\end{booktext}
+\organswer{C}{ex:circuits-q14}
+\begin{booktext}
+用两位符号位判断溢出时，两个符号位不同时表示溢出，即 01 时表示正溢出；10 时表示负溢出；两个符号位相同时（11 或 00）表示未溢出。
+\end{booktext}
+

@@ -1,0 +1,42 @@
+% Source page: pages-066
+\DSOperation{读栈顶元素}
+\begin{dsbalancedcode}
+bool GetTop(SqStack S,ElemType &x){
+    if(S.top==-1)                  //栈空，报错
+        return false;
+    x=S.data[S.top];               //x 记录栈顶元素
+    return true;
+}
+\end{dsbalancedcode}
+\begin{booktext}
+该操作不改变栈的状态，栈顶元素依然保留在栈中。
+\end{booktext}
+\booknotice{\raggedright 此处，\texttt{top} 指向栈顶元素本身。因此入栈为 \texttt{S.data[++S.top]=x}，出栈为 \texttt{x=S.data[S.top--]}。若 \texttt{top} 初始化为 0（指向栈顶元素的下一个位置），则入栈变为 \texttt{S.data[S.top++]=x}，出栈变为 \texttt{x=S.data[--S.top]}，相应的判空、判满条件也随之改变。请读者仔细体会差异，做题时务必根据题目设定灵活应对。\par}
+
+\bookpoint{共享栈}\label{point:shared-stack}
+\begin{booktext}
+利用栈底位置相对固定的特性，可让两个顺序栈共享同一段一维数组空间，将两个栈的栈底分别置于数组两端，栈顶向中间延伸，如\bookfigref{fig:shared-sequential-stacks} 所示。
+\end{booktext}
+\bookfigure{figures/shared-sequential-stacks}{两个顺序栈共享存储空间}{fig:shared-sequential-stacks}
+\begin{booktext}
+0号栈栈顶指针为 \texttt{top0}，1号栈栈顶指针为 \texttt{top1}，均指向各自的栈顶元素；初始时 \texttt{top0=-1}（0号栈空），\texttt{top1=MaxSize}（1号栈空）；栈满条件为 \texttt{top1-top0==1}（两栈顶相邻）。当0号栈入栈时，\texttt{top0} 先加1，再赋值；当1号栈入栈时，\texttt{top1} 先减1，再赋值；出栈操作的顺序相反。
+
+共享栈能更高效地利用存储空间，两个栈的空间可动态调节，仅当整个数组被占满时，才发生栈溢出。其存取数据的时间复杂度均为 $O(1)$，对存取效率无影响。
+\end{booktext}
+\booksubsection{栈的链式存储结构}\label{subsec:stack-linked}
+\begin{booktext}
+采用链式存储的栈称为链栈。其优点是便于动态分配存储空间，不存在栈满溢出的问题，且在多栈共存的场景下能更灵活地利用内存。通常使用单链表实现链栈，并且规定所有操作均在链表的表头进行。此处约定链栈不带头结点，栈顶指针 \texttt{Lhead} 直接指向栈顶元素，\mbox{如\bookfigref{fig:linked-stack} 所示。}
+\end{booktext}
+\bookfigure{figures/linked-stack}{栈的链式存储}{fig:linked-stack}
+\begin{booktext}
+链栈的类型可定义为
+\end{booktext}
+\begin{bookcode}
+typedef struct LinkNode{
+    ElemType data;                     //数据域
+    struct LinkNode *next;             //指针域
+}LiStack;                              //链栈类型定义
+\end{bookcode}
+\begin{booktext}
+由于采用链式存储，结点的插入与删除操作非常高效。链栈的操作与单链表类似，入栈和出栈均在表头进行。注意，对于带头结点的链栈，其初始化、判空及操作细节会有所不同；而本节所述实现基于无头结点的设计，读者应根据实际需求灵活调整实现方式。
+\end{booktext}

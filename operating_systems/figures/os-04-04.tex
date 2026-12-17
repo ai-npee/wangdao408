@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.65bp,t/.style={inner sep=0bp,font=\fontsize{7.8bp}{8.7bp}\selectfont}]
+\draw (0,0)rectangle(135.7,73);
+\foreach \v[count=\i from 0] in {文件名,类型,{文件权限（读，写）},文件大小,文件数据块指针}{
+ \node[t]at(67.85,{(\i+.5)*14.6}){\v};
+ \ifnum\i>0\draw (0,{\i*14.6})--(135.7,{\i*14.6});\fi
+}
+\end{tikzpicture}

@@ -1,0 +1,23 @@
+% Source page: pages-319; editable 13-bucket separate chaining table.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.65}{9},>=stealth,every node/.style={inner sep=.55bp}]
+\draw(0,5)rectangle(11,-126);
+\foreach \i in {0,...,12}{
+ \draw(0,{-5.1-10.08*\i})--(11,{-5.1-10.08*\i});
+ \node[anchor=east]at(-2,{-10.08*\i}){\i};}
+\foreach \i in {0,2,4,5,8,9,12}{\node at(5.5,{-10.08*\i}){$\wedge$};}
+\def\hashchain#1#2#3{\begin{scope}[shift={(0,{-10.08*#1})}]
+ \draw[->](5.5,0)--(19,0);
+ \foreach \key[count=\j from 1] in {#3}{
+  \pgfmathsetmacro{\dx}{19+31.6*(\j-1)}
+  \draw(\dx,-4.05)rectangle({\dx+22},4.05) ({\dx+16},-4.05)--({\dx+16},4.05);
+  \node at({\dx+8},0){\key};
+  \ifnum\j=#2 \node at({\dx+19},0){$\wedge$};\else
+  \draw[->]({\dx+19},0)--({\dx+31.6},0);\fi}
+ \end{scope}}
+\hashchain{1}{4}{01,14,27,79}
+\hashchain{3}{2}{55,68}
+\hashchain{6}{2}{19,84}
+\hashchain{7}{1}{20}
+\hashchain{10}{2}{10,23}
+\hashchain{11}{1}{11}
+\end{tikzpicture}

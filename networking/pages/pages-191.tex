@@ -1,0 +1,39 @@
+% Source page: pages-191
+\NetProofPage
+\booktrack{RIP“坏消息传播得慢”的分析（2016）}
+\begin{booktext}
+在\booksubfigref{fig:rip-cost-change}{2}中，某时刻，R1 检测到“\(N\) 不可达”（距离由 4 变为 16），于是将到 \(N\) 的距离置为 16，但可能需等到下一次周期性更新（默认 30s）才会通知 R2。而在此期间，R2 可能已先将自己的更新报文发给了 R1，其中包含\textless\(N\), 5, R1\textgreater。R1 收到后，误认为可通过 R2 到达 \(N\)，于是将路由信息更新为\textless\(N\), 6, R2\textgreater。随后 R1 通知 R2，R2 又据此将路由信息更新为\textless\(N\), 7, R1\textgreater，误认为可通过 R1 到达 \(N\)……如此往复，直到两者最终都将距离增至 16，才知道原来 \(N\) 是不可达的。可见，RIP 对链路故障或距离增加这类“坏消息”的传播非常缓慢。若无跳数上限（15）的限制，路由器将无限循环转发无效路由信息，因此“坏消息传播得慢”也称无穷计数问题。
+\end{booktext}
+\booksubsection{开放最短路径优先协议}\label{subsec:ospf}
+\begin{booktext}
+虽然名称中含有“最短路径优先”，但这并不意味着其他路由协议不采用最短路径原则。实际上，自治系统内使用的所有路由协议都旨在寻找一条最短路径，只是最短的度量标准不同。
+\end{booktext}
+\bookpoint{开放最短路径优先（OSPF）的基本特点}
+\booktrack{OSPF 与 RIP 特性对比（2024）}
+\begin{booktext}
+OSPF 协议是分布式链路状态算法的典型代表，它采用了 Dijkstra 提出的\bookbold{最短路径算法}。与 RIP 相比，OSPF 具有以下四个主要特点：
+\end{booktext}
+\begin{booksteps}
+\item OSPF 使用\bookbold{洪泛法}向本自治系统中所有路由器发送信息：路由器通过所有输出端口向相邻路由器发送信息，每个相邻路由器再将该信息转发给其所有邻居（但不再回传给刚刚发送信息的路由器）。最终，整个区域内的所有路由器都会收到该信息的一个副本。而 RIP 仅向直接相邻的几个路由器发送信息。
+\item OSPF 发送的信息是本路由器与其相邻路由器之间的\bookbold{链路状态}（局部拓扑信息），而非全局路由表。而 RIP 发送的是本路由器所知的\bookbold{全部路由信息}（完整的路由表）。
+\item OSPF 仅\bookbold{在链路状态发生变化时}才触发洪泛更新，收敛速度快，不会出现 RIP 中“坏消息传得慢”的问题。而 RIP 不论网络拓扑是否变化，都需\bookbold{定期交换路由信息}。
+\end{booksteps}
+\booktrack{OSPF 使用的下层协议（2017）}
+\begin{booksteps}
+\setcounter{enumi}{3}
+\item OSPF 是\bookbold{网络层协议}，不使用 UDP 或 TCP，而是直接封装在 IP 数据报中（IP 首部的协议字段为 89）。而 RIP 是应用层协议，使用 UDP 传输（端口 520）。
+\end{booksteps}
+\NetNote{“用 UDP 传送”是指将协议数据作为 UDP 报文的数据部分；“直接使用 IP 数据报传送”则是指将协议数据直接作为 IP 数据报的数据部分。RIP 报文属于前者。}
+\begin{booktext}
+除上述区别外，OSPF 还具有以下优势：
+\end{booktext}
+\begin{booksteps}
+\item OSPF 支持对每条路由设置不同的代价，可针对不同业务类型计算差异化路径。
+\item 存在多条到同一目的网络且代价相同的路径时，可实现负载分担（或称负载均衡）。
+\item OSPF 分组具备鉴别功能，确保仅在可信路由器之间交换链路状态信息。
+\item OSPF 支持可变长子网掩码和无分类编址。
+\item 每条链路状态通告均携带一个 32 位序号，序号越大，表示状态越新。
+\end{booksteps}
+\begin{booktext}
+由于各路由器频繁交换链路状态信息，最终所有路由器都能构建出一致的\bookbold{链路状态数据库}（LSDB）。随后，每个路由器基于 LSDB，利用 Dijkstra 算法计算到达各目的网络的最优路径，并生成自己的路由表。当链路状态发生变化时，路由器会重新计算并更新路由表。
+\end{booktext}

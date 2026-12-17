@@ -1,0 +1,10 @@
+\begin{tikzpicture}[ds list diagram]
+\DSListNode{0}{0}{\texttt{a}}{dot}
+\DSListNode{65}{0}{\texttt{b}}{dot}
+\DSListNode{128}{0}{\texttt{c}}{dot}
+\draw[->](-34,0)--(0,0);
+\foreach \x/\y in {36/65,101/128,164/190}\draw[->](\x,0)--(\y,0);
+\draw[->,dotted,line width=.85bp](32,-7).. controls (38,-42) and (112,-42)..(140,-7);
+\node at(-3,21){\texttt{p}};\draw[->](-1,18)--(12,7);
+\node at(63,21){\texttt{q}};\draw[->](65,18)--(78,7);
+\end{tikzpicture}%

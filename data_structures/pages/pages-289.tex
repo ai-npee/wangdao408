@@ -1,0 +1,31 @@
+% Source page: pages-289; red-black deletion classifications and cases 1–2.
+\begin{booktext}
+删除过程首先执行二叉查找树的标准删除。若待删结点有两个非空子树，不能直接删除，需用其中序后继（或前驱）替代之，即右子树中的最小结点，并转为删除该后继结点。由于中序后继在其子树中是最小值，因此至多只有一个右孩子。由此，删除操作最终都可归结为以下两种情形：
+\end{booktext}
+{\begin{itemize}[nosep,label=$\bullet$,leftmargin=31bp,labelwidth=10.4bp,labelsep=0pt,align=left]
+\item 待删结点有一个孩子（左或右孩子）。
+\item 待删结点是终端结点（无孩子）。
+\end{itemize}}
+\begin{dsanswersteps}
+\DSAnswerStep{若待删结点有一个孩子，则只有两种情况，如\bookfigref{fig:red-black-delete-one-child} 所示。}
+\bookfigure{figures/red-black-delete-one-child}{只有右子树或左子树的删除情况}{fig:red-black-delete-one-child}
+\begin{booktext}
+且仅有这两种情况存在。则子树只有一个结点，且必然是红色，否则会破坏性质\bookxref{prop:red-black-black-height}{\bookcircled{5}}。
+\end{booktext}
+\DSAnswerStep{待删结点无孩子，且该结点是红色的，此时可直接删除，而不需要做任何调整。}
+\DSAnswerStep{待删结点无孩子，且该结点是黑色的，此时设待删结点为 $y$，$x$ 是用来替换 $y$ 的结点（注意，当 $y$ 是终端结点时，$x$ 是黑色的 NULL 结点）。删除 $y$ 后将导致先前包含 $y$ 的任何路径上的黑结点数量减 1，因此 $y$ 的任何祖先都不再满足性质\bookxref{prop:red-black-black-height}{\bookcircled{5}}，简单的修正办法就是将替换 $y$ 的结点 $x$ 视为还有额外一重黑色，定义为\textbf{双黑结点}。也就是说，若将任何包含结点 $x$ 的路径上的黑结点数量加 1，则在此假设下，性质\bookxref{prop:red-black-black-height}{\bookcircled{5}}得到满足，但破坏了性质\bookxref{prop:red-black-node-color}{\bookcircled{1}}。于是，删除操作的任务就转化为将双黑结点恢复为普通结点。}
+\end{dsanswersteps}
+\begin{booktext}
+分为以下四种情形，区别在于 $x$ 的兄弟结点 $w$ 及 $w$ 的孩子结点的颜色不同。
+
+\leavevmode\booktarget{step:red-black-deletion-case-one}{\wdsemikai 情形 1：$x$ 的兄弟结点 $w$ 是红色的。}
+
+$w$ 必须有黑色左右孩子和父结点。交换 $w$ 和父结点 $x.p$ 的颜色，然后对 $x.p$ 做一次左旋，而不会破坏红黑树的任何规则。现在，$x$ 的新兄弟结点是旋转之前 $w$ 的某个孩子结点，其颜色为黑色，这样，就将\bookxref{step:red-black-deletion-case-one}{情形 1}转换为情形 \bookxref{step:red-black-deletion-case-two}{2}、\bookxref{step:red-black-deletion-case-three}{3} 或 \bookxref{step:red-black-deletion-case-four}{4} 处理。调整方式如\bookfigref{fig:red-black-deletion-case-one} 所示。
+\end{booktext}
+\bookfigure{figures/red-black-deletion-case-one}{情形 1 的调整方式}{fig:red-black-deletion-case-one}
+\begin{booktext}
+\leavevmode\booktarget{step:red-black-deletion-case-two}{\wdsemikai 情形 2（RR 型，左单旋）：$x$ 的兄弟结点 $w$ 是黑色的，且 $w$ 的右孩子是红色的。}
+
+即这个红结点是其爷结点的右孩子的右孩子。交换 $w$ 和父结点 $x.p$ 的颜色，把 $w$ 的右孩子着为黑色，并对 $x$ 的父结点 $x.p$ 做一次左旋，将 $x$ 变为单重黑色，此时不再破坏红黑树的任何性质，结束。调整方式如\bookfigref{fig:red-black-deletion-case-two} 所示。
+\end{booktext}
+\bookfigure{figures/red-black-deletion-case-two}{情形 2 的调整方式}{fig:red-black-deletion-case-two}

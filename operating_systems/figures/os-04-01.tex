@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.75bp,>=Stealth,t/.style={inner sep=0bp,font=\fontsize{8bp}{9bp}\selectfont}]
+\node[t]at(0,0){应用程序};
+\foreach \y/\name in {19.6/逻辑文件系统,47.3/文件组织模块,74.9/基本文件系统,102.5/{I/O控制}}{
+ \draw (-28.1,\y)rectangle(28.1,{\y+15.4}); \node[t]at(0,{\y+7.7}){\name};
+}
+\draw (0,136.8)ellipse(19.4bp and 6.9bp);
+\node[t]at(0,136.8){设备};
+\foreach \a/\b in {7.4/19.6,35/47.3,62.7/74.9,90.3/102.5,117.9/129.9}{
+ \draw[->] (-7.3,\a)--(-7.3,\b);
+ \draw[->] (7.3,\b)--(7.3,\a);
+}
+\end{tikzpicture}

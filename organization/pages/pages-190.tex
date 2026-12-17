@@ -1,0 +1,21 @@
+做的是加法操作，$\mathrm{sub}=0$，因此 $\mathrm{CF}=0\oplus1=1$。无符号数根据 CF 判断是否溢出。
+\item 因为 slli 指令的移位位数只使用 IR[31:20]中的低 5 位，与高位 IR[31:25]及扩展出来的位无关，所以 Ext 取值可以是 0，也可以是 1。
+\item lw 指令的功能是将主存地址为 R[rs1] $+$ imm 的数据加载到目标寄存器中，需要首先通过 ALU 计算访存有效地址，imm 是补码表示的 12 位有符号数，在和 R[rs1]中的 32 位数相加时，需要进行符号扩展，R[rs1]中的数和 imm 符号扩展后的数做的是加法。因此，Ext $=1$；ALUctr $=000$。
+\item 因为 A040 A103H $=$ 101000000100 00001 010 00010 0000011B，根据指令格式中 IR[6:0] $=$ 0000011B，IR[14:12] $=$ 010B，可以判定该指令是 lw 指令。lw 指令的高 12 位 $=$ A04H，经过符号扩展后，得到 32 位机器码为 FFFF FA04H，所读取数据的存储地址为 FFFF A2D0H $+$ FFFF FA04H $=$ FFFF 9CD4H。
+\end{booksteps}
+\organswer{【解答】}{ex:machine-code-comprehensive-q06}
+\begin{booksteps}
+\item 变量 i 存放在 r2 中。R[r4]$\leftarrow$R[r2]$<$$<$2 的功能是将 i 左移两位，即将 $\mathrm i\times4$ 的值送到 r4。数组 a 的首地址（a[0]的地址）存放在 r3 中。R[r4]$\leftarrow$R[r3]+R[r4]的功能是计算 addr(a[0]) $+\mathrm i\times4$，即将 a[i]的地址送到 r4。R[r5]$\leftarrow$M[R[r4]+0]的功能是将 a[i]送到 r5。变量 sum 存放在 r1 中。R[r1]$\leftarrow$R[r1]+R[r5]的功能是将 sum $+$ a[i]的结果送回 r1。
+\item 数组 a 的首地址为 0013 DFF0H，从\bookxref{tab:array-sum-memory-q06}{表}中可以看出，a[5]的地址为 0013 E004H。M 为小端方式计算机，根据\bookxref{tab:array-sum-memory-q06}{表格}可知，a[5]的机器数为 FFFF ECDCH。页大小为 4KB，因此页内偏移量为低 12 位，页号为地址高 20 位，即 0013EH。sum 的初值为 0000 1332H，执行 sum+=a[i]后，sum 的机器数更新为 0000 1332H $+$ FFFF ECDCH $=$ 0000 000EH。表格中的数据包含了页号为 0013DH 和 0013EH 两个不同页面的数据，所以数组 a 至少存放在 2 页中。
+\item 指令机器码 $=$ 0000000 00010 00010 010 00100 0010011 $=$ 0021 2213H。若数组 a 改为 short 型，则每个元素占 2 字节，a[i]的地址为 addr(a[0]) $+\mathrm i\times2$，因此汇编形式是 slli r4, r2, 1。
+\end{booksteps}
+\organswer{【解答】}{ex:machine-code-comprehensive-q09}
+\begin{booksteps}
+\item scov R1 指令对 d[i]做符号扩展（符号位为 1），得到 64 位的被除数，高 32 位 FFFF FFFFH 存入 R0，低 32 位 87654321H 存入 R1。在除法器中，被除数加载到 \{R, Q\}中，因此 R 的初始内容是 FFFF FFFFH，Q 的初始内容是 8765 4321H；除数 x 加载到 Y 中，因此 Y 的初始内容是 0000 00FFH。补码除法需要执行固定次数的迭代，因此控制逻辑部件中包含计数器。在补码除法过程中，每一步根据当前余数与除数的符号关系，决定是执行加法还是执行减法，因此由 ALUop 控制的 ALU 运算有加法运算和减法运算。
+\item idiv 指令可能发生以下两种异常：当 x 为 00000000H 时，发生\bookbold{除数为零}异常；当 d[i]为 8000 0000H 且 x 为 FFFF FFFFH 时（用最小负数除以$-1$），发生\bookbold{除运算溢出}异常。CPU 检测到除法异常后，需将断点和程序状态保存到内核栈或特定寄存器中，关中断，最后转移到内核中的除法异常处理程序执行。
+\end{booksteps}
+\booksection{CISC 和 RISC 的基本概念}\label{sec:cisc-and-risc}
+\begin{booktext}
+指令系统朝着两个截然不同的方向发展：一是通过增强原有指令功能、引入更复杂的指令，将部分软件功能固化到硬件中，这类机器称为复杂指令系统计算机（CISC），典型代表包括采用 x86 架构的处理器；二是通过精简指令集、简化指令功能，以提升指令执行效率，这类机器称为精简指令系统计算机（RISC），典型代表包括 ARM、MIPS 等架构的处理器。
+\end{booktext}
+

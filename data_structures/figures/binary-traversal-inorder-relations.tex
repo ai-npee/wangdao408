@@ -1,0 +1,16 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,
+ treen/.style={circle,draw,minimum size=12.5bp,inner sep=0pt,line width=.75bp}]
+\newcommand{\dsTriangleSubtree}[3]{%
+ \begin{scope}[shift={(#1,#2)}]
+ \draw(0,0)--(-9.8,26)--(9.8,26)--cycle;
+ \node at(0,18){$#3$};
+ \end{scope}}
+\node[treen](a)at(20,6){$m$};\draw(a.south west)--(0,19);
+\dsTriangleSubtree{0}{19}{n}
+\node[treen](b)at(54,6){$n$};\draw(b.south east)--(69,19);
+\dsTriangleSubtree{69}{19}{m}
+\node[treen](c)at(123,6){$x$};\draw(c.south west)--(106,19)(c.south east)--(140,19);
+\dsTriangleSubtree{106}{19}{n}\dsTriangleSubtree{140}{19}{m}
+\foreach \dsX/\dsL in {21/a,68/b,123/c}
+ \node at(\dsX,54){(\dsL)};
+\end{tikzpicture}%

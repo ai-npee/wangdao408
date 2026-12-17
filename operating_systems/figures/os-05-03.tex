@@ -1,0 +1,45 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.72bp,>=Stealth,t/.style={font=\fontsize{7.35bp}{8.3bp}\selectfont,inner sep=0bp,align=center},io/.style={t,draw,minimum width=53bp,minimum height=20.6bp}]
+\foreach \x/\pref in {48/a,185/b}{
+ \begin{scope}[shift={(\x,0)}]
+ \node[io,minimum width=56.5bp](\pref cmd)at(0,10.4){给I/O控制器发出\\读命令};
+ \node[io](\pref state)at(0,42){读I/O控制器的\\状态};
+ \draw(0,62)--(26.5,72.6)--(0,83.2)--(-26.5,72.6)--cycle;
+ \node[t]at(0,72.6){检查状态};
+ \node[io](\pref read)at(0,104.5){从I/O控制器中\\读取字};
+ \node[io](\pref write)at(0,135.9){往存储器中\\写入字};
+ \draw(0,157)--(26.5,167.6)--(0,178.2)--(-26.5,167.6)--cycle;
+ \node[t]at(0,167.6){完成？};
+ \node[t]at(0,197.8){下一条指令};
+ \node[t,anchor=east]at(-10,86){准备好}; \node[t,anchor=west]at(7,182.5){是}; \node[t,anchor=east]at(-33.5,160.7){否};
+ \ifnum\x=48 \node[t,anchor=west]at(33.5,41.2){I/O→CPU};\else\node[t,anchor=west]at(33.5,47.1){I/O→CPU};\fi \node[t,anchor=west]at(33.5,104.5){I/O→CPU}; \node[t,anchor=west]at(33.5,136){CPU→存储器};
+ \node[t,anchor=west]at(39,72.6){错误条件};
+ \draw[->](26.5,72.6)--(37,72.6);
+ \draw[->](\pref cmd.south)--(\pref state.north);
+ \draw[->](\pref state.south)--(0,62);
+ \draw[->](0,83.2)--(\pref read.north);
+ \draw[->](\pref read.south)--(\pref write.north);
+ \draw[->](\pref write.south)--(0,157);
+ \draw[->](0,178.2)--(0,191);
+ \draw[->](-26.5,167.6)--(-48,167.6)|-(\pref cmd.west);
+ \end{scope}
+}
+\node[t,anchor=west]at(81.5,10.4){CPU→I/O};
+\node[t,anchor=west]at(219,5.25){CPU→I/O};
+\node[t,anchor=west]at(236.5,15.9){做其他事情};
+\node[t,anchor=west]at(236.5,36.8){中断};
+\draw[->,densely dotted](213.4,15.9)--(234.5,15.9);
+\draw[->,densely dotted](233.5,36.8)--(213.55,36.8);
+\draw[->](21.5,72.6)--(11.4,72.6)--(11.4,23.9)--(47.6,23.9);
+\node[t,anchor=west]at(13.5,58.9){未准备好};
+\node[t]at(53.5,211){(a) 程序直接控制方式};
+\node[t]at(180,211){(b) 中断驱动方式};
+\node[io,minimum height=31bp](dmactl)at(302.5,47.8){给I/O控制器发出\\读块命令};
+\node[io,minimum width=55bp,minimum height=32bp](dmast)at(302.5,89.8){读DMA控制器的\\状态};
+\node[t]at(302.5,127.5){下一条指令};
+\node[t,anchor=west]at(336,41.7){CPU→DMA}; \node[t,anchor=west]at(351,52.8){做其他事情};
+\node[t,anchor=west]at(351,83.2){中断}; \node[t,anchor=west]at(336,93.8){DMA→CPU};
+\draw[->,densely dotted](329.5,52.8)--(349,52.8);
+\draw[->,densely dotted](348.5,83.2)--(330,83.2);
+\draw[->](dmactl.south)--(dmast.north); \draw[->](dmast.south)--(302.5,121.3);
+\node[t]at(330,211){(c) DMA方式};
+\end{tikzpicture}

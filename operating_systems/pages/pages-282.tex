@@ -1,0 +1,42 @@
+% Source printed p282; answer 10 spans into p283.
+\begin{osquestionsteps}\setcounter{enumi}{3}
+\item 若文件 course2 的大小增长到 6 MB，则为了存取 course2 需要使用该文件索引节点的哪几级间接地址项？说明理由。
+\end{osquestionsteps}
+\booksubsection{答案与解析}\label{subsec:os-files-directory-solutions}
+\bookgroup{单项选择题}
+\oskeepanswer{A}
+\begin{booktext}
+访问计数值表示的意义是，每当有一个进程要访问此索引节点，访问计数值加 1，访问结束时减 1，它属于内存索引节点中特有的内容。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+目录文件是 FCB 的集合，一个目录中既可能有子目录，又可能有数据文件，因此目录文件中存放的是子目录和数据文件的信息。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+文件目录项即 FCB，通常由文件基本信息、存取控制信息和使用信息组成。基本信息包括文件物理位置。文件目录项显然不包括 FCB 的物理位置信息。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+将文件描述信息从目录项中分离，即应用了索引节点的方法，磁盘的盘块中可以存放更多的目录项，查找文件时可以大大减少其 I/O 信息量。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+异步 I/O 是指发出 I/O 请求后，系统不必等待 I/O 完成，而继续执行其他任务，当 I/O 完成后再通知系统，异步 I/O 提高了 CPU 利用率，但对磁盘 I/O 次数没有影响。将目录项分解为符号目录项和基本目录项，符号目录项包括文件名和文件号，基本目录项包括文件号和文件其他描述信息，查找时只需查找符号目录，减少了磁盘占用空间，因此减少了读盘次数。文件高速缓存可以减少磁盘 I/O 次数。磁盘调度算法可以减少寻道时间，提高磁盘 I/O 速度。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+文件大小与对目录进行检索无关。目录项数量越多，检索目录时的平均比较次数就越多，影响检索性能；目录项的大小越大，占用的盘块就越多，I/O 时间也就越长，影响检索性能；目录项在目录中的位置不同，可能导致不同的访问路径，影响检索性能。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+A、B 和 C 项的同名文件都有不同的路径名，因此不会造成文件名重名问题。在同一个磁盘的同一目录下，若两个文件名重名，则它们具有相同的路径名，因此无法区别。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+文件目录是实现按名存取的关键，通过查找目录可以获得文件的物理地址和其他属性。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+FCB 占 64B，盘块大小为 1KB，一个盘块能存放 \(1024/64=16\) 个 FCB。文件目录有 3200 个目录项，即 3200 个 FCB（每个目录项一个 FCB），文件目录需要占用 \(3200/16=200\) 个盘块。查找一个文件需要在 200 个盘块中顺序查找目标 FCB，平均查找次数为 \(200/2=100\)，即平均访问磁盘的次数。注意，在操作系统教材中，平均查找长度通常描述为“总长度/2”；在数据结构教材中，平均查找长度通常描述为“(总长度 \(+1\))/2”，相对而言后者更严谨。
+\end{booktext}

@@ -1,0 +1,44 @@
+% Source page: pages-104
+\begin{booktext}
+上述互斥锁也称\bookkai{自旋锁}，其主要缺点是\bookbold{忙等待}：当有一个进程在临界区中时，任何其他进程在进入临界区前都必须连续循环调用 \mbox{acquire()}。类似的还有前面介绍的单标志法、TS 指令和 Swap 指令。当多个进程共享同一 CPU 时，这种连续循环显然浪费了 CPU 周期。因此，自旋锁通常用于多处理器系统，一个线程可以在一个处理器上“旋转”，而不影响其他线程的执行。自旋锁的\bookbold{优点}：进程在等待锁期间没有上下文切换；若持有锁的时间较短，则等待代价较低。
+
+本节后面，将研究如何使用互斥锁解决经典同步问题。
+\end{booktext}
+\booksubsection{信号量}\label{subsec:os-semaphores}
+\begin{booktext}
+信号量机制是一种功能强大的同步机制，既能解决互斥问题，也能处理进程间的同步问题。它仅能通过两个\bookbold{标准原语}访问：wait()和 signal()。这两个操作也称 P 操作和 V 操作。
+
+\bookkai{原语}是指完成特定功能且在执行过程中不可被中断的操作序列，通常由硬件实现。例如，前述的 TS 指令和 Swap 指令均为硬件实现的原子操作。在单 CPU 系统中，也可通过屏蔽中断的方式确保原语执行的原子性。之所以要求原语不可中断，是因为若其对共享变量的操作被中途打断，可能与其他进程的操作交织，从而破坏临界区的互斥性。
+\end{booktext}
+\booktrack{信号量的含义（2010）}
+\bookpoint{整型信号量}\label{point:os-integer-semaphore}
+\begin{booktext}
+\bookkai{整型信号量}用一个整型变量 S 表示某类资源的可用数量。与普通整型变量不同，对其操作仅限于三种：初始化、wait 操作和 signal 操作。其行为可描述如下：
+\end{booktext}
+\begin{bookannotatedcode}
+¤textbf«wait»(S){                     //相当于进入区（原子操作）
+    while(S<=0);              //若资源数不够，则一直循环等待
+    S=S-1;                    //若资源数够，则占用一个资源
+}
+¤textbf«signal»(S){                   //相当于退出区（原子操作）
+    S=S+1;                    //使用完后，就释放一个资源
+}
+\end{bookannotatedcode}
+\begin{booktext}
+在整型信号量机制中，当 \(S\leq0\) 时，进程将持续循环测试，处于\bookbold{忙等待}状态。这种实现\bookbold{未遵循“让权等待”准则}，会浪费 CPU 时间，尤其是在单 CPU 系统中效率低下。
+\end{booktext}
+\bookpoint{记录型信号量}\label{point:os-record-semaphore}
+\begin{booktext}
+为了克服忙等待的缺陷，Dijkstra 提出了\bookkai{记录型信号量}，它通过阻塞机制\bookbold{实现了“让权等待”}。记录型信号量采用结构化数据表示：除整型字段 value（表示当前可用资源数）外，还包含一个进程链表 L（等待队列），用于链接所有因请求该资源而被阻塞的进程。其定义如下：
+\end{booktext}
+\begin{bookcode}
+typedef struct{
+    int value;
+    struct process *L;
+} semaphore;
+\end{bookcode}
+\booktrack{wait()操作导致线程状态的变化（2023）}
+\booktrack{遵循“让权等待”的互斥方法（2018）}
+\begin{booktext}
+相应的 wait(S)和 signal(S)操作定义如下：
+\end{booktext}

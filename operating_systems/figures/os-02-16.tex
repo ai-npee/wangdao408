@@ -1,0 +1,29 @@
+% Source page: pages-157. Three stages of the same resource graph.
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.62bp,>=stealth,
+    p/.style={draw,circle,line width=.84bp,minimum size=13.5bp,inner sep=0bp,font=\fontsize{7.5bp}{8.6bp}\selectfont},
+    r/.style={draw,fill=black!18,line width=.84bp,minimum width=27.1bp,minimum height=15.0bp,inner sep=0bp},
+    rtext/.style={inner sep=0bp,font=\fontsize{7.4bp}{8.6bp}\selectfont}]
+\foreach \x/\stage/\desc in {0/0/{简化前},131/1/{第一次简化后},262/2/{完全简化后}}{
+  \begin{scope}[shift={(\x,0)}]
+    \node[p](p1) at (52,0){\(\mathrm P_1\)};
+    \node[p](p2) at (52,77.8){\(\mathrm P_2\)};
+    \node[r](r1) at (14,39){};
+    \node[r](r2) at (90,39){};
+    \node[rtext,anchor=east] at (r1.west) {\(\mathrm R_1\)\,};
+    \node[rtext,anchor=west] at (r2.east) {\,\(\mathrm R_2\)};
+    \foreach \local in {(8.6,35.6),(19.5,35.6),(14,42.4),(84.5,39),(95.5,39)}
+      {\draw[line width=.78bp,fill=white] \local circle (2.75);}
+    \ifnum\stage=0
+      \draw[->](8.6,32.8) .. controls (10.5,14.4) and (22.8,0.3) .. (p1.north west);
+      \draw[->](19.5,32.8) .. controls (26.4,15) and (36.0,6.7) .. (p1.west);
+      \draw[->](p1.south east) .. controls (62.6,8.1) and (80.5,15.0) .. (85.1,31.5);
+    \fi
+    \ifnum\stage<2
+      \draw[->](8.6,38.8) .. controls (11.2,61.1) and (25.1,76.3) .. (p2.south west);
+      \draw[->](p2.west) .. controls (34,72.8) and (23.4,62.5) .. (17.3,46.4);
+      \draw[->](95.5,41.8) .. controls (89.9,63.1) and (77.4,76.4) .. (p2.south east);
+    \fi
+    \node[rtext] at (52,93.4){\booksubfig{\desc}};
+  \end{scope}
+}
+\end{tikzpicture}%

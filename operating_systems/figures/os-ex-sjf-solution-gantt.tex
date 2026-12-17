@@ -1,0 +1,11 @@
+% Source page: pages-089. Spacing between the printed times is intentionally schematic.
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.52bp,every node/.style={inner sep=.7bp,font=\fontsize{7.5bp}{9bp}\selectfont}]
+\draw[->,>=stealth] (0,0)--(158.5,0);
+\draw[->,>=stealth] (0,0)--(0,74);
+\node[anchor=east] at (-4,75.5){进程};
+\node at (155.5,-6.5){\(t\)};
+\foreach \i/\y in {1/63.5,2/49,3/35,4/21,5/7.5}{\draw (0,\y)--(3,\y);\node[anchor=east] at (-2.4,\y){\(\mathrm{P}_{\i}\)};}
+\foreach \x/\tick in {0/0,33.3/9,49.7/10,69.8/12,95.1/16,118.9/20}{\node at (\x,-5.8){\tick};}
+\foreach \x in {33.3,49.7,69.8,95.1,118.9}{\draw[dashed] (\x,0)--(\x,63.5);}
+\draw (0,63.5)--(33.3,63.5) (33.3,35)--(49.7,35) (49.7,7.5)--(69.8,7.5) (69.8,49)--(95.1,49) (95.1,21)--(118.9,21);
+\end{tikzpicture}%

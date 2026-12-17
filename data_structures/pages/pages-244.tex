@@ -1,0 +1,48 @@
+% Source page: pages-244; applied questions 08 remainder, 09–10 and 11 opening.
+间存在路径，现有一种解决该问题的方法：
+\end{dsflowquestion}
+\begin{dsgraphcircledsteps}
+\item 设最短路径初始时仅包含初始顶点，令当前顶点 $u$ 为初始顶点。
+\item\booktarget{step:greedy-nearest-vertex-applied} 选择离 $u$ 最近且尚未在最短路径中的一个顶点 $v$，加入最短路径，修改当前顶点 $u=v$。
+\item 重复步骤\bookxref{step:greedy-nearest-vertex-applied}{\bookcircled{2}}，直到 $u$ 是目标顶点时为止。
+\end{dsgraphcircledsteps}
+\bookquestioncontinued{\bookkai{请问上述方法能否求得最短路径？若该方法可行，请证明；否则，请举例说明。}}
+\DSLongQuestion{\bookhei{【2011 统考真题】}已知有 6 个顶点（顶点编号为 0～5）的有向带权图 $G$，其邻接矩阵 $\boldsymbol A$ 为上三角矩阵，按行为主序（行优先）保存在\bookxref{tab:critical-path-upper-triangle-array-applied}{如下}的一维数组中。}
+\bookgrid{\booktargettop{tab:critical-path-upper-triangle-array-applied}{%
+\begin{tabular}{|*{15}{c|}}\hline
+4&6&$\infty$&$\infty$&$\infty$&5&$\infty$&$\infty$&$\infty$&4&3&$\infty$&$\infty$&3&3\\\hline
+\end{tabular}}}
+\bookquestioncontinued{\bookkai{要求：}}
+\begin{dssubquestions}
+\item 写出图 $G$ 的邻接矩阵 $\boldsymbol A$。
+\item 画出有向带权图 $G$。
+\item 求图 $G$ 的关键路径，并计算该关键路径的长度。
+\end{dssubquestions}
+\DSLongQuestion{\bookhei{【2014 统考真题】}某网络中的路由器运行 OSPF 路由协议，\bookxref{tab:ospf-link-state-applied}{下表}是路由器 R1 维护的主要链路状态信息（LSI），R1 构造的网络拓扑图（\bookxref{fig:ospf-topology-applied}{见下图}）是根据题下表及 R1 的接口名构造出来的网络拓扑。}
+\bookgrid{\booktargettop{tab:ospf-link-state-applied}{%
+\wdsize{7.5}{9.1}\setlength\tabcolsep{3.5bp}\renewcommand\arraystretch{1.16}%
+\begin{tabular}{c|c|c|c|c|c|l}
+\noalign{\hrule height .8bp}
+\multicolumn{2}{c|}{}&\textbf{R1 的 LSI}&\textbf{R2 的 LSI}&\textbf{R3 的 LSI}&\textbf{R4 的 LSI}&\multicolumn{1}{c}{备\quad 注}\\\hline
+\multicolumn{2}{c|}{Router ID}&10.1.1.1&10.1.1.2&10.1.1.5&10.1.1.6&标识路由器的 IP 地址\\\hline
+\multirow{3}{*}{Link1}&ID&10.1.1.2&10.1.1.1&10.1.1.6&10.1.1.5&所连路由器的 Router ID\\\cline{2-7}
+&IP&10.1.1.1&10.1.1.2&10.1.1.5&10.1.1.6&Link1 的本地 IP 地址\\\cline{2-7}
+&Metric&3&3&6&6&Link1 的费用\\\hline
+\multirow{3}{*}{Link2}&ID&10.1.1.5&10.1.1.6&10.1.1.1&10.1.1.2&所连路由器的 Router ID\\\cline{2-7}
+&IP&10.1.1.9&10.1.1.13&10.1.1.10&10.1.1.14&Link2 的本地 IP 地址\\\cline{2-7}
+&Metric&2&4&2&4&Link2 的费用\\\hline
+\multirow{2}{*}{Net1}&Prefix&192.1.1.0/24&192.1.6.0/24&192.1.5.0/24&192.1.7.0/24&直连网络 Net1 的网络前缀\\\cline{2-7}
+&Metric&1&1&1&1&到达直连网络 Net1 的费用\\
+\noalign{\hrule height .8bp}
+\end{tabular}}}
+\begin{bookmap}
+\booktargettop{fig:ospf-topology-applied}{\input{figures/ospf-topology-applied}}
+\end{bookmap}
+\bookquestioncontinued{\bookkai{请回答下列问题。}}
+\begin{dssubquestions}
+\item 本题中的网络可抽象为数据结构中的哪种逻辑结构？
+\item 针对\bookxref{tab:ospf-link-state-applied}{表}中的内容，设计合理的链式存储结构，以保存表中的链路状态信息（LSI）。要求给出链式存储结构的数据类型定义，并画出对应表的链式存储结构示意图（示意图中可仅以 ID 标识结点）。
+\item 按照 Dijkstra 算法的策略，依次给出 R1 到达子网 192.1.x.x 的最短路径及费用。
+\end{dssubquestions}
+\begin{dsflowquestion}
+\bookhei{【2017 统考真题】}使用 Prim 算法求带权连通图的最小（代价）生成树（MST）。请回%

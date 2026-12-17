@@ -1,0 +1,38 @@
+% Source page: pages-092
+有更高的优先级。
+\end{booktext}
+\oskeepanswer{A}
+\begin{booktext}
+采用静态优先级调度且系统总是出现优先级高的任务时，优先级低的任务总是得不到 CPU 而产生饥饿现象；而短任务优先调度不管是抢占式的还是非抢占的，当系统总是出现新来的短任务时，长任务会总是得不到 CPU，产生饥饿现象，因此选项 B、C、D 都错误。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+这类调度题目最好画图。因 CPU、输入设备、输出设备都只有一个，因此各操作步骤不能重叠，画出运行时的甘特图后，就能清楚地看到不同作业间的时序关系，如\bookxref{fig:os-pipeline-2016-solution}{下图}所示。
+\end{booktext}
+\osanchoredgrid{fig:os-pipeline-2016-solution}{\input{figures/os-ex-pipeline-2016-solution}}
+\oskeepanswer{D}
+\begin{booktext}
+注意，系统是在 \(t=2\) 时开始作业调度的，此时 \(\mathrm{J}_4\) 还没有到达。FCFS 调度算法的特点是作业来得越早，优先级就越高，因此选择 \(\mathrm{J}_1\)。SJF 调度算法的特点是作业运行时间越短，优先级就越高，因此选择 \(\mathrm{J}_3\)。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+进程切换带来系统开销，切换次数越多，开销就越大，选项 A 正确。当前进程的时间片用完后，其状态由运行态变为就绪态，选项 B 错误。时钟中断是系统中特定的周期性时钟节拍，操作系统通过它来确定时间间隔，实现时间的延时和任务的超时，选项 C 正确。现代操作系统为了保证性能最优，通常根据响应时间、系统开销、进程数量、进程运行时间等因素确定时间片大小，选项 D 正确。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+由优先权可知，进程的执行顺序为 \(\mathrm{P}_2\to\mathrm{P}_3\to\mathrm{P}_1\)。\(\mathrm{P}_2\) 的周转时间为 \(1+15+24=40\mu\mathrm s\)；\(\mathrm{P}_3\) 的周转时间为 \(18+1+24+1+36=80\mu\mathrm s\)；\(\mathrm{P}_1\) 的周转时间为 \(30+1+24+1+36+1+12=105\mu\mathrm s\)；平均周转时间为 \((40+80+105)/3=225/3=75\mu\mathrm s\)，因此选择选项 D。
+\end{booktext}
+\Needspace{115bp}
+\oskeepanswer{C}
+\begin{wrapfigure}[7]{r}{216bp}
+\centering\booktargettop{fig:os-feedback-2019-solution}{\input{figures/os-ex-feedback-2019-solution}}\par
+\end{wrapfigure}
+\begin{booktext}
+进程 \(\mathrm{P}_1\) 和 \(\mathrm{P}_2\) 依次创建后进入队列 \(\mathrm{Q}_1\)，根据时间片调度算法的规则，进程 \(\mathrm{P}_1\) 和 \(\mathrm{P}_2\) 将依次被分配 10ms 的 CPU 时间，两个进程分别执行完一个时间片后都会被转入队列 \(\mathrm{Q}_2\)，就绪队列 \(\mathrm{Q}_2\) 采用短进程优先调度算法，此时 \(\mathrm{P}_1\) 还需要 20ms 的 CPU 时间，\(\mathrm{P}_2\) 还需要 10ms 的 CPU 时间，所以 \(\mathrm{P}_2\) 会被优先调度执行，10ms 后进程 \(\mathrm{P}_2\) 执行完成，之后 \(\mathrm{P}_1\) 再调度执行，再过 20ms 后 \(\mathrm{P}_1\) 也执行完成。运行图表述如\bookxref{fig:os-feedback-2019-solution}{右}。
+
+进程 \(\mathrm{P}_1\)、\(\mathrm{P}_2\) 的等待时间分别为\bookxref{fig:os-feedback-2019-solution}{图中}的虚横线部分，平均等待时间 \(=(\mathrm{P}_1\text{ 的等待时间}+\mathrm{P}_2\text{ 的等待时间})/2=(20+10)/2=15\)，因此答案选 C。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+多级反馈队列调度算法需要综合考虑优先级数量、优先级之间的转换规则等，就绪队列的数量会影响长进程的最终完成时间，说法 I 正确；就绪队列的优先级会影响进程执行的顺序，说法 II 正确；各就绪队列的调度算法会影响各队列中进程的调度顺序，说法 III 正确；进程在就绪队列中的迁移条件会影响进程在各队列中的执行时间，说法 IV 正确。
+\end{booktext}

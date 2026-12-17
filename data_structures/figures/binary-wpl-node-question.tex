@@ -1,0 +1,6 @@
+\begin{tikzpicture}[ds list diagram]
+\draw[line width=.72bp](0,0)rectangle(168,16);
+\draw(56,0)--(56,16)(112,0)--(112,16);
+\foreach \dsV[count=\dsI from 0]in{left,weight,right}
+ \node at({56*(\dsI+.5)},8){\texttt{\dsV}};
+\end{tikzpicture}%

@@ -1,0 +1,41 @@
+\begin{bookcode}
+for(i=0;i<=9;i++){
+temp=1;
+for(j=0;j<=i;j++)temp*=a[j];
+sum += temp;
+}
+\end{bookcode}
+\orgquestioncontinues{下列关于数组 a 的访问局部性的描述中，正确的是（\quad）。}
+\bookchoices[mode=two]{时间局部性和空间局部性皆有}{无时间局部性，有空间局部性}{有时间局部性，无空间局部性}{时间局部性和空间局部性皆无}
+\bookquestion{【2021 统考真题】若计算机主存地址为 32 位，按字节编址，Cache 数据区大小为 32KB，主存块大小为 32B，采用直接映射方式和回写法（Write Back），则 Cache 行的位数至少是（\quad）。}\label{ex:cache-q34}
+\bookchoices[mode=four]{275}{274}{258}{257}
+\bookquestion{【2022 统考真题】若计算机主存地址为 32 位，按字节编址，某 Cache 的数据区容量为 32KB，主存块大小为 64B，采用 8 路组相联映射方式，该 Cache 中比较器的个数和位数分别为（\quad）。}\label{ex:cache-q35}
+\bookchoices[mode=four]{8, 20}{8, 23}{64, 20}{64, 23}
+\bookgroup{综合应用题}
+\bookquestion{某计算机的主存地址位数为 32 位，按字节编址。假定数据 Cache 中最多存放 128 个主存块，采用 4 路组相联映射方式，块大小为 64B，每块设置了 1 位有效位。采用随机替换算法，写磁盘采用回写法，为此每块设置了 1 位脏位。要求：}\label{ex:cache-comprehensive-q01}
+\begin{booksteps}
+\item 分别指出主存地址中标记（Tag）、组号（Index）和块内地址（Offset）三部分的位置与位数。
+\item 计算该数据 Cache 的总位数。
+\end{booksteps}
+\bookquestion{某个 Cache 的容量大小为 64KB，行长为 128B，且是 4 路组相联 Cache，主存使用 32 位地址，按字节编址。}\label{ex:cache-comprehensive-q02}
+\begin{booksteps}
+\item 该 Cache 共有多少行？多少组？
+\item 该 Cache 的标记阵列中需要有多少标记项？每个标记项中标记位长度是多少？
+\item 该 Cache 采用 LRU 算法，若当该 Cache 为全写法 Cache 时，标记阵列总共需要多大的存储容量？回写法又该如何？（提示：4 路组相联 Cache 使用 LRU 算法的替换控制位为 2 位。）
+\end{booksteps}
+\bookquestion{某计算机有容量为 256B 的数据 Cache，主存块大小为 32B。现有如下 C 语言程序段：}\label{ex:cache-comprehensive-q03}
+\begin{bookcode}
+int i,j,c,s,a[128];
+...
+for(i=0;i<10000;i++)
+    for(j=0;j<128;j=j+s)
+        c=a[j];
+\end{bookcode}
+\orgquestioncontinues{int 型数据用 32 位补码表示，编译器将变量 i, j, c, s 都分配在通用寄存器中，因此，只需考虑数组元素的访存情况，假定数组起始地址正好在一个主存块的开始。请回答：}
+\begin{booksteps}
+\item 若 Cache 采用直接映射方式，则当 $\mathrm{s}=64$ 和 $\mathrm{s}=63$ 时，缺失率分别为多少？
+\item 若 Cache 采用 2 路组相联映射方式，则当 $\mathrm{s}=64$ 和 $\mathrm{s}=63$ 时，缺失率分别为多少？
+\end{booksteps}
+\bookquestion{【2010 统考真题】某计算机的主存地址空间大小为 256MB，按字节编址。指令 Cache 和数据 Cache 分离，均有 8 个 Cache 行，每个 Cache 行大小为 64B，数据 Cache 采用直接映射方式。现有两个功能相同的程序 A 和 B，其伪代码如下所示：}\label{ex:cache-comprehensive-q04}
+\par\noindent\orgsidecode{程序 A：}{code/cache-test-array-row.c}\hfill\orgsidecode{程序 B：}{code/cache-test-array-column.c}\par
+

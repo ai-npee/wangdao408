@@ -1,0 +1,27 @@
+% Source page: pages-147; the opening choices continue question 01 printed p146.
+\DSWrapChoices{\bookkai{若有一个结点是二叉树中某个子树的中序遍历结果序列的最后一个结点，则它一定是该子树的先序遍历结果序列的最后一个结点}}{\bookkai{若有一个结点是二叉树中某个子树的先序遍历结果序列的最后一个结点，则它一定是该子树的中序遍历结果序列的最后一个结点}}{\bookkai{若有一个叶结点是二叉树中某个子树的中序遍历结果序列的最后一个结点，则它一定是该子树的先序遍历结果序列的最后一个结点}}{\bookkai{若有一个叶结点是二叉树中某个子树的先序遍历结果序列的最后一个结点，则它一定是该子树的中序遍历结果序列的最后一个结点}}
+\DSLongQuestion{在任何一棵二叉树中，若结点 $a$ 有左孩子 $b$、右孩子 $c$，则在结点的先序序列、中序序列、后序序列中，（\quad）。}
+\bookchoices[mode=two]{\bookkai{结点 $b$ 一定在结点 $a$ 的前面}}{\bookkai{结点 $a$ 一定在结点 $c$ 的前面}}{\bookkai{结点 $b$ 一定在结点 $c$ 的前面}}{\bookkai{结点 $a$ 一定在结点 $b$ 的前面}}
+\DSLongQuestion{设 $n,m$ 为一棵二叉树上的两个结点，在中序遍历时，$n$ 在 $m$ 前的条件是（\quad）。}
+\bookchoices[mode=four]{\bookkai{$n$ 在 $m$ 右方}}{\bookkai{$n$ 是 $m$ 祖先}}{\bookkai{$n$ 在 $m$ 左方}}{\bookkai{$n$ 是 $m$ 子孙}}
+\DSLongQuestion{设 $n,m$ 为一棵二叉树上的两个结点，在后序遍历时，$n$ 在 $m$ 前的充分条件是（\quad）。}
+\bookchoices[mode=four]{\bookkai{$n$ 在 $m$ 右方}}{\bookkai{$n$ 是 $m$ 祖先}}{\bookkai{$n$ 在 $m$ 左方}}{\bookkai{$n$ 是 $m$ 子孙}}
+\Needspace{81bp}
+\DSLongQuestion{某非空二叉树采用顺序存储结构，树中的结点信息按完全二叉树的层次序列依次存放在\bookxref{tab:binary-traversal-array-question}{如下所示}的一维数组中，则该二叉树的后序遍历序列为（\quad）。}
+\bookgrid{\booktargettop{tab:binary-traversal-array-question}{\begin{tabular}{|*{13}{>{\centering\arraybackslash}p{12.9bp}|}}
+\hline 0&1&2&3&4&5&6&7&8&9&10&11&12\\\hline
+$a$&$b$&$c$&&$d$&$e$&$f$&&&$g$&&&$h$\\\hline
+\end{tabular}}}
+\bookchoices[mode=four]{\textit{ghbefhca}}{\textit{gbdehcfa}}{\textit{gdbhefca}}{\textit{bgdehcfa}}
+\DSLongQuestion{在二叉树的先序序列、中序序列和后序序列中，所有叶结点的先后顺序（\quad）。}
+\bookchoices[mode=two]{\bookkai{都不相同}}{\bookkai{完全相同}}{\bookkai{先序和中序相同，而与后序不同}}{\bookkai{中序和后序相同，而与先序不同}}
+\DSLongQuestion{对二叉树的结点从 1 开始进行连续编号，要求每个结点的编号大于其左右孩子的编号，同一结点的左右孩子中，其左孩子的编号小于其右孩子的编号，可采用（\quad）次序的遍历实现编号。}
+\bookchoices[mode=four]{\bookkai{先序遍历}}{\bookkai{中序遍历}}{\bookkai{后序遍历}}{\bookkai{层次遍历}}
+\DSLongQuestion{按某种顺序对二叉树的结点进行编号，编号为 $1,2,\cdots,n$，规定：树中任一结点 $v$，其编号等于 $v$ 的左子树上的最小编号减 1，而 $v$ 的右子树中的最小编号等于 $v$ 的左子树上的最大编号加 1，则说明该二叉树是按（\quad）次序编号的。}
+\bookchoices[mode=four]{\bookkai{中序遍历}}{\bookkai{先序遍历}}{\bookkai{后序遍历}}{\bookkai{层次遍历}}
+\DSLongQuestion{先序序列为 $A,B,C$，后序序列为 $C,B,A$ 的二叉树共有（\quad）。}
+\bookchoices[mode=four]{\bookkai{1 棵}}{\bookkai{2 棵}}{\bookkai{3 棵}}{\bookkai{4 棵}}
+\DSLongQuestion{一棵完全二叉树的后序遍历序列为 \textit{CDBFGEA}，则其先序遍历序列是（\quad）。}
+\bookchoices[mode=four]{\textit{CBDAFEG}}{\textit{ABECDFG}}{\textit{ABCDEFG}}{\bookkai{无法确定}}
+\DSLongQuestion{设结点 $X$ 和 $Y$ 是二叉树中任意的两个结点。在该二叉树的先序遍历序列中 $X$ 在 $Y$ 之前，而在其后序遍历序列中 $X$ 在 $Y$ 之后，则 $X$ 和 $Y$ 的关系是（\quad）。}
+\bookchoices[mode=two]{\bookkai{$X$ 是 $Y$ 的左兄弟}}{\bookkai{$X$ 是 $Y$ 的右兄弟}}{\bookkai{$X$ 是 $Y$ 的祖先}}{\bookkai{$X$ 是 $Y$ 的后裔}}

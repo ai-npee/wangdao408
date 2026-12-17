@@ -1,0 +1,40 @@
+% Source printed p319.
+\oskeepanswer{A}
+\begin{booktext}
+这台打印机每分钟打印 \(50\times80\times6=24000\) 个字符，即每秒打印 400 个字符。每个字符打印中断需要占用 CPU 时间 \(50\,\mu\mathrm{s}\)，所以每秒用于中断的系统开销为 \(400\times50\,\mu\mathrm{s}=\mathrm{20ms}\)。若使用中断驱动 I/O，则 CPU 剩余的 980ms 可用于其他处理，中断的开销占 CPU 的 2\%。因此，使用中断驱动 I/O 方式运行这台打印机是有意义的。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+在中断 I/O 方式下，由中断服务程序来完成数据的输入和输出，C 错误。在中断响应阶段，由硬件完成 CPU 模式的转换，并保存用户程序的断点，中断源的识别可以采用硬件识别法。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+在程序直接控制方式下，用户进程在 I/O 过程中不会被阻塞，驱动程序完成用户进程的 I/O 请求后才结束，CPU 和 I/O 操作串行。在中断控制方式下，驱动程序启动第一次 I/O 操作后，将调出其他进程执行，而当前用户进程被阻塞，CPU 和设备准备并行。在 DMA 方式下，驱动程序对 DMA 控制器初始化后，便发送“启动 DMA”命令，在外设和主存之间传送数据，同时 CPU 执行调度程序，转向其他进程执行，当前用户进程被阻塞时，CPU 和数据传送并行。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+中断处理结束后，是否返回到被中断的进程，有两种情况：\bookcircled{1} 采用的是屏蔽中断方式（单重中断），此时会返回被中断的进程。\bookcircled{2} 采用的是中断嵌套方式（多重中断），若没有更高优先级的中断请求，则会返回被中断的进程；否则，系统将处理更高优先级的中断请求。
+\end{booktext}
+\oskeepanswer{A}
+\begin{booktext}
+块设备是指数据的存取和传输都是以数据块为单位的设备，其特征是传输速率较高且可寻址，典型的块设备（如磁盘）通常采用 DMA 方式。字符设备（也称流设备）是指数据的存取和传输是以字符为单位的设备，如键盘、打印机等，字符设备的传输速率较低且不可寻址。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+键盘是典型的通过中断 I/O 方式工作的外设，当用户输入信息时，计算机响应中断并通过中断处理程序获得输入信息。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+输入/输出软件一般从上到下分为 4 个层次：用户层、与设备无关的软件层、设备驱动程序及中断处理程序。与设备无关的软件层也就是系统调用的处理程序。
+
+当用户使用设备时，首先在用户程序中发起一次系统调用，操作系统的内核接到该调用请求后，请求调用处理程序进行处理，再转到相应的设备驱动程序，当设备准备好或者所需数据到达后，设备硬件发出中断，将数据按上述调用顺序逆向回传到用户程序中。
+\end{booktext}
+\oskeepanswer{A}
+\begin{booktext}
+考查内容同\bookxref{ex:os-io-overview-mcq-24}{上题}。设备管理软件一般分为 4 个层次：用户层、与设备无关的系统调用处理层、设备驱动程序及中断处理程序。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+DMA 的传送过程分为预处理、数据传送和后处理三个阶段。在预处理阶段，由 CPU 初始化 DMA 控制器中的有关寄存器、设置传送方向、测试并启动设备等。在数据传送阶段，完全由 DMA 控制，DMA 控制器接管系统总线。在后处理阶段，DMA 控制器向 CPU 发送中断请求，CPU 执行中断服务程序做 DMA 结束处理。因此，正确的执行顺序是\bookcircled{2}\bookcircled{3}\bookcircled{1}\bookcircled{4}。
+\end{booktext}
+\bookgroup{综合应用题}

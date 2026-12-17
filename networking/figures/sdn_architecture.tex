@@ -1,0 +1,73 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.65bp,font=\wdsize{7.35}{8.7},>=stealth]
+\input{figures/question_devices}
+\newcommand\sdntable[2]{
+\begin{scope}[shift={(#1,#2)}]
+\draw[fill=white,line width=.65bp](-8.4,-7)rectangle(8.4,6.5);
+\draw(-8.4,1.5)--(8.4,1.5) (-8.4,-1.7)--(8.4,-1.7) (0,1.5)--(0,-7);
+\end{scope}}
+\newcommand\sdnserver[3]{
+\begin{scope}[shift={(#1,#2)},xscale=#3]
+\filldraw[fill=black!15,line width=.75bp](-8,7)--(2,12)--(9,7)--(0,2)--cycle;
+\shade[shading=axis,left color=black!44,right color=black!10](-8,7)--(0,2)--(0,-19)--(-8,-14)--cycle;
+\draw[line width=.75bp](-8,7)--(0,2)--(0,-19)--(-8,-14)--cycle;
+\filldraw[fill=black!22,line width=.75bp](0,2)--(9,7)--(9,-14)--(0,-19)--cycle;
+\draw[line width=.60bp](2,-.5)--(6.2,1.7) (2,-2.7)--(6.2,-.5) (2,-10.1)--(6.2,-7.9) (2,-12.2)--(6.2,-10);
+\draw[fill=black!15](4.2,-5.4)circle(.65bp);
+\end{scope}}
+\draw[fill=black!12,line width=.9bp](-100,147)rectangle(125,189);
+\fill[black!12](-100,173)--(-100,147)--(-109,134)--(-120,135)--cycle;
+\fill[black!12](125,173)--(125,147)--(134,134)--(145,135)--cycle;
+\sdnserver{-116}{147}{1}\sdnserver{137}{147}{-1}
+\draw[densely dashed,black!67](-139,126)--(136,126);
+\node[anchor=east,inner sep=0bp]at(-139,132){控制平面};
+\node[anchor=east,inner sep=0bp]at(-139,119){数据平面};
+\draw[fill=white,line width=.9bp](13,176.5)ellipse(78 and 8.4);
+\node[inner sep=0bp]at(9,176.5){远程控制器};
+\draw[stealth-stealth](-65,176.5)--(-75.5,176.5)--(-75.5,99);
+\draw[stealth-stealth](92,176.5)--(114,176.5)--(114,82);
+\foreach \xx in {-65,-21,20.5,62.5,103.5}{\sdntable{\xx}{156}}
+\fill[black!16,rounded corners=14bp](-64,30)--(-44,42)--(46,43)--(101,40)--(131,29)--(92,-2)--(55,-3)--(-6,-1)--(-55,14)--cycle;
+\foreach \a/\b/\c/\d in {-87/65/-44/29,-18/65/9/23,21/65/37/32,62/65/72/29,103/65/101/35}{
+\shade[shading=axis,left color=black!13,right color=black!44] (\a,\b)--(\a+26,\b+1)--(\c+2,\d)--(\c-5,\d-2)--cycle;
+}
+\draw[line width=.72bp](-41,28)--(30,36)--(101,29)--(-41,28)--(8,9)--(69,12)--(-41,28)
+ (69,12)--(30,36) (101,29)--(69,12);
+\foreach \xx/\yy in {-41/28,30/36,101/29,8/9,69/12}{\pic[scale=.95]at(\xx,\yy){router};}
+\draw[white, line width=.45bp](-49,28)--(-33,28);
+\node[inner sep=.4bp]at(-29,34){1};
+\node[inner sep=.4bp]at(-24,21){2};
+\node[inner sep=.4bp]at(-39,16.1){3};
+\node[anchor=west,inner sep=0bp]at(-154,49){到达分组首部中的值};
+\fill[black!27](-124,27)rectangle(-92,37.5);
+\draw[fill=white](-110,28.7)rectangle(-92.6,36);
+\node[inner sep=0bp,font=\wdsize{6.1}{7}]at(-101.3,32.2){0110};
+\draw[-stealth](-88,32)--(-75,32);
+\draw(-118,43)--(-111,37.5) (-127,25)--(-51,25);
+\begin{scope}
+\draw[dotted,black!74,line width=.63bp,fill=white](-100,116)--(-52,116)--(-52,68)arc(0:-180:24 and 8.8)--cycle;
+\shade[shading=axis,top color=black!20,bottom color=black!67](-100,68)arc(180:360:24 and 8.8)--(-52,74)arc(0:-180:24 and 8.8)--cycle;
+\pic[scale=2.18]at(-76,116){router};
+\draw[-stealth](-75.5,111)--(-75.5,100);
+\draw[fill=white](-94.5,69.2)rectangle(-57,99);
+\draw(-94.5,87.2)--(-57,87.2) (-94.5,79.5)--(-57,79.5) (-76,69.2)--(-76,87.2);
+\node[inner sep=0bp]at(-75.5,93.6){本地转发表};
+\node[inner sep=0bp,font=\wdsize{6.8}{7.1}]at(-85.2,83.2){首部};
+\node[inner sep=0bp,font=\wdsize{6.8}{7.1}]at(-67,83.2){输出};
+\foreach \y/\v/\n in {75.9/0100/3,71.1/0110/2}{
+ \node[inner sep=0bp,font=\wdsize{5.9}{6}]at(-85.2,\y){\v};
+ \node[inner sep=0bp,font=\wdsize{5.9}{6}]at(-67,\y){\n};}
+\end{scope}
+\foreach \xx/\yy in {-9.5/168,31.5/168,72.5/170,114/176.5}{
+ \begin{scope}[shift={(\xx,0)}]
+ \draw[dotted,black!77,fill=white](0,115)++(-11.6,0)--++(23.2,0)--(11.6,67)arc(0:-180:11.6 and 5.7)--cycle;
+ \shade[shading=axis,top color=black!13,bottom color=black!62](-11.6,67)arc(180:360:11.6 and 5.7)--(11.6,71)arc(0:-180:11.6 and 5.7)--cycle;
+ \pic[scale=.99]at(0,119.5){router};
+ \sdntable{0}{74.5}
+ \ifdim\xx bp=114bp
+  \draw[-stealth](0,112.5)--(0,82);
+ \else
+  \draw[stealth-stealth](0,\yy)--(0,82);
+ \fi
+ \end{scope}
+}
+\end{tikzpicture}

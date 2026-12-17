@@ -1,0 +1,33 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.49bp,
+ every node/.style={inner sep=.5bp,outer sep=0pt,font=\wdsize{7.35}{8},align=center},
+ wire/.style={-{Stealth[length=4.2bp,width=2.15bp]}}]
+ \node[above]at(46.2,0){主存地址空间\\（实地址空间）};
+ \node[above]at(125,0){程序空间\\（虚拟空间）};
+ \node[above]at(197.5,0){辅存空间};
+ \node[above]at(12,8){主存页号}; \node[above]at(93,8){虚存页号};
+ \fill[black!14](26,11)rectangle(63.8,28.2);
+ \fill[black!14](26,36.8)rectangle(63.8,45.4);
+ \fill[black!14](26,54)rectangle(63.8,62.6);
+ \draw(26,11)rectangle(63.8,80);
+ \foreach \y in {28.2,36.8,45.4,54,62.6}{\draw(26,\y)--(63.8,\y);}
+ \draw(26,20)--++(4.5,0) (63.8,20)--++(-4.5,0) (26,71.5)--++(4.5,0) (63.8,71.5)--++(-4.5,0);
+ \foreach \i in {0,...,7} {\node[anchor=east]at(25,{15.3+8.6*\i}){\i};}
+ \node[anchor=west]at(65.6,15.3){0}; \node[anchor=west]at(65.6,22.8){4K$-$1}; \node[anchor=west]at(65.6,79.8){32K$-$1};
+ \node[below]at(45,80){主存};
+ \fill[black!14](106.6,10.5)rectangle(145,36.3);
+ \draw(106.6,10.5)rectangle(145,36.3);
+ \draw[dashed](106.6,19.1)--(145,19.1) (106.6,27.7)--(145,27.7);
+ \foreach\i in {0,1,2}{
+   \node[anchor=east]at(105.1,{14.8+8.6*\i}){\i};
+   \node[anchor=west]at(146,{14.8+8.6*\i}){4K};
+ }
+ \draw[wire](106.6,14.8)--(63.8,31.8) (106.6,23.4)--(63.8,65.6) (106.6,32)--(63.8,75.7);
+ \node[below]at(125.8,36.3){程序};
+ \node[below]at(109,47.5){主存页号};
+ \foreach\y in {14.6,19,23.4,27.8,32.2} {\draw(175.3,\y)ellipse(24.3 and 3.2);}
+ \draw(151,14.6)--(151,32.2) (199.6,14.6)--(199.6,32.2);
+ \node[below]at(175.3,36.3){辅存地址};
+ \node[anchor=north west]at(197.8,45.9){硬磁盘};
+ \node[anchor=north west,align=left]at(101.8,58.5){实地址=主存页号+页内字地址\\虚地址=虚存页号+页内字地址\\辅存地址=磁盘号+盘面号+磁道号+扇区号};
+\end{tikzpicture}%
+

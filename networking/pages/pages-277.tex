@@ -1,0 +1,49 @@
+% Source page: pages-277
+\NetProofPage
+\begin{booktext}
+\noindent 服务器（abc.com），共 3RTT；随后 H 建立 TCP 连接并获取页面，需 2RTT；总计 5RTT\(=50\)ms。
+\end{booktext}
+\bookgroup{综合应用题}
+\bookquestion{【解答】}
+\begin{booktext}
+DNS 使用传输层的 UDP 而非 TCP，因为它不需要使用 TCP 在发生传输错误时执行的自动重传功能。实际上，对于 DNS 服务器的访问，多次 DNS 请求都返回相同的结果，即做多次和做一次的效果一样。因此 DNS 操作可以重复执行。当一个进程做一次 DNS 请求时，它启动一个定时器。若定时器计满而未收到回复，则它就再请求一次，这样做不会有害处。
+\end{booktext}
+\bookquestion{【解答】}
+\begin{booktext}
+IP 地址很难记忆，引入域名是为了便于人们记忆和识别。
+
+域名解析可以把域名转换成 IP 地址。域名转换过程是向本地域名服务器申请解析，若本地域名服务器查不到，则向根域名服务器进行查询。若根域名服务器中也查不到，则向根域名服务器中保存的顶级域名服务器和相应权限域名服务器进行查询，一定可以查找到。
+
+域名服务器中高速缓存的作用：将近期访问过的域名信息保存在高速缓存，再次访问时会从缓存中读取，不需要重新解析，这样就可以加快域名解析的响应速度。
+\end{booktext}
+\booksection{文件传输协议}\label{sec:ftp}
+\booksubsection{FTP 的工作原理}\label{subsec:ftp-operation}
+\begin{booktext}
+文件传输协议（File Transfer Protocol，FTP）是互联网上使用最广泛的文件传输协议。FTP 提供交互式访问，允许用户指定文件的类型与格式，并支持对文件设置存取权限。它屏蔽了不同计算机系统的底层细节，因此适用于在异构网络中的任意两台计算机之间可靠地传送文件。
+
+FTP 主要提供以下功能：
+\end{booktext}
+\begin{NetCircledSteps}
+\item 支持不同类型主机系统（硬件、操作系统等均可不同）之间的文件传输。
+\item 通过用户权限管理，提供对远程 FTP 服务器上文件的管理能力。
+\item 通过匿名（anonymous）FTP 方式，实现公用文件的共享。
+\end{NetCircledSteps}
+\booktrack{FTP 在传输层使用的协议（2009、2018）}
+\begin{booktext}
+FTP 采用客户/服务器工作模式，\bookbold{基于 TCP 提供可靠的传输服务}。一个 FTP 服务器进程可同时为多个客户进程提供服务。服务器进程由两部分组成：一个主进程，负责接收新请求；另外有若干从属进程，分别处理单个客户的请求。其工作步骤如下：
+\end{booktext}
+\begin{NetCircledSteps}
+\item 打开熟知端口 21（控制端口），供客户进程连接。
+\item 等待客户进程发起连接请求。
+\item 启动从属进程处理该请求，处理完毕后从属进程终止。
+\item 主进程返回等待状态，继续接收其他客户请求。主进程与从属进程并发执行。
+\end{NetCircledSteps}
+\begin{booktext}
+FTP 是有状态协议，\bookbold{服务器需在整个会话期间维护用户的状态信息}。例如，必须将用户账户与控制连接相关联，并跟踪用户在远程目录树中的当前位置。
+\end{booktext}
+\booksubsection{控制连接与数据连接}\label{subsec:ftp-connections}
+\booktrack{FTP 控制连接和数据连接的特点（2017、2023）}
+\begin{booktext}
+FTP 在工作时使用\bookbold{两个并行的 TCP 连接}（见\bookfigref{fig:ftp-control-data}）：\bookbold{控制连接}（服务器端口 21）和\bookbold{数据连}
+\end{booktext}
+

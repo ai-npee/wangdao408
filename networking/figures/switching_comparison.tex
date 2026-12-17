@@ -1,0 +1,44 @@
+% Source page: pages-005
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.43bp,>=Stealth,
+ every node/.style={inner sep=1.1bp,font=\fontsize{7.5bp}{8.5bp}\selectfont},
+ flow/.style={-{Stealth[length=4bp,width=2.5bp]}}]
+\path[use as bounding box](0,0)rectangle(277,198);
+\node at (69,6){电路交换};\node at (153,6){报文交换};\node at (239,6){分组交换};
+\foreach \base in {40,125,213}{
+ \foreach \i/\lab in {0/A,1/B,2/C,3/D}{
+ \pgfmathsetmacro\x{\base+18*\i}\draw(\x,12)--(\x,130);\node at(\x,136){\lab};}}
+\draw[flow](40,16)--(58,19);\draw[flow](58,24)--(76,27);\draw[flow](76,33)--(94,36);\draw[flow](94,46)--(40,54);
+\filldraw[fill=black!12](40,54)--(94,63)--(94,94)--(40,85)--cycle;
+\node at(67,70){报文};\draw[-{Stealth[length=7bp,width=5bp]},line width=.65bp](58,80)--(79,85);
+\draw[flow](40,89)--(58,92);\draw[flow](58,95)--(76,98);\draw[flow](76,101)--(94,104);
+\foreach \a/\b/\d/\s in {16/54/35/建立连接,54/85/69/数据传送,85/103/95/连接释放}{
+ \draw(30,\a)--(40,\a) (30,\b)--(40,\b);
+ \draw[<->](35,\a)--(35,\b);\node[anchor=east]at(32,\d){\s};}
+\draw[flow,line width=.75bp](109,27)--(109,111);
+\foreach \x/\ya in {125/12,143/51,161/92}{
+ \filldraw[fill=black!12](\x,\ya)--({\x+18},{\ya+3})--({\x+18},{\ya+33})--(\x,{\ya+30})--cycle;
+ \node[align=center]at({\x+8},{\ya+12}){报\\文};
+ \draw[-{Stealth[length=4bp,width=5bp]}]({\x+3},{\ya+24})--({\x+14},{\ya+26});}
+\foreach \i/\xa in {0/213,1/231,2/249}{
+ \pgfmathsetmacro\start{12+10*\i}
+ \foreach \j in {0,1,2,3}{
+ \pgfmathsetmacro\y{\start+8*\j}
+ \filldraw[fill=black!12](\xa,\y)--({\xa+18},{\y+3})--({\xa+18},{\y+10})--(\xa,{\y+7})--cycle;
+ \node[font=\fontsize{6.4bp}{7bp}\selectfont] at({\xa+5},{\y+4.5}){P};
+ \draw[flow]({\xa+8},{\y+5})--({\xa+15},{\y+6.5});}}
+\draw[rounded corners=8bp,line width=.85bp](3,144)rectangle(278,193);
+\node[align=center]at(21,164){数据传送\\的特点};
+\node at(68,151){比特流直达终点};\draw[-{Stealth[length=10bp,width=8bp]},line width=2bp,black!45](40,161)--(99,161);
+\foreach \base in {41,125,212}{
+ \foreach \i in {0,1,2,3}{
+ \pgfmathsetmacro\x{\base+17.5*\i}
+ \filldraw[fill=black!12](\x,169)rectangle+ (5,4);
+ \filldraw[fill=black!24](\x,169)--({\x+2},167)--({\x+7},167)--({\x+5},169)--cycle;
+ \filldraw[fill=black!32]({\x+5},169)--({\x+7},167)--({\x+7},171)--({\x+5},173)--cycle;}}
+\foreach \base/\word in {125/报文,212/分组}{
+ \foreach \i in {0,1,2}{
+ \pgfmathsetmacro\x{\base+17.5*\i}
+ \draw[-{Stealth[length=5bp,width=4bp]}] (\x,164)..controls({\x+2},151)and({\x+12},151)..({\x+18},163);
+ \node at({\x+8},149){\word};}
+ \foreach \i in {1,2}{\node[align=center]at({\base+1+17.5*\i},184){存储\\转发};}}
+\end{tikzpicture}

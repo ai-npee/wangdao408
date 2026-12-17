@@ -1,0 +1,42 @@
+% Source page: pages-240; completes choice 25 and transcribes 26–32.
+\item 缩短多条关键路径上共有的任意一个关键活动的持续时间可缩短关键路径长度
+\end{dsromansteps}
+\DSGraphChoices[four]{II 和 V}{I、II 和 IV}{II 和 IV}{I 和 IV}
+\DSLongQuestion{在求 AOE 网的关键路径时，若该有向图用邻接矩阵表示且第 $i$ 列值全为 $\infty$，则（\quad）。}
+\begingroup\kaishu
+\DSWrapChoices{若关键路径存在，第 $i$ 个顶点一定是起点}{若关键路径存在，第 $i$ 个顶点一定是终点}{关键路径不存在}{该有向图对应的无向图存在多个连通分量}
+\endgroup{}
+\begin{dssidetext}[300bp]
+\DSLongQuestion{\bookhei{【2010 统考真题】}对\bookxref{fig:topological-order-count-2010-question}{右图}进行拓扑排序，可得不同拓扑序列的个数是（\quad）。}
+\setcounter{wdoption}{0}
+\wdrow{\wdoptionbox{163bp}{4}\wdoptionbox{79bp}{3}}
+\wdrow{\wdoptionbox{163bp}{2}\wdoptionbox{79bp}{1}}
+\end{dssidetext}%
+\DSSideUnnumbered{117bp}{fig:topological-order-count-2010-question}{\input{figures/topological-order-count-2010-question}}
+\DSLongQuestion{\bookhei{【2012 统考真题】}下列关于最小生成树的叙述中，正确的是（\quad）。}
+\begin{dsromansteps}
+\item 最小生成树的代价唯一
+\item 所有权值最小的边一定会出现在所有的最小生成树中
+\item 使用 Prim 算法从不同顶点开始得到的最小生成树一定相同
+\item 使用 Prim 算法和 Kruskal 算法得到的最小生成树总不相同
+\end{dsromansteps}
+\DSGraphChoices[four]{仅 I}{仅 II}{仅 I、III}{仅 II、IV}
+\begin{dssidetext}[260bp]
+\DSLongQuestion{\bookhei{【2012 统考真题】}对\bookxref{fig:dijkstra-2012-question}{右图}所示的有向带权图，若采用 Dijkstra 算法求从源点 $a$ 到其他各顶点的最短路径，则得到的第一条最短路径的目标顶点是 $b$，第二条最短路径的目标顶点是 $c$，后续得到的其余各最短路径的目标顶点依次是（\quad）。}
+\end{dssidetext}%
+\DSSideUnnumbered{153bp}{fig:dijkstra-2012-question}{\input{figures/dijkstra-2012-question}}
+\DSGraphChoices[four]{$d,e,f$}{$e,d,f$}{$f,d,e$}{$f,e,d$}
+\DSLongQuestion{\bookhei{【2012 统考真题】}若用邻接矩阵存储有向图，矩阵中主对角线以下的元素均为零，则关于该图拓扑序列的结论是（\quad）。}
+\DSGraphChoices{存在，且唯一}{存在，且不唯一}{存在，可能不唯一}{无法确定是否存在}
+\DSLongQuestion{\bookhei{【2013 统考真题】}\bookxref{fig:critical-shortening-2013-question}{下列} AOE 网表示一项包含 8 个活动的工程。通过同时加快若干活动的进度，可缩短整个工程的工期。在下列选项中，加快其进度就可缩短工程工期的是（\quad）。}
+\begin{bookmap}
+\booktargettop{fig:critical-shortening-2013-question}{\input{figures/critical-shortening-2013-question}}
+\end{bookmap}
+\DSGraphChoices{$c$ 和 $e$}{$d$ 和 $c$}{$f$ 和 $d$}{$f$ 和 $h$}
+\begin{dssidetext}[306bp]
+\DSLongQuestion{\bookhei{【2014 统考真题】}对\bookxref{fig:topological-order-2014-question}{右图}所示的有向图进行拓扑排序，得到的拓扑序列可能是（\quad）。}
+\setcounter{wdoption}{0}
+\wdrow{\wdoptionbox{150bp}{$3,1,2,4,5,6$}\wdoptionbox{108bp}{$3,1,2,4,6,5$}}
+\wdrow{\wdoptionbox{150bp}{$3,1,4,2,5,6$}\wdoptionbox{108bp}{$3,1,4,2,6,5$}}
+\end{dssidetext}%
+\DSSideUnnumbered{112bp}{fig:topological-order-2014-question}{\input{figures/topological-order-2014-question}}

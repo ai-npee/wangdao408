@@ -1,0 +1,35 @@
+% Source page: pages-036
+\booknotice{单链表是链式存储结构的基础，建议读者熟练掌握其基本操作。在设计算法时，可先通过画图理清指针变化逻辑，再编写代码，有助于避免常见错误（如指针丢失、内存泄漏等）。}
+\booksubsection{双链表}\label{subsec:doubly-linked-list}
+\begin{booktext}
+单链表的每个结点仅包含一个指向其后继的指针，故只能从前往后依次遍历。若需访问某结点的前驱（插入或删除操作时），则要从头开始遍历，时间复杂度为 $O(n)$。为了克服这一局限，引入了\bookkai{双链表}，双链表中的每个结点包含两个指针\texttt{prior}和\texttt{next}，分别指向直接前驱和直接后继，如\bookfigref{fig:doubly-linked-list}所示。其中，头结点的\texttt{prior}为\texttt{NULL}，尾结点的\texttt{next}也为\texttt{NULL}。
+\end{booktext}
+\bookfigure{figures/doubly-linked-list}{双链表示意图}{fig:doubly-linked-list}
+\begin{booktext}
+双链表结点类型的定义如下：
+\end{booktext}
+\begin{bookcode}
+typedef struct DNode{                //定义双链表结点类型
+        ElemType data;               //数据域
+        struct DNode *prior,*next;   //前驱和后继指针
+}DNode, *DLinklist;
+\end{bookcode}
+\begin{booktext}
+双链表的按值查找操作和按位查找操作与单链表的相同，通常也需要从头结点开始顺序查找。由于增加了指向前驱的指针，双链表在插入操作和删除操作中要同时维护前驱与后继两个方向的链接，因此其实现方式与单链表的有较大差异。关键在于：\textbf{修改指针时不能造成断链}。得益于对前驱结点的直接访问，在已知目标结点的前提下，双链表的\textbf{插入和删除操作的时间复杂度可降至 $\boldsymbol{O(1)}$}。
+\end{booktext}
+\bookpoint{双链表的插入操作}
+\booktrack{双链表中插入操作的实现（2023）}
+\begin{booktext}
+在双链表的结点\texttt{*p} 之后插入新结点\texttt{*s}，其指针变化过程如\bookfigref{fig:doubly-linked-insertion} 所示。代码片段如下：
+\end{booktext}
+\bookfigure{figures/doubly-linked-insertion}{双链表插入结点过程}{fig:doubly-linked-insertion}
+\DSListingAfterFigure
+\begin{bookannotatedcode}
+¤bookcodecase«»s->next=p->next;              //将结点*s 插入到结点*p 之后
+¤bookcodecase«»p->next->prior=s;
+¤bookcodecase«»s->prior=p;
+¤bookcodecase«»p->next=s;
+\end{bookannotatedcode}
+\begin{booktext}
+上述语句的执行顺序\textbf{并不是任意的}：步骤\bookcircled{1}必须在步骤\bookcircled{4}之前，否则 \texttt{p->next} 被覆盖后，无法访问原后继结点，导致指针丢失，插入失败。其余步骤可在保证逻辑正确的前提下适当调整（例如\bookcircled{3}可在\bookcircled{1}前执行）。若问题改成要求在结点\texttt{*p} 之前插入结点\texttt{*s}，则要如何处理？请读者自行推导操作步骤。
+\end{booktext}

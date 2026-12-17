@@ -1,0 +1,38 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,line join=round,every node/.style={font=\fontsize{7.4bp}{8.6bp}\selectfont,inner sep=.8bp}]
+\fill[black!22](15,104)--(47,104)--(306,80)--(4,80)--cycle;
+\fill[black!18](15,104)rectangle(47,119);
+\draw[line width=.64bp](15,104)rectangle(335,119);
+\foreach \a/\b/\n/\l in {15/47/2/帧控制,47/80/2/持续期,80/114/6/地址1,114/148/6/地址2,148/182/6/地址3,182/216/2/序号控制,216/250/6/地址4,250/302/{0～2312}/帧主体,302/335/4/FCS}{
+  \ifnum\a>15\draw[line width=.5bp](\a,104)--(\a,119);\fi
+  \node at({(\a+\b)/2},111.5){\l};
+  \node at({(\a+\b)/2},124){\n};
+}
+\node at(11,124){字节};
+\draw[line width=.52bp,decorate,decoration={brace,amplitude=4bp}](15,130)--(250,130);
+\node at(133,145){MAC首部};
+\node[align=center] at(318,139){MAC\\尾部};
+\draw[line width=.64bp](4,58)rectangle(318,80);
+\foreach \a/\b/\n/\l in {4/38/2/{协议\\版本},38/71/2/类型,71/138/4/子类型,138/160/1/{去往\\AP},160/183/1/{来自\\AP},183/205/1/{更多\\分片},205/228/1/重试,228/251/1/{功率\\管理},251/273/1/{更多\\数据},273/296/1/WFP,296/318/1/顺序}{
+  \ifnum\a>4\draw[line width=.49bp](\a,58)--(\a,80);\fi
+  \node[align=center] at({(\a+\b)/2},69){\l};
+  \node at({(\a+\b)/2},86){\n};
+}
+\node at(0,86){位};
+\node at(170,49){(a) 数据帧格式（帧控制字段中的子类型为0000）};
+\draw[line width=.63bp](89,11)rectangle(254,26);
+\foreach \a/\b/\n/\l in {89/122/2/帧控制,122/155/2/持续期,155/188/6/接收地址,188/221/6/发送地址,221/254/4/FCS}{
+  \ifnum\a>89\draw[line width=.5bp](\a,11)--(\a,26);\fi
+  \node at({(\a+\b)/2},18.4){\l};
+  \node at({(\a+\b)/2},31){\n};
+}
+\node at(82,31){字节};
+\node at(170,-.5){(b) RTS帧格式（帧控制字段中的子类型为1011）};
+\draw[line width=.63bp](102,-40)rectangle(234,-25);
+\foreach \a/\b/\n/\l in {102/135/2/帧控制,135/168/2/持续期,168/201/6/接收地址,201/234/4/FCS}{
+  \ifnum\a>102\draw[line width=.5bp](\a,-40)--(\a,-25);\fi
+  \node at({(\a+\b)/2},-32.5){\l};
+  \node at({(\a+\b)/2},-20.8){\n};
+}
+\node at(95,-20.8){字节};
+\node at(170,-51){(c) CTS和ACK帧格式（帧控制字段中的子类型分别为1100和1101）};
+\end{tikzpicture}%

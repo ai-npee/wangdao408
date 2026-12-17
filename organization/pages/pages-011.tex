@@ -1,0 +1,37 @@
+% Source page: pages-011
+\organswer{C}{ex:von-neumann-2019}
+\begin{booktext}
+冯·诺依曼机的功能部件包括输入设备、输出设备、存储器、运算器和控制器，程序的功能都通过中央处理器（运算器和控制器）执行指令，选项 A 正确。指令和数据以同等地位存放于存储器内，形式上无差别，只在程序执行时具有不同的含义，选项 B 正确。指令按地址访问，数据由指令的地址码指出，除立即寻址外，数据均存放在存储器内，选项 C 错误。在程序执行前，指令和数据需预先存放在存储器中，中央处理器可以从存储器存取代码，选项 D 正确。
+\end{booktext}
+\organswer{A}{ex:build-2022}
+\begin{booktext}
+将源程序转换为可执行目标文件的过程分为预处理、编译、汇编、链接四个阶段。
+\end{booktext}
+\booksection{计算机的性能指标}\label{sec:performance}
+\booksubsection{计算机的主要性能指标}
+\bookpoint{运算速度}
+\booktrack{提高系统性能的综合措施（2010）}
+\orgcomponent{吞吐量和响应时间}
+\begin{orgbullets}
+\item \bookkai{吞吐量}。指系统在单位时间内处理请求的数量。它受多个环节影响，包括信息输入内存的速度、CPU 取指令的速度、数据在内存中读写的速率，以及结果输出到外部设备的效率。由于主存储器在这些环节中扮演关键角色，其存取性能对系统吞吐量有显著影响。
+\item \bookkai{响应时间}。指从用户发出请求到系统返回所需结果的总等待时间，通常包括 CPU 时间（程序实际运行时间）和等待时间（如磁盘访问、内存访问、I/O 操作等所花费的时间）。
+\end{orgbullets}
+\orgcomponent{主频和 CPU 时钟周期}
+\booktrack{时钟脉冲信号和时钟周期的相关概念（2019）}
+\begin{orgbullets}
+\item \bookbold{CPU} \bookkai{时钟周期}。机器内部主时钟脉冲的宽度，是 CPU 工作的\bookbold{最小时间单位}。
+
+时钟脉冲由机器脉冲源产生，经整形和分频后形成。
+
+时钟周期通常以相邻状态单元间组合逻辑电路的最大延迟时间为基准确定；在流水线结构中，则以指令流水线的每个流水段的最大延迟时间为准。
+\end{orgbullets}
+\booktrack{主频和时钟周期的转换计算（2013）}
+\begin{orgbullets}
+\item \bookkai{主频}（\bookbold{CPU} 时钟频率）。机器内部主时钟的频率，即\bookbold{时钟周期的倒数}，是衡量处理器速度的重要参数。对于同一个型号的计算机，主频越高，执行指令的每个步骤所需时间越短，运算速度越快。直观理解，主频表示\bookbold{每秒包含的时钟周期数}。
+\end{orgbullets}
+\booknotice[注\quad 意]{CPU 时钟周期 $=1/$主频。主频单位为\bookkai{赫兹}（Hz），如 $10\mathrm{Hz}$ 表示每秒 10 个时钟周期。}
+\orgcomponent{\bookbold{CPI}（Cycles Per Instruction），执行一条指令所需的时钟周期数}
+\booktrack{IPS 的相关计算（2023）}
+\begin{booktext}
+不同指令所需的时钟周期数可能不同，因此对于一个程序或一台机器来说，其 CPI 是指该程序或该机器指令集中的所有指令执行所需的\bookbold{平均时钟周期数}，即\bookbold{平均 CPI}。
+\end{booktext}

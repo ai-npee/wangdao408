@@ -1,0 +1,36 @@
+% Source page: pages-057
+\bookquestion{【2018 统考真题】下列选项中，可能导致当前进程 P 阻塞的事件是（\quad）。}\label{ex:os-process-blocking-2018}
+\begin{osromans}
+\item 进程 P 申请临界资源
+\item 进程 P 从磁盘读数据
+\item 系统将 CPU 分配给高优先权的进程
+\end{osromans}
+\bookchoices[mode=four]{仅 I}{仅 II}{仅 I、II}{I、II、III}
+\bookquestion{【2019 统考真题】下列选项中，可能将进程唤醒的事件是（\quad）。}\label{ex:os-process-wakeup-2019}
+\osromanreset
+\osromanrow{\makebox[94bp][l]{\osromanitem{I/O 结束}}\makebox[108bp][l]{\osromanitem{某进程退出临界区}}\osromanitem{当前进程的时间片用完}}
+\bookchoices[mode=four]{仅 I}{仅 III}{仅 I、II}{I、II、III}
+\bookquestion{【2019 统考真题】下列关于线程的描述中，错误的是（\quad）。}\label{ex:os-thread-claim-2019}
+\bookchoices[mode=vertical]{内核级线程的调度由操作系统完成}{操作系统为每个用户级线程建立一个线程控制块}{用户级线程间的切换比内核级线程间的切换效率高}{用户级线程可以在不支持内核级线程的操作系统上实现}
+\bookquestion{【2020 统考真题】下列关于父进程与子进程的叙述中，错误的是（\quad）。}\label{ex:os-parent-child-2020}
+\bookchoices[mode=vertical]{父进程与子进程可以并发执行}{父进程与子进程共享虚拟地址空间}{父进程与子进程有不同的进程控制块}{父进程与子进程不能同时使用同一临界资源}
+\bookquestion{【2021 统考真题】下列操作中，操作系统在创建新进程时，必须完成的是（\quad）。}\label{ex:os-process-creation-2021}
+\osromanreset
+\osromanrow{\makebox[129bp][l]{\osromanitem{申请空白的进程控制块}}\makebox[110bp][l]{\osromanitem{初始化进程控制块}}\osromanitem{设置进程状态为运行态}}
+\bookchoices[mode=four]{仅 I}{仅 I、II}{仅 I、III}{仅 II、III}
+\bookquestion{【2022 统考真题】下列事件或操作中，可能导致进程 P 由运行态变为阻塞态的是（\quad）。}\label{ex:os-blocked-event-2022}
+\osromangridtwo{进程 P 读文件}{进程 P 的时间片用完}{进程 P 申请外设}{进程 P 执行信号量的 wait()操作}
+\bookchoices[mode=four]{仅 I、IV}{仅 II、III}{仅 III、IV}{仅 I、III、IV}
+\bookquestion{【2023 统考真题】下列操作完成时，导致 CPU 从内核态转换为用户态的是（\quad）。}\label{ex:os-cpu-user-mode-transition-2023}
+\bookchoices[mode=four]{阻塞进程}{执行 CPU 调度}{唤醒进程}{执行系统调用}
+\bookquestion{【2023 统考真题】下列由当前线程引起的事件或执行的操作中，可能导致该线程由运行态变为就绪态的是（\quad）。}\label{ex:os-thread-ready-event-2023}
+\bookchoices[mode=two]{键盘输入}{缺页异常}{主动出让 CPU}{执行信号量的 wait()操作}
+\bookquestion{【2024 统考真题】下列选项中，操作系统在终止进程时不一定执行的是（\quad）。}\label{ex:os-process-termination-2024}
+\bookchoices[mode=two]{终止子进程}{回收进程占用的设备}{释放进程控制块}{回收为进程分配的内存}
+\bookquestion{【2024 统考真题】若进程 P 中的线程 T 先打开文件，得到文件描述符 fd，再创建两个线程 Ta 和 Tb，则在下列资源中，Ta 与 Tb 可共享的是（\quad）。}\label{ex:os-thread-file-descriptor-2024}
+\osromanreset
+\osromanrow{\makebox[125bp][l]{\osromanitem{进程 P 的地址空间}}\makebox[103bp][l]{\osromanitem{线程 T 的栈}}\osromanitem{文件描述符 fd}}
+\bookchoices[mode=four]{仅 I}{仅 I、III}{仅 II、III}{I、II、III}
+\end{osquestions}
+\bookgroup{综合应用题}
+\begin{osquestions}

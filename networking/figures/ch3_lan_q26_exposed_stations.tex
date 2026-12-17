@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,line join=round,every node/.style={font=\fontsize{7.5bp}{8.5bp}\selectfont,inner sep=1.05bp}]
+\input{figures/wifi_icons.tex}
+\draw[dashed,line width=.57bp](35,0)circle[radius=40];
+\draw[dashed,line width=.57bp](68,0)circle[radius=40];
+\foreach \x/\s in {0/A,35/B,68/C,102/D}{
+ \begin{scope}[shift={(\x,1)}]\NetWiLaptop\NetWiRadio\end{scope}
+ \node at(\x+4,-13){\s 站};
+}
+\draw[dashed,->,line width=.59bp](78,-.5)--(98,-.5);
+\node[font=\fontsize{19bp}{20bp}\selectfont] at(83,9){?};
+\node at(8,51){B站的作用范围};
+\node at(94,51){C站的作用范围};
+\draw[->,line width=.57bp](3,46)--(16,33) (92,46)--(87,36);
+\end{tikzpicture}%

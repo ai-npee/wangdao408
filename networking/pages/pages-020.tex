@@ -1,0 +1,46 @@
+% Source page: pages-020
+\NetProofPage
+\NetTable{OSI 参考模型各层的任务和功能对比}{tab:osi-functions}{%
+\begin{tabular}{@{}>{\centering\arraybackslash}p{60bp}|>{\raggedright\arraybackslash}p{321bp}@{}}
+\toprule
+层&\multicolumn{1}{c}{功\quad 能}\\\hline
+应用层&提供应用与网络的接口\\\hline
+表示层&数据格式转换\\\hline
+会话层&会话管理\\\hline
+传输层&复用和分用、差错控制、流量控制、连接管理、可靠传输管理\\\hline
+网络层&路由选择、拥塞控制、网际互联、差错控制、流量控制、连接管理、可靠传输管理\\\hline
+数据链路层&差错控制、流量控制\\\hline
+物理层&定义电路接口参数、信号的含义/电气特性等\\\bottomrule
+\end{tabular}}
+\bookpoint{TCP/IP 模型}
+\booktrack{TCP/IP 模型的层次结构（2021）}
+\begin{booktext}
+TCP/IP 模型从低到高依次为：网络接口层（对应 OSI 参考模型的物理层和数据链路层）、
+\end{booktext}
+\noindent
+\begin{minipage}[t]{224bp}
+\vspace{0pt}\bookfigure{figures/tcp_ip_stack}{TCP/IP 模型的层次结构及各层的主要协议}{fig:tcp-ip-stack}
+\end{minipage}\hfill
+\begin{minipage}[t]{187bp}
+\vspace{0pt}\wdnormal
+\begin{booktext}
+\noindent 网际层、传输层和应用层（对应 OSI 参考模型的会话层、表示层和应用层）。因其广泛应用，TCP/IP 模型已成为事实上的\bookbold{国际标准}。其层次结构及各层的主要协议如\bookfigref{fig:tcp-ip-stack} 所示。
+
+\bookkai{网络接口层}的功能类似于 OSI 参考模型的物理层和数据链路层，其作用是从主机或节点接收 IP 分组，并将其发送到指定的物理网络上。\bookbold{TCP/IP 模型并未规定该层的具体功能或协议细节}，仅要求主机能通过某种底层协议接入网络以传送 IP 分组。实际使用的物理网络可以是各类局域网（如以太
+\end{booktext}
+\end{minipage}\par\noindent 网、无线局域网等），也可以是电话网、广域网等。\par
+\booktrack{TCP/IP 模型中网际层的功能（2011、2021）}
+\begin{booktext}
+\bookkai{网际层}是 TCP/IP 体系结构的核心部分，功能上与 OSI 参考模型的网络层非常相似。它负责将分组发往任意网络，并\bookbold{为每个分组独立选择路由}，但不保证分组有序到达，\bookbold{分组的有序性和可靠性由高层}（如传输层）负责。网际层的核心协议是\bookkai{网际协议}（IP），提供无连接、不可靠的服务，其传输单位为 IP 数据报。当前广泛使用的版本是 IPv4，其下一个版本是 IPv6。网际层还包括地址解析协议（ARP）、网际控制报文协议（ICMP）和网际组管理协议（IGMP）等辅助协议。
+
+\bookkai{传输层}的功能同样与 OSI 参考模型的传输层类似，旨在实现\bookbold{发送端与接收端主机上对等进程之间的逻辑通信}。传输层主要采用两种协议：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{传输控制协议}（Transmission Control Protocol，TCP）。它是面向连接的，传输之前需先建立连接，提供可靠交付，数据传输的单位为\bookkai{报文段}。
+\item \bookkai{用户数据报协议}（User Datagram Protocol，UDP）。它是无连接的，不保证可靠性，仅提供“尽最大努力交付”，数据传输的单位为\bookkai{用户数据报}。
+\end{booksteps}
+\begin{booktext}
+应用层（用户-用户）集成了 OSI 参考模型中会话层、表示层和应用层的功能，包含所有高层协议，例如，文件传输协议（FTP）、域名解析服务（DNS）和超文本传输协议（HTTP）等。
+
+由\bookfigref{fig:tcp-ip-stack} 可见，\bookbold{IP 是互联网的核心协议}。TCP/IP 体系体现了两大设计哲学：Everything over\NetBatchContinue%
+\NetBatchEndText

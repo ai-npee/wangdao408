@@ -1,0 +1,42 @@
+% Source pages: pages-209 tail and pages-210.
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item 页面的大小为\((64/16)\mathrm{KB}=4\mathrm{KB}\)，该进程共有 4 页，所以该进程的总长度为 \(4\times4\mathrm{KB}=16\mathrm{KB}\)。
+\item 页面大小为 4KB，因此低 12 位为页内偏移地址；主存分为 16 块，因此内存物理地址高 4 位为主存块号。\par
+\noindent 页号为 0 的页面被装入主存的第 9 块，因此该地址在内存中的始址为 \bookbold{1001} 0000 0000 0000B，即 9000H。\par
+\noindent 页号为 1 的页面被装入主存的第 0 块，因此该地址在内存中的始址为 \bookbold{0000} 0000 0000 0000B，即 0000H。\par
+\noindent 页号为 2 的页面被装入主存的第 1 块，因此该地址在内存中的始址为 \bookbold{0001} 0000 0000 0000，即 1000H。\par
+\noindent 页号为 3 的页面被装入主存的第 14 块，因此该地址在内存中的始址为 \bookbold{1110} 0000 0000 0000，即 E000H。
+\item 逻辑地址为(0, 0)，因此内存地址为(9, 0) \(=\) \bookbold{1001} 0000 0000 0000B，即 9000H。\par
+\noindent 逻辑地址为(1, 72)，因此内存地址为(0, 72) \(=\) \bookbold{0000} 0000 0100 1000B，即 0048H。\par
+\noindent 逻辑地址为(2, 1023)，因此内存地址为(1, 1023) \(=\) \bookbold{0001} 0011 1111 1111，即 13FFH。\par
+\noindent 逻辑地址为(3, 99)，因此内存地址为(14, 99) \(=\) \bookbold{1110} 0000 0110 0011，即 E063H。
+\end{booksteps}
+\oskeepanswer{【解答】}
+\begin{booktext}
+要注意题目中的逻辑地址使用哪种进制的数给出，若是十进制，则一般通过整数除法和求余得到页号和页内偏移，若用其他进制给出，则一般转换成二进制，然后按照地址结构划分为页号部分和页内偏移部分，再把页号和页内偏移计算出来。
+
+页面大小为 64B，因此页内位移为 6 位，进程代码段长度为 702B，因此需要 11 个页面，编号为 0～10。
+\end{booktext}
+\begin{booksteps}
+\item 八进制逻辑地址 0105 的二进制表示为 0 0100 0101B。逻辑页号为 1，此页号可在\bookxref{tab:os-memory-practice-tlb-b}{快表}中查找到，得页帧号为 F1；页内位移为 5，因此物理地址为(F1, 5)。
+\item 八进制逻辑地址 0217 的二进制表示为 0 1000 1111B。逻辑页号为 2，此页号可在\bookxref{tab:os-memory-practice-tlb-b}{快表}中查找到，得页帧号为 F2；页内位移为 15，因此物理地址为(F2, 15)。
+\item 八进制逻辑地址 0567 的二进制表示为 1 0111 0111B。逻辑页号为 5，此页号不在\bookxref{tab:os-memory-practice-tlb-b}{快表}中，在内存\bookxref{tab:os-memory-practice-page-a}{页表}中可以查找到，得页帧号为 F5；页内位移为 55，因此物理地址为(F5, 55)。
+\item 八进制逻辑地址 01120 的二进制表示为 0010 0101 0000B。逻辑页号为 9，此页号不在\bookxref{tab:os-memory-practice-tlb-b}{快表}中，在内存\bookxref{tab:os-memory-practice-page-a}{页表}中可以查找到，得页帧号为 F9；页内位移为 16，因此物理地址为(F9, 16)。
+\item 八进制逻辑地址 02500 的二进制表示为 0101 0100 0000B。逻辑页号为 21，此页号已超过\bookxref{tab:os-memory-practice-page-a}{页表}的最大页号 10，因此产生越界中断。
+\end{booksteps}
+\booknotice{根据题中条件无法得知逻辑地址位数，所以在其二进制表示中，其位数并不一致，只是根据八进制表示进行转换。若已知逻辑地址空间大小或位数，则二进制表示必须保持一致。}
+\oskeepanswer{【解答】}
+\begin{booktext}
+页表在主存时，实现一次存取需要访问主存两次：第一次是访问页表，获得所需访问数据所在页面的物理地址；第二次才是根据这个物理地址存取数据。
+\end{booktext}
+\begin{booksteps}
+\item 因为页表在主存，所以 CPU 必须访问主存两次，即实现一次页面访问的存取时间是
+\[1.5\times2=3\,\mu\mathrm s\]
+\item 系统增加快表后，在快表中找到页表项的概率为 85\%，所以实现一次页面访问的存取时间为
+\[0.85\times(0+1.5)+(1-0.85)\times2\times1.5=1.725\,\mu\mathrm s\]
+\end{booksteps}
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item 在页式存储管理中，访问指令或数据时，首先要访问内存中的页表，查找到指令或数据所在页面对应的页表项，然后根据页表项查找访问指令或数据所在的内存页面。需要访问内存 2 次。段式存储管理同理，需要访问内存 2 次。段页式存储管理，首先要访问内存中的段表，然后访问内存中的页表，最后访问指令或数据所在的内存页面，需要访问内存 3 次。
+% Answer 9 continues over the original page break.

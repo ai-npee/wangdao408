@@ -1,0 +1,49 @@
+误。在中断响应阶段之前，CPU 根据中断屏蔽字将所有未被屏蔽的中断请求送到硬件电路（或中断查询程序）进行中断响应判优，中断响应的优先级不是由中断屏蔽字决定的，说法 V 错误。
+\end{booktext}
+\organswer{B}{ex:io-methods-q05}
+\begin{booktext}
+只有具有 DMA 接口的设备才能产生 DMA 请求，即使当前设备是高速设备或需要与主机批量交换数据，若没有 DMA 接口的话，也不能产生 DMA 请求。
+\end{booktext}
+\organswer{C}{ex:io-methods-q06}
+\begin{booktext}
+中断向量地址是中断向量表的地址，因为中断向量表保存着中断服务程序的入口地址，所以中断向量地址是中断服务程序入口地址的地址。
+\end{booktext}
+\organswer{C}{ex:io-methods-q07}
+\begin{booktext}
+CPU 响应中断必须满足下列 3 个条件：\bookcircled{1} CPU 接收到中断请求信号。首先中断源要发出中断请求，同时 CPU 还要收到这个中断请求信号。\bookcircled{2} CPU 允许中断，即开中断。\bookcircled{3} 一条指令执行完毕。因此中断响应是在指令执行末尾，选项 C 正确。
+\end{booktext}
+\organswer{B}{ex:io-methods-q08}
+\begin{booktext}
+DMA 操作结束、机器出现故障、执行“软中断”指令时都会产生中断请求。一条指令执行完毕可能响应中断请求，但它本身不会引起中断请求。
+\end{booktext}
+\organswer{B}{ex:io-methods-q09}
+\begin{booktext}
+屏蔽字“1”表示不可被中断，“0”表示可被中断。由 3 级中断的屏蔽字可知，它屏蔽所有中断，优先级最高；再由 1 级中断的屏蔽字可知，它屏蔽除 3 外的所有中断，优先级次之；以此类推，可知选择选项 B。
+
+【另解】“1”越多表示优先级越高，因此屏蔽其他中断源就越多。
+\end{booktext}
+\organswer{C}{ex:io-methods-q10}
+\begin{booktext}
+中断隐指令并不是一条由程序员安排的真正的指令，因此不可能把它预先编入程序中，只能在响应中断时由硬件直接执行。中断隐指令不在指令系统中，因此不属于程序控制指令。
+\end{booktext}
+\organswer{A}{ex:io-methods-q11}
+\begin{booktext}
+在中断响应周期，CPU 主要完成关中断、保存断点、发中断响应信号并形成中断向量地址的工作，即执行中断隐指令。
+\end{booktext}
+\organswer{D}{ex:io-methods-q12}
+\begin{booktext}
+CPU 总是在一条指令结束时检查外中断请求，因此对外中断的响应只可能发生在一条指令结束时。中断 I/O 方式下，CPU 执行中断服务程序时会执行相应的 I/O 指令，实现 CPU 的通用寄存器和外设接口中的寄存器之间的直接数据交换。中断请求就是要求 CPU 执行程序来处理发生的相关事件。选项 D 在下列两种情况下错误：\bookcircled{1} 关中断时，CPU 检测不到中断请求，因此不会进入中断响应周期；\bookcircled{2} 当有中断请求的请求源被中断屏蔽字屏蔽时，也不会进入中断响应周期。
+\end{booktext}
+\organswer{A}{ex:io-methods-q13}
+\begin{booktext}
+在中断响应周期中，采用硬件方法保存并更新 PC 内容，而不由软件完成，这样可以避免因为软件保存和恢复 PC 内容而造成的时间开销和错误风险，提高中断处理的效率和正确性。
+\end{booktext}
+\organswer{C}{ex:io-methods-q14}
+\begin{booktext}
+因为 CPU 无法对发生的中断请求立即进行处理，因此需要在 I/O 接口中设置中断触发器，以保存是哪些外设发出了中断请求，等 CPU 当前的指令周期结束后，响应中断并进行处理。
+\end{booktext}
+\organswer{B}{ex:io-methods-q15}
+\begin{booktext}
+允许中断触发器置 0 表示关中断，在中断响应周期由硬件自动完成，即中断隐指令完成。虽然关中断指令也能实现关中断的功能，但在中断响应周期，关中断是由中断隐指令完成的。在恢复现场和屏蔽字的时候，也需要关中断的操作，此时是由关中断指令来完成的。
+\end{booktext}
+

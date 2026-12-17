@@ -1,0 +1,16 @@
+% Source page: pages-112; first words complete the previous paragraph.
+串 \texttt{T} 的所有字符依次与主串 \texttt{S} 中某段连续字符完全匹配，则称匹配成功，函数返回该子串在主串中的起始位置；若遍历完主串仍未找到匹配，则返回 0，表示匹配失败。
+
+\bookfigref{fig:brute-force-string-matches} 显示了模式串 \texttt{T='abcac'} 和主串 \texttt{S} 中的匹配过程。
+\end{booktext}
+\bookfigure{figures/brute-force-string-matches}{简单模式匹配算法举例}{fig:brute-force-string-matches}
+\begin{booktext}
+在简单模式匹配算法中，设主串和模式串的长度分别为 $n$ 和 $m$（$n\gg m$），则最多需进行 $n-m+1$ 趟匹配，每趟最多比较 $m$ 次，因此最坏时间复杂度为 $O(nm)$。例如，当模式串为\texttt{'0000001'}，而主串为\texttt{'0000000000000000000000000000000000000000000001'}时，由于模式串前 6 个字符均为\texttt{'0'}，而主串前 45 个字符也全为\texttt{'0'}，导致每趟匹配都直到模式串的最后一个字符才发现不匹配。整个过程中，主串指针 \texttt{i} 需回溯 39 次，总比较次数达 $40\times7=280$ 次。
+\end{booktext}
+\Needspace{55bp}
+\booksubsection{串的模式匹配算法——KMP 算法}\label{subsec:kmp}
+\begin{booktext}
+在\bookfigref{fig:brute-force-string-matches} 的第三趟匹配过程中，当 \texttt{i=7}、\texttt{j=5} 位置字符不相等时，通常会从 \texttt{i=4}、\texttt{j=1} 重新开始比较。然而，观察发现，\texttt{i=4} 和 \texttt{j=1}、\texttt{i=5} 和 \texttt{j=1} 以及 \texttt{i=6} 和 \texttt{j=1} 这三次比较都是不必要的。因为从第三趟部分匹配的结果可知，主串的第 4、5、6 个字符（\texttt{'b'}、\texttt{'c'}、\texttt{'a'}），与模式串的第 2、3、4 个字符相同，而模式串的首字符为\texttt{'a'}，故这些重复比较是多余的。只需将模式串向右滑动三个字符的位置，然后从 \texttt{i=7}、\texttt{j=2} 继续比较即可。
+
+在简单模式匹配中，每次匹配失败后都会将模式串向右滑动一位并从头开始比较。但是，某次已匹配成功的序列实际上是模式串的某个前缀，通过分析模式串本身的结构，若\textbf{已匹配成功的序列中有后缀正好是模式串的前缀，则可直接将模式串右滑到与这些字符对齐的位置，而无须回溯主串指针 i}，从而提高效率。这种优化策略正是\textbf{KMP 算法}的核心。
+\end{booktext}

@@ -1,0 +1,41 @@
+断服务程序 2。类似地，更高优先级的中断请求 3 可打断中断服务程序 2。当中断请求 3 处理完毕后，CPU 从栈顶恢复断点，返回至中断服务程序 2 的断点（K3 $+$ 1）处继续执行。以此类推，直至所有中断处理完毕，最终返回主程序的断点（K1 $+$ 1）处继续执行。
+\end{booktext}
+\booktrack{多重中断的中断屏蔽字相关的性质（2017、2020、2021、2024）}
+\begin{booktext}
+\bookkai{中断处理优先级}是指多重中断的实际处理顺序，可通过中断屏蔽技术动态调整。若不使用屏蔽技术，则\bookbold{处理优先级}与\bookbold{响应优先级}（中断请求被 CPU 识别的先后顺序）一致。现代计算机普遍采用中断屏蔽技术，通过设置中断屏蔽字寄存器实现灵活的优先级控制。
+
+\bookfigref{fig:programmable-interrupt-controller} 所示为一个简单的可编程中断控制器。来自 I/O 总线的外设中断请求信号（IR$i$）首先被记录在\bookbold{中断请求寄存器}中。\bookbold{中断屏蔽字寄存器}的每一位对应一个中断源：置 1 时屏蔽对应的中断请求，置 0 时允许其通过。在送入中断判优电路前，每个中断请求信号会与其对应屏蔽位的\bookbold{取反值}进行逻辑“与”操作——仅当屏蔽位为 0 时，该中断请求才被允许参与仲裁。因此，被屏蔽的中断无法进入判优电路，而未被屏蔽的中断则按固定的响应优先级次序处理。
+\end{booktext}
+\noindent\begin{minipage}[t]{245bp}\vspace{0bp}
+\bookfigure{figures/programmable-interrupt-controller}{一个简单的可编程中断控制器}{fig:programmable-interrupt-controller}
+\end{minipage}\hfill
+\begin{minipage}[t]{165bp}\vspace{0bp}
+\begin{booktext}
+需要注意的是：中断屏蔽字通常在进入中断服务程序时由软件加载，用于控制后续中断的嵌套行为。因此，\bookbold{中断屏蔽仅在 CPU 执行中断服务程序期间}生效；而在主程序运行阶段，中断响应仍由主程序所设置的屏蔽状态决定（通常为全开放）。此外，即使在中断服务程序执行期间，若有多个未屏蔽中断同时到达，其处理顺序仍由中断判优电路的响应优先级决定。
+\end{booktext}
+\end{minipage}\par
+\begin{booktext}
+关于中断屏蔽字的设置及多重中断程序执行的轨迹，下面通过实例说明。
+\end{booktext}
+\begin{orgexample}{ex:irq-multiple-priority-and-mask}
+假设某机有 4 个中断源 A、B、C、D，其硬件响应优先级为 $\mathrm{A>B>C>D}$。现要求通过中断屏蔽技术，将实际中断处理优先级调整为 $\mathrm{A>D>C>B}$。
+\end{orgexample}
+\begin{booksteps}
+\item 写出每个中断源对应的中断屏蔽字。
+\item 若 CPU 在执行用户程序时，A、C、D 同时发出中断请求；随后在执行 C 的中断服务程序期间，B 又发出中断请求。试分析 CPU 的程序执行轨迹。
+\end{booksteps}
+\orgsolution
+\begin{booksteps}
+\item 中断处理优先级调整为 $\mathrm{A>D>C>B}$ 后，A 的处理优先级最高，需要屏蔽所有中断（包括自身），屏蔽字设为 1111；D 的次高，只允许被 A 中断，屏蔽 B、C 和自身，屏蔽字是 0111；C 的第三，允许被 A 和 D 中断，屏蔽 B 和自身，屏蔽字为 0110；B 的最低，允许被 A、D、C 中断，仅屏蔽自身，屏蔽字为 0100；结果如\booktabref{tab:interrupt-source-masks} 所示。
+\end{booksteps}
+\orgbooktable{中断源对应的中断屏蔽字}{tab:interrupt-source-masks}{%
+\begin{tabular}{c|c|c|c|c}
+\toprule
+\raisebox{-5.4bp}[0bp][0bp]{中 断 源}&\multicolumn{4}{c}{屏 蔽 字}\\\cline{2-5}
+\makebox[39bp]{}&\makebox[26bp]{\bfseries A}&\makebox[26bp]{\bfseries B}&\makebox[26bp]{\bfseries C}&\makebox[26bp]{\bfseries D}\\\midrule
+A&1&1&1&1\\\hline
+B&0&1&0&0\\\hline
+C&0&1&1&0\\\hline
+D&0&1&1&1\\\bottomrule
+\end{tabular}}
+

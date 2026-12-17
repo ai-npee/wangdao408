@@ -1,0 +1,24 @@
+% Source page: pages-062. Previous change_list listing is owned by pages-061.
+\DSAnswerStep{第一步找中间结点的时间复杂度为 $O(n)$，第二步逆置的时间复杂度为 $O(n)$，第三步合并链表的时间复杂度为 $O(n)$，所以该算法的时间复杂度为 $O(n)$。}
+\end{dsanswersteps}
+\booksummarytitle{归纳总结}{sec:linear-lists-summary}
+\begin{booktext}
+本章是算法设计题的重点考查内容。线性表相关的算法题通常代码量较小，却蕴含一定的设计技巧，非常适合用于笔试考查。此类题目常采用“三段式”结构命题。
+
+在给出题目背景和具体要求的前提下：
+\begin{bookcircledsteps}
+\item 给出算法的基本设计思想。
+\item 采用 C 或 C++语言描述算法，关键之处给出注释。
+\item 分析所设计算法的时间复杂度和空间复杂度。
+\end{bookcircledsteps}
+算法具体的设计思路灵活多变，难以一概而论。因此读者务必勤加练习，反复研读本章的典型例题，尝试用多种方法求解，并对比其时间与空间效率，从而逐步掌握各类题型的分析视角与最优解法。为此，编者整理了几种常用的算法设计技巧，供参考：\textbf{针对链表}，常用方法包括头插法、尾插法、逆置法、归并法、双指针法等，需根据具体问题灵活运用；\textbf{针对顺序表}，因其支持随机访问，常结合经典排序与查找策略进行设计，如归并排序、二分查找等。
+\end{booktext}
+\booknotice{在算法设计题中，若能正确定义数据结构并清晰阐述算法思想，通常可获得至少一半的分数；若能进一步用规范代码实现，则得分更有保障；逻辑较复杂的部分可直接用文字说明，确保思路完整。}
+\booksummarytitle{思维拓展}{sec:linear-lists-extension}
+\begin{booktext}
+一个长度为 $n$ 的整型数组 $\mathrm{A}[1\ldots n]$，给定整数 $x$，设计一个时间复杂度不超过 $O(n\log_2 n)$ 的算法，查找出这个数组中所有两两之和等于 $x$ 的整数对（每个元素只输出一次）。
+
+\bookkai{提示：本题若想到排序，则问题便迎刃而解。先用一种时间复杂度为 $O(n\log_2 n)$ 的排序算法将 \texttt{A[1…n]} 从小到大排序，然后分别从数组的小端（\texttt{i=1}）和大端（\texttt{j=n}）开始查找：若\texttt{A[i]+A[j]<x}，\texttt{i++;} 若\texttt{A[i]+A[j]>x}，\texttt{j--;} 否则输出\texttt{A[i]}、\texttt{A[j]}，然后\texttt{i++}，\texttt{j--;} 直到\texttt{i>=j}时停止。}
+
+请读者思考本题是否有其他求解算法。
+\end{booktext}

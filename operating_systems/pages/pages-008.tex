@@ -1,0 +1,47 @@
+% Source page: pages-008
+\begin{booktext}
+然而，该系统存在明显局限：当正在运行的作业发起 I/O 请求时，高速 CPU 不得不空闲等待低速 I/O 操作结束，导致资源利用率低下。为克服这一瓶颈，\bookkai{多道程序设计技术}被引入。
+\end{booktext}
+\bookpoint{多道批处理系统}\label{point:os-multiprogrammed-batch}
+\begin{booktext}
+用户提交的作业首先存放在外存的\bookkai{后备队列}中。作业调度程序按一定算法从该队列中选取若干作业调入内存，使其在管理程序的控制下并发执行，并共享系统资源。当某道程序因 I/O 请求而暂停运行时，CPU 立即切换至另一就绪程序继续执行。该机制依赖\bookbold{中断技术}，使系统各部件尽可能保持忙碌，从而显著提升整体吞吐量和资源利用率。这种采用多道程序设计技术的批处理系统称为\bookkai{多道批处理系统}，它将用户作业成批送入内存，由作业调度程序自动选择运行。
+\end{booktext}
+\booktrack{多道批处理系统的特点（2017、2022）}
+\begin{booktext}
+多道程序设计具有以下核心特点：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{多道}。内存中同时驻留多道相互独立的程序。
+\item \bookkai{宏观上并行}。多道程序均处于运行过程中，但尚未全部完成。
+\item \bookkai{微观上串行}。各程序轮流占用 CPU，交替执行。
+\end{booksteps}
+\begin{booktext}
+为实现多道程序设计，需解决以下关键问题：
+\end{booktext}
+\begin{booksteps}
+\item 处理器的分配策略。
+\item 多道程序的内存分配与保护机制。
+\item I/O 设备的分配与调度方法。
+\item 大量程序与数据的组织、存储方式，以及安全性与一致性保障。
+\end{booksteps}
+\begin{booktext}
+优点：资源利用率高，多道程序共享 CPU、内存、I/O 设备等资源；系统吞吐量大，各部件保持高负载状态。缺点：缺乏交互能力，用户无法了解程序运行状态或进行干预，响应时间较长。
+\end{booktext}
+\booksubsection{分时操作系统}\label{subsec:os-timesharing}
+\begin{booktext}
+\bookkai{分时技术}是指将处理器时间划分为很短的\bookbold{时间片}，轮流分配给各用户程序使用。若某程序在其时间片内未完成计算，则暂停运行，释放处理器给其他用户程序，待下一轮再继续执行。由于计算机运行速度极快，程序轮转迅速，每个用户均能获得“独占计算机”的交互体验。
+
+分时操作系统允许多个用户通过终端同时连接到一台主机，并与系统进行交互，彼此互不干扰。其实现的核心在于：当用户在终端输入命令时，系统必须能够及时接收、快速处理并立即返回结果。分时操作系统基于多道程序设计，但与多道批处理系统有本质区别：后者追求高吞吐量和资源利用率，无须人工干预；而前者\bookbold{以人机交互为核心目标}，由此形成了以下主要特征。
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{同时性（多路性）}。允许多个终端用户同时使用同一台计算机。
+\item \bookkai{交互性}。用户可通过终端以人机对话方式直接控制程序运行，并与其程序进行交互。
+\item \bookkai{独立性}。各用户的操作相互隔离，任一用户均感觉系统为其独占。
+\item \bookkai{及时性}。用户请求能在较短时间内获得响应，满足交互需求。
+\end{booksteps}
+\begin{booktext}
+尽管分时操作系统较好地解决了通用交互问题，但在某些特定场景，系统必须在严格限定的时间内对外部事件做出响应，且需保证响应的确定性与时限性。为此，实时操作系统应运而生。
+\end{booktext}
+\booksubsection{实时操作系统}\label{subsec:os-realtime}
+\begin{booktext}
+实时操作系统是为在\bookbold{严格的时间限制内完成关键任务}而设计的系统。它摒弃了分时操作系统%

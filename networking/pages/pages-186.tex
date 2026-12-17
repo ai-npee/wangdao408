@@ -1,0 +1,34 @@
+% Source page: pages-186
+链路上，则丢弃该数据报，并向发送方发送一个指示分组太大的 ICMP 报文。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+IPv4 地址占 32 位，地址空间为 \(2^{32}\)；IPv6 地址占 128 位，地址空间为 \(2^{128}\)，IPv6 地址空间是 IPv4 地址空间的 \(2^{96}\) 倍，说法 I 错误。IPv4 首部长度是 4B 的倍数，长度可变；IPv6 基本首部长度是 40B，不可变，说法 II 错误。IPv4 向 IPv6 过渡可以采用双协议栈（设备同时支持 IPv4 和 IPv6）和隧道技术（IPv6 数据报封装 IPv4 的数据部分），说法 III 正确。IPv6 首部的 Hop Limit 字段和 IPv4 首部的 TTL 字段都用于限制数据报在网络中经过的路由器数量，说法 IV 正确。
+\end{booktext}
+\booksection{路由算法与路由协议}\label{sec:routing-algorithms-and-protocols}
+\booksubsection{路由算法}\label{subsec:routing-algorithms}
+\begin{booktext}
+路由选择协议的核心是路由算法，即用于生成路由表中各项条目的计算方法。其目的很明确：给定一组路由器及其互连链路，路由算法要找到一条从源路由器到目的路由器的\bookbold{最佳路径}。通常，“最佳”路径是指\bookbold{费用最低的路径}，该费用可根据跳数、带宽、延迟等因素定义。
+\end{booktext}
+\bookpoint{静态路由与动态路由}
+\begin{booktext}
+路由器转发分组是通过路由表进行的，而路由表是通过各种算法生成的。从能否随网络状态自适应调整的角度，路由算法可分为\NetWavy{如下两大类}。
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{静态路由算法}。由网络管理员\bookbold{手工配置}每一条路由。
+\item \bookkai{动态路由算法}。根据网络状态的变化（如链路故障或新增）来动态调整自身的路由表。
+\end{booksteps}
+\begin{booktext}
+静态路由算法的特点是实现简单、开销小，但不能及时适应网络状态的变化，适用于简单的小型网络。动态路由算法能较好地适应网络状态的变化，但实现复杂、开销也大，适用于较复杂的大型网络。常用的动态路由算法可分为两类：距离-向量算法和链路状态算法。
+\end{booktext}
+\bookpoint{距离-向量算法}
+\begin{booktext}
+距离-向量（Distance-Vector，DV）算法基于 \bookbold{Bellman-Ford 算法}，它不要求每个节点掌握完整的网络拓扑，而只需知道：\bookbold{与相邻节点之间的距离；各邻居节点到目的节点的最短距离}。每个节点以自身为源点，独立运行 Bellman-Ford 算法，通过迭代交换信息，最终可收敛到全网一致的最短路径解。下面讨论 Bellman-Ford 算法的\bookbold{基本思想}。
+
+假设 \(d_x(y)\) 表示从节点 \(x\) 到节点 \(y\) 的最短路径费用，则有
+\end{booktext}
+{\centering \(d_x(y)=\min\{c(x,v)+d_v(y)\}\)，\qquad \(v\) 是 \(x\) 的所有邻居\par}
+\begin{booktext}
+\noindent 式中，\(c(x,v)\) 是从 \(x\) 到其邻居 \(v\) 的链路费用。已知 \(x\) 的所有邻居到 \(y\) 的最短路径费用后，\(x\) 到 \(y\) 的最短路径费用即为所有 \(c(x,v)+d_v(y)\) 中的最小值，如\bookfigref{fig:bellman-ford-principle}所示。所有最短路径算法都依赖于一个基本性质：\bookbold{“两点之间的最短路径，必然包含路径上任意子路径的最短路径”}。
+\end{booktext}
+\bookfigure{figures/bellman_ford_principle}{Bellman-Ford 算法的基本思想}{fig:bellman-ford-principle}

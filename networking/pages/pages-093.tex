@@ -1,0 +1,29 @@
+% Source page: pages-093
+\NetProofPage
+\begin{booktext}
+以太网从 10Mb/s 到 10Gb/s 的演进充分证明了其可扩展性（速率从 10Mb/s 到 10Gb/s）、灵活性（多种介质、全/半双工模式、共享/交换构架）、易部署性和稳健性。
+\end{booktext}
+\booksubsection{IEEE 802.11 无线局域网}\label{subsec:wireless-ieee80211}
+\bookpoint{无线局域网的组成}
+\begin{booktext}
+无线局域网可分为两大类：\bookbold{有固定基础设施的无线局域网}和\bookbold{无固定基础设施的移动自组织网络}。所谓“固定基础设施”，是指预先部署、能覆盖一定地理范围的固定基站。
+\end{booktext}
+\NetParenStart
+\NetParenPoint{有固定基础设施无线局域网}
+\begin{booktext}
+对于有固定基础设施的无线局域网，IEEE 制定了 \bookbold{802.11 系列协议标准}，包括 802.11a/b/g/n 等。802.11 协议采用星形拓扑，其中心节点称为\bookkai{接入点}（Access Point，AP），在 MAC 层使用 \bookbold{CSMA/CA 协议}。采用 802.11 系列协议的局域网通常也称 \bookbold{Wi-Fi}。
+
+802.11 协议规定，无线局域网的最小构件是\bookkai{基本服务集}（Basic Service Set，BSS）。一个 BSS 包含一个 AP 和若干移动站。\bookbold{站内通信或与外部站点的通信都必须通过该 BSS 的 AP}。此处的 AP 即为 BSS 中的\bookkai{基站}（base station）。配置 AP 时，需要为其分配一个不超过 32B 的服务集标识符（Service Set Identifier，SSID）和一个工作信道。SSID 即为该无线局域网的名称。BSS 覆盖的地理范围称为\bookkai{基本服务区}（Basic Service Area，BSA），其直径一般不超过 100 米。
+
+一个 BSS 可以是孤立的，也可通过 AP 连接到\bookkai{分配系统}（Distribution System，DS），再与其他 BSS 互连，从而构成\bookkai{扩展的服务集}（Extended Service Set，ESS）。分配系统的作用是\bookbold{使整个 ESS 对上层呈现为一个单一的 BSS}。ESS 还可通过一种称为 Portal（门户）的设备，为无线用户提供接入有线以太网的能力。Portal 的功能相当于网桥。在\bookfigref{fig:bss-and-ess} 中，若移动站 A 要与另一 BSS 中的移动站 B 通信，则数据流动路径为 A\(\to\)AP1\(\to\)AP2\(\to\)B，其中 \bookbold{AP1 与 AP2 的通信通过有线链路完成}。
+\end{booktext}
+\bookfigure{figures/bss_and_ess}{基本服务集和扩展服务集}{fig:bss-and-ess}
+\begin{booktext}
+当移动站 A 从一个 BSS 漫游到另一个 BSS 时（\bookfigref{fig:bss-and-ess} 中的 A\(^{\prime}\)），仍可保持与 B 的通信。但所使用的 AP 会发生改变。
+\end{booktext}
+\NetParenPoint{无固定基础设施的移动自组织网络}
+\begin{booktext}
+另一种无线局域网是无固定基础设施的\bookkai{自组织网络}，也称自组网络（ad hoc network）。此类网络不包含 \bookbold{AP}，而是由若干处于平等地位的移动站临时组成的\bookbold{对等网络}（见\bookfigref{fig:ad-hoc-wireless}）。各节点地位平等，中间节点需转发其他节点的数据，因此\bookbold{兼具终端与路由器的功能}。
+
+自组网络通常这样形成：若干可移动设备彼此邻近且存在通信需求时，会自发组建一个网络。在此类网络中，\bookbold{每个移动站都需主动参与路由的发现与维护}。由于节点位置不断变化，网络拓扑可能频繁且快速地改变，因此传统在固定网络中有效的路由协议往往难以适用于自组网络，必须采用专门为其设计的路由机制。
+\end{booktext}

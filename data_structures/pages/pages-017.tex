@@ -1,0 +1,57 @@
+% Source page: pages-017. Complete dynamic-init listing is owned by pages-016.
+\begin{booktext}
+其中，\texttt{MaxSize} 表示当前分配的存储空间上限。当插入元素导致空间不足时，需要扩容。
+\end{booktext}
+\bookpoint{插入操作}
+\begin{booktext}
+在顺序表 \texttt{L} 的第 \texttt{i}（$1\leqslant\texttt{i}\leqslant\texttt{L.length+1}$）个位置插入新元素 \texttt{e}。若 \texttt{i} 超出合法范围，或存储空间已满，则插入失败，返回 \texttt{false}；否则，将第 \texttt{i} 个元素及其后的所有元素依次后移一位，腾出一个空位置插入 \texttt{e}，表长加 1，返回 \texttt{true}。
+\end{booktext}
+\begin{bookcode}
+bool ListInsert(SqList &L,int i,ElemType e){
+    if(i<1||i>L.length+1)             //判断 i 的范围是否有效
+        return false;
+    if(L.length>=MaxSize)             //当前存储空间已满
+        return false;
+    for(int j=L.length;j>=i;j--)      //将第 i 个元素及之后的元素后移
+        L.data[j]=L.data[j-1];
+    L.data[i-1]=e;                    //在位置 i 插入 e（注意下标转换）
+    L.length++;                       //表长加 1
+    return true;
+}
+\end{bookcode}
+\booknotice{区分位序（从 1 开始）与数组下标（从 0 开始）。为什么判断插入位置时使用 \texttt{length+1}，而移动元素的 \texttt{for} 循环中使用 \texttt{length}? 因为合法插入位置包括第 $n+1$ 位，但移动元素时最多从第 $n$ 位开始后移。}
+\begin{booktext}
+\textbf{最好情况}：在表尾插入（$i=n+1$），无须移动元素，时间复杂度为 $O(1)$。
+
+\textbf{最坏情况}：在表头插入（$i=1$），需移动全部 $n$ 个元素，时间复杂度为 $O(n)$。
+
+\textbf{平均情况}：设在第 $i$ 个位置插入的概率为 $p_i=1/(n+1)$，则平均移动次数为
+\[
+\sum_{i=1}^{n+1}p_i(n-i+1)=\sum_{i=1}^{n+1}\frac{1}{n+1}(n-i+1)=\frac{1}{n+1}\sum_{i=1}^{n+1}(n-i+1)=\frac{1}{n+1}\frac{n(n+1)}{2}=\frac{n}{2}
+\]
+因此，插入操作的平均时间复杂度为 $O(n)$。
+\end{booktext}
+\bookpoint{删除操作}
+\begin{booktext}
+删除顺序表\texttt{L}中第\texttt{i}（$1\leqslant\texttt{i}\leqslant\texttt{L.length}$）个位置的元素，并通过引用参数\texttt{e}返回其值。若\texttt{i}非法，返回\texttt{false}；否则，保存被删元素，将其后所有元素前移一位，表长减1，返回\texttt{true}。
+\end{booktext}
+\begin{bookcode}
+bool ListDelete(SqList &L,int i,ElemType &e){
+    if(i<1||i>L.length)               //判断 i 的范围是否有效
+        return false;
+    e=L.data[i-1];                    //将被删除的元素赋给 e
+    for(int j=i;j<L.length;j++)      //将第 i 个位置后的元素前移
+        L.data[j-1]=L.data[j];
+    L.length--;                       //表长减 1
+    return true;
+}
+\end{bookcode}
+\begin{booktext}
+\textbf{最好情况}：删除表尾元素（$i=n$），无须移动元素，时间复杂度为 $O(1)$。
+
+\textbf{最坏情况}：删除表头元素（$i=1$），需移动其余 $n-1$ 个元素，时间复杂度为 $O(n)$。
+
+\textbf{平均情况}：设删除第 $i$ 个元素的概率为 $p_i=1/n$，则平均移动次数为
+\[
+\sum_{i=1}^{n}p_i(n-i)=\sum_{i=1}^{n}\frac{1}{n}(n-i)=\frac{1}{n}\sum_{i=1}^{n}(n-i)=\frac{1}{n}\frac{n(n-1)}{2}=\frac{n-1}{2}
+\]

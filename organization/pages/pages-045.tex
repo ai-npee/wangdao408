@@ -1,0 +1,36 @@
+% Printed body page 45.
+\orgquestioncontinues{\makebox[164bp][l]{\orgcandidate{$C_0$ 产生进位，$C_1$ 不产生进位}}\orgcandidate{$C_0$ 不产生进位，$C_1$ 产生进位}}
+\bookchoices[mode=four]{I 和 II}{III}{IV}{V 和 VI}
+\bookquestion{在补码的加减法中，用两位符号位判断溢出，两位符号位 $S_{\mathrm{s1}}S_{\mathrm{s2}}=10$ 时，表示（\quad）。}\label{ex:circuits-q14}
+\bookchoices[mode=two]{结果为正数，无溢出}{结果正溢出}{结果负溢出}{结果为负数，无溢出}
+\bookquestion{若 $[X]_{\text{补}}=X_0.X_1X_2\cdots X_n$，其中 $X_0$ 为符号位，$X_1$ 为最高数位。若（\quad），则当补码算术左移时，将会发生溢出。}\label{ex:circuits-q15}
+\bookchoices[mode=four]{$X_0=X_1$}{$X_0\ne X_1$}{$X_1=0$}{$X_1=1$}
+\bookquestion{假设一次 ALU 运算和一次移位操作各需 1 个时钟周期，则 32 位无符号整数乘法电路完成一次乘法运算所需的时钟周期数约为（\quad）。}\label{ex:circuits-q16}
+\bookchoices[mode=four]{16}{64}{96}{100}
+\bookquestion{下列关于移位运算的说法中，正确的是（\quad）。}\label{ex:circuits-q17}
+\begin{orgromanlist}
+\item 补码算术左移时，高位移出，低位补 0，若左移前后的符号位不同，则发生溢出
+\item 无符号数逻辑左移时，若最高位移出的是 1，则发生溢出
+\item 逻辑左移和补码算术左移的结果都一样，都是移出最高位，并在低位补 0
+\end{orgromanlist}
+\bookchoices[mode=four]{I、III}{仅 II}{只有 III}{I、II、III}
+\bookquestion{某计算机字长为 8 位，CPU 中有一个 8 位加法器。已知无符号数 $x=69$，$y=38$，若在该加法器中计算 $x-y$，则加法器的两个输入端信息和输入的低位进位信息分别为（\quad）。}\label{ex:circuits-q18}
+\bookchoices[mode=two]{0100 0101、0010 0110、0}{0100 0101、1101 1001、1}{0100 0101、1101 1010、0}{0100 0101、1101 1010、1}
+\bookquestion{某计算机中有一个 8 位加法器，有符号整数 $x$ 和 $y$ 的机器数用补码表示，$[x]_{\text{补}}=\mathrm{F5H}$，$[y]_{\text{补}}=\mathrm{7EH}$，若在该加法器中计算 $x-y$，则加法器的低位进位输入信息和运算后的溢出标志 OF 分别是（\quad）。}\label{ex:circuits-q19}
+\bookchoices[mode=four]{1、1}{1、0}{0、1}{0、0}
+\bookquestion{某 8 位计算机中，$x$ 和 $y$ 是两个有符号整数，用补码表示，$[x]_{\text{补}}=\mathrm{44H}$，$[y]_{\text{补}}=\mathrm{DCH}$，则 $x/2+2y$ 的机器数及相应的溢出标志 OF 分别是（\quad）。}\label{ex:circuits-q20}
+\bookchoices[mode=four]{CAH、0}{CAH、1}{DAH、0}{DAH、1}
+\bookquestion{某 8 位计算机中，$x$ 和 $y$ 是两个有符号整数，用补码表示，$[x]_{\text{补}}=\mathrm{44H}$，$[y]_{\text{补}}=\mathrm{DCH}$，则 $x-2y$ 的机器数及相应的溢出标志 OF 分别是（\quad）。}\label{ex:circuits-q21}
+\bookchoices[mode=four]{8CH、1}{8CH、0}{68H、1}{68H、0}
+\bookquestion{某 C 语言代码段如下：}\label{ex:circuits-q22}
+\begin{bookcode}
+int si=65536;
+    short i=si;
+    unsigned j=0;
+    if(i<=j-1) printf("王道");
+    else printf("计算机教育");
+\end{bookcode}
+\orgquestioncontinues{当上述代码段执行到 if 分支条件的判断时，会根据标志寄存器中的（\quad）决定执行顺序。最终的输出结果是（\quad）。}
+\bookchoices[mode=four]{CF, 王道}{CF, 计算机教育}{OF, 王道}{OF, 计算机教育}
+\bookquestion{\bookxref{fig:exercise-booth}{下图}是实现 32 位补码一位乘法的逻辑结构图，下列说法中正确的是（\quad）。}\label{ex:circuits-q23}
+

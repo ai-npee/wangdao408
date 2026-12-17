@@ -1,0 +1,49 @@
+% Source page: pages-132
+TSL(\&lock)一直为 true，不再开中断，则系统可能因此终止。因此选项 D 错误。
+\end{booktext}
+\oskeepanswer{A}
+\begin{booktext}
+管程是由一组数据及定义在这组数据之上的对这组数据的操作组成的软件模块，这组操作能初始化并改变管程中的数据和同步进程。管程不仅能实现进程间的互斥，还能实现进程间的同步，因此选项 A 错误、B 正确；管程具有如下特性：\bookcircled{1} 局部于管程的数据只能被局部于管程内的过程所访问；\bookcircled{2} 一个进程只有通过调用管程内的过程才能进入管程访问共享数据；\bookcircled{3} 每次仅允许一个进程在管程内执行某个内部过程，因此选项 C 和 D 正确。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+仔细阅读两个线程代码可知，thread1 和 thread2 均是对 x 进行加 1 操作，x 的初始值为 0，若要使得最终 \(x=2\)，只能先执行完 thread1 再执行 thread2，或先执行完 thread2 再执行 thread1，因此仅有 2 种可能。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+“条件变量”是管程内部说明和使用的一种特殊变量，其作用类似于信号量机制中的“信号量”，都用于实现进程同步。需要注意的是，在同一时刻，管程中只能有一个进程在执行。若进程 A 执行了 x.wait()操作，则该进程会阻塞，并挂到条件变量 x 对应的阻塞队列上。这样，管程的使用权被释放，就可以有另一个进程进入管程。若进程 B 执行了 x.signal()操作，则会唤醒 x 对应的阻塞队列的队首进程。只有一个进程要离开管程时才能调用 signal()操作。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+硬件方法实现进程同步时不能实现让权等待；Peterson 算法满足有限等待但不满足让权等待；记录型信号量由于引入阻塞机制，消除了不让权等待的情况，选项 C 正确。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+实现临界区互斥需满足多个准则。“忙则等待”准则，即两个进程不能同时访问临界区，说法 I 正确。“空闲让进”准则，若临界区空闲，则允许其他进程访问，说法 II 正确。“有限等待”准则，即进程应该在有限时间内访问临界区，说法 III 正确。说法 I、II 和 III 是互斥机制必须遵循的原则。说法 IV 是“让权等待”准则，不一定非得实现，如皮特森算法。
+\end{booktext}
+\bookgroup{综合应用题}
+\oskeepanswer{【解答】}
+\begin{booktext}
+\(\mathrm P_1\) 和 \(\mathrm P_2\) 两个并发进程的执行结果是不确定的，它们都对同一变量 X 进程操作，X 是一个临界资源，而没有进行保护。例如：
+\end{booktext}
+\begin{booksteps}
+\item 若先执行完 \(\mathrm P_1\) 再执行 \(\mathrm P_2\)，则结果是 \(x=0,y=1,z=1,t=2,u=2\)。
+\item 若先执行 \(\mathrm P_1\) 到“\(x=1\)”，然后一个中断去执行完 \(\mathrm P_2\)，再一个中断回来执行完 \(\mathrm P_1\)，则结果是 \(x=0,y=0,z=0,t=2,u=2\)。
+\end{booksteps}
+\begin{booktext}
+显然，两次执行结果不同，所以这两个并发进程不能正确运行。可将这个程序改为：
+\end{booktext}
+\begin{bookannotatedcode}
+int x;
+semaphore S=1;           //访问 X 的互斥信号量
+¤oscodeleft«¤textbf«process_P1»{»¤textbf«process_P2»{
+¤oscodeleft«    int y,z;»    int t,u;
+¤oscodeleft«    P(S);»    P(S);
+¤oscodeleft«    x=1;»    x=0;
+¤oscodeleft«    y=0;»    t=0;
+¤oscodeleft«    if(x>=1)»    if(x<=1)
+¤oscodeleft«        y=y + 1;»        t=t + 2;
+¤oscodeleft«    V(S);»    V(S);
+¤oscodeleft«    z=y;»    u=t;
+¤oscodeleft«}»}
+\end{bookannotatedcode}

@@ -1,0 +1,55 @@
+% Source page: pages-091
+\bookpoint{中缀表达式转后缀表达式\bookcirclefootnote{中缀转前缀的方法类似，但统考真题仅考查过中缀转后缀，故本节仅介绍中缀转后缀的方法。}}\label{point:postfix-conversion}
+\booktrack{中缀表达式转后缀表达式的方法（2024）}
+\begin{booktext}
+下面先介绍一种手算转换方法。
+\end{booktext}
+\begin{booksteps}
+\item 按运算优先级对整个表达式逐层加括号。
+\item 将每个运算符移到其所在括号的右括号之后，形成“左操作数 右操作数 运算符”的结构。
+\item 删除所有括号，即得后缀表达式。
+\end{booksteps}
+\begin{booktext}
+以 \texttt{A+B*(C-D)-E/F} 为例（下标表示运算顺序）：
+\end{booktext}
+\begin{booksteps}
+\item 加括号：\texttt{((A+\DSCircledSub{3}(B*\DSCircledSub{2}(C-\DSCircledSub{1}D)))-\DSCircledSub{5}(E/\DSCircledSub{4}F))}。
+\item 运算符后移：\texttt{((A(B(CD)-\DSCircledSub{1})*\DSCircledSub{2})+\DSCircledSub{3}(EF)/\DSCircledSub{4})-\DSCircledSub{5}}。
+\item 去括号后得到后缀表达式：\texttt{ABCD-\DSCircledSub{1}*\DSCircledSub{2}+\DSCircledSub{3}EF/\DSCircledSub{4}-\DSCircledSub{5}}。
+\end{booksteps}
+\begin{booktext}
+在计算机中，该转换过程需借助一个\textbf{运算符栈}，用于暂存尚未确定输出时机的运算符。从左至右依次扫描中缀表达式的每一项，具体规则如下：
+\end{booktext}
+\begin{booksteps}
+\item 遇到\textbf{操作数}：直接加入后缀表达式。
+\item 遇到\textbf{界限符}：若为“\texttt{(}”，直接入栈；若为“\texttt{)}”，不入栈，且不断弹出栈顶运算符并加入后缀表达式，直到遇到“\texttt{(}”，将其弹出并丢弃。
+\item 遇到\textbf{运算符}：\bookcircled{1} 若其优先级\textbf{高于}栈顶运算符，或栈顶为“\texttt{(}”，则直接入栈；\bookcircled{2} 若其优先级\textbf{低于或等于}栈顶运算符，则依次弹出栈中运算符并加入后缀表达式，直到栈空，或栈顶为“\texttt{(}”，或遇到优先级更低的运算符为止，再将当前运算符入栈。
+\end{booksteps}
+\begin{booktext}
+按上述方法扫描完所有字符后，将栈中剩余运算符依次弹出并加入后缀表达式。
+
+例如，中缀表达式 \texttt{A+B*(C-D)-E/F} 转后缀表达式的过程如\booktabref{tab:infix-to-postfix} 所示。
+\end{booktext}
+\booktable{中缀表达式 \texttt{A+B*(C-D)-E/F} 转后缀表达式的过程}{tab:infix-to-postfix}{%
+\begin{tabular}{c|>{\ttfamily}r|>{\ttfamily}c|>{\ttfamily}l|>{\ttfamily}c|l}
+\toprule
+步&\multicolumn{1}{c|}{待处理序列}&\multicolumn{1}{c|}{栈\quad 内}&\multicolumn{1}{c|}{后缀表达式}&\multicolumn{1}{c|}{扫描项}&\multicolumn{1}{c}{说\quad 明}\\\hline
+1&A+B*(C-D)-E/F&&&A&\texttt{A} 加入后缀表达式\\\hline
+2&+B*(C-D)-E/F&&A&+&\texttt{+}入栈\\\hline
+3&B*(C-D)-E/F&+&A&B&\texttt{B} 加入后缀表达式\\\hline
+4&*(C-D)-E/F&+&AB&*&\texttt{*}优先级高于栈顶，\texttt{*}入栈\\\hline
+5&(C-D)-E/F&+*&AB&(&\texttt{(}直接入栈\\\hline
+6&C-D)-E/F&+*(&AB&C&\texttt{C} 加入后缀表达式\\\hline
+7&-D)-E/F&+*(&ABC&-&栈顶为\texttt{(}，\texttt{-}直接入栈\\\hline
+8&D)-E/F&+*(-&ABC&D&\texttt{D} 加入后缀表达式\\\hline
+9&)-E/F&+*(-&ABCD&)&遇到\texttt{)}，弹出\texttt{-}，删除\texttt{(}\\\hline
+10&-E/F&+*&ABCD-&-&\texttt{-}优先级低于栈顶，依次弹出\texttt{*}、\texttt{+}，\texttt{-}入栈\\\hline
+11&E/F&-&ABCD-*+&E&\texttt{E} 加入后缀表达式\\\hline
+12&/F&-&ABCD-*+E&/&\texttt{/}优先级高于栈顶，\texttt{/}入栈\\\hline
+13&F&-/&ABCD-*+E&F&\texttt{F} 加入后缀表达式\\\hline
+14&&-/&ABCD-*+EF&&扫描结束，弹出剩余运算符\\\hline
+15&&&ABCD-*+EF/-&&结束\\\bottomrule
+\end{tabular}}
+\booktrack{栈的深度分析（2009、2012、2025）}
+\begin{booktext}
+所谓栈的深度，是指栈中元素最大个数。通常题目会给出入栈和出栈序列，要求计算栈所需%

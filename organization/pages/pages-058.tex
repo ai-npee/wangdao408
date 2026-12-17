@@ -1,0 +1,42 @@
+% Printed body page 58; continue the rounding modes enumerated on p57.
+\item \bookkai{截断法}：直接截取所需位数，丢弃后面的所有位，实现最为简单。对正数或负数来说，都是选择更接近原点的那个可表示数，也称为朝原点舍入。
+\end{booksteps}
+\bookpoint{溢出判断}
+\booktrack{浮点数运算时的溢出判断（2015）}
+\begin{booktext}
+在尾数规格化或舍入过程中，可能对阶码进行加减操作，因此需要判断指数是否溢出。在 IEEE 754 中，浮点数的溢出由阶码是否超出可表示范围决定；尾数溢出可通过右规修正，而真正的溢出仅发生在阶码上溢或下溢时。
+\end{booktext}
+\begin{booksteps}
+\item \bookbold{上溢判断。}尾数相加后若结果 $\ge2$，或舍入时尾数末位加 1 引发进位（如 $1.111\cdots+1=10.000\cdots$），则均需右规：尾数右移一位，阶码加 1。若原阶码已为最大正规格化值（单精度阶码字段为 11111110，对应真值 $+127$），加 1 后变为 11111111（该编码保留用于表示无穷大或 NaN），则视为指数上溢，通常会引发异常。
+\item \bookbold{下溢判断。}左规时尾数左移，阶码减 1。若阶码真值减至低于最小正规格化值（单精度 $-126$，双精度 $-1022$），则进入非规格化数范围（阶码字段为 0）。若结果进一步小于最小可表示非规格化数（如 $2^{-149}$ 或 $2^{-1074}$），则视为指数下溢，通常将结果置为\bookbold{机器零}。
+\end{booksteps}
+\begin{orgexample}{ex:float-add-ten-minus}
+设 $x$ 和 $y$ 为 float 型变量，$x=10.5$，$y=-120.625$，请给出 $x+y$ 的计算过程。
+\end{orgexample}\nobreak
+\orgsolution
+\begin{booktext}
+$x=10.5=(1010.1)_2=(1.0101)_2\times2^3$。其 IEEE 754 单精度：符号位为 0；阶码为 $3+127=130$，即 1000 0010；机器数（注意隐含尾数最高位）为 0;1000 0010;010 1000 0000 0000 0000 0000。
+
+$y=-120.625=-(1111000.101)_2=-(1.111000101)_2\times2^6$。其 IEEE 754 单精度：符号位为 1，阶码为 $6+127=133$，即 1000 0101；机器数为 1;1000 0101;111 0001 010 0000 0000 0000。
+\end{booktext}
+\begin{booksteps}
+\item \bookbold{对阶。}求阶差 $E_x-E_y=-3$。故将 $x$ 的尾数右移 3 位，阶码调整为 $E_y=133$。对阶后，$x$ 的尾数变为 $0.0010\ 1010\ 0000\ 0000\ 0000\ 000\quad\boldsymbol{0\ 0\ 0}$（含保留的附加位），此时无隐藏位。
+\item \bookbold{尾数相加。}$0.0010\ 1010\ 0000\ 0000\ 0000\ 000\quad\boldsymbol{0\ 0\ 0}+(-1.1110\ 0010\ 1000\ 0000\ 0000\ 000)=-1.1011\ 1000\ 1000\ 0000\ 0000\ 000\quad\boldsymbol{0\ 0\ 0}$（注意，附加位参与运算，但不会存储）。
+\item \bookbold{规格化。}尾数相加结果 $-1.1011100010\cdots\times2^6$，已是规格化形式。
+\item \bookbold{舍入。}单精度尾数保留 23 位，附加位全为 0，按就近舍入规则，直接截断。
+\end{booksteps}
+\begin{booktext}
+因此，$x+y$ 的机器数为 1;1000 0101;1011 1000 1000 0000 0000 000。
+
+其真值为 $-(1.101110001)_2\times2^6=-(1101110.001)_2=-110.125$。
+\end{booktext}
+\booksubsection{C 语言中的浮点数类型}\label{subsec:c-float-types}
+\booktrack{不同类型数据转换后数值的变化（2010）}
+\begin{booktext}
+C 语言中的 float 型和 double 型分别对应 IEEE 754 单精度和双精度浮点数。long double 型通常对应扩展双精度格式，其长度和格式依赖于编译器与目标平台。在 C 语言中，表达式中的赋值、运算或比较操作会触发自动类型转换，常见的转换序列为 $\mathrm{char}\to\mathrm{int}\to\mathrm{long}\to\mathrm{double}$ 和 $\mathrm{float}\to\mathrm{double}$，这些转换通常由范围和精度较低的类型向更高者进行，一般不会丢失信息。
+
+当不同类型的数据混合运算时，遵循类型提升原则：较低类型自动转换为较高类型。例如，long 与 int 运算时，先将 int 转换为 long，然后进行运算，结果为 long；float 与 double 运算时，先将 float 转换为 double，结果为 double。这类由编译器自动完成的转换称为隐式类型转换。
+\end{booktext}
+\booktrack{int 和 float 型的精度和范围分析（2017）}
+\begin{booksteps}
+\item int 转 float 时，虽然不会发生溢出，但由于 float 尾数（含隐藏位）仅 24 位有效，而 int

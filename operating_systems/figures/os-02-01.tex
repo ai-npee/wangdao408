@@ -1,0 +1,21 @@
+% Source page: pages-041
+\begin{tikzpicture}[x=1bp,y=-1bp,
+ every node/.style={font=\fontsize{7.15bp}{8.35bp}\selectfont,inner sep=1.2bp,align=center}]
+ \foreach \y/\yy in {36/59,82/108,177/190}{\fill[wdgray] (0,\y) rectangle (89,\yy);}
+ \draw[line width=.7bp] (0,0) rectangle (89,190);
+ \foreach \y in {16,36,59,82,108,132,153,177}{\draw[line width=.65bp] (0,\y)--(89,\y);}
+ \node at (44.5,8) {操作系统内核区};
+ \node at (44.5,25.5) {用户栈\\（运行时创建）};
+ \node at (44.5,71) {共享库的存储映射区};
+ \node at (44.5,119) {动态生成的堆\\（运行时由malloc创建）};
+ \node at (44.5,142.8) {读/写数据段\\（.data、.bss）};
+ \node at (44.5,165) {只读代码段\\（.init、.text、.rodata）};
+ \node at (44.5,183.4) {未使用区};
+ \foreach \y/\addr in {2/0×FFFFFFFF,14/0×C0000000,81/0×40000000,176/0×08048000,190/0}{\node[anchor=east] at (-1.3,\y){\addr};}
+ \node[anchor=west] at (96,8) {用户代码\\不可见区};
+ \node[anchor=west] at (104,36) {\%esp（栈指针）};
+ \node[anchor=west] at (92,71) {共享函数库代码\\所在区域};
+ \node[anchor=west] at (99,155) {从可执行文件\\装入的数据及代码};
+ \draw[decorate,decoration={brace,amplitude=3.4bp},line width=.55bp] (91,177)--(91,132);
+ \foreach \xx/\ya/\xb/\yb in {92.5/15/92.5/0.5,101/36/89.5/36,44.5/37/44.5/47,44.5/58/44.5/48.5,44.5/107/44.5/94.5}{\draw[->,>=stealth,line width=.62bp] (\xx,\ya)--(\xb,\yb);}
+\end{tikzpicture}%

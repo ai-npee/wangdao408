@@ -1,0 +1,46 @@
+% Source printed p307 (continues the controller elements list).
+\begin{booksteps}\setcounter{enumi}{2}
+\item \bookkai{I/O 逻辑}。用于实现对设备的控制。它通过控制线与 CPU 交互，对接收的 I/O 命令进行译码，并依据目标地址识别相应设备。CPU 启动设备时，向控制器发送启动命令及目标地址，由 I/O 逻辑完成解析并控制指定的设备。
+\end{booksteps}
+\begin{booktext}
+设备控制器的主要功能有：\bookcircled{1} \bookkai{接收并识别命令}，例如磁盘控制器可响应 CPU 发出的读、写、寻道等命令；\bookcircled{2} \bookkai{完成数据交换}，包括 CPU 与控制器之间以及控制器与设备之间的数据传输；\bookcircled{3} \bookkai{标识并报告设备状态}，供 CPU 查询与处理；\bookcircled{4} \bookkai{地址识别}；\bookcircled{5} \bookkai{数据缓冲}；\bookcircled{6} \bookkai{差错控制}。
+
+以磁盘控制器为例：当它接收到一条读命令（如“读取第 11408 个扇区”）后，会自动将线性扇区号转换为对应的柱面号、盘面号和扇区号，并控制磁头定位、等待旋转延迟、读取数据，最终将数据可靠地传送到内存。操作系统只需发出命令，而无须关心底层硬件的具体实现细节。
+\end{booktext}
+\bookpoint{I/O 接口的类型}
+\begin{booktext}
+从不同角度看，I/O 接口可分为以下类型。
+\end{booktext}
+\begin{booksteps}
+\item 按数据传送方式（设备与接口一侧），可分为\bookkai{并行接口}（一个字节或一个字的所有位同时传送）和\bookkai{串行接口}（一位一位地有序传送），接口需完成相应的并/串或串/并格式转换。
+\item 按主机访问设备的控制方式，可分为\bookkai{程序查询接口}、\bookkai{中断接口}和 \bookkai{DMA 接口}等。
+\item 按功能灵活性，可分为\bookkai{可编程接口}（通过编程改变接口功能）和\bookkai{不可编程接口}。
+\item 按设备类型的不同，可分为\bookkai{字符设备接口}、\bookkai{块设备接口}和\bookkai{网络设备接口}。
+\end{booksteps}
+\bookpoint{I/O 端口}
+\begin{booktext}
+I/O 端口是指设备控制器中可被 CPU 访问的寄存器，主要包括以下三类：
+\end{booktext}
+\begin{bookbullets}
+\item \bookkai{数据寄存器}：缓存从设备送来的输入数据，或暂存 CPU 发出的输出数据。
+\item \bookkai{状态寄存器}：保存设备的状态或执行结果，供 CPU 读取。
+\item \bookkai{控制寄存器}：由 CPU 写入，用于启动操作或设置设备的工作模式。
+\end{bookbullets}
+\begin{osiofigurepair}{185bp}{figures/os-05-02}{独立编址 I/O 和内存映射 I/O}{fig:os-io-port-addressing}
+为使 CPU 能够访问 I/O 端口，必须对各端口进行编址，每个端口对应一个唯一的端口地址。常见的编址方式主要有\bookbold{独立编址}和\bookbold{统一编址}两种，如\bookfigref{fig:os-io-port-addressing}所示。
+
+\bookkai{（1）独立编址（I/O 映射方式）}
+
+独立编址为 I/O 端口建立一个\bookbold{独立于主存的地址空间}。I/O 端口地址与内存地址在逻辑上完全分离，\bookbold{地址值可以相同，但由于属于不同地址空间，不会发生冲突}。CPU 通过专用的 I/O 指令（如 x86 中的 IN 和 OUT）访问 I/O 端口，指令中的地址字段指定端口号。
+\end{osiofigurepair}
+\begin{booktext}
+优点：I/O 端口数量远少于内存单元，所需地址线较少，译码电路简单，寻址速度快；使用专用 I/O 指令，使程序中的 I/O 操作清晰可辨，便于阅读与调试。
+
+缺点：I/O 指令功能有限，通常仅支持简单的数据传输，程序设计灵活性较差；CPU 需同时提供\bookbold{存储器读/写}和\bookbold{I/O 读/写}两组控制信号，增加了控制逻辑的复杂性。
+
+\bookkai{（2）统一编址（内存映射方式）}
+
+统一编址将\bookbold{部分主存地址空间分配给 I/O 端口}，使 I/O 端口与内存单元共享同一地址空间。通过地址范围即可区分访问目标（如高地址段映射到 I/O 设备），因此无须专用 I/O 指令，CPU 使用普通的\bookkai{访存指令}（如加载和存储指令）即可访问 I/O 端口。
+
+优点：无须专用 I/O 指令，使得编程更加灵活；I/O 端口可获得较大的编址空间；I/O 访问的保护机制可由虚拟存储管理系统统一实现，无须额外硬件支持。
+\end{booktext}

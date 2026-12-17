@@ -1,0 +1,21 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,
+treen/.style={circle,draw,minimum size=13.2bp,inner sep=0pt,line width=.78bp}]
+\foreach \dsN/\dsX/\dsY in {A/27/7,B/0/34,C/27/34,D/54/34,E/76/7,F/76/34,G/117/7,H/98/34,I/136/34}
+ \node[treen](u\dsN)at(\dsX,\dsY){$\dsN$};
+\foreach \dsP/\dsC in {A/B,A/C,A/D,E/F,G/H,G/I}\draw(u\dsP)--(u\dsC);
+\foreach \dsP/\dsC in {B/C,C/D,H/I}\draw[dotted](u\dsP)--(u\dsC);
+\node at(30,22){$\times$};\node at(44,20){$\times$};\node at(130,20){$\times$};
+\foreach \dsN/\dsX/\dsY in {A/29/75,B/12/91,C/30/106,D/48/120,E/79/75,F/63/91,G/126/75,H/110/91,I/129/106}
+ \node[treen](v\dsN)at(\dsX,\dsY){$\dsN$};
+\foreach \dsP/\dsC in {A/B,B/C,C/D,E/F,G/H,H/I}\draw(v\dsP)--(v\dsC);
+\draw[dotted](vA)--(vE)--(vG);
+\draw[<->,>=Latex](53,50)--(53,66);
+\node[anchor=west]at(66,59){树与二叉树对应};
+\foreach \dsN/\dsX/\dsY in {A/235/11,B/212/33,C/226/57,D/241/80,E/262/33,F/251/57,G/279/57,H/263/80,I/278/102}
+ \node[treen](w\dsN)at(\dsX,\dsY){$\dsN$};
+\foreach \dsP/\dsC in {A/B,A/E,B/C,C/D,E/F,E/G,G/H,H/I}\draw(w\dsP)--(w\dsC);
+\draw[<->,>=Latex](164,30)--(189,30);
+\node at(176,17){森林与二叉树对应};
+\draw[<->,>=Latex](168,85)--(187,67);
+\node at(181,94){树根相连并旋转};
+\end{tikzpicture}%

@@ -1,0 +1,39 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.5}{9.1},line width=.56bp,>={Stealth[length=4.1bp,width=3.3bp]},flow/.style={->},reg/.style={draw,minimum width=21bp,minimum height=12.8bp,inner sep=0}]
+\path[use as bounding box] (-1,-1) rectangle (289,97);
+\draw[line width=2.05bp] (0,95)--(287,95);
+\foreach \x/\key/\n in {30/a/ACC,64/mo/MO,103/x/X,144/ir/IR,175/pc/PC,206/xr/XR,233/mar/MAR,270/mdr/MDR}{
+\node[reg] (\key) at (\x,75){\n};}
+\foreach \xx/\k in {30/a,103/x,144/ir,175/pc,206/xr,233/mar}{\draw[flow] (\xx,95)--(\k.north);}
+\draw[<->] (a.east)--(mo.west);
+\draw[<->] (270,81.4)--(270,95);
+\draw (48.8,50.7)--(92.8,50.7)--(81.9,31.8)--(59.8,31.8)--cycle;
+\node at (71,40.8){ALU};
+\node[reg,minimum width=31.2bp] (latch) at (71.2,12){LATCH};
+\draw[flow] (71,31.8)--(latch.north);
+\draw[flow] (71.2,5.6)--(71.2,0)--(5.7,0)--(5.7,95);
+\draw[flow] (12.7,58.6)--(12.7,95);
+\draw[flow] (12.7,58.6)--(59.2,58.6)--(59.2,50.7);
+\draw[flow] (30,68.6)--(30,58.6);
+\draw[flow] (64,68.6)--(64,61.2)--(79.2,61.2)--(79.2,95);
+\draw[flow] (103,68.6)--(103,61.5)--(83,61.5);
+\draw[flow] (83,95)--(83,50.7);
+\draw[flow] (100.4,39.3)--(86.5,39.3); \node[anchor=west,inner sep=.4bp] at (101,39.3){Ki};
+\draw (153,50.7)--(197,50.7)--(185.8,31.8)--(164.2,31.8)--cycle;
+\node[align=center,inner sep=0] at (175,42.0){地址\\加法器};
+\node[reg,minimum width=26bp] (ear) at (174.5,13.2){EAR};
+\draw[flow] (174.5,31.8)--(ear.north);
+\draw[flow] (174.5,6.8)--(174.5,0)--(121.3,0)--(121.3,95);
+\draw[flow] (127,57)--(127,95);
+\draw (127,57)--(162.2,57)--(162.2,50.7);
+\draw[flow] (144,68.6)--(144,57);
+\draw[flow] (159.3,60.3)--(159.3,95);
+\draw[flow] (159.3,60.3)--(183,60.3)--(183,50.7);
+\draw (175,68.6)--(175,60.3);
+\draw[flow] (206,68.6)--(206,61)--(190.2,61)--(190.2,50.7);
+\draw[flow] (202,39.7)--(190.6,39.7); \node[anchor=west,inner sep=.4bp] at (202.5,39.7){+};
+\node[reg] (mem) at (233,44.2){M};
+\draw[flow] (mar.south)--(mem.north);
+\draw[flow] (254.5,45.4)--(mem.east); \node[anchor=west,inner sep=.8bp] at (254.5,45.4){W/\(\overline{\mathrm R}\)};
+\draw[flow] (233,26.3)--(mem.south);
+\draw[flow] (233,26.3)--(270,26.3)--(270,68.6);
+\end{tikzpicture}

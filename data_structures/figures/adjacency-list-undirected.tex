@@ -1,0 +1,9 @@
+\begin{tikzpicture}[ds tree panels]
+\DSTreePictureNodes{a/0/5/1,b/42/5/2,c/70/25/3,d/42/46/4,e/0/46/5}
+\DSTreePictureEdges{a/b,a/e,b/c,b/e,b/d,c/d,d/e}
+\node at(35,73){\booksubfig{无向图 $G$}};
+\begin{scope}[shift={(105,0)}]
+\DSGraphListRow{1}{2,5}\DSGraphListRow{2}{1,5,3,4}\DSGraphListRow{3}{2,4}\DSGraphListRow{4}{2,5,3}\DSGraphListRow{5}{4,1,2}
+\node at(82,73){\booksubfig{无向图 $G$ 的邻接表的表示}};
+\end{scope}
+\end{tikzpicture}%

@@ -1,0 +1,53 @@
+% Source page: pages-073; opening paragraph completes answer 28 from p72.
+\begin{booktext}
+此时可以有如下 4 种操作：\bookcircled{1} $e$ 入栈后出栈，则出栈序列为 $decba$；\bookcircled{2} $c$ 出栈，$e$ 入栈后出栈，出栈序列为 $dceba$；\bookcircled{3} $cb$ 出栈，$e$ 入栈后出栈，出栈序列为 $dcbea$；\bookcircled{4} $cba$ 出栈，$e$ 入栈后出栈，出栈序列为 $dcbae$。思路和上面其实一样。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+显然，3 之后的 $4,5,\cdots,n$ 都是 $P_3$ 可取的数（一直入栈直到该数入栈后马上出栈）。接下来分析 1 和 2 是否可取：$P_1$ 可以是 3 之前入栈的数（可能是 1 或 2），也可以是 4，当 $P_1=1$ 时，$P_3$ 可取 2；当 $P_1=2$ 时，$P_3$ 可取 1。因此，$p_3$ 可能取除 3 外的所有数，个数为 $n-1$。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+按题意，出入栈操作的过程\bookxref{tab:stack-answer-push-pop}{如下}：
+\end{booktext}
+\bookgrid{\leavevmode\booktarget{tab:stack-answer-push-pop}\begin{tabular}{c|c|c}
+\hline
+\makebox[69bp]{操作}&\makebox[77bp]{栈内元素}&\makebox[67bp]{出栈元素}\\\hline
+\texttt{Push}&$a$&\\\hline
+\texttt{Push}&$a\ b$&\\\hline
+\texttt{Pop}&$a$&$b$\\\hline
+\texttt{Push}&$a\ c$&\\\hline
+\texttt{Pop}&$a$&$c$\\\hline
+\texttt{Push}&$a\ d$&\\\hline
+\texttt{Push}&$a\ d\ e$&\\\hline
+\texttt{Pop}&$a\ d$&$e$\\\hline
+\end{tabular}}
+\begin{booktext}
+因此，出栈序列为 $b,c,e$。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+通过模拟出入栈操作，可以判断入栈序列 \texttt{in} 和出栈序列 \texttt{out} 是否合法。因此，已知 \texttt{in} 序列可以判断 \texttt{out} 序列是否为可能的出栈序列；已知 \texttt{out} 序列也可以判断 \texttt{in} 序列是否为可能的入栈序列，选项 A 和 B 错误。若每个元素入栈后立即出栈，则 \texttt{in} 序列和 \texttt{out} 序列相同，选项 C 错误。若所有元素都入栈后才依次出栈，则 \texttt{in} 序列和 \texttt{out} 序列互为倒序，选项 D 正确。
+\end{booktext}
+\bookgroup{综合应用题}
+\bookanswer{【解答】}
+\begin{dssidetext}
+$CD$ 出栈后的状态如\bookxref{fig:stack-answer-two-leave}{右图}所示。
+
+此时有如下 3 种操作：\bookcircled{1} $E$ 入栈后出栈，出栈序列为 $CDEBA$；\bookcircled{2} $B$ 出栈，$E$ 入栈后出栈，出栈序列为 $CDBEA$；\bookcircled{3} $B$ 出栈，$A$ 出栈，$E$ 入栈后出栈，出栈序列为 $CDBAE$。
+\end{dssidetext}%
+\begin{minipage}[t]{108bp}\vspace{0pt}\raggedleft
+\booktargettop{fig:stack-answer-two-leave}{\input{figures/stack-answer-two-leave}}\end{minipage}\par
+\begin{booktext}
+所以，以 $CD$ 开头的出栈序列有 $CDEBA$、$CDBEA$、$CDBAE$ 三种。
+\end{booktext}
+\bookanswer{【解答】}
+\begin{booktext}
+能得到出栈序列 $BCAED$。可由 $A$ 入，$B$ 入，$B$ 出，$C$ 入，$C$ 出，$A$ 出，$D$ 入，$E$ 入，$E$ 出，$D$ 出得到。不能得到出栈序列 $DBACE$。若出栈序列以 $D$ 开头，说明在 $D$ 之前的入栈元素是 $A$、$B$ 和 $C$，三个元素中 $C$ 是栈顶元素，$B$ 和 $A$ 不可能早于 $C$ 出栈，所以不可能得到出栈序列 $DBACE$。
+\end{booktext}
+\bookanswer{【解答】}
+\begin{dsanswersteps}
+\DSAnswerStep{选项 A、D 合法，而选项 B、C 不合法。在 B 中，先入栈 1 次，再连续出栈 2 次，错误。}
+在选项 C 中，入栈和出栈次数不一致，会导致最终的栈不空。选项 A、D 均为合法序列，请自行模拟。注意，在操作过程中，入栈次数一定大于或等于出栈次数；结束时，栈一定为空。
+
+\noindent\hspace*{\parindent}\stepcounter{dsanswerstep}\arabic{dsanswerstep}）设被判定的操作序列已存入一维数组 A 中。算法的基本设计思想：依次逐一扫描入栈出栈序列（由 I 和 O 组成的字符串），每扫描至任意一个位置均需检查出栈次数（O 的个数）是否%

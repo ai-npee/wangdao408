@@ -1,0 +1,23 @@
+% Source page: pages-271; distinguish each last-level layout exactly.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{9}{11},every node/.style={inner sep=0bp}]
+\tikzset{tn/.style={draw,circle,minimum size=7.1bp,inner sep=0bp,line width=.62bp}}
+\foreach \xx/\yy/\option/\type in {0/0/A/1,151/0/B/2,0/-55/C/3,151/-55/D/4}{
+ \begin{scope}[shift={(\xx,\yy)}]
+  \node[anchor=east]at(0,0){\option.};
+  \foreach \id/\x/\y in {r/53/0,l/36/-14,h/70/-14,a/26/-28,b/46/-28,c/60/-28,d/80/-28}{\node[tn](\id)at(\x,\y){};}
+  \foreach \a/\b in {r/l,r/h,l/a,l/b,h/c,h/d}{\draw(\a)--(\b);}
+  \ifnum\type=1
+   \foreach \top/\x in {a/15,b/35,c/49}{\node[tn](e)at(\x,-42){};\draw(\top)--(e);}
+  \fi
+  \ifnum\type=2
+   \foreach \top/\x in {a/15,b/35,c/71,d/91}{\node[tn](e)at(\x,-42){};\draw(\top)--(e);}
+  \fi
+  \ifnum\type=3
+   \foreach \top/\x in {b/35,c/71}{\node[tn](e)at(\x,-42){};\draw(\top)--(e);}
+  \fi
+  \ifnum\type=4
+   \foreach \top/\x in {a/15,c/49,d/69}{\node[tn](e)at(\x,-42){};\draw(\top)--(e);}
+  \fi
+ \end{scope}
+}
+\end{tikzpicture}

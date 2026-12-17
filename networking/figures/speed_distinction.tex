@@ -1,0 +1,24 @@
+% Source page: pages-029
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.63bp,>=Stealth,
+ every node/.style={inner sep=.7bp,font=\fontsize{7.1bp}{8.7bp}\selectfont}]
+\draw[line width=.75bp](0,0)rectangle(332,120);
+\node[align=right,anchor=east]at(67,60){链路带宽=1Mb/s\\或链路传输速率=1Mb/s};
+\foreach \i in {1,2,3}{
+ \pgfmathsetmacro\y{28+37.5*(\i-1)}
+ \draw[->](102,\y)--(315,\y);\draw[->](102,\y)--(102,{\y-27});
+ \node[anchor=east]at(99,{\y-7}){\(t=\mathrm{\i\,\mu s}\)};
+ \foreach \j in {0,...,3}{
+ \pgfmathsetmacro\x{102+65*\j}
+ \pgfmathtruncatemacro\val{200*\j}
+ \ifnum\j>0\draw[black!60,line width=.4bp](\x,{\y-8})--(\x,\y);\node at(\x,{\y+5}){\val m};\else\node at(\x,{\y+5}){0};\fi
+ }
+ \foreach \j in {1,...,\i}{
+ \pgfmathsetmacro\x{102+65*(\j-1)}
+ \pgfmathtruncatemacro\b{\i-\j+1}
+ \filldraw[fill=black!14](\x,{\y-17.3})rectangle + (65,17.3);
+ \node at({\x+32.5},{\y-8.6}){第\b 比特};
+ }
+ \draw[black!13,line width=2.6bp,-{Stealth[length=4.6bp,width=4.8bp]}]({102+65*\i},{\y-8.6})--({118+65*\i},{\y-8.6});
+ \node at(317,{\y+6}){距离};
+}
+\end{tikzpicture}

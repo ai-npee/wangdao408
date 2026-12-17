@@ -1,0 +1,33 @@
+% Source page: pages-359; choice answers 14–18 and four original vector sequences.
+\bookanswer{D}
+\begin{booktext}
+红黑树和二叉查找树的中序序列是有序序列，从根结点到任意叶结点的路径不能保证是有序的。哈夫曼树是根据权值按一定规则构造的树，和关键字次序无关。若是小根堆，则从根结点到任意叶结点的路径是升序序列；若是大根堆，则从根结点到叶结点的路径是降序序列。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+插入关键字 3 后，堆的变化过程如\bookxref{fig:min-heap-insert-3-answer-15}{下图}所示。
+\end{booktext}
+\begin{center}
+\booktargettop{fig:min-heap-insert-3-answer-15}{\input{figures/min-heap-insert-3-answer-15}}
+\end{center}
+\bookanswer{B}
+\begin{booktext}
+首先 18 与 10 比较，交换；18 与 25 比较，不交换。共比较 2 次，调整过程如\bookxref{fig:max-heap-insert-18-answer-16}{下图}所示。
+\end{booktext}
+\begin{center}
+\booktargettop{fig:max-heap-insert-18-answer-16}{\input{figures/max-heap-insert-18-answer-16}}
+\end{center}
+\bookanswer{C}
+\begin{booktext}
+删除 8 后，将 12 移动到堆顶，第一次是 15 和 10 比较，第二次是 10 和 12 比较并交换，第三次还需比较 12 和 16，所以比较次数为 3。
+\end{booktext}
+\begin{center}
+\input{figures/min-heap-delete-8-answer-17}
+\end{center}
+\bookanswer{A}
+\begin{booktext}
+要熟练掌握建堆和调整堆的方法，从序列末尾开始向前遍历，变换过程如\bookxref{fig:max-heap-build-answer-18}{下图}所示。
+\end{booktext}
+\begin{center}
+\booktargettop{fig:max-heap-build-answer-18}{\input{figures/max-heap-build-answer-18}}
+\end{center}

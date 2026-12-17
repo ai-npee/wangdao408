@@ -1,0 +1,6 @@
+\begin{tikzpicture}[ds tree panels,dstree/.append style={minimum size=10.6bp,line width=.52bp}]
+\DSTreePictureNodes{a/51/0/44,b/29/19/19,c/73/19/25,d/12/38/9,e/85/38/14,f/23/57/5}
+\foreach \k/\x/\y/\v in {g/46/38/10,h/62/38/11,i/0/57/4,j/16/76/2,k/30/76/3,l/78/57/6,m/93/57/8}
+ \node[dstree,fill=black!10](d\k)at(\x,\y){\v};
+\DSTreePictureEdges{b/a,c/a,d/b,g/b,h/c,e/c,i/d,f/d,j/f,k/f,l/e,m/e}
+\end{tikzpicture}%

@@ -1,0 +1,43 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.63bp,font=\wdsize{7.65}{9.1}]
+\input{figures/ch4_exercise_devices}
+\draw(-99,95)--(102,95) (-57,88)--(-57,13) (-105,54)--(-68,54) (-105,14)--(-68,14)
+ (-47,14)--(-10,14) (43,89)--(43,56);
+\node[cloud,cloud puffs=11,cloud puff arc=117,aspect=2.05,fill=blue!15!gray!38,inner sep=.6bp,minimum width=51.5bp,minimum height=21bp]at(-117,94.9){Internet};
+\pic[scale=1.12]at(-57,96){reviewrouter={R/1}};
+\pic[scale=.84]at(43,99){reviewswitch=2};
+\node[fill=blue!10!gray!20,draw=black!75,minimum width=23.7bp,minimum height=20bp,inner sep=0bp]at(-57,54){设备1};
+\node[fill=blue!10!gray!20,draw=black!75,minimum width=23.7bp,minimum height=20bp,inner sep=0bp]at(-57,14){设备2};
+\foreach \x/\y/\lab in {-111/53/H1,-111/13/H2,-4.8/13/H3}{
+ \pic[scale=1.21]at(\x,\y){reviewtower};
+ \node[anchor=north,inner sep=0bp]at(\x-3.2,\y-10.1){\lab};}
+\begin{scope}[shift={(93,97)}]
+\filldraw[fill=black!10,line width=.8bp](-10,7)--(1,13.7)--(10,9.8)--(0,3.5)--cycle;
+\filldraw[fill=black!27,line width=.8bp](-10,7)--(0,3.5)--(0,-14)--(-10,-9.8)--cycle;
+\filldraw[fill=black!20,line width=.8bp](0,3.5)--(10,9.8)--(10,-8.5)--(0,-14)--cycle;
+\draw(-8,2)--(-4,.2) (-8,-.4)--(-4,-2.2) (-8,-6)--(-4,-7.8);
+\end{scope}
+\begin{scope}[shift={(43,55)}]
+\filldraw[fill=black!50](-7,0)--(-1,3.5)--(10,2)--(4,-1.5)--cycle;
+\filldraw[fill=black!64](-7,0)--(4,-1.5)--(4,-5)--(-7,-3.5)--cycle;
+\filldraw[fill=black!38](4,-1.5)--(10,2)--(10,-1.5)--(4,-5)--cycle;
+\draw[line width=.6bp](-4,.7)--(-4,10) (4,1.2)--(4,10);
+\foreach \r in {2.2,4.1,5.8}{\draw[gray,line width=.48bp]({.1-\r},9.8)arc[start angle=180,end angle=262,x radius=\r bp,y radius=1.65bp] ({.1+\r},9.8)arc[start angle=0,end angle=-82,x radius=\r bp,y radius=1.65bp];}
+\end{scope}
+\newcommand\wifipclaptop[2]{
+\begin{scope}[shift={(#1,#2)}]
+\draw[fill=blue!10!black!12,line width=.57bp](-5,2)--(5,-.15)--(8,7.3)--(-2.2,9.5)--cycle;
+\draw[fill=white,line width=.4bp](-4.1,2.4)--(4.3,.85)--(7,6.8)--(-1.7,8.5)--cycle;
+\draw[fill=blue!13!black!20,line width=.57bp](-5,2)--(5,-.15)--(.3,-4.4)--(-9.8,-2.2)--cycle;
+\foreach \r in {2,4.2,6.4}{\draw[gray,line width=.48bp](1.6-\r,13.3)arc[start angle=180,end angle=262,x radius=\r bp,y radius=1.55bp] (1.6+\r,13.3)arc[start angle=0,end angle=-82,x radius=\r bp,y radius=1.55bp];}
+\end{scope}}
+\wifipclaptop{41.7}{15.4}\wifipclaptop{96.2}{37.6}
+\node[align=left,anchor=west,inner sep=0bp]at(-42,107){192.168.0.1/25\\00-11-11-11-11-A1\\E0};
+\node[anchor=south east,inner sep=0bp]at(36,102.5){S};
+\node[align=center,anchor=north,inner sep=0bp]at(93,80){DHCP服务器\\192.168.0.2/25\\00-11-11-11-11-B1};
+\node[anchor=east,inner sep=0bp]at(34,57){AP};
+\node[anchor=east,inner sep=0bp]at(34,50){00-11-11-11-11-C1};
+\node[anchor=east,inner sep=0bp]at(31.5,17.3){H4};
+\node[align=center,anchor=north,inner sep=0bp]at(40.4,8.3){192.168.0.3/25\\00-11-11-11-11-D1};
+\node[anchor=east,inner sep=0bp]at(85.5,42.2){H5};
+\node[align=center,anchor=north,inner sep=0bp]at(95.2,30.2){192.168.0.4/25\\00-11-11-11-11-E1};
+\end{tikzpicture}

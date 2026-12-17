@@ -1,0 +1,61 @@
+% Source page: pages-215; BFS code and opening of consecutive p215–216 example.
+\begin{booktext}
+广度优先搜索算法的实现如下：
+\end{booktext}
+\begin{bookannotatedcode}
+bool visited[MAX_VERTEX_NUM];          //访问标记数组
+void BFSTraverse(Graph G){              //对图 G 进行广度优先遍历
+    for(i=0;i<G.vexnum;++i)
+        visited[i]=FALSE;               //访问标记数组初始化
+    InitQueue(Q);                       //初始化辅助队列 Q
+    for(i=0;i<G.vexnum;++i)             //从 0 号顶点开始遍历
+        if(!visited[i])                 //对每个连通分量调用一次 BFS()
+            BFS(G,i);                  //若 ¤DSVisitedVertexI«» 未访问过，从 ¤DSVisitedVertexI«» 开始调用 BFS()
+}
+\end{bookannotatedcode}
+\begin{booktext}
+基于\textbf{邻接表}的广度优先搜索实现如下：
+\end{booktext}
+\begin{dswidecode}[17bp]
+void BFS(ALGraph G,int i){
+    visit(i);                             //访问初始顶点 i
+    visited[i]=TRUE;                      //对 i 做已访问标记
+    EnQueue(Q,i);                         //顶点 i 入队
+    while(!QueueEmpty(Q)){
+        DeQueue(Q,v);                     //队首顶点 v 出队
+        for(p=G.vertices[v].firstarc;p;p=p->nextarc){ //检测 v 的所有邻接点
+            w=p->adjvex;
+            if(visited[w]==FALSE){
+                visit(w);                //w 为 v 的尚未访问的邻接点，访问 w
+                visited[w]=TRUE;         //对 w 做已访问标记
+                EnQueue(Q,w);           //顶点 w 入队
+            }
+        }
+    }
+}
+\end{dswidecode}
+\begin{booktext}
+基于\textbf{邻接矩阵}的广度优先搜索实现如下：
+\end{booktext}
+\begin{dsbalancedcode}
+void BFS(MGraph G,int i){
+    visit(i);                             //访问初始顶点 i
+    visited[i]=TRUE;                      //对 i 做已访问标记
+    EnQueue(Q,i);                         //顶点 i 入队
+    while(!QueueEmpty(Q)){
+        DeQueue(Q,v);                    //队首顶点 v 出队
+        for(w=0;w<G.vexnum;w++)          //检测 v 的所有邻接点
+            if(visited[w]==FALSE&&G.edge[v][w]==1){
+                visit(w);               //w 为 v 的尚未访问的邻接点，访问 w
+                visited[w]=TRUE;         //对 w 做已访问标记
+                EnQueue(Q,w);           //顶点 w 入队
+            }
+    }
+}
+\end{dsbalancedcode}
+\begin{booktext}
+辅助数组 \texttt{visited[]} 用于标记顶点是否已被访问，初始值均为 \texttt{FALSE}。在遍历过程中，一旦顶点 $v_i$ 被访问，立即置 \texttt{visited[i]=TRUE}，以防止重复访问。
+\end{booktext}
+\booktrack{广度优先遍历的过程（2013）}
+\begin{dssidetext}[313bp]
+给定图 $G$ 如\bookfigref{fig:graph-bfs-traversal-example} 所示，假设从顶点 $a$ 开始遍历，BFS 的执行过程如下：$a$ 先入队；队列非空，取出 $a$，发现其邻接点 $b$ 和 $c$ 均未访问，依次访问并入队；取出 $b$，访问其未访问的邻接点 $d$ 和 $e$，并入队（$a$ 虽与 $b$ 也邻接，但已访问，故跳过）；取出 $c$，访问其未访问的邻接点 $f$ 和 $g$，并入队；取出 $d$，其邻接点均已访问，无操作；取出 $e$，访问其未访问邻%

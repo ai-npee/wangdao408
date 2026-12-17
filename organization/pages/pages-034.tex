@@ -1,0 +1,16 @@
+% Source page: pages-034
+\bookfigure{figures/lookahead-carry}{一个 4 位全先行进位加法器}{fig:parallel-carry}
+\bookpoint{带标志加法器}
+\begin{booktext}
+对于 $n$ 位加法器来说，除了得到运算结果外，还要关注加法运算过程中是否发生了溢出、结果的正负性、结果是否为零等，这些信息对于程序的执行控制非常关键。为此，在 $n$ 位加法器的基础上增加了额外的逻辑电路，不仅支持计算和/差，还能生成以下标志位：OF、CF、SF 和 ZF，每个标志占 1 位。\bookfigref{fig:flag-adder} 展示了用全加器实现 $n$ 位带标志加法器的电路示意图。
+\end{booktext}
+\bookfigure{figures/flag-adder}{用全加器实现 $n$ 位带标志加法器的电路}{fig:flag-adder}
+\begin{booktext}
+在\bookfigref{fig:flag-adder} 中，溢出标志 OF 通过检测最高有效位的进位输入 $C_{n-1}$ 与进位输出 $C_n$ 是否不同决定，即 $\mathrm{OF}=C_n\oplus C_{n-1}$，用于判断有符号数加法运算是否溢出：$\mathrm{OF}=1$ 表示溢出，$\mathrm{OF}=0$ 表示未溢出。符号标志 SF 等于结果的最高有效位，即 $\mathrm{SF}=F_{n-1}$，用于指示有符号数加法运算结果的正负性：$\mathrm{SF}=0$ 表示结果为正，$\mathrm{SF}=1$ 表示结果为负。零标志 ZF 在结果的所有位均为 0 时设置为 1，用于指示加减运算的结果是否为零：$\mathrm{ZF}=1$ 表示结果为 0，$\mathrm{ZF}=0$ 表示结果非零。进位/借位标志 CF 用于判断无符号数的加减运算是否发生溢出：$\mathrm{CF}=1$ 表示溢出，$\mathrm{CF}=0$ 表示未溢出。
+\end{booktext}
+\bookpoint{算术逻辑单元（ALU）}
+\begin{booktext}
+ALU 是一种功能较强的组合逻辑电路，能够执行多种算术与逻辑运算。其中，加法和减法由带标志加法器直接完成；乘法和除法则通常通过 ALU 配合控制逻辑，以多次加减和移位的方式迭代实现。此外，ALU 还能执行与、或、非等基本逻辑运算。其基本结构如\bookfigref{fig:alu-structure} 所示：$A$ 和 $B$ 为两个 $n$ 位操作数输入端，$C_{\mathrm{in}}$ 为进位输入端，ALUop 为操作控制信号，用于选择 ALU 执行的具体功能。例如，当 ALUop 选择加法（Add）时，ALU 输出 $A+B+C_{\mathrm{in}}$。ALUop 的位数决定了可支持的操作种类数量。例如，3 位 ALUop 最多可支持 8 种不同操作。
+
+\bookfigref{fig:one-bit-alu} 展示了一位 ALU 的结构，可完成“与”“或”“加法”三种操作。其中，加法由一个全加器实现，逻辑运算由专用门电路并行计算，最终通过多路选择器（MUX）根据 ALUop 选择输出结果。由于有 3 种操作，ALUop 至少需要 2 位。
+\end{booktext}

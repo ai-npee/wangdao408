@@ -1,0 +1,34 @@
+% Source page: pages-295
+\NetProofPage
+\booksubsection{本节习题精选}
+\bookgroup{单项选择题}
+\bookquestion{下面的（\quad）协议中，客户与服务器之间采用面向无连接的协议进行通信。}
+\bookchoices[mode=four]{FTP}{SMTP}{DNS}{HTTP}
+\bookquestion{从协议分析的角度，WWW 服务的第一步操作是浏览器对服务器的（\quad）。}
+\bookchoices[mode=two]{请求地址解析}{传输连接建立}{请求域名解析}{会话连接建立}
+\bookquestion{TCP 和 UDP 的一些端口保留给一些特定的应用使用。为 HTTP 保留的端口号为（\quad）。}
+\bookchoices[mode=two]{TCP 的 80 端口}{UDP 的 80 端口}{TCP 的 25 端口}{UDP 的 25 端口}
+\bookquestion{从某个已知的 URL 获得一个万维网文档时，若该万维网服务器的 IP 地址开始时并不知道，则需要用到的应用层协议有（\quad），需要用到的传输层协议有（\quad）。}
+\setcounter{netpick}{0}
+\NetPickFour[mode=four]{FTP、HTTP}{DNS、FTP}{DNS、HTTP}{TELNET、HTTP}
+\NetPickFour[mode=four]{UDP}{TCP}{UDP、TCP}{TCP、IP}
+\bookquestion{万维网上的每个页面都有唯一的地址，这些地址统称（\quad）。}
+\bookchoices[mode=two]{IP 地址}{域名地址}{统一资源定位符}{WWW 地址}
+\bookquestion{使用鼠标单击一个万维网文档时，若该文档除有文本外，\hfil\break 还有三幅 gif 图像，则在 HTTP/1.0 中需要建立（\quad）次 TCP 连接。}
+\bookchoices[mode=four]{4}{3}{2}{1}
+\bookquestion{仅需 Web 服务器对 HTTP 报文进行响应，但不需要返回请求对象时，HTTP 请求报文应该使用的方法是（\quad）。}
+\bookchoices[mode=four]{GET}{PUT}{POST}{HEAD}
+\bookquestion{HTTP 是一个无状态协议，然而 Web 站点经常希望能够识别用户，这时需要用到（\quad）。}
+\bookchoices[mode=four]{Web 缓存}{Cookie}{条件 GET}{持续连接}
+\bookquestion{下列关于 Cookie 的说法中，错误的是（\quad）。}
+\bookchoices[mode=two]{Cookie 仅存储在服务器端}{Cookie 是服务器产生的}{Cookie 会威胁客户的隐私}{Cookie 的作用是跟踪用户的访问和状态}
+\bookquestion{以下关于非持续连接 HTTP 特点的描述中，错误的是（\quad）。}
+\setcounter{wdoption}{0}
+\NetRoutingChoice{HTTP 支持非持续连接与持续连接}
+\NetRoutingChoice{HTTP/1.0 使用非持续连接，而 HTTP/1.1 默认使用持续连接}
+\NetRoutingChoice{非持续连接中对每次请求/响应都要建立一次 TCP 连接}
+\NetRoutingChoice{非持续连接中读取一个包含 100 个图片对象的 Web 页面，需要打开和关闭 100 次 TCP 连接}
+\bookquestion{若浏览器支持并行 TCP 连接，使用非持久的 HTTP/1.0 协议请求浏览 1 个 Web 页，该页中引用同一网站上的 7 个小图像文件，则从浏览器为传输 Web 页请求建立 TCP 连接开始，到接收完所有内容为止，所需的往返时间 RTT 数至少是（\quad）。}
+\bookchoices[mode=four]{3}{4}{8}{9}
+\bookquestion{假设主机通过 HTTP/1.1（流水线方式）请求浏览某个 Web 服务器 S 上的 Web 页 rfc.html，rfc.html 引用了同目录下的 3 个 JPEG 小图像（假设只有在收到 rfc.html 后才能发送对其引用}
+

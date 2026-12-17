@@ -1,0 +1,39 @@
+% Source page: pages-105
+\DSLongQuestion{若将 $n$ 阶下三角矩阵 $\mathbf A$ 按列优先顺序压缩存放在一维数组 $\mathrm B[1\ldots n(n+1)/2+1]$ 中，则存放到 $\mathrm B[k]$ 中的非零元素 $a_{i,j}$（$1\leqslant i,j\leqslant n$）的下标 $i,j$ 与 $k$ 的对应关系是（\quad）。}
+\bookchoices[mode=two]{$(j-1)(2n-j+1)/2+i-j$}{$(j-1)(2n-j+2)/2+i-j+1$}{$(j-1)(2n-j+2)/2+i-j$}{$(j-1)(2n-j+1)/2+i-j-1$}
+\bookquestion{稀疏矩阵采用压缩存储后的缺点主要是（\quad）。}
+\bookchoices[mode=two]{无法判断矩阵的行列数}{丧失随机存取的特性}{无法由行、列值查找某个矩阵元素}{使矩阵元素之间的逻辑关系更复杂}
+\bookquestion{下列关于矩阵的说法中，正确的是（\quad）。}
+\begin{dsromansteps}
+\item 在 $n$（$n>3$）阶三对角矩阵中，每行都有 3 个非零元素
+\item 稀疏矩阵的特点是矩阵中的元素较少
+\end{dsromansteps}
+\bookchoices[mode=four]{仅 I}{仅 II}{I 和 II}{无正确项}
+\DSLongQuestion{【2016 统考真题】有一个 100 阶的三对角矩阵 $\mathbf M$，其元素 $m_{i,j}$（$1\leqslant i,j\leqslant100$）按行优先依次压缩存入下标从 0 开始的一维数组 N 中。元素 $m_{30,30}$ 在 N 中的下标是（\quad）。}
+\bookchoices[mode=four]{86}{87}{88}{89}
+\bookquestion{【2017 统考真题】适用于压缩存储稀疏矩阵的两种存储结构是（\quad）。}
+\bookchoices[mode=two]{三元组表和十字链表}{三元组表和邻接矩阵}{十字链表和二叉链表}{邻接矩阵和十字链表}
+\DSLongQuestion{【2018 统考真题】设有一个 $12\times12$ 阶对称矩阵 $\mathbf M$，将其上三角部分的元素 $m_{i,j}$（$1\leqslant i\leqslant j\leqslant12$）按行优先存入 C 语言的一维数组 N 中，元素 $m_{6,6}$ 在 N 中的下标是（\quad）。}
+\bookchoices[mode=four]{50}{51}{55}{66}
+\DSLongQuestion{【2020 统考真题】将一个 $10\times10$ 阶对称矩阵 $\mathbf M$ 的上三角部分的元素 $m_{i,j}$（$1\leqslant i\leqslant j\leqslant10$）按列优先存入 C 语言的一维数组 N 中，元素 $m_{7,2}$ 在 N 中的下标是（\quad）。}
+\bookchoices[mode=four]{15}{16}{22}{23}
+\DSLongQuestion{【2021 统考真题】二维数组 A 按行优先方式存储，每个元素占用 1 个存储单元。若元素 $\mathrm A[0][0]$ 的存储地址是 100，$\mathrm A[3][3]$ 的存储地址是 220，则元素 $\mathrm A[5][5]$ 的存储地址是（\quad）。}
+\bookchoices[mode=four]{295}{300}{301}{306}
+\DSLongQuestion{【2023 统考真题】若采用三元组表存储结构存储稀疏矩阵 $\mathbf M$，则除三元组表外，下列数据中还需要保存的是（\quad）。}
+\bookquestioncontinued{\makebox[179bp][l]{I.\enspace $\mathbf M$ 的行数}II.\enspace $\mathbf M$ 中包含非零元素的行数}
+\bookquestioncontinued{\makebox[179bp][l]{III.\enspace $\mathbf M$ 的列数}IV.\enspace $\mathbf M$ 中包含非零元素的列数}
+\bookchoices[mode=four]{仅 I、III}{仅 I、IV}{仅 II、IV}{仅 I、II、III、IV}
+\Needspace{72bp}
+\booksubsection{答案与解析}\label{subsec:special-matrix-answers}
+\bookplainquestiongroup{单项选择题}
+\bookanswer{D}
+\begin{booktext}
+特殊矩阵中含有很多相同元素或零元素，所以可采用压缩存储，以节省存储空间。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+只需存储其上三角或下三角部分（含对角线），元素个数为 $n+(n-1)+\cdots+1=n(n+1)/2$。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+此题要注意 3 个细节：矩阵的最小下标为 0；数组下标也是从 0 开始的；矩阵按行优先存在%

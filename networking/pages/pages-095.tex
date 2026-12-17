@@ -1,0 +1,32 @@
+% Source page: pages-095
+\NetProofPage
+\begin{enumerate}[nosep,label=\arabic*）,leftmargin=36bp,labelwidth=15.4bp,labelsep=0pt,align=left,start=2]
+\item \bookkai{点协调功能}（PCF）。使用 AP 集中控制，用类似于探询的方法将发送权轮流分配给各站，从而避免冲突。它是 802.11 协议的可选方式，实际很少使用。
+\end{enumerate}
+\begin{booktext}
+802.11 协议规定，各站在发送数据前\bookbold{必须检测信道}，若信道忙，则禁止发送。为进一步减少冲突，802.11 协议还要求：即使检测到信道空闲，也需再等待一段短暂时间（确保信道持续空闲），方可发送帧。该时间称为\bookkai{帧间间隔}（InterFrame Space, IFS），其长度取决于帧的类型。
+\end{booktext}
+\booktrack{CSMA/CA 协议的帧间间隔类型与功能（2020）}
+\begin{booksteps}
+\item \bookkai{DIFS}（分布式协调 IFS）：最长的 IFS，在 DCF 方式下用来发送数据帧和管理帧。
+\item \bookkai{PIFS}（点协调 IFS）：中等长度的 IFS，在 PCF 方式中使用。
+\item \bookkai{SIFS}（短 IFS）：最短的 IFS，用于分隔同一对话中的连续帧，如 ACK 帧、CTS 帧、分片后的数据帧，以及对 AP 探询的响应帧等。
+\end{booksteps}
+\begin{booktext}
+当信道由忙变为空闲时，在有多个站点同时等待发送的情况下，若它们都在时间 DIFS 后立即发送数据，则必然导致冲突。因此，CSMA/CA 协议规定：当检测到信道从忙变为空闲时，任何站点要发送数据，必须先等待时间 DIFS，再进入争用期，并执行\bookbold{随机退避}，即随机选择一个退避时隙数，并在每个空闲时隙将其减 1，直至减为 0 后才发送。\bookbold{当且仅当检测到信道空闲且这个数据帧是要发送的第一个数据帧时}，才不使用退避算法，\bookbold{其他所有情况都必须使用退避算法}，具体为：\NetCircled{1} 要发送第一个数据帧之前检测到信道忙；\NetCircled{2} 未收到确认，要重传数据帧；\NetCircled{3} 每次确认成功后要发送下一个数据帧。CSMA/CA 协议的退避算法与 CSMA/CD 协议类似，第 \(i\) 次退避在\([0,\cdots,(2^{4+k}-1)]\)个时隙中随机选择一个，当时隙范围最大达到 1023 时（对应第 6 次重传），就不再增加。
+
+CSMA/CA 协议算法归纳如下：
+\end{booktext}
+\begin{booksteps}
+\item 若站点\bookbold{首次尝试发送数据}（非因重传而发送），且检测到信道空闲，则在等待时间 DIFS 后（信道持续空闲），立即发送整个数据帧。否则执行步骤 2）。
+\item 站点\bookbold{选取一个随机数}，设置退避计时器。计时器运行的规则是：若信道忙，则\bookbold{冻结计时器}（暂停递减），并继续等待，直至信道变为空闲（称为推迟接入）；若信道空闲，且在时间 DIFS 内持续空闲，则开始\bookbold{争用信道}，进行倒计时。当计时器减至 0 时（仅可能发生在信道持续空闲期间），站点立即发送整个数据帧并等待确认。
+\item 发送站收到确认后，若仍有后续帧待发送，则转到步骤 2）。若在规定时间（由重传计时器控制）内未收到确认，则按二进制指数退避规则\bookbold{增大竞争窗口}，再转到步骤 2）重新尝试。
+\end{booksteps}
+\NetNote{\underline{推迟接入}和\underline{退避}的区别。推迟接入发生在信道忙时，为的是等待争用期的到来，此时退避计时器处于冻结状态。而退避是争用期各站点执行的算法，此时信道是空闲的，退避总出现在 DIFS 之后。}
+\begin{booktext}
+802.11 协议还规定各站采用虚拟载波监听机制：源站在发送数据前，通过帧首部的\bookbold{持续期}字段，向所有能接收到该帧的站点通告其将占用信道的总时长（包括目的站回复 ACK 所需的时间）。其他站点收到后，将据此设置自身的\bookkai{网络分配向量}（Network Allocation Vector，NAV），并在 NAV 计时期间暂停发送，进而显著降低冲突概率。所谓\bookbold{虚拟载波监听}，是指这些站点并未实际监听物理信道，而基于接收到的通知主动避让，效果等同于持续监听信道。
+\end{booktext}
+\booktrack{CSMA/CA 协议的信道预约机制（2018）}
+\begin{booktext}
+为了缓解隐蔽站的问题，802.11 协议允许发送站对信道进行预约。在\bookfigref{fig:wireless-hidden-stations} 中，A 站和 B 站互为隐蔽站，下面以 A 站和 AP 通信为例，介绍\bookbold{信道预约的方法}（见\bookfigref{fig:rts-cts-collision-avoidance}）。
+\end{booktext}

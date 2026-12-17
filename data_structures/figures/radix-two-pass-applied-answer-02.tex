@@ -1,0 +1,26 @@
+\input{figures/radix-linked-queue-tools}
+\begin{tikzpicture}[dsradix,x=30bp,elem/.append style={fill=white}]
+\def\chain#1#2#3{\node[anchor=east]at(-.63,#1){#2};
+ \foreach \v[count=\i from 0] in {#3}{\node[elem](chain\i)at(\i,#1){\v};
+  \ifnum\i>0\relax\pgfmathtruncatemacro\p{\i-1}\draw[->](chain\p.east)--(chain\i.west);\fi}}
+\def\queue#1#2#3{\foreach \v[count=\i from 1] in {#3}{\node[elem]at(#2,{#1+15.5*(\i-1)}){\v};}}
+\def\rows#1#2{\foreach \i in {0,...,9}{
+ \node[font=\ttfamily\wdsize{6.0}{8}]at(\i,{#1+8}){rear[\i]};
+ \node[font=\ttfamily\wdsize{6.0}{8}]at(\i,{#2-7}){front[\i]};
+ \draw[->](\i,#2)--(\i,#1);}}
+\chain{0}{原始序列}{12,2,16,30,28,10,16*,20,6,18}
+\node[anchor=west]at(-.34,-18){按最低位分配};
+\rows{-36}{-91}
+\queue{-79}{0}{30,10,20}
+\queue{-79}{2}{12,2}
+\queue{-79}{6}{16,16*,6}
+\queue{-79}{8}{28,18}
+\chain{-114}{收集}{30,10,20,12,2,16,16*,6,28,18}
+\node[anchor=west]at(-.34,-133){按最高位分配};
+\rows{-151}{-227}
+\queue{-215}{0}{2,6}
+\queue{-215}{1}{10,12,16,16*,18}
+\queue{-215}{2}{20,28}
+\queue{-215}{3}{30}
+\chain{-248}{收集}{2,6,10,12,16,16*,18,20,28,30}
+\end{tikzpicture}

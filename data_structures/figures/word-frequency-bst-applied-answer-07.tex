@@ -1,0 +1,11 @@
+% Source page: pages-278; two different binary search trees with identical average depth.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.9}{9.3},every node/.style={inner sep=.6bp}]
+\tikzset{word/.style={draw,ellipse,minimum width=32bp,minimum height=16bp,inner sep=0bp,line width=.65bp}}
+\node[word](f)at(45,41){for};\node[word](d)at(0,22){do};\node[word](w)at(88,22){while};\node[word](r)at(48,0){repeat};
+\draw(f)--(d) (f)--(w) (w)--(r);
+\node at(48,-19){二叉排序树1};
+\node at(121,22){或};
+\node[word](r2)at(195,41){repeat};\node[word](d2)at(151,22){do};\node[word](w2)at(240,22){while};\node[word](f2)at(192,0){for};
+\draw(r2)--(d2) (r2)--(w2) (d2)--(f2);
+\node at(195,-19){二叉排序树2};
+\end{tikzpicture}

@@ -1,0 +1,25 @@
+\booktrack{三态门、多路选择器的应用（2015、2023、2024）}
+\begin{booktext}
+\bookxref{fig:common-datapath-combinational-elements}{图}中虚线表示控制信号，译码器常用于操作码译码或地址码译码，对于 $n$ 位输入，可产生 $2^n$ 个互斥输出。多路选择器（MUX）根据控制信号 Select 从多路输入中选择一路输出，若输入路数为 $N$，则需$\lceil\log_2 N\rceil$位控制信号。三态门可视为一种受控的总线开关，由控制信号 EN 决定信号线的通断，当 $\mathrm{EN}=1$ 时，三态门被打开，输出（out）信号等于输入（in）信号；当 $\mathrm{EN}=0$ 时，输出端呈高阻态（隔断态），所连寄存器与总线断开。
+\end{booktext}
+\bookpoint{时序逻辑元件（状态元件）}
+\begin{booktext}
+时序逻辑元件的输出不仅取决于当前输入，还依赖于电路的历史状态，因此其内部必然包含\bookbold{用于存储信息的记忆单元}。此外，这类元件必须在时钟的同步控制下工作。常见的时序逻辑元件包括各类寄存器和存储器，例如通用寄存器组、程序计数器（PC）、状态/暂存寄存器等。
+
+数据通路的基本结构可抽象为时序逻辑元件与组合逻辑元件交替连接的形式，即“……-状态元件-操作元件-状态元件-……”，如\bookfigref{fig:datapath-clock-period} 所示。为简化分析，假设寄存器 A 和 B 的写使能信号一直有效，当时钟上升沿到来时，两个寄存器同时锁存各自的新值。从时钟上升沿开始到寄存器 A 输出稳定的时间称为\bookkai{寄存器延迟} $T_{\mathrm{clk\_to\_q}}$；随后，其输出数据经组合逻辑电路处理，经历一个\bookkai{关键路径延迟} $T_{\mathrm{max}}$（所有输出信号达到稳定所需的最长时间）。为确保寄存器 B 能在下一个时钟上升沿正确采样该数据，其输入必须在时钟沿到来前至少提前 $T_{\mathrm{setup}}$（寄存器建立时间）保持稳定。因此，数据通路的\bookbold{最小时钟周期必须不小于} $T_{\mathrm{clk\_to\_q}}+T_{\mathrm{max}}+T_{\mathrm{setup}}$，其中组合逻辑延迟 $T_{\mathrm{max}}$ 是关键因素。可见，在 CPU 设计中，\bookbold{缩短组合逻辑的关键路径延迟是提升系统频率的关键手段。}
+\end{booktext}
+\bookfigure{figures/datapath-clock-period}{数据通路与时钟周期}{fig:datapath-clock-period}
+\booksubsection{数据通路的组织与分类}\label{subsec:datapath-organization}
+\begin{booktext}
+数据通路可根据其内部部件的连接方式和指令执行的时序组织方式进行分类。
+\end{booktext}
+\bookpoint{按部件连接方式划分}
+\orgcomponent{总线式数据通路}
+\begin{booktext}
+总线式数据通路将通用寄存器、ALU 和内部寄存器等主要部件连接至一条或多条 CPU 内部总线（注意，此总线为片内总线，不同于系统总线）。根据总线数量的不同，可分为如下两类：
+\end{booktext}
+\begin{orgbullets}
+\item \bookkai{单总线结构：}所有数据传输共享一条内部总线，ALU 的输入与输出均通过该总线分时传送。
+\item \bookkai{多总线结构}（如双总线、三总线）：提供多条独立总线，例如分别用于两个源操作数和结果写回，以支持更高的并行度。
+\end{orgbullets}
+

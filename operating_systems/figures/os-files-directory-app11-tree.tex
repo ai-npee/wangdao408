@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.55bp,t/.style={font=\fontsize{7.35bp}{8.2bp}\selectfont,inner sep=0bp,anchor=west}]
+\draw(0,0)--(0,25)--(23,25)--(23,60) (23,42)--(45,42) (23,60)--(45,60);
+\foreach \x/\y/\nm in {0/8/dir,23/25/dir1}{
+  \draw[fill=black!40](\x,{\y-5})--({\x+7},{\y-1})--({\x+7},{\y+6})--({\x-5},\y)--({\x-5},{\y-6})--(\x,{\y-3})--cycle;
+  \draw[fill=black!66]({\x-8},{\y-4})--({\x+7},{\y+4})--({\x+7},{\y+6})--({\x-4},\y)--cycle;
+  \node[t]at({\x+11},{\y+.5}){\nm};
+}
+\foreach \y/\nm in {42/file1,60/file2}{
+  \draw[fill=black!8](45,{\y-6})--(51,{\y-3.5})--(53,\y)--(53,{\y+6})--(45,{\y+2})--cycle;
+  \draw(46,{\y-2})--(51,\y) (46,\y)--(51,{\y+2}) (46,{\y+2})--(51,{\y+4});
+  \node[t]at(55,\y){\nm};
+}
+\end{tikzpicture}

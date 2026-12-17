@@ -1,0 +1,27 @@
+% Source page: pages-335; binary insertion analysis and Shell algorithm and example.
+\booktrack{直接插入排序和折半插入排序的比较（2012）}
+\begin{booktext}
+\textbf{空间效率：}与直接插入排序相同，仅使用常数个辅助单元，空间复杂度为 $O(1)$。
+
+\textbf{时间效率：}折半插入排序的主要改进在于\textbf{减少了关键字的比较次数}。由于采用折半查找，比较次数约为 $O(n\log_2 n)$，仅取决于元素个数 $n$。然而，\textbf{元素的移动次数并未减少}，仍然依赖于初始序列的有序程度。因此，折半插入排序的时间复杂度仍为 $O(n^2)$。
+
+\textbf{稳定性：}在插入过程中保持了相同关键字元素的相对顺序，因此是稳定的排序算法。
+
+\textbf{适用性：}该算法\textbf{仅适用于顺序存储的线性表}。
+\end{booktext}
+\booksubsection{希尔排序}\label{subsec:shell-sort}
+\begin{booktext}
+由前文分析可知，直接插入排序的时间复杂度为 $O(n^2)$，但在待排序列接近正序时，其时间效率可提升至 $O(n)$。因此，该算法更适用于基本有序或数据量较小的排序场景。希尔排序正是基于这一特性对直接插入排序进行改进，也称为{\kaishu 缩小增量排序}。
+\end{booktext}
+\booktrack{希尔排序的特性与分析（2014、2015、2018、2025）}
+\begin{booktext}
+希尔排序的基本思想是：\textbf{通过逐步缩小增量的方式，对表中相隔一定距离的元素构成的子序列进行多次直接插入排序}，使整个表逐渐趋于基本有序，最终通过一趟完整的直接插入排序完成全局排序。具体而言，算法首先选取一个小于 $n$ 的初始增量 $d_1$，将待排序表划分为 $d_1$ 个子序列（每个子序列包含下标间隔为 $d_1$ 的记录），并对各子序列分别进行直接插入排序；随后依次取更小的增量 $d_2,d_3,\cdots$（满足 $d_1>d_2>\cdots>d_t=1$），重复分组与排序操作。当增量减至 1 时，所有记录属于同一子序列，且序列已高度有序，此时执行最后一趟直接插入排序，即可快速获得最终结果。
+
+注意，目前尚未找到理论上最优的增量序列。仍以 \bookxref{subsec:direct-insertion-sort}{8.2.1 节}的关键字为例，假定第一趟取 $d_1=5$，形成 5 个子序列（对应\bookxref{fig:shell-sort-pass-example}{图中}第 2 至第 6 行），排序后结果如第 7 行所示；第二趟取 $d_2=3$，对 3 个子序列排序，结果见第 11 行；最后对整个序列进行一趟排序，完整过程如\bookfigref{fig:shell-sort-pass-example} 所示。
+\end{booktext}
+\bookfigure{figures/shell-sort-pass-example}{希尔排序示例}{fig:shell-sort-pass-example}
+\begin{booktext}
+希尔排序的算法实现如下：
+\end{booktext}
+% Single actual listing continues from source p335 into p336.
+\bookcodefile{listings/shell-sort.c}

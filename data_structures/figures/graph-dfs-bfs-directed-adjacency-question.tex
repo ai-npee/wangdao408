@@ -1,0 +1,8 @@
+\begin{tikzpicture}[ds tree panels]
+\DSGraphListRow{1}{2,4}\DSGraphListRow{2}{5}\DSGraphListRow{3}{6,5}\DSGraphListRow{4}{2}\DSGraphListRow{5}{4}\DSGraphListRow{6}{6}
+\begin{scope}[shift={(149,28)}]
+\DSTreePictureNodes{a/0/0/1,b/39/0/2,c/78/0/3,d/0/38/4,e/39/38/5,f/78/38/6}
+\foreach \s/\t in {a/b,a/d,b/e,c/e,c/f,d/b,e/d}\draw[->](d\s)--(d\t);
+\draw[->](df) edge[loop right,looseness=3.5] (df);
+\end{scope}
+\end{tikzpicture}%

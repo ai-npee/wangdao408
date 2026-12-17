@@ -1,0 +1,46 @@
+% Source page: pages-136; opening paragraph belongs to answer 03.
+\begin{booktext}
+选项 B 的这种通用公式适用于所有二叉树，我们应能立即联想到采用特殊值代入法验证，如画一个只含 3 个结点的满二叉树的草图来验证是否满足条件。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+由二叉树的\bookxref{prop:binary-tree-leaf-degree-two}{性质 $n_0=n_2+1$}，得 $n_2=n_0-1=10-1=9$。
+
+【另解】画出草图，如\bookxref{fig:binary-tree-ten-leaves}{下图}所示。首先画出 10 个叶结点，然后每 2 个结点向上合并，构造一个新的度为 2 的分支结点，直到构成如\bookxref{fig:binary-tree-ten-leaves}{下图}所示的二叉树，其中度为 2 的分支结点数为 9。
+\end{booktext}
+\begin{bookmap}
+\booktargettop{fig:binary-tree-ten-leaves}{\input{figures/binary-tree-ten-leaves}}
+\end{bookmap}
+\bookanswer{B}
+\begin{booktext}
+结点最少的情况如\bookxref{fig:binary-tree-regular-minimum}{下图}所示。除根结点层只有 1 个结点外，其他 $h-1$ 层均有两个结点，结点总数 $=2(h-1)+1=2h-1$。
+\end{booktext}
+\begin{bookmap}
+\booktargettop{fig:binary-tree-regular-minimum}{\input{figures/binary-tree-regular-minimum}}
+\end{bookmap}
+\bookanswer{D}
+\begin{booktext}
+除根结点外，在其余 $n-1$ 个结点中，每个结点要么是其父结点的左孩子，要么是其父结点的右孩子，每个结点都有两种可能，$n-1$ 个结点共有 $2^{n-1}$ 种不同的组合形态。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+要求满足条件的树，分析可知当这 50 个结点构成一棵完全二叉树时高度最小，$h=\lfloor\log_2n\rfloor+1=\lfloor\log_2 50\rfloor+1=6$。
+
+【另解】第 1 层最多有 1 个结点，第 2 层最多有 $2^1$ 个结点，第 3 层最多有 $2^2$ 个结点，第 4 层最多有 $2^3$ 个结点，以此类推，可以得到 $h$ 最少为 6。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+由二叉树的\bookxref{prop:binary-tree-leaf-degree-two}{性质 1}可知 $n_0=n_2+1$，结点总数 $=2n=n_0+n_1+n_2=n_1+2n_2+1$，则 $n_1=2(n-n_2)-1$，所以 $n_1$ 为奇数，说明该二叉树中不可能有 $2m$ 个度为 1 的结点。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+当二叉树为单支树时具有最大高度，即每层上只有一个结点，最大高度为 1025。而当树为完全二叉树时，其高度最小，最小高度为 $\lfloor\log_2n\rfloor+1=11$。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+建议画图，第一层有 1 个结点，其余 $h-1$ 层各有 2 个结点，总结点数 $=1+2(h-1)=15$，$h=8$。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+高度为 $h$ 的完全二叉树中，第 1 层～第 $h-1$ 层构成一个高度为 $h-1$ 的满二叉树，结点数为 $2^{h-1}-1$。第 $h$ 层至少有一个结点，所以最少的结点数 $=(2^{h-1}-1)+1=2^{h-1}$。
+\end{booktext}

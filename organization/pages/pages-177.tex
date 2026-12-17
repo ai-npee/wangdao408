@@ -1,0 +1,67 @@
+\begin{booktext}
+下面以一个具体的 C 语言函数为例：
+\end{booktext}
+\begin{bookcode}
+int get_cont(int *p1,int *p2){
+    if(p1>p2)
+        return *p2;
+    else
+        return *p1;
+}
+\end{bookcode}
+\begin{booktext}
+已知 p1 和 p2 对应的实参已被压入调用函数的栈帧，它们对应的存储地址分别为 R[ebp]$+8$、R[ebp]$+12$（EBP 指向当前栈帧底部），函数返回值需存放在 eax 中。对应的汇编代码为
+\end{booktext}
+\begin{bookcode}
+mov eax,dword ptr [ebp+8]   #R[eax]←M[R[ebp]+8]，即加载参数 p1 到 eax
+mov edx,dword ptr [ebp+12]  #R[edx]←M[R[ebp]+12]，即加载参数 p2 到 edx
+cmp eax,edx                #比较 p1 和 p2，根据结果设置条件码
+jbe .L1                    #若 p1<=p2，则转移到 L1
+mov eax,dword ptr [edx]     #R[eax]←M[R[edx]]，即取 *p2 作为返回值
+jmp .L2                    #无条件转移到 L2，跳过 else 分支
+.L1:
+mov eax,dword ptr [eax]     #R[eax]←M[R[eax]]，即取 *p1 作为返回值
+.L2:
+\end{bookcode}
+\begin{booktext}
+p1 和 p2 是指针型参数，在 32 位机器中占 4 字节（一个 dword），比较指令 cmp 的两个操作数都应来自寄存器，因此需先将 p1 和 p2 对应的实参从栈中加载到寄存器。指针比较在 C 语言中按无符号整数处理，故使用 jbe（无符号“小于等于”）进行条件转移。
+\end{booktext}
+\booksubsection{循环语句的机器级表示}\label{subsec:machine-level-loops}
+\booktrack{循环语句的机器级代码分析（2014、2017、2019、2023）}
+\begin{booktext}
+常见的循环结构语句有 while、for 和 do-while。x86 指令集中没有直接对应这些高级循环结构的指令，编译器通过\bookbold{条件测试}（如 cmp、test）和\bookbold{条件转移}（如 je、jne、jg、jle 等）指令的组合来实现循环逻辑。实际上，大多数编译器会将这三种循环统一转换为类似于 do-while 形式。
+\end{booktext}
+\orgcomponent{do-while 循环}
+\begin{booktext}
+do-while 语句是一种“\bookkai{后测试}”型循环，其通用形式如下：
+\end{booktext}
+\begin{bookannotatedcode}
+do                    //先执行循环体，再判断循环条件
+    ¤textbf«body_statement»    //body_statement 为循环体执行语句
+    while(test_expr); //test_expr 为循环继续的条件表达式
+\end{bookannotatedcode}
+\begin{booktext}
+这种结构可以直接翻译成如下所示的条件和 goto 语句组合：
+\end{booktext}
+\begin{bookannotatedcode}
+loop:                 //循环入口标签
+¤textbf«body_statement»        //执行循环体语句（首次进入时必然执行）
+t=test_expr;          //计算循环条件
+if(t)                 //若条件为真（t≠0）
+    goto loop;        //跳回 loop 标签，继续下一轮迭代
+\end{bookannotatedcode}
+\begin{booktext}
+由于循环体在条件判断之前执行，因此无论 test\_expr 的初始值是什么，body\_statement 至少会被执行一次。每次执行结束时，程序会重新计算 test\_expr 的值；如果结果为真（非零），就跳回循环开头继续执行；否则，顺序执行后续代码，退出循环。
+\end{booktext}
+\orgcomponent{while 循环}
+\begin{booktext}
+while 语句是一种“\bookkai{前测试}”型循环，其通用形式如下：
+\end{booktext}
+\begin{bookannotatedcode}
+while(test_expr)      //test_expr 为循环判断的条件表达式
+    ¤textbf«body_statement»    //当 test_expr 为真时重复执行 body_statement 语句
+\end{bookannotatedcode}
+\begin{booktext}
+与 do-while 不同，while 循环在第一次执行 body\_statement 之前就会测试 test\_expr 的值。如果初始条件为假（$\text{test\_expr}=0$），那么循环体一次都不会执行。
+
+为了用转移指令实现这一语义，编译器通常采用“先判断、再进入循环体”的策略。具体来

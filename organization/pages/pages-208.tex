@@ -1,0 +1,49 @@
+\begin{booktext}
+\bookbold{优点}是硬件简洁、易于扩展；\bookbold{缺点}是同一时刻仅能传输一组数据，存在总线竞争问题。
+\end{booktext}
+\orgcomponent{专用数据通路}
+\begin{booktext}
+专用数据通路采用点对点专用连线连接寄存器、ALU 等部件，而非共享总线。各数据通路可并行传输，避免了总线冲突。
+
+\bookbold{优点}是数据传输效率高、延迟低；\bookbold{缺点}是布线复杂、扩展性差、成本较高。
+
+总线式与专用数据通路的特点对比如\booktabref{tab:bus-vs-dedicated-datapath} 所示。
+\end{booktext}
+\orgbooktable{总线式与专用数据通路的特点对比}{tab:bus-vs-dedicated-datapath}{%
+\begin{tabular}{c|c|c}
+\toprule
+对比维度&总线式数据通路&专用数据通路\\\midrule
+结构复杂度&简单，部件共享总线，连线少&复杂，需要大量点对点专用连线\\\hline
+扩展灵活性&强，新增部件只需要挂接总线&弱，新增部件需要重新布线\\\hline
+数据传输效率&低，同一时刻仅支持一组数据传输&高，多组数据可并行传输\\\hline
+硬件成本&低&高\\\hline
+性能瓶颈&总线带宽受限，部件增多时延迟增加&无总线瓶颈，性能随并行度提升\\\hline
+典型应用场景&教学模型、嵌入式微控制器&高性能通用处理器（如 RISC）\\\bottomrule
+\end{tabular}}
+\bookpoint{按时序组织方式划分}
+\orgcomponent{单周期数据通路}
+\begin{booktext}
+在单周期数据通路中，每条指令的所有操作（取指、译码、执行、访存、写回等）都在一个时钟周期内完成。时钟周期长度由最慢的指令（通常是访存指令）决定。
+
+\bookbold{特点}是控制简单，资源利用率低，可基于总线式或专用通路实现。
+\end{booktext}
+\booknotice{单周期处理器（CPI $=1$）不能采用单总线结构的数据通路，因为单总线将所有寄存器都连接到一条公共总线上，一个时钟周期内只允许一次操作，无法完成一条指令的所有操作。}
+\orgcomponent{多周期数据通路}
+\begin{booktext}
+多周期数据通路将一条指令的执行划分为多个阶段，每个阶段在一个时钟周期内完成。典型阶段包括取指、译码与读寄存器、执行/地址计算、访存、写回等。
+
+\bookbold{特点}是各阶段的结果在时钟边沿被锁存到寄存器中；时钟周期长度通常以一次存储器访问时间为基准；相比单周期设计，提高了硬件复用率，缩短了时钟周期。
+\end{booktext}
+\orgcomponent{流水线数据通路}
+\begin{booktext}
+流水线数据通路将指令执行过程分解为若干独立、可重叠的阶段，不同指令在不同阶段并发推进。每个阶段由专用功能部件完成，并通过流水段寄存器隔离和传递中间结果。
+
+\bookbold{特点}是时钟周期长度由最长阶段决定；理想情况下，每个周期可以完成一条指令。
+\end{booktext}
+\booksubsection{单总线结构的数据通路}\label{subsec:single-bus-datapath}
+\begin{booktext}
+单总线数据通路结构简洁，所有数据传输共享同一条内部总线，同一时刻仅允许一个部件向总线输出数据，导致操作需要分步进行。\bookfigref{fig:single-bus-datapath} 所示为一种典型的单总线数据通路结构。
+\end{booktext}
+\booktrack{数据通路中的部件及连接方式（2013、2015、2022）}
+\begin{booktext}
+在\bookfigref{fig:single-bus-datapath} 中，GPRs 为通用寄存器组，rs 和 rd 分别是源寄存器和目的寄存器的编号，各占 4 位，可寻址 $2^4=16$ 个通用寄存器；Y 和 Z 为暂存寄存器（简称暂存器），用于暂存从总线读取的操作数；FR 为标志寄存器，用于保存 ALU 运算产生的状态标志。所有可向内部总线输出数据的

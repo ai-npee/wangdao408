@@ -1,0 +1,7 @@
+\begin{tikzpicture}[ds tree panels,dstree/.append style={minimum size=13.4bp}]
+\DSTreePictureNodes{a/23/1/,b/2/20/A,c/44/20/,d/23/39/B,e/65/39/,f/44/58/C,g/86/58/D}
+\DSTreePictureEdges{b/a,c/a,d/c,e/c,f/e,g/e}
+\foreach \x/\y/\v in {10/7/0,36/7/1,31/26/0,58/26/1,53/45/0,79/45/1}\node at(\x,\y){\v};
+\node at(95,0){编码};
+\foreach \x/\y in {A(0)/0,B(10)/12,C(110)/24,D(111)/36}\node[anchor=west]at(108,\y){\x};
+\end{tikzpicture}%

@@ -1,0 +1,47 @@
+% Source page: pages-021
+\bookpoint{进位计数制}
+\begin{booktext}
+常用的进位计数制包括十进制、二进制、八进制和十六进制。十进制是日常生活中最常用的计数制，而计算机内部主要使用二进制，并常借助八进制和十六进制来简化表示。
+
+在进位计数制中，\bookkai{基数}是指每个数位所能使用的不同数码的个数。例如，十进制的基数为 10（数码为 $0\sim9$），计数时遵循“逢十进一”的规则。以十进制数 101 为例，百位的 1 表示 100，个位的 1 表示 1，二者数值不同，是因为每一位的实际值等于该数码乘以其所在位置的位权。一个进位制数的数值，等于各位数码与其位权的乘积之和。
+
+一个 $r$ 进制数（$K_nK_{n-1}\cdots K_0K_{-1}\cdots K_{-m}$）的数值可表示为
+\[
+K_nr^n+K_{n-1}r^{n-1}+\cdots+K_0r^0+K_{-1}r^{-1}+\cdots+K_{-m}r^{-m}=\sum_{i=n}^{-m}K_ir^i
+\]
+式中，$r$ 是基数；$r^i$ 是第 $i$ 位的位权；$K_i$ 是第 $i$ 位的数码，取值范围为 $0,1,\cdots,r-1$。
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{二进制}。基数为 2，数码为 0 和 1，计数“逢二进一”。第 $i$ 位的位权为 $2^i$。
+\item \bookkai{八进制}。基数为 8，数码为 $0\sim7$，计数“逢八进一”。由于 $8=2^3$，每 3 位二进制数恰好对应 1 位八进制数，两者转换十分便捷。
+\item \bookkai{十六进制}。基数为 16，数码为 $0\sim9$ 和 A\textasciitilde F（A\textasciitilde F 分别代表 $10\sim15$），计数“逢十六进一”。由于 $16=2^4$，每 4 位二进制数对应 1 位十六进制数，转换同样便捷。
+\end{booksteps}
+\begin{booktext}
+为便于区分，常在数字后添加后缀字母来标识进制：B 表示二进制数，O 表示八进制数，D 表示十进制数（通常省略），H 表示十六进制数；此外，也常用前缀 0x 表示十六进制数。
+\end{booktext}
+\bookpoint{不同进制数之间的相互转换}
+\orgcomponent{二进制数转换为八进制数和十六进制数}
+\begin{booktext}
+对于一个既有整数部分又有小数部分的二进制数，转换时以小数点为界分别处理：\bookbold{整数部分}，从小数点向左，每 3 位（八进制）或每 4 位（十六进制）分为一组，若最左侧不足 3 位或 4 位，则在高位补 0；\bookbold{小数部分}，从小数点向右，同样每 3 位或 4 位分为一组，若最右侧不足，则在低位补 0。分组完成后，将每组直接替换为对应的八进制或十六进制数码即可。
+\end{booktext}
+\begin{orgexample}{ex:convert-binary}
+将二进制数 $1111000010.01101$ 转换为八进制数和十六进制数。
+\orgsolution
+\begin{bookmap}
+\def\orgbasemode{1}\input{figures/base-conversion}
+\end{bookmap}
+\noindent 所以，对应的八进制数为 $(1702.32)_8$。
+\begin{bookmap}
+\def\orgbasemode{2}\input{figures/base-conversion}
+\end{bookmap}
+\noindent 所以，对应的十六进制数为 $(3\mathrm{C}2.68)_{16}$。
+\end{orgexample}
+\begin{booktext}
+反之，将八进制数或十六进制数转换为二进制数时，只需将每位数码分别替换为对应的 3 位或 4 位二进制数（必要时去掉整数最高位或小数最低位的 0）。八进制数与十六进制数之间的转换，通常先转换为二进制数，再转为目标进制，这是最直接且不易出错的方式。
+\end{booktext}
+\orgcomponent{任意进制数转换为十进制数}
+\begin{booktext}
+采用\bookkai{按权展开相加法}：将各位数码与其对应位权（基数的幂次）相乘，再求和。
+
+例如，$(11011.1)_2=1\times2^4+1\times2^3+0\times2^2+1\times2^1+1\times2^0+1\times2^{-1}=27.5$。
+\end{booktext}

@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.8}{9.4},line width=.52bp]
+\path[use as bounding box] (0,-14) rectangle (418,58);
+\draw[line width=.96bp] (0,0)--(418,0) (0,58)--(418,58);
+\draw (0,14.5)--(418,14.5) (0,29)--(418,29) (60,43.5)--(418,43.5) (60,0)--(60,58);
+\foreach \i in {1,2,...,6}{
+  \pgfmathsetmacro{\mid}{60+(\i-.5)*59.66667}
+  \ifnum\i<6 \draw ({60+\i*59.66667},0)--++(0,43.5);\fi
+  \node[inner sep=0] at (\mid,36.25){\bfseries\i};
+}
+\node at (30,43.5){指\quad 令};
+\node at (239,50.75){时钟周期};
+\node at (30,21.75){add}; \node at (30,7.25){sub};
+\foreach \s [count=\i from 0] in {IF,ID,EX,MEM,WB}{
+  \node[inner sep=0] at ({60+(\i+.5)*59.66667},21.75){\s};
+  \node[inner sep=0] at ({60+(\i+1.5)*59.66667},7.25){\s};
+}
+\draw[black!50,line width=.95bp] (199.2,2.45) rectangle ++(22.4,9.6) (319.1,16.95) rectangle ++(22.4,9.6);
+\draw[black!75,line width=.43bp] (221.6,8.7)--(238,-10.3) (341.5,23.1)--(370.8,-10.3);
+\node[anchor=west,inner sep=0] at (241,-10.6){读 R1};
+\node[anchor=west,inner sep=0] at (374,-10.6){写 R1};
+\end{tikzpicture}
+

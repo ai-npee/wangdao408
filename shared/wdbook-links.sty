@@ -1,0 +1,42 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{wdbook-links}[2026/12/17 v1.3 Visual-neutral semantic cross-references]
+\newif\ifwdlink@proof
+\newif\ifwdlink@audit
+\DeclareOption{proof}{\wdlink@prooftrue}
+\DeclareOption{audit}{\wdlink@audittrue}
+\ProcessOptions\relax
+\RequirePackage{hyperref}
+\hypersetup{hidelinks}
+\providecommand\wdlink@source{\ifdefined\CurrentFile\ifx\CurrentFile\@empty\jobname.tex\else\CurrentFile\fi\else\jobname.tex\fi}
+% Math choices build multiple copies of text; count only links shipped into the PDF.
+\newcommand\wdlink@trace[2]{\ifwdlink@audit
+  \ifstrequal{#1}{LINK}{\begingroup
+    \edef\wdlink@emit{\noexpand\write16{WDREF|#1|\jobname|\wdlink@source|\the\inputlineno|#2}}%
+    \wdlink@emit\endgroup}{\typeout{WDREF|#1|\jobname|\wdlink@source|\the\inputlineno|#2}}\fi}
+\newcommand\bookpreviewnumber[2]{\ifwdlink@proof\@ifundefined{wdlink@preview@#1}{\@namedef{wdlink@preview@#1}{#2}}{\PackageError{wdbook-links}{Duplicate preview target #1}{Each key may have one preview value.}}\else\PackageError{wdbook-links}{Preview target #1 outside a proof}{Do not use preview values in final drivers.}\fi}
+\newcommand\wdlink@ref[2]{\@ifundefined{r@#1}{\@ifundefined{wdlink@preview@#1}{\wdlink@trace{UNDEFINED}{#1}\@latex@warning{Reference `#1' on page \thepage\space undefined}\hyperref[#1]{#2}}{\wdlink@trace{PREVIEW}{#1}#2}}{\wdlink@trace{LINK}{#1}\hyperref[#1]{#2}}}
+\DeclareRobustCommand\bookxref[2]{\texorpdfstring{\wdlink@ref{#1}{#2}}{#2}}
+\DeclareRobustCommand\bookrefnumber[1]{\@ifundefined{r@#1}{\@ifundefined{wdlink@preview@#1}{\ref*{#1}}{\@nameuse{wdlink@preview@#1}}}{\ref*{#1}}}
+% AMSMath delays its local \label until the display ends, past our clear-label group.
+\AtBeginDocument{\let\wdlink@documentlabel\label}
+\newcommand\booktarget[1]{\ifmeasuring@\else\phantomsection\begingroup\let\@currentlabel\@empty\let\@currentlabelname\@empty\ifmmode\let\label\wdlink@documentlabel\fi\label{#1}\endgroup\fi}
+\renewcommand\bookfigref[1]{\bookxref{#1}{图\,\bookrefnumber{#1}}}
+\renewcommand\booksubfigref[2]{\bookxref{#1}{图\,\bookrefnumber{#1}(\@alph{#2})}}
+\newcommand\booktabref[1]{\bookxref{#1}{表\,\bookrefnumber{#1}}}
+\newcommand\bookexref[1]{\bookxref{#1}{例\,\bookrefnumber{#1}}}
+\newcommand\bookeqref[1]{\bookxref{#1}{\tagform@{\bookrefnumber{#1}}}}
+\let\wdlink@legacyNextFigure\booknextfigref
+\renewcommand\booknextfigref{\ifwdlink@proof\PackageWarningNoLine{wdbook-links}{Legacy unlinked next-figure reference; use bookfigref with a real key}\wdlink@legacyNextFigure\else\PackageError{wdbook-links}{Unlinked next-figure reference}{Use bookfigref with the target figure's label.}\fi}
+% Start the paragraph before making the figure anchor so the anchor
+% cannot stay behind on the previous page when the figure itself moves.
+\renewcommand\bookfigure[3]{\par\addvspace{4bp}\begingroup\centering\setcounter{wdsubfig}{0}\noindent\refstepcounter{figure}\label{#3}\input{#1}\par\nobreak\vspace{2bp}{\wdsize{9}{12}图\,\thefigure\quad #2\par}\endgroup\addvspace{3bp}}
+% Keep each section anchor inside its title paragraph across natural page breaks.
+\renewcommand\booksection[2][]{\par\addvspace{9bp}\noindent\refstepcounter{section}\addcontentsline{toc}{section}{\protect\numberline{\thesection}#2}\tikz[baseline=(wdsec.base)]\node[fill=wdgray,circle,minimum size=26.5bp,inner sep=0pt](wdsec){\bfseries\wdsize{14.5}{17}\ifstrequal{#1}{extra}{*}{}\thesection};\hspace{10bp}{\heiti\wdsize{14}{18}#2}\hspace{6bp}{\color{black!50}\leaders\hrule height5bp depth-3.8bp\hfill}\null\par\nobreak\vspace{5bp}}
+\renewcommand\booksubsection[1]{\par\addvspace{6bp}\noindent\refstepcounter{subsection}\addcontentsline{toc}{subsection}{\protect\numberline{\thesubsection}#1}\hspace*{20.6bp}{\wdsize{12}{16}\bfseries\thesubsection\quad{\mdseries\heiti #1}}\par\nobreak\vspace{3bp}}
+% Keep default numbered exercise anchors with their moving first line.
+% Preserve any book-specific layout that overrides the class before this add-on.
+\newcommand\wdlink@originalquestion[1]{\par\refstepcounter{wdquestion}\noindent\hspace*{20.6bp}\makebox[20.4bp][l]{\bfseries\ifnum\value{wdquestion}<10 0\fi\arabic{wdquestion}.}#1\par\nobreak}
+\ifx\bookquestion\wdlink@originalquestion
+  \renewcommand\bookquestion[1]{\par\noindent\refstepcounter{wdquestion}\hspace*{20.6bp}\makebox[20.4bp][l]{\bfseries\ifnum\value{wdquestion}<10 0\fi\arabic{wdquestion}.}#1\par\nobreak}
+\fi
+\endinput

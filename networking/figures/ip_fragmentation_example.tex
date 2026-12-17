@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.7bp,font=\wdsize{7.7}{9.1},>=stealth]
+\draw[line width=.86bp](-107,30)rectangle(101,60);
+\draw(-25.6,30)--(-25.6,60);
+\node[align=center,inner sep=0bp]at(-66,45){标识 = 777, MF = 0,\\DF = 0};
+\node[inner sep=0bp]at(36,45){有效数据3980B};
+\node[anchor=south,inner sep=0bp]at(-68.6,62.1){IP首部，20B};
+\node[anchor=south,inner sep=0bp]at(-25.6,62.1){0};
+\node[anchor=south east,inner sep=0bp]at(100,62.1){3979};
+\draw[line width=.7bp,fill=white](-3,23.8)--(3,23.8)--(3,10)--(9.8,10)--(0,-1)--(-9.8,10)--(-3,10)--cycle;
+\node[anchor=west,inner sep=0bp]at(7.1,17){分片};
+\foreach \lo/\hi/\sp/\offset/\flag/\low/\high/\bytes in {-176/-66.1/-119/0/1/0/1479/{1480B},-56.5/53.5/.5/185/1/{1480 = (185$\times$8)}/2959/{1480B},64.7/174.7/121.6/370/0/{2960 = (370$\times$8)}/3979/{1020 = (3980--\\1480--1480)B}}{
+ \draw[line width=.82bp](\lo,-44.5)rectangle(\hi,-13.5);
+ \draw[line width=.56bp](\sp,-44.5)--(\sp,-13.5);
+ \node[align=center,inner sep=0bp]at({(\lo+\sp)/2},-28.7){标识 = 777,\\ MF = \flag, DF = 0,\\片偏移 = \offset};
+ \node[align=center,inner sep=0bp]at({(\sp+\hi)/2},-28.7){有效数据\\\bytes};
+ \node[anchor=south,inner sep=0bp]at(\sp,-11.8){\low};
+ \node[anchor=south east,inner sep=0bp]at(\hi,-11.8){\high};
+}
+\end{tikzpicture}

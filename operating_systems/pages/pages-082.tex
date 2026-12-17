@@ -1,0 +1,38 @@
+% Source page: pages-082
+\oschoicehalfnext{先来先服务调度算法}{高响应比优先调度算法}
+\bookquestion{【2010 统考真题】下列选项中，降低进程优先级的合理时机是（\quad）。}\label{ex:os-priority-decay-2010}
+\bookchoices[mode=two]{进程时间片用完}{进程刚完成 I/O 操作，进入就绪队列}{进程长期处于就绪队列}{进程从就绪态转换为运行态}
+\bookquestion{【2011 统考真题】下列选项中，满足短作业优先且不会发生饥饿现象的是（\quad）调度算法。}\label{ex:os-sjf-no-starvation-2011}
+\bookchoices[mode=two]{先来先服务}{高响应比优先}{时间片轮转}{非抢占式短作业优先}
+\bookquestion{【2012 统考真题】一个多道批处理系统中仅有 \(\mathrm{P}_1\) 和 \(\mathrm{P}_2\) 两个作业，\(\mathrm{P}_2\) 比 \(\mathrm{P}_1\) 晚 5ms 到达，它的计算和 I/O 操作顺序如下。}\label{ex:os-concurrent-cpu-io-2012}
+\wdrow{\(\mathrm{P}_1\)：计算 60ms，I/O 80ms，计算 20ms}
+\wdrow{\(\mathrm{P}_2\)：计算 120ms，I/O 40ms，计算 40ms}
+\wdrow{若不考虑调度和切换时间，则完成两个作业需要的时间最少是（\quad）。}
+\bookchoices[mode=four]{240ms}{260ms}{340ms}{360ms}
+\bookquestion{【2012 统考真题】若某单处理器多进程系统中有多个就绪态进程，则下列关于处理机调度的叙述中，错误的是（\quad）。}\label{ex:os-scheduling-moment-2012}
+\bookchoices[mode=vertical]{在进程结束时能进行处理机调度}{创建新进程后能进行处理机调度}{在进程处于临界区时不能进行处理机调度}{在系统调用完成并返回用户态时能进行处理机调度}
+\bookquestion{【2013 统考真题】某系统正在执行三个进程 \(\mathrm{P}_1,\ \mathrm{P}_2\) 和 \(\mathrm{P}_3\)，各进程的计算（CPU）时间和 I/O 时间比例如\bookxref{tab:os-cpu-io-proportions-2013}{下表}所示。}\label{ex:os-cpu-io-priority-2013}
+\osanchoredgrid{tab:os-cpu-io-proportions-2013}{%
+  \begin{tabular}{@{}C{39bp}|C{52bp}|C{52bp}@{}}\toprule
+  \bookhei{进 程 名}&\bookhei{计算时间}&\bookhei{I/O 时间}\\\hline
+  \(\mathrm{P}_1\)&90\%&10\%\\\hline
+  \(\mathrm{P}_2\)&50\%&50\%\\\hline
+  \(\mathrm{P}_3\)&15\%&85\%\\\bottomrule
+  \end{tabular}}
+\wdrow{为提高系统资源利用率，合理的进程优先级设置应为（\quad）。}
+\bookchoices[mode=four]{\(\mathrm{P}_1>\mathrm{P}_2>\mathrm{P}_3\)}{\(\mathrm{P}_3>\mathrm{P}_2>\mathrm{P}_1\)}{\(\mathrm{P}_2>\mathrm{P}_1=\mathrm{P}_3\)}{\(\mathrm{P}_1>\mathrm{P}_2=\mathrm{P}_3\)}
+\bookquestion{【2014 统考真题】下列调度算法中，不可能导致饥饿现象的是（\quad）。}\label{ex:os-no-starvation-2014}
+\bookchoices[mode=two]{时间片轮转}{静态优先级调度}{非抢占式短任务优先}{抢占式短任务优先}
+\bookquestion{【2016 统考真题】某单 CPU 系统中有输入和输出设备各 1 台，现有 3 个并发执行的作业，每个作业的输入、计算和输出时间均分别为 2ms, 3ms 和 4ms，且都按输入、计算和输出的顺序执行，则执行完 3 个作业需要的时间最少是（\quad）。}\label{ex:os-input-compute-output-2016}
+\bookchoices[mode=four]{15ms}{17ms}{22ms}{27ms}
+\bookquestion{【2017 统考真题】假设 4 个作业到达系统的时刻和运行时间如\bookxref{tab:os-fcfs-sjf-arrivals-2017}{下表}所示。}\label{ex:os-fcfs-sjf-selector-2017}
+\osanchoredgrid{tab:os-fcfs-sjf-arrivals-2017}{%
+  \begin{tabular}{@{}C{38bp}|C{38bp}|C{38bp}@{}}\toprule
+  \bookhei{作 业 号}&\bookhei{到达时刻 \(t\)}&\bookhei{运行时间}\\\hline
+  \(\mathrm{J}_1\)&0&3\\\hline
+  \(\mathrm{J}_2\)&1&3\\\hline
+  \(\mathrm{J}_3\)&1&2\\\hline
+  \(\mathrm{J}_4\)&3&1\\\bottomrule
+  \end{tabular}}
+\begin{oscontinuestem}
+系统在 \(t=2\) 时开始作业调度。若分别采用先来先服务和短作业优先调度算法，则选中%

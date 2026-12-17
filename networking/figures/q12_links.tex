@@ -1,0 +1,9 @@
+% Source page: pages-010
+\begin{tikzpicture}[line width=.55bp,x=1bp,y=1bp,every node/.style={font=\fontsize{8}{10}\selectfont}]
+\input{figures/question_devices}
+\draw[line width=.9bp](0,0)--(116,0) (183,0)--(311,0);
+\foreach \x/\h in {0/H1,116/H2,183/H1,311/H2}{\pic at(\x,1){pc};\node at(\x,-15){\h};}
+\pic at(254.5,0){router};
+\node at(254.5,-14){路由器};
+\node at(58,-29){电路交换};\node at(254.5,-29){报文交换和分组交换};
+\end{tikzpicture}

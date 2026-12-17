@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.65}{9.2},line width=.65bp,reg/.style={draw,minimum height=14bp,inner sep=0}]
+\path[use as bounding box] (-1,-1) rectangle (309,93);
+\node[reg,minimum width=40bp] at (32,85){移位器};
+\draw (0,41)--(11.4,64)--(55.3,64)--(66.6,41)--(38.9,41)--(33.3,45.2)--(27.8,41)--cycle;
+\node at (33.3,53.4){ALU};
+\foreach \y/\a/\b in {85/IR/R0,56/PC/R1,31.5/C/R2,7/D/R3}{
+\node[reg,minimum width=51bp] at (107,\y){\a};
+\node[reg,minimum width=51bp] at (182.6,\y){\b};}
+\node[reg,minimum width=67.2bp] at (273.2,85){MDR};
+\node[reg,minimum width=67.2bp,minimum height=34bp] at (273.2,47.5){M};
+\node[reg,minimum width=67.2bp] at (273.2,7){MAR};
+\end{tikzpicture}

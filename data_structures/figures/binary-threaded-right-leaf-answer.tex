@@ -1,0 +1,10 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,
+treen/.style={circle,draw,minimum size=15bp,inner sep=0pt,line width=.78bp}]
+\node[treen,minimum size=10.8bp](dsR)at(35,6){};
+\node[treen](dsY)at(15,35){$Y$};
+\node[treen](dsX)at(53,35){$X$};
+\draw(dsY)--(dsR)--(dsX);
+\draw[dotted](dsY.south)--(-4,65)(dsY.south east)--(33,65);
+\draw[dashed,->](dsX.east)to[out=0,in=12]([xshift=5bp]dsR.east);
+\draw[dotted,->](dsX.south east)to[out=-2,in=0](32,52);
+\end{tikzpicture}%

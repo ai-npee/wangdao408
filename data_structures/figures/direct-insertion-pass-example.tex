@@ -1,0 +1,28 @@
+% Source page: pages-334; brackets and digits are separate nodes for exact column alignment.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.8}{9},>=stealth,every node/.style={inner sep=.25bp}]
+\def\dsrow#1#2#3#4#5{%
+ \node[anchor=east]at(-70,{-#1*17}){#2};
+ \ifnum#1>0\relax
+  \node at(-26,{-#1*17}){#3};
+  \node at(-31.7,{-#1*17}){(};
+  \node at(-20.3,{-#1*17}){)};
+ \fi
+ \foreach \entry[count=\j from 0] in {#5}{\node at({26*\j},{-#1*17}){\entry};}
+ \node at(-5.7,{-#1*17}){(};
+ \node at({26*#4+5.7},{-#1*17}){)};
+}
+\def\m{$\overline{49}$}
+\dsrow{0}{[初始关键字]：}{}{0}{49,38,65,97,76,13,27,\m}
+\dsrow{1}{$i=2$：}{38}{1}{38,49,65,97,76,13,27,\m}
+\dsrow{2}{$i=3$：}{65}{2}{38,49,65,97,76,13,27,\m}
+\dsrow{3}{$i=4$：}{97}{3}{38,49,65,97,76,13,27,\m}
+\dsrow{4}{$i=5$：}{76}{4}{38,49,65,76,97,13,27,\m}
+\dsrow{5}{$i=6$：}{13}{5}{13,38,49,65,76,97,27,\m}
+\dsrow{6}{$i=7$：}{27}{6}{13,27,38,49,65,76,97,\m}
+\dsrow{7}{$i=8$：}{\m}{7}{13,27,38,49,\m,65,76,97}
+\foreach \start/\dest/\y in {1/0/0,2/2/1,3/3/2,4/3/3,5/0/4,6/1/5,7/4/6}{
+ \draw[->]({26*\start},{-17*\y-4.5})--({26*\start},{-17*\y-7.3})--
+ ({26*\dest},{-17*\y-7.3})--({26*\dest},{-17*\y-12});}
+\draw[->](-26,-138)--(-26,-131);
+\node[anchor=west]at(-20,-136){监视哨L.R[0]};
+\end{tikzpicture}

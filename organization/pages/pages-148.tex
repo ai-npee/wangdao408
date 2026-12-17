@@ -1,0 +1,33 @@
+\bookchapter{指令系统}\label{ch:instruction-system}
+\bookrole{考纲内容}
+\begin{bookoutline}
+\item 指令格式的基本概念
+\item 指令格式
+\item 寻址方式
+\item 数据的对齐和大/小端存放方式\orginlinefootnote{本考点在\bookxref{sec:floating-point}{第 2 章的 2.3 节}中介绍。}
+\item CISC 和 RISC 的基本概念
+\item 高级语言程序与机器级代码之间的对应
+\bookdetail{编译器、汇编器与链接器的基本概念\orginlinefootnote[2]{本考点在\bookxref{sec:layers}{第 1 章的 1.2 节}中介绍。}；选择结构语句的机器级表示}
+\bookdetail{循环结构语句的机器级表示；过程（函数）调用对应的机器级表示}
+\end{bookoutline}
+\bookrole{复习提示}
+\begin{booktext}
+指令系统是表征一台计算机性能的重要因素。应掌握各种寻址方式的特点及有效地址的计算、三种偏移寻址（相对寻址、基址寻址和变址寻址）的地址计算方法，以及 CISC 与 RISC 的特点与区别。2022 年大纲新增机器级表示相关内容，而机器级代码题型在历年统考中多次出现，需具备读懂汇编代码的能力。本章知识点既可能出选择题，也可能结合其他章节出有关指令的综合题。指令格式、机器指令、寻址方式与 CPU 指令执行过程密切相关，需重点掌握。
+
+在学习本章时，建议读者思考以下问题：
+\end{booktext}
+\begin{booksteps}
+\item 什么是指令？什么是指令系统？为什么要引入指令系统？
+\item 一般来说，指令由哪些部分组成？各部分的作用是什么？
+\item 对一个指令系统而言，寻址方式多或少会带来什么影响？
+\end{booksteps}
+\begin{booktext}
+建议读者在学习过程中尝试回答这些问题，\bookxref{sec:isa-summary}{本章末尾}将提供参考答案。
+\end{booktext}
+\booksection{指令系统}\label{sec:instruction-system}
+\booksubsection{指令集体系结构}\label{subsec:instruction-set-architecture}
+\booktrack{指令集体系结构（ISA）的内容（2022、2025）}
+\begin{booktext}
+\bookkai{机器指令}（简称指令）是指示计算机执行某种操作的命令。一台计算机的所有指令的集合构成该机的\bookkai{指令系统}，也称指令集。指令系统是指令集体系结构（ISA）中最核心的部分。ISA 完整定义了软件与硬件之间的接口，是机器语言或汇编语言程序员必须掌握的基础。
+\end{booktext}
+

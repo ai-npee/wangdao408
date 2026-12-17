@@ -1,0 +1,6 @@
+% Source page: pages-242; question 45 activity slack network.
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,font=\wdsize{7.8}{9.3},every node/.style={inner sep=1bp}]
+\tikzset{dv/.style={circle,draw,minimum size=15bp,inner sep=0bp,line width=.65bp}}
+\foreach \id/\x/\y in {1/0/0,2/54/21,3/54/-23,4/105/21,5/105/-23,6/157/0}{\node[dv](v\id)at(\x,\y){\id};}
+\foreach \a/\b/\idx/\w/\side/\place in {1/2/a/2/above left/.39,1/3/b/5/below left/.38,2/3/c/1/left/.51,2/4/d/3/above/.47,3/4/e/3/above left/.52,3/5/f/4/below/.49,3/6/g/1/above/.72,4/5/h/1/left/.51,4/6/i/4/above right/.49,5/6/j/1/below right/.49}{\draw[->](v\a)--node[\side,pos=\place]{$\idx=\w$}(v\b);}
+\end{tikzpicture}

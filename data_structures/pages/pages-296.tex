@@ -1,0 +1,52 @@
+% Source page: pages-296; tree-search choice answer 08 through start of 17.
+\bookanswer{D}
+\begin{booktext}
+当输入序列是一个有序序列时，构造的二叉排序树是一个单支树，当查找一个不存在的关键字值或最后一个结点的关键字值时，需要 $n$ 次比较。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+五个不同结点构造的二叉查找树，中序序列是确定的。先序序列的个数为 $n=5$ 的卡特兰数，加上中序序列和先序序列能唯一确定一棵二叉树，因此二叉排序树的形态共有 $\mathrm{Catalan}(5)=42$ 种。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+当二叉排序树的叶结点全部都在相邻的两层内时，深度最小。理想情况是从第一层到倒数第二层为满二叉树。类比完全二叉树，可得深度为 $\lceil\log_2(n+1)\rceil$。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+平衡二叉树结点数的递推公式为 $n_0=0$，$n_1=1$，$n_2=2$，$n_h=1+n_{h-1}+n_{h-2}$（$h$ 为平衡二叉树高度，$n_h$ 为构造此高度的平衡二叉树所需的最少结点数）。通过递推公式可得，构造 5 层平衡二叉树至少需 12 个结点，构造 6 层至少需要 20 个结点。
+\end{booktext}
+\bookanswer{B}
+\begin{dssidetext}[315bp]
+设 $n_h$ 表示高度为 $h$ 的平衡二叉树中含有的最少结点数，则有 $n_1=1$，$n_2=2$，$n_h=n_{h-1}+n_{h-2}+1$，由此求出 $n_5=12$，对应的 AVL 如\bookxref{fig:avl-minimum-five-level-answer-12}{右图}所示。
+\end{dssidetext}\DSSideUnnumbered{99bp}{fig:avl-minimum-five-level-answer-12}{\input{figures/avl-minimum-five-level-answer-12}}
+\bookanswer{D}
+\begin{booktext}
+高度为 3 的平衡二叉树的左右子树的高度共有三种情况：\bookcircled{1} 左右子树都是高度为 2 的平衡二叉树；\bookcircled{2} 左子树是高度为 1 的平衡二叉树，右子树是高度为 2 的平衡二叉树；\bookcircled{3} 左子树是高度为 2 的平衡二叉树，右子树是高度为 1 的平衡二叉树。高度为 1 的平衡二叉树只有 1 种形态，即单个结点，如\bookxref{fig:avl-height-one-answer-13}{图 1} 所示；高度为 2 的平衡二叉树有 3 种形态，如\bookxref{fig:avl-height-two-answer-13}{图 2} 所示。
+\end{booktext}
+\begin{bookmap}
+\DSAnswerPanel{68bp}{fig:avl-height-one-answer-13}{\draw[line width=.65bp](19,18)circle[radius=7bp];}
+\DSAnswerPanel{148bp}{fig:avl-height-two-answer-13}{
+ \tikzset{tn/.style={draw,circle,minimum size=14bp,inner sep=0bp,line width=.65bp}}
+ \node[tn](a)at(16,0){};\node[tn](b)at(2,18){};\draw(a)--(b);
+ \node[tn](a)at(37,0){};\node[tn](b)at(51,18){};\draw(a)--(b);
+ \node[tn](a)at(87,0){};\node[tn](b)at(73,18){};\node[tn](c)at(101,18){};\draw(b)--(a)--(c);
+}
+\end{bookmap}
+\begin{booktext}
+因此，对于情况\bookcircled{1}，共有 $3\times 3=9$ 种树形态；对于情况\bookcircled{2}，共有 $1\times 3=3$ 种树形态；情况\bookcircled{3}和情况\bookcircled{2}类似，也有 3 种树形态，所以共有 $9+3+3=15$ 种树形态。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+插入和删除结点都有可能引起 LR 平衡旋转或者 RL 平衡旋转，发生两次旋转操作。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+当按关键字有序的顺序插入初始为空的平衡二叉树时，若关键字个数 $n=2^k-1$ 时，则该平衡二叉树一定是一棵满二叉树（可以用 $1\sim3$、$1\sim7$ 手工验证）。当插入关键字 1023 时，平衡二叉树正好是一棵满二叉树，高度为 9。因此，插入关键字 1024 后，平衡二叉树的高度为 10。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+说法 I 和 II 都是红黑树的性质。AVL 是高度平衡的二叉查找树，红黑树是适度平衡的二叉查找树，从这一点也可以看出 AVL 的查询效率往往更优，说法 III 错误。AVL 的某结点的左右孩子的平衡因子都是零，并不能说明左右子树的高度相等，因此该结点的平衡因子不一定为零，说法 IV 错误。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+自平衡的二叉排序树是指在插入和删除时能自动调整以保持其所定义的平衡性，两者都属于%

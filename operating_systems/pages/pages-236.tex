@@ -1,0 +1,15 @@
+% Source page: pages-236; the opening Q19 subpart was joined to p235.
+\Needspace{60bp}
+\bookquestion{\bookkai{【2018 统考真题】某计算机采用页式虚拟存储管理方式，按字节编址，CPU 进行存储访问的过程如\bookxref{fig:os-vmem-practice-tlb-cache-2018}{下图}所示，回答下列问题。}}\label{ex:os-virtual-memory-app-20}
+\osmemoryextext{1）某虚拟地址对应的页目录号为 6，在相应的页表中对应的页号为 6，页内偏移量为 8，该虚拟地址的十六进制表示是什么？}
+\osmemoryextext{2）寄存器 PDBR 用于保存当前进程的页目录始址，该地址是物理地址还是虚拟地址？进程切换时，PDBR 的内容是否会变化？说明理由。同一进程的线程切换时，PDBR 的内容是否会变化？说明理由。}
+\osmemoryextext{3）为了支持改进型 CLOCK 算法，需要在页表项中设置哪些字段？}
+\osproofexerciseimage{figures/os-vmem-app20-tlb-cache}{fig:os-vmem-practice-tlb-cache-2018}
+\bookquestion{\bookkai{【2020 统考真题】某 32 位系统采用基于二级页表的请求分页存储管理方式，按字节编址，页目录项和页表项长度均为 4B，虚拟地址结构\bookxref{fig:os-vmem-practice-address-2020}{如下所示}。}}\label{ex:os-virtual-memory-app-21}
+\osproofexerciseimage{figures/os-vmem-app21-address}{fig:os-vmem-practice-address-2020}
+\osmemoryextext{某 C 程序中数组 a[1024][1024]的起始虚拟地址为 1080 0000H，数组元素占 4B，该程序运行时，其进程的页目录起始物理地址为 0020 1000H，请回答下列问题。}
+\osmemoryextext{1）数组元素 a[1][2]的虚拟地址是什么？对应的页目录号和页号分别是什么？对应的页目录项的物理地址是什么？若该目录项中存放的页框号为 00301H，则 a[1][2]所在页对应的页表项的物理地址是什么？}
+\osmemoryextext{2）数组 a 在虚拟地址空间中所占的区域是否必须连续？在物理地址空间中所占的区域是否必须连续？}
+\osmemoryextext{3）已知数组 a 按行优先方式存放，若对数组 a 分别按行遍历和按列遍历，则哪种遍历方式的局部性更好？}
+\bookquestion{\bookkai{【2024 统考真题】某计算机按字节编址，采用页式虚拟存储管理方式，虚拟地址和物理地址的长度均为 32 位，页表项的大小为 4B，页大小为 4MB，虚拟地址结构\bookxref{fig:os-vmem-practice-address-2024}{如下}。}}\label{ex:os-virtual-memory-app-22}
+\osproofexerciseimage{figures/os-vmem-app22-address}{fig:os-vmem-practice-address-2024}

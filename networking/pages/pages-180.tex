@@ -1,0 +1,28 @@
+% Source page: pages-180
+地址配置为路由器的外端 IP 地址，内网的 IP 地址配置为 Web 服务器的 IP 地址，HTTP 的服务器端的默认端口号为 80，因此外网和内网的端口号都需配置为 80。只需在 R2 中配置 Web 服务器的 NAT 表项，而不用在 R3 中配置 H2 和 H3 的 NAT 表项，原因在于 H2 和 H3 是主动访问 Web 服务器，若不提前配置好 Web 服务器的 NAT 映射，则当 IP 分组到达 R2 时，就不知道应当把目的 IP 地址转换成专用网中的哪个本地 IP 地址。而 R3 会自动记录 H2 和 H3 所对应的 IP 地址和端口号，且客户端的端口号是随机分配的，无法做静态配置，只能通过自动动态配置实现。R2 的 NAT 表配置\bookxref{tab:ch4-ipv4-solution16-nat-r2}{如下}：
+\end{booksteps}
+{\par\centering\booktarget{tab:ch4-ipv4-solution16-nat-r2}\wdsize{7.9}{9.3}\setlength\tabcolsep{0bp}\setlength\aboverulesep{0pt}\setlength\belowrulesep{0pt}\renewcommand\arraystretch{1.23}%
+\begin{tabular}{c|c|c|c}
+\toprule
+\multicolumn{2}{c|}{\bookhei{外\quad 网}}&\multicolumn{2}{c}{\bookhei{内\quad 网}}\\
+\midrule
+\makebox[83bp]{\bookhei{IP 地址}}&\makebox[92bp]{\bookhei{端口号}}&\makebox[91bp]{\bookhei{IP 地址}}&\makebox[85bp]{\bookhei{端口号}}\\
+\midrule
+203.10.2.2&80&192.168.1.2&80\\
+\bottomrule
+\end{tabular}\par}
+\begin{booksteps}
+\setcounter{enumi}{1}
+\item 因为启用了 NAT 服务，H2 发送的 P 的源 IP 地址应该是 H2 的内网地址，目的地址应该是 R2 的外网 IP 地址，源 IP 地址是 192.168.1.2，目的 IP 地址是 203.10.2.2。R3 转发后，将 P 的源 IP 地址改为 R3 的外网 IP 地址，目的 IP 地址仍然不变，源 IP 地址是 203.10.2.6，目的 IP 地址是 203.10.2.2。R2 转发后，将 P 的目的 IP 地址改为 Web 服务器的内网地址，源地址仍然不变，源 IP 地址是 203.10.2.6，目的 IP 地址是 192.168.1.2。
+\end{booksteps}
+\bookquestion{\bookbold{【解答】}}
+\begin{booksteps}
+\item 设备 1 选择 100Base-T 以太网交换机，设备 2 选择 100Base-T 集线器。因为物理层设备既不能隔离冲突域，又不能隔离广播域，链路层设备可以隔离冲突域但不能隔离广播域。
+\item 本题与\bookxref{ex:ch3-lan-2016-minimum-frame-distance}{2016 年真题第 36 题}几乎相同，仅修改了几个数字。有关最短帧长的题要抓住两个公式来分析：\NetCircled{1} 发送帧的时间 \(\ge\) 争用期的时间；\NetCircled{2} 最短帧长 \(=\) 数据传输速率 \(\times\) 争用期时间。要使公式\NetCircled{1}恒成立，就要考虑在最短帧长的情况下公式\NetCircled{1}仍成立。发送最短帧的时间为 \(64\mathrm{B}\div100\mathrm{Mb/s}=5.12\mu\mathrm{s}\)，根据公式\NetCircled{1}可知，该时间即为争用期时间（往返时延）的最大值。本题的特点在于往返时延由两部分组成，即传播时延和 Hub 产生的转发时延。单程总时延为 2.56\(\mu\)s，Hub 产生的转发时延为 1.51\(\mu\)s，所以传播时延为 \(2.56-1.51=1.05\mu\mathrm{s}\)，从而 H2 与 H3 之间理论上可以相距的最大距离为 \(200\mathrm{m}/\mu\mathrm{s}\times1.05\mu\mathrm{s}=210\mathrm{m}\)。
+\item M 是 DHCP 发现报文（DISCOVER 报文）。路由器 E0 接口能收到封装 M 的以太网帧，因为 H4 发送的 DHCP 发现报文是广播的形式，所以同一个广播域内的所有设备和接口都可以收到该以太网帧。因为是广播帧，所以目的 MAC 地址是全 1，S 向 DHCP 服务器转发的封装 M 的以太网帧的目的 MAC 地址是 \mbox{FF-FF-FF-FF-FF-FF}。
+\item 在 H5 收到的帧中，地址 1、地址 2 和地址 3 分别是 \mbox{00-11-11-11-11-E1}、\mbox{00-11-11-11-11-C1} 和 \mbox{00-11-11-11-11-D1}。该帧来自 AP，地址 1 是接收方 H5 的 MAC 地址，地址 2 是 AP 的 MAC 地址，地址 3 是发送方 H4 的 MAC 地址。
+\end{booksteps}
+\bookquestion{\bookbold{【解答】}}
+\begin{booksteps}
+\item R1 到 R2 的卫星链路传播时延由 TR1→卫星→TR2 路径决定。每段距离为 36000km，电磁波速度为 300000km/s，单段时延 \(=36000/300000=120\mathrm{ms}\)，总单向传播时延 \(=2\times120\mathrm{ms}=240\mathrm{ms}\)。卫星链路带宽为 200kb/s。忽略各层协议首部和以太网时延，上传 4000B 文件的总时间 \(=\) 传输时延 \(+\) 传播时延。传输时延为 \((4000\times8\mathrm{b})/(200\mathrm{kb/s})=160\mathrm{ms}\)，传播时延为 240ms，因此最少需 \(160\mathrm{ms}+240\mathrm{ms}=400\mathrm{ms}\)。文件上传过程\bookxref{fig:ch4-ipv4-solution18-transfer}{如下图所示}。
+\end{booksteps}

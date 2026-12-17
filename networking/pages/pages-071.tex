@@ -1,0 +1,20 @@
+% Source page: pages-071
+\NetProofPage
+\bookquestion{对于下列给定条件，不考虑差错重传，停止-等待协议的实际数据传输速率是多少？}
+\wdrow{\(R=\)传输速率（16Mb/s）}
+\wdrow{\(S=\)信号传播速率（200m/\(\mu\)s）}
+\wdrow{\(D=\)接收主机和发送主机之间传播距离（200m）}
+\wdrow{\(T=\)创建帧的时间（2\(\mu\)s）}
+\wdrow{\(F=\)每帧的长度（500bit）}
+\wdrow{\(N=\)每帧中的数据长度（450bit）}
+\wdrow{\(A=\)确认帧 ACK 的帧长（80bit）}
+\bookquestion{在数据传输速率为 64kb/s 的卫星信道上，甲方发送长度为 512B 的数据帧，乙方返回一个很短的确认帧（忽略确认帧的发送时延）。信道的单向传播时延为 270ms，对于发送窗口大小分别为 1、7、17 和 117 的情况，甲方的实际数据传输速率分别为多少？}
+\bookquestion{\bookbold{【2017 统考真题】}甲乙双方均采用后退 \(N\) 帧协议（GBN）进行持续的双向数据传输，且双方始终采用捎带确认，帧长均为 1000B。\(S_{x,y}\) 和 \(R_{x,y}\) 分别表示甲方和乙方发送的数据帧，其中 \(x\) 是发送序号，\(y\) 是确认序号（表示希望接收对方的下一帧序号），数据帧的发送序号和确认序号字段均为 3 比特。信道传输速率为 100Mb/s，RTT \(=\) 0.96ms。\bookxref{fig:ch3-q07-gbn-situations}{下图}给出了甲方发送数据帧和接收数据帧的两种场景，其中 \(t_0\) 为初始时刻，此时甲方的发送和确认序号均为 0，\(t_1\) 时刻甲方有足够多的数据待发送。}
+\wdrow{请回答下列问题。}
+\begin{enumerate}[nosep,label=\arabic*）,leftmargin=56.4bp,labelwidth=15.4bp,labelsep=0pt,align=left]
+\item 对于\bookxref{fig:ch3-q07-gbn-situations}{图(a)}，\(t_0\) 时刻到 \(t_1\) 时刻期间，甲方可以断定乙方已正确接收的数据帧数是多少？正确接收的是哪几个帧（请用 \(S_{x,y}\) 形式给出）？
+\item 对于\bookxref{fig:ch3-q07-gbn-situations}{图(a)}，从 \(t_1\) 时刻起，甲方在不出现超时且未收到乙方新的数据帧之前，最多还可以发送多少数据帧？其中第一个帧和最后一个帧分别是哪个（请用 \(S_{x,y}\) 形式给出）？
+\item 对于\bookxref{fig:ch3-q07-gbn-situations}{图(b)}，从 \(t_1\) 时刻起，甲方在不出现新的超时且未收到乙方新的数据帧之前，需要重发多少数据帧？重发的第一个帧是哪个帧（请用 \(S_{x,y}\) 形式给出）？
+\item 甲方可以达到的最大信道利用率是多少？
+\end{enumerate}
+\NetUnnumbered{figures/ch3_q07_gbn_situations}{fig:ch3-q07-gbn-situations}

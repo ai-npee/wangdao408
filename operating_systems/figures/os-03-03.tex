@@ -1,0 +1,18 @@
+% Source page: pages-179.
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.72bp,>=stealth,
+ txt/.style={inner sep=0bp,font=\fontsize{7.7bp}{8.8bp}\selectfont},
+ box/.style={draw,inner sep=2.3bp,font=\fontsize{7.7bp}{8.8bp}\selectfont}]
+\node[box,minimum width=36.7bp,minimum height=29.8bp](cpu)at(0,0){CPU};
+\node[box,minimum width=43.2bp,minimum height=42.8bp](mem)at(196.3,0){内存};
+\node[draw,diamond,inner sep=0bp,minimum size=29.3bp,font=\fontsize{7.9bp}{9.0bp}\selectfont](lt)at(70.4,0){$<$};
+\node[draw,circle,inner sep=0bp,minimum size=16.5bp,font=\fontsize{7.7bp}{8.8bp}\selectfont](plus)at(126.0,0){+};
+\node[box,minimum width=50.3bp,minimum height=15.2bp](limit)at(70.4,-38){界地址寄存器};
+\node[box,minimum width=50.3bp,minimum height=15.2bp](base)at(126.0,-31){重定位寄存器};
+\node[txt](err)at(70.4,36.7){地址错误};
+\draw[->](cpu.east)--node[txt,above=2bp]{逻辑地址}(lt.west);
+\draw[->](lt.east)--node[txt,above=2bp]{是}(plus.west);
+\draw[->](lt.south)--node[txt,right=2bp]{否}(err.north);
+\draw[->](plus.east)--node[txt,above=2bp]{物理地址}(mem.west);
+\draw[->](limit.south)--(lt.north);
+\draw[->](base.south)--(plus.north);
+\end{tikzpicture}%

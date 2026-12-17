@@ -1,0 +1,18 @@
+% Source page: pages-280; native snapshots of the BST, including the empty set.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.8}{9.1},every node/.style={inner sep=.6bp}]
+\tikzset{tn/.style={draw,circle,minimum size=14bp,inner sep=0bp,line width=.65bp}}
+\node at(0,-23){\wdsize{18}{20}$\varnothing$};\node at(0,-58){\booksubfig{空树}};
+\node[tn]at(60,-23){45};\node at(60,-58){\booksubfig{插入45}};
+\begin{scope}[shift={(123,0)}]
+ \node[tn](a)at(11,-10){45};\node[tn](b)at(-12,-32){24};\draw(a)--(b);
+ \node at(5,-58){\booksubfig{插入24}};
+\end{scope}
+\begin{scope}[shift={(195,0)}]
+ \node[tn](a)at(0,-10){45};\node[tn](b)at(-23,-32){24};\node[tn](c)at(23,-32){53};
+ \draw(a)--(b) (a)--(c);\node at(0,-58){\booksubfig{插入53}};
+\end{scope}
+\begin{scope}[shift={(294,0)}]
+ \node[tn](a)at(0,0){45};\node[tn](b)at(-23,-23){24};\node[tn](c)at(23,-23){53};\node[tn](d)at(-46,-46){12};
+ \draw(a)--(b)--(d) (a)--(c);\node at(-5,-58){\booksubfig{插入12}};
+\end{scope}
+\end{tikzpicture}

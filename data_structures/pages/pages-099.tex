@@ -1,0 +1,33 @@
+% Source page: pages-099; opening paragraphs complete answer 14.
+\begin{booktext}
+由此可知，当扫描到 \texttt{f} 时，栈中的元素依次是\texttt{+(-*}。
+
+【另解】采用手算方法，得出中缀式 \texttt{a/b+(c*d-e*f)/g} 对应的后缀式为 \texttt{ab/cd*ef*-g/+}。中缀表达式转后缀表达式时，操作数都直接输出，因此操作数的顺序是固定的。扫描到 \texttt{f} 时，在后缀表达式 \texttt{f} 后面的运算符要么还未入栈，要么还在栈中，需要结合中缀式来判断，\texttt{f} 后面依次出栈的运算符为\texttt{*-/+}，\texttt{/}在中缀表达式 \texttt{f} 之后，此时还未入栈，因此栈中的运算符（从栈底到栈顶）为\texttt{+-*}；此外，已入栈的界限符 \texttt{(} 此时还未消解，因此 \texttt{(} 也还在栈中，栈中的元素依次是\texttt{+(-*}。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+递归调用函数时，在系统栈中保存的函数信息需满足先进后出的特点，依次调用了\newline\texttt{main(),\allowbreak S(1),\allowbreak S(0)}，所以栈底到栈顶的信息依次是 \texttt{main(),\allowbreak S(1),\allowbreak S(0)}。
+\end{booktext}
+\booknotice{在递归中，系统为每一层的返回点、局部变量、传入实参等开辟了递归工作栈来存储。}
+\bookanswer{C}
+\begin{booktext}
+根据题意：入队顺序为 $8,4,2,5,3,9,1,6,7$，出队顺序为 $1\sim 9$。入口和出口之间有多个队列（$n$ 条轨道），且每个队列（轨道）可容纳多个元素（多列列车），为便于区分，队列用字母编号。分析如下：显然先入队的元素必须小于后入队的元素（否则，若 8 和 4 入同一个队列，8 在 4 前面，则出队时也只能 8 在 4 前面），这样 8 入队列 A，4 入队列 B，2 入队列 C，5 入队列 B（按照前述原则“大的元素在小的元素后面”也可将 5 入队列 C，但这时剩下的元素 3 就必须放入一个新的队列中，无法确保“至少”），3 入队列 C，9 入队列 A，这时共占了 3 个队列，后面还有元素 1，直接再用一个新的队列 D，1 从队列 D 出队后，剩下的元素 6 和 7 或入队列 B，或入队列 C。综上，共占用了 4 个队列。当然还有其他的入队、出队情况，请读者自己推演，但要确保满足：\bookcircled{1} 队列中后面的元素大于前面的元素；\bookcircled{2} 确保占用最少（满足题意中“至少”）的队列。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+说法 I 的反例：计算斐波那契数列迭代实现只需要一个循环即可实现。说法 III 的反例：入栈序列为 $1,2$，进行 \texttt{Push, Push, Pop, Pop} 操作，出栈次序为 2、1；进行 \texttt{Push, Pop, Push, Pop} 操作，出栈次序为 $1,2$。说法 IV，栈是一种受限的线性表，只允许在一端进行操作。说法 II 正确。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+第一次调用：\bookcircled{1} 从 \texttt{S1} 中弹出 2 和 3；\bookcircled{2} 从 \texttt{S2} 中弹出\texttt{+}；\bookcircled{3} 执行 \texttt{3+2=5}；\bookcircled{4} 将 5 压入 \texttt{S1} 中，第一次调用结束后 \texttt{S1} 中剩余 5、8、5（5 在栈顶），\texttt{S2} 中剩余\texttt{*}、\texttt{-}（\texttt{-}在栈顶）。第二次调用：\bookcircled{1} 从 \texttt{S1} 中弹出 5 和 8；\bookcircled{2} 从 \texttt{S2} 中弹出\texttt{-}；\bookcircled{3} 执行 \texttt{8-5=3}；\bookcircled{4} 将 3 压入 \texttt{S1} 中，第二次调用结束后 \texttt{S1} 中剩余 5、3（3 在栈顶），\texttt{S2} 中剩余\texttt{*}。第三次调用：\bookcircled{1} 从 \texttt{S1} 中弹出 3 和 5；\bookcircled{2} 从 \texttt{S2} 中弹出\texttt{*}；\bookcircled{3} 执行 \texttt{5*3=15}；\bookcircled{4} 将 15 压入 \texttt{S1} 中，第三次调用结束后 \texttt{S1} 中仅剩余 15，\texttt{S2} 为空。
+\end{booktext}
+\bookanswer{A}
+\begin{dssidetext}
+根据中缀表达式画出对应的二叉树如\bookxref{fig:postfix-expression-answer-tree}{右图}所示，对该二叉树进行后序遍历即可得到后缀表达式为 $xyzu-*v/+$。本题也可采用本节前面描述的\bookxref{point:postfix-conversion}{手算方法}。
+\end{dssidetext}%
+\begin{minipage}[t]{108bp}\vspace{0pt}\raggedleft
+\booktargettop{fig:postfix-expression-answer-tree}{\input{figures/postfix-expression-answer-tree}}
+\end{minipage}\par
+\bookanswer{D}
+\begin{booktext}
+该算法利用栈来检查括号匹配：遇到左括号时入栈，遇到右括号时出栈并与之匹配。由于栈的容量为 3，因此最多只能容纳 3 个未匹配的左括号，即最多支持\textbf{3 层嵌套}的括号结构。逐项分析各选项的括号嵌套深度：对于选项 A，括号序列为\texttt{([()])}，最大嵌套深度为 3，依次入栈\texttt{([(}，%

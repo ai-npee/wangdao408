@@ -1,0 +1,43 @@
+% Source page: pages-038
+位进位的异或）。对无符号数运算无意义。即无法依据 OF 判断无符号数运算是否溢出。例如，无符号加法 $010+011=101$，虽然 $\mathrm{OF}=1$，但结果并未溢出。
+
+\bookkai{符号标志 SF}：等于结果 F 的最高位（符号位）。仅对有符号数有意义。
+\end{booktext}
+\booktrack{CF 标志位的作用（2024）}
+\begin{booktext}
+\bookkai{进/借位标志 CF}：用于表示无符号数运算中的进位/借位情况，判断是否溢出。仅对无符号数有意义。\bookbold{加法}（Sub$=0$）时，$\mathrm{CF}=1$ 表示有进位，即发生上溢，$\mathrm{CF}=C_{\mathrm{out}}$。\bookbold{减法}（Sub$=1$）时，$\mathrm{CF}=1$ 表示有借位，即不够减，CF 等于 $C_{\mathrm{out}}$ 取反。综合得 $\mathrm{CF}=\mathrm{Sub}\oplus C_{\mathrm{out}}$。例如，无符号数加法 $110+011$ 产生进位；无符号数减法 $000-111$ 产生借位，结果均发生溢出（$\mathrm{CF}=1$）。
+\end{booktext}
+\orgcomponent{无符号数大小的比较}
+\begin{booktext}
+在无符号数运算中，\bookbold{零标志 ZF 和进/借位标志 CF 是判断大小关系的关键}。设 $A$ 和 $B$ 为两个无符号数，执行运算 $A-B$ 后，根据 ZF 和 CF 的值可判断 $A$ 和 $B$ 的大小。
+
+\bookbold{若 $\boldsymbol{A=B}$}。如 $A-B=011-011=000$，结果为零 $\mathrm{ZF}=1$，无借位 $\mathrm{CF}=0$。
+
+\bookbold{若 $\boldsymbol{A>B}$}。如 $A-B=010-001=001$，结果非零 $\mathrm{ZF}=0$，无借位 $\mathrm{CF}=0$。
+
+\bookbold{若 $\boldsymbol{A<B}$}。如 $A-B=000-001=(1)000-001=111$，结果非零 $\mathrm{ZF}=0$，有借位 $\mathrm{CF}=1$。
+
+综上，\bookbold{判断规则如下}：当 $\mathrm{ZF}=1$ 时（无须检查 CF），说明 $A=B$；当 $\mathrm{ZF}=0$ 且 $\mathrm{CF}=0$ 时，说明 $A>B$；当 $\mathrm{CF}=1$ 时（此时 ZF 必为 0，无须额外检查），说明 $A<B$。
+\end{booktext}
+\orgcomponent{有符号数大小的比较}
+\begin{booktext}
+在有符号数运算中，\bookbold{零标志 ZF、溢出标志 OF 和符号标志 SF 共同用于判断大小关系}。设 $A$ 和 $B$ 为两个有符号数，执行运算 $[A]_{\text{补}}-[B]_{\text{补}}$ 后，根据 ZF、OF、SF 的值可判断 $A$ 和 $B$ 的大小。
+
+\bookbold{若 $\boldsymbol{A=B}$}。如 $[A]_{\text{补}}-[B]_{\text{补}}=011-011=011+101=(1)000$，得 $\mathrm{ZF}=1$，$\mathrm{OF}=C_3\oplus C_2=0$，$\mathrm{SF}=0$。
+
+\bookbold{若 $\boldsymbol{A>B}$}。\bookkai{无溢出示例}：如 $[A]_{\text{补}}-[B]_{\text{补}}=010-001=010+111=(1)001$，得 $\mathrm{ZF}=0,\ \mathrm{OF}=0,\ \mathrm{SF}=0$；\bookkai{有溢出示例}：$[A]_{\text{补}}-[B]_{\text{补}}=011-101=011+011=110$，得 $\mathrm{ZF}=0,\ \mathrm{OF}=1,\ \mathrm{SF}=1$。
+
+\bookbold{若 $\boldsymbol{A<B}$}。\bookkai{无溢出示例}：如 $[A]_{\text{补}}-[B]_{\text{补}}=000-001=000+111=111$，得 $\mathrm{ZF}=0,\ \mathrm{OF}=0,\ \mathrm{SF}=1$。\bookkai{有溢出示例}：$[A]_{\text{补}}-[B]_{\text{补}}=101-011=101+101=(1)010$，得 $\mathrm{ZF}=0,\ \mathrm{OF}=1,\ \mathrm{SF}=0$。
+
+综上，\bookbold{判断规则如下}：当 $\mathrm{ZF}=1$ 时，说明 $A=B$；当 $\mathrm{ZF}=0$ 且 $\mathrm{OF}=\mathrm{SF}$（或 $\mathrm{OF}\oplus\mathrm{SF}=0$）时，说明 $A>B$；当 $\mathrm{ZF}=0$ 且 $\mathrm{OF}\ne\mathrm{SF}$（或 $\mathrm{OF}\oplus\mathrm{SF}=1$）时，说明 $A<B$。
+\end{booktext}
+\booknotice{当 $\mathrm{ZF}=0$ 且未发生溢出时，即 $\mathrm{OF}=0$ 时，若 $\mathrm{SF}=0$，则表示结果非负，说明 $A>B$；当发生溢出时，即 $\mathrm{OF}=1$ 时，若 $\mathrm{SF}=1$，则必然是正数减去负数发生溢出导致结果为负，说明 $A>B$。\\
+\hspace*{19bp}当 $\mathrm{ZF}=0$ 且未发生溢出时，即 $\mathrm{OF}=0$ 时，若 $\mathrm{SF}=1$，则表示结果为负，说明 $A<B$；当发生溢出时，即 $\mathrm{OF}=1$ 时，若 $\mathrm{SF}=0$，则必然是负数减去正数发生溢出导致结果为正，说明 $A<B$。}
+\bookpoint[extra]{原码的加减运算（了解）}
+\begin{booktext}
+在原码加减运算中，需将符号位与数值位分开处理，规则较为复杂，具体如下。
+
+\bookkai{加法规则}：遵循“\bookbold{同号求和，异号求差}”的原则，先判断两个操作数的符号。具体来说，若符号相同，则数值位相加，结果符号位不变，若数值位相加时最高位产生进位，则发生溢出；若符号不同，则用绝对值较大的数减去绝对值较小的数，结果符号位与绝对值较大的数相同。
+
+\bookkai{减法规则}：先将减数的符号取反，再将被减数与符号取反后的减数按原码加法进行运算。
+\end{booktext}

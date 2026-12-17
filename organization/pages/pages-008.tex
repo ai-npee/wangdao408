@@ -1,0 +1,22 @@
+% Source page: pages-008
+该文件为二进制格式，包含代码、数据及符号信息。
+\item \bookkai{链接阶段}：链接器（ld）将 hello.o 与标准 C 库中所需的函数（例如 printf）进行链接，解析外部符号引用，最终生成完整的可执行文件 hello，并保存至磁盘。
+\end{booksteps}
+\bookpoint{指令执行过程的简要描述}
+\begin{booktext}
+可执行文件中的代码段由一条条\bookbold{机器指令}构成。每条指令是一串二进制编码，用于指示 CPU 完成一个特定的基本操作。指令的执行可被建模为经典的“\bookbold{取指—译码—执行}”三阶段循环。掌握这一抽象模型，对于理解软件如何驱动硬件至关重要。读者可能会自然地追问：“这个循环在硬件上究竟是如何一步步实现的？”这正是“计算机组成原理”课程要回答的核心问题之一。为保障初学阶段概念的清晰性，避免过早陷入复杂的硬件细节，控制器的工作原理、数据通路的结构、时序信号的控制等具体实现技术，已系统性地安排在\orgcpuref{}中。届时，我们将基于前述抽象模型，深入硬件内部，揭示其底层工作原理。
+\end{booktext}
+\booksubsection{本节习题精选}
+\orgquestiongroup{单项选择题}
+\bookquestion{完整的计算机系统应包括（\quad）。}\label{ex:complete-system}
+\bookchoices[mode=two]{运算器、存储器、控制器}{外部设备和主机}{主机和应用程序}{配套的硬件设备和软件系统}
+\bookquestion{冯·诺依曼机的基本工作方式是（\quad）。}\label{ex:von-neumann-operation}
+\bookchoices[mode=two]{控制流驱动方式}{多指令多数据流方式}{微程序控制方式}{数据流驱动方式}
+\bookquestion{冯·诺依曼机工作方式的基本特点是（\quad）。}\label{ex:von-neumann-characteristic}
+\bookchoices[mode=vertical]{程序一边被输入计算机一边被执行}{程序直接从磁盘读到 CPU 执行}{按地址访问指令并自动按序执行程序}{程序自动执行而数据手工输入}
+\bookquestion{以下关于计算机各部件功能的叙述中，错误的是（\quad）。}\label{ex:hardware-functions}
+\bookchoices[mode=vertical]{运算器（ALU）仅用来完成算术运算}{存储器用来存放指令和数据}{控制器负责指挥和协调计算机各部件}{输入/输出设备用来完成用户和计算机之间的信息交换}
+\bookquestion{计算机系统采用层次化结构，从最上层的应用程序到最底层的硬件，其典型层次自上而下依次为（\quad）。}\label{ex:typical-levels}
+\bookchoices[mode=vertical]{高级语言虚拟机\orgarrow{}操作系统虚拟机\orgarrow{}汇编语言虚拟机\orgarrow{}机器语言机器}{高级语言虚拟机\orgarrow{}汇编语言虚拟机\orgarrow{}机器语言机器\orgarrow{}操作系统虚拟机}{高级语言虚拟机\orgarrow{}汇编语言虚拟机\orgarrow{}操作系统虚拟机\orgarrow{}机器语言机器}{操作系统虚拟机\orgarrow{}高级语言虚拟机\orgarrow{}汇编语言虚拟机\orgarrow{}机器语言机器}
+\bookquestion{下列关于计算机系统层次结构的说法中，正确的是（\quad）。}\label{ex:isa-compatibility}
+\bookchoices[mode=vertical]{高级语言程序经编译生成汇编语言后，可直接在机器上执行}{ISA 仅定义指令功能，不涉及硬件实现细节}{同一 ISA 可由不同微体系结构实现，软件无须修改即可兼容}{高级语言中的每条语句与 ISA 的机器指令一一对应}

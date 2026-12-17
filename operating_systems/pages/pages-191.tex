@@ -1,0 +1,28 @@
+% Source page: pages-191
+\bookfigure{figures/os-03-18}{段页式系统的地址变换机构}{fig:os-segmented-paging-hardware}
+\begin{booktext}
+对用户而言，程序仍按段组织，页的划分由系统自动完成且完全透明。正因如此，\bookbold{段页式管理的地址空间是二维的}——这与分段系统一致，而分页机制对用户不可见。
+\end{booktext}
+\booksubsection{本节小结}\label{subsec:os-memory-fundamentals-recap}
+\begin{booktext}
+本节开头提出的问题的参考答案如下。
+
+\bookkai{1）为什么要进行内存管理？}
+
+在单道程序系统中，系统一次仅运行一个程序，内存分配极为简单——只需将全部内存（或固定分区）分配给当前进程。引入多道程序设计后，多个进程并发执行并共享主存。若缺乏有效管理，则不同进程的地址空间可能重叠或相互覆盖，导致数据被意外修改，破坏程序正确性，严重影响并发可靠性。因此，为支持多道程序安全、高效地并发运行，必须进行内存管理。
+
+\bookkai{2）多级页表解决了什么问题？又会带来什么问题？}
+
+多级页表解决了逻辑地址空间较大时，单级页表过长、占用内存过多的问题。通过分级组织页表，系统只需将当前使用的各级页表驻留内存，从而既减少内存占用，又避免对大块连续内存的需求。然而，采用多级页表也会带来性能开销：在无快表（TLB）的情况下，一次地址变换需逐级访问多级页表，导致多次内存访问，进而增加访存延迟。
+
+无论是段式、页式还是段页式管理，读者只需掌握三个关键问题：\bookcircled{1} \bookbold{逻辑地址结构}，\bookcircled{2} \bookbold{页（段）表项结构}，\bookcircled{3} \bookbold{寻址过程}。搞清这三点，便掌握了各类存储管理方式的核心机制。再次提醒注意区分逻辑地址结构与表项结构。
+\end{booktext}
+\booksubsection{本节习题精选}\label{subsec:os-memory-fundamentals-practice}
+\bookgroup{单项选择题}
+\bookquestion{\bookkai{下列关于存储管理目标的说法中，错误的是（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-01}
+\bookchoices[mode=two]{\bookkai{为进程分配内存空间}}{\bookkai{回收被进程释放的内存空间}}{\bookkai{提高内存的利用率}}{\bookkai{提高内存的物理存取速度}}
+\bookquestion{\bookkai{下列关于内存保护的描述中，不正确的是（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-02}
+\oslongchoice{A}{一个进程不能未被授权就访问另外一个进程的内存空间}
+\oslongchoice{B}{内存保护可以仅通过操作系统（软件）来满足，不需要处理器（硬件）的支持}
+\oslongchoice{C}{内存保护的方法有界地址保护和上下限地址保护}
+\oslongchoice{D}{一个进程不能直接跳转到另一个进程的指令地址中}

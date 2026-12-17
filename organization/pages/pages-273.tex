@@ -1,0 +1,42 @@
+\begin{booktext}
+\bookbold{微指令}是微程序控制方式中的基本控制单元。控制单元发出的最基本控制信号称为\bookbold{微命令}，一组用于完成特定微操作的微命令构成一条\bookbold{微指令}；若干微指令按序排列形成微程序，用以解释并执行一条\bookbold{机器指令}。在微程序控制器中，每条机器指令通常对应一个微程序，而该微程序由多条微指令组成，每条微指令可并行发出多个微命令。
+\end{booktext}
+\orgreviewquestion{什么是指令流水线？指令流水线相对于传统体系结构的优势是什么？}
+\begin{booktext}
+\bookbold{指令流水线}是一种将指令执行划分为若干有序阶段，并让多条指令的各个阶段在时间上重叠执行的技术。每个阶段由专用功能部件完成；当前一条指令进入下一阶段时，后续指令便可进入当前阶段，从而实现功能部件的持续利用。与非流水线结构相比，它并不缩短单条指令的执行延迟，但\bookbold{能显著提升单位时间内完成的指令数}（吞吐率）。由于仅需增加少量流水线寄存器等硬件即可获得数倍的吞吐率提升，因此成为现代处理器广泛采用的并行处理技术。
+\end{booktext}
+\booksection{常见问题和易混淆知识点}\label{sec:cpu-faq}
+\orgfaq{流水线越多，并行度就越高。是否流水段越多，指令执行越快？}{faq:more-pipeline-stages}
+\begin{booktext}
+并非流水段越多，指令执行就越快。原因如下：
+\end{booktext}
+\begin{booksteps}
+\item 流水段增加会引入更多的流水线寄存器，其延迟限制了时钟周期的进一步缩短；同时，段数增多也导致单条指令从进入至流出所需的时钟周期数增加。此外，存在数据或控制冒险时，流水线需要插入停顿，而段数越多，潜在的性能损失就越显著。
+\item 随着流水段数的增加，用于处理结构冲突、数据冒险和控制转移的控制逻辑急剧复杂化，不仅增加硬件开销，还可能成为新的性能瓶颈。
+\end{booksteps}
+\orgfaq{读后写（WAR）相关和写后写（WAW）相关的概念}{faq:war-waw-hazards}
+\begin{booktext}
+在\bookbold{非按序执行}的流水线中，由于允许后进入流水线的指令超越先进入的指令先完成执行，因此不仅可能发生 RAW 相关，也可能发生 WAR 和 WAW 相关。
+\end{booktext}
+\begin{booksteps}
+\item 读后写（Write After Read，WAR）相关。指当前指令需先读取寄存器的值，后续指令才能向该寄存器写入。若执行顺序颠倒，即写操作发生在读操作之前，则当前指令将读到错误的新值。在下列指令中，寄存器 R1 可能存在此类相关：当 I2 在 I1 读取 R1 之前写入该寄存器时，I1 会错误地读取 I2 写入的新值。
+\end{booksteps}
+\begin{bookannotatedcode}
+I1   add R3,R1,R2                         #(R1)+(R2)¤ensuremath«¤to»R3
+I2   sub R1,R4,R5                         #(R4)-(R5)¤ensuremath«¤to»R1
+\end{bookannotatedcode}
+\begin{booktext}
+\hspace*{15.4bp}在 WAR 相关中，指令 I2 的目的操作数是指令 I1 的源操作数。
+\end{booktext}
+\begin{booksteps}
+\setcounter{enumi}{1}
+\item 写后写（Write After Write，WAW）相关。指当前指令应先写入寄存器，后续指令再写入同一寄存器，以保证最终结果为后者；若执行顺序颠倒，导致后一条指令先完成写操作，则寄存器的最终值将违背程序语义。在下列指令中，寄存器 R1 可能存在此类相关：当 I2 在 I1 之前写入 R1 时，R1 的最终值将错误地变为 I1 的结果，而非 I2 的结果。
+\end{booksteps}
+\begin{bookannotatedcode}
+I1   add R1,R2,R3                         #(R2)+(R3)¤ensuremath«¤to»R1
+I2   sub R1,R4,R5                         #(R4)-(R5)¤ensuremath«¤to»R1
+\end{bookannotatedcode}
+\begin{booktext}
+\hspace*{15.4bp}在 WAW 相关中，指令 I2 和指令 I1 的目的操作数相同。
+\end{booktext}
+

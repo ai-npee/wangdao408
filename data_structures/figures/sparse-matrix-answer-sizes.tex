@@ -1,0 +1,26 @@
+\begin{tikzpicture}[ds list diagram]
+\foreach \r/\c/\entry in {0/1/2,1/2/5}{
+ \node at({16*\c+8},{42.5-11*\r}) {\entry};
+ \node at({102+16*\c+8},{31.5-11*\r}) {\entry};
+}
+\foreach \r in {0,...,3}{
+ \foreach \c in {0,...,3}{
+  \draw({16*\c},{48-11*\r})rectangle({16*(\c+1)},{37-11*\r});
+  \ifnum\numexpr4*\r+\c\relax=1\else
+   \ifnum\numexpr4*\r+\c\relax=6\else
+    \node at({16*\c+8},{42.5-11*\r}) {0};
+   \fi
+  \fi
+ }
+}
+\foreach \r in {0,...,2}{
+ \foreach \c in {0,...,2}{
+  \draw({102+16*\c},{37-11*\r})rectangle({102+16*(\c+1)},{26-11*\r});
+  \ifnum\numexpr3*\r+\c\relax=1\else
+   \ifnum\numexpr3*\r+\c\relax=5\else
+    \node at({102+16*\c+8},{31.5-11*\r}) {0};
+   \fi
+  \fi
+ }
+}
+\end{tikzpicture}%

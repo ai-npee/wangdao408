@@ -1,0 +1,46 @@
+% Source page: pages-144; introductory paragraph from printed p143, final listing spans printed p144–145.
+列。在该序列中，除首尾结点外，每个结点都有唯一的直接前驱和直接后继。
+\booktrack{线索二叉树的定义（2010）}
+传统的二叉链表结构仅能反映父子关系，无法直接获取结点在某种遍历序列中的前驱或后继。前面提到，在含有 $n$ 个结点的二叉树中，\textbf{共有 $n+1$ 个空指针域}：每个叶结点贡献 2 个空指针，每个度为 1 的结点贡献 1 个空指针，因此空指针总数为 $2n_0+n_1$，又 $n_0=n_2+1$，可得空指针总数为 $n_0+n_1+n_2+1=n+1$。由此，自然想到：可否利用这些空指针，直接指向结点在遍历序列中的前驱或后继？若能实现，便可像遍历链表一样高效地遍历二叉树，\textbf{线索二叉树正是基于这一思想}设计的。
+
+具体规定如下：
+\end{booktext}
+\begin{bookbullets}
+\item 若某结点无左子树，则将 \texttt{lchild} 指向其在指定遍历序列中的前驱结点。
+\item 若某结点无右子树，则将 \texttt{rchild} 指向其在指定遍历序列中的后继结点。
+\end{bookbullets}
+\begin{booktext}
+为区分指针域指向的是孩子还是线索，需在结点结构中增设两个标志域，如\bookfigref{fig:binary-tree-threaded-node} 所示。
+\end{booktext}
+\bookfigure{figures/binary-tree-threaded-node}{线索二叉树的结点结构}{fig:binary-tree-threaded-node}
+\begin{booktext}
+标志域 \texttt{ltag} 和 \texttt{rtag} 的含义如下：
+\end{booktext}
+\begin{bookbullets}
+\item \texttt{ltag=0} 表示 \texttt{lchild} 指向左孩子，\texttt{ltag=1} 表示 \texttt{lchild} 指向前驱。
+\item \texttt{rtag=0} 表示 \texttt{rchild} 指向右孩子，\texttt{rtag=1} 表示 \texttt{rchild} 指向后继。
+\end{bookbullets}
+\begin{booktext}
+线索二叉树的存储结构可定义为：
+\end{booktext}
+\begin{dsbalancedcode}
+typedef struct ThreadNode{
+    ElemType data;                          //数据元素
+    struct ThreadNode *lchild,*rchild;      //左右孩子指针
+    int ltag,rtag;                          //左右线索标志
+}ThreadNode,*ThreadTree;
+\end{dsbalancedcode}
+\begin{booktext}
+采用上述结构的二叉链表称为\bookkai{线索链表}，其中指向前驱或后继的指针称为\bookkai{线索}。这种带有线索的二叉树称为\bookkai{线索二叉树}。
+\end{booktext}
+\bookpoint{中序线索二叉树的构造}
+\begin{booktext}
+二叉树的线索化是指将二叉链表中的空指针域替换为指向前驱或后继的线索。由于结点的前驱和后继关系只能在遍历过程中确定，因此\textbf{线索化本质上就是对二叉树进行一次遍历}。
+\booktrack{中序线索二叉树中线索的指向（2014）}
+以中序线索二叉树的构造为例：设指针 \texttt{pre} 指向刚刚访问过的结点，指针 \texttt{p} 指向当前正在访问的结点，\texttt{pre} 即为 \texttt{p} 的中序前驱。在中序遍历过程中：检查 \texttt{p} 的左指针是否为空，若为空则令其指向 \texttt{pre}；检查 \texttt{pre} 的右指针是否为空，若为空则令其指向 \texttt{p}，如\bookfigref{fig:binary-tree-threaded-example} 所示。
+\end{booktext}
+\bookfigure{figures/binary-tree-threaded-example}{中序线索二叉树及其二叉链表表示}{fig:binary-tree-threaded-example}
+\begin{booktext}
+通过中序遍历对二叉树线索化的递归算法如下：
+\end{booktext}
+\bookcodefile{listings/binary-tree-inthread.c}

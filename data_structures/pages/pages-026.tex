@@ -1,0 +1,43 @@
+% Source page: pages-026; p25 owns the complete SearchExchangeInsert listing.
+\begin{booktext}
+本题的算法也可写成三个函数：查找函数、交换后继函数与插入函数。写成三个函数的优点是逻辑清晰且易读。
+\end{booktext}
+\bookanswer{【解析】}\label{a:sequential-applied-09}
+\begin{dsanswersteps}
+\DSAnswerStep{算法的基本设计思想。}
+\begin{booktext}
+使用三个下标变量从小到大遍历数组。当三个下标变量指向的元素相等时，输出并向前推进指针，否则仅移动小于最大元素的下标变量，直到某个下标变量移出数组范围，即可停止。
+\end{booktext}
+\DSAnswerStep{算法的实现。}
+\begin{bookcode}
+void samekey(int A[],int B[],int C[],int n){
+    int i=0,j=0,k=0;                   //定义三个工作指针
+    while(i<n&&j<n&&k<n){             //相同则输出，并集体后移
+        if(A[i]==B[j]&&B[j]==C[k]){
+            printf("%d\n",A[i]);
+            i++;j++;k++;
+        }else{
+            int maxNum=max(A[i],max(B[j],C[k]));
+            if(A[i]<maxNum)i++;
+            if(B[j]<maxNum)j++;
+            if(C[k]<maxNum)k++;
+        }
+    }
+}
+\end{bookcode}
+\DSAnswerStep{每个指针移动的次数不超过 $n$，且每次循环至少有一个指针后移，故时间复杂度为 $O(n)$，算法只用到了常数个变量，空间复杂度为 $O(1)$。}
+\end{dsanswersteps}
+\bookanswer{【解答】}\label{a:sequential-applied-10}
+\begin{dsanswersteps}
+\DSAnswerStep{算法的基本设计思想：}
+\begin{booktext}
+可将问题视为把数组 $ab$ 转换成数组 $ba$（$a$ 代表数组的前 $p$ 个元素，$b$ 代表数组中余下的 $n-p$ 个元素），先将 $a$ 逆置得到 $a^{-1}b$，再将 $b$ 逆置得到 $a^{-1}b^{-1}$，最后将整个 $a^{-1}b^{-1}$ 逆置得到 $(a^{-1}b^{-1})^{-1}=ba$。设 \texttt{Reverse} 函数执行将数组逆置的操作，对 \texttt{abcdefgh} 向左循环移动 3（$p=3$）个位置的过程如下：
+\begin{quote}
+\texttt{Reverse(0,p-1)} 得到 \texttt{cbadefgh}；\par
+\texttt{Reverse(p,n-1)} 得到 \texttt{cbahgfed}；\par
+\texttt{Reverse(0,n-1)} 得到 \texttt{defghabc}。\par
+注：在 \texttt{Reverse} 中，两个参数分别表示数组中待转换元素的始末位置。
+\end{quote}
+\end{booktext}
+\DSAnswerStep{使用 C 语言描述算法如下：}
+\bookcodefile{listings/reverse-converse.c}

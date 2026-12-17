@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,line join=round,every node/.style={font=\fontsize{7.5bp}{8.6bp}\selectfont,inner sep=1.35bp}]
+\foreach \tag/\n/\y in {idle/链路静止/128,physical/链路建立/96,auth/鉴别/64,network/网络层协议/32,open/链路打开/0}{
+ \node[draw=black,fill=white,line width=.85bp,minimum width=44bp,minimum height=13bp](\tag) at(102,\y){\n};
+}
+\node[draw=black,fill=white,line width=.85bp,minimum width=44bp,minimum height=13bp](close) at(0,64){链路终止};
+\foreach \a/\b/\tag in {idle/physical/物理层连接建立,physical/auth/LCP配置协商,auth/network/鉴别成功或无须鉴别,network/open/NCP配置协商}{
+ \draw[->,line width=.57bp](\a.south)--(\b.north)node[midway,right]{\tag};
+}
+\draw[->,line width=.56bp](auth.west)--(close.east)node[midway,above]{鉴别失败};
+\draw[->,line width=.56bp](physical.west)--(38,96)--(38,126)--(idle.west);
+\node[align=center,fill=white] at(37,112){LCP 配置\\协商失败};
+\draw[->,line width=.56bp](close.north)--(0,133)--(80,133);
+\node[align=center,fill=white] at(0,100){LCP 链路\\终止};
+\draw[->,line width=.56bp](open.west)--(0,0)--(close.south);
+\node[align=center,fill=white] at(0,32){链路故障或\\关闭请求};
+\node[fill=black!25,minimum width=53bp] (w0) at(179,128){设备之间无链路};
+\node[fill=black!25,minimum width=53bp] (w1) at(179,96){物理链路};
+\node[fill=black!25,minimum width=53bp] (w2) at(179,64){LCP 链路};
+\node[fill=black!25,minimum width=68bp] (w3) at(179,32){已鉴别的LCP链路};
+\node[fill=black!25,minimum width=68bp,align=center] (w4) at(179,0){已鉴别的LCP链路\\和NCP链路};
+\foreach \i/\j in {0/1,1/2,2/3,3/4}{\draw[->,line width=.57bp](w\i.south)--(w\j.north);}
+\end{tikzpicture}%

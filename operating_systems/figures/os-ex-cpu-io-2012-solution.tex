@@ -1,0 +1,17 @@
+% Source page: pages-091, solution 40.
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.57bp,every node/.style={inner sep=.6bp,font=\fontsize{7.8bp}{9bp}\selectfont}]
+\draw[->,>=stealth] (0,0)--(248,0);
+\draw[->,>=stealth] (0,0)--(0,69.5);
+\node[anchor=east] at (-3.4,67){进程};
+\node[anchor=east] at (-2.7,24.6){\(\mathrm{P}_1\)};
+\node[anchor=east] at (-2.7,49.4){\(\mathrm{P}_2\)};
+\node[anchor=west] at (237.2,-6){\(t\)/ms};
+\foreach \x/\mark in {0/0,49.2/60,112.9/140,148.2/180,184.5/220,221.1/260}{
+  \node at (\x,-6){\mark};
+}
+\foreach \x in {49.2,112.9,148.2,184.5,221.1}{\draw[densely dotted,line width=.8bp] (\x,2.3)--(\x,60.1);}
+\draw (0,24.6)--(49.2,24.6) (148.2,24.6)--(166.4,24.6) (49.2,49.4)--(148.2,49.4) (184.5,49.4)--(221.1,49.4);
+\draw[densely dotted,line width=.83bp] (49.2,24.6)--(112.9,24.6) (148.2,49.4)--(184.5,49.4);
+\node at (29,31.2){CPU};\node at (82,30.5){I/O};\node at (157.2,30.5){CPU};
+\node at (100.2,55.9){CPU};\node at (164,54.4){I/O};\node at (204,55.9){CPU};
+\end{tikzpicture}%

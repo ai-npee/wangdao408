@@ -1,0 +1,47 @@
+% Source page: pages-095
+\begin{booksteps}
+\item 最早结束的是作业 B。
+\item 最后结束的是作业 A。
+\item 三个作业从开始到全部执行结束，经历时间为 210ms，因为是单 CPU 系统，CPU 运行时间为各个作业的 CPU 运行时间之和，即 \([(20+10+20)+(40+30)+\allowbreak(40+20)]\mathrm{ms}=180\mathrm{ms}\)。因此 CPU 的利用率为 \(180/210=85.7\%\)。
+\end{booksteps}
+\oskeepanswer{【解答】}
+\begin{booktext}
+根据题意，首先由\bookxref{fig:os-exercise-state-diagram}{图}进行分析，进程由运行态可以直接回到就绪队列的末尾，而且就绪队列中是先来先服务。那么，什么情况才能发生这样的变化呢？只有采用单一时间片轮转的调度系统，分配的时间片用完后，才会发生上述情况。因此，该系统一定采用时间片轮转调度算法，采用时间片轮转调度算法的操作系统一般均为交互式操作系统。由\bookxref{fig:os-exercise-state-diagram}{图}可知，进程被阻塞时，可以进入不同的阻塞队列，等待打印机输出结果和等待磁盘读取文件。所以，它是一个多阻塞队列的时间片轮转调度算法的调度系统。
+
+具体解答如下。
+\end{booktext}
+\begin{booksteps}
+\item 根据题意，该系统采用的是时间片轮转调度算法调度进程策略。
+\item 可能的变化见\bookxref{tab:os-exercise-state-cause-solution}{下表}。
+\end{booksteps}
+\osanchoredgrid{tab:os-exercise-state-cause-solution}{%
+  \begin{tabular}{@{}C{43bp}|>{\hspace{6bp}\raggedright\arraybackslash}p{304bp}@{}}\toprule
+  \bookhei{变\quad 化}&\multicolumn{1}{c@{}}{\bookhei{原\quad 因}}\\\hline
+  1&进程被调度，获得 CPU，进入运行态\\\hline
+  2&进程需要读文件，因 I/O 操作进入阻塞态\\\hline
+  3&进程打印输出结果，因打印机未结束而阻塞\\\hline
+  4&打印机打印结束，进程重新回归就绪态，并排在尾部\\\hline
+  5&进程所需数据已从磁盘进入内存，进程回到就绪态\\\hline
+  6&运行的进程因为时间片用完而让出 CPU，排到就绪队列尾部\\\bottomrule
+  \end{tabular}}
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item 作业执行情况可以用\bookxref{fig:os-five-jobs-comparison-timeline}{如下的甘特图}来表示。
+\end{booksteps}
+\osanchoredgrid{fig:os-five-jobs-comparison-timeline}{\input{figures/os-ex-five-jobs-comparison-timeline}}
+\begin{oscontinuedsteps}{2}
+\item 各个作业对应于各个算法的周转时间和加权周转时间见\bookxref{tab:os-five-jobs-comparison-outcomes}{下表}。
+\end{oscontinuedsteps}
+\osanchoredgrid{tab:os-five-jobs-comparison-outcomes}{%
+  \begin{tabular}{@{}C{28bp}|C{55bp}|*{5}{C{13bp}|}C{36bp}@{}}\toprule
+  \multirow{2}{*}{算\quad 法}&时间类型&\(\mathrm{P}_1\)&\(\mathrm{P}_2\)&\(\mathrm{P}_3\)&\(\mathrm{P}_4\)&\(\mathrm{P}_5\)&平均时间\\\cline{2-8}
+  &运行时间&10&1&2&1&5&3.8\\\hline
+  \multirow{2}{*}{FCFS}&周转时间&10&11&13&14&19&13.4\\\cline{2-8}
+  &加权周转时间&1&11&6.5&14&3.8&7.26\\\hline
+  \multirow{2}{*}{RR}&周转时间&19&2&7&4&14&9.2\\\cline{2-8}
+  &加权周转时间&1.9&2&3.5&4&2.8&2.84\\\hline
+  \multirow{2}{*}{SJF}&周转时间&19&1&4&2&9&7\\\cline{2-8}
+  &加权周转时间&1.9&1&2&2&1.8&1.74\\\hline
+  \multirow{2}{*}{优先级}&周转时间&16&1&18&19&6&12\\\cline{2-8}
+  &加权周转时间&1.6&1&9&19&1.2&6.36\\\bottomrule
+  \end{tabular}}

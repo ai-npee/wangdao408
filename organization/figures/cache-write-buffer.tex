@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.54bp,
+ every node/.style={inner sep=.5bp,outer sep=0pt,font=\wdsize{7.7}{8.3}},
+ wire/.style={-{Stealth[length=4bp,width=2bp]}}]
+ \draw(0,0)rectangle(41,30);\node at(20.5,15){CPU};
+ \draw(79,1)rectangle(108,19);\node at(93.5,10){Cache};
+ \draw(129,0)rectangle(171,30);\node at(150,15){DRAM};
+ \draw[{Stealth[length=4bp,width=2bp]}-{Stealth[length=4bp,width=2bp]}](41,10)--(79,10);
+ \draw[wire](129,10)--(108,10);
+ \draw(79,21)rectangle(108,30);
+ \foreach \x in {86.25,93.5,100.75}{\draw(\x,21)--(\x,30);}
+ \node[below]at(94,30){Write Buffer};
+ \draw[wire](63,10)--(63,25.5)--(79,25.5);
+ \draw[wire](108,25.5)--(129,25.5);
+\end{tikzpicture}%
+

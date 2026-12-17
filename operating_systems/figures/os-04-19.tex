@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.7bp,>=Stealth,t/.style={font=\fontsize{7.7bp}{9bp}\selectfont,inner sep=0bp}]
+\foreach \osyt/\osuser/\osfile in {0/A/F,65/B/L}{
+ \draw(0,\osyt) rectangle(71,{\osyt+43.5});
+ \draw(45,\osyt)--(45,{\osyt+43.5}) (0,{\osyt+11})--(71,{\osyt+11}) (0,{\osyt+22})--(71,{\osyt+22});
+ \node[t]at(35.5,{\osyt-6}){\osuser 用户文件目录};
+ \node[t]at(22,{\osyt+16.5}){\osfile};
+ \fill(65,{\osyt+16.5})circle(1.25bp);
+ \draw[->](65,{\osyt+16.5})--(114,{\osyt+16.5});
+ \draw(114,{\osyt+15})rectangle(174,{\osyt+44});
+ \node[t]at(144,{\osyt+24}){count = 1}; \node[t]at(144,{\osyt+33}){文件物理地址};
+ \draw (212,{\osyt+28.5})circle(8.5bp);
+ \draw[->](174,{\osyt+29})--(203.5,{\osyt+29});
+ \node[t,anchor=west]at(224,{\osyt+28.5}){文件\osfile};
+}
+\node[t]at(142,8.4){索引节点};
+\draw[->,dashed](212,84.95)--(212,37.05);
+\draw[rounded corners=5bp](220,52) rectangle(291,81);
+\fill[white](228,80.45)rectangle(242,81.6);
+\draw(229,81)--(225.5,88)--(242,81);
+\node[t,anchor=west,align=left]at(226,66.5){Link类型文件，记\\录了文件F的路径：\\“/Wang/F”};
+\end{tikzpicture}

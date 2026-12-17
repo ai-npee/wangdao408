@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,>=Stealth,line width=.55bp,t/.style={inner sep=0bp,font=\fontsize{7.6bp}{8.5bp}\selectfont}]
+\draw (40,7)rectangle(89,77);
+\foreach \y in {35.1,43.5,54.3}{\draw (40,\y)--(89,\y);}
+\node[t]at(64.5,2){页表};
+\node[t]at(62.9,39.3){00901H};
+\node[t]at(62.9,49.05){00900H};
+\node[t,anchor=east]at(36,39.3){0020 0024H};
+\node[t,anchor=east]at(36,49.05){0020 0020H};
+\fill (85.3,39.3)circle(1.1bp);
+\fill (85.3,49.05)circle(1.1bp);
+\draw[->] (85.3,39.3)--(105.3,39.3)--(105.3,33.2)--(112.3,33.2);
+\draw[->] (85.3,49.05)--(112.3,49.05);
+\node[t,anchor=west]at(114,33.2){0090 1000H};
+\node[t,anchor=west]at(114,49.05){0090 0000H};
+\draw (154,23)rectangle(202,55.2) (154,39)--(202,39);
+\node[t]at(178,31){代码页面2};
+\node[t]at(178,47.1){代码页面1};
+\end{tikzpicture}

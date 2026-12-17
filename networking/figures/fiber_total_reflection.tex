@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line join=round,line cap=round,>=stealth,every node/.style={font=\fontsize{7bp}{8bp}\selectfont,inner sep=1bp}]
+\fill(-41,-16)rectangle(-16,16);
+\fill(-41,0)ellipse[x radius=5,y radius=16];
+\draw[white,line width=6bp](-45,0)--(-15,0);
+\draw[fill=white,line width=.9bp](-16,0)ellipse[x radius=4,y radius=16];
+\filldraw[fill=white,line width=.7bp](-17,-6)--(-3,-6)arc[start angle=-90,end angle=90,x radius=1.8,y radius=6]--(-17,6)arc[start angle=90,end angle=270,x radius=1.8,y radius=6]--cycle;
+\draw[line width=.7bp](-3,0)ellipse[x radius=1.8,y radius=6];
+\filldraw[fill=black!22,line width=.4bp](5,7)rectangle(198,15);
+\filldraw[fill=black!22,line width=.4bp](5,-16)rectangle(198,-9);
+\draw[dash dot,black!70,line width=.4bp](5,0)--(202,0);
+\draw[->,line width=.65bp](5,2)--(22,7);
+\draw[->,line width=.65bp](22,7)--(43,0);
+\draw[->,line width=.65bp](43,0)--(69,-9)--(130,7)--(191,-9)--(202,0);
+\draw[dashed,line width=.4bp](22,-9)--(22,20);
+\draw[line width=.35bp](14,5)arc[start angle=198,end angle=267,x radius=8,y radius=6];
+\draw[line width=.35bp](22,12)arc[start angle=90,end angle=10,x radius=7,y radius=6];
+\node at(-20,39){低折射率（包层）};
+\draw[line width=.4bp](-24,35)--(-30,15);
+\node at (6,27){高折射率（纤芯）};
+\draw[line width=.4bp](1,23)--(-8,6);
+\node at(105,21){光线在纤芯中传输的方式是不断地全反射};
+\node at(46,11){折射角};
+\node at(10,-5){入射角};
+\end{tikzpicture}%

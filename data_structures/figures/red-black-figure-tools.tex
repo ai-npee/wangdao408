@@ -1,0 +1,7 @@
+% Native red-black-tree drawing primitives scoped to each diagram.
+\tikzset{rbnode/.style={draw,circle,minimum size=14bp,inner sep=0bp,line width=.67bp},rbblack/.style={rbnode,fill=black,text=white},rbgray/.style={rbnode,fill=black!16},rbwhite/.style={rbnode,fill=white},rblegblack/.style={rbblack,minimum size=9.7bp},rbleggray/.style={rbgray,minimum size=9.7bp},rbnil/.style={fill=black,minimum width=7.4bp,minimum height=10bp},rbdouble/.style={rbblack,double=white,double distance=.7bp,line width=1.05bp}}
+\def\rbbush#1#2#3#4{%
+ \coordinate (#3)at(#1,#2);
+ \draw (#3)--++(-4.8,-14.4)--++(9.6,0)--cycle;
+ \fill (#3)--++(-2.05,-6.15)--++(4.1,0)--cycle;
+ \node at(#1,{#2-10.1}){$T_{#4}$};}

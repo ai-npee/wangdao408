@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.7bp,>=Stealth,t/.style={font=\fontsize{7.7bp}{9bp}\selectfont,inner sep=0bp}]
+\foreach \osdirx/\osdirtitle/\osdirstart/\osdirend in {0/A/21/10.5,60/A/19.5/100.5,120/B/20/123,180/B/19/209}{
+ \draw(\osdirx,0)rectangle({\osdirx+41.5},31);
+ \draw(\osdirx,10)--({\osdirx+41.5},10) (\osdirx,20)--({\osdirx+41.5},20);
+ \node[t]at({\osdirx+20.75},-5.2){用户\osdirtitle 的目录};
+ \fill({\osdirx+\osdirstart},25)circle(1.3bp);
+ \draw[->]({\osdirx+\osdirstart},25)--(\osdirend,43.8);
+}
+\foreach \osc/\oscount in {10.5/1,110.5/2,210.5/1}{
+ \draw({\osc-18.5},43.8)rectangle({\osc+18.5},62.8);
+ \node[t]at(\osc,48.5){owner = A}; \node[t]at(\osc,57){count = \oscount};
+ \draw(\osc,87)circle(9.5bp); \draw[->](\osc,62.8)--(\osc,77.5);
+}
+\node[t]at(53,55){索引节点};
+\end{tikzpicture}

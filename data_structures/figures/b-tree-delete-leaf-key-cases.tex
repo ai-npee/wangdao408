@@ -1,0 +1,25 @@
+% Source page: pages-307; borrowing versus merging in a B-tree of order four.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.75}{9},>=stealth,every node/.style={inner sep=.45bp}]
+\input{figures/b-tree-flow-tools}
+\btnode{a}{0}{0}{53}{60\quad71}
+\btnode{b}{-31}{-31}{15}{$\cdots$}\btnode{c}{-4}{-31}{15}{65}\btnode{d}{31}{-31}{26}{74\quad86}
+\draw[->](-18,-1)--(b.north) (-1,-2)--(c.north) (19,-2)--(d.north);
+\draw[->,dashed](9,-3)to[out=-96,in=75](-1,-25);
+\draw[->,dashed](24,-26)to[out=122,in=-62](10,-1);
+\btarrow{50}{-9}{35}\node at(67,-1){删除65};
+\begin{scope}[shift={(124,0)}]
+\btnode{a}{0}{0}{48}{60\quad74}\btnode{b}{-33}{-33}{15}{$\cdots$}
+\btnode{c}{0}{-33}{30}{71}\btnode{d}{33}{-33}{15}{86}
+\draw[->](-12,-3)--(b.north) (0,-3)--(c.north) (17,-3)--(d.north);
+\end{scope}
+\node at(64,-50){\booksubfig{兄弟够借}};
+\begin{scope}[shift={(0,-70)}]
+ \btnode{a}{0}{0}{53}{60\quad71}
+ \btnode{b}{-29}{-32}{15}{5}\btnode{c}{-2}{-32}{15}{65}\btnode{d}{33}{-32}{26}{74\quad86}
+ \draw[->](-16,-3)--(b.north) (-2,-3)--(c.north) (20,-3)--(d.north);
+ \btarrow{49}{-11}{33}\node at(65,-3){删除5};
+ \btnode{e}{124}{0}{47}{71}\btnode{f}{91}{-32}{29}{60\quad65}\btnode{g}{153}{-32}{29}{74\quad86}
+ \draw[->](112,-3)--(f.north) (143,-4)--(g.north);
+ \node at(64,-50){\booksubfig{兄弟不够借}};
+\end{scope}
+\end{tikzpicture}

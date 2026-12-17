@@ -1,0 +1,43 @@
+% Source page: pages-109
+\NetProofPage
+\bookquestion{A}
+\begin{booktext}
+CSMA/CA 协议只能尽量降低冲突发生的概率，在无线信道中冲突是无法完全避免的。检测到信道空闲后，CSMA/CA 协议规定还必须等待 DIFS 的时间才能开始发送。无线信道中可能发生冲突，所以 CSMA/CA 协议也需要退避算法，但是和 CSMA/CD 协议的退避算法有一定的区别。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+若检测到信道空闲，则 CSMA/CA 协议规定还必须等待 DIFS 的时间才能开始发送。CSMA/CA 协议不会进行冲突检测。预约信道并不是 CSMA/CA 协议的强制规定，在普通模式下不进行预约信道。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+SIFS 最短，网络中的控制帧和确认帧都采用 SIFS 作为发送之前的等待时延。DIFS 最长，所有的数据帧都采用 DIFS 作为等待时延。PIFS 中等，用于 AP 发送管理帧或探测帧的等待时延。当源站要发送数据时，先检测信道，在持续检测到信道空闲达到 DIFS 时间后就开始发送。目的站正确收到数据帧后，等待 SIFS 时间后发出对应的确认帧。若源站在规定时间内未收到确认帧，就必须重传此帧，直到收到确认帧为止，或经过若干重传失败后，放弃发送。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+802.11 帧首部中的地址字段的含义和作用取决于帧的去往 DS 位和来自 DS 位。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+MAC 帧是从 AP 发送到主机 B 的，即“去往 AP\(=0\)”而“来自 AP\(=1\)”。因此，地址 1 是 B 的 MAC 地址，即 \(\mathrm{MAC}_{\mathrm B}\)；地址 2 是 AP2 的 BSSID，即 \(\mathrm{BSSID}_2\)；地址 3 是源地址，是路由器的接口 2 的 MAC 地址，即 \(\mathrm{MAC}_2\)。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+A 和 C 是 VLAN 的规定。插入 VLAN 标签后，以太网的最大帧长变为 1522 字节。802.1Q 帧用于干线链路，若同一个交换机下的同一个 VLAN 的两台主机通信，则不使用 802.1Q 帧。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+802.1Q 帧在以太网帧的基础上增加了 4B 的 VLAN 标签，因此最大长度也增加了 4B。属于同一 VLAN 的主机无论是否连接到同一台交换机上，都能互相通信。而属于不同 VLAN 的主机即使连接到同一台交换机上，也不能直接在数据链路层进行通信。交换机会使用 VLAN 标签来区分不同的 VLAN。同一个 VLAN 的主机不一定连接到相同的局域网，它们可以连接到相同的交换机，也可以连接到不同的交换机，只要这些交换机互连即可。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+VLAN 建立在交换技术的基础上，以软件方式实现逻辑分组与管理，VLAN 中的计算机不受物理位置的限制。当计算机从一个 VLAN 转移到另一个 VLAN 时，只需简单地通过软件设定，而无须改变它在网络中的物理位置。要进行跨 VLAN 的通信，必须通过上层的路由器解决，不同 VLAN 的主机处于不同的广播域，因此不能直接在数据链路层进行通信。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+一般有三种划分 VLAN 的方法：\NetCircled{1} 基于接口；\NetCircled{2} 基于 MAC 地址；\NetCircled{3} 基于 IP 地址。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+带“虚拟”两个字的基本上都有一个优点，即有效共享资源。通过虚拟局域网，可将一个较大的局域网分割成一些较小的与地理位置无关的逻辑上的虚拟局域网，而每个虚拟局域网都是一个较小的局域网，因此简化了网络管理，提高了信息的保密性和网络的安全性。链路聚合是解决交换机之间的宽带瓶颈问题的技术，而不是虚拟局域网的技术。
+\end{booktext}
+\bookquestion{D}

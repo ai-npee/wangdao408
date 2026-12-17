@@ -1,0 +1,22 @@
+% Source page: pages-244. Application answer 4 continues on p245.
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item 根据页面走向，使用最佳置换算法时，页面置换情况见\bookxref{tab:os-vmem-answer-opt3}{下表}。\par
+\noindent 物理块数为 3 时：
+\osproofexerciseimage{figures/os-vmem-answer-app04-opt3}{tab:os-vmem-answer-opt3}
+\noindent 缺页率为 \(7/12\)。\par
+\noindent \bookxref{tab:os-vmem-answer-opt4}{物理块数为 4 时}：
+\osproofexerciseimage{figures/os-vmem-answer-app04-opt4}{tab:os-vmem-answer-opt4}
+\noindent 缺页率为 \(6/12\)。\par
+\noindent 由上述结果可以看出，增加分配作业的内存块数可以降低缺页率。
+\item 根据页面走向，使用先进先出页面置换算法时，页面置换情况见\bookxref{tab:os-vmem-answer-fifo3}{下表}。\par
+\noindent 物理块数为 3 时：
+\osproofexerciseimage{figures/os-vmem-answer-app04-fifo3}{tab:os-vmem-answer-fifo3}
+\noindent 缺页率为 \(9/12\)。\par
+\noindent \bookxref{tab:os-vmem-answer-fifo4}{物理块数为 4 时}：
+\osproofexerciseimage{figures/os-vmem-answer-app04-fifo4}{tab:os-vmem-answer-fifo4}
+\noindent 缺页率为 \(10/12\)。\par
+\noindent 由上述结果可以看出，对先进先出算法而言，增加分配作业的内存块数反而使缺页率上升，即出现 Belady 现象。
+\item 根据页面走向，使用最近最久未使用页面置换算法时，页面置换情况见\bookxref{tab:os-vmem-answer-lru3}{下表}。\par
+\noindent 物理块数为 3 时：
+\osproofexerciseimage{figures/os-vmem-answer-app04-lru3}{tab:os-vmem-answer-lru3}

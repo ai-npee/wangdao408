@@ -1,0 +1,39 @@
+\booksubsection{指令的类型}\label{subsec:instruction-types}
+\begin{booktext}
+设计指令系统时必须考虑应提供哪些操作类型，指令按功能可分为以下几种。
+\end{booktext}
+\bookpoint{数据传送指令}
+\begin{booktext}
+传送指令主要有寄存器之间的传送（MOV）、从内存单元读取数据到 CPU 寄存器（LOAD）、从 CPU 寄存器写数据到内存单元（STORE）、进栈操作（PUSH）、出栈操作（POP）等。
+\end{booktext}
+\bookpoint{算术和逻辑运算指令}
+\begin{booktext}
+算术和逻辑运算指令主要有加（ADD）、减（SUB）、乘（MUL）、除（DIV）、加 1（INC）、减 1（DEC）、与（AND）、或（OR）、取反（NOT）、异或（XOR）等。
+\end{booktext}
+\bookpoint{移位操作指令}
+\begin{booktext}
+移位指令主要有算术移位、逻辑移位、循环移位等。
+\end{booktext}
+\bookpoint{顺序控制指令}
+\booktrack{转移指令、调用和返回指令、条件转移指令的区分（2019）}
+\begin{booktext}
+顺序控制指令主要有无条件转移（JMP）、条件转移（BRANCH）、调用（CALL）、返回（RET）、陷阱（TRAP）等。无条件转移指令在任何情况下都执行转移操作，而条件转移指令仅在特定条件满足时执行转移操作，转移条件通常是某个标志位的值或多个标志位的组合。
+
+调用指令与转移指令的区别在于：调用指令会保存下一条指令的地址（返回地址），以便子程序执行结束后能返回到主程序继续执行；而转移指令则不返回。
+\end{booktext}
+\bookpoint{输入输出指令}
+\begin{booktext}
+输入输出指令用于完成 CPU 与外部设备交换数据或传送控制命令及状态信息。
+\end{booktext}
+\bookpoint{CPU 控制指令}
+\begin{booktext}
+CPU 控制指令主要有停机、开中断、关中断、系统模式切换以及进入特殊处理程序等。这类指令只能在操作系统内核代码中使用，以防止用户误用，对系统运行造成危害。
+\end{booktext}
+\booksubsection{本节习题精选}
+\bookgroup{单项选择题}
+\bookquestion{下列关于指令集体系结构和指令系统的说法中，错误的是（\quad）。}\label{ex:isa-format-q01}
+\bookchoices[mode=vertical]{指令集体系结构位于计算机软/硬件的交界面上}{指令集体系结构是指低级语言程序员所看到的概念结构和功能特性}{任何程序运行前都要先转换为机器语言程序}{指令系统和机器语言是无关的}
+\bookquestion{下列有关指令集体系结构（ISA）的叙述中，错误的是（\quad）。}\label{ex:isa-format-q02}
+\bookchoices[mode=vertical]{ISA 规定了执行每条指令时所包含的控制信号}{ISA 规定了指令获取操作数的方式，即寻址方式}{ISA 规定了所有指令的集合，包括指令格式和操作类型}{ISA 规定了程序可访问的寄存器个数、存储空间大小、编址方式和大端/小端方式}
+\bookquestion{运算型指令的寻址与转移型指令的寻址的不同点在于（\quad）。}\label{ex:isa-format-q03}
+

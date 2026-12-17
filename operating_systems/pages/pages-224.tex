@@ -1,0 +1,66 @@
+% Source pages: pages-223 tail and pages-224.
+\begin{booktext}
+系统以字节编址，页面大小为 64B，故页内偏移占 \(\log_2 64=6\) 位。虚拟地址共 14 位，故虚拟页号为 \(14-6=8\) 位；物理地址共 12 位，故物理页号为 \(12-6=6\) 位。TLB 采用四路组相联，共 16 个条目，因此组数为 \(16/4=4\)，组索引占 \(\log_2 4=2\) 位，虚拟页号的低 2 位作为组索引、高 6 位作为 TLB 标记。data Cache 行大小为 4B，故物理地址中最低 \(\log_2 4=2\) 位为块内偏移；Cache 共 16 组，因此接下来的 \(\log_2 16=4\) 位为组索引，剩余高 6 位为标记。地址结构如\bookfigref{fig:os-virtual-physical-address-fields}所示。
+\end{booktext}
+\bookfigure{figures/os-03-28}{地址结构}{fig:os-virtual-physical-address-fields}
+\begin{booktext}
+TLB、部分页表及 data Cache 的内容分别见\booktabref{tab:os-address-example-tlb}、\booktabref{tab:os-address-example-page-table}和\booktabref{tab:os-address-example-cache}。
+\end{booktext}
+\par\addvspace{3bp}\noindent
+\begin{minipage}[t]{209bp}\vspace{0bp}
+\osmemorynumberedtable{tab:os-address-example-tlb}{TLB}{%
+ \begin{tabular}{@{}C{22bp}|C{28bp}|C{30bp}|C{29bp}|C{27bp}|C{24bp}|C{25bp}@{}}\toprule
+ 索引&\shortstack{标记\\位}&\shortstack{物理\\页号}&有效位&\shortstack{标记\\位}&\shortstack{物理\\页号}&\shortstack{有效\\位}\\\hline
+ \multirow{2}{*}{0}&03&–&0&09&0D&1\\\cline{2-7}
+  &00&–&0&07&02&1\\\hline
+ \multirow{2}{*}{1}&03&2D&1&02&–&0\\\cline{2-7}
+  &04&–&0&0A&–&0\\\hline
+ \multirow{2}{*}{2}&02&–&0&08&–&0\\\cline{2-7}
+  &06&–&0&03&–&0\\\hline
+ \multirow{2}{*}{3}&07&–&0&03&0D&1\\\cline{2-7}
+  &0A&34&1&02&–&0\\\bottomrule
+ \end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{193bp}\vspace{0bp}
+\osmemorynumberedtable{tab:os-address-example-page-table}{部分页表}{%
+ \begin{tabular}{@{}C{28bp}|C{23bp}|C{33bp}|C{35bp}|C{23bp}|C{29bp}@{}}\toprule
+ \shortstack{虚拟\\页号}&\shortstack{物理\\页号}&有效位&\shortstack{虚拟\\页号}&\shortstack{物理\\页号}&有效位\\\hline
+ 00&28&1&08&–&0\\\hline
+ 01&–&0&09&17&1\\\hline
+ 02&33&1&0A&09&1\\\hline
+ 03&02&1&0B&–&0\\\hline
+ 04&–&0&0C&–&0\\\hline
+ 05&16&1&0D&2D&1\\\hline
+ 06&–&0&0E&11&1\\\hline
+ 07&–&0&0F&0D&1\\\bottomrule
+ \end{tabular}}
+\end{minipage}\par
+\osmemorynumberedtable{tab:os-address-example-cache}{data Cache 内容}{%
+ \begin{tabular}{@{}C{24bp}|C{29bp}|C{29bp}|*3{C{21bp}|}C{21bp}!{\vrule width .9bp}
+ C{24bp}|C{29bp}|C{29bp}|*3{C{21bp}|}C{21bp}@{}}\toprule
+ 索引&标记位&有效位&块 0&块 1&块 2&块 3&索引&标记位&有效位&块 0&块 1&块 2&块 3\\\hline
+ 0&19&1&99&11&23&11&8&24&1&3A&00&51&89\\\hline
+ 1&15&0&–&–&–&–&9&2D&0&–&–&–&–\\\hline
+ 2&1B&1&00&02&04&08&A&2D&1&93&15&DA&3B\\\hline
+ 3&36&0&–&–&–&–&B&0B&0&–&–&–&–\\\hline
+ 4&32&1&43&6D&8F&09&C&02&0&–&–&–&–\\\hline
+ 5&0D&1&36&72&F0&1D&D&16&1&04&96&34&15\\\hline
+ 6&31&0&–&–&–&–&E&13&1&83&77&1B&D3\\\hline
+ 7&16&1&11&C2&DF&03&F&14&0&–&–&–&–\\\bottomrule
+ \end{tabular}}
+\begin{booktext}
+首先将十六进制的虚拟地址 0x03d4, 0x00f1 和 0x0229 转换为二进制形式，如\booktabref{tab:os-virtual-example-structure}所示。
+\end{booktext}
+\osmemorynumberedtable{tab:os-virtual-example-structure}{虚拟地址结构}{%
+ \begin{tabular}{@{}C{40bp}|*{13}{C{13.5bp}|}C{13.5bp}@{}}\toprule
+ 虚拟地址&\multicolumn{6}{c|}{\bfseries TLB 标记}&\multicolumn{2}{c|}{组 索 引}&\multicolumn{6}{c}{}\\\hline
+ &13&12&11&10&9&8&7&6&5&4&3&2&1&0\\\hline
+ 0x03d4&0&0&0&0&1&1&1&1&0&1&0&1&0&0\\\hline
+ 0x00f1&0&0&0&0&0&0&1&1&1&1&0&0&0&1\\\hline
+ 0x0229&0&0&0&0&1&0&0&0&1&0&1&0&0&1\\\hline
+ &\multicolumn{8}{c|}{虚拟页号}&\multicolumn{6}{c}{页内偏移}\\\bottomrule
+ \end{tabular}}
+\begin{booktext}
+由\booktabref{tab:os-virtual-example-structure}可得各地址的虚拟页号、组索引及 TLB 标记。接下来需判断对应页面是否已在主存中；若在主存中，则进一步确定其物理地址。
+\end{booktext}
+% The first worked cache/TLB bullet crosses the p225 boundary.

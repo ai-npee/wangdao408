@@ -1,0 +1,27 @@
+\usetikzlibrary{decorations.pathreplacing}
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.45}{9.2},line width=.7bp,>={Stealth[length=4.1bp,width=3.5bp]},unit/.style={draw,fill=wdcodebg},leftlabel/.style={anchor=west,inner sep=0}]
+\path[use as bounding box] (-1,-1) rectangle (288,111);
+\draw[dash pattern=on 4.6bp off 2.1bp,line width=.48bp] (0,0) rectangle (245,110);
+\draw[unit] (17.4,59) rectangle (123.4,106.5);
+\draw[unit] (133.2,59) rectangle (239.3,106.5);
+\draw[unit] (17.4,4.5) rectangle (123.4,52);
+\draw[unit] (133.2,4.5) rectangle (239.3,52);
+\node[align=center,inner sep=0] at (9.5,56){中\\央\\处\\理\\器};
+\node[align=center,inner sep=0] at (33.5,82){执\\行\\部\\件};
+\node[align=center,inner sep=0] at (149,82){寄\\存\\器};
+\node[align=center,inner sep=0] at (33.5,29){控\\制\\部\\件};
+\node at (186.3,30){中断系统};
+\draw[decorate,decoration={brace,amplitude=2.5bp}] (46,71)--(46,95);
+\draw[decorate,decoration={brace,amplitude=2.5bp}] (160.8,63)--(160.8,103.5);
+\draw[decorate,decoration={brace,amplitude=2.5bp}] (46,7.8)--(46,48);
+\foreach \y/\t in {92/ALU,82.6/标志寄存器,73.3/$\cdots\cdots$}{\node[leftlabel] at (49,\y){\t};}
+\foreach \y/\t in {100/指令寄存器,91/程序计数器,82/通用寄存器组,73/存储器地址寄存器,64/$\cdots\cdots$}{\node[leftlabel] at (163,\y){\t};}
+\foreach \y/\t in {46/指令译码器,37/时序系统,28/微操作信号发生器,19/总线控制逻辑,10/$\cdots\cdots$}{\node[leftlabel] at (49,\y){\t};}
+\foreach \x/\u in {266/{地\\址\\总\\线},276/{数\\据\\总\\线},287/{控\\制\\总\\线}}{
+ \draw (\x,5)--(\x,106.5);
+ \node[anchor=east,align=center,inner sep=0] at (\x-2,16.5){\u};
+}
+\draw[->] (245,73)--(266,73);
+\draw[<->] (245,55)--(276,55);
+\draw[<->] (245,37)--(287,37);
+\end{tikzpicture}

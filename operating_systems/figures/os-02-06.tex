@@ -1,0 +1,35 @@
+% Source page: pages-048
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.48bp,every node/.style={inner sep=.3bp,font=\fontsize{7.5bp}{9bp}\selectfont}]
+\def\oswiggle#1#2{\begin{scope}[shift={(#1,#2)}]\draw[line width=1.08bp] (0,0) .. controls (-5,5) and (5,8) .. (0,14);\end{scope}}
+\def\oskthread#1#2{\draw[line width=.65bp] (#1,#2) circle[radius=8.2bp];\oswiggle{#1}{#2-7}}
+\def\osproc#1#2{\draw[line width=.78bp] (#1,#2) circle[radius=12.65bp];\node[font=\fontsize{13.5bp}{15bp}\selectfont] at (#1,#2){P};}
+\def\osdivision#1{\draw[line width=.75bp] (0,54)--(#1,54);\node[anchor=east] at (#1-3,47){用户空间};\node[anchor=east] at (#1-3,62){内核空间};}
+\osdivision{110}
+\draw (10,54)--(10,36)--(74,36)--(74,54);
+\node at (31,46){线程库};
+\foreach \xx in {37,55,74}{\oswiggle{\xx}{1}\draw (\xx,17)--(55,44);}
+\draw (55,44)--(55,109);
+\osproc{55}{122}
+\node at (55,148){\booksubfig{用户级方式}};
+\begin{scope}[xshift=125bp]
+\osdivision{101}
+\foreach \xx in {8,31,54}{\oswiggle{\xx}{1}\draw (\xx,17)--(\xx,80);\oskthread{\xx}{88}\draw (\xx,96)--(31,109);}
+\osproc{31}{122}
+\node at (40,148){\booksubfig{内核级方式}};
+\end{scope}
+\begin{scope}[xshift=243bp]
+\osdivision{108}
+\draw (10,54)--(10,36)--(73,36)--(73,54);
+\node at (48,46){线程库};
+\foreach \xx in {15,26,37}{\oswiggle{\xx}{1}\draw (\xx,17)--(26,54);}
+\oswiggle{66}{1}
+\draw (66,17)--(66,80) (26,54)--(16,80) (26,54)--(39,80);
+\foreach \xx in {16,39,66}{\oskthread{\xx}{88}}
+\draw (16,96)--(26,109)--(39,96) (66,96)--(66,109);
+\osproc{26}{122}\osproc{66}{122}
+\node at (47,148){\booksubfig{组合方式}};
+\end{scope}
+\oswiggle{27}{168}\node[anchor=west] at (35,175){用户级线程};
+\oskthread{94}{175}\node[anchor=west] at (106,175){内核级线程};
+\osproc{171}{175}\node[anchor=west] at (189,175){进程};
+\end{tikzpicture}%

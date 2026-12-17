@@ -1,0 +1,33 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.60bp,font=\wdsize{7.8}{9},line cap=round]
+\input{figures/question_devices}
+\tikzset{wnet/.style={cloud, cloud puffs=9, cloud puff arc=118, aspect=1.5,draw=black!65,fill=black!11,inner sep=1.6bp,minimum width=24bp,minimum height=17bp}}
+\begin{scope}[shift={(-76,0)}]
+\foreach \x/\y in {-40/113,11/119,45/110,-40/19,-10/17,19/17,47/20}{
+ \pic[scale=.62] at(\x,\y){pc};
+}
+\draw[densely dashed,draw=black!54](-19,84)ellipse(16 and 16) (23,82)ellipse(18 and 15)
+ (-32,49)ellipse(24 and 21) (4,54)ellipse(21 and 23) (35,49)ellipse(22 and 21);
+\draw(-40,110)--(-20,89) (11,116)--(23,85) (45,108)--(23,86)
+ (-40,23)--(-29,47) (-10,21)--(-22,47) (19,19)--(7,56) (47,23)--(34,49)
+ (-20,89)--(-42,72)--(-28,47)--(-3,46)--(0,62)--(25,62)--(47,73)--(35,49)
+ (-20,89)--(2,84)--(23,84)--(47,73) (2,84)--(0,62) (23,84)--(25,62);
+\node[wnet]at(-20,90){网络};
+\node[wnet]at(24,86){网络};
+\node[wnet]at(-28,48){网络};
+\node[wnet]at(0,63){网络};
+\node[wnet]at(36,49){网络};
+\foreach \x/\y in {-42/72,1/85,25/63,-3/47,44/72}{\pic[scale=.64] at(\x,\y){router};}
+\node[inner sep=0bp,anchor=south]at(-12,111){路由器};
+\draw(-12,109)--(-.5,90);
+\node[inner sep=0bp]at(1,-9){(a) 实际互连网络};
+\end{scope}
+\begin{scope}[shift={(69,0)}]
+\foreach \x/\y in {-44/113,5/119,42/111,-48/20,-18/18,14/15,43/20}{
+ \pic[scale=.62] at(\x,\y){pc};
+}
+\draw(-44,110)--(-25,85) (5,116)--(7,89) (42,109)--(24,87) (-48,24)--(-34,51) (-18,22)--(-29,51) (14,20)--(10,50) (43,24)--(31,55);
+\node[cloud,cloud puffs=12,cloud puff arc=125,aspect=1.55,fill=black,minimum width=105bp,minimum height=63bp] at(.65,61){\phantom{虚拟互连网络}};
+\node[cloud,cloud puffs=12,cloud puff arc=125,aspect=1.55,fill=black!10,minimum width=105bp,minimum height=63bp] at(0,62){虚拟互连网络};
+\node[inner sep=0bp]at(3,-9){(b) 虚拟互连网络};
+\end{scope}
+\end{tikzpicture}

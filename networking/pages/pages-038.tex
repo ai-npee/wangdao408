@@ -1,0 +1,40 @@
+% Source page: pages-038
+\NetProofPage
+\wdsize{10}{14.45}
+\bookquestion{\bookbold{【2021 统考真题】}\bookxref{fig:ch2-q25-wave}{下图}为一段差分曼彻斯特编码信号波形，该编码的二进制串是（\quad）。}
+\NetUnnumbered{figures/ch2_q25_wave}{fig:ch2-q25-wave}
+\bookchoices[mode=four]{1011 1001}{1101 0001}{0010 1110}{1011 0110}
+\bookquestion{\bookbold{【2022 统考真题】}在一条带宽为 200kHz 的无噪声信道上，若采用 4 个幅值的 ASK 调制，则该信道的最大数据传输速率是（\quad）。}
+\bookchoices[mode=four]{200kb/s}{400kb/s}{800kb/s}{1600kb/s}
+\bookquestion{\bookbold{【2023 统考真题】}某个无噪声理想信道带宽为 4MHz，采用 QAM 调制，若该信道的最大数据传输速率是 48Mb/s，则该信道采用的 QAM 调制方案是（\quad）。}
+\bookchoices[mode=four]{QAM-16}{QAM-32}{QAM-64}{QAM-128}
+\bookquestion{\bookbold{【2024 统考真题】}在下列二进制数字调制方法中，需要 2 个不同频率载波的是（\quad）。}
+\bookchoices[mode=four]{ASK}{PSK}{FSK}{DPSK}
+\bookgroup{综合应用题}
+\bookquestion{如\bookxref{fig:ch2-problem01-links}{下图}所示，主机 A 和 B 都通过 10Mb/s 的链路连接到交换机 S。}
+\NetUnnumbered{figures/ch2_problem01_links}{fig:ch2-problem01-links}
+\begin{booktext}
+\noindent\hspace*{41bp}每条链路上的传播时延都是 \(20\,\mu\mathrm{s}\)。S 是一个存储转发设备，它在接收完一个分组 \(35\,\mu\mathrm{s}\) 后开始转发收到的分组。试计算将 10000 比特从 A 发送到 B 所需的总时间。
+\end{booktext}
+\begin{booksteps}
+\item 作为单个分组。
+\item 作为两个 5000 比特的分组一个紧接着另一个发送。
+\end{booksteps}
+\bookquestion{一个分组交换网采用虚电路方式转发分组，分组的首部和数据部分分别为 \(h\) 位和 \(p\) 位。现有 \(L\)（\(L\gg p\) 且 \(L\) 为 \(p\) 的倍数）位的报文通过该网络传送，源点和终点之间的线路数为 \(k\)，每条线路上的传播时延为 \(d\) 秒，数据传输速率为 \(b\) b/s，虚电路建立连接的时间为 \(s\) 秒，每个中间节点有 \(m\) 秒的平均处理时延。求源点开始发送数据直至终点收到全部数据所需的时间。}
+\booksubsection{答案与解析}
+\bookgroup{单项选择题}
+\bookquestion{D}
+\begin{booktext}
+信道不等于通信电路，一条可双向通信的电路往往包含两个信道：一个是发送信道，一个是接收信道。另外，多个通信用户共用通信电路时，每个用户在该通信电路都有一个信道，因此选项 A 错误。调制是将数据转换为模拟信号的过程，选项 B 错误。选项 C 明显错误。“比特率”在数值上和“波特率”的关系如下：波特率=比特率/每符号所含的比特数，选项 D 正确。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+根据香农定理，影响信道最大传输速率的因素主要有信道带宽和信噪比，而信噪比与信道内所传输的平均信号功率和噪声功率有关，数值上等于二者之比。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+并行传输的特点：距离短、速度快。串行传输的特点：距离长、速度慢。因此，在计算机内部（距离短）传输时应选择并行传输。同步、异步传输是通信方式，而不是传输方式。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+曼彻斯特编码将时钟和数据包含在信号中，在传输数据的同时，也将时钟一起传输给对方，码\NetProofContinue%

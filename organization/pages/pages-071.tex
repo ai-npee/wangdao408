@@ -1,0 +1,58 @@
+% Printed body page 71, continues answer 34.
+的低位字节存放在内存中这个字区域的低地址处。各字节的存储分配如\bookxref{tab:double-endian-q34}{下表}所示。
+\end{booktext}
+\bookgrid{%
+\orgmaptarget{tab:double-endian-q34}{%
+\begin{tabular}{>{\centering\arraybackslash}m{24bp}|*{4}{>{\centering\arraybackslash}m{51bp}|}}
+\hline\rowcolor{black!12}地址&0000 8040H&0000 8041H&0000 8042H&0000 8043H\\\hline
+内容&88H&77H&66H&55H\\\hline
+\rowcolor{black!12}地址&0000 8044H&0000 8045H&0000 8046H&0000 8047H\\\hline
+内容&44H&33H&22H&11H\\\hline
+\end{tabular}}}
+\begin{booktext}
+从而存储单元 0000 8046H 中存放的是 22H。
+\end{booktext}
+\organswer{A}{ex:float-q35}
+\begin{booktext}
+IEEE 754 单精度浮点数的符号位、阶码位、尾数位（省去正数位 1）所占的位数分别是 1、8、23。最小正数，符号位取 0，移码的取值范围是 1～254，取 1，得阶码 $1-127=-126$（127 为我们规定的偏置值），尾数取全 0，最终推出最小规格化正数为 A。
+\end{booktext}
+\organswer{A}{ex:float-q36}
+\begin{booktext}
+按字节编址，采用小端方式，低位的数据存储在低地址位、高位的数据存储在高地址位，并且按照一字节相对不变的顺序存储。由题意，存储 0 的位数是后 32 位，则我们只需要把 $-64$ 的补码按字节存储在其中即可，而 $-64$ 表示成 32 位的十六进制是 FFFFFF C0，根据小端方式的特点，低位字节存储在低地址位，就是 C0 FF FF FF。
+\end{booktext}
+\organswer{D}{ex:float-q37}
+\begin{booktext}
+在 32 位计算机中，按字节编址，根据小端方式和按边界对齐的定义，变量 a 的存放方式：
+\end{booktext}
+\bookgrid{%
+\orgmaptarget{tab:struct-record-q37}{%
+\begin{tabular}{c*{4}{>{\centering\arraybackslash}m{59bp}}}
+地址&2020 FE00H&2020 FE01H&2020 FE02H&2020 FE03H\\\cline{2-5}
+ &\multicolumn{1}{c|}{未知}&\multicolumn{1}{c|}{未知}&\multicolumn{1}{c|}{}&\multicolumn{1}{c|}{}\\\cline{2-5}
+说明&x1（LSB）&x1（MSB）&&\\
+地址&2020 FE04H&2020 FE05H&2020 FE06H&2020 FE07H\\\cline{2-5}
+ &\multicolumn{1}{c|}{00H}&\multicolumn{1}{c|}{00H}&\multicolumn{1}{c|}{34H}&\multicolumn{1}{c|}{12H}\\\cline{2-5}
+说明&x2（LSB）&&&x2（MSB）\\
+\end{tabular}}}
+\begin{booktext}
+于是，34H 所在存储单元的地址为 2020 FE06H。
+\end{booktext}
+\organswer{A}{ex:float-q38}
+\begin{booktext}
+C800 0000H = 1100 1000 0000 0000 0000 0000 0000 0000。
+
+将其转换为对应的 float 型或 int 型。
+\end{booktext}
+\begin{booksteps}
+\item 若为 float 型，则尾数隐藏最高位 1，符号为 1 表示负数，阶码 $1001\ 0000=2^7+2^4=128+16$，再减去偏置值 127 得到 17，算出 $x$ 值为 $-2^{17}$。
+\item 若为 int 型，则有符号补码，为负数，数值部分取反加 1，得 011 1000 0000 0000 0000 0000 0000 0000，算出 $x$ 值为 $-7\times2^{27}$。
+\end{booksteps}
+\organswer{A}{ex:float-q39}
+\begin{booktext}
+使用排除法。选项 B：$1.25=1.01\mathrm{B}\times2^0$；选项 C：$2.0=1.0\mathrm{B}\times2^1$；选项 D：$2.5=1.01\mathrm{B}\times2^1$。因此，选项 B、C 和 D 均可以用 IEEE 754 浮点格式精确表示。选项 A 的十进制小数 1.2 转换为二进制的结果是无限循环小数 $1.\underline{0011}00110011\ldots$，无法用精度有限的 IEEE 754 浮点格式精确表示。
+\end{booktext}
+\organswer{A}{ex:float-q40}
+\begin{booktext}
+IEEE 754 单精度浮点数格式中依次为符号 1 位、阶码 8 位（偏置值 127）、尾数 23 位（隐藏 1 位）。$-0.4375=-1.75\times2^{-2}$，保证小数点前是 1。根据单精度浮点数格式，符号为 1；阶码为移码表示，$-2+127=125$，写成 8 位二进制数为 01111101；尾数隐藏小数点前的 1，剩下的 0.75 写成二进制数为 0.11，所以尾数部分是 $1100\cdots0$。该浮点数的二进制格式为 1011 1110 1110 0000 0000 0000 0000 0000，对应的十六进制格式为 BEE0 0000H。
+\end{booktext}
+

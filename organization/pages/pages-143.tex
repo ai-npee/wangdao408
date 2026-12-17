@@ -1,0 +1,48 @@
+换算法由硬件实现；而主存--外存层次替换算法由软件实现。Cache--主存层次可采用回写法或全写法；主存--外存层次通常采用回写法，即页面被修改后，仅当被换出时才写回外存，访问外存的代价很大，采用全写法的开销过高。访问外存的代价很大，提高命中率是关键，因此主存--外存层次通常采用全相联映射；而 Cache--主存层次可采用直接映射、组相联或全相联，选项 D 错误。
+\end{booktext}
+\organswer{C}{ex:virtual-memory-q19}
+\begin{booktext}
+按字节编址，页大小为 $2^{10}\text{B}$，因此页内地址占 10 位；TLB 有 32 个表项，采用 4 路组相联映射，被分为 $2^3=8$ 组，因此 TLB 组号占 3 位；于是，标记字段的位数至少是 $32-3-10=19$。
+\end{booktext}
+\organswer{B}{ex:virtual-memory-q20}
+\begin{booktext}
+在地址转换的过程中，MMU 会检查页表项的访问权限，以确保进程有权访问某个页面，否则就会访问越权。为了获得对应的页表项，先查找 TLB，若找不到，则 TLB 缺失，然后查找页表，若找不到，则页面缺失。访问 Cache 是在获得物理地址后使用物理地址存取数据的过程中才执行的操作，而 MMU 地址转换过程是在获得物理地址之前进行的，选项 B 错误。
+\end{booktext}
+\bookgroup{综合应用题}
+\organswer{【解答】}{ex:virtual-memory-comprehensive-q01}
+\begin{booktext}
+所有地址均可转换为页号和页内偏移量。地址转换时，先取出逻辑页号，然后查找页表，得到页框号，再将页框号与页内偏移量拼接，即可获得物理地址。根据题意，计算逻辑地址的页号和页内偏移量，拼接的物理地址如下\bookxref{tab:virtual-memory-comprehensive-q01-answers}{表}所示。
+\end{booktext}
+\bookgrid{\orgmaptarget{tab:virtual-memory-comprehensive-q01-answers}{%
+\begin{tabular}{c|c|c|c|c}\toprule
+\makebox[52bp]{逻辑地址}&\makebox[52bp]{逻辑页号}&\makebox[52bp]{页内偏移量}&\makebox[52bp]{页框号}&\makebox[52bp]{物理地址}\\\midrule
+0793&0&793&4&4889\\\hline
+1197&1&173&3&3245\\\hline
+2099&2&51&—&缺页中断\\\hline
+3320&3&248&1&1272\\\hline
+4188&4&92&—&缺页中断\\\hline
+5332&5&212&5&5332\\\bottomrule
+\end{tabular}}}
+\begin{booktext}
+{\wdsize{8.2}{10.3}注：在本题中，物理地址 $=$ 页框号$\times1024\text{B}+$ 页内偏移量，页内偏移量 $=$ 逻辑地址$-$逻辑页号$\times1024\text{B}$，逻辑页号 $=$ 逻辑地址$/1024\text{B}$（结果向下取整）。}
+\end{booktext}
+\organswer{【解答】}{ex:virtual-memory-comprehensive-q02}
+\begin{booksteps}
+\item 虚拟地址 1 的页号为 15，页内地址为 0324，在\bookxref{fig:virtual-memory-comprehensive-q02}{左表}中页号 15 对应的主存起始位置为 80000，则主存的实地址码为 $0324+80000=80324$。
+\item 按 1）中的方法易知，主存的实地址码为 $0128+96000=96128$。
+\item 虚拟地址 3 的页号为 48，在\bookxref{fig:virtual-memory-comprehensive-q02}{左表}中无对应项，因此该页面在快表（页表）中无记录。
+\end{booksteps}
+\organswer{【解答】}{ex:virtual-memory-comprehensive-q03}
+\begin{booksteps}
+\item LRU 算法是换出最近最久未使用的页面，因此每个页号访问请求之后存放在主存中的位置如下\bookxref{tab:virtual-memory-comprehensive-q03-lru}{图}所示。
+\bookgrid{\orgmaptarget{tab:virtual-memory-comprehensive-q03-lru}{%
+\setlength{\tabcolsep}{3.57bp}%
+\begin{tabular}{|c|*{30}{c|}}\hline
+页框号&\multicolumn{30}{c|}{虚拟页号}\\\hline
+4&&&&&&7&7&7&7&7&7&7&3&3&3&3&1&1&1&1&1&6&6&6&6&6&6&6&6&3\\\hline
+3&&&2&2&2&2&2&2&0&0&0&0&0&0&0&0&0&0&2&2&2&2&7&7&7&7&7&7&7&7\\\hline
+2&&0&0&0&0&0&6&6&6&6&2&2&2&2&2&5&5&5&5&5&5&5&5&5&5&5&4&4&4&4\\\hline
+1&1&1&1&1&1&1&1&1&1&1&1&1&1&1&4&4&4&4&4&4&4&4&4&4&4&2&2&2&2&2\\\hline
+命中&&&&*&*&&&*&&*&&*&&*&&&&*&&*&*&&&*&*&&&*&*&\\\hline
+\end{tabular}}}
+

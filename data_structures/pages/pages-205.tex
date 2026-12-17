@@ -1,0 +1,35 @@
+% Source page: pages-205; orthogonal list graph and adjacency multilist; comparison table follows on p206.
+\bookfigure{figures/graph-orthogonal-list-example}{有向图的十字链表表示（弧结点省略 \texttt{info} 域）}{fig:graph-orthogonal-list-example}
+\begin{booktext}
+注意，顶点结点之间是顺序存储的，弧结点省略了 \texttt{info} 域。
+
+在十字链表中，既容易找到以 $V_i$ 为尾的弧，也容易找到以 $V_i$ 为头的弧。因此，很容易求得顶点的出度和入度。图的十字链表的表示形式不唯一，取决于弧的输入顺序。
+\end{booktext}
+\booksubsection{邻接多重表}\label{subsec:graph-adjacency-multilist}
+\begin{booktext}
+邻接多重表是\textbf{无向图}的一种链式存储结构。虽然邻接表可以方便地获取顶点和边的信息，但在执行如判断两个顶点之间是否存在边等操作时，需分别遍历两个顶点的边表，效率较低。邻接多重表通过将每条边仅用一个结点表示，从而在判断边时只需遍历一次，提升了效率。
+
+与十字链表类似，在邻接多重表中，每条边用一个结点表示，其结构\bookxref{fig:adjacency-multilist-edge-layout}{如下}。
+\end{booktext}
+\begin{bookmap}
+\booktargettop{fig:adjacency-multilist-edge-layout}{\input{figures/adjacency-multilist-edge-layout}}
+\end{bookmap}
+\begin{booktext}
+\noindent 其中，\texttt{ivex} 和 \texttt{jvex} 域存放该边依附的两个顶点的编号；\texttt{ilink} 域指向依附于顶点 \texttt{ivex} 的下一条边；\texttt{jlink} 域指向依附于顶点 \texttt{jvex} 的下一条边，\texttt{info} 域存放该边的相关信息。
+
+每个顶点也用一个结点表示，包含\bookxref{fig:adjacency-multilist-vertex-layout}{如下}所示的两个域。
+\end{booktext}
+\begin{bookmap}
+\booktargettop{fig:adjacency-multilist-vertex-layout}{\input{figures/adjacency-multilist-vertex-layout}}
+\end{bookmap}
+\begin{booktext}
+\noindent 其中，\texttt{data} 域存放该顶点的相关信息，\texttt{firstedge} 域指向依附于该顶点的第一条边。
+
+在邻接多重表中，所有依附于同一顶点的边串联在同一链表中。由于每条边依附于两个顶点，其对应的边结点同时链接在两个链表中。对无向图而言，其邻接多重表与邻接表的\textbf{主要区别在于}：邻接表用两个结点表示同一条无向边，而邻接多重表仅用一个。
+\booktrack{图的邻接多重表表示的分析（2024）}
+\bookfigref{fig:graph-adjacency-multilist-example} 为无向图的邻接多重表表示。邻接多重表的基本操作与邻接表类似。
+\end{booktext}
+\bookfigure{figures/graph-adjacency-multilist-example}{无向图的邻接多重表表示（边结点省略 \texttt{info} 域）}{fig:graph-adjacency-multilist-example}
+\begin{booktext}
+图的四种存储方式的总结如\booktabref{tab:graph-storage-comparison} 所示。
+\end{booktext}

@@ -1,0 +1,18 @@
+\bookquestion{【2020 统考真题】外部中断包括不可屏蔽中断（NMI）和可屏蔽中断，下列关于外部中断的叙述中，错误的是（\quad）。}\label{ex:io-methods-q46}
+\bookchoices[mode=vertical]{CPU 处于关中断状态时，也能响应 NMI 请求}{一旦可屏蔽中断请求信号有效，CPU 就立即响应}{不可屏蔽中断的优先级比可屏蔽中断的优先级高}{可通过中断屏蔽字改变可屏蔽中断的处理优先级}
+\bookquestion{【2020 统考真题】若设备采用周期挪用 DMA 方式进行输入和输出，每次 DMA 传送的数据块大小为 512 字节，相应的 I/O 接口中有一个 32 位数据缓冲寄存器。对于数据输入过程，下列叙述中，错误的是（\quad）。}\label{ex:io-methods-q47}
+\bookchoices[mode=vertical]{每准备好 32 位数据，DMA 控制器就发出一次总线请求}{相对于 CPU，DMA 控制器的总线使用权的优先级更高}{在整个数据块的传送过程中，CPU 不可以访问主存储器}{数据块传送结束时，会产生“DMA 传送结束”中断请求}
+\bookquestion{【2021 统考真题】下列是关于多重中断系统中 CPU 响应中断的叙述，错误的是（\quad）。}\label{ex:io-methods-q48}
+\bookchoices[mode=vertical]{仅在用户态（执行用户程序）下，CPU 才能检测和响应中断}{CPU 只有在检测到中断请求信号后，才会进入中断响应周期}{进入中断响应周期时，CPU 一定处于中断允许（开中断）状态}{若 CPU 检测到中断请求信号，则一定存在未被屏蔽的中断源请求信号}
+\bookquestion{【2022 统考真题】下列关于中断 I/O 方式的叙述中，不正确的是（\quad）。}\label{ex:io-methods-q49}
+\bookchoices[mode=vertical]{适用于键盘、针式打印机等字符型设备}{外设和主机之间的数据传送通过软件完成}{外设准备数据的时间应小于中断处理时间}{外设为某进程准备数据时 CPU 可运行其他进程}
+\bookquestion{【2023 统考真题】下列关于硬件和异常/中断关系的叙述中，错误的是（\quad）。}\label{ex:io-methods-q50}
+\bookchoices[mode=vertical]{CPU 在执行一条指令的过程中检测异常事件}{CPU 在执行完一条指令时检测中断请求信号}{开中断时 CPU 检测到中断请求后就进行中断响应}{外部设备通过中断控制器向 CPU 发中断结束信号}
+\bookquestion{【2023 统考真题】下列关于 I/O 控制方式的叙述中，错误的是（\quad）。}\label{ex:io-methods-q51}
+\bookchoices[mode=vertical]{查询方式下，通过 CPU 执行查询程序进行 I/O 操作}{中断方式下，通过 CPU 执行中断服务程序进行 I/O 操作}{DMA 方式下，通过 CPU 执行 DMA 传送程序进行 I/O 操作}{对于 SSD、网络适配器等高速设备，采用 DMA 方式输入/输出}
+\bookquestion{【2024 统考真题】下列关于中断 I/O 方式的叙述中，错误的是（\quad）。}\label{ex:io-methods-q52}
+\bookchoices[mode=vertical]{中断屏蔽字用于确定中断响应的优先级}{保存断点和程序状态字在中断响应阶段完成}{保存通用寄存器和设置新中断屏蔽字由软件实现}{单重中断方式下中断处理时 CPU 处于关中断状态}
+\bookquestion{【2024 统考真题】DMA 控制 I/O 方式下，设备的输入/输出由 DMA 控制器控制完成，此时，DMA 控制器控制的数据传输通路位于（\quad）。}\label{ex:io-methods-q53}
+\setcounter{wdoption}{0}
+\wdrow{\wdoptionbox{179bp}{CPU 和主存之间}\wdoptionbox{200bp}{CPU 和 DMA 控制器之间}}
+

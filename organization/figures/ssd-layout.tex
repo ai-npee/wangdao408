@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.61bp,
+ every node/.style={inner sep=0pt,outer sep=0pt,align=center,font=\wdsize{7.7}{9}}]
+ \fill[black!32](99,0) rectangle(157,7);
+ \node[anchor=south west]at(99,-3){I/O总线};
+ \fill[black!32](124.5,7)--(130.5,7)--(130.5,20)--(134,20)--(127.5,27)--(121,20)--(124.5,20)--cycle;
+ \node[anchor=west]at(137,15){读/写逻辑磁盘块};
+ \draw[dashed](0,27) rectangle(254,99);
+ \node[anchor=south west]at(1,23){固态硬盘（SSD）};
+ \draw(97,32)rectangle(157,49);\node at(127,40.5){闪存翻译层};
+ \draw[{Stealth[length=4.2bp,width=2.2bp]}-{Stealth[length=4.2bp,width=2.2bp]}](127,49)--(127,61);
+ \draw(5,61)rectangle(249,94);
+ \node[anchor=south west]at(6,59){闪存};
+ \foreach \x/\blk in {11/0,136/{$B-1$}}{
+   \draw(\x,73)rectangle(\x+109,90);
+   \node[anchor=south west]at(\x,70){块\blk};
+   \draw(\x+4,77)rectangle(\x+57,86.5);
+   \draw(\x+30.5,77)--(\x+30.5,86.5);
+   \draw(\x+79,77)rectangle(\x+105,86.5);
+   \node at(\x+17,82){页0};\node at(\x+43.5,82){页1};
+   \node at(\x+69,81.8){$\cdots$};\node at(\x+92,82){页$P-1$};
+ }
+ \node at(127.5,81.8){$\cdots$};
+\end{tikzpicture}%
+

@@ -1,0 +1,22 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,
+treen/.style={circle,draw,minimum size=13.5bp,inner sep=0pt,line width=.78bp},
+ subtreen/.style={ellipse,draw,line width=.75bp, minimum height=15bp, inner xsep=4bp}]
+\node[treen](dsA)at(26,7){$A$};
+\node[subtreen,minimum width=34bp](dsCB)at(-3,32){$C$、$B$};
+\node[subtreen,minimum width=41bp](dsDEF)at(54,32){$D$、$E$、$F$};
+\draw(dsCB)--(dsA)--(dsDEF);
+\node at(27,69){(a) 确定根结点};
+\begin{scope}[shift={(124,0)}]
+ \foreach \dsN/\dsX/\dsY in {A/26/7,B/5/27,C/-14/48}
+  \node[treen](ds\dsN)at(\dsX,\dsY){$\dsN$};
+ \node[subtreen,minimum width=41bp](dsDEF)at(46,31){$D$、$E$、$F$};
+ \draw(dsA)--(dsB)--(dsC)(dsA)--(dsDEF);
+ \node at(23,69){(b) 确定左子树};
+\end{scope}
+\begin{scope}[shift={(244,0)}]
+ \foreach \dsN/\dsX/\dsY in {A/26/7,B/5/27,C/-16/48,D/46/27,E/25/48,F/67/48}
+  \node[treen](ds\dsN)at(\dsX,\dsY){$\dsN$};
+ \draw(dsA)--(dsB)--(dsC)(dsA)--(dsD)--(dsE)(dsD)--(dsF);
+ \node at(27,69){(c) 确定右子树};
+\end{scope}
+\end{tikzpicture}%

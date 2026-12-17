@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.53bp,font=\wdsize{7.65}{9}]
+\draw[line width=.8bp](0,0)rectangle(210,84);
+\foreach \y in {16,32,48,64}{\draw(0,\y)--(210,\y);}
+\draw(27,64)--(27,84) (52.5,64)--(52.5,84) (105,32)--(105,84) (125,48)--(125,64) (52.5,32)--(52.5,48);
+\node[align=center,inner sep=0bp]at(40,74){首部\\长度};
+\foreach \x/\y/\lab in {14/74/版本,78/74/服务类型,157/74/总长度,52/56/标识,115/56/标志,167/56/片偏移,26/40/生存时间(TTL),77/40/协议,154/40/首部检验和,104/24/源IP地址,104/8/目的IP地址}{\node[inner sep=0bp]at(\x,\y){\lab};}
+\draw(0,86)--(210,86);
+\foreach \n in {0,...,31}{\draw(\n*6.774,86)--(\n*6.774,90.2);}
+\foreach \x/\lab in {-10/bit,0/0,52.5/8,105/16,157.5/24,209/31}{\node[inner sep=0bp]at(\x,99){\lab};}
+\end{tikzpicture}

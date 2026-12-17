@@ -1,0 +1,52 @@
+% Source page: pages-092
+\NetProofPage
+\begin{enumerate}[nosep,label=\arabic*）,leftmargin=36bp,labelwidth=15.4bp,labelsep=0pt,align=left,start=3]
+\item \bookkai{源地址}：6B，发送该帧的源适配器的 MAC 地址。
+\item \bookkai{类型}：2B，标识上一层使用的是什么协议，以便将收到的 MAC 帧的数据交给相应的上层协议。例如，当类型字段的值是 0x0800 时，表示上层使用的是 IP。
+\end{enumerate}
+\booktrack{以太网帧填充与最小帧长的关系（2012）}
+\begin{enumerate}[nosep,label=\arabic*）,leftmargin=36bp,labelwidth=15.4bp,labelsep=0pt,align=left,start=5]
+\item \bookkai{数据}：\(46\text{～}1500\)B，承载上层的协议数据单元（如 IP 数据报）。以太网的最大传输单元为 1500B，若 IP 数据报超过此长度，则需在网络层进行分片。此外，由于 CSMA/CD 协议算法限制，以太网帧必须满足最小长度为 64B，当 IP 数据报不足 46B 时，MAC 子层会在数据字段后面添加整数字节的填充字段，以确保帧长达到 64B。
+\end{enumerate}
+\NetNote{“46 是怎么来的？”——由 CSMA/CD 协议可知，以太网帧的最短帧长为 64B，而 MAC 帧的首部和尾部的长度为 18B，因此数据字段最少为 \(64-18=\)46B。}
+\begin{enumerate}[nosep,label=\arabic*）,leftmargin=36bp,labelwidth=15.4bp,labelsep=0pt,align=left,start=6]
+\item \bookkai{检验码}（FCS）：4B，采用 32 位 CRC 码，检验范围从目的地址到数据字段（含目的地址、源地址、类型和数据），但不检验前导码。
+\end{enumerate}
+\begin{booktext}
+IEEE 802.3 帧格式与以太网 V2 帧格式的区别在于：用长度字段替代了 V2 帧中的类型字段，指示数据字段的长度。在实践中，这两种机制可以并存，由于 IEEE 802.3 数据字段的最大长度为 1500B，故长度字段的值 \(\le1500\)；从而 1501 到 65535 的值则被解释为类型标识符。
+\end{booktext}
+\bookpoint{高速以太网}
+\begin{booktext}
+速率达到或超过 100Mb/s 的以太网称为高速以太网，其主要类型如\bookxref{tab:high-speed-ethernet}{表 3.3} 所示。
+\end{booktext}
+\NetTable{几种高速以太网技术}{tab:high-speed-ethernet}{
+\setlength\tabcolsep{13.4bp}\setlength\aboverulesep{0pt}\setlength\belowrulesep{0pt}
+\begin{tabular}{c|c|c|c}
+\toprule
+\bookhei{标准名称}&\bookhei{100Base-T 以太网}&\bookhei{吉比特以太网}&\bookhei{10 吉比特以太网}\\
+\midrule
+传输速率&100Mb/s&1Gb/s&10Gb/s\\
+\midrule
+传输介质&双绞线&双绞线或光纤&双绞线或光纤\\
+\midrule
+通信方式&\multicolumn{2}{c|}{支持半双工和全双工}&只支持全双工\\
+\midrule
+介质访问控制协议&\multicolumn{2}{c|}{半双工模式下使用 CSMA/CD 协议}&无\\
+\bottomrule
+\end{tabular}}
+\NetParenStart
+\NetParenPoint{100Base-T 以太网（快速以太网）}
+\booktrack{100Base-T 的传输介质类型（2019）}
+\begin{booktext}
+100Base-T 以太网是在双绞线上以 100Mb/s 速率传输基带信号的星形以太网，支持全双工和半双工两种工作模式。当使用以太网交换机组网时，通常运行在全双工模式而无冲突发生，因此无须使用 CSMA/CD 协议。但在半双工模式下，仍需依赖 CSMA/CD 协议来处理冲突。
+
+其帧格式仍遵循 IEEE 802.3 标准，保持最小帧长为 64B 不变，但将单个网段的最大长度缩短至 100m。同时，帧间最小间隔从 9.6\(\mu\)s 减为 0.96\(\mu\)s，以适应更高的传输速率。
+\end{booktext}
+\NetParenPoint{吉比特以太网（千兆以太网）}
+\begin{booktext}
+吉比特以太网支持 1Gb/s 的传输速率，兼容全双工和半双工模式。它使用 IEEE 802.3 标准的帧格式。使用双绞线或光纤作为传输介质。在半双工模式下使用 CSMA/CD 协议（很少部署）；而在全双工模式下不使用 CSMA/CD 协议。与 10Base-T 和 100Base-T 技术向后兼容。
+\end{booktext}
+\NetParenPoint{10 吉比特以太网}
+\begin{booktext}
+10 吉比特以太网的帧格式与 10Mb/s、100Mb/s 和 1Gb/s 以太网完全相同，并保留 IEEE 802.3 规定的最小和最大帧长。仅工作在全双工模式，无争用问题，因此无须使用 CSMA/CD 协议。
+\end{booktext}

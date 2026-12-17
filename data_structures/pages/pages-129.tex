@@ -1,0 +1,51 @@
+% Source page: pages-129
+\bookgroup{综合应用题}
+\bookanswer{【解答】}
+\begin{booktext}
+要求含有 $n$ 个结点的三叉树的最小高度，那么满足条件的一定是一棵完全三叉树，设含有 $n$ 个结点的完全三叉树的高度为 $h$，第 $h$ 层至少有 1 个结点，至多有 $3^{h-1}$ 个结点。则有
+\[
+1+3^1+3^2+\cdots+3^{h-2}<n\leq1+3^1+3^2+\cdots+3^{h-2}+3^{h-1}
+\]
+即 $(3^{h-1}-1)/2<n\leq(3^h-1)/2$，得 $3^{h-1}<2n+1\leq3^h$，即 $h<\log_3(2n+1)+1$，$h\geq\log_3(2n+1)$。
+
+因为 $h$ 只能为正整数，$h=\lceil\log_3(2n+1)\rceil$，所以这种三叉树的最小高度是 $\lceil\log_3(2n+1)\rceil$。
+\end{booktext}
+\bookanswer{【解答】}
+\begin{booktext}
+设树中度为 $i$（$i=0,1,2,3,4$）的结点数为 $n_i$，则结点总数 $n=n_0+n_1+n_2+n_3+n_4$，即 $n=23+n_4$，根据“\bookxref{prop:trees-degree-sum}{树中所有结点的度数加 1 等于结点数}”的结论，有 $n=0+n_1+2n_2+3n_3+4n_4+1$，即有 $n=17+4n_4$。
+
+综合两式得 $n_4=2$，$n=25$。所以该树的结点总数为 25，度为 4 的结点数为 2。
+\end{booktext}
+\bookanswer{【解答】}
+\begin{booktext}
+树中的结点数等于所有结点的度数加 1，因此有 $n=\displaystyle\sum_{i=0}^{m}in_i+1=n_1+2n_2+3n_3+\cdots+mn_m+1$。
+
+又有 $n=n_0+n_1+n_2+\cdots+n_m$，所以
+\[
+\begin{aligned}
+n_0&=(n_1+2n_2+3n_3+\cdots+mn_m+1)-(n_1+n_2+\cdots+n_m)\\
+&=n_2+2n_3+\cdots+(m-1)n_m+1=1+\sum_{i=2}^{m}(i-1)n_i
+\end{aligned}
+\]
+\end{booktext}
+\booknotice{综合以上几题，常用于求解树结点与度之间关系的有：\par
+\bookcircled{1}\ 总结点数 $=n_0+n_1+n_2+\cdots+n_m$。\par
+\bookcircled{2}\ 总分支数 $=1n_1+2n_2+\cdots+mn_m$（度为 $m$ 的结点引出 $m$ 条分支）。\par
+\bookcircled{3}\ 总结点数 $=$ 总分支数 $+1$。\par
+这类题目常在选择题中出现，读者对以上关系应当熟练掌握并灵活应用。}
+\Needspace{94bp}
+\booksection{二叉树的概念}\label{sec:binary-tree-concepts}
+\booksubsection{二叉树的定义及其主要特性}\label{subsec:binary-tree-definition-properties}
+\bookpoint{二叉树的定义}
+\begin{booktext}
+二叉树是一种特殊的树形结构，其\textbf{核心特征在于：每个结点至多拥有两棵子树}（不存在度大于 2 的结点），且这两棵子树具有明确的左右之分，其次序是固定的，不可交换。
+
+与树类似，二叉树也以递归的方式定义。二叉树是包含 $n$（$n\geq0$）个结点的有限集合：
+\end{booktext}
+\begin{bookcircledsteps}
+\item 或者为空二叉树，即 $n=0$。
+\item 或者由一个根结点以及两棵互不相交的被称为根的左子树和右子树构成，且左右子树本身也均为二叉树。
+\end{bookcircledsteps}
+\begin{booktext}
+\textbf{二叉树属于有序树}。即使某个结点仅有一棵子树，也要区分它是左子树还是右子树；若交换某结点的左右子树，则会得到另一棵不同的二叉树。二叉树的 5 种基本形态如\bookfigref{fig:binary-tree-basic-shapes} 所示。
+\end{booktext}

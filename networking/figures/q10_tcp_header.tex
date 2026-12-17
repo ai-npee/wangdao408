@@ -1,0 +1,27 @@
+% Source page: pages-023
+\begin{tikzpicture}[x=7.28bp,y=-1bp,>=Stealth,line width=.55bp,
+ every node/.style={font=\fontsize{7.0bp}{8.1bp}\selectfont,inner sep=.7bp}]
+\path[use as bounding box](-2.7,-11)rectangle(36.3,113);
+\draw[<->](0,-7)--(32,-7)node[pos=.5,fill=white]{32位};
+\node at(-1.3,2){位};
+\draw(0,10)--(32,10);
+\foreach \n in {0,...,32}{\draw (\n,10)--(\n,8);}
+\foreach \n in {0,8,16,24,31}{\node at({\n+.34},3){\n};}
+\foreach \y in {13,28,43,58,73,88,103}{\draw (0,\y)--(32,\y);}
+\draw(0,13)--(0,103) (32,13)--(32,103) (16,13)--(16,28) (16,58)--(16,88);
+\draw (4,58)--(4,73) (10,58)--(10,73) (24,88)--(24,103);
+\node at(8,20.5){源端口};\node at(24,20.5){目的端口};
+\node at(16,35.5){序\quad 号};\node at(16,50.5){确\;认\;号};
+\node[align=center]at(2,65.5){数据\\偏移};\node at(7,65.5){保\quad 留};
+\foreach \i/\a/\b/\c in {10/U/R/G,11/A/C/K,12/P/S/H,13/R/S/T,14/S/Y/N,15/F/I/N}{
+ \draw({\i+1},58)--({\i+1},73);\node[align=center,font=\fontsize{4.7bp}{4.65bp}\selectfont]at({\i+.5},65.5){\a\\\b\\\c};
+}
+\node at(24,65.5){窗\quad 口};
+\node at(8,80.5){检验和};\node at(24,80.5){紧急指针};
+\node at(12,95.5){选项（长度可变）};\node at(28,95.5){填充};
+\draw(-2.4,13)--(0,13) (-2.4,103)--(0,103) (32,13)--(35,13) (32,88)--(35,88);
+\draw[<->](-1.4,13)--(-1.4,103);
+\node[align=center,fill=white]at(-1.43,59){TCP\\首部};
+\draw[<->](34,13)--(34,88);
+\node[align=center,fill=white]at(34,51){20B的\\固定首部};
+\end{tikzpicture}

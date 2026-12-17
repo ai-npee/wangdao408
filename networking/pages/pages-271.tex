@@ -1,0 +1,28 @@
+% Source page: pages-271
+\NetProofPage
+\begin{booksteps}
+\setcounter{enumi}{1}
+\item \bookkai{通用顶级域名}（gTLD）。常见的包括“.com”（公司）、“.net”（网络服务机构）、“.org”（非营利性组织）、“.edu”（教育机构）和“.gov”（国家或政府机构）等。
+\item \bookkai{基础结构域名}（arpa）。用于反向域名解析，即将 IP 地址转换为对应的域名。
+\end{booksteps}
+\begin{booktext}
+\bookfigref{fig:dns-name-space-tree}展示了域名空间的树状结构。
+\end{booktext}
+\bookfigure{figures/dns_name_space_tree}{域名空间的树状结构}{fig:dns-name-space-tree}
+\begin{booktext}
+在域名系统中，各级域名由其上一级的域名管理机构管理。顶级域名由互联网名称与数字地址分配机构（ICANN）管理。国家顶级域名下的二级域名由相应国家自行规定和管理。每个组织还可以将其所辖的域进一步划分为若干子域，并将这些子域委托给其他组织管理。例如，负责管理 cn 域的中国将 edu.cn 子域授权给中国教育和科研计算机网（CERNET）进行管理。
+\end{booktext}
+\booksubsection{域名服务器}\label{subsec:dns-name-servers}
+\begin{booktext}
+域名到 IP 地址的解析是由运行在域名服务器上的程序完成的。一个服务器负责管辖（或具有管理权限）的范围称为\bookkai{区}，其范围小于或等于\bookkai{域}。一个区内的所有节点必须是连通的，每个区都设有相应的\bookbold{权限域名服务器}（也称\bookkai{授权域名服务器}），用于保存该区中所有主机的域名到 IP 地址的映射信息。每个域名服务器不仅要能解析部分域名到 IP 地址的映射，还要能维护指向其他域名服务器的信息；当自身无法完成解析时，要能知道向哪个服务器进一步查询。
+
+DNS 使用大量的域名服务器，它们按层次结构组织。没有任何一台域名服务器包含互联网上所有主机的映射，相反，这些映射分布在所有域名服务器上。有四种类型的域名服务器。
+\end{booktext}
+\bookpoint{根域名服务器}
+\begin{booktext}
+\bookbold{根域名服务器}是 DNS 层次结构中的最高层级。所有根域名服务器都知道全部顶级域名服务器的域名和 IP 地址。无论哪个本地域名服务器需要解析任意域名，只要自身无法解析，就首先向根域名服务器发起查询。全球共有 13 个根域名服务器，每个根域名服务器实际上都是由多个冗余服务器组成的集群，以提高可靠性和性能。根域名服务器用来管辖顶级域（如.com），它通常并不直接将待查询的域名解析为 IP 地址，而是返回下一步应查询的顶级域名服务器的地址。
+\end{booktext}
+\bookpoint{顶级域名服务器}
+\begin{booktext}
+\bookbold{顶级域名服务器}负责管理在其下注册的所有二级域名。例如，.com 顶级域名服务器管理所有以.com 结尾的域名。当收到 DNS 查询请求时，它会返回相应的响应（可能是最终的解析结果，
+\end{booktext}

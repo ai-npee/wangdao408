@@ -1,0 +1,25 @@
+\item 直接编码方式不用进行译码操作，微指令字段中的每一位都代表一个微命令
+\item 垂直型微指令用较长的微程序结构换取较短的微指令结构，所以在执行效率和灵活性两方面都高于水平型微指令
+\item 在字段间接编码方式中，某个字段的译码输出需要依靠另外某个字段的输出
+\end{orgromanlist}
+\bookchoices[mode=four]{II}{I、II}{I、III}{II、III、IV}
+\bookquestion{微程序控制存储器属于（\quad）的一部分。}\label{ex:controllers-q07}
+\bookchoices[mode=four]{主存}{外存}{CPU}{缓存}
+\bookquestion{下列说法中，正确的是（\quad）。}\label{ex:controllers-q08}
+\bookchoices[mode=vertical]{采用微程序控制器是为了提高速度}{控制存储器由高速 RAM 电路组成}{微指令计数器决定指令执行顺序}{一条微指令存放在控制器的一个控制存储器单元中}
+\bookquestion{假设计算机 A 要求应用在实时性要求较高的场合，计算机 B 要求有较好的灵活性和可修改性，则两台计算机的控制器应采用的设计方式分别是（\quad）。}\label{ex:controllers-q09}
+\bookchoices[mode=vertical]{计算机 A 和 B 都应采用硬布线控制器}{计算机 A 和 B 都应采用微程序控制器}{计算机 A 应采用硬布线控制器，计算机 B 应采用微程序控制器}{计算机 A 应采用微程序控制器，计算机 B 应采用硬布线控制器}
+\bookquestion{在微程序控制器中，控制部件向执行部件发出的某个控制信号称为（\quad）。}\label{ex:controllers-q10}
+\bookchoices[mode=four]{微程序}{微指令}{微操作}{微命令}
+\bookquestion{在微程序控制器中，机器指令与微指令的关系是（\quad）。}\label{ex:controllers-q11}
+\bookchoices[mode=vertical]{每条机器指令由一条微指令来执行}{每条机器指令由若干微指令组成的微程序来执行}{若干机器指令组成的程序可由一个微程序来执行}{每条机器指令由若干微程序来执行}
+\bookquestion{水平型微指令与垂直型微指令相比，（\quad）。}\label{ex:controllers-q12}
+\bookchoices[mode=vertical]{前者一次只能完成一个基本操作}{后者一次只能完成一个基本操作}{两者都是一次只能完成一个基本操作}{两者都能一次完成多个基本操作}
+\bookquestion{垂直型微指令的特点是（\quad）。}\label{ex:controllers-q13}
+\bookchoices[mode=two]{控制信号经过编码产生}{强调并行控制功能}{采用微操作码}{微指令格式垂直表示}
+\bookquestion{下列关于微命令的描述中，正确的是（\quad）。}\label{ex:controllers-q14}
+\bookchoices[mode=vertical]{同一个时钟周期中，可以同时出现的微命令叫相容性微命令}{同一个时钟周期中，可以同时出现的微命令叫互斥性微命令}{在执行过程中可能引起总线冲突的微命令叫互斥性微命令}{同一个时钟周期中，不允许同时出现的微命令叫相容性微命令}
+\bookquestion{在微程序控制方式中，以下说法正确的是（\quad）。}\label{ex:controllers-q15}
+\begin{orgromanlist}
+\item 采用微程序控制器的处理器称为微处理器
+\item 每条机器指令由一段微程序来执行

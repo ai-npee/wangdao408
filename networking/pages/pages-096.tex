@@ -1,0 +1,26 @@
+% Source page: pages-096
+\NetProofPage
+\setcounter{footnote}{0}
+\begin{booksteps}
+\item 在 A 站向 AP 发送数据帧 DATA 前，先检测信道。若信道空闲，则等待时间 DIFS 后，广播一个\bookkai{请求发送 RTS}（Request To Send）控制帧，目的是告诉所有能够收到 RTS 帧的站：“我要占用信道一段时间[SIFS+ CTS+ SIFS+ DATA + SIFS+ACK]”，即从成功收到 RTS 帧起，到 AP 完成 ACK 发送为止的时间。这个时间被写入 RTS 帧首部。
+\item 若 AP 正确收到 RTS 帧且信道空闲，则等待时间 SIFS 后，广播一个\bookkai{允许发送 CTS}（Clear To Send）控制帧。目的不仅是告诉源站“可以发送数据了”，同时也是告诉所有能收到 CTS 帧的站“我要占用信道一段时间[SIFS+DATA + SIFS+ACK]”，即从成功收到 CTS 帧起，到 AP 完成 ACK 发送为止的时间。该时间同样被写入 CTS 帧首部。
+\item A 站收到 CTS 帧后，再等待时间 SIFS，即可发送数据帧。其首部写入时间[DATA\(+\) SIFS \(+\) ACK]，即从开始接收数据帧起\bookfootnote{帧的首部位于帧的起始位置，接收方在物理层逐比特接收数据时，一旦识别出帧定界符，就可提取并解析首部内容，并立即设置 NAV，无须等待整帧接收完成。由于数据字段通常较长，其接收时延不可忽略，若等到整帧收完才设置 NAV，则可能错过冲突避免的关键窗口。因此，持续期字段必须包含从当前帧开始接收起，到 ACK 发送完毕为止的全部时间。}，到 AP 完成 ACK 发送为止的时间。
+\end{booksteps}
+\booktrack{NAV 的工作原理（2024）}
+\begin{booktext}
+任何站点只要收到 RTS 帧、CTS 帧或数据帧之一，就会根据其首部的持续期字段设置自己的 NAV，如\bookfigref{fig:rts-cts-collision-avoidance} 所示。虽然 B 站收不到 A 站发送给 AP 的 RTS 帧，但能收到 AP 广播的 CTS 帧，B 站根据 CTS 帧首部的内容设置自己的 NAV，因此在这段时间内不会发送数据、干扰信道。因此，虚拟载波监听机制能够有效\bookbold{减少由隐蔽站引发的冲突问题}。
+\end{booktext}
+\bookfigure{figures/rts_cts_collision_avoidance}{使用 RTS 和 CTS 帧的冲突避免}{fig:rts-cts-collision-avoidance}
+\begin{booktext}
+显然，使用 RTS/CTS 帧会使网络的通信效率有所下降，但这两种控制帧都很短，与数据帧相比开销不算大。相反，若不使用这种控制帧，则一旦发生冲突而导致数据帧重传，浪费的时间往往更多。信道预约并非强制要求，各站点可自行决定是否启用。或仅当待发送的\bookbold{数据帧长度超过某一阈值时}才使用 RTS/CTS 帧，从而在可靠与效率之间取得平衡。
+
+CSMA/CD 协议与 CSMA/CA 协议的主要区别如下：
+\end{booktext}
+\begin{booksteps}
+\item \resizebox{\linewidth}{!}{\strut\bookbold{冲突处理机制不同}。CSMA/CD 协议能在发送过程中检测冲突，但无法避免冲突；CSMA/CA}\newline
+协议无法在发送时检测冲突（尤其是发生在接收端的冲突），因此只能尽量避免冲突。
+\item \bookbold{传输介质不同}。CSMA/CD 协议用于总线形有线以太网，CSMA/CA 协议则用于无线局域网。
+\item \bookbold{检测方式不同}。CSMA/CD 协议通过检测线路中的电压变化来判断是否冲突；而 CSMA/CA 协议只能在发送前通过能量检测、载波侦听或两者的混合方式，综合判断信道是否空闲。
+\end{booksteps}
+\begin{booktext}
+\NetFitOriginalLine{总结：CSMA/CA 协议的思想是“\bookbold{先打招呼，再发数据}”，发送前先广播通知其他站点，在}\vadjust{\penalty-10000}\hfil\break%

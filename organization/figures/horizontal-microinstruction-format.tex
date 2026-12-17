@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.7}{9.1},line width=.64bp]
+\path[use as bounding box] (-1,-1) rectangle (344,30);
+\draw (0,0) rectangle (342.4,29.5);
+\draw (0,14.75)--(342.4,14.75) (199.3,0)--(199.3,29.5);
+\foreach \x in {35.7,71,128,163.9,270.8}{\draw (\x,14.75)--(\x,29.5);}
+\node at (17.85,22.1){\(\mathrm{A}_1\)};
+\node at (53.35,22.1){\(\mathrm{A}_2\)};
+\node at (99.5,22.1){\(\cdots\)};
+\node at (145.95,22.1){\(\mathrm{A}_{n-1}\)};
+\node at (181.6,22.1){\(\mathrm{A}_n\)};
+\node at (235.05,22.1){判断测试字段};
+\node at (306.6,22.1){后继地址字段};
+\node at (99.65,7.3){操作控制};
+\node at (270.85,7.3){顺序控制};
+\end{tikzpicture}

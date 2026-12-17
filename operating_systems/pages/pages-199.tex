@@ -1,0 +1,24 @@
+% Source page: pages-199. First tables belong to application Q4 on p198.
+\osmemorypairedtables
+{\osmemorynamedgrid{tab:os-memory-practice-segments-a}{表 A\quad 段表}{@{}C{40bp}|C{49bp}|C{40bp}@{}}{段\enspace 号&内存始址&段\enspace 长\\\hline
+0&210&500\\\hline 1&2350&20\\\hline 2&100&90\\\hline 3&1350&590\\\hline 4&1938&95}}
+{\osmemorynamedgrid{tab:os-memory-practice-addresses-b}{表 B\quad 逻辑地址}{@{}C{74bp}|C{74bp}@{}}{段\enspace 号&段内位移\\\hline
+0&430\\\hline 1&10\\\hline 2&500\\\hline 3&400\\\hline 4&112\\\hline 5&32}}
+\bookquestion{\bookkai{页式存储管理允许用户的编程空间为 32 个页面（每页 1KB），主存为 16KB。如有一用户程序为 10 页长，且某个时刻该用户程序页表见\bookxref{tab:os-memory-practice-three-addresses}{下表}。}}\label{ex:os-memory-fundamentals-app-05}
+\osmemorypracticegrid{tab:os-memory-practice-three-addresses}{@{}C{63bp}|C{63bp}@{}}{逻辑页号&物理块号\\\hline 0&8\\\hline 1&7\\\hline 2&4\\\hline 3&10}
+\osmemoryextext{若分别遇到三个逻辑地址 0AC5H, 1AC5H, 3AC5H 处的操作，计算并说明存储管理系统将如何处理。}
+\bookquestion{\bookkai{在某页式管理系统中，假定主存为 64KB，分成 16 个页框，页框号为 \(0,1,2,\ldots,15\)。设某进程有 4 页，其页号为 \(0,1,2,3\)，被分别装入主存的第 \(9,0,1,14\) 号页框。}}\label{ex:os-memory-fundamentals-app-06}
+\osmemoryextext{1）该进程的总长度是多大？}
+\osmemoryextext{2）写出该进程每页在主存中的始址。}
+\osmemoryextext{3）若给出逻辑地址(0, 0), (1, 72), (2, 1023), (3, 99)，请计算出相应的内存地址（括号内的第一个数为十进制页号，第二个数为十进制页内地址）。}
+\bookquestion{\bookkai{某操作系统存储器采用页式存储管理，页面大小为 64B，假定一进程的代码段的长度为 702B，页表见\bookxref{tab:os-memory-practice-page-a}{表 A}，该进程在快表中的页表见\bookxref{tab:os-memory-practice-tlb-b}{表 B}。现进程有如下访问序列：其逻辑地址为八进制的 0105, 0217, 0567, 01120, 02500。试问给定的这些地址能否进行转换？}}\label{ex:os-memory-fundamentals-app-07}
+\osmemorypairedtables
+{\osmemorynamedgrid{tab:os-memory-practice-page-a}{表 A\quad 进程页表}{@{}C{39bp}|C{39bp}!{\vrule width .95bp}C{39bp}|C{39bp}@{}}{页\enspace 号&页 帧 号&页\enspace 号&页 帧 号\\\hline
+0&F0&6&F6\\\hline 1&F1&7&F7\\\hline 2&F2&8&F8\\\hline 3&F3&9&F9\\\hline 4&F4&10&F10\\\hline 5&F5&6&F6}}
+{\osmemorynamedgrid{tab:os-memory-practice-tlb-b}{表 B\quad 快表}{@{}C{74bp}|C{74bp}@{}}{页\enspace 号&页 帧 号\\\hline
+0&F0\\\hline 1&F1\\\hline 2&F2\\\hline 3&F3\\\hline 4&F4}}
+\bookquestion{\bookkai{在某页式系统中，假设在查找主存页表的过程中不发生缺页的情况，请回答：}}\label{ex:os-memory-fundamentals-app-08}
+\osmemoryextext{1）若对主存的一次存取需 \(1.5\,\mu\mathrm s\)，问实现一次页面访问时存取时间是多少？}
+\osmemoryextext{2）若系统有快表且其平均命中率为 85\%，而页表项在快表中的查找时间可忽略不计，试问此时的存取时间为多少？}
+\bookquestion{\bookkai{在页式、段式和段页式存储管理中，假设不发生缺页异常，当访问一条指令或数据时，各需要访问内存几次？其过程如何？假设一个页式存储系统具有快表，多数活动页表项都可以存在其中。若页表存放在内存中，内存访问时间是 \(1\,\mu\mathrm s\)，检索快表的时间为 \(0.2\,\mu\mathrm s\)，若快表的命中率是 85\%，则有效存取时间是多少？若快表的命中率为 50\%，则有效存取时间是多少？}}\label{ex:os-memory-fundamentals-app-09}
+% The original stem begins at the bottom of p199 and is joined in pages-200.tex.

@@ -1,0 +1,43 @@
+\organswer{B}{ex:virtual-memory-q09}
+\begin{booktext}
+缺页是 CPU 在执行指令过程中进行取指令或读/写数据时发生的一种故障，属于内部异常。
+\end{booktext}
+\organswer{D}{ex:virtual-memory-q10}
+\begin{booktext}
+选项 A、B 和 C 都正确。分段方式对低级语言程序员和编译器来说是不透明的，因为低级语言程序员需要使用段号来编程，编译器需要使用段号来链接，选项 D 错误。
+\end{booktext}
+\organswer{D}{ex:virtual-memory-q11}
+\begin{booktext}
+快表采用高速相联存储器，它的速度快来源于硬件本身，而不是依赖搜索算法来查找的；慢表存储在内存中，通常是依赖于查找算法，所以选项 A 和 B 错误。快表与慢表的命中率没有必然联系，快表仅是慢表的一个部分拷贝，不能够得到比慢表更多的结果，选项 C 错误。
+\end{booktext}
+\organswer{D}{ex:virtual-memory-q12}
+\begin{booktext}
+Cache 的内容是主存的一部分副本，TLB 的内容是 Page（页表）的一部分副本。在同时具有 TLB 和 Cache 的虚拟存储系统中，CPU 发出访存命令，先查找对应的 Cache 块。
+
+1）若 Cache 命中，则说明所需内容在 Cache 内，其所在页面必然已调入主存，因此 Page 必然命中，但 TLB 不一定命中。
+
+2）若 Cache 未命中，则并不能说明所需内容未调入主存，和 TLB、Page 命中与否没有联系。但若 TLB 命中，Page 也必然命中；而当 Page 命中，TLB 则未必命中，因此 D 不可能发生。
+\end{booktext}
+\organswer{A}{ex:virtual-memory-q13}
+\begin{booktext}
+按字节编址，页面大小为 4KB，页内地址共 12 位。地址空间大小为 4GB，虚拟地址共 32 位，前 20 位为页号。虚拟地址为 03FF F180H，因此页号为 03 FFFH，页内地址为 180H。查找页标记 03FFFH 所对应的页表项，页框号为 0153H，页框号与页内地址拼接即为物理地址 015 3180H。
+\end{booktext}
+\organswer{B}{ex:virtual-memory-q14}
+\begin{booktext}
+上述指令的执行过程可划分为取数、运算和写回过程，取数时读取 xaddr 可能不需要访问主存而直接访问 Cache，而直写方式需要把数据同时写入 Cache 和主存，因此至少访问 1 次。
+\end{booktext}
+\organswer{D}{ex:virtual-memory-q15}
+\begin{booktext}
+在请求分页系统中，每当要访问的页面不在内存中时，CPU 检测到异常，便会产生缺页中断，请求操作系统将所缺的页调入内存。缺页处理由缺页中断处理程序完成，根据发生缺页故障的地址从外存读入所缺失的页，缺页处理完成后回到发生缺页的指令继续执行。选项 D 中描述回到发生缺页的指令的下一条指令执行，明显错误。
+\end{booktext}
+\organswer{D}{ex:virtual-memory-q16}
+\begin{booktext}
+Cache 由 SRAM 组成；TLB 也由 SRAM 组成。DRAM 需要不断刷新，性能偏低，不适合组成 TLB 和 Cache。选项 A、B 和 C 都是 TLB 和 Cache 的特点。
+\end{booktext}
+\organswer{C}{ex:virtual-memory-q17}
+\begin{booktext}
+页大小为 $4\text{KB}=2^{12}\text{B}$，按字节编址，因此页内地址为 12 位。虚拟地址空间大小为 $4\text{GB}=2^{32}\text{B}$，因此虚拟地址共 32 位，其中低 12 位为页内地址，高 20 位为虚页号。题中给出的虚拟地址为 0008 2840H，虚页号为高 20 位即 00082H（页内地址为低 12 位即 840H），82H 对应的十进制数为 130（注意题中页表的虚页号部分末尾未写 H，所以是十进制数，因此查找时要先将虚页号转换为十进制数），查页表命中，且存在位为 1，对应页框号为 018H。将查找到的页框号 018H 和页内地址 840H 拼接，得到主存地址为 01 8840H。
+\end{booktext}
+\organswer{D}{ex:virtual-memory-q18}
+\begin{booktext}
+Cache 与主存之间交换的是主存块，主存与外存之间交换的是页。Cache--主存层次和主存--外存层次的区别在于前者主要解决速度不匹配问题，用软件实现会影响速度，因此 Cache--主存层次替

@@ -1,0 +1,30 @@
+\input{figures/heap-tree-vector-tools}
+\begin{tikzpicture}[dsheap]
+\def\swap#1#2{\draw[->](#1)to[bend left=24](#2);\draw[->](#2)to[bend left=24](#1);}
+\begin{scope}
+ \DSHeapTree{6,1,5,9,8,4,7}
+ \DSHeapMark{h6}{4}\DSHeapMark{h7}{7}
+ \swap{n3}{n7}
+\end{scope}
+\DSHeapFlowArrow{54}{-24}{4与7比较}{7和5互换}
+\begin{scope}[xshift=111bp]
+ \DSHeapTree{6,1,7,9,8,4,5}
+ \DSHeapMark{h4}{9}\DSHeapMark{h5}{8}
+ \swap{n2}{n4}
+\end{scope}
+\DSHeapFlowArrow{169}{-24}{9与8比较}{9和1互换}
+\begin{scope}[xshift=225bp]
+ \DSHeapTree{6,9,7,1,8,4,5}
+ \DSHeapMark{h2}{9}\DSHeapMark{h3}{7}
+ \swap{n1}{n2}
+\end{scope}
+\DSHeapFlowArrow{-17}{-116}{9与7比较}{9和6互换}
+\begin{scope}[xshift=40bp,yshift=-93bp]
+ \DSHeapTree{9,6,7,1,8,4,5}
+ \swap{n2}{n5}
+\end{scope}
+\DSHeapFlowArrow{97}{-116}{6向下}{和8互换}
+\begin{scope}[xshift=153bp,yshift=-93bp]
+ \DSHeapTree{9,8,7,1,6,4,5}
+\end{scope}
+\end{tikzpicture}

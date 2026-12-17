@@ -1,0 +1,32 @@
+% Source page: pages-188
+\booktrack{分段系统的逻辑地址结构分析（2009）}
+\begin{booktext}
+分段存储管理的逻辑地址由段号 \(S\) 和段内偏移量 \(W\) 两部分组成。在\bookfigref{fig:os-segmentation-logical-address}中，段号占 16 位，段内偏移量也占 16 位，则一个进程最多可拥有 \(2^{16}=65536\) 个段，最大段长为 64KB。
+\end{booktext}
+\bookfigure{figures/os-03-12}{分段系统中的逻辑地址结构}{fig:os-segmentation-logical-address}
+\begin{booktext}
+在页式系统中，逻辑地址中的页号与页内偏移量对用户透明；而在分段系统中，\bookbold{段号和段内偏移量必须由用户显式提供}——这一工作在高级语言中由编译程序自动完成。
+\end{booktext}
+\bookpoint{段表}\label{point:os-segment-table}
+\begin{booktext}
+每个进程都拥有一张段表，用于实现\bookbold{逻辑段到物理内存区的映射}。段表中每个段对应一个段表项，记录该段在内存中的基址（起始地址）和段长（长度）。段表的内容如\bookfigref{fig:os-segment-table-fields}所示。
+\end{booktext}
+\bookfigure{figures/os-03-13}{段表的内容}{fig:os-segment-table-fields}
+\begin{booktext}
+运行时，系统通过查找段表，即可定位每段在内存中的实际位置，其映射过程见\bookfigref{fig:os-segment-table-mapping}。
+\end{booktext}
+\bookfigure{figures/os-03-14}{利用段表实现物理内存区映射}{fig:os-segment-table-mapping}
+\begin{booktext}
+由于段表项连续存放且长度相同，段号可作为隐含索引，无须额外存储。例如，在某 32 位分段系统中，段号为 16 位，段内偏移量为 16 位（段长字段为 16 位，对应最大段长 64KB），物理地址为 32 位（可寻址 4GB 内存）。因此，每个段表项至少需要 \(16\)（段长）\(+32\)（基址）\(=48\) 位，即 6B。若段表首地址为 \(M\)，则第 \(K\) 号段对应的段表项位于地址 \(M+K\times6\) 处。
+\end{booktext}
+\bookpoint{地址变换机构}\label{point:os-segment-translation}
+\begin{booktext}
+分段系统的地址变换过程如\bookfigref{fig:os-segmentation-address-translation}所示。为实现从逻辑地址到物理地址的变换，系统设置了一个段表寄存器，用于存放段表始址 \(F\) 和段表长度 \(M\)。段式存储管理的地址变换过程如下。
+\end{booktext}
+\booktrack{段式系统的地址变换过程（2016）}
+\begin{bookcircledsteps}
+\item 从逻辑地址 A 中分离出\bookbold{段号} \(S\) 和\bookbold{段内偏移量} \(W\)。
+\item 判断段号是否越界：若段号 \(S\geq\) 段表长度 \(M\)，则产生\bookbold{段号越界中断}，否则继续执行。
+\item 根据段号 \(S\) 查找段表，段表项地址 \(=\) 段表始址 \(F+\) 段号 \(S\times\) 段表项长度。取出该段表项中该段的\bookbold{段长} \(C\)，若 \(W\geq C\)，则产生\bookbold{段内越界中断}；否则，继续执行。
+\item 取出段表项中该段的\bookbold{基址} \(b\)，计算\bookbold{物理地址} \(E=b+W\)，并据此访问内存。
+\end{bookcircledsteps}

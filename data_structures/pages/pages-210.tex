@@ -1,0 +1,45 @@
+% Source page: pages-210; final requirements in applied question 08, then multiple choice answers 01–09 begin.
+\begin{booksteps}
+\item \bookkai{给出算法的基本设计思想。}
+\item \bookkai{根据设计思想，采用 C 或 C++ 语言描述算法，关键之处给出注释。}
+\end{booksteps}
+\Needspace{85bp}
+\booksubsection{答案与解析}\label{subsec:graph-storage-answers}
+\bookgroup{单项选择题}
+\bookanswer{B}
+\begin{booktext}
+对于有 $n$ 个顶点的图，若采用邻接矩阵表示，不考虑压缩存储，则存储空间大小为 $O(n^2)$，选项 A 正确。邻接表可用于存储无向图，只是把每条边都视为两条方向相反的有向边，因此需要存储两次，选项 B 错误。因为邻接矩阵中对角线以下的元素全为 0，所以若存在 $\langle i,j\rangle$，则必有 $i<j$，由传递性可知图中路径的顶点编号是依次递增的，假设存在环 $k\rightarrow\cdots\rightarrow j\rightarrow k$，由题设可知 $k<j<k$，矛盾，所以不存在环，拓扑序列必定存在，选项 C 正确。选项 D 显然正确。
+\end{booktext}
+\booknotice{若邻接矩阵对角线以下（或以上）的元素全为 0，则图中必然不存在环，即拓扑序列一定存在，但这并不能说明拓扑序列是唯一的。}
+\bookanswer{C}
+\begin{booktext}
+除主对角线上的元素外，其余元素全为 1，说明任意两个顶点之间都有边相连，因此该图一定是完全图。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+在无向图的邻接矩阵中，矩阵大小为 $n^2$，非零元素的个数为 $2e$，所以零元素的个数为 $n^2-2e$。读者应掌握此题的变体，即当无向图变为有向图时，能够求出零的个数和非零的个数。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+带权有向图的邻接矩阵中，0 和 $\infty$ 表示的都不是有向边，而入度是由邻接矩阵的列中元素计算出来的；出度是由邻接矩阵的行中元素计算出来的。
+\end{booktext}
+\bookanswer{B、D}
+\begin{booktext}
+有向图的入度是其第 $i$ 列的非 0 元素之和，无向图的度是第 $i$ 行或第 $i$ 列的非 0 元素之和。
+\end{booktext}
+\bookanswer{B、B、D}
+\begin{booktext}
+邻接矩阵的顶点数等于矩阵的行（列）数，有向图的边数等于矩阵中非零元素的个数，无向图的边数等于矩阵中非零元素个数的一半。
+\end{booktext}
+\booknotice{本题中所给的矩阵为对称矩阵，若不是对称矩阵，则必然不可能是无向图。}
+\bookanswer{B}
+\begin{booktext}
+邻接矩阵表示唯一是因为图中边的信息在矩阵中有确定的位置，邻接表不唯一是因为邻接表的建立取决于读入边的顺序和边表中的插入算法。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+设图 $G$ 的邻接矩阵为 $\boldsymbol A$，$\boldsymbol A^n$ 的元素 $a_{i,j}^n$ 等于从顶点 $i$ 到 $j$ 的长度为 $n$ 的路径的数目，因此 $a_{i,j}^2=3$ 表示从顶点 $i$ 到 $j$ 存在 3 条长度为 2 的路径。该结论记住即可。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+邻接表存储时，顶点数 $n$ 决定了顶点表的大小，边数 $e$ 决定了边表结点的个数，且无向图的%

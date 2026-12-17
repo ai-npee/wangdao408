@@ -1,0 +1,41 @@
+% Source page: pages-200
+\NetProofPage
+\bookquestion{【2017 统考真题】直接封装 RIP、OSPF、BGP 报文的协议分别是（\quad）。}
+\bookchoices[mode=two]{TCP、UDP、IP}{TCP、IP、UDP}{UDP、TCP、IP}{UDP、IP、TCP}
+\bookquestion{【2021 统考真题】某网络中的所有路由器均采用距离-向量算法计算路由。若路由器 E 与邻居路由器 A、B、C 和 D 之间的直接链路距离分别是 8、10、12 和 6，且 E 收到邻居路由器的距离向量如\bookxref{tab:ch4-routing-q27-distance-vector}{下表}所示，则路由器 E 更新后，到达目的网络 Net1～Net4 的距离分别是（\quad）。}
+\NetRoutingTable{\booktarget{tab:ch4-routing-q27-distance-vector}{}%
+\begin{tabular}{c|c|c|c|c}
+\toprule
+目的网络&A 的距离向量&B 的距离向量&C 的距离向量&D 的距离向量\\\midrule
+Net1&1&23&20&22\\\midrule
+Net2&12&35&30&28\\\midrule
+Net3&24&18&16&36\\\midrule
+Net4&36&30&8&24\\\bottomrule
+\end{tabular}}
+\bookchoices[mode=four]{9, 10, 12, 6}{9, 10, 28, 20}{9, 20, 12, 20}{9, 20, 28, 20}
+\bookgroup{综合应用题}
+\bookquestion{RIP 使用 UDP，OSPF 使用 IP，而 BGP 使用 TCP。这样做有何优点？为什么 RIP 周期性地和邻站交换路由信息而 BGP 却不这样做？}
+\bookquestion{在某个使用 RIP 的网络中，B 和 C 互为相邻路由器，其中\bookxref{tab:ch4-routing-app2-b-initial}{表 1}为 B 的原路由表，\bookxref{tab:ch4-routing-app2-c-vector}{表 2}为 C 广播的距离向量报文\textless 目的网络, 距离\textgreater。}
+\NetRoutingTable{%
+\begin{minipage}[t]{154bp}\centering
+\booktarget{tab:ch4-routing-app2-b-initial}{\textbf{表 1}}\par\vspace{1.6bp}
+\begin{tabular}{c|c|c}
+\toprule \makebox[34bp]{目的网络}&\makebox[36bp]{距\quad 离}&\makebox[53bp]{下\quad 一\quad 跳}\\\midrule
+N1&7&A\\\midrule N2&2&C\\\midrule N6&8&F\\\midrule N8&4&E\\\midrule N9&4&D\\\bottomrule
+\end{tabular}
+\end{minipage}\hspace{61bp}%
+\begin{minipage}[t]{125bp}\centering
+\booktarget{tab:ch4-routing-app2-c-vector}{\textbf{表 2}}\par\vspace{1.6bp}
+\begin{tabular}{c|c}
+\toprule \makebox[52bp]{目的网络}&\makebox[52bp]{距\quad 离}\\\midrule
+N2&15\\\midrule N3&2\\\midrule N4&8\\\midrule N8&2\\\midrule N7&4\\\bottomrule
+\end{tabular}
+\end{minipage}}
+\begin{NetPracticeSteps}
+\item 试求路由器 B 更新后的路由表并说明主要步骤。
+\item 当路由器 B 收到发往网络 N2 的 IP 分组时，应该做何处理？
+\end{NetPracticeSteps}
+\bookquestion{互联网中的一个自治系统的内部结构如\bookxref{fig:ch4-routing-app3-ospf}{下图}所示。路由选择协议采用 OSPF 协议时，计算 R6 的关于网络 N1、N2、N3、N4 的路由表。}
+\NetUnnumbered{figures/ch4_routing_app3_ospf}{fig:ch4-routing-app3-ospf}
+\wdrow{\bookkai{注：端口处的数字是该路由器向该链路转发分组的代价。}}
+\bookquestion{【2013 统考真题】假设 Internet 的两个自治系统构成的网络如\bookxref{fig:ch4-routing-app4-border}{下图}所示，自治系统 AS1}

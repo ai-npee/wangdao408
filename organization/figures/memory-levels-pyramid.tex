@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.55bp,
+ every node/.style={inner sep=0pt,outer sep=0pt,align=center,font=\wdsize{7.5}{8.5}},
+ signal/.style={-{Stealth[length=4bp,width=2.5bp]}}]
+ \draw (53,0) rectangle(76,15); \node at(64.5,7.5){CPU};
+ \draw (61,15)--(0,90)--(126,90)--(68,15);
+ \foreach \y/\l/\r in {27/51.2/77.3,43/38.2/89.7,59/25.2/102.1,74/13/113.7}
+   {\draw(\l,\y)--(\r,\y);}
+ \node at(64,35){Cache};\node at(64,51){主存};\node at(64,66.5){磁盘};
+ \node at(36,82){磁带};\node at(88,82){光盘};
+ \node at(100,8){寄存器}; \draw(96,13)--(70,24);
+ \foreach \x/\y in {72/18.5,83.5/35,96.5/51,107.8/66.5,120/82}
+   {\draw[dashed](\x,\y)--(151,\y);}
+ \foreach \x/\a/\b in {157/{速度\\最快}/最慢,179/{容量\\最小}/最大,201/{价格\\最高}/最低}{
+   \node[anchor=south]at(\x,21){\a}; \node[anchor=north]at(\x,82){\b};}
+ \draw[signal](157,80)--(157,23);\draw[signal](179,23)--(179,80);\draw[signal](201,80)--(201,23);
+\end{tikzpicture}%
+

@@ -1,0 +1,31 @@
+% Source page: pages-121
+\bookgroup{综合应用题}
+\bookquestion{\bookkai{\bookxref{ex:os-sync-process-race-code}{下面}是两个并发执行的进程，它们能正确运行吗？若不能请举例说明并改正。}}\label{ex:os-sync-app-01}
+\begin{bookannotatedcode}
+¤osverbatimtarget«ex:os-sync-process-race-code»int x;
+¤oscodeleft«¤textbf«process_P1»{»¤textbf«process_P2»{
+¤oscodeleft«int y,z;»int t,u;
+¤oscodeleft«x=1;»x=0;
+¤oscodeleft«y=0;»t=0;
+¤oscodeleft«if(x>=1)»if(x<=1)
+¤oscodeleft«    y=y+1;»    t=t+2;
+¤oscodeleft«z=y;»u=t;
+¤oscodeleft«}»}
+\end{bookannotatedcode}
+\bookquestion{\bookkai{在一个仓库中可以存放 A 和 B 两种产品，要求：}}\label{ex:os-sync-app-02}
+\begin{bookcircledsteps}
+\item \bookkai{每次只能存入一种产品。}
+\item \bookkai{A 产品数量\(-\)B 产品数量 \(<M\)，其中 \(M\) 是正整数。}
+\item \bookkai{B 产品数量\(-\)A 产品数量 \(<N\)，其中 \(N\) 是正整数。}
+\end{bookcircledsteps}
+\wdrow{\bookkai{假设仓库的容量是无限的，试用 P, V 操作描述产品 A 和 B 的入库过程。}}
+\bookquestion{\bookkai{面包师有很多面包，由 \(n\) 名销售人员推销。每名顾客进店后按序取一个号，并且等待叫号，当一名销售人员空闲时，就按序叫下一个号。可以用两个整型变量来记录当前的取号值和叫号值，试设计一个使销售人员和顾客同步的算法。}}\label{ex:os-sync-app-03}
+\bookquestion{\bookkai{某工厂有两个生产车间和一个装配车间，两个生产车间分别生产 A, B 两种零件，装配车间的任务是把 A, B 两种零件组装成产品。两个生产车间每生产一个零件后，都要分别把它们送到专配车间的货架 \(\mathrm F_1,\mathrm F_2\) 上。\(\mathrm F_1\) 存放零件 A，\(\mathrm F_2\) 存放零件 B，\(\mathrm F_1\) 和 \(\mathrm F_2\) 的容量均可存放 10 个零件。装配工人每次从货架上取一个零件 A 和一个零件 B 后组装成产品。请用 P, V 操作进行正确管理。}}\label{ex:os-sync-app-04}
+\bookquestion{\bookkai{某寺庙有小和尚、老和尚若干，有一水缸，由小和尚提水入缸供老和尚饮用。水缸可容 10 桶水，水取自同一井中。水井径窄，每次只能容一个桶取水。水桶总数为 3 个。每次入缸取水仅为 1 桶水，且不可同时进行。试给出有关从缸取水、入水的算法描述。}}\label{ex:os-sync-app-05}
+\bookquestion{\bookkai{如\bookxref{fig:os-sync-three-process-io}{下图}所示，三个合作进程 \(\mathrm P_1,\mathrm P_2,\mathrm P_3\)，它们都需要通过同一设备输入各自的数据 \(a,b,c\)，该输入设备必须互斥地使用，而且其第一个数据必须由 \(\mathrm P_1\) 进程读取，第二个数据必须由 \(\mathrm P_2\) 进程读取，第三个数据必须由 \(\mathrm P_3\) 进程读取。然后，三个进程分别对输入数据进行下列计算：}}\label{ex:os-sync-app-06}
+\osproofexerciseimage{figures/os-sync-three-process-io}{fig:os-sync-three-process-io}
+\wdrow{\(\mathrm P_1:\ x=a+b;\)}
+\wdrow{\(\mathrm P_2:\ y=a\ast b;\)}
+\wdrow{\(\mathrm P_3:\ z=y+c-a;\)}
+\begin{booktext}\leftskip=41bp\noindent\bookkai{最后，\(\mathrm P_1\) 进程通过所连接的打印机将计算结果 \(x,y,z\) 的值打印出来。请用信号量实现它们的同步。}\end{booktext}
+% The next original question spans pages 121–122 and owns the source's right-hand diagram.

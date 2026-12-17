@@ -1,0 +1,18 @@
+% Source page: pages-290; case 4 propagates the extra black to B.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.45}{9},>=stealth,every node/.style={inner sep=.3bp}]
+\input{figures/red-black-figure-tools}\input{figures/red-black-deletion-rotation-tools}
+\tikzset{rbdoublewhite/.style={rbwhite,double=white,double distance=.7bp,line width=1.05bp}}
+\def\rbdeletestylee{rbblack}
+\rbdeleteinit{rbwhite}{rbblack}{rbblack}
+\draw[dashed,->](82,-11)--(119,-11);\node at(101,-3){情况4};
+\begin{scope}[shift={(197,0)}]
+\node[rbdoublewhite](b)at(0,0){$B$};\node[rbblack](a)at(-40,-12){$A$};
+\node[rbgray](d)at(35,-12){$D$};\node[rbblack](c)at(14,-25){$C$};\node[rbblack](e)at(58,-25){$E$};
+\rbbush{-56}{-24}{t1}{1}\rbbush{-24}{-24}{t2}{2}\rbbush{2}{-36}{t3}{3}
+\rbbush{26}{-36}{t4}{4}\rbbush{46}{-36}{t5}{5}\rbbush{70}{-36}{t6}{6}
+\draw(b)--++(0,16) (b)--(a)--(t1) (a)--(t2) (b)--(d)--(c)--(t3)
+(c)--(t4) (d)--(e)--(t5) (e)--(t6);
+\node at(-29,7){新结点$x$};
+\end{scope}
+\rbdeletelegend{-65}{-59}
+\end{tikzpicture}

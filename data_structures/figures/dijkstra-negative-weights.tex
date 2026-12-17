@@ -1,0 +1,17 @@
+% Source page: pages-230; counterexample graphs with weights and directions.
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,font=\wdsize{7.6}{9},every node/.style={inner sep=1bp}]
+\tikzset{dv/.style={circle,draw,minimum size=14bp,inner sep=0bp,line width=.65bp}}
+\foreach \offset/\subfig in {0/1,116/2}{
+ \begin{scope}[shift={(\offset,0)}]
+  \node[dv](u)at(0,0){0}; \node[dv](v)at(44,0){1}; \node[dv](w)at(88,0){2};
+  \ifnum\subfig=1
+   \draw[->](u)--node[above]{7}(v); \draw[->](v)--node[above]{$-5$}(w);
+   \draw[->](u)to[bend left=37]node[above]{5}(w);
+  \else
+   \draw[->](u)--node[above]{1}(v); \draw[->](v)--node[above]{1}(w);
+   \draw[->](v)to[bend right=57]node[above]{$-2$}(u);
+  \fi
+  \node at(44,-15){\booksubfig{}};
+ \end{scope}
+}
+\end{tikzpicture}

@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.52bp,
+ every node/.style={inner sep=.55bp,outer sep=0pt,font=\wdsize{7.55}{8.15},align=center},
+ wire/.style={-{Stealth[length=4bp,width=2.25bp]}}]
+ \draw(0,0)rectangle(57.5,13.4); \node at(28.75,6.7){段表基地址};
+ \node[above]at(28.75,-.5){段表基址寄存器};
+ \draw(146,0)rectangle(219,13.4); \draw(177.2,0)--(177.2,13.4);
+ \node[above]at(177,-.5){虚拟地址};
+ \node at(161.6,6.7){段号}; \node at(198.1,6.7){段内地址};
+ \draw(58.6,42.2)rectangle(160.2,111.9);
+ \draw(94.1,42.2)--(94.1,111.9) (127.3,42.2)--(127.3,111.9);
+ \foreach\y in {56.15,70.1,84.05,98}{\draw(58.6,\y)--(160.2,\y);}
+ \node[above]at(51.9,40.5){段号}; \node[above]at(76.35,40.5){段首址};
+ \node[above]at(110.7,40.5){有效位}; \node[above]at(143.75,40.5){段长};
+ \node[anchor=east]at(55.6,49.175){0}; \node[anchor=east]at(55.6,63.125){1};
+ \node[anchor=east]at(55.6,77.075){2}; \node[anchor=east]at(55.6,91.025){$\vdots$};
+ \node[anchor=east]at(55.6,104.95){$n\!-\!1$}; \node at(110.7,91.025){$\cdots$};
+ \node[below]at(109.4,114.2){段表（在主存中）};
+ \draw[wire](28.75,13.4)--(28.75,49.175)--(49.6,49.175);
+ \draw[wire](161.6,13.4)--(161.6,20.7)--(0,20.7)--(0,81.9)--(58.6,81.9);
+ \draw(198.1,77.1)circle(5.2bp);\node at(198.1,77.1){$+$};
+ \draw[wire](79.5,77.1)--(192.9,77.1); \draw[wire](198.1,13.4)--(198.1,71.9);
+ \draw(177.2,99)rectangle(219,112.4); \node at(198.1,105.7){物理地址};
+ \draw[wire](198.1,82.3)--(198.1,99);
+\end{tikzpicture}%
+

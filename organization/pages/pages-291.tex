@@ -1,0 +1,46 @@
+\bookchapter{输入/输出系统}\label{ch:io-system}
+\bookrole{考纲内容}
+\begin{bookoutline}
+\item I/O 接口（I/O 控制器）
+\bookdetail{I/O 接口的功能和基本结构；I/O 端口及其编址}
+\item I/O 方式
+\bookdetail{程序查询方式}
+\bookdetail{程序中断方式：中断的基本概念；中断响应过程；中断处理过程；}
+\bookdetail{\hspace{69bp}多重中断和中断屏蔽的概念}
+\bookdetail{DMA 方式：DMA 控制器的组成；DMA 传送过程}
+\end{bookoutline}
+\bookrole{复习提示}
+\begin{booktext}
+I/O 方式是本章的重点和难点，每年不但会以选择题的形式考查基本概念和原理，而且可能以综合题的形式考查，特别是各种 I/O 方式效率的相关计算，中断方式的各种原理、特点、处理过程、中断屏蔽，DMA 方式的特点、传输过程、与中断方式的区别等。
+
+在学习本章时，建议读者思考以下问题：
+\end{booktext}
+\begin{booksteps}
+\item I/O 设备有哪些编址方式？各有何特点？
+\item CPU 响应中断应具备哪些条件？
+\end{booksteps}
+\begin{booktext}
+建议读者在学习过程中尝试回答这些问题，\bookxref{sec:io-summary}{本章末尾}将提供参考答案。
+\end{booktext}
+\orgsectionfntarget[extra]{I/O 系统基本概念}{本节内容 2021 年已从统考大纲中删除，仅供学习参考。}{sec:io-basic-concepts}
+\begingroup
+\let\orgnormalionum\thesubsection
+\renewcommand{\thesubsection}{*\orgnormalionum}
+\booksubsection{输入/输出系统}\label{subsec:io-basic-system}
+\endgroup
+\begin{booktext}
+从主机的视角来看，输入是指将信息从外部设备传送到主机，输出则是将信息从主机传送到外部设备。输入/输出系统的核心任务，是对各类信息的输入与输出过程进行有效控制。
+
+I/O 系统涉及以下几个基本概念：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{外部设备}。包括输入设备、输出设备，以及需通过 I/O 接口访问的外部存储设备。
+\item \bookkai{接口}。位于外设与主机之间的逻辑部件，负责协调数据传输过程中的速度匹配、电平转换和格式适配等工作。
+\item \bookkai{输入设备}。用于向计算机输入命令、文本或数据的装置，如键盘、鼠标等。
+\item \bookkai{输出设备}。用于将计算机处理结果输出到外部介质的装置，如显示器、打印机等。
+\item \bookkai{外存设备}。指除内存和 CPU 缓存以外的存储器，如硬磁盘、光盘、固态硬盘等。
+\end{booksteps}
+\begin{booktext}
+通常，I/O 系统由 \bookbold{I/O 硬件}和 \bookbold{I/O 软件}两部分构成：
+\end{booktext}
+

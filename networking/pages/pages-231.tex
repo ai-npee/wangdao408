@@ -1,0 +1,45 @@
+% Source page: pages-231
+\NetProofPage
+\begin{booktext}
+先将前两个字相加，得
+\end{booktext}
+{\centering\setlength\tabcolsep{.4bp}\begin{tabular}{r}
+01100110 01100000\\
+01010101 01010101\\\hline
+10111011 10110101
+\end{tabular}\par}
+\begin{booktext}
+再将结果与第三个字相加（最高位产生进位，需加至最低位），得
+\end{booktext}
+{\centering\setlength\tabcolsep{.5bp}\begin{tabular}{r|@{}l@{}}
+\multicolumn{1}{r}{10111011 10110101}&\\
+\multicolumn{1}{r}{10001111 00001100}&\\\cline{1-1}
+\multicolumn{1}{r}{01001010 11000001}&\\
+\multicolumn{1}{r}{\llap{\( + \)\hspace{75.5bp}}1}&\hspace{19bp}\(\leftarrow\)进位加至最低位\\\cline{1-1}
+\multicolumn{1}{r}{01001010 11000010}&
+\end{tabular}\hspace*{-65bp}\par}
+\begin{booktext}
+最后对上述相加结果取反码，就得到检验和：
+\end{booktext}
+{\centering 10110101 00111101\par}
+\begin{booktext}
+在接收方，将包括检验和在内的 4 个 16 位字相加，若结果为 11111111 11111111，则判定无差错；若结果中的某些位是 0，则说明有差错。
+\end{booktext}
+\NetNote{\NetCircled{1} 若 UDP 检验和检验出数据报错误，\NetWavy{通常应丢弃该报文}；尽管 RFC 允许将其交付上层并附带错误指示，但实际实现中极少采用。\par
+\indent\NetCircled{2} 通过伪首部，UDP \NetWavy{不仅能校验}\allowbreak\NetWavy{源端口、}\allowbreak\NetWavy{目的端口}和数据内容，\NetWavy{还能检测 IP}\allowbreak\NetWavy{首部中的源地址和}\hfil\break\NetWavy{目的地址}是否在传输过程中因错误而改变。}
+\begin{booktext}
+这种差错检验机制虽然检错能力有限，但其优势在于\bookbold{计算简单、处理速度快}。
+\end{booktext}
+\booksubsection{本节习题精选}
+\bookgroup{单项选择题}
+\bookquestion{使用 UDP 的网络应用，其数据传输的可靠性由（\quad）协议负责。}
+\bookchoices[mode=four]{传输层}{应用层}{数据链路层}{网络层}
+\bookquestion{下列关于 UDP 的描述中，错误的是（\quad）。}
+\bookchoices[mode=vertical]{UDP 报头主要包括端口号、长度、检验和等字段}{UDP 长度字段是 UDP 数据报的长度，包括伪首部的长度}{UDP 检验和对伪首部、UDP 报文头及应用层数据进行检验}{伪首部包括 IP 分组报头的一部分}
+\bookquestion{UDP 数据报首部不包含（\quad）。}
+\bookchoices[mode=two]{UDP 源端口号}{UDP 检验和}{UDP 目的端口号}{UDP 数据报首部长度}
+\bookquestion{UDP 数据报中的长度字段（\quad）。}
+\bookchoices[mode=two]{不记录数据的长度}{只记录首部的长度}{只记录数据部分的长度}{包括首部和数据部分的长度}
+\bookquestion{UDP 数据报比 IP 数据报多提供了（\quad）服务。}
+\bookchoices[mode=four]{流量控制}{拥塞控制}{端口功能}{路由转发}
+\bookquestion{下列关于 UDP 的描述，正确的是（\quad）。}

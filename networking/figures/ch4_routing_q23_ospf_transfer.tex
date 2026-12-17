@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.57bp,font=\wdsize{7.2}{9}]
+\input{figures/question_devices}
+\draw(-96,45)--(98,45) (-34,45)--(-34,7)--(33,7)--(33,45);
+\foreach \x/\y in {-34/45,34/45,-34/7,33/7}{\pic[scale=.84]at(\x,\y){router};}
+\foreach \x in {-96,98}{\pic[scale=.72]at(\x,46){pc};}
+\foreach \x/\y/\lab in {-97/34/A,98/34/B,-66/51/2,0/51/6,68/51/2,-38/27/3,39/27/1,0/11/1}{\node[inner sep=0bp]at(\x,\y){\lab};}
+\end{tikzpicture}

@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.54bp,font=\wdsize{7.1}{9},>=stealth]
+\input{figures/question_devices}
+\draw[rounded corners=15bp](-132,0)rectangle(132,93);
+\draw(-81,47)ellipse[x radius=48,y radius=34];
+\draw(9,57.5)ellipse[x radius=46,y radius=22];
+\draw(10.5,23.8)ellipse[x radius=46.5,y radius=11.6];
+\draw(92.8,47)ellipse[x radius=36,y radius=34];
+\begin{scope}[every node/.style={draw,cloud,cloud puffs=9,cloud puff arc=123,aspect=1.24,fill=white,inner sep=.25bp,minimum height=10bp}]
+\node(n1) at(-104.5,59){网1}; \node(n2) at(-58,45.5){网2}; \node(n3) at(-77.5,26.1){网3};
+\node(n4) at(39,24){网4}; \node(n5) at(-16,23){网5};
+\node(n6) at(97,71){网6}; \node(n7) at(82.2,47.6){网7}; \node(n8) at(94,26.5){网8};
+\end{scope}
+\draw(n1)--(-73,69.5)--(n2)--(-94,40)--(n3) (n2)--(-33.5,60);
+\draw(-33.5,60)--(12,71.6)--(19,51.5)--(-33.5,60) (19,51.5)--(10.5,36.5)--(55.5,56)--(19,51.5);
+\draw(10.5,36.5)--(12,18.1)--(n5) (12,18.1)--(n4);
+\draw(55.5,56)--(n7)--(110,49.5)--(n6) (110,49.5)--(n8);
+\draw[->,line width=.9bp](12,71.6)--(43,99.3);
+\foreach \x/\y in {-73/69.5,-94/40,-33.5/60,12/71.6,19/51.5,10.5/36.5,12/18.1,55.5/56,110/49.5}{\pic[scale=.68]at(\x,\y){router};}
+\foreach \x/\y/\lab in {-86/76/R1,-108/39/R2,-36/70/R3,2/44/R4,8/60/R5,26/72/R6,44/64/R7,11.5/27/R8,117/59/R9,-102/87/自治系统AS,-5/85/主干区域0.0.0.0,-84/7/区域0.0.0.1,10.5/6/区域0.0.0.2,96/7/区域0.0.0.3,47/102/至其他自治系统}{\node[inner sep=.5bp]at(\x,\y){\lab};}
+\end{tikzpicture}

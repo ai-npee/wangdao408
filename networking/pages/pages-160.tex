@@ -1,0 +1,70 @@
+% Source page: pages-160
+\NetProofPage
+\bookquestion{在 4 个“/24”地址块中进行最大可能的聚合：\scalebox{.90}[1]{212.56.132.0/24}、\scalebox{.90}[1]{212.56.133.0/24}、\scalebox{.90}[1]{212.56.134.0/24}、\hfil\break 212.56.135.0/24。}
+\bookquestion{现有一家公司需要创建内部网络，该公司包括工程技术部、市场部、售后部、财务部和办公室 5 个部门，每个部门有 20～30 台计算机。试问：}
+\begin{NetPracticeSteps}
+\item 若要将几个部门从网络上分开，且分配给该公司使用的地址为一个 C 类地址，网络地址为 192.168.161.0，则如何划分网络？可以将几个部门分开？
+\item \scalebox{.938}[1]{确定各部门的网络地址和子网掩码，并写出分配给每个部门网络中的主机 IP 地址范围。}
+\end{NetPracticeSteps}
+\bookquestion{某路由器具有\bookxref{tab:ch4-ipv4-problem06-routing}{右表}所示的路由表项。}
+\begin{NetPracticeSteps}
+\item 假设路由器收到两个分组：分组 A 的目的地址为 131.128.55.33，分组 B 的目的地址%
+\par\nobreak
+\noindent\begin{minipage}[t]{258bp}
+为 131.128.55.38。确定路由器为这两个分组选择的下一跳，并加以说明。\par
+\hangindent=16bp\hangafter=1\noindent\llap{2）}在路由表中增加一个路由表项，它使以 131.128.55.33 为目的地址的 IP 分组选择“A”作为下一跳，而不影响其他目的地址的 IP 分组的转发。\par
+\hangindent=16bp\hangafter=1\noindent\llap{3）}在路由表中增加一个路由表项，使所有目的地址与该路由表中任何路由表项都不匹配的 IP 分组被转发到下一跳“E”。
+\end{minipage}\hfill
+\begin{minipage}[t]{96bp}
+\booktarget{tab:ch4-ipv4-problem06-routing}\centering\wdsize{7.8}{9.2}\setlength\tabcolsep{3bp}\setlength\aboverulesep{0pt}\setlength\belowrulesep{0pt}\renewcommand\arraystretch{1.22}%
+\begin{tabular}[t]{c|c}
+\toprule
+\bookhei{网络前缀}&\bookhei{下一跳}\\
+\midrule
+131.128.56.0/24&A\\
+\midrule
+131.128.55.32/28&B\\
+\midrule
+131.128.55.32/30&C\\
+\midrule
+131.128.0.0/16&D\\
+\bottomrule
+\end{tabular}
+\end{minipage}\par
+\setcounter{enumi}{3}
+\item 将 131.128.56.0/24 划分为 4 个规模尽可能大的等长子网，给出子网掩码及每个子网的可分配地址范围。
+\end{NetPracticeSteps}
+\bookquestion{\bookxref{tab:ch4-ipv4-problem07-cidr-routing}{下表}是使用无类别域间路由选择（CIDR）的路由选择表，地址字段是用十六进制表示的，试指出具有下列目标地址的 IP 分组将被投递到哪个下一站？}
+{\par\centering\booktarget{tab:ch4-ipv4-problem07-cidr-routing}\wdsize{7.8}{9.2}\setlength\tabcolsep{4bp}\setlength\aboverulesep{0pt}\setlength\belowrulesep{0pt}
+\renewcommand\arraystretch{1.21}%
+\begin{tabular}[t]{c|c}
+\toprule
+\makebox[63.5bp]{\bookhei{网络/掩码长度}}&\makebox[61bp]{\bookhei{下一站地址}}\\
+\midrule
+C4.50.0.0/12&A\\
+\midrule
+C4.5E.10.0/20&B\\
+\midrule
+C4.60.0.0/12&C\\
+\bottomrule
+\end{tabular}\hspace{39bp}%
+\begin{tabular}[t]{c|c}
+\toprule
+\makebox[62.5bp]{C4.68.0.0/14}&\makebox[53.5bp]{D}\\
+\midrule
+80.0.0.0/1&E\\
+\midrule
+40.0.0.0/2&F\\
+\midrule
+0.0.0.0/2&G\\
+\bottomrule
+\end{tabular}\par}
+\wdrow{\makebox[94bp][l]{1）C4.5E.13.87}\makebox[94bp][l]{2）C4.5E.22.09}\makebox[94bp][l]{3）C3.41.80.02}\makebox[94bp][l]{4）5E.43.91.12}}
+\bookquestion{一个自治系统有 5 个局域网，\bookxref{fig:ch4-ipv4-problem08-lans}{如下图所示}，LAN2 至 LAN5 上的主机数分别为 91、150、3 和 15，该自治系统分配到的 IP 地址块为 30.138.118.0/23，试给出每个局域网的地址块（包括前缀）。}
+\NetUnnumbered{figures/ch4_ipv4_problem08_lans}{fig:ch4-ipv4-problem08-lans}
+\bookquestion{某个网络地址块 192.168.75.0 中有 5 台主机 A、B、C、D 和 E，主机 A 的 IP 地址为 192.168.75.18，主机 B 的 IP 地址为 192.168.75.146，主机 C 的 IP 地址为 192.168.75.158，主机 D 的 IP 地址为 192.168.75.161，主机 E 的 IP 地址为 192.168.75.173，共同的子网掩码是 255.255.255.240。请回答：}
+\begin{NetPracticeSteps}
+\item 5 台主机 A、B、C、D、E 分属几个网段？哪些主机位于同一网段？主机 D 的网络地址为多少？
+\item 若要加入第 6 台主机 F，使它能与主机 A 属于同一网段，则其 IP 地址范围是多少？
+\item 若在网络中另加入一台主机，其 IP 地址为 192.168.75.164，则它的广播地址是多少？
+\end{NetPracticeSteps}

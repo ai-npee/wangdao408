@@ -1,0 +1,32 @@
+% Source page: pages-078
+队列，以实现负载平衡。\bookcircled{2} \bookkai{拉迁移}，指当某个 CPU 负载很低时，主动从超载 CPU 的就绪队列中“拉”取部分进程到自己的就绪队列。在实际系统中，推迁移和拉迁移常被结合使用。
+\end{booktext}
+\booksubsection{本节小结}\label{subsec:os-scheduling-summary}
+\begin{booktext}
+本节开头提出的问题的参考答案如下。
+\end{booktext}
+\osreviewprompt{为什么要进行 CPU 调度？}\label{ex:os-scheduling-purpose-summary}
+\begin{booktext}
+若没有 CPU 调度，则必须等到当前运行的进程执行完毕后，下一个进程才能获得 CPU。然而在实际系统中，进程经常需要等待外部设备的输入，而外部设备的速度远低于 CPU。若让 CPU 长时间等待 I/O 完成，将造成极大的资源浪费。引入 CPU 调度后，当运行中的进程因等待 I/O 而阻塞时，系统可将 CPU 分配给其他就绪进程，从而显著提高 CPU 的利用率。简言之，CPU 调度的目的在于高效、合理地管理和分配计算机的软硬件资源。
+\end{booktext}
+\osreviewprompt{结合本章学习到的调度算法，思考哪些调度算法比较适合分时系统和实时系统。}\label{ex:os-scheduling-time-sharing-realtime-summary}
+\begin{booktext}
+在本节介绍的调度算法中，先来先服务调度算法和短作业优先调度算法均无法保证在限定时间内响应用户请求，因此既不适用于分时系统，也无法满足实时系统对及时性和可预测性的要求。优先级调度算法根据任务的紧急程度赋予不同优先级，对高优先级任务优先服务，尤其适合实时系统（通常需配合抢占机制以确保关键任务及时执行）。高响应比优先调度算法、时间片轮转调度算法以及多级反馈队列调度算法，都能保证每个就绪进程在一定时间内获得 CPU 时间片，并通过轮转方式公平地共享 CPU，因此更适合分时系统。
+
+本节主要介绍了 CPU 调度的概念。操作系统主要管理 CPU、内存、文件和设备等资源。当对某类资源的请求超过其可用数量时，就需要进行调度。例如，在单处理器系统中，CPU 只有一个，而请求运行的进程却有多个，因此必须通过 CPU 调度来协调分配。\bookbold{引入调度机制后，随之而来的问题是：如何调度？应优先满足哪些进程？哪些进程需要等待？这正是调度算法所要解决的核心问题}；而这些问题的答案，需依据一定的调度准则来确定。调度这一概念贯穿操作系统的始终。读者在后续学习中，还将接触到内存调度、磁盘调度、I/O 调度等多种资源调度问题。将这些调度机制与 CPU 调度进行对比，会发现它们在设计思想上具有异曲同工之妙。
+\end{booktext}
+\booksubsection{本节习题精选}\label{subsec:os-scheduling-practice}
+\bookgroup{单项选择题}
+\begin{osquestions}
+\bookquestion{中级调度的目的是（\quad）。}\label{ex:os-midlevel-scheduling-purpose}
+\bookchoices[mode=two]{提高 CPU 的效率}{降低系统开销}{提高 CPU 的利用率}{节省内存}
+\bookquestion{进程从创建态转换到就绪态的工作由（\quad）完成。}\label{ex:os-new-ready-transition-scheduler}
+\bookchoices[mode=four]{进程调度}{中级调度}{高级调度}{低级调度}
+\bookquestion{下列哪些指标是调度算法设计时应该考虑的？（\quad）}\label{ex:os-scheduling-design-metrics}
+\osromanreset
+\osromanrow{\makebox[61bp][l]{\osromanitem{公平性}}\makebox[86bp][l]{\osromanitem{资源利用率}}\makebox[69bp][l]{\osromanitem{互斥性}}\osromanitem{平均周转时间}}
+\bookchoices[mode=four]{I、II}{I、II、IV}{I、III、IV}{全部都是}
+\bookquestion{时间片轮转调度算法是为了（\quad）。}\label{ex:os-rr-purpose}
+\oschoiceswidefirst{多个用户能及时干预系统}{使系统变得高效}{优先级较高的进程得到及时响应}{需要 CPU 时间最少的进程最先做}
+\bookquestion{在单处理器系统中，进程什么时候占用处理器及占用时间的长短是由（\quad）决定的。}\label{ex:os-cpu-occupancy-determinant}
+\oschoicehalfstart{进程相应的代码长度}{进程总共需要运行的时间}

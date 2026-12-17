@@ -1,0 +1,32 @@
+% Source page: pages-146; continuing numbered steps from p145; question 01 choices continue p147.
+请读者自行完成求中序序列中的最后一个结点和结点 \texttt{p} 的中序前驱的运算\DSCodeFootMark\DSCodeFootText{将函数 1 中的 \texttt{ltag} 和 \texttt{lchild} 替换为 \texttt{rtag} 和 \texttt{rchild}，并向右下方查找，即为求中序序列的最后一个结点。将函数 2 中的 \texttt{rtag} 和 \texttt{rchild} 替换为 \texttt{ltag} 和 \texttt{lchild}，调用函数替换为求左子树的中序序列的最后一个结点，即为求中序序列中结点 \texttt{p} 的前驱。}。
+\item 利用上面两个算法，可实现\textbf{非递归的中序遍历}：
+\begin{dsbalancedcode}
+void Inorder(ThreadNode *T){
+    for(ThreadNode *p=Firstnode(T);p!=NULL; p=Nextnode(p))
+        visit(p);
+}
+\end{dsbalancedcode}
+\end{booksteps}
+\bookpoint{先序线索二叉树和后序线索二叉树}
+\begin{booktext}
+建立先序或后序线索二叉树的方法与中序类似，只需调整递归调用顺序及线索建立的位置。以\booksubfigref{fig:binary-tree-prepost-threaded}{1} 的二叉树为例，手工构造先序线索二叉树的过程如下（先序序列为 \textit{ABCDF}，依次处理每个结点，若其左或右指针为空，则将其替换为对应前驱或后继的线索）：
+
+结点 $A$、$B$ 均有左右孩子，无须修改指针；结点 $C$ 无左孩子，将其 \texttt{lchild} 指向前驱 $B$，无右孩子，将其 \texttt{rchild} 指向后继 $D$；结点 $D$ 无左孩子，将其 \texttt{lchild} 指向前驱 $C$，无右孩子，将其 \texttt{rchild} 指向后继 $F$；结点 $F$ 无左孩子，将其 \texttt{lchild} 指向前驱 $D$，无右孩子且无后继，将其 \texttt{rchild} 置为空，最终得到的先序线索二叉树如\booksubfigref{fig:binary-tree-prepost-threaded}{2}所示。
+
+构造后序线索二叉树的过程类似（后序序列为 \textit{CDBFA}）：
+
+结点 $C$ 无左孩子且无前驱，将 \texttt{lchild} 置空，无右孩子，将 \texttt{rchild} 指向后继 $D$；结点 $D$ 无左孩子，将 \texttt{lchild} 指向前驱 $C$，无右孩子，将 \texttt{rchild} 指向后继 $B$；结点 $F$ 无左孩子，将 \texttt{lchild} 指向前驱 $B$，无右孩子，将 \texttt{rchild} 指向后继 $A$，得到的后序线索二叉树如\booksubfigref{fig:binary-tree-prepost-threaded}{3}所示。
+\end{booktext}
+\bookfigure{figures/binary-tree-prepost-threaded}{先序线索二叉树和后序线索二叉树}{fig:binary-tree-prepost-threaded}
+\begin{booktext}
+在\textbf{先序线索二叉树中查找某结点的后继较为直接}：若该结点有左孩子，则左孩子为其后继；若无左孩子但有右孩子，则右孩子为其后继；若为叶结点，则其 \texttt{rchild} 直接指向后继。
+\booktrack{后序线索二叉树的特点（2013）}
+而在\textbf{后序线索二叉树中查找后继则较为复杂}，需要分以下三种情况：\bookcircled{1}\ 若结点 $x$ 是整棵二叉树的根，则其后继为空；\bookcircled{2}\ 若结点 $x$ 是其双亲的右孩子，或是其双亲的左孩子且该双亲无右子树，则 $x$ 的后继即为其双亲；\bookcircled{3}\ 若结点 $x$ 是其双亲的左孩子，且该双亲存在右子树，则 $x$ 的后继为该右子树中按后序遍历访问的第一个结点（右子树中最左下结点）。
+
+值得注意的是，\booksubfigref{fig:binary-tree-prepost-threaded}{3}中，结点 $B$ 的后继是 $A$，但无法直接通过线索找到后继，需要回溯到其双亲。因此，在后序线索二叉树中高效查找后继通常需要知道结点的父结点信息。为此，通常采用\textbf{带父指针的三叉链表}作为存储结构，而非标准的二叉线索链表。
+\end{booktext}
+\Needspace{78bp}
+\booksubsection{本节试题精选}\label{subsec:binary-tree-traversal-questions}
+\bookgroup{单项选择题}
+\bookquestion{\bookkai{在下列关于二叉树遍历的说法中，正确的是（\quad）。}}

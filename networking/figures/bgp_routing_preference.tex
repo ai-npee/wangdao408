@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.56bp,font=\wdsize{7.3}{9},>=stealth]
+\input{figures/question_devices}
+\tikzset{ascloud/.style={draw,fill=white,cloud,cloud puffs=9,cloud puff arc=121,aspect=1.5,inner sep=1bp}}
+\node[ascloud,minimum width=68bp,minimum height=52bp] (a) at(-60,49){};
+\node at(-83,54){AS1};
+\node[ascloud,minimum width=36bp,minimum height=23bp](b)at(36,66){AS2};
+\node[ascloud,minimum width=36bp,minimum height=23bp](c)at(40,34){AS3};
+\node[ascloud,minimum width=37bp,minimum height=23bp](d)at(82,50){AS4};
+\draw(b)--(d)--(c);
+\draw(-40,66)--(b) (-40,29)--(c);
+\draw[->,line width=.96bp](-40,69).. controls(-19,71) and(12,71)..(23,67);
+\draw[->,line width=.96bp](-40,25).. controls(-15,25) and(16,25)..(27,30);
+\draw[<->,dashed](-40,62)--(-40,33);
+\foreach \y in {29,66}{\pic[scale=.49]at(-40,\y){router};}
+\node at(-53,71){R1}; \node at(-52,30){R2};\node at(-50,48){iBGP};
+\node at(-7,60){高速链路};\node at(-5,36){低速链路};
+\node[draw,inner sep=2.5bp](prefa)at(-50,88){LOCAL-PREF = 300};
+\node[draw,inner sep=2.5bp](prefb)at(-29,8){LOCAL-PREF = 200};
+\draw[->](prefa.south east)--(-10,70) (prefb.north east)--(-4,25.8);
+\node[anchor=west,inner sep=0bp]at(-8,88){优先选择从R1到AS2的BGP路由};
+\end{tikzpicture}

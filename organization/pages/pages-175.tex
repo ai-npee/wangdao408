@@ -1,0 +1,68 @@
+\begin{booktext}
+举例：
+\end{booktext}
+\begin{bookcode}
+jmp begin                 #转移到 begin 标记处执行
+\end{bookcode}
+\booktrack{条件转移指令与标志位的结合（2013）}
+\begin{booksteps}
+\setcounter{enumi}{1}
+\item \bookbold{j\textit{condition} 指令}。条件转移指令，根据程序状态字寄存器中的状态标志（如零标志 ZF、符号标志 SF 等）决定是否转移。常见指令包括：
+\begin{bookcode}
+je <label>       #相等时转移 (jump when equal)
+jz <label>       #结果为零时转移 (jump when last result was zero)
+jne <label>      #不相等时转移 (jump when not equal)
+jg <label>       #大于时转移 (jump when greater than)
+jge <label>      #大于等于时转移 (jump when greater than or equal to)
+jl <label>       #小于时转移 (jump when less than)
+jle <label>      #小于等于时转移 (jump when less than or equal to)
+\end{bookcode}
+举例：
+\begin{bookcode}
+cmp eax, ebx
+jle done         #若 eax≤ebx，则转移到 done；否则顺序执行下一条指令
+\end{bookcode}
+\item \bookbold{cmp/test 指令}。cmp 指令执行减法运算但不保存结果，仅根据结果设置标志位；test 指令执行按位与运算但不保存结果，仅更新标志位（特别是 ZF）。其语法如下：
+\begin{bookcode}
+cmp <reg>,<reg> / test <reg>,<reg>
+cmp <reg>,<mem> / test <reg>,<mem>
+cmp <mem>,<reg> / test <mem>,<reg>
+cmp <reg>,<con> / test <reg>,<con>
+\end{bookcode}
+cmp 和 test 指令通常与 j\textit{condition} 指令配合使用。cmp 指令举例：
+\begin{bookcode}
+cmp dword ptr [var], 10    #将 var 处的 4 字节内容，与 10 比较
+jne loop                    #若相等则顺序执行；否则转移到 loop
+\end{bookcode}
+test 指令举例：
+\begin{bookcode}
+test eax, eax              #测试 eax 是否为零
+jz xxxx                    #若 eax 为零（ZF=1），则转移到 xxxx
+\end{bookcode}
+\end{booksteps}
+\booktrack{call 指令的功能（2019）}
+\begin{booksteps}
+\setcounter{enumi}{3}
+\item \bookbold{call/ret 指令}。分别用于实现子程序调用与返回。其语法如下：
+\begin{bookcode}
+call <label>
+ret
+\end{bookcode}
+\end{booksteps}
+\begin{booktext}
+call 指令将下一条指令的地址（返回地址）压入栈，然后转移到 label 处执行；ret 指令从栈顶弹出返回地址，并转移到该地址继续执行。call 和 ret 是函数调用机制的核心指令。
+
+掌握上述指令的语法与功能，有助于解答相关考题。建议读者在学习 C 语言程序时，结合调试工具（如 GDB）查看其对应的汇编代码，以加深对机器级指令的理解。
+\end{booktext}
+\bookpoint{汇编指令格式}
+\begin{booktext}
+使用不同的编程工具开发程序时，所用的汇编器也不同，主要有 AT\&T 格式和 Intel 格式两种（统考常涉及的是 Intel 格式）。它们的主要区别如下：
+\end{booktext}
+\begin{bookcircledsteps}
+\item AT\&T 格式的指令名必须使用小写字母，Intel 格式对大小写不敏感。
+\item 操作数顺序不同：AT\&T 格式为“源，目的”，Intel 格式为“目的，源”。
+\item AT\&T 格式中，寄存器前加“\%”，立即数前加“\$”；Intel 格式中，两者均无前缀。
+\item 内存寻址符号不同：AT\&T 使用圆括号“（）”，Intel 使用方括号“[\,]”。
+\item 复杂寻址方式表示不同：AT\&T 格式的内存操作数“disp(base, index, scale)”分别表示偏移量、基址寄存器、变址寄存器和比例因子，如“8(\%edx, \%eax, 2)”表示操作数地址为 R[edx] $+$ R[eax]*2 $+$ 8；对应的 Intel 格式为“[edx $+$ eax*2 $+$ 8]”。
+\end{bookcircledsteps}
+

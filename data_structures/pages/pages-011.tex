@@ -1,0 +1,48 @@
+% Source page: pages-011.
+层循环转换成多个并列的单层循环，且列出每个单层循环如下（假设 $t$ 为循环变量的幂次）：
+\end{booktext}
+\bookgrid{\leavevmode\booktarget{tab:loop-doubling-variable-inner}\begin{tabular}{|c|c|c|}
+\hline
+循环变量 \texttt{i} & 单层循环语句 & 单层循环执行次数 \\ \hline
+$1$ & \texttt{for(j=0;j<1;j++)} & 1 \\ \hline
+$2^1$ & \texttt{for(j=0;j<2;j++)} & 2 \\ \hline
+$2^2$ & \texttt{for(j=0;j<2}$^{2}$\texttt{;j++)} & 4 \\ \hline
+$\cdots$ & $\cdots$ & $\cdots$ \\ \hline
+$2^t$ & \texttt{for(j=0;j<2}$^{t}$\texttt{;j++)} & $2^t$ \\ \hline
+\end{tabular}}
+\begin{booktext}
+进入外层循环的条件是 $i<n$，当循环结束时，循环变量的幂次 $t$ 满足 $2^t<n\leqslant 2^{t+1}$。总执行次数 $T=1+2^1+2^2+\cdots+2^t=2^{t+1}-1$，即 $n-1\leqslant T$ 且 $T<2n-1$，所以时间复杂度为 $O(n)$。
+\end{booktext}
+\bookanswer{B}\label{a:algorithm-18}
+\begin{booktext}
+对于单层循环 \texttt{for(j=1;j<=i;j++) count++;}，其每趟的执行次数为 $i$（$j$ 从 1 到 $i$）。外层循环的条件为 $i^2\leqslant n$，即 $i\leqslant\sqrt{n}$。因此，可将多层循环转换为多个并列的单层循环，列出每个单层循环如下。总执行次数 $T(n)=1+2+\cdots+\left\lfloor\sqrt{n}\right\rfloor=n/2+\left\lfloor\sqrt{n}\right\rfloor/2$，时间复杂度为 $O(n)$。
+\end{booktext}
+\bookgrid{\leavevmode\booktarget{tab:loop-square-stop}\begin{tabular}{|c|c|c|}
+\hline
+循环变量 \texttt{i} & 单层循环语句 & 单层循环执行次数 \\ \hline
+$1$ & \texttt{for(j=1;j<=i;j++)} & $1$ \\ \hline
+$2$ & \texttt{for(j=1;j<=i;j++)} & $2$ \\ \hline
+$\cdots$ & \texttt{for(j=1;j<=i;j++)} & $\cdots$ \\ \hline
+$\left\lfloor\sqrt{n}\right\rfloor$ & \texttt{for(j=1;j<=i;j++)} & $\left\lfloor\sqrt{n}\right\rfloor$ \\ \hline
+\end{tabular}}
+\bookgroup{综合应用题}
+\bookanswer{【解答】}\label{a:algorithm-applied-01}
+\begin{bookcircledsteps}
+\item 基本语句 \texttt{k=k+10*i} 共执行了 $n-2$ 次，故 $T(n)=O(n)$。
+\item 设循环体共执行 $t$ 次，每循环一次，循环变量 $y$ 加 1，最终 $t=y$。故 $t^2\leqslant n$，得 $T(n)=O(n^{1/2})$。
+\item 内循环执行 $m$ 次，外循环执行 $n$ 次，根据乘法原理，共执行了 $mn$ 次，故 $T(m,n)=O(mn)$。
+\end{bookcircledsteps}
+\booksummarytitle{归纳总结}{sec:complexity-summary}
+\begin{booktext}
+本章的核心在于\textbf{分析程序的时间复杂度}。读者不仅要能快速判断算法的渐近复杂度，更要\textbf{掌握规范、严谨的推导过程}——许多人在解题时虽能“一眼看出”答案，却难以清晰地阐述其分析逻辑。为此，编者综合众多资料，将此类问题归纳为以下两种典型情形，以供参考。
+\end{booktext}
+\booksummarypoint{循环主体中的变量参与循环条件的判断}
+\begin{booktext}
+对于采用循环递推实现的算法，应先建立\textbf{基本运算的执行次数 $x$} 与\textbf{问题规模 $n$} 之间的关系式，解得 $x=f(n)$。若 $f(n)$ 的最高次幂为 $k$，则时间复杂度为 $O(n^k)$。例如，
+\end{booktext}
+\bookexamplepair{ex:linear-loop}{listings/linear-loop.c}{ex:quadratic-loop}{listings/quadratic-loop.c}
+\begin{booktext}
+在\bookexref{ex:linear-loop}中，设基本运算 \texttt{i=i*2} 的执行次数为 $t$，则 $2^t\leqslant n$，解得 $t\leqslant\log_2 n$，故 $T(n)=O(\log_2 n)$。
+
+在\bookexref{ex:quadratic-loop}中，设基本运算 \texttt{y=y+1} 的执行次数为 $t$，则 $t=y-5$，且 $(t+5+1)(t+5+1)<n$，解得 $t<\sqrt{n}-6$，即 $T(n)=O(\sqrt{n})$。
+\end{booktext}

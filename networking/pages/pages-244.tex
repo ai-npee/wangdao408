@@ -1,0 +1,36 @@
+% Source page: pages-244
+\NetProofPage
+\begin{booktext}
+\noindent cwnd 就会加倍，从而随传输轮次呈\bookbold{指数增长}。请\bookbold{注意}：慢开始的“慢”并非指增长速度慢，而是指从较小的 cwnd（如 1）开始，谨慎试探网络状态，从而有效预防拥塞。例如，A 向 B 发送数据，初始 cwnd\(=1\)，A 发送第 1 个报文段；收到确认后，cwnd 增至 2，接着发送 2 个报文段；收到这 2 个确认后，cwnd 增至 4，下一轮便可发送 4 个报文段，依此类推。
+
+为防止 cwnd 无限制增长，还需设置一个\bookkai{慢开始门限} ssthresh（阈值）。当 cwnd 增长至 ssthresh 时，停止慢开始算法，转而采用\bookbold{拥塞避免算法}。
+\end{booktext}
+\NetParenPoint{拥塞避免算法}
+\booktrack{拥塞避免算法的原理（2009、2017、2020、2022、2023）}
+\begin{booktext}
+拥塞避免的\bookbold{目标}是让 cwnd 缓慢增长，以降低拥塞风险。其\bookbold{策略}是：每经过一个传输轮次（收到本轮所有报文段的确认），就将 cwnd 加 1，而不是加倍，从而使 cwnd 按线性规律缓慢增长（\bookkai{加法增大}），防止网络过早出现拥塞。这种增长速率比慢开始阶段要慢得多。
+
+两种算法的切换规则如下：
+\end{booktext}
+\begin{itemize}[nosep,label=\protect\NetBullet,leftmargin=36bp,labelwidth=15.4bp,labelsep=0pt,align=left]
+\item 当 \(\mathrm{cwnd}<\mathrm{ssthresh}\) 时，使用慢开始算法。
+\item 当 \(\mathrm{cwnd}>\mathrm{ssthresh}\) 时，使用拥塞避免算法。
+\item 当 \(\mathrm{cwnd}=\mathrm{ssthresh}\) 时，既可使用慢开始算法，又可使用拥塞避免算法（常规做法）。
+\end{itemize}
+\NetParenPoint{网络拥塞的处理}
+\begin{booktext}
+无论处于慢开始阶段还是拥塞避免阶段，只要发送方判断网络出现拥塞（如发生超时），就执行以下操作：\NetCircled{1} 将慢开始门限 \bookbold{ssthresh 调整为当前 cwnd 的一半}（但不得小于 2）；\NetCircled{2} 将 \bookbold{cwnd 重置为 1}；\NetCircled{3} \bookbold{重新执行慢开始}算法。这样做的目的是迅速减少注入网络的分组数量，使得发生拥塞的路由器有足够时间把队列中积压的分组处理完。
+\end{booktext}
+\booktrack{TCP 拥塞控制与传输效率分析（2016、2023）}
+\begin{booktext}
+慢开始和拥塞避免算法的实现过程如\bookfigref{fig:tcp-slow-start-avoidance}所示。
+\end{booktext}
+\bookfigure{figures/tcp_slow_start_avoidance}{慢开始和拥塞避免算法的实现过程}{fig:tcp-slow-start-avoidance}
+\begin{itemize}[nosep,label=\protect\NetBullet,leftmargin=36bp,labelwidth=15.4bp,labelsep=0pt,align=left]
+\item 初始时，拥塞窗口设为 1，即 cwnd\(=1\)；慢开始门限设为 16，即 ssthresh\(=16\)。
+\end{itemize}
+\booktrack{TCP 拥塞窗口演化分析（2016、2023）}
+\begin{itemize}[nosep,label=\protect\NetBullet,leftmargin=36bp,labelwidth=15.4bp,labelsep=0pt,align=left]
+\item 在慢开始阶段，发送方每收到一个对新报文段的确认，就将 cwnd 加 1。当 cwnd 增长到 ssthresh（cwnd\(=16\)）时，停止慢开始算法，转而采用拥塞避免算法。
+\item 当 cwnd\(=24\) 时，若网络出现拥塞，则将 ssthresh 调整为当前 cwnd 的一半（12），同时将 cwnd 重置为 1，并重新执行慢开始算法；此后，当 cwnd 再次增长到 12 时，改为执行拥塞避免算法。
+\end{itemize}

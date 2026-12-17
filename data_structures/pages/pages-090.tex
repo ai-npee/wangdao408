@@ -1,0 +1,51 @@
+% Source page: pages-090
+\Needspace{76bp}
+\booksection{栈和队列的应用}\label{sec:stack-queue-applications}
+\begin{booktext}
+要熟练掌握栈和队列，必须深入理解其典型应用场景，把握其中的规律，做到举一反三。接下来将简要介绍栈和队列的一些常见应用。
+\end{booktext}
+\booksubsection{栈在括号匹配中的应用}\label{subsec:stack-bracket-matching}
+\begin{booktext}
+假设表达式中允许包含两种括号：圆括号 \texttt{()} 和方括号 \texttt{[]}，其嵌套顺序任意。例如，\texttt{([]())} 或 \texttt{[([][])]} 均为合法格式，而 \texttt{[(])}、\texttt{([())} 或 \texttt{(()]} 均为非法格式。
+
+考虑如下括号序列：
+\end{booktext}
+\begin{bookmap}
+\begin{tabular}{*{8}{c}}
+\makebox[16bp]{\texttt{[}}&\makebox[16bp]{\texttt{(}}&\makebox[16bp]{\texttt{[}}&\makebox[16bp]{\texttt{]}}&
+\makebox[16bp]{\texttt{[}}&\makebox[16bp]{\texttt{]}}&\makebox[16bp]{\texttt{)}}&\makebox[16bp]{\texttt{]}}\\
+1&2&3&4&5&6&7&8
+\end{tabular}
+\end{bookmap}
+\begin{booktext}
+分析过程如下：
+\end{booktext}
+\begin{booksteps}
+\item 读入第 1 个括号“\texttt{[}”后，系统期待与之匹配的“\texttt{]}”（第 8 个）出现。
+\item 读入第 2 个括号“\texttt{(}”后，第 1 个括号“\texttt{[}”的期待暂时搁置，转而优先期待与“\texttt{(}”匹配的“\texttt{)}”（第 7 个）出现。
+\item 读入第 3 个括号“\texttt{[}”，当前最急迫的期待变为与之匹配的“\texttt{]}”（第 4 个）。该期待满足后，先前被搁置的第 2 个括号“\texttt{(}”的匹配任务重新成为当前最急迫事项。
+\item 以此类推，可见整个处理过程完全符合\textbf{后进先出}的栈行为。
+\end{booksteps}
+\begin{booktext}
+算法思想如下：
+\end{booktext}
+\begin{booksteps}
+\item 初始化一个空栈，顺序扫描输入的括号序列。
+\item 若遇到左括号，将其压入栈中，表示新增一个待匹配的期待，且其优先级最高。
+\item 若遇到右括号，则检查栈是否为空：若栈非空且栈顶左括号与当前右括号匹配，则弹出栈顶，完成一次匹配；否则，括号序列非法，算法终止。
+\item 扫描结束后，若栈为空，则括号序列合法；否则，存在未匹配的左括号，序列非法。
+\end{booksteps}
+\booksubsection{栈在表达式求值中的应用}\label{subsec:stack-expression}
+\begin{booktext}
+表达式求值是程序设计语言编译中的一个基本问题，也是栈应用的典型范例。
+\end{booktext}
+\bookpoint{算术表达式}
+\begin{booktext}
+中缀表达式（如 \texttt{3+4}）是人们常用的算术表达式，其运算符位于两个操作数之间。与前缀表达式（如\texttt{+34}）或后缀表达式（如 \texttt{34+}）相比，中缀表达式虽然符合人类阅读习惯，但不便于计算机直接求值，因此许多编程语言在内部仍需要将其转换为后缀或前缀形式进行求值。
+\end{booktext}
+\begin{dssidetext}[240bp]
+与前缀或后缀表达式不同，中缀表达式必须依赖括号来明确运算次序。而后缀表达式的运算符置于操作数之后，其结构已隐含了运算顺序，因此无须括号，仅由操作数和运算符构成。
+\booktrack{表达式树的定义（2025）}
+{\raggedright 中缀表达式 \texttt{A+B*(C-D)-E/F} 对应的后缀表达式为 \texttt{ABCD-*+EF/-}，与该表达式对应的表达式树（见\bookfigref{fig:expression-tree}）的后序遍历序列一致，体现了后缀表达式与树结构的内在联系。\par}
+\end{dssidetext}%
+\DSSideFigure[173bp]{figures/expression-tree}{\texttt{A+B*(C-D)-E/F} 对应的表达式树}{fig:expression-tree}

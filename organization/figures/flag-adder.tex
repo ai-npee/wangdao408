@@ -1,0 +1,67 @@
+% Source figure 2.6, editable symbol and logic implementation.
+\begin{tikzpicture}[x=.37bp,y=-.37bp,line width=.63bp,
+  every node/.style={inner sep=0pt,outer sep=0pt,font=\fontsize{7bp}{8.3bp}\selectfont},
+  signal/.style={-{Stealth[length=5bp,width=2.35bp]}}]
+\draw(33,92)--(143,92)--(174,164)--(101,164)--(86,150)--(71,164)--(0,164)--cycle;
+\node at(86,125){加法器};
+\draw[signal](19,121)--(-24,121);\node at(-17,137){$C_{\mathrm{out}}$};
+\draw[signal](197,121)--(156,121);\node at(191,136){$C_{\mathrm{in}}$};
+\foreach \x/\t in {41/OF,63/SF,112/ZF,134/CF}{
+ \draw[signal](\x,92)--(\x,55);\node at(\x-2,44){\t};
+}
+\draw[signal](84,92)--(84,12);\node at(85,1){$F$};
+\foreach \x/\y/\t in {84/71/{n},46/205/{n},128/205/{n}}{
+ \draw(\x-6,\y-6)--(\x+6,\y+6); \node[anchor=west]at(\x+9,\y){$\t$};
+}
+\foreach \x/\t in {46/A,128/B}{\draw[signal](\x,227)--(\x,164);\node at(\x,240){$\t$};}
+\node at(86,275){\booksubfig{带标志加法器符号}};
+\begin{scope}[shift={(310,0)}]
+\foreach \x/\i in {101/{n-1},288/1,400/0}{
+ \draw(\x-30,132)rectangle(\x+30,178);
+ \node at(\x,155){FA};
+ \draw[signal](\x-12,225)--(\x-12,178); \node at(\x-13,241){$A_{\i}$};
+ \draw[signal](\x+12,225)--(\x+12,178); \node at(\x+15,241){$B_{\i}$};
+ \draw[signal](\x,132)--(\x,5);
+}
+\node[anchor=west]at(109,17){$(\mathrm{SF})F_{n-1}$};
+\node[anchor=west]at(300,16){$F_1$};
+\node[anchor=west]at(412,16){$F_0$};
+% Output carry from most-significant stage.
+\draw[signal](71,155)--(18,155); \draw(78,132)--(78,110);
+\node[anchor=east]at(56,126){$C_{\mathrm{out}}(C_n)$};
+\draw[signal](336,110)--(-8,110);
+\fill(27,110)circle[radius=1.4bp]; \fill(78,110)circle[radius=1.4bp];
+% Overflow detector (exclusive OR of input and output carry of final stage).
+\draw (18,68)..controls(22,29)and(58,29)..(62,68)..controls(49,61)and(34,61)..cycle;
+\draw(19,77)..controls(34,68)and(46,68)..(61,77);
+\draw[signal](40,40)--(40,8);\node[anchor=west]at(47,15){OF};
+\draw[signal](27,110)--(27,71);
+\draw[signal](158,155)--(158,99)--(51,99)--(51,71);
+% Zero detector, a NOR on the sum bits.
+\draw(162,71)..controls(168,22)and(220,22)..(226,71)..controls(204,60)and(183,60)..cycle;
+\draw(194,32)circle[radius=3.0];
+\draw[signal](194,29)--(194,8);\node[anchor=west]at(204,15){ZF};
+\draw[signal](101,85)--(172,85)--(172,70);
+\draw[signal](288,100)--(208,100)--(208,70);
+\draw[signal](400,85)--(217,85)--(217,70);
+\fill(101,85)circle[radius=1.4bp];
+\fill(288,100)circle[radius=1.4bp];
+\fill(400,85)circle[radius=1.4bp];
+\node at(191,78){$\cdots$};
+% Carry chain and carry flag.
+\draw[signal](169,155)--(131,155); \fill(158,155)circle[radius=1.4bp];
+\node[anchor=west]at(137,171){$C_{n-1}$};\node at(188,155){$\cdots$};
+\draw[signal](265,132)--(265,118)--(236,118)--(236,155)--(210,155);
+\node at(214,172){$C_2$};
+\draw[signal](376,132)--(376,118)--(347,118)--(347,155)--(318,155);
+\node at(333,172){$C_1$};
+\draw[signal](467,155)--(430,155);
+\node at(451,172){$C_{\mathrm{in}}$};\fill(458,155)circle[radius=1.3bp];
+\draw(329,60)..controls(334,21)and(366,21)..(371,60)..controls(356,52)and(343,52)..cycle;
+\draw(330,68)..controls(344,60)and(357,60)..(370,68);
+\draw[signal](350,30)--(350,0);\node[anchor=west]at(359,15){CF};
+\draw[signal](336,110)--(336,63);
+\draw[signal](458,155)--(458,100)--(361,100)--(361,63);
+\node at(241,275){\booksubfig{带标志加法器的逻辑电路}};
+\end{scope}
+\end{tikzpicture}%

@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.57bp,font=\wdsize{7.6}{9}]
+\input{figures/question_devices}
+\tikzset{rcloud/.style={draw,fill=white,cloud,cloud puffs=10,cloud puff arc=120,aspect=1.65,minimum width=36bp,minimum height=22bp,inner sep=0bp}}
+\node[rcloud](i)at(-133,49){互联网};
+\node[rcloud](l)at(-122,24){局域网1};
+\node[rcloud](r)at(134.5,45){局域网2};
+\draw(i)--(-63,44)--(r) (l)--(-63,44);
+\pic[scale=1.49]at(-63,44){router};
+\pic[scale=1.49]at(55,44){router};
+\foreach \x/\y/\lab in {-82/62/{131.34.6.1/16},-83/53/L1,-81/31/E1,-63/30/R2,-37/36/L0,-24/29/{202.114.2.2/24},30/49/L0,27/59/{202.114.2.1/24},55/30/R1,80/50/E1,135/62/{202.114.1.0/24},-121/5/{202.114.3.0/24}}{\node[inner sep=0bp]at(\x,\y){\lab};}
+\end{tikzpicture}

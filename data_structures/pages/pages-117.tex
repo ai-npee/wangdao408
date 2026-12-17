@@ -1,0 +1,50 @@
+% Source page: pages-117
+\begin{dsbalancedcode}
+int Index_KMP(SString S,SString T,int next[]){
+    int i=1, j=1;
+    while(i<=S.length&&j<=T.length){
+        if(j==0||S.ch[i]==T.ch[j]){
+            ++i; ++j;            //继续比较后继字符
+        }
+        else
+            j=next[j];           //模式串向右滑动
+    }
+    if(j>T.length)
+        return i-T.length;       //匹配成功
+    else
+        return 0;
+}
+\end{dsbalancedcode}
+\begin{booktext}
+尽管简单模式匹配的最坏时间复杂度为 $O(mn)$，而 KMP 算法可达到 $O(m+n)$，但在一般情况下，简单模式匹配的平均执行时间往往接近 $O(m+n)$，因此至今仍被采用。KMP 算法仅在主串与模式串存在大量“部分匹配”时才显著优于暴力匹配，其核心优点在于主串指针不回溯。
+\end{booktext}
+\booksubsection{KMP 算法的进一步优化}\label{subsec:kmp-nextval}
+\booktrack{nextval 数组的计算（2024）}
+\begin{booktext}
+前面定义的 \texttt{next} 数组在某些情况下仍存在缺陷，还可进一步优化。\bookfigref{fig:kmp-nextval-example} 展示了一个典型示例：模式串\texttt{'aaaab'}与主串\texttt{'aaabaaaab'}进行匹配。
+\end{booktext}
+\bookfigure{figures/kmp-nextval-example}{KMP 算法的进一步优化示例}{fig:kmp-nextval-example}
+\begin{booktext}
+当 \texttt{i=4}、\texttt{j=4} 时，主串字符 $s_4$ 与模式串字符 $p_4$（$b\ne a$）失配。若使用之前的 \texttt{next} 数组，则还需依次进行 $s_4$ 与 $p_3$、$s_4$ 与 $p_2$、$s_4$ 与 $p_1$ 的三次比较。然而，由于 \texttt{next[4]=3} 且 $p_3=p_4=a$，同理 \texttt{next[3]=2} 且 $p_2=p_3=a$，\texttt{next[2]=1} 且 $p_1=p_2=a$，由于这些回退位置上的字符均与 $p_4$ 相同，继续比较只会重复同样的失配过程，造成不必要的开销。
+
+问题根源在于：不应出现 $p_j=p_{\texttt{next[j]}}$。理由是：当 $p_j\ne s_i$ 时，下一轮将用 $p_{\texttt{next[j]}}$ 与 $s_i$ 比较；若 $p_{\texttt{next[j]}}=p_j$，则相当于用与 $p_j$ 相同的字符去匹配已知不等的 $s_i$，结果必定仍是失配。
+
+那么，若出现 $p_j=p_{\texttt{next[j]}}$，应如何处理？
+
+此时应不断将 \texttt{next[j]} 替换为 \texttt{next[next[j]]}，直到找到某个位置 \texttt{k}，使得 $p_j\ne p_k$ 或 \texttt{k=0} 为止，修正后的新数组称为\textbf{\texttt{nextval} 数组}。计算 \texttt{nextval} 数组的算法如下（匹配算法不变）。
+\end{booktext}
+\begin{dsbalancedcode}
+void get_nextval(SString T,int nextval[]){
+    int i=1, j=0;
+    nextval[1]=0;
+    while(i<T.length){
+        if(j==0||T.ch[i]==T.ch[j]){
+            ++i; ++j;
+            if(T.ch[i]!=T.ch[j]) nextval[i]=j;
+            else nextval[i]=nextval[j];
+        }
+        else
+            j=nextval[j];
+    }
+}
+\end{dsbalancedcode}

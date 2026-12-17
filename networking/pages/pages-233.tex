@@ -1,0 +1,36 @@
+% Source page: pages-233
+\NetProofPage
+\bookchoices[mode=four]{仅 I、III}{仅 I、IV}{仅 II、III}{仅 II、IV}
+\bookgroup{综合应用题}
+\bookquestion{为什么要使用 UDP？让用户进程直接发送原始的 IP 分组不就足够了吗？}
+\bookquestion{使用 TCP 对实时语音数据的传输是否有问题？使用 UDP 传送数据文件时有什么问题？}
+\bookquestion{一个应用程序用 UDP，到了 IP 层将数据报再划分为 4 个数据报片发送出去。结果前两个数据报片丢失，后两个到达目的站。过了一段时间应用程序重传 UDP，而 IP 层仍然划分为 4 个数据报片来传送。结果这次前两个到达目的站而后两个丢失。试问：在目的站能否将这两次传输的 4 个数据报片组装成为完整的数据报？假定目的站第一次收到的后两个数据片仍然保存在目的站的缓存中。}
+\bookquestion{一个 UDP 首部的信息（十六进制表示）为 0xF7 21 00 45 00 2C E8 27。UDP 数据报的格式如\bookxref{fig:transport-udp-app4-header}{下图}所示。试问：}
+\NetUnnumbered{figures/udp_exercise_header}{fig:transport-udp-app4-header}
+\begin{NetPracticeSteps}
+\item 源端口、目的端口、数据报总长度、数据部分长度分别是什么？
+\item 该 UDP 数据报是从客户发送给服务器还是从服务器发送给客户？使用该 UDP 服务的程序使用的是哪个应用层协议？
+\end{NetPracticeSteps}
+\bookquestion{一个 UDP 用户数据报的数据字段为 8192B，要使用以太网来传送。假定 IP 数据报无选项。试问应当划分为几个 IP 数据报片？说明每个 IP 数据报片的数据字段长度和片段偏移字段的值。}
+\booksubsection{答案与解析}
+\bookgroup{单项选择题}
+\bookquestion{B}
+\begin{booktext}
+UDP 在网络层的 IP 基础之上增加了复用分用和有限的差错控制，IP 的特点是尽最大努力交付。UDP 在传送数据时没有流量控制机制，也没有确认机制，是一个不可靠的传输层协议。若网络应用使用 UDP 传输数据，则必须在传输层的上层即应用层提供可靠性的工作。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+伪首部只是在计算检验和时临时添加的，不计入 UDP 的长度。对于选项 D，伪首部包括源 IP 和目的 IP，这是 IP 分组报头的一部分。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+UDP 数据报的格式包括 UDP 源端口号、UDP 目的端口号、UDP 报文长度和检验和，但不包括 UDP 数据报首部长度。因为 UDP 数据报首部长度是固定的 8B，所以没有必要再设置首部长度字段。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+长度字段记录 UDP 数据报的长度（包括首部和数据部分），以字节为单位。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+虽然 UDP 和 IP 都是数据报协议，但是它们之间还是存在差别。其中，最大的差别是 IP 数据
+\end{booktext}

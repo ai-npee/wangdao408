@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.55bp,
+ every node/.style={inner sep=0pt,outer sep=0pt,align=center,font=\wdsize{7.5}{8.4}},
+ sig/.style={-{Stealth[length=4.6bp,width=2.35bp]}}]
+ \draw[rounded corners=5.5bp](30,0)rectangle(56,11);\node at(43,5.5){开始};
+ \draw[sig](43,11)--(43,20);
+ \draw(8,20)rectangle(78,34);\node at(43,27){CPU给出主存地址$M$};
+ \draw[sig](43,34)--(43,43);
+ \draw(0,56)--(43,43)--(86,56)--(43,69)--cycle;
+ \node at(43,56){$M$所在块是否在\\Cache 中?};
+ \draw[sig](43,69)--(43,79); \node[anchor=west]at(47,73){是};
+ \draw(5,79)rectangle(81,93); \node at(43,86){从 Cache中取信息送CPU};
+ \draw[sig](43,93)--(43,166);
+ \draw[rounded corners=5.5bp](30,166)rectangle(56,177);\node at(43,171.5){结束};
+ \draw[dashed] (90,35.5) rectangle(214,177);
+ \draw[sig](86,56)--(124,56); \node[anchor=south]at(86,54){否};
+ \draw(124,46)rectangle(180,67);\node at(152,56.5){从主存取出\\$M$单元所在块};
+ \draw[sig](152,67)--(152,77);
+ \draw(124,77)rectangle(180,98);\node at(152,87.5){在Cache中找到一\\个对应的空闲块};
+ \draw[sig](152,98)--(152,111);
+ \draw (119,111)--(185,111);
+ \draw[sig](119,111)--(119,125); \draw[sig](185,111)--(185,125);
+ \draw(97,125)rectangle(141,146);\node at(119,135.5){将$M$单元\\内容送 CPU};
+ \draw(159,125)rectangle(211,146);\node at(185,135.5){将主存块复制到\\Cache 空闲块中};
+ \draw(119,146)--(119,156);
+ \draw[sig](185,146)--(185,156)--(43,156);
+ \node at(152,169){Cache缺失处理};
+\end{tikzpicture}%
+

@@ -1,0 +1,33 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,line cap=round,line join=round,every node/.style={font=\fontsize{7.5bp}{8.45bp}\selectfont,inner sep=1.2bp}]
+\input{figures/wifi_icons.tex}
+\draw[dashed,line width=.55bp] (70,38)ellipse[x radius=67,y radius=26];
+\draw[dashed,line width=.55bp] (278,38)ellipse[x radius=70,y radius=28];
+\node at(71,24){子网1};
+\node[fill=white] at(70,13){BSS1};
+\node at(286,24){子网2};
+\node[fill=white] at(286,12){BSS2};
+\foreach \x/\y/\t in {27/41/A,44/15/{},310/16/{},323/45/B}{
+ \begin{scope}[shift={(\x,\y)}]\NetWiLaptop\NetWiRadio\node at(-10,3){\t};\end{scope}
+}
+\foreach \x/\name in {89/AP1,255/AP2}{
+  \begin{scope}[shift={(\x,40)},scale=.77]\NetWiAccessPoint\end{scope}
+  \node[fill=white] at(\x+4,60){\name};
+}
+\draw[line width=.6bp](101,39)--(245,39);
+\draw[line width=.65bp](175,41)--(175,57);
+\fill[black!78](175,37.9)ellipse[x radius=10,y radius=3.6];
+\fill[black!43](175,41.2)ellipse[x radius=10,y radius=3.5];
+\draw[white,->,line width=.48bp](171,39.3)--(179,43) (179,39.3)--(171,43);
+\node at(175,28){R};
+\node at(159,33){L1};
+\node at(191,33){L2};
+\node at(182,49){L0};
+\draw[fill=white,line width=.55bp](149,69)..controls(143,72)and(147,79)..(152,80)..controls(150,87)and(158,91)..(163,86)..controls(170,92)and(178,88)..(180,85)..controls(186,89)and(194,87)..(194,82)..controls(203,82)and(206,74)..(202,71)..controls(205,65)and(196,62)..(192,63)..controls(185,55)and(178,59)..(174,61)..controls(165,56)and(159,61)..(155,62)..controls(150,63)and(148,66)..cycle;
+\node at(175,71){互联网};
+\foreach \a/\b/\y/\tag in {35/76/49/{802.11帧},118/158/46/{802.3帧},198/238/46/{802.3帧},268/309/55/{802.11帧}}{
+  \draw[->,line width=.49bp](\a,\y)--(\b,\y);
+  \node[draw,fill=white,line width=.47bp] at({(\a+\b)/2-2},\y){\tag};
+}
+\draw[->,densely dotted,line width=.52bp](34,41)--(76,41);
+\draw[->,densely dotted,line width=.52bp](267,47)--(310,47);
+\end{tikzpicture}%

@@ -1,0 +1,22 @@
+% Figure 1.2, editable diagram.
+\begin{tikzpicture}[x=.4bp,y=-.4bp,line width=.65bp,
+every node/.style={inner sep=0pt,outer sep=0pt,font=\fontsize{8bp}{9bp}\selectfont,align=center},
+arrow/.style={-{Stealth[length=4.5bp,width=2.7bp]}}]
+\foreach \y/\t in {0/{应用（问题）},36/{算法与编程},72/{操作系统/虚拟机},108/{指令集体系结构（ISA）},144/{微体系结构},180/{功能部件/RTL},216/{电路与器件}}{
+\draw[rounded corners=4bp] (0,\y) rectangle (251,\y+36);
+\node at (125.5,\y+18) {\t};
+}
+\draw[arrow] (-20,2)--(-20,34);
+\draw[arrow] (-20,126)--(-20,96);
+\draw[arrow] (-20,126)--(-20,158);
+\draw[arrow] (-20,253)--(-20,222);
+\draw[black!60,line width=.25bp] (-46,126)--(0,126);
+\node at (-20,63){软\\件};
+\node at (-20,189){硬\\件};
+\draw[decorate,decoration={brace,amplitude=3bp}] (258,36)--(258,107);
+\draw[decorate,decoration={brace,amplitude=3bp}] (258,108)--(258,216);
+\node[anchor=west] at (280,18){最终用户};
+\node[anchor=west] at (280,72){程序员};
+\node[anchor=west] at (280,161){架构师};
+\node[anchor=west] at (280,235){电子工程师};
+\end{tikzpicture}%

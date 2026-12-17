@@ -1,0 +1,44 @@
+% Source page: pages-222; traversal choice answers 05–13.
+\bookanswer{A}
+\begin{booktext}
+在图的广度优先遍历算法中，每个顶点被访问后立即做访问标记并入队。若队列不空，则队首顶点出队，若该顶点的邻接顶点未被访问，则访问之，做访问标记并入队；若被访问过，则跳过，如此反复，直至队空。因此，在广度优先遍历过程中，每个顶点最多入队一次。
+\end{booktext}
+\bookanswer{A、A}
+\begin{booktext}
+采用邻接矩阵表示时，查找一个顶点所有出边的时间复杂度为 $O(n)$，共有 $n$ 个顶点，所以时间复杂度均为 $O(n^2)$。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+画出草图后，此类题可以根据边的邻接关系快速排除错误选项。以选项 A 为例，在遍历到 $e$ 之后，应该访问与 $e$ 邻接但未被访问的顶点，$(e,c)$ 显然不在边集中。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+仅 1 和 4 正确。以 2 为例，遍历到 $c$ 之后，与 $c$ 邻接且未被访问的顶点为空集，所以应为 $a$ 的邻接点 $b$ 或 $e$ 入栈。以 3 为例，因为遍历要按栈退回，所以是先 $b$ 后 $c$，而不能先 $c$ 后 $b$。
+\end{booktext}
+\bookanswer{B、D}
+\begin{booktext}
+图的深度优先搜索类似于树的先根遍历，即先访问顶点，再递归向外层顶点遍历，都采用回溯算法。图的广度优先搜索类似于树的层序遍历，即一层一层向外层扩展遍历，都需要采用队列来辅助算法的实现。
+\end{booktext}
+\booktarget{ans:graph-sequence-order-previous}\bookanswer{A、B}
+\begin{booktext}
+DFS 序列产生的路径为 $\langle1,2\rangle,\allowbreak\langle2,5\rangle,\allowbreak\langle5,4\rangle,\allowbreak\langle3,6\rangle$；BFS 序列产生的路径为 $\langle1,2\rangle,\allowbreak\langle1,4\rangle,\allowbreak\langle2,5\rangle,\allowbreak\langle3,6\rangle$。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+画出 $V$ 和 $E$ 对应的图 $G$，然后根据搜索算法求解。
+\end{booktext}
+\booknotice{为什么本题序列是不唯一的，而\bookxref{ans:graph-sequence-order-previous}{上题}序列却是唯一的呢？}
+\begin{booktext}
+因为\bookxref{ans:graph-sequence-order-previous}{上题}给出了具体的存储结构，此时就必须按照算法的过程来执行，每个顶点的邻接点的顺序已固定，但本题中每个顶点的邻接点的顺序是非固定的。
+\end{booktext}
+\booktarget{ans:graph-dfs-cycle-test}\bookanswer{C}
+\begin{booktext}
+利用深度优先遍历可以判断图 $G$ 中是否存在回路。
+
+对于无向图来说，若深度优先遍历过程中遇到了回边，则必定存在环；对于有向图来说，这条回边可能是指向深度优先森林中另一棵生成树上的顶点的弧；但是，从有向图的某个顶点 $v$ 出发进行深度优先遍历时，若在 $\mathrm{DFS}(v)$ 结束之前出现一条从顶点 $u$ 到顶点 $v$ 的回边，且 $u$ 在生成树上是 $v$ 的子孙，则有向图必定存在包含顶点 $v$ 和顶点 $u$ 的环。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+连通分量是无向图的极大连通子图，其中极大的含义是将依附于连通分量中顶点的所有边都加上，所以连通分量中可能存在回路，这样就不是生成树了。
+\end{booktext}
+\booknotice{极大连通子图是无向图（不一定连通）的连通分量，极小连通子图是连通无向图的生成树。极小和极大是在满足连通的前提下，针对边的数目而言的。极大连通子图包含连通分量的全部边；极小连通子图（生成树）包含连通图的全部顶点，且使其连通的边数最少。}

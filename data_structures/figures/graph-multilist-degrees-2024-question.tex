@@ -1,0 +1,33 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,line width=.72bp]
+\draw(0,-10)rectangle(26,100)(15,-10)--(15,100);
+\foreach \i/\v in {0/a,1/b,2/c,3/d,4/e}{
+ \draw(0,{22*\i+12})--(26,{22*\i+12});
+ \node at(7.5,{22*\i+1}){$\v$};\node at(-6,{22*\i+1}){\i};
+}
+\def\DSQEdge#1#2#3#4#5#6#7{
+ \begin{scope}[shift={(#2,#3)}]
+ \draw(0,-8)rectangle(64,8)(11,-8)--(11,8)(26,-8)--(26,8)(37,-8)--(37,8)(52,-8)--(52,8);
+ \node at(18.5,0){#4};\node at(31.5,0){#5};\node at(44.5,0){#6};\node at(58,0){#7};
+ \coordinate(#1W)at(0,0);\coordinate(#1E)at(64,0);
+ \coordinate(#1I)at(31.5,0);\coordinate(#1J)at(58,0);
+ \coordinate(#1IT)at(31.5,-8);\coordinate(#1JT)at(58,-8);
+ \coordinate(#1IB)at(31.5,8);\coordinate(#1JB)at(58,8);
+ \end{scope}}
+\DSQEdge{a}{62}{0}{0}{}{1}{$\wedge$}
+\DSQEdge{b}{62}{22}{1}{}{3}{$\wedge$}
+\DSQEdge{c}{62}{44}{2}{}{0}{$\wedge$}
+\DSQEdge{d}{62}{66}{3}{}{2}{}
+\DSQEdge{e}{62}{88}{4}{}{2}{$\wedge$}
+\DSQEdge{f}{144}{0}{0}{}{3}{}
+\DSQEdge{g}{144}{88}{4}{$\wedge$}{3}{}
+\foreach \k/\i in {a/0,b/1,c/2,d/3,e/4}\draw[->](20,{22*\i+1})--(\k W);
+\draw[->](aI)--(93.5,-20)--(175.5,-20)--(fIT);
+\draw[->](bI)--(93.5,11)--(135,11)--(135,0)--(aE);
+\draw[->](cI)--(93.5,55)--(135,55)--(135,66)--(dE);
+\draw[->](dI)--(93.5,78)--(45,78)--(45,112)--(202,112)--(gJB);
+\draw[->](dJ)--(eJT);
+\draw[->](eI)--(93.5,104)--(175.5,104)--(gIB);
+\draw[->](fI)--(175.5,44)--(cE);
+\draw[->](fJ)--(202,22)--(bE);
+\draw[->](gJ)--(214,88)--(214,0)--(fE);
+\end{tikzpicture}%

@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.6}{9},line width=.85bp]
+\draw(0,0)rectangle(340,15);
+\draw(76,0)--(76,15) (153,0)--(153,15) (191,0)--(191,15) (290,0)--(290,15);
+\foreach \x/\upper/\body in {38/6B/目的 MAC 地址,114.5/6B/源 MAC 地址,172/2B/类型,240.5/{\(46\sim1500\)B}/数据,315/4B/CRC}{
+\node at(\x,22){\upper};\node at(\x,7.5){\body};}
+\node at(170,-11){\wdsize{9}{12}图 3\quad 以太网帧结构};
+\end{tikzpicture}
+

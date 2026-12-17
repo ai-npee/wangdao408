@@ -1,0 +1,29 @@
+\begin{booktext}
+CPU 访存过程：首先将主存地址的高位标记（位数 $=\log_2\text{主存块数}$）与 Cache 各行的标记进行比较。若有一个相等且对应有效位为 1，则 \bookbold{Cache 命中}，此时根据块内地址从该 Cache 行中取出信息；若都不相等或有效位为 0，则 \bookbold{Cache 未命中}，此时 CPU 从主存中读出该地址所在的一块信息装入 Cache 的任意一个空闲行，置有效位为 1，并设置标记，同时将所需数据送至 CPU。
+\end{booktext}
+\booktrack{根据地址结构和比较器数量判断映射方式（2018）}
+\begin{booktext}
+通常为每个 Cache 行都设置一个比较器，\bookbold{比较器的位数等于标记字段长度}。访存时根据标记字段的内容访问 Cache 行中的主存块，因此其查找过程是一种\bookbold{按内容访问}的存取方式，属于相联存储器。这种方式的时间开销和硬件开销都较大，不适合大容量 Cache。
+\end{booktext}
+\bookpoint{组相联映射}
+\booktrack{组相联映射的原理（2009、2016、2018～2020、2023）}
+\begin{booktext}
+将 Cache 划分为 $Q$ 个大小相等的\bookbold{组}，每个主存块只能映射到\bookbold{固定组}中的任意一行，即\bookbold{组间采用直接映射，组内采用全相联映射}，如\bookfigref{fig:cache-set-mapping}所示。它是直接映射与全相联映射的一种折中方案：当 $Q=1$（整个 Cache 为一个组）时，退化为全相联映射；当 $Q=\text{Cache 总行数}$（每组仅 1 行）时，退化为直接映射。设每组包含 $r$ 个 Cache 行，则称为 $r$ 路组相联映射。
+
+路数 $r$ 越大，组内可选位置越多，块冲突概率越低，但所需的比较器数量和控制逻辑也越复杂。合理选择 $r$，可在硬件成本接近直接映射的同时，获得接近全相联映射的性能。
+\end{booktext}
+\bookfigure{figures/cache-set-mapping}{Cache 和主存之间的 2 路组相联映射方式}{fig:cache-set-mapping}
+\booktrack{组相联映射的地址结构及映射关系的分析（2025）}
+\begin{booktext}
+组相联映射关系可表示为
+\[
+\text{Cache 组号}=\text{主存块号}\ \bmod\ \text{Cache 组数（$Q$）}
+\]
+组相联映射的地址结构如下
+\end{booktext}
+\bookgrid{\orgmaptarget{tab:cache-set-address}{\begin{tabular}{|c|c|c|}\hline
+\makebox[105bp]{标记}&\makebox[38bp]{组号}&\makebox[61bp]{块内地址}\\\hline
+\end{tabular}}}
+\booktrack{组相联映射的访存过程及 Cache 缺失处理过程（2020）}
+\begin{booktext}
+CPU 访存过程：首先根据访存地址中的组号字段确定目标 Cache 组；将该组内所有 Cache 行的标记与主存地址的高位标记并行比较；若某行标记匹配且其有效位为 1，则 \bookbold{Cache 命中}，根据块内地址从该行读取数据；若所有行均不匹配或匹配行的有效位为 0，则 \bookbold{Cache 未命中}，CPU

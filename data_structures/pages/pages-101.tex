@@ -1,0 +1,50 @@
+% Source page: pages-101
+\begin{booktext}
+数组与线性表的关系：\textbf{数组是线性表的推广}。一维数组可视为一个线性表；二维数组可视为其元素为定长一维数组的线性表；更高维数组以此类推。数组一旦定义，其维数与维界即固定不变。因此，除初始化和销毁外，数组仅支持存取元素和修改元素两种基本操作。
+\end{booktext}
+\booksubsection{数组的存储结构}\label{subsec:array-storage}
+\begin{booktext}
+大多数编程语言提供数组类型，逻辑上的数组通常\textbf{映射为内存中一段连续的存储空间}。
+
+以一维数组 $\mathrm A[0\ldots n-1]$ 为例，设每个元素占 $L$ 个存储单元，则元素 $\mathrm A[i]$ 的地址为
+\[
+\booktarget{eq:linear-array-address}\operatorname{LOC}(a_i)=\operatorname{LOC}(a_0)+iL\quad(0\leqslant i<n)
+\]
+\booktrack{二维数组按行优先存储的下标对应关系（2021）}
+多维数组在内存中需按某种顺序展开为一维。常见方式有\textbf{按行优先}和\textbf{按列优先}。
+
+按行优先：先行后列，先存储行号较小的元素；同一行内，先存储列号较小的元素。
+
+设二维数组行下标与列下标范围分别为 $[0,h_1]$ 与 $[0,h_2]$，则元素 $\mathrm A[i][j]$ 的地址为
+\[
+\booktarget{eq:row-major-address}\operatorname{LOC}(a_{i,j})=\operatorname{LOC}(a_{0,0})+[i(h_2+1)+j]L
+\]
+例如，数组 $\mathrm A_{[2][3]}$ 按行优先存储的形式如\bookfigref{fig:row-major-storage} 所示。
+\end{booktext}
+\bookfigure{figures/row-major-storage}{二维数组按行优先顺序存放}{fig:row-major-storage}
+\begin{booktext}
+按列优先：先列后行，先存储列号较小的元素；同一列内，先存储行号较小的元素。
+
+其对应的地址公式为
+\[
+\booktarget{eq:column-major-address}\operatorname{LOC}(a_{i,j})=\operatorname{LOC}(a_{0,0})+[j(h_1+1)+i]L
+\]
+例如，数组 $\mathrm A_{[2][3]}$ 按列优先存储的形式如\bookfigref{fig:column-major-storage} 所示。
+\end{booktext}
+\bookfigure{figures/column-major-storage}{二维数组按列优先顺序存放}{fig:column-major-storage}
+
+\booksubsection{特殊矩阵的压缩存储}\label{subsec:special-matrix-storage}
+\begin{booktext}
+压缩存储：为多个值相同的元素只分配一个存储空间，对零元素不分配存储空间。
+
+特殊矩阵：指具有大量相同元素或零元素，且这些元素分布具有规律性的矩阵。常见的特殊矩阵有对称矩阵、上（下）三角矩阵、对角矩阵等。
+
+\textbf{特殊矩阵的压缩存储方法}：通过分析矩阵中相同元素的分布规律，仅存储一份实际数据，其余的可通过下标映射访问，从而将原本冗余的数据压缩到一个共享的空间中，显著节省内存。
+\end{booktext}
+\bookpoint{对称矩阵}
+\booktrack{对称矩阵压缩存储的下标对应关系（2018、2020）}
+\begin{booktext}
+若 $n$ 阶矩阵 $\mathbf A$ 中任意元素 $a_{i,j}$ 均满足 $a_{i,j}=a_{j,i}$（$1\leqslant i,j\leqslant n$），则称其为对称矩阵。其元素可分为三部分：上三角区、主对角线和下三角区，如\bookfigref{fig:matrix-regions} 所示。
+
+由于上三角区与下三角区完全对称，若仍用二维数组存储，将近一半空间被浪费。为此可将 $n$ 阶对称矩阵 $\mathbf A$ 压缩存储于一维数组 $\mathrm B[n(n+1)/2]$ 中，通常仅存放下三角部分（含主对角线）。
+\end{booktext}

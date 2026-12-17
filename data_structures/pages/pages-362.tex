@@ -1,0 +1,35 @@
+% Source page: pages-362; answer 05 code, answer 06, and priority-queue answer 07.
+\bookcodefile{listings/linked-list-selection-sort.c}
+\bookanswer{【解答】}
+\begin{booktext}
+将顺序表 \texttt{L[1…n]} 视为一个完全二叉树，扫描所有分支结点，遇到孩子结点的关键字小于根结点的关键字时返回 \texttt{false}，扫描完后返回 \texttt{true}。算法的实现\bookxref{code:is-min-heap}{如下}：
+\end{booktext}
+\Needspace{36bp}\leavevmode\booktarget{code:is-min-heap}\par
+\bookcodefile{listings/is-min-heap.c}
+\bookanswer{【解答】}
+\begin{dsanswersteps}
+\DSAnswerStep{题目要求整个队列所占用的空间不变，入队操作和出队操作的时间复杂度始终保持为 $O(\log_2 n)$，则应采用顺序存储结构，即用数组实现大根堆。}
+\DSAnswerStep{优先队列的数据结构定义\bookxref{code:priority-queue-heap-structure}{如下}：}
+\Needspace{34bp}\leavevmode\booktarget{code:priority-queue-heap-structure}\par
+\begin{bookcode}
+typedef struct{
+    PriorityQueueElement heap[MAX SIZE];   //用数组实现堆
+    int size;                              //当前堆中元素的数量
+}PriorityQueue
+\end{bookcode}
+\DSAnswerStep{入队操作：}
+\begin{bookcode}
+void enqueue(PriorityQueue *pq,int value,int priority){
+    if(pq->size>=MAX SIZE){
+        队列已满，无法入队；
+        return;
+    }
+    将新元素添加到堆的末尾；
+    向上调整堆；
+}
+\end{bookcode}
+\begin{booktext}
+出队操作：
+\end{booktext}
+\bookcodefile{listings/priority-queue-dequeue.txt}
+\end{dsanswersteps}

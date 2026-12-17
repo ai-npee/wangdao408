@@ -1,0 +1,57 @@
+% Printed body page 92, completes comprehensive exercises.
+\item 比较采用四体低位地址交叉的存储器和四端口读出的存储器这两种方案的优缺点。
+\end{booksteps}
+\bookquestion{假定一个存储器系统支持四体交叉存取，某程序执行过程中访问地址序列为 3, 9, 17, 2, 51, 37, 13, 4, 8, 41, 67, 10，哪些地址访问可能发生体冲突？}\label{ex:primary-memory-practice05}
+\booksubsection{答案与解析}
+\bookgroup{单项选择题}
+\organswer{C}{ex:primary-memory-q01}
+\begin{booktext}
+芯片容量为 $1024\times8$ 位，8 位说明数据线要 8 根，地址线要 10 根（$1024=2^{10}$）。因此，该芯片的地址引脚和数据引脚总数至少需要 18 根。
+\end{booktext}
+\organswer{C}{ex:primary-memory-q02}
+\begin{booktext}
+该芯片为 16 位，所以数据线为 16 根，寻址空间 $32\mathrm K=2^{15}$，所以地址线为 15 根。
+\end{booktext}
+\organswer{B}{ex:primary-memory-q03}
+\begin{booktext}
+DRAM 的刷新按行进行。
+\end{booktext}
+\organswer{B}{ex:primary-memory-q04}
+\begin{booktext}
+DRAM 芯片的集成度高于 SRAM，说法 I 正确；SRAM 芯片的速度高于 DRAM，说法 III 错误；可以推出 DRAM 芯片的成本低于 SRAM，说法 II 错误；SRAM 芯片工作时不需要刷新，DRAM 芯片工作时需要刷新，说法 IV 正确。本题要求选择描述错误的表述，所以选择说法 II 和 III。
+\end{booktext}
+\organswer{C}{ex:primary-memory-q05}
+\begin{booktext}
+RAM 属于易失性半导体，SRAM 和 DRAM 的区别在于是否需要动态刷新。
+\end{booktext}
+\organswer{A}{ex:primary-memory-q06}
+\begin{booktext}
+主存由 RAM 和 ROM 构成，两者统一编址，选项 A 错误。选项 B 描述的是随机访问特性，正确。RAM 芯片具有随机访问特性和易失性，选项 C 正确。ROM 芯片具有随机访问特性和非易失性，选项 D 正确。
+\end{booktext}
+\organswer{A}{ex:primary-memory-q07}
+\begin{booktext}
+同一个存储器中，每个存储单元的宽度必须相同，即每个存储单元存储的比特位数必须相同。
+\end{booktext}
+\organswer{D}{ex:primary-memory-q08}
+\begin{booktext}
+SRAM 依靠双稳态电路的两个稳定状态来分别存储 0 和 1；SRAM 速度较快，不需要动态刷新，但集成度稍低，功耗大，单位价格高。DRAM 依靠电容暂存电荷来存储信息，电容上有电荷为 1，无电荷为 0；DRAM 集成度高，功耗小，单位价格较低，需定时刷新，速度慢。
+\end{booktext}
+\organswer{B}{ex:primary-memory-q09}
+\begin{booktext}
+$1024\times8$ 位，寻址范围是 $1024=2^{10}$。采用地址复用技术时，分两次传送行、列地址，地址引脚减半为 5 根，数据引脚仍为 8 根，因此地址引脚和数据引脚总数至少为 13 根。
+
+注意 SRAM 和 DRAM 的区别，DRAM 采用地址复用技术，而 SRAM 不采用。
+\end{booktext}
+\organswer{A}{ex:primary-memory-q10}
+\begin{booktext}
+Cache 由 SRAM 组成，掉电后信息即消失，属于易失性存储器。
+\end{booktext}
+\organswer{C}{ex:primary-memory-q11}
+\begin{booktext}
+U 盘采用 Flash 存储技术，它是在 $\mathrm{E^2PROM}$ 的基础上发展起来的，属于 ROM 的一种。擦写速度和性价比均很可观，因此常用作辅存。值得注意的是，随机存取与随机存储器是两个不同的概念，只读存储器也是随机存取的。因此，支持随机存取的存储器并不一定是随机存储器。
+\end{booktext}
+\organswer{D}{ex:primary-memory-q12}
+\begin{booktext}
+系统主存主要由 DRAM 构成，但通常也包含用于存放 BIOS 或固件的 ROM（如 Flash），因此并非全部由 DRAM 实现，D 选项的说法错误。
+\end{booktext}
+

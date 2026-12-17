@@ -1,0 +1,37 @@
+% Source page: pages-118
+\bookquestion{\bookkai{在 Peterson 算法中，flag 数组的作用是（\enspace）。}}\label{ex:os-sync-mcq-37}
+\bookchoices[mode=two]{\bookkai{表示每个线程是否想进入临界区}}{\bookkai{表示每个线程是否已进入临界区}}{\bookkai{表示每个线程是否已退出临界区}}{\bookkai{表示每个线程是否已完成任务}}
+\bookquestion{\bookkai{在 Peterson 算法中，turn 变量的作用是（\enspace）。}}\label{ex:os-sync-mcq-38}
+\bookchoices[mode=two]{\bookkai{表示轮到哪个线程进入临界区}}{\bookkai{表示哪个线程先发出访问请求}}{\bookkai{表示哪个线程后发出访问请求}}{\bookkai{表示哪个线程已进入临界区}}
+\bookquestion{\bookkai{生产者-消费者问题用于解决（\enspace）。}}\label{ex:os-sync-mcq-39}
+\bookchoices[mode=two]{\bookkai{多个进程共享一个数据对象的问题}}{\bookkai{多个进程之间的同步和互斥问题}}{\bookkai{多个进程共享资源的死锁与饥饿问题}}{\bookkai{利用信号量实现多个进程并发的问题}}
+\bookquestion{\bookkai{所有的消费者必须等待生产者先运行的前提条件是（\enspace）。}}\label{ex:os-sync-mcq-40}
+\bookchoices[mode=four]{\bookkai{缓冲区空}}{\bookkai{缓冲区满}}{\bookkai{缓冲区不可用}}{\bookkai{缓冲区半空}}
+\bookquestion{\bookkai{下列关于生产者-消费者问题的唤醒操作的说法中，正确的是（\enspace）。}}\label{ex:os-sync-mcq-41}
+\osromangridtwo{\bookkai{生产者唤醒其他生产者}}{\bookkai{生产者唤醒消费者}}{\bookkai{消费者唤醒其他消费者}}{\bookkai{消费者唤醒生产者}}
+\bookchoices[mode=four]{I 和 II}{III 和 IV}{II 和 III}{I、II、III 和 IV}
+\bookquestion{\bookkai{在 9 个生产者、6 个消费者共享容量为 8 的缓冲区的生产者-消费者问题中，互斥使用缓冲区的信号量初始值为（\enspace）。}}\label{ex:os-sync-mcq-42}
+\bookchoices[mode=four]{1}{6}{8}{9}
+\bookquestion{\bookkai{消费者进程阻塞在 wait(m)（m 是互斥信号量）的条件是（\enspace）。}}\label{ex:os-sync-mcq-43}
+\osromangridtwo{\bookkai{没有空缓冲区}}{\bookkai{没有满缓冲区}}{\bookkai{有其他生产者已进入临界区}}{\bookkai{有其他消费者已进入临界区}}
+\bookchoices[mode=four]{I 和 II}{III 和 IV}{I 和 III}{II 和 IV}
+\bookquestion{\bookkai{在读者-写者问题中，能同时执行的是（\enspace）。}}\label{ex:os-sync-mcq-44}
+\bookchoices[mode=four]{\bookkai{读者和写者}}{\bookkai{不同的写者}}{\bookkai{不同的读者}}{\bookkai{都不能}}
+\bookquestion{\bookkai{哲学家就餐问题的解决方案\bookxref{ex:os-sync-dining-seat-code}{如下}：}}\label{ex:os-sync-mcq-45}
+\begin{bookannotatedcode}
+¤osverbatimtarget«ex:os-sync-dining-seat-code»semaphore *chopstick[5];
+semaphore *seat;
+哲学家 i:
+...
+P(seat);
+P(chopStick[i]);
+P(chopStick[(i+1)%5]);
+吃饭
+V(chopStick[i]);
+V(chopStick[(i+1)%5]);
+V(seat)
+\end{bookannotatedcode}
+\wdrow{\bookkai{其中，信号量 seat 的初值最大为（\enspace）。}}
+\bookchoices[mode=four]{0}{1}{4}{5}
+\bookquestion{\bookkai{有两个优先级相同的并发程序 \(\mathrm P_1\) 和 \(\mathrm P_2\)，它们的执行过程\bookxref{ex:os-sync-equal-priority-code}{如下所示}。假设当前信号量 \(\text{s1}=0,\ \text{s2}=0\)。当前的 \(z=2\)，进程运行结束后，\(x,y\) 和 \(z\) 的值分别是（\enspace）。}}\label{ex:os-sync-mcq-46}
+% The source listing starts here; see pages-119.tex for the complete cross-page listing.

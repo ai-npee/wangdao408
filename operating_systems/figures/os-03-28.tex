@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.57bp,t/.style={inner sep=0bp,font=\fontsize{7.4bp}{8.3bp}\selectfont}]
+\foreach \start/\max in {0/13,181.2/11}{
+ \begin{scope}[xshift=\start bp]
+ \draw(0,26.8)rectangle({(\max+1)*10.6},37.3);
+ \foreach \i in {0,...,\max}{
+  \pgfmathtruncatemacro{\bit}{\max-\i}
+  \node[t]at({(\i+.5)*10.6},20){\bit};
+  \draw({10.6*\i},26.8)--({10.6*\i},37.3);
+ }
+ \end{scope}
+}
+\foreach \l/\m/\r/\lbl in {0/31.8/63.6/TLB标记,63.6/74.2/84.8/TLB组索引,181.2/213/244.8/Cache标记,244.8/266/287.2/Cache索引,287.2/297.8/308.4/偏移量}{
+ \draw (\l,14.2)..controls(\l,6.4)and({\m-3},12)..(\m,6)
+   ..controls({\m+3},12)and(\r,6.4)..(\r,14.2);
+ \node[t]at(\m,0){\lbl};
+}
+\foreach \l/\m/\r/\lbl in {0/42.4/84.8/虚拟页号,84.8/116.6/148.4/页内偏移,181.2/213/244.8/物理页号,244.8/276.6/308.4/页内偏移}{
+ \draw (\l,37.3)..controls(\l,44)and({\m-3},39.7)..(\m,45)
+   ..controls({\m+3},39.7)and(\r,44)..(\r,37.3);
+ \node[t]at(\m,51.6){\lbl};
+}
+\node[t]at(74.2,62){\booksubfig{虚拟地址}};
+\node[t]at(244.8,62){\booksubfig{物理地址}};
+\end{tikzpicture}

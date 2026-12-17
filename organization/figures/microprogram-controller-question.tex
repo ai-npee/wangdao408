@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.6}{9.15},line width=.62bp,>={Stealth[length=4.1bp,width=3.25bp]},reg/.style={draw,inner sep=0,minimum height=13.3bp,align=center,line width=.72bp},flow/.style={->}]
+\path[use as bounding box] (-16,-1) rectangle (218,134);
+\node[reg,minimum width=51.2bp] (dec) at (25.6,105){译码};
+\node at (25.6,129.5){微命令};
+\node at (25.6,117.7){\(\cdots\)};
+\foreach \x in {11.3,17.2,36}{\draw[flow] (\x,111.65)--(\x,124.8);}
+\draw[line width=.75bp] (0,74.6) rectangle (102.3,87.9);
+\draw (51.2,74.6)--(51.2,87.9);
+\node at (25.6,81.25){\(\cdots\)};\node at (76.75,81.25){转移控制};
+\node[anchor=east,inner sep=2bp] at (0,81.25){\(\mu\)IR};
+\draw (23.4,87.9)--(23.4,94.4)--(20.9,94.4)--(25.6,98.35)--(30.3,94.4)--(27.8,94.4)--(27.8,87.9);
+\node[reg,minimum width=45.7bp,minimum height=24.1bp] (cs) at (76.75,49.9){控制存储器\\CS};
+\draw (74.65,61.95)--(74.65,70.5)--(72.15,70.5)--(76.75,74.6)--(81.35,70.5)--(78.85,70.5)--(78.85,61.95);
+\node[reg,minimum width=51.4bp] (upc) at (76.75,19.55){\(\mu\)PC};
+\draw[flow] (upc.north)--(cs.south);
+\draw[flow] (39,19.55)--(51.05,19.55);
+\node[anchor=east,inner sep=.5bp] at (39,19.55){CLK};
+\draw[->,densely dashed] (123.4,19.55)--(102.45,19.55);
+\node at (113,12.7){“+1”};
+\node[reg,minimum width=51.2bp] (ir) at (154.5,81.25){IR};
+\node at (154.5,103.5){来自主存};
+\draw[flow] (154.5,98.2)--(ir.north);
+\node[reg,minimum width=46.3bp,minimum height=24.1bp] (addr) at (154.5,49.9){起始和转移\\地址发生器};
+\draw[flow] (ir.south)--(addr.north);
+\draw[flow] (76.75,87.9)--(76.75,97.3)--(115.8,97.3)--(115.8,49.9)--(addr.west);
+\draw[flow] (192,49.9)--(addr.east);
+\node[anchor=west,inner sep=.65bp] at (192,49.9){条件码};
+\draw[flow] (addr.south)--(154.5,1)--(76.75,1)--(upc.south);
+\end{tikzpicture}

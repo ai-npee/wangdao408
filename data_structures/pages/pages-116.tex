@@ -1,0 +1,58 @@
+% Source page: pages-116
+\begin{booktext}
+首先由\bookxref{eq:kmp-next-function}{公式}可知
+\[
+\texttt{next[1]=0}
+\]
+设 \texttt{next[j]=k}，此时 \texttt{k} 应满足的条件在上文中已描述。
+
+此时 \texttt{next[j+1]=?} 可能有两种情况：
+
+（1）若 $p_k=p_j$，则表明在模式串中
+\[
+\text{'}p_1\cdots p_{k-1}p_k\text{'}=\text{'}p_{j-k+1}\cdots p_{j-1}p_j\text{'}
+\]
+且不可能存在 $k'>k$ 满足上述条件，此时 \texttt{next[j+1]=k+1}，即
+\[
+\texttt{next[j+1]=next[j]+1}
+\]
+（2）若 $p_k\ne p_j$，则表明在模式串中
+\[
+\text{'}p_1\cdots p_{k-1}p_k\text{'}\ne\text{'}p_{j-k+1}\cdots p_{j-1}p_j\text{'}
+\]
+此时可将求 \texttt{next} 函数值的问题视为一个模式匹配问题。用前缀 $p_1\cdots p_k$ 去与后缀 $p_{j-k+1}\cdots p_j$ 匹配，当 $p_k\ne p_j$ 时，应将 $p_1\cdots p_k$ 向右滑动至用第 \texttt{next[k]} 个字符与 $p_j$ 进行比较，若 $p_{\texttt{next[k]}}$ 与 $p_j$ 仍不匹配，则需寻找长度更短的相等前后缀，下一步继续用 $p_{\texttt{next[next[k]]}}$ 与 $p_j$ 进行比较，以此类推，直到找到某个更小的 $k'=\texttt{next[next}\cdots\texttt{[k]]}$（$1<k'<k<j$），满足条件
+\[
+\text{'}p_1\cdots p_{k'}\text{'}=\text{'}p_{j-k'+1}\cdots p_j\text{'}
+\]
+则 $\texttt{next[j+1]}=k'+1$。
+
+也可能不存在任何 $k'$ 满足上述条件，即不存在长度更短的相等前后缀，令 \texttt{next[j+1]=1}。
+
+理解起来可能有点抽象？下面通过一个具体例子说明。
+
+\bookfigref{fig:kmp-next-value-exercise} 的模式串已求得 6 个字符的 \texttt{next} 值，现求 \texttt{next[7]}，因为 \texttt{next[6]=3}，又 $p_6\ne p_3$，所以需比较 $p_6$ 与 $p_1$（因 \texttt{next[3]=1}），$p_6\ne p_1$，而 \texttt{next[1]=0}，故 \texttt{next[7]=1}；求 \texttt{next[8]}，因为 $p_7=p_1$，所以 \texttt{next[8]=next[7]+1=2}；求 \texttt{next[9]}，因为 $p_8=p_2$，所以 \texttt{next[9]=3}。
+\end{booktext}
+\bookfigure{figures/kmp-next-value-exercise}{求模式串的 \texttt{next} 值}{fig:kmp-next-value-exercise}
+\bookpoint{KMP 算法的实现}
+\begin{booktext}
+通过上述分析，可写出求解 \texttt{next} 数组的程序如下：
+\end{booktext}
+\begin{bookannotatedcode}
+void get_next(SString T,int next[]){
+    int i=1,j=0;
+    next[1]=0;
+    while(i<T.length){
+        if(j==0||T.ch[i]==T.ch[j]){
+            ++i; ++j;
+            next[i]=j;  //若 ¤DSKmpEqual«»，则 next[j+1]=next[j]+1
+        }
+        else
+            j=next[j];  //否则令 j=next[j]，循环继续
+    }
+}
+\end{bookannotatedcode}
+\begin{booktext}
+计算机上执行的效率很高，但手工计算时，仍需采用前文介绍的直观方法。
+
+与 \texttt{next} 数组的求解相比，KMP 算法的匹配过程相对简洁，其结构与简单模式匹配极为相似。\textbf{关键区别在于}：当发生失配时，主串指针 \texttt{i} 保持不变，仅将模式串指针 \texttt{j} 回退至 \texttt{next[j]} 所指示的位置，并继续比较；特别地，当 \texttt{j=0} 时，将 \texttt{i} 和 \texttt{j} 同时加 1。也就是说，若模式串首字符失配，则将模式串向右滑动一位，下一轮匹配从主串第 \texttt{i+1} 个位置开始。具体实现如下：
+\end{booktext}

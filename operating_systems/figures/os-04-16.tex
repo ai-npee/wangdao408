@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.66bp,>=Stealth,t/.style={inner sep=0bp,font=\fontsize{7.7bp}{8.6bp}\selectfont,align=center}]
+\draw (0,0)rectangle(58,73.2) (64.6,0)rectangle(176.6,73.2) (187.2,0)rectangle(253.1,73.2);
+\node[t]at(29,80){用户空间}; \node[t]at(120.6,80){内核内存}; \node[t]at(220.15,80){辅助存储};
+\node[t,anchor=west]at(6.2,46.8){read（索引号）};
+\node[t,anchor=west]at(67,5){索引号};
+\draw (80.7,10.1)rectangle(101.8,51.3) (140.1,10.1)rectangle(161.2,51.3);
+\fill[black!37] (80.7,23.8)rectangle(101.8,29.4) (140.1,37.2)rectangle(161.2,42.8);
+\draw (80.7,23.8)rectangle(101.8,29.4) (140.1,37.2)rectangle(161.2,42.8);
+\node[t]at(91.25,62.5){每个进程的\\打开文件表}; \node[t]at(150.65,62.5){系统范围的\\打开文件表};
+\draw[->] (70.6,9.8)--(80.7,23.8);
+\draw[->] (53.8,46.8)--(71.6,46.8)--(71.6,26.6)--(80.7,26.6);
+\draw[->] (101.8,26.6)--(128.5,26.6)--(128.5,39.9)--(140.1,39.9);
+\foreach \xx/\yy in {196.5/7,211.2/7,222.4/7,196.5/19.6,222.4/19.6}{\draw(\xx,\yy)rectangle({\xx+11.1},{\yy+8.5});}
+\node[t,anchor=west]at(195.5,34.8){数据块};
+\fill[black!37] (196.5,42.2)rectangle(207.6,50.7);
+\draw (196.5,42.2)rectangle(207.6,50.7);
+\node[t,anchor=west]at(195.5,56.3){文件控制块};
+\draw[->] (161.2,37.2)--(196.5,20.5);
+\draw[->] (196.5,50.1)--(161.2,42.8);
+\end{tikzpicture}

@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,line cap=round,line join=round,every node/.style={font=\fontsize{7.6bp}{8.5bp}\selectfont,inner sep=1bp}]
+\input{figures/wifi_icons.tex}
+\draw[line width=.63bp](0,0)ellipse[x radius=136,y radius=49];
+\node at(7,4){自组织网络};
+\foreach \x/\y/\t/\pos in {-84/-28/A/left,-107/19/B/left,-31/37/C/below,51/31/D/below,118/6/E/below,17/-35/F/left}{
+  \begin{scope}[shift={(\x,\y)}]
+  \begin{scope}[scale=1.4]\NetWiLaptop\end{scope}
+  \draw[line width=.6bp](2,7)--(2,14) (0,12)--(-5,17)--(-4,13)--(-12,21) (4,14)--(9,19)--(8,15)--(14,21);
+  \node[\pos] at(-4,-5){\t};
+  \end{scope}
+}
+\foreach \a/\b/\c/\d in {-89/-17/-106/11,-95/24/-43/34,-18/36/39/32,64/27/108/11}{
+ \draw[-{Triangle[open,length=10bp,width=7.8bp]},line width=4.0bp,draw=black!40](\a,\b)--(\c,\d);
+}
+\end{tikzpicture}%

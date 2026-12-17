@@ -1,0 +1,17 @@
+% Source page: pages-229; graph and each round's path.
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,font=\wdsize{7.5}{9},every node/.style={inner sep=1bp}]
+\tikzset{dv/.style={circle,draw,minimum size=15bp,inner sep=0bp,line width=.65bp}}
+\node[dv,fill=black!11](a)at(0,0){1};
+\node[dv](b)at(40,24){2}; \node[dv](c)at(89,24){3};
+\node[dv](d)at(89,-24){4}; \node[dv](e)at(40,-24){5};
+\draw[->](a)--node[above left]{10}(b); \draw[->](a)--node[below left]{5}(e);
+\draw[->]([xshift=-7bp]b.south)--node[left]{2}([xshift=-7bp]e.north);
+\draw[->]([xshift=7bp]e.north)--node[right]{3}([xshift=7bp]b.south);
+\draw[->](b)--node[above]{1}(c);
+\draw[->](e)--node[above left,pos=.59]{9}(c);
+\draw[->](e)--node[below]{2}(d);
+\draw[->](d)--node[above,pos=.2]{7}(a);
+\draw[->]([xshift=-6bp]c.south)--node[left]{4}([xshift=-6bp]d.north);
+\draw[->]([xshift=6bp]d.north)--node[right]{6}([xshift=6bp]c.south);
+\node[anchor=west,align=left] at (120,0) {每轮得到的最短路径如下：\\第1轮：$1\to5$，路径距离为5\\第2轮：$1\to5\to4$，路径距离为7\\第3轮：$1\to5\to2$，路径距离为8\\第4轮：$1\to5\to2\to3$，路径距离为9};
+\end{tikzpicture}

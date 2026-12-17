@@ -1,0 +1,37 @@
+% Source page: pages-272; applied questions 01–07 and first choice explanation.
+\begin{dssubquestions}
+\item 查找失败。
+\item 查找成功，且表中只有一个关键字等于给定值 \texttt{k} 的元素。
+\item 查找成功，且表中有若干关键字等于给定值 \texttt{k} 的元素，要求一次查找能找出所有元素。
+\end{dssubquestions}
+\DSLongQuestion{有序顺序表中的元素依次为 \hfil\break 017, 094, 154, 170, 275, 503, 509, 512, 553, 612, 677, 765, 897, 908。}
+\begin{dssubquestions}
+\item 试画出对其进行折半查找的判定树。
+\item 若查找 275 或 684 的元素，将依次与表中的哪些元素比较？
+\item 计算查找成功的平均查找长度和查找不成功的平均查找长度。
+\end{dssubquestions}
+\DSLongQuestion{已知一个有序顺序表 \texttt{A[0\ldots8n-1]} 的表长为 \texttt{8n}，并且表中没有关键字相同的数据元素。假设按下述方法查找一个关键字值等于给定值 \texttt{X} 的数据元素：首先在\hfil\break\texttt{A[7],A[15],A[23],\ldots,A[8k-1],\ldots,A[8n-1]} 中进行顺序查找，若查找成功，则算法报告成功位置并返回；若不成功，则当 \texttt{A[8k-1]<X<A[8×(k+1)-1]} 时，可确定一个缩小的查找范围 \texttt{A[8k]\textasciitilde A[8×(k+1)-2]}，然后可在这个范围内执行折半查找。特殊情况：若 \texttt{X>A[8n-1]} 的关键字，则查找失败。}
+\begin{dssubquestions}
+\item 画出描述上述查找过程的判定树。
+\item 计算相等查找概率下查找成功的平均查找长度。
+\end{dssubquestions}
+\DSLongQuestion{写出折半查找的递归算法。初始调用时，\texttt{low} 为 1，\texttt{high} 为 \texttt{ST.length}。}
+\DSLongQuestion{线性表中各结点的检索概率不等时，可用如下策略提高顺序检索的效率：若找到指定的结点，则将该结点和其前驱结点（若存在）交换，使得经常被检索的结点尽量位于表的前端。试设计在顺序结构和链式结构的线性表上实现上述策略的顺序检索算法。}
+\DSLongQuestion{已知一个 $n$ 阶矩阵 $\boldsymbol A$ 和一个目标值 $k$。该矩阵无重复元素，每行从左到右升序排列，每列从上到下升序排列。请设计一个在时间上尽可能高效的算法，判断矩阵中是否存在目标值 $k$。例如，矩阵为 $\begin{bmatrix}1&4&7\\2&5&8\\3&6&9\end{bmatrix}$，目标值为 8，判断存在。要求：}
+\begin{dssubquestions}
+\item 给出算法的基本设计思想。
+\item 根据设计思想，采用 C 或 C++语言描述算法，关键之处给出注释。
+\item 说明你的算法的时间复杂度和空间复杂度。
+\end{dssubquestions}
+\DSLongQuestion{\bookhei{【2013 统考真题】}设包含 4 个数据元素的集合 $S=\{$\texttt{'do', 'for', 'repeat', 'while'}$\}$，各元素的查找概率依次为 $p_1=0.35,p_2=0.15,p_3=0.15,p_4=0.35$。将 $S$ 保存在一个长度为 4 的顺序表中，采用折半查找法，查找成功时的平均查找长度为 2.2。}
+\begin{dssubquestions}
+\item 若采用顺序存储结构保存 $S$，且要求平均查找长度更短，则元素应如何排列？应使用何种查找方法？查找成功时的平均查找长度是多少？
+\item 若采用链式存储结构保存 $S$，且要求平均查找长度更短，则元素应如何排列？应使用何种查找方法？查找成功时的平均查找长度是多少？
+\end{dssubquestions}
+\Needspace{78bp}
+\booksubsection{答案与解析}\label{subsec:linear-binary-search-answers}
+\bookgroup{单项选择题}
+\bookanswer{A}
+\begin{booktext}
+顺序查找是指从表的一端开始向另一端查找。它不要求查找表具有随机存取的特性，可以是顺序存储结构或链式存储结构。
+\end{booktext}

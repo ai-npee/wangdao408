@@ -1,0 +1,28 @@
+% Source p325 tail and printed p326. Input/output processes continue in p327.
+\begin{booktext}
+为实现设备独立性，进程应使用\bookbold{逻辑设备名}请求某类设备。由于系统只能识别\bookbold{物理设备名}，需在系统中配置一张\bookkai{逻辑设备表}（Logical Unit Table，LUT），用于建立逻辑设备名到物理设备名的映射。LUT 的每个表项包含三项内容：逻辑设备名、物理设备名和驱动程序入口地址。当进程使用某个逻辑设备名请求设备时，系统为其分配一台空闲的物理设备，并在 LUT 中建立相应表目。此后，该进程的所有 I/O 请求均通过该表项找到对应的物理设备及其驱动程序。
+
+系统中可采用两种方式设置逻辑设备表。
+\end{booktext}
+\begin{booksteps}
+\item 整个系统仅设置一张 LUT。如\booksubfigref{fig:os-io-logical-unit-table}{1}所示。所有进程的设备分配情况都记录在同一张 LUT 中，这就要求所有用户不能使用相同的逻辑设备名，适用于单用户系统。
+\item 为每个用户设置一张 LUT。如\booksubfigref{fig:os-io-logical-unit-table}{2}所示。系统仍维护全局的系统设备表（SDT）。不同用户可以使用相同的逻辑设备名，互不干扰，适用于多用户系统。
+\end{booksteps}
+\bookfigure{figures/os-05-14}{逻辑设备表（LUT）}{fig:os-io-logical-unit-table}
+\booksubsection{SPOOLing 技术（假脱机技术）}\label{subsec:os-io-spooling}
+\begin{booktext}
+为缓和 CPU 的高速性与 I/O 设备低速性之间的矛盾，操作系统引入了 SPOOLing，即\bookkai{假脱机技术}。其思想源于早期的\bookbold{脱机 I/O 方式}：依赖专用外围控制机，在主机不参与的情况下完成 I/O 操作。输入时，外围机将低速输入设备（如纸带机）上的数据预先读入高速磁盘；输出时，CPU 先将结果高速写入磁盘，再由外围机将数据送至低速输出设备（如打印机）。由于整个 I/O 过程脱离主机控制，因此称为\bookkai{脱机}。随着多道程序设计技术的发展，操作系统不再需要物理外围机，而通过专门的输入进程与输出进程，在主机直接控制下模拟外围机的功能：输入进程负责将低速输入设备的数据提前读入磁盘上的输入井；输出进程则将用户作业的输出结果暂存于磁盘的输出井，再逐步送往实际输出设备。由此，I/O 操作与 CPU 计算得以并行执行。
+\end{booktext}
+\begin{osiofigurepair}{211bp}{figures/os-05-15}{SPOOLing 系统的组成}{fig:os-io-spooling-system}
+这种以磁盘为缓冲、用软件模拟脱机 I/O 的机制，正是 SPOOLing 技术的本质。“脱机”承袭自早期脱机 I/O 的思想，“假”则体现在以\bookbold{多道程序和磁盘空间替代外围机}，进而\bookbold{将一台物理独占设备虚拟为多台逻辑设备，实现设备共享}。SPOOLing 系统的组成如\bookfigref{fig:os-io-spooling-system}所示。
+\end{osiofigurepair}
+\booktrack{SPOOLing 技术的特点（2016）}
+\begin{booktext}
+\bookkai{（1）输入井和输出井}
+
+在磁盘上开辟的两个专用存储区域。输入井模拟脱机输入的磁盘，用于暂存输入设备的数据。输出井模拟脱机输出的磁盘，用于暂存用户程序的输出数据。每个进程的输入（或输出）数据以文件形式保存（称为井文件），所有文件按顺序链接成输入队列或输出队列。
+
+\bookkai{（2）输入缓冲区和输出缓冲区}
+
+在内存中开辟的两个缓冲区。输入缓冲区暂存由输入设备送来的数据，随后传送到输入井。输出缓冲区暂存从输出井读出的数据，随后传送到输出设备。
+\end{booktext}

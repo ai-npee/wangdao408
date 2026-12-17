@@ -1,0 +1,43 @@
+\begin{booktext}
+\bookbold{解释：}\bookcircled{1} 将 rs 寄存器的内容写入暂存寄存器 Y（1 个时钟周期）；\bookcircled{2} 将 rd 寄存器中的值取出并与 Y 暂存寄存器中的值相加，结果送入 Z 暂存寄存器（1 个时钟周期）；\bookcircled{3} 将暂存寄存器 Z 中的加法结果送回 rd 寄存器（1 个时钟周期）。
+\end{booktext}
+\booknotice{在单总线数据通路中，任一时刻总线上仅允许一个数据传输。由于 ALU 是无存储能力的组合逻辑电路，运算时需要两个输入同时有效，因此需要先将一个操作数经总线送入暂存寄存器 Y；下一周期再将另一个操作数送至 ALU 的另一个输入端，Y 的输出即作为其第一个操作数。此外，ALU 输出不能直接连到总线，否则可能通过总线反馈至输入端，干扰运算结果，故需要暂存于暂存寄存器 Z 中。}
+\orgcomponent{取数指令}
+\begin{booktext}
+\bookbold{指令功能：}将主存地址为 rs 寄存器中的值的主存单元内容取出送回 rd 寄存器。
+\end{booktext}
+\begin{booksteps}
+\item \bookbold{取指阶段：}所有指令取指阶段的数据流都是相同的，此处不再赘述。
+\item \bookbold{执行阶段：}假设 rs 和 rd 寄存器的编号分别为 0001 和 0010，从发出主存读命令到主存读出数据并传输到 MDR 共需 5 个时钟周期，则执行阶段的数据流如\bookxref{tab:single-bus-load-execute-steps}{下}：
+\bookgrid{\orgmaptarget{tab:single-bus-load-execute-steps}{\begin{tabular}{c|c|c}
+\toprule
+\makebox[53bp]{时钟}&\makebox[127bp]{功能}&\makebox[127bp]{有效控制信号}\\\midrule
+C8&(rs) $\to$ MAR&rs $=$ 0001，GPRout，MARin\\\hline
+C9$\sim$C13&MEM(MAR) $\to$ MDR&MDRin，read\\\hline
+C14&(MDR) $\to$ rd&MDRout，rd $=$ 0010，GPRin\\\bottomrule
+\end{tabular}}}
+\end{booksteps}
+\begin{booktext}
+\bookbold{解释：}\bookcircled{1} 将 rs 的内容写入 MAR（1 个时钟周期）；\bookcircled{2} 读主存并将读出的数据写入 MDR（5 个时钟周期）；\bookcircled{3} 将 MDR 的内容写入 rd 寄存器（1 个时钟周期）。
+\end{booktext}
+% 印本与上一小节重号：显示忠实照录，实际超链接与上节是两个独立目标。
+{\renewcommand{\thesubsection}{\thesection.4}\booksubsection{专用结构的数据通路}\label{subsec:dedicated-datapath}}
+\begin{booktext}
+本节以单周期数据通路为例，介绍专用数据通路的设计原理。在单周期数据通路中，每条指令的取指与执行均在一个时钟周期内完成，CPU 的时钟周期必须以最耗时的指令为准。此外，由于资源无法复用，系统需要为频繁使用的功能单元（如加法器）配置多组独立的实例。同时，为避免指令获取与数据访问冲突，指令和数据被分别存储在独立的存储器中，确保两者可在同一时钟周期内并行处理。鉴于完整单周期数据通路结构较为复杂，以下将结合具体指令执行过程，逐步拆解其关键设计要点。尽管基于单周期模型，但其中的控制逻辑与数据通路设计思想同样适用于多周期、流水线等更复杂的结构。考生应在夯实基础的前提下，灵活运用所学知识。
+\end{booktext}
+\bookpoint{取指令部件的设计}
+\begin{booktext}
+每条指令的第一步都是完成取指令并计算下一条指令地址的过程。\bookfigref{fig:instruction-fetch-unit} 展示了取指令部件
+\end{booktext}
+\noindent\begin{minipage}[t]{.47\linewidth}\vspace{0bp}
+\bookfigure{figures/instruction-fetch-unit}{取指令部件的结构示意图}{fig:instruction-fetch-unit}
+\end{minipage}\hfill\begin{minipage}[t]{.52\linewidth}\vspace{0bp}
+\noindent 的结构示意图。指令存储在指令存储器中，仅支持读操作。读取指令时，只需提供指令地址，经过固定的延迟后即可输出对应的 32 位指令字。指令地址由程序计数器（PC）提供。
+
+取指令部件包含专用的下地址逻辑电路，用于计算并更新 PC 值，以确定下一条指令的地址。下地址逻辑根据当前指令类型区分不同的执行路径：
+\end{minipage}\par
+\begin{orgbullets}
+\item \bookbold{顺序执行：} 当指令为普通顺序指令时，直接计算 $\mathrm{PC}+4$ 得到下一条指令的地址。
+\item \bookbold{转移执行：} 对于分支或转移指令，需要根据指令类型计算转移目标地址。例如，beq 指令（相等转移）通过比较两个寄存器的内容决定是否转移，并根据偏移量计算新的 PC 值。
+\end{orgbullets}
+

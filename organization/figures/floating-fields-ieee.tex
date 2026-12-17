@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.62bp,
+ every node/.style={inner sep=0pt,outer sep=0pt,font=\wdsize{7.8}{9}}]
+ \foreach \height/\split/\width/\exponent/\mantissa/\detail
+  in {0/56/124/8/23/{(a) 32位单精度格式},50/69/228/11/52/{(b) 64位双精度格式}}{
+   \draw(0,\height) rectangle(\width,\height+16);
+   \draw(20,\height)--(20,\height+16) (\split,\height)--(\split,\height+16);
+   \node at(10,\height+8){符号};
+   \node at({(20+\split)/2},\height+8){阶码};
+   \node at({(\split+\width)/2},\height+8){尾数};
+   \node[anchor=south] at(10,\height-3){1位};
+   \node[anchor=south] at({(20+\split)/2},\height-3){\exponent 位};
+   \node[anchor=south] at({(\split+\width)/2},\height-3){\mantissa 位};
+   \node[anchor=north] at(\width/2,\height+21){\detail};
+ }
+\end{tikzpicture}%
+

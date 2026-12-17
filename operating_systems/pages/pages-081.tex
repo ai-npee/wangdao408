@@ -1,0 +1,39 @@
+% Source page: pages-081
+\begin{osquestionsteps}
+\item 若用非抢占式短进程优先调度算法，问这 5 个进程的平均周转时间是多少？
+\item 若采用抢占式短进程优先调度算法，问这 5 个进程的平均周转时间是多少？
+\end{osquestionsteps}
+\bookchoices[mode=two]{8.62h；6.34h}{8.62h；6.8h}{10.62h；6.34h}{10.62h；6.8h}
+\bookquestion{有 5 个批处理作业 A, B, C, D, E 几乎同时到达，其预计运行时间分别为 10, 6, 2, 4, 8，其优先级（由外部设定）分别为 3, 5, 2, 1, 4，这里 5 为最高优先级。以下各种调度算法中，平均周转时间为 14 的是（\quad）调度算法。}\label{ex:os-five-jobs-mean-turnaround}
+\oschoiceswidefirst{时间片轮转（时间片为 1）}{优先级}{先来先服务（按照顺序 10, 6, 2, 4, 8）}{短作业优先}
+\bookquestion{使用抢占式最短剩余时间优先调度算法对下列进程进行调度，总周转时间是（\quad）。}\label{ex:os-srtf-total-turnaround}
+\osprocessgrid{tab:os-srtf-exercise-arrivals}{54bp}{%
+  \(\mathrm{P}_1\)&0&3\\\hline
+  \(\mathrm{P}_2\)&1&1\\\hline
+  \(\mathrm{P}_3\)&2&4\\\hline
+  \(\mathrm{P}_4\)&3&5\\\hline
+  \(\mathrm{P}_5\)&4&2\\%
+}
+\bookchoices[mode=four]{25h}{26h}{27h}{28h}
+\bookquestion{假设系统采用多级反馈队列调度算法，系统中设置了三个不同优先级的队列 A、B 和 C，优先级 \(\mathrm{A}>\mathrm{B}>\mathrm{C}\)，A 的时间片为 10ms，B 的时间片为 20ms，C 的时间片为 30ms。当 \(t=0\) 时，进程 \(\mathrm{P}_1\) 到达，\(\mathrm{P}_1\) 所需的运行时间为 90ms；当 \(t=30\mathrm{ms}\) 时，进程 \(\mathrm{P}_2\) 到达，\(\mathrm{P}_2\) 所需的运行时间为 30ms，不考虑任何其他系统开销，进程 \(\mathrm{P}_1\) 的周转时间为（\quad）。}\label{ex:os-mlfq-turnaround}
+\bookchoices[mode=four]{90ms}{100ms}{110ms}{120ms}
+\bookquestion{分时操作系统通常采用（\quad）调度算法来为用户服务。}\label{ex:os-time-sharing-scheduling}
+\bookchoices[mode=four]{时间片轮转}{先来先服务}{短作业优先}{优先级}
+\bookquestion{在进程调度算法中，对短进程不利的是（\quad）。}\label{ex:os-short-process-disadvantage}
+\bookchoices[mode=two]{短进程优先调度算法}{先来先服务调度算法}{高响应比优先调度算法}{多级反馈队列调度算法}
+\bookquestion{假设系统中所有进程同时到达，则使进程平均周转时间最短的是（\quad）调度算法。}\label{ex:os-shortest-mean-turnaround-simultaneous}
+\bookchoices[mode=four]{先来先服务}{短进程优先}{时间片轮转}{优先级}
+\bookquestion{多级反馈队列调度算法不具备的特性是（\quad）。}\label{ex:os-mlfq-feature-exception}
+\bookchoices[mode=four]{资源利用率高}{响应速度快}{系统开销小}{并发度高}
+\bookquestion{下列调度算法中，系统开销最小的调度算法是（\quad）。}\label{ex:os-scheduling-lowest-overhead}
+\bookchoices[mode=two]{高响应比优先调度算法}{多级反馈队列调度算法}{先来先服务调度算法}{时间片轮转调度算法}
+\Needspace{43bp}
+\bookquestion{下列进程调度算法中，可能导致饥饿现象的有（\quad）。}\label{ex:os-scheduling-starvation-policies}
+\osromangridtwo{先来先服务调度算法}{短作业优先调度算法}{优先级调度算法}{时间片轮转调度算法}
+\bookchoices[mode=four]{I 和 II}{II 和 III}{II、III 和 IV}{III}
+\bookquestion{与单处理机调度相比，多处理机调度需要额外考虑的调度目标是（\quad）。}\label{ex:os-multiprocessor-goals}
+\osromanreset
+\osromanrow{\makebox[94bp][l]{\osromanitem{负载平衡}}\makebox[106bp][l]{\osromanitem{处理器亲和性}}\osromanitem{进程周转时间}}
+\bookchoices[mode=four]{I 和 II}{II 和 III}{I 和 III}{I、II 和 III}
+\bookquestion{【2009 统考真题】下列进程调度算法中，综合考虑进程等待时间和执行时间的是（\quad）。}\label{ex:os-scheduling-elapsed-and-running-2009}
+\oschoicehalfstart{时间片轮转调度算法}{短进程优先调度算法}

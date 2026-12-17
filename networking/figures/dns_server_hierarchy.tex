@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.54bp,font=\wdsize{7.55}{8.85}]
+\tikzset{dnbox/.style={draw,line width=.89bp,rounded corners=2.25bp,fill=white,inner sep=2.2bp,minimum height=17bp,align=center}}
+\node[dnbox,minimum height=25bp,minimum width=51bp](r)at(26,121){根域名服务器};
+\node[dnbox,minimum width=44bp](a)at(-53,84){com域名\\服务器};
+\node[dnbox,minimum width=18bp](b)at(-14,86){…};
+\node[dnbox,minimum width=50bp](c)at(26,85){org域名\\服务器};
+\node[dnbox,minimum width=18bp](d)at(65,86){…};
+\node[dnbox,minimum width=54bp](e)at(105,85){cn域名服务器};
+\node[dnbox,minimum width=67bp](aa)at(-53,33){cskaoyan.com域\\名服务器};
+\node[dnbox,minimum width=26bp](cc)at(27,33){…};
+\node[dnbox,minimum width=53bp](ee)at(105,42){edu.cn域名\\服务器};
+\node[dnbox,minimum width=55bp](eee)at(104,10){hust.edu.cn域名\\服务器};
+\draw(r.south)--(26,101) (-53,101)--(105,101) (a.north)--(-53,101) (b.north)--(-14,101) (c.north)--(26,101) (d.north)--(65,101) (e.north)--(105,101);
+\draw(a.south)--(aa.north) (c.south)--(cc.north) (e.south)--(ee.north) (ee.south)--(eee.north);
+\draw[dashed,black!62](-143,104)--(135,104) (-143,65)--(135,65);
+\foreach \y/\lab in {122/根域名服务器,84/顶级域名服务器,33/权限域名服务器}{\node[anchor=west,inner sep=0bp]at(-143,\y){\lab};}
+\end{tikzpicture}

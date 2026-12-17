@@ -1,0 +1,38 @@
+% Printed body page 107, completes choice question 12.
+\bookchoices[mode=vertical]{磁盘的格式化容量比非格式化容量小}{扇区中包含数据、地址和校验等信息}{磁盘存储器的最小读/写单位为 1 字节}{磁盘存储器由磁盘控制器、磁盘驱动器和盘片组成}
+\bookgroup{综合应用题}
+\bookquestion{某个硬磁盘共有 4 个记录面，存储区域内半径为 10cm，外半径为 15.5cm，道密度为 60 道/cm，外层位密度为 600bit/cm，转速为 6000 转/分。}\label{ex:external-memory-practice01}
+\begin{booksteps}
+\item 硬磁盘的磁道总数是多少？
+\item 硬磁盘的容量是多少？
+\item 将长度超过一个磁道容量的文件记录在同一个柱面上是否合理？
+\item 采用定长数据块记录格式，直接寻址的最小单位是什么？寻址命令中磁盘地址如何表示？
+\item 假定每个扇区的容量为 512B，每个磁道有 12 个扇区，寻道的平均等待时间为 10.5ms，试计算磁盘平均存取一个扇区的时间。
+\end{booksteps}
+\booksubsection{答案与解析}
+\bookgroup{单项选择题}
+\organswer{B}{ex:external-memory-q01}
+\begin{booktext}
+闪存是在 $\mathrm{E^2PROM}$ 的基础上发展起来的，本质上是只读存储器。RAID 将多个物理盘组成像单个逻辑盘，不会影响磁记录密度，也不可能提高磁盘利用率。在磁盘的格式化过程中，要对磁盘划分扇区，每个扇区要写入一些控制信息，扇区尾部还要留有一定的空隙，这些均需占用一些存储空间，因此导致格式化后的实际容量比非格式化的容量要小。
+\end{booktext}
+\organswer{A}{ex:external-memory-q02}
+\begin{booktext}
+因为每个盘面对应一个磁头，所以盘面号和磁头号是同一个概念，显然 A 的说法是错误的，磁盘地址应该由磁道号（柱面号）、磁头号（盘面号）和扇区号组成。
+\end{booktext}
+\organswer{D}{ex:external-memory-q03}
+\begin{booktext}
+磁盘存储器以成批（组）方式进行数据读/写，CPU 中没有那么多通用寄存器用于存放交换的数据，且磁盘与通用寄存器的传输速率相差过大，因此磁盘存储器通常直接和主存交换信息。
+\end{booktext}
+\organswer{C}{ex:external-memory-q04}
+\begin{booktext}
+磁盘存取的步骤为：启动磁头、寻找磁道（寻道时间）、查找扇区（旋转等待时间）、传输数据，转速提高对寻道时间无影响；存取速度取决于所有步骤的时间，虽然会提高，但不会提高一倍；平均旋转等待时间为旋转半圈的时间，因此会减少一半；转速提高则传输速率也提高。
+\end{booktext}
+\organswer{B}{ex:external-memory-q05}
+\begin{booktext}
+固态硬盘的擦除以块为单位，读/写以页为单位，选项 B 错误。固态硬盘的写入速度比读取速度要慢很多，因为在写入时需要擦除，且写入次数有限，否则相应块就会因为磨损而无法再次写入。
+\end{booktext}
+\organswer{D}{ex:external-memory-q06}
+\begin{booktext}
+固态硬盘基于闪存技术，没有机械部件，随机读/写不需要机械操作，因此速度明显高于磁盘，选项 A 和 B 正确。选项 C 已在考点讲解中解释过。SSD 常用作外存而非主存，选项 D 错误。
+\end{booktext}
+

@@ -1,0 +1,47 @@
+% Printed body page 82.
+\organswer{D}{ex:memory-overview-q09}
+\begin{booktext}
+在存储器分层结构中，寄存器在 CPU 中，因此速度最快，Cache 次之，主存再次之，最慢的是辅存（如磁盘、光盘等）。
+\end{booktext}
+\organswer{A}{ex:memory-overview-q10}
+\begin{booktext}
+主存和辅存之间的数据调动是由硬件和操作系统共同完成的，仅对应用级程序员透明。CPU 与主存可直接交换信息。
+\end{booktext}
+\organswer{C}{ex:memory-overview-q11}
+\begin{booktext}
+每个存取周期读出 $\mathrm{16bit}=2\mathrm{B}$，因此数据传输速率为 $2\mathrm{B}\div(250\times10^{-9})\mathrm{s}$，即 $8\times10^6\mathrm{B/s}$。
+\end{booktext}
+\booksection{主存储器}\label{sec:primary-memory}
+\booksubsection{半导体随机存取存储器}\label{subsec:semiconductor-ram}
+\begin{booktext}
+随机存取存储器（RAM）分为\bookbold{静态 RAM}（SRAM）和\bookbold{动态 RAM}（DRAM），二者均为\bookbold{易失性存储器}。现代计算机中，主存主要采用 DRAM，而 Cache 使用 SRAM。
+\end{booktext}
+\bookpoint{SRAM 的工作原理}
+\begin{booktext}
+地址相同的多个存储元构成一个存储单元。若干存储单元的集合构成存储体。
+
+SRAM 的存储元基于\bookbold{双稳态触发器}（六晶体管 MOS）利用电路的两个稳定状态分别表示二进制 0 和 1。其静态特性体现在：读操作为非破坏性读出，因此无须再生。
+
+SRAM 的存取速度快，但集成度低、功耗较大、成本高，通常用于高速缓冲存储器。
+\end{booktext}
+\bookpoint{DRAM 的工作原理}
+\begin{booktext}
+与 SRAM 不同，DRAM 利用栅极电容上的\bookbold{电荷}来存储信息：有电荷表示 1，无电荷表示 0。其基本存储元仅由一个晶体管和一个电容构成，结构简单，因而集成度远高于 SRAM。
+\end{booktext}
+\booktrack{需要刷新的存储芯片：SDRAM（2015）}
+\begin{booktext}
+DRAM 具有\bookbold{价低、功耗小、容量大}等优势。但同时也存在明显局限：存取速度较慢；电荷会因漏电而逐渐丢失，必须定时刷新以维持数据；且读出过程为破坏性读出，需在读取后立即再生。因此，DRAM 被广泛用于大容量主存系统，在成本、容量与性能之间取得良好平衡。
+\end{booktext}
+\bookpoint{存储芯片的组成}
+\begin{booktext}
+如\bookfigref{fig:memory-chip} 所示，存储芯片由存储体、I/O 读/写电路、地址译码器和控制电路等部分组成。前文介绍的 DRAM 芯片的存储阵列结构，正是此图中\bookbold{存储矩阵}的核心构成部分。
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{存储体}（存储矩阵）。是存储单元的集合，通过行选择线（X）和列选择线（Y）共同选中目标单元。位于相同行列交叉点上的多个位（位平面数）被同时读/写。
+\item \bookkai{地址译码器}。用来将输入地址转换为译码输出线上的高电平信号，以驱动相应的读/写电路。地址译码方式有\bookbold{单译码法}（一维译码）和\bookbold{双译码法}（二维译码）两种：
+\begin{orgbullets}
+\item 单译码法。仅使用一个行译码器，同一行中所有存储单元的字线相连，构成一个字，可被同时读/写。其缺点是译码器输出线数量过多。
+\item 双译码法。如\bookfigref{fig:memory-chip} 所示，地址译码器分为 X（行）和 Y（列）两个部分，通过行与列的交叉点唯一确定一个存储单元。这是当前 DRAM 芯片普遍采用的译码结构。
+\end{orgbullets}
+\item I/O 电路。用于控制被选中存储单元的读/写，具有放大信号的作用。
+

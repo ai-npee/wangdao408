@@ -1,0 +1,14 @@
+% Source page: pages-269; the native two-row index table and the four block-start arrows.
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,font=\wdsize{7.8}{9.2},every node/.style={inner sep=.9bp}]
+\node[anchor=east]at(0,0){查找表};
+\node[anchor=east]at(78,37){索引表};
+\foreach \v[count=\i from 0] in {24,21,6,11,8,22,32,31,54,72,61,78,88,83}{
+ \draw({16*\i},-5)rectangle({16*(\i+1)},5);
+ \node at({16*\i+8},0){\v};}
+\foreach \v/\start/\idx in {24/1/0,54/7/1,78/10/2,88/13/3}{
+ \draw({80+17*\idx},27)rectangle({80+17*(\idx+1)},47);
+ \draw({80+17*\idx},37)--({80+17*(\idx+1)},37);
+ \node at({80+17*\idx+8.5},42){\v};
+ \node at({80+17*\idx+8.5},32){\start};
+ \draw[->]({80+17*\idx+8.5},27)--({16*(\start-1)+8},5);}
+\end{tikzpicture}

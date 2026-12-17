@@ -1,0 +1,27 @@
+% Source page: pages-235. Starts with application Q16 table; ends with complete Q19 and its footnote.
+\osmemorypracticegrid{tab:os-vmem-practice-page-table-2010}{@{}C{42bp}|C{42bp}|C{42bp}|C{42bp}@{}}{页\quad 号&页 框 号&装入时刻&访 问 位\\\hline
+0&7&130&1\\\hline 1&4&230&1\\\hline 2&2&200&1\\\hline 3&9&160&1}
+\osmemoryextext{当该进程执行到时刻 260 时，要访问逻辑地址为 17CAH 的数据。回答下列问题：}
+\begin{ospairexercise}{152bp}{figures/os-vmem-app16-clock-ring}{fig:os-vmem-practice-clock-ring}
+\noindent\hspace*{40bp}\parbox[t]{\dimexpr\linewidth-40bp\relax}{\bookkai{1）该逻辑地址对应的页号是多少？\par
+2）若采用先进先出（FIFO）置换算法，则该逻辑地址对应的物理地址是多少？要求给出计算过程。若采用时钟（Clock）置换算法，则该逻辑地址对应的物理地址是多少？要求给出计算过程。设搜索下一页的指针沿顺时针方向移动，且当前指向 2 号页框，如\bookxref{fig:os-vmem-practice-clock-ring}{右图}所示。}}\par
+\end{ospairexercise}
+\bookquestion{\bookkai{【2012 统考真题】某请求分页系统的页面置换策略如下：从 0 时刻开始扫描，每隔 5 个时间单位扫描一轮驻留集（扫描时间忽略不计）且本轮未被访问过的页框将被系统回收，并放入空闲页框链尾，其中内容在下一次分配之前不清空。当发生缺页时，若该页曾被使用过且还在空闲页框表中，则重新放回进程的驻留集中；否则，从空闲页框链表头部取出一个页框。}}\label{ex:os-virtual-memory-app-17}
+\osmemoryextext{忽略其他进程的影响和系统开销。初始时进程驻留集为空。目前系统空闲页的页框号依次为 32, 15, 21, 41。进程 P 依次访问的\(<\)虚拟页号, 访问时刻\(>\)为\(<1,1>,<3,2>,<0,4>,<0,6>,<1,11>,<0,13>,<2,14>\)。请回答下列问题：}
+\osmemoryextext{1）当虚拟页为\(<0,4>\)时，对应的页框号是什么？}
+\osmemoryextext{2）当虚拟页为\(<1,11>\)时，对应的页框号是什么？说明理由。}
+\osmemoryextext{3）当虚拟页为\(<2,14>\)时，对应的页框号是什么？说明理由。}
+\osmemoryextext{4）这种方法是否适合于时间局部性好的程序？说明理由。}
+\bookquestion{\bookkai{【2015 统考真题】某计算机系统按字节编址，采用二级页表的分页存储管理方式，虚拟地址格式\bookxref{fig:os-vmem-practice-address-2015}{如下所示}：}}\label{ex:os-virtual-memory-app-18}
+\osproofexerciseimage{figures/os-vmem-app18-address}{fig:os-vmem-practice-address-2015}
+\osmemoryextext{请回答下列问题：}
+\osmemoryextext{1）页和页框的大小各为多少字节？进程的虚拟地址空间大小为多少页？}
+\osmemoryextext{2）若页目录项和页表项均占 4B，则进程的页目录和页表共占多少页？写出计算过程。}
+\osmemoryextext{3）若某指令周期内访问的虚拟地址为 0100 0000H 和 0111 2048H，则进行地址转换时共访问多少个二级页表？说明理由。}
+\bookquestion{\bookkai{【2017 统考真题】假定 2017 年题 44\osnumberedfootnote{本题信息关联了 2017 年计算机组成原理的两道统考真题（2.3.5 节、4.3.5 节），需要结合复习。}给出的计算机 M 采用二级分页虚拟存储管理方式，虚拟地址格式\bookxref{fig:os-vmem-practice-address-2017}{如下}：}}\label{ex:os-virtual-memory-app-19}
+\osproofexerciseimage{figures/os-vmem-app19-address}{fig:os-vmem-practice-address-2017}
+\osmemoryextext{请针对 2017 年题 43 的函数 f1 和题 44 中的机器指令代码，回答下列问题。}
+\osmemoryextext{1）函数 f1 的机器指令代码占多少页？}
+\osmemoryextext{2）取第一条指令（push ebp）时，若在进行地址变换的过程中需要访问内存中的页目录和页表，则会分别访问它们各自的第几个表项（编号从 0 开始）？}
+% Final subquestion is printed at the top of p236.
+\osmemoryextext{3）M 的 I/O 采用中断控制方式。若进程 P 在调用 f1 前通过 scanf()获取 n 的值，则在执行 scanf() 的过程中，进程 P 的状态会如何变化？CPU 是否会进入内核态？}

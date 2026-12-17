@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.62bp,t/.style={font=\fontsize{7.4bp}{8.4bp}\selectfont,inner sep=0bp},>=Stealth]
+\draw(0,0)rectangle(94,65);
+\draw[dashed](0,65)--(0,80.5)--(94,80.5)--(94,65);
+\foreach \i in {1,2,3}{\draw(0,{16.25*\i})--(94,{16.25*\i});}
+\node[t]at(8,-13){I/O请求}; \node[t]at(88,-13){I/O应答};
+\foreach \y/\lab/\action in {8.1/用户层软件/{产生I/O请求；格式化I/O；SPOOLing},24.4/设备独立性软件/{映射；保护；分块；缓冲；分配},40.6/设备驱动程序/{设置设备寄存器；检查状态},56.9/中断处理程序/{},73.1/硬件/{执行I/O操作}}{
+ \node[t]at(47,\y){\lab}; \node[t,anchor=west]at(98,\y){\action};
+ \draw[->](6.9,{\y-14.5})--(6.9,{\y-1.5});
+ \draw[->](86.6,{\y-1.5})--(86.6,{\y-14.5});
+}
+\end{tikzpicture}

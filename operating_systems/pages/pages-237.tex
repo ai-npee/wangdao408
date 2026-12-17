@@ -1,0 +1,51 @@
+% Source page: pages-237. First prose belongs to application Q22 of p236.
+\osmemoryextext{进程 P 的页表起始虚拟地址为 B8C0 0000H，被装载到从物理地址 6540 0000H 开始的连续主存空间中。请回答下列问题，要求答案用十六进制表示。}
+\osmemoryextext{1）CPU 在执行进程 P 的过程中，访问虚拟地址 1234 5678H 时发生了缺页异常，经过缺页异常处理和 MMU 地址转换后得到的物理地址是 BAB4 5678H。在此次缺页异常处理过程中，需要为所缺页分配页框并更新相应的页表项，该页表项的虚拟地址和物理地址分别是什么？该页表项中的页框号更新后的值是什么？}
+\osmemoryextext{2）进程 P 的页表所在页的页号是什么？该页对应的页表项的虚拟地址是什么？该页表项中的页框号是什么？}
+\booksubsection{答案与解析}\label{subsec:os-virtual-memory-solutions}
+\bookgroup{单项选择题}
+\oskeepanswer{D}
+\begin{booktext}
+选项 A、B 显然错误。编址空间大小由虚拟地址位数决定，与磁盘容量无关。虚拟内存管理必须依赖硬件支持，如地址变换机构、缺页中断机构及存储管理单元等，仅靠软件无法实现。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+对于顺序执行程序，缺页中断的次数等于其访问的页帧数。因为页面尺寸增大，存放程序需要的页帧数就减少，所以缺页中断的次数也会减少。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+缺页中断是访存指令引起的，说明所要访问的页面不在内存中，进行缺页中断处理并调入所要访问的页后，访存指令显然应该重新执行。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+虚拟存储技术并未实际扩充内存、外存，而是采用相关技术相对地扩充主存。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+在非虚拟存储器中，作业必须全部装入内存且在运行过程中也一直驻留内存；在虚拟存储器中，作业不必全部装入内存且在运行过程中也不用一直驻留内存，这是两者的主要区别之一。
+\end{booktext}
+\oskeepanswer{A}
+\begin{booktext}
+多次性、对换性和离散性是虚拟内存的特征，一次性则是传统存储系统的特征。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+虚拟存储技术基于程序的局部性原理。局部性越好，虚拟存储系统越能更好地发挥作用。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+请求分页存储管理方式和基本分页存储管理方式的区别是，前者采用虚拟技术，因此开始运行时，不必将作业全部一次性装入内存，而后者不是。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+通常所说的“存储保护”的基本含义是防止程序间相互越界访问。存储保护可以保证多个程序在共享主存时不相互覆盖或非法访问，从而保证系统的正常运行和安全性。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+在页式虚拟存储管理中，程序的逻辑地址和物理地址是不一致的，而且物理地址是在程序运行时才确定的，因此，程序的链接也必须在运行时进行，不能在装入时或编译时进行。运行时动态链接是一种在程序执行过程中，根据需要动态地将目标模块装入内存并进行链接的技术。
+\end{booktext}
+\oskeepanswer{A}
+\begin{booktext}
+程序访问内存时使用的是虚拟地址，操作系统负责将其转换为物理地址。
+\end{booktext}
+% Answer 12 crosses original pp237–238.

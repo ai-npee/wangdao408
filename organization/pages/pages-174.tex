@@ -1,0 +1,76 @@
+在结果溢出时，同样置 $\mathrm{CF}=1$ 和 $\mathrm{OF}=1$。无符号乘法以 CF 判断溢出，有符号乘法则以 OF 为准。
+\item \bookbold{idiv 指令}。有符号整数除法指令，仅指定除数。被除数为 edx:eax 组成的 64 位有符号数（edx 为高 32 位，eax 为低 32 位）。执行后，商存入 eax，余数存入 edx。其语法如下：
+\begin{bookcode}
+idiv <reg32>
+idiv <mem>
+\end{bookcode}
+举例：
+\begin{bookcode}
+idiv ebx
+idiv dword ptr [var]
+\end{bookcode}
+无符号整数除法指令 div 的格式与 idiv 的完全一致，仅对操作数的解释不同。
+\item \bookbold{and/or/xor 指令}。分别执行按位与、或、异或操作，结果存入第一个操作数。其语法如下：
+\begin{bookcode}
+and <reg>,<reg> / or <reg>,<reg> / xor <reg>,<reg>
+and <reg>,<mem> / or <reg>,<mem> / xor <reg>,<mem>
+and <mem>,<reg> / or <mem>,<reg> / xor <mem>,<reg>
+and <reg>,<con> / or <reg>,<con> / xor <reg>,<con>
+and <mem>,<con> / or <mem>,<con> / xor <mem>,<con>
+\end{bookcode}
+举例：
+\begin{bookcode}
+and eax, 0fH                   #将 eax 的高 28 位置 0，低 4 位保持不变
+xor edx, edx                   #将 edx 清零
+\end{bookcode}
+\item \bookbold{not 指令}。按位取反指令，将操作数的每一位 0 变 1、1 变 0。其语法如下：
+\begin{bookcode}
+not <reg>
+not <mem>
+\end{bookcode}
+举例：
+\begin{bookcode}
+not byte ptr [var]              #将地址 var 处的 1 字节内容按位取反
+\end{bookcode}
+\item \bookbold{neg 指令}。取负指令，计算操作数的二进制补码（$-x$）。其语法如下：
+\begin{bookcode}
+neg <reg>
+neg <mem>
+\end{bookcode}
+举例：
+\begin{bookcode}
+neg eax                         #eax ← -eax
+\end{bookcode}
+\item \bookbold{shl/shr 指令}。逻辑移位指令：shl 为逻辑左移，shr 为逻辑右移，第一个操作数为被移位数，第二个操作数为移位位数。其语法如下：
+\begin{bookcode}
+shl <reg>,<con8> / shr <reg>,<con8>
+shl <mem>,<con8> / shr <mem>,<con8>
+shl <reg>,<cl> / shr <reg>,<cl>
+shl <mem>,<cl> / shr <mem>,<cl>
+\end{bookcode}
+举例：
+\begin{bookcode}
+shl eax, 1                      #eax 逻辑左移 1 位
+shr ebx, cl                     #ebx 逻辑右移 n 位（n 为 cl 中的值）
+\end{bookcode}
+\end{booksteps}
+\orgcomponent{控制流指令}
+\begin{booktext}
+x86 处理器通过\bookkai{指令指针寄存器} EIP（相当于程序计数器即 PC）指示当前执行指令的地址。每条指令执行后，EIP 自动指向下一条指令。EIP 不能直接访问，但可通过控制流指令修改。程序中常用标签（label）标记指令地址，例如：
+\end{booktext}
+\begin{bookannotatedcode}
+        指令¤bookcircled«1»
+begin:  指令¤bookcircled«2»
+        指令¤bookcircled«3»
+\end{bookannotatedcode}
+\begin{booktext}
+此处标签 begin 指向第二条指令，控制流指令通过标签实现转移。
+\end{booktext}
+\booktrack{无条件转移指令的指令格式（2021）}
+\begin{booksteps}
+\item \bookbold{jmp 指令}。无条件转移到 label 标签所指示的地址继续执行。其语法如下：
+\begin{bookcode}
+jmp <label>
+\end{bookcode}
+\end{booksteps}
+

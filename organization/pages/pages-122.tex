@@ -1,0 +1,25 @@
+\orgquestioncontinues{假定 int 型数据用 32 位补码表示，程序编译时，i、j 和 sum 均分配在寄存器中，数组 a 按行优先方式存放，其首地址为 320（十进制数）。请回答下列问题，要求说明理由或给出计算过程。}
+\begin{booksteps}
+\item 不考虑用于 Cache 一致性维护和替换算法的控制位，数据 Cache 的总容量为多少？
+\item 数组元素 a[0][31] 和 a[1][1] 各自所在的主存块对应的 Cache 行号是多少（Cache 行号从 0 开始）？
+\item 程序 A 和 B 的数据访问命中率各是多少？哪个程序的执行时间更短？
+\end{booksteps}
+\bookquestion{【2013 统考真题】某 32 位计算机，CPU 主频为 800MHz，Cache 命中时的 CPI 为 4，Cache 块大小为 32B；主存采用 8 体交叉存储方式，每个体的存储字长为 32 位、存取周期为 40ns；存储器总线宽度为 32 位，总线时钟频率为 200MHz，支持突发传送总线事务。每次读突发传送总线事务的过程包括：传送首地址和命令、存储器准备数据、传送数据。每次突发传送 32B，传送地址或 32 位数据均需要一个总线时钟周期。请回答下列问题，要求给出理由或计算过程。}\label{ex:cache-comprehensive-q05}
+\begin{booksteps}
+\item CPU 和总线的时钟周期各为多少？总线的带宽（最大数据传输速率）为多少？
+\item Cache 缺失时，需要用几个读突发传送总线事务来完成一个主存块的读取？
+\item 存储器总线完成一次读突发传送总线事务所需的时间是多少？
+\item 若程序 BP 执行过程中共执行了 100 条指令，平均每条指令需进行 1.2 次访存，Cache 缺失率为 5\%，不考虑替换等开销，则 BP 的 CPU 执行时间是多少？
+\end{booksteps}
+\bookquestion{【2020 统考真题】假定主存地址为 32 位，按字节编址，指令 Cache 和数据 Cache 与主存之间均采用 8 路组相联映射方式，直写法（Write Through）和 LRU 算法，主存块大小为 64B，数据区容量各为 32KB。开始时 Cache 均为空。请回答下列问题。}\label{ex:cache-comprehensive-q06}
+\begin{booksteps}
+\item Cache 每一行中标记、LRU 位各占几位？是否有修改位？
+\item 有如下 C 语言程序段：
+\begin{bookcode}
+for (k = 0; k < 1024; k++)
+s[k] = 2 * s[k];
+\end{bookcode}
+若数组 s 及其变量 k 均为 int 型，int 型数据占 4B，变量 k 分配在寄存器中，数组 s 在主存中的起始地址为 0080 00C0H，则在该程序段执行过程中，访问数组 s 的数据 Cache 缺失次数为多少？
+\item 若 CPU 最先开始的访问操作是读取主存单元 0001 0003H 中的指令，简要说明从 Cache 中访问该指令的过程，包括 Cache 缺失处理过程。
+\end{booksteps}
+

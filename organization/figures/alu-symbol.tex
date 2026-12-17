@@ -1,0 +1,17 @@
+% Source figure 2.7, ALU symbol.
+\begin{tikzpicture}[x=.42bp,y=-.42bp,line width=.6bp,
+ every node/.style={inner sep=0pt,outer sep=0pt,font=\fontsize{8bp}{9bp}\selectfont},
+ signal/.style={-{Stealth[length=5bp,width=2.6bp]}}]
+\draw(100,0)--(172,29)--(172,114)--(100,144)--(100,87)--(114,71)--(100,56)--cycle;
+\node[rotate=90]at(140,73){ALU};
+\draw[signal](18,29)--(100,29);\node[anchor=east]at(11,29){$A$};
+\draw[signal](18,114)--(100,114);\node[anchor=east]at(11,114){$B$};
+\draw[signal](122,-25)--(122,8);\node[anchor=east]at(113,-29){ALUop};
+\draw[signal](156,-26)--(156,22);\node at(156,-41){$C_{\mathrm{in}}$};
+\draw[signal](143,126)--(143,171);\node[anchor=west]at(151,170){$C_{\mathrm{out}}$};
+\draw[signal](172,72)--(313,72);\node[anchor=west]at(317,73){$F$};
+\foreach \y/\t in {42/ZF,56/OF,86/SF,100/CF}{
+ \draw[signal](172,\y)--(240,\y);\node[anchor=west]at(244,\y){\t};}
+\foreach \x/\y/\n in {52/29/n,52/114/n,282/72/n,122/-18/s}{
+ \draw(\x-6,\y+6)--(\x+6,\y-6);\node at(\x+7,\y+14){$\n$};}
+\end{tikzpicture}%

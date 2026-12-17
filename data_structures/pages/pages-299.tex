@@ -1,0 +1,29 @@
+% Source page: pages-299; tree-search choice answers 26 continuation through opening 31.
+\begin{booktext}
+画图法：先画出 $T_1$ 和 $T_2$；然后新建一个根结点，连接 $T_2$、$T_1$ 构成 $T_3$；新建一个根结点，连接 $T_3$、$T_2$ 构成 $T_4$……直到画出 $T_6$，可知 $T_6$ 的结点数为 20。
+
+排除法：对于选项 A，高度为 6、结点数为 12 的树怎么也无法达到平衡。对于选项 C，结点较多时，考虑较极端的情形，即第 6 层只有最左叶子的完全二叉树刚好有 32 个结点，虽然满足平衡的条件，但显然再删去部分结点依然不影响平衡，不是最少结点的情况。同理，选项 D 错误。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+由于在二叉排序树中插入结点的位置是一个新的叶结点，若删除的是叶结点，则重新插入后得到的二叉排序树与原来的二叉排序树相同。若删除的是非叶结点，在删除过程中会找其他结点填补，重新插入后变成叶结点，则得到的二叉排序树与原来的二叉排序树不同。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+利用 7 个关键字构建平衡二叉树 $T$，平衡因子为 0 的分支结点个数为 3，构建的平衡二叉树及构造与调整过程如\bookxref{fig:avl-insert-seven-ascending-answer-28}{下图}所示。
+\end{booktext}
+\begin{bookmap}\booktargettop{fig:avl-insert-seven-ascending-answer-28}{\input{figures/avl-insert-seven-ascending-answer-28}}\end{bookmap}
+\bookanswer{D}
+\begin{booktext}
+大多数教材将平衡二叉树定义为一种高度平衡的二叉排序树，二叉排序树的中序序列是一个升序序列，而题意正好相反。由此可知，命题老师认为平衡二叉树仅为一棵满足高度平衡的二叉树，不一定是二叉排序树。只有两个结点的平衡二叉树的根结点的度为 1，选项 A 错误。中序遍历后得到一个降序序列（与二叉排序树正好相反），树中最大元素一定无左子树（可能有右子树），这与二叉排序树也正好相反，也因此不一定是叶结点，选项 B 错误，选项 D 正确。最后插入的结点可能会导致平衡调整，而不一定是叶结点，选项 C 错误。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+根据二叉排序树的特性：中序遍历（LNR）得到的是一个递增序列。\bookxref{fig:bst-node-order-question-30}{图中}二叉排序树的中序遍历序列为 $x_1,x_3,x_5,x_4,x_2$，可知 $x_3<x_5<x_4$。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+在非空平衡二叉树中插入结点，在失去平衡调整前，一定插入在叶结点的位置。
+
+若删除的是 $T_1$ 的叶结点，则删除后平衡二叉树可能不会失去平衡，即不会发生调整，再插入此结点得到的二叉平衡树 $T_1$ 与 $T_3$ 相同；若删除后平衡二叉树失去平衡而发生调整，再插入结点得到的二叉平衡树 $T_3$ 与 $T_1$ 可能不同。说法 I 正确。例如，如\bookxref{fig:avl-reinsertion-leaf-answer-31}{下图}所示，删除结点 0，平衡二叉树失衡调整，再插入结点 0 后，平衡二叉树和以前不同。
+\end{booktext}

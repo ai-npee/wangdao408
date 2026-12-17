@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.9}{9.5},line width=.6bp,
+ block/.style={draw,line width=.75bp,minimum height=19bp,inner sep=0,fill=white}]
+\path[use as bounding box] (-3,-1) rectangle (234,82);
+\draw[line width=1.06bp] (0,40)--(229,40);
+\node[inner sep=0,anchor=south] at (46.4,42.2){系统总线};
+\foreach \x/\lab in {17/CPU,64/主存,111/显卡,158/磁盘接口}{
+ \draw (\x,40)--(\x,64);
+ \node[block,minimum width=34.5bp] at (\x,72.3){\lab};
+}
+\foreach \x/\w/\lab in {11.7/27/BIOS,50.9/35.6/计时器,100.1/45.8/DMA控制器,153.4/45.8/中断控制器}{
+ \draw (\x,40)--(\x,18);
+ \node[block,minimum width=\w bp] at (\x,9.5){\lab};
+}
+\foreach \x in {185.5,193.7,201.9,210.1,218.3}{
+ \draw (\x,40)--(\x,50);
+ \draw[fill=white] ({\x-1.55},50) rectangle ({\x+1.55},81.8);
+}
+\node[inner sep=0,anchor=west] at (223.5,66.3){\shortstack{扩\\展\\槽}};
+\draw (201.9,40)--(201.9,8);
+\node[block,minimum height=12.3bp,minimum width=39.5bp] at (201.9,25){I/O接口};
+\node[block,minimum height=12.3bp,minimum width=39.5bp] at (201.9,6.3){I/O设备};
+\end{tikzpicture}
+

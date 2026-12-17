@@ -1,0 +1,36 @@
+% Printed body page 64; continues the code example from p63.
+\begin{bookcode}
+struct{
+int        a;
+char       b;
+short      c;
+}record;
+record.a = 273;
+\end{bookcode}
+\orgquestioncontinues{若 record 变量的首地址为 0xC008，地址 0xC008 中的内容及 record.c 的地址分别为（\quad）。}
+\bookchoices[mode=four]{0x00, 0xC00D}{0x00, 0xC00E}{0x11, 0xC00D}{0x11, 0xC00E}
+\bookquestion{【2013 统考真题】某数采用 IEEE 754 单精度浮点数格式表示为 C640 0000H，则该数的值是（\quad）。}\label{ex:float-q31}
+\bookchoices[mode=four]{$-1.5\times2^{13}$}{$-1.5\times2^{12}$}{$-0.5\times2^{13}$}{$-0.5\times2^{12}$}
+\bookquestion{【2014 统考真题】float 型数据常用 IEEE 754 单精度浮点格式表示。假设两个 float 型变量 x 和 y 分别存放在 32 位寄存器 f1 和 f2 中，若 (f1) $=\mathrm{CC90\ 0000H}$，(f2) $=\mathrm{B0C0\ 0000H}$，则 x 和 y 之间的关系为（\quad）。}\label{ex:float-q32}
+\bookchoices[mode=two]{$\mathrm{x}<\mathrm{y}$ 且符号相同}{$\mathrm{x}<\mathrm{y}$ 且符号不同}{$\mathrm{x}>\mathrm{y}$ 且符号相同}{$\mathrm{x}>\mathrm{y}$ 且符号不同}
+\bookquestion{【2015 统考真题】下列有关浮点数加减运算的叙述中，正确的是（\quad）。}\label{ex:float-q33}
+\orgromantwo{对阶操作不会引起阶码上溢或下溢}{右规和尾数舍入都可能引起阶码上溢}{左规时可能引起阶码下溢}{尾数溢出时结果不一定溢出}
+\bookchoices[mode=four]{仅 II、III}{仅 I、II、IV}{仅 I、III、IV}{I、II、III、IV}
+\bookquestion{【2016 统考真题】某计算机字长为 32 位，按字节编址，采用小端方式存放数据。假定有一个 double 型变量，其机器数表示为 1122 3344 5566 7788H，存放在以 0000 8040H 开始的连续存储单元中，则存储单元 0000 8046H 中存放的是（\quad）。}\label{ex:float-q34}
+\bookchoices[mode=four]{22H}{33H}{77H}{66H}
+\bookquestion{【2018 统考真题】IEEE 754 单精度浮点格式表示的数中，最小的规格化正数是（\quad）。}\label{ex:float-q35}
+\bookchoices[mode=four]{$1.0\times2^{-126}$}{$1.0\times2^{-127}$}{$1.0\times2^{-128}$}{$1.0\times2^{-149}$}
+\bookquestion{【2018 统考真题】某 32 位计算机按字节编址，采用小端方式。若语句“int i = 0;”对应指令的机器代码为“C7 45 FC 00 00 00 00”，则语句“int i $=-64$;”对应指令的机器代码是（\quad）。}\label{ex:float-q36}
+\bookchoices[mode=two]{C7 45 FC C0 FF FF FF}{C7 45 FC 0C FF FF FF}{C7 45 FC FF FF FF C0}{C7 45 FC FF FF FF 0C}
+\bookquestion{【2020 统考真题】在按字节编址、采用小端方式的 32 位计算机中，按边界对齐方式为以下 C 语言结构型变量 a 分配存储空间：}\label{ex:float-q37}
+\begin{bookcode}
+struct record{
+    short  x1;
+    int    x2;
+} a;
+\end{bookcode}
+\orgquestioncontinues{若 a 的首地址为 2020 FE00H，a 的成员变量 x2 的机器数为 1234 0000H，则其中 34H 所在存储单元的地址是（\quad）。}
+\bookchoices[mode=four]{2020 FE03H}{2020 FE04H}{2020 FE05H}{2020 FE06H}
+\bookquestion{【2020 统考真题】已知有符号整数用补码表示，float 型数据用 IEEE 754 标准表示，假定变量 $x$ 的类型只可能是 int 或 float，当 $x$ 的机器数为 C800 0000H 时，$x$ 的值可能是（\quad）。}\label{ex:float-q38}
+\bookchoices[mode=four]{$-7\times2^{27}$}{$-2^{16}$}{$2^{17}$}{$25\times2^{27}$}
+

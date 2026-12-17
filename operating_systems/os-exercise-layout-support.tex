@@ -1,0 +1,15 @@
+\usetikzlibrary{shapes.geometric}
+\newenvironment{ospairexercise}[3]{%
+  \par\addvspace{3bp}\noindent
+  \def\OSexerciseWidth{#1}\def\OSexerciseFile{#2}\def\OSexerciseLabel{#3}%
+  \begin{minipage}[t]{\dimexpr\linewidth-#1-6bp\relax}\vspace{0bp}\ignorespaces
+}{%
+  \par\end{minipage}\hfill
+  \begin{minipage}[t]{\OSexerciseWidth}\vspace{0bp}\centering
+  \noindent\booktargettop{\OSexerciseLabel}{\input{\OSexerciseFile}}\par
+  \end{minipage}\par\addvspace{2bp}%
+}
+\newcommand\oscodeworkersleft[1]{\makebox[106bp][l]{#1}}
+\newcommand\oscodeworkersmid[1]{\makebox[126bp][l]{#1}}
+
+\newcommand\osproofexerciseimage[2]{\par\addvspace{3bp}\begingroup\centering\noindent\booktargettop{#2}{\input{#1}}\par\endgroup\addvspace{3bp}}

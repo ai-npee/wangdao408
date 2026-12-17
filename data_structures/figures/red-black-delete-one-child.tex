@@ -1,0 +1,15 @@
+% Source page: pages-289; two possible cases with one child.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.7}{9},>=stealth,every node/.style={inner sep=.4bp}]
+\input{figures/red-black-figure-tools}
+\node[rbblack](a)at(0,0){$Y$};\node[rbgray](b)at(24,-19){$Y_{\mathrm R}$};
+\draw(a)--++(0,15) (a)--(b);
+\node[rbblack](c)at(82,0){$Y_{\mathrm R}$};\draw(c)--++(0,15);
+\draw[->,dashed](25,0)--(65,0);\node at(44,7){删除$Y$};
+\node at(118,-2){或};
+\node[rbblack](d)at(175,0){$Y$};\node[rbgray](e)at(151,-19){$Y_{\mathrm L}$};
+\draw(d)--++(0,15) (d)--(e);
+\node[rbblack](f)at(244,0){$Y_{\mathrm L}$};\draw(f)--++(0,15);
+\draw[->,dashed](188,0)--(229,0);\node at(206,7){删除$Y$};
+\node[rblegblack]at(280,-10){};\node[anchor=west]at(291,-10){黑结点};
+\node[rbleggray]at(280,-25){};\node[anchor=west]at(291,-25){红结点};
+\end{tikzpicture}

@@ -1,0 +1,28 @@
+\DSAnswerPanel{54bp}{fig:binary-inorder-adjacency-parent}{%
+ \node[treen](a)at(15,22){$q$};
+ \node[treen](b)at(0,45){$p$};
+ \draw[->](a)--(b);
+}\hspace{4bp}%
+\DSAnswerPanel{54bp}{fig:binary-inorder-adjacency-right-child}{%
+ \node[treen](a)at(0,22){$p$};
+ \node[treen](b)at(15,45){$q$};
+ \draw[->](a)--(b);
+}\hspace{6bp}%
+\DSAnswerPanel{81bp}{fig:binary-inorder-adjacency-sibling}{%
+ \node[treen](a)at(25,6){$F$};
+ \node[treen](b)at(9,27){$p$};
+ \node[treen](c)at(41,27){$q$};
+ \draw[->](a)--(b);
+ \draw[->](a)--(c);
+ \foreach \dsN/\dsX in {b/0,b/17,c/34,c/51}{
+  \draw[dashed]({\dsX-5.5},43)rectangle({\dsX+5.5},55);
+  \draw[->](\dsN)--(\dsX,43);
+ }
+}\hspace{6bp}%
+\DSAnswerPanel{54bp}{fig:binary-inorder-adjacency-grandparent}{%
+ \node[treen](a)at(15,0){$q$};
+ \node[treen](b)at(0,22){$x$};
+ \node[treen](c)at(13,45){$p$};
+ \draw[->](a)--(b);
+ \draw[->](b)--(c);
+}%

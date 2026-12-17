@@ -1,0 +1,36 @@
+\def\orginterlockpanel#1{%
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.7}{9.2},>=Stealth,line width=.68bp]
+\path[use as bounding box] (-18,-9) rectangle (57,50);
+\draw (0,24)--(9,24)--(9,34.5)--(34,34.5)--(34,24)--(56,24);
+\draw (0,3.5)--(20,3.5)--(20,14)--(45,14)--(45,3.5)--(56,3.5);
+\node[anchor=east,inner sep=2.3bp] at (0,24){请求};
+\node[anchor=east,inner sep=2.3bp] at (0,3.5){回答};
+\draw[->,line width=.49bp] (9,29.5) .. controls (23,22) and (6,11.6) .. (20,9);
+\ifnum#1>0
+  \draw[->,line width=.49bp] (20,9) .. controls (26,21) and (22,23) .. (34,28.5);
+\fi
+\ifnum#1=2
+  \draw[->,line width=.49bp] (34,28.5) .. controls (45,25.2) and (30,12.1) .. (45,7.6);
+\fi
+\ifnum#1=0
+  \draw[line width=.47bp] (9,35.8)--(9,45) (34,35.8)--(34,45);
+  \draw[<->,line width=.44bp] (9,40.8)--(34,40.8) node[above,midway,inner sep=.9bp]{\(t_1\)};
+\fi
+\ifnum#1<2
+  \draw[line width=.47bp] (20,2.1)--(20,-8.3) (45,2.1)--(45,-8.3);
+  \draw[<->,line width=.44bp] (20,-4.6)--(45,-4.6) node[above,midway,inner sep=.7bp]{\(t_2\)};
+\fi
+\end{tikzpicture}}
+\begin{minipage}[t]{88bp}\centering
+\orgmaptarget{fig:async-bus-noninterlocked}{\orginterlockpanel{0}}\par
+{\wdsize{7.5}{9.1}\booksubfig{不互锁}}\par
+\end{minipage}\hspace{8bp}%
+\begin{minipage}[t]{88bp}\centering
+\orgmaptarget{fig:async-bus-half-interlocked}{\orginterlockpanel{1}}\par
+{\wdsize{7.5}{9.1}\booksubfig{半互锁}}\par
+\end{minipage}\hspace{8bp}%
+\begin{minipage}[t]{88bp}\centering
+\orgmaptarget{fig:async-bus-full-interlocked}{\orginterlockpanel{2}}\par
+{\wdsize{7.5}{9.1}\booksubfig{全互锁}}\par
+\end{minipage}%
+

@@ -1,0 +1,25 @@
+% Source page: pages-253
+\NetProofPage
+\NetUnnumbered{figures/tcp_q60_sender_window}{fig:tcp-q60-sender-window}
+\bookchoices[mode=four]{2}{3}{4}{5}
+\bookquestion{【2025 统考真题】Time 是一个提供时间查询服务的 C/S 架构网络应用，支持客户通过 UDP 或 TCP 向 Time 服务器请求时间服务。若某客户与某 Time 服务器通信的往返时间 RTT\(=8\)ms，则该客户分别通过 UDP 和 TCP 向该服务器请求服务，所需的最少时间分别是（\quad）。}
+\bookchoices[mode=four]{8ms, 8ms}{8ms, 16ms}{16ms, 8ms}{16ms, 16ms}
+\bookgroup{综合应用题}
+\bookquestion{在使用 TCP 传输数据时，若有一个确认报文段丢失，则也不一定会引起与该确认报文段对应的数据的重传。试说明理由。}
+\bookquestion{若收到的报文段无差错，只是报文段失序，则 TCP 对此未做明确规定，而是让 TCP 的实现者自行确定。试讨论两种可能的方法的优劣：}
+\begin{NetPracticeSteps}
+\item 将失序报文段丢弃。
+\item 先将失序报文段暂存于接收缓存内，待所缺序号的报文段收齐后再一起上交应用层。
+\end{NetPracticeSteps}
+\bookquestion{一个 TCP 连接要发送 3200B 的数据。第一个字节的编号为 10010。若前两个报文段各携带 1000B 的数据，最后一个报文段携带剩下的数据，写出每个报文段的序号。}
+\bookquestion{设 TCP 发送窗口的最大尺寸为 64KB，网络的平均往返时间为 20ms，问 TCP 所能得到的最大数据传输速率是多少？（只考虑单向传输，且假设信道带宽不受限）}
+\bookquestion{在一个 TCP 连接中，信道带宽为 100Mb/s，单个报文大小为 1000B，发送窗口固定为 60，端到端时延为 20ms。TCP 最多能达到的平均数据传输速率是多少？信道利用率是多少？（只考虑单向传输，确认报文的发送时延、各层协议的首部开销均忽略不计。）}
+\bookquestion{主机 A 基于 TCP 向主机 B 连续发送 3 个 TCP 报文段。第一个报文段的序号为 90，第二个报文段的序号为 120，第三个报文段的序号为 150。}
+\begin{NetPracticeSteps}
+\item 第一、二个报文段中有多少数据？
+\item 假设第二个报文段丢失而其他两个报文段到达主机 B，在主机 B 发往主机 A 的确认报文中，确认序号应是多少？
+\end{NetPracticeSteps}
+\bookquestion{考虑在一条 TCP 连接上采用慢开始拥塞控制而不发生网络拥塞的情况下，接收窗口为 24KB，RTT 为 10ms，最大段长为 2KB，则需要多长时间才能发送第一个完全窗口？}
+\bookquestion{设 TCP 拥塞窗口的慢开始门限值初始为 12MSS，当拥塞窗口达到 16 时出现超时，再次进入慢开始阶段，则从此时起恢复到超时时的拥塞窗口大小，需要多少个往返时延？}
+\bookquestion{假定 TCP 报文段载荷是 1500B，最大分组存活时间是 120s，要使得 TCP 报文段的序号不会循环回来而重叠，线路允许的最快速度是多大？（不考虑帧长限制）}
+\bookquestion{一个 TCP 连接使用 256kb/s 的链路，其端到端时延为 128ms。经测试发现吞吐率只有}

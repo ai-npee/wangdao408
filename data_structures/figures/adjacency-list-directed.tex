@@ -1,0 +1,9 @@
+\begin{tikzpicture}[ds tree panels]
+\DSTreePictureNodes{a/0/10/1,b/42/10/2,c/86/10/3,d/0/51/4,e/42/51/5}
+\foreach \s/\t in {a/b,a/d,b/e,c/e,d/b,e/d}\draw[->](d\s)--(d\t);
+\node at(43,75){\booksubfig{有向图 $G$}};
+\begin{scope}[shift={(153,0)}]
+\DSGraphListRow{1}{2,4}\DSGraphListRow{2}{5}\DSGraphListRow{3}{5}\DSGraphListRow{4}{2}\DSGraphListRow{5}{4}
+\node at(49,75){\booksubfig{有向图 $G$ 的邻接表的表示}};
+\end{scope}
+\end{tikzpicture}%

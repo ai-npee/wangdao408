@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.49bp,
+ every node/.style={inner sep=.5bp,outer sep=0pt,font=\wdsize{7.4}{8},align=center},
+ wire/.style={-{Stealth[length=4.1bp,width=2.05bp]}}]
+ \draw(0,0)rectangle(52,11); \node at(26,5.5){页表基地址};
+ \node[above]at(26,-.1){页表基址寄存器};
+ \draw(86.4,0)rectangle(157.3,11); \draw(124,0)--(124,11);
+ \node[above]at(105.2,-.1){虚拟页号}; \node[above]at(140.65,-.1){页内地址};
+ \node at(105.2,5.5){00000010}; \node at(140.65,5.5){1010110};
+ \node[anchor=west]at(160,5.5){虚拟地址};
+ \draw(26.8,30.7)rectangle(90.6,98.2); \draw(50.5,30.7)--(50.5,98.2);
+ \node[above]at(38.65,30.7){有效位}; \node[above]at(70.55,30.7){物理页号};
+ \foreach\y in {41,51.3,61.6,71.9,82.2}{\draw(26.8,\y)--(90.6,\y);}
+ \foreach\y/\v/\p in {35.85/1/10101,46.15/0/{*****},56.45/1/11010,66.75/1/00101,77.05/0/{*****},90.2/{\(\vdots\)}/{\(\vdots\)}}{
+  \node at(38.65,\y){\v}; \node at(70.55,\y){\p};}
+ \node[below]at(57.7,100.5){页表};
+ \draw(109.7,57.2)rectangle(166,67.5); \draw(136,57.2)--(136,67.5);
+ \node at(122.85,62.35){11010}; \node at(151,62.35){1010110};
+ \node[below]at(122.85,69){物理页号}; \node[below]at(151,69){页内地址};
+ \node[anchor=west]at(169,62.35){物理地址};
+ \draw[wire](3.5,11)--(3.5,35.85)--(26.8,35.85); \node at(-3,15.4){\bookcircled{1}};
+ \draw[wire](105.2,11)--(105.2,16.2)--(17.7,16.2)--(17.7,56.45)--(26.8,56.45);
+ \node at(111,15.4){\bookcircled{2}};
+ \draw[wire](90.6,56.45)--(101.7,56.45)--(101.7,48.8)--(122.85,48.8)--(122.85,57.2);
+ \node at(111,43.6){\bookcircled{3}};
+ \draw[wire](149.2,11)--(149.2,57.2); \node at(155.3,33.5){\bookcircled{4}};
+\end{tikzpicture}%
+

@@ -1,0 +1,46 @@
+\begin{bookcircledsteps}
+\item \bookkai{增量方式}（计数器方式），下条微地址由\bookbold{微程序计数器}（\(\mu\)PC）自动加 1 生成，适用于微程序中的顺序执行段。
+\item \bookkai{断定方式}（下址字段方式），在当前微指令中显式指定下条微地址。\bookfigref{fig:microprogrammed-controller-structure} 所示的微程序控制器即采用断定方式，其微指令包含下址字段，可直接给出下条微地址。
+\end{bookcircledsteps}
+\begin{booktext}
+在实际运行中，下条微地址的确定取决于以下三种典型情形：
+\end{booktext}
+\begin{bookcircledsteps}
+\item \bookbold{微程序入口地址的形成}，一条机器指令从主存取出并送入指令寄存器（IR）后，其操作码经微地址形成部件生成对应微程序的\bookbold{首条微指令地址}，并送入 \(\mu\)PC。
+\item \bookbold{顺序执行}，在无转移的微程序段中，通常采用增量方式，由 \(\mu\)PC $+1$ 自动生成下条微地址；若采用断定方式，则需在每条微指令的下址字段中显式填入顺序地址。
+\item \bookbold{条件分支}，当需要根据状态标志或外部条件选择不同执行路径时，微地址形成部件结合当前微指令的下址字段指定的转移目标地址与条件信号来\bookbold{确定}下条微地址。
+\end{bookcircledsteps}
+\bookpoint{微指令的格式}
+\begin{booktext}
+微指令格式与其编码方式密切相关，通常分为\bookbold{水平型微指令}和\bookbold{垂直型微指令}两类。
+\end{booktext}
+\booktrack{微指令后继地址字段位数与微指令条数的关系（2014）}
+\orgcomponent{水平型微指令}
+\begin{booktext}
+从编码方式看，直接编码、字段直接编码和字段间接编码都属于水平型微指令。水平型微指令的基本格式如\bookfigref{fig:horizontal-microinstruction-format} 所示，其操作控制字段中，\bookbold{每一位（或每一字段）直接对应一个微命令}，置 1 表示有效，置 0 表示无效。一条水平型微指令可同时定义并执行多个并行的微操作。
+\end{booktext}
+\bookfigure{figures/horizontal-microinstruction-format}{水平型微指令的基本格式}{fig:horizontal-microinstruction-format}
+\begin{booktext}
+其优点是并行能力强、执行效率高、微程序短；缺点是微指令字长长，编写微程序困难。
+\end{booktext}
+\orgcomponent{垂直型微指令}
+\begin{booktext}
+采用类似机器指令的结构，在微指令中设置\bookbold{微操作码字段}，通过译码产生控制信号。垂直型微指令的基本格式如\bookfigref{fig:vertical-microinstruction-format} 所示。一条垂直型微指令通常显式定义一个基本微操作。
+\end{booktext}
+\bookfigure{figures/vertical-microinstruction-format}{垂直型微指令的基本格式}{fig:vertical-microinstruction-format}
+\begin{booktext}
+其优点是微指令短、格式规整，编写微程序简单；缺点是微程序长，执行速度慢，效率低。
+
+水平型微指令与垂直型微指令的比较：
+\end{booktext}
+\begin{bookcircledsteps}
+\item 水平型微指令并行能力强、灵活性强、效率高；垂直型在这些方面则表现较差。
+\item 单条水平型微指令完成更多工作；垂直型需要多条微指令完成同等任务，耗时更长。
+\item 水平型微指令字长长但编写的微程序短；垂直型则微指令字长短而微程序长。
+\item 水平型微指令编写微程序的难度大；而垂直型类似于机器指令，更易于理解和编写。
+\end{bookcircledsteps}
+\bookpoint{硬布线控制器和微程序控制器的特点}
+\booktrack{硬布线控制器和微程序控制器的特点（2009）}
+\orgcomponent{硬布线控制器的特点}
+\begin{booktext}
+硬布线控制器的优点在于其运行速度主要取决于电路延迟，因此\bookbold{执行速度快}。然而，由于控

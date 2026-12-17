@@ -1,0 +1,6 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.52bp,font=\wdsize{7.5}{9}]
+\draw(-41,25)--(-18,52)--(19,52)--(41,25)--(19,3)--(-18,3)--cycle (-18,52)--(19,3) (-18,3)--(19,52);
+\foreach \x/\y/\xx/\yy/\lab in {-41/25/-42/18/A,-18/52/-18/59/B,19/52/19/59/C,41/25/48/25/D,-18/3/-18/-5/E,19/3/19/-5/F}{
+\draw[fill=white,line width=.9bp](\x,\y)circle(2.6bp);
+\node[inner sep=0bp]at(\xx,\yy){\lab};}
+\end{tikzpicture}

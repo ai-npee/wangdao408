@@ -1,0 +1,12 @@
+% Source page: pages-281; identical keys in a shallower tree and a right-descending chain.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.5}{9},every node/.style={inner sep=.8bp}]
+\tikzset{tn/.style={draw,circle,minimum size=6bp,inner sep=0bp,line width=.62bp}}
+\foreach \id/\x/\y/\pos/\anch in {45/57/-20/above/north,24/18/-46/above/north,55/96/-48/above/north,12/0/-66/left/west,37/32/-68/right/east,28/18/-88/below/south,40/46/-88/below/south,53/82/-77/below/south,60/115/-77/right/east,70/130/-97/below/south}{
+ \node[tn](v\id)at(\x,\y){};\node[\pos]at(v\id.\anch){\id};}
+\foreach \a/\b in {45/24,45/55,24/12,24/37,37/28,37/40,55/53,55/60,60/70}{\draw(v\a)--(v\b);}
+\node at(62,-112){\booksubfig{}};
+\foreach \key[count=\i from 0] in {12,24,28,37,40,45,53,55,60,70}{
+ \node[tn](n\i)at({143+11.5*\i},{-11*\i}){};\node[right]at(n\i.east){\key};}
+\foreach \a/\b in {0/1,1/2,2/3,3/4,4/5,5/6,6/7,7/8,8/9}{\draw(n\a)--(n\b);}
+\node at(185,-112){\booksubfig{}};
+\end{tikzpicture}

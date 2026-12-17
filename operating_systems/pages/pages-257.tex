@@ -1,0 +1,41 @@
+% Source pages: pages-256 tail and pages-257.
+\oskeepanswer{C}
+\begin{booktext}
+采用索引顺序文件时，最好情况是有 \(\sqrt{10000}=100\) 组，每组有 100 条记录，则查找 100 组平均需要 \(100/2=50\) 次，组内查找平均需要 \(100/2=50\) 次，共需要 \(50+50=100\) 次。注意，严格来说，索引表查找和组内查找的准确平均次数都是 \((1+100)/2=50.5\)，不过在操作系统教材中，往往直接忽略前面的 1，因此本类题中也不会同时出现 100 和 101 两个选项。
+\end{booktext}
+\booksection{目录与文件}\label{sec:os-directory-file}
+\begin{booktext}
+在学习本节时，请读者思考以下问题：
+\end{booktext}
+\begin{booksteps}
+\item 目录管理的基本要求是什么？
+\item 在目录中查找某个文件可采用哪些方法？
+\item 单个文件的逻辑结构与物理结构之间是否存在制约关系？
+\end{booksteps}
+\begin{booktext}
+本节从文件控制块与索引节点的原理出发，逐步深入目录结构设计、文件的物理分配方式、基本操作以及共享与保护机制。这部分知识点密集、逻辑环环相扣。需特别提醒：历年考试表明，多数读者对进程与内存管理掌握较好，但对文件及 I/O 管理往往基础薄弱，甚至在基本问题上失分，实属可惜。究其原因，仍是对概念的理解不够全面和透彻，望读者高度重视。
+\end{booktext}
+\booksubsection{目录的基本概念}\label{subsec:os-directory-concept}
+\begin{booktext}
+现代计算机系统需存储大量文件，必须通过\bookkai{文件目录}对文件进行有效组织。文件目录是一种数据结构，用于记录每个文件的属性、存储位置等元数据，以便在检索时快速定位其在外存中的物理地址。目录管理需要满足以下要求：\bookcircled{1} 实现\bookkai{按名存取}，用户仅需提供文件名，系统即可自动定位该文件在外存中的位置；\bookcircled{2} 提高\bookkai{检索速度}，通过合理组织目录结构，加快查找过程，从而提升文件存取效率；\bookcircled{3} 支持\bookkai{文件共享}，在多用户系统中，允许多个用户共享同一文件；\bookcircled{4} \bookkai{允许文件重名}，不同用户可对各自所属的文件使用相同名称，以契合其命名习惯。
+\end{booktext}
+\booksubsection{文件控制块和索引节点}\label{subsec:os-fcb-inode}
+\begin{booktext}
+为便于文件管理，引入了\bookkai{文件控制块}（File Control Block，FCB）这一重要数据结构。
+\end{booktext}
+\bookpoint{文件控制块}\label{point:os-fcb}
+\booktrack{文件属性信息的存储位置（2009）}
+\begin{ospairfigure}{143bp}{figures/os-04-04}{一个典型的 FCB}{fig:os-fcb-fields}
+\indent 文件控制块（FCB）是用于存放控制文件所需各种信息的数据结构，以实现按名存取。\bookbold{每个文件对应一个 FCB}，所有 FCB 的集合构成\bookkai{文件目录}（也称\bookkai{目录文件}）。每当创建新文件，系统即为其建立一个 FCB，用以记录其属性信息。\bookfigref{fig:os-fcb-fields}展示了一个典型的 FCB 结构。
+\end{ospairfigure}
+\begin{booktext}
+FCB 主要包含以下几类信息：
+\end{booktext}
+\begin{bookbullets}
+\item \bookkai{基本信息}，如文件名、物理位置、逻辑结构、物理结构等。
+\item \bookkai{存取控制信息}，包括文件主、核准用户和一般用户的访问权限。
+\item \bookkai{使用信息}，如文件创建时间、最后修改时间等。
+\end{bookbullets}
+\bookpoint{索引节点}\label{point:os-inode}
+\booktrack{目录项结构的相关分析与计算（2020、2022）}
+% The first inode paragraph starts here and continues on p258.

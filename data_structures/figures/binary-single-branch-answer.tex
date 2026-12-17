@@ -1,0 +1,10 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,
+treen/.style={circle,draw,minimum size=14bp,inner sep=0pt,line width=.78bp}]
+\foreach \dsOff/\dsXb/\dsXc in {0/-20/-38,49/-18/0,89/16/33,151/16/2}{
+ \begin{scope}[shift={(\dsOff,0)}]
+ \node[treen](a)at(0,7){$a$};
+ \node[treen](b)at(\dsXb,28){$b$};
+ \node[treen](c)at(\dsXc,49){$c$};
+ \draw(a)--(b)--(c);
+ \end{scope}}
+\end{tikzpicture}%

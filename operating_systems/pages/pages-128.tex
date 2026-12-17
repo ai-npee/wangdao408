@@ -1,0 +1,52 @@
+% Source page: pages-128
+\oskeepanswer{C}
+\begin{booktext}
+同步是指为了完成某项任务而建立的多个进程的相互合作关系，由于并发进程的执行是异步的（按各自独立的、不可预知的速度向前推进），需要保证进程之间操作的先后次序的约束。例如，读进程和写进程对同一段缓冲区的读和写就需要进行同步，以保证正确的执行顺序。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+并发进程因共享资源而产生相互制约，可分为两类：\bookcircled{1} 互斥关系，指进程竞争使用独占资源（互斥资源）所形成的制约；\bookcircled{2} 同步关系，指进程为协同工作而需交换信息、相互等待所形成的制约。本题中，两个进程之间的制约属于同步关系，进程 B 必须等待进程 A 将数据写入缓冲区后，才能从中读取数据。同时，缓冲区是共享资源，其访问必须互斥，因此二者也存在互斥关系。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+P、V 操作是一种低级的进程通信原语，它是不能被中断的。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+P 操作即 wait 操作，表示等待某种资源直到可用。若这种资源暂时不可用，则进程进入阻塞态。注意，执行 P 操作时的进程处于运行态。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+原语顾名思义，就是原子性的、不可分割的操作。其严格定义为：由若干机器指令构成的完成某种特定功能的一段程序，其执行必须是连续的，在执行过程中不允许被中断。
+\end{booktext}
+\oskeepanswer{A}
+\begin{booktext}
+管程定义了一个数据结构和能为并发进程所执行（在该数据结构上）的一组操作，这组操作能同步进程并改变管程中的数据。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+只有就绪进程能获得处理器资源，被唤醒的进程并不能直接转换为运行态。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+互斥信号量的初值设置为 1，P 操作成功则将其减 1，禁止其他进程进入；V 操作成功则将其加 1，允许等待队列中的一个进程进入。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+与互斥信号量初值一般置 1 不同，用 P, V 操作实现进程同步时，信号量的初值应根据具体情况来确定。若期望的消息尚未产生，则对应的初值应设为 0；若期望的消息已存在，则信号量的初值应设为一个非 0 的正整数。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+若代码可被多个进程在任意时刻共享，则要求任意一个进程在调用此段代码时都以同样的方式运行；而且进程在运行过程中被中断后再继续执行，其执行结果不受影响。这必然要求代码不能被任何进程修改，否则无法满足共享的要求。这样的代码就是可重入代码，也称纯代码，即允许多个进程同时访问的代码。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+共享程序段可能同时被多个进程使用，所以必须可重入编码，否则无法实现共享的功能。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+互斥锁可用于多线程或多进程之间，但只有对它加锁的线程或进程才能解锁它。若一个线程或进程试图解锁一个不属于它（加锁）的互斥锁，则返回错误码。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+若两个线程分别对两个不同的互斥锁先后加锁，但顺序相反，则可能导致死锁，这是典型%

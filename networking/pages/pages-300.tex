@@ -1,0 +1,27 @@
+% Source page: pages-300
+\NetProofPage
+\begin{booktext}
+\noindent 图像文件）\(=3\)RTT。综上所述，所需的 RTT 数最多是 \(4+3=7\)。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+主机 H 在建立 TCP 连接的第 3 个握手报文段中向服务器 S 请求数据，初始时 S 的发送窗口 \(=\) 拥塞窗口 \(=1\mathrm{MSS}=1\mathrm{KB}\)。H 收到 1KB 数据后，向 S 请求释放 TCP 连接，但 S 还有 4KB 数据要发送。因此，S 收到 H 发来的 FIN 段和确认后，拥塞窗口变为 2KB，发送窗口也随之变化，再用 1RTT 时间 S 给 H 发送 2KB 数据。最后 S 向 H 发送 FIN 段，这个 FIN 段携带了最后的 2KB 数据，H 收到 FIN 段后，向 S 发送 ACK 段，并启动时间等待计时器，等待 2MSL 的时间进入 CLOSED 状态，整个过程如\bookxref{fig:http-q14-closing}{下图}所示，共耗时 \(4\mathrm{RTT}+2\mathrm{MSL}=200+1600=1800\mathrm{ms}\)。
+\end{booktext}
+\NetUnnumbered{figures/http_q14_closing}{fig:http-q14-closing}
+\bookquestion{C}
+\begin{booktext}
+熟知端口号 80 是 HTTP 的服务器端口号，因此说明 IP 地址为 192.168.32.56（私有地址）的主机是 Web 服务器，源端口号为 80 说明该分组是 Web 服务器发出的 HTTP 响应分组。若该 HTTP 响应分组是对外网主机发出的 HTTP 请求的响应，则 NAT 表中一定存在相应的表项（否则 HTTP 请求分组不可能到达 Web 服务器），但在 NAT 表中找不到。所以只可能是对内网主机发出的 HTTP 请求的响应，该分组不需要通过路由器转发，因此路由器丢弃该分组。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+接入网络时可能会用到 PPP，选项 A 可能用到；计算机不知道某主机的 MAC 地址时，用 IP 地址查询相应的 MAC 地址会用到 ARP，选项 B 可能用到；访问 Web 网站时，若 DNS 缓冲没有存储相应域名的 IP 地址，用域名查询相应的 IP 地址时要使用 DNS，而 DNS 是基于 UDP 的，所以选项 C 可能用到；SMTP 只有使用邮件客户端发送邮件，或邮件服务器向其他邮件服务器发送邮件时才会用到，单纯地访问 Web 网页不可能用到，答案为选项 D。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+Connection:连接方式，Close 表示非持续连接方式，keep-alive 表示持续连接方式。Cookie 值由服务器产生，HTTP 请求报文中有 Cookie 方法表示曾访问过 www.test.edu.cn 服务器。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+HTTP/1.1 默认使用持续连接，所有请求都是连续发送的。要求最少时间，理想的情况是 TCP 在第 3 次握手的报文段中捎带了 HTTP 请求，以及传输过程中的慢开始阶段不考虑拥塞。假设接收端有足够大的缓存空间，即发送窗口等同于拥塞窗口，共需要经过：\NetWavy{第 1 个 RTT}，进行 TCP 连接建立的前两次握手；\NetWavy{第 2 个 RTT}，主机 C 发送第 3 次握手报文并捎带了对 html 文件的 HTTP 请求，TCP 连接刚建立时服务器 S 的发送窗口 \(=1\)MSS，服务器 S 发送大小为 1MSS 的 html 文件；\NetWavy{第 3 个 RTT}，主机 C 发送对 html 文件的确认并捎带了对图形文件的 HTTP 请求，服务器 S 收到确认后发送窗口变为 2MSS，然后服务器 S 发送大小为 2MSS 的图像文件；\NetWavy{第 4 个 RTT}，主机 C 向服务器 S 发送对收到的部分图像文件的确认，服务器 S 收到确认后发送窗口变为 4MSS，然后服务器 S 发送剩下的 1MSS 图像文件，完成传输，共需要 4RTT，即 40ms。整个传输过程如\bookxref{fig:http-q18-transfers}{下图}所示。
+\end{booktext}
+

@@ -1,0 +1,51 @@
+\begin{booktext}
+与\bookfigref{fig:r-type-datapath} 相比，数据通路主要有以下三处改动，以同时兼容 R 型和 I 型运算指令的执行。
+\end{booktext}
+\begin{booksteps}
+\item \bookbold{目的寄存器选择：}R 型指令使用目的寄存器 Rd，而 I 型指令使用目的寄存器 Rt。因此，在寄存器堆的写地址端 Rw 处增设多路选择器，由控制信号 RegDst 控制：
+\begin{orgbullets}
+\item $\mathrm{RegDst}=1$（执行 R 型指令）时，选择 Rd 为目的寄存器。
+\item $\mathrm{RegDst}=0$（执行 I 型指令）时，选择 Rt 为目的寄存器。
+\end{orgbullets}
+\item \bookbold{立即数扩展：}I 型指令的 16 位立即数需扩展为 32 位才能送入 ALU。数据通路中新增一个立即数扩展器，其输入为指令的 imm16 字段。由控制信号 ExtOp 决定扩展方式：
+\begin{orgbullets}
+\item 对于算术类指令，采用符号扩展。
+\item 对于按位逻辑操作指令，采用零扩展。
+\end{orgbullets}
+\item \bookbold{ALU 第二操作数选择：}R 型指令的第二操作数来自寄存器 Rt，I 型指令则使用扩展后的立即数。因此，在 ALU 的第二输入端增设多路选择器，由控制信号 ALUSrc 控制：
+\begin{orgbullets}
+\item $\mathrm{ALUSrc}=0$（执行 R 型指令）时，选择寄存器 Rt 的数据。
+\item $\mathrm{ALUSrc}=1$（执行 I 型指令）时，选择扩展后的立即数。
+\end{orgbullets}
+\end{booksteps}
+\bookpoint{访存指令的数据通路}
+\begin{booktext}
+MIPS 访存指令属于 I 型指令（需要进行立即数运算），包括以下两类：
+\end{booktext}
+\begin{bookcode}
+lw  rt, imm16(rs)    #M[R[rs]+SignExt(imm16)]→R[rt]
+sw  rt, imm16(rs)    #R[rt]→M[R[rs]+SignExt(imm16)]
+\end{bookcode}
+\begin{booktext}
+LOAD 和 STORE 指令的访存地址计算逻辑完全一致：首先对指令中的 16 位立即数 imm16 进行符号扩展，然后将其与寄存器 Rs 的内容相加，得到访存地址。二者区别在于数据传输方向：
+\end{booktext}
+\begin{orgbullets}
+\item LOAD 指令从该地址读取 32 位数据，并将数据写入寄存器 Rt。
+\item STORE 指令则将寄存器 Rt 中的 32 位数据写入该地址对应的存储单元。
+\end{orgbullets}
+\begin{booktext}
+\bookfigref{fig:load-store-datapath} 是在\bookfigref{fig:i-type-datapath} 的基础上增加支持 LOAD/STORE 指令功能模块后的数据通路示意图。该数据通路不仅能够执行 LOAD/STORE 指令，还能兼容 R 型和 I 型运算指令。
+\end{booktext}
+\bookfigure{figures/load-store-datapath}{支持 LOAD/STORE 指令功能的数据通路}{fig:load-store-datapath}
+\begin{booktext}
+与\bookfigref{fig:i-type-datapath} 相比，数据通路主要有以下两处改动，以支持 LOAD/STORE 指令的执行：
+\end{booktext}
+\begin{booksteps}
+\item \bookbold{写回寄存器的数据选择：}为了处理运算类指令与 LOAD 指令写回寄存器的不同数据来源，在寄存器堆的写端口 busW 处增设一个多路选择器，由控制信号 MemtoReg 控制：
+\begin{orgbullets}
+\item $\mathrm{MemtoReg}=0$（运算类指令）时，选择 ALU 的运算结果。
+\item $\mathrm{MemtoReg}=1$（LOAD 指令）时，选择数据存储器读出的数据。
+\end{orgbullets}
+\item \bookbold{新增数据存储器模块：}以满足 LOAD/STORE 指令对数据存储器的读/写需求。
+\begin{orgbullets}
+\item 数据存储器的地址端 Adr 直接连接到 ALU 的输出端（访存地址由 ALU 计算得出）。

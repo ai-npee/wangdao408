@@ -1,0 +1,38 @@
+% Source p331 tail and printed p332; Q39 completes on p333.
+\bookquestion{\bookkai{下面关于独占设备和共享设备的说法中，不正确的是（\enspace）。}}\label{ex:os-io-device-independence-mcq-29}
+\oslongchoice{A}{打印机、扫描仪等属于独占设备}
+\oslongchoice{B}{对独占设备往往采用静态分配方式}
+\oslongchoice{C}{共享设备是指一个作业尚未撤离，另一个作业即可使用，但每个时刻只有一个作业使用}
+\oslongchoice{D}{对共享设备往往采用静态分配方式}
+\bookquestion{\bookkai{当用户要求使用打印机打印某文件时，用户的要求是由操作系统的（\enspace）实现的。}}\label{ex:os-io-device-independence-mcq-30}
+\bookchoices[mode=two]{\bookkai{文件系统}}{\bookkai{设备管理程序}}{\bookkai{文件系统和设备管理程序}}{\bookkai{打印机启动程序和设备管理程序}}
+\bookquestion{\bookkai{下列设备管理工作中，适合由设备独立性软件来完成的有（\enspace）。}}\label{ex:os-io-device-independence-mcq-31}
+\oslongchoice{I}{向设备寄存器写命令\qquad\quad II.\enspace 检查用户是否有权使用设备}
+\oslongchoice{III}{将二进制整数转换成 ASCII 码格式打印\quad IV.\enspace 缓冲区管理}
+\bookchoices[mode=four]{I、II 和 III}{II、III 和 IV}{II 和 IV}{I、III 和 IV}
+\bookquestion{\bookkai{下列关于设备驱动程序的说法中，正确的是（\enspace）。}}\label{ex:os-io-device-independence-mcq-32}
+\oslongchoice{I}{设备驱动程序负责处理与设备相关的中断处理过程}
+\oslongchoice{II}{驱动程序全部使用汇编语言编写，没有使用高级语言编写}
+\oslongchoice{III}{设备驱动程序负责处理磁盘调度}
+\oslongchoice{IV}{设备驱动程序与设备密切相关，可以在任意操作系统运行}
+\bookchoices[mode=four]{II、III、IV}{I、III}{III、IV}{I、II、III}
+\bookquestion{\bookkai{下列选项中，（\enspace）不属于设备驱动程序的功能。}}\label{ex:os-io-device-independence-mcq-33}
+\oslongchoice{A}{接收进程发来的 I/O 命令和参数，并检查其合法性}
+\oslongchoice{B}{查询 I/O 设备的状态}
+\oslongchoice{C}{发出 I/O 命令，启动 I/O 设备}
+\oslongchoice{D}{对 I/O 设备传回的数据进行分析和缓冲}
+\bookquestion{\bookkai{对设备驱动程序的处理过程进行排序，正确的处理顺序是（\enspace）。}}\label{ex:os-io-device-independence-mcq-34}
+\begin{booktext}
+\noindent\hspace*{41bp}\bookkai{\bookcircled{1}对服务请求进行校验\qquad\quad\bookcircled{2}传送必要的参数\qquad\quad\bookcircled{3}启动 I/O 设备}\par
+\noindent\hspace*{41bp}\bookkai{\bookcircled{4}将抽象要求转化为具体要求\quad\bookcircled{5}检查设备的状态}
+\end{booktext}
+\bookchoices[mode=four]{\bookcircled{1}\bookcircled{4}\bookcircled{5}\bookcircled{2}\bookcircled{3}}{\bookcircled{4}\bookcircled{1}\bookcircled{5}\bookcircled{2}\bookcircled{3}}{\bookcircled{1}\bookcircled{4}\bookcircled{2}\bookcircled{5}\bookcircled{3}}{\bookcircled{4}\bookcircled{1}\bookcircled{2}\bookcircled{5}\bookcircled{3}}
+\bookquestion{\bookkai{printf()是 C 语言中进行格式化输出的库函数，该函数最终会转到内核态执行相应的系统调用服务例程，进程是通过执行（\enspace）从用户态进入内核态的。}}\label{ex:os-io-device-independence-mcq-35}
+\bookchoices[mode=four]{\bookkai{陷入指令}}{\bookkai{关中断指令}}{\bookkai{无条件跳转指令}}{\bookkai{输出指令}}
+\bookquestion{\bookkai{【2009 统考真题】单处理机系统中，可并行的是（\enspace）。}}\label{ex:os-io-device-independence-mcq-36}
+\oslongchoice{I}{进程与进程\enspace II.\enspace 处理机与设备\quad III.\enspace 处理机与通道\quad IV.\enspace 设备与设备}
+\bookchoices[mode=four]{I、II、III}{I、II、IV}{I、III、IV}{II、III、IV}
+\bookquestion{\bookkai{【2009 统考真题】程序员利用系统调用打开 I/O 设备时，通常使用的设备标识是（\enspace）。}}\label{ex:os-io-device-independence-mcq-37}
+\bookchoices[mode=four]{\bookkai{逻辑设备名}}{\bookkai{物理设备名}}{\bookkai{主设备号}}{\bookkai{从设备号}}
+\bookquestion{\bookkai{【2011 统考真题】某文件占 10 个磁盘块，现要把该文件的磁盘块逐个读入主存缓冲区，并且送到用户区进行分析，假设一个缓冲区与一个磁盘块大小相同，把一个磁盘块读入缓冲区的时间为 \(100\,\mu\mathrm{s}\)，将缓冲区的数据传送到用户区的时间是 \(50\,\mu\mathrm{s}\)，CPU 对一块数据进行分析的时间为 \(50\,\mu\mathrm{s}\)。在单缓冲区和双缓冲区结构下，读入并分析完该文件的时间分别是（\enspace）。}}\label{ex:os-io-device-independence-mcq-38}
+\bookchoices[mode=four]{\(1500\,\mu\mathrm{s},1000\,\mu\mathrm{s}\)}{\(1550\,\mu\mathrm{s},1100\,\mu\mathrm{s}\)}{\(1550\,\mu\mathrm{s},1550\,\mu\mathrm{s}\)}{\(2000\,\mu\mathrm{s},2000\,\mu\mathrm{s}\)}

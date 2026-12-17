@@ -1,0 +1,40 @@
+% Semantic helpers: scope is the OS reconstruction; does not modify wdbook.
+\newcounter{ossubpoint}[wdpoint]
+\newcommand\ossubpoint[1]{\booksubpointcounter{ossubpoint}{#1}}
+\newfontfamily\ossymbolfont{FandolSong-Regular.otf}
+\newcommand\oscircled[1]{\ifnum#1<11\relax{\ossymbolfont\char\numexpr"245F+#1\relax}\else\textcircled{\scriptsize#1}\fi}
+\newcounter{osinline}
+\newcommand\osinlineitem{\stepcounter{osinline}\oscircled{\value{osinline}}}
+\newcommand\osproblemgroup[1]{\par\addvspace{3bp}\stepcounter{wdgroup}\setcounter{wdquestion}{0}\noindent\hspace*{\parindent}{\bfseries\wdsemikai #1}\par\nobreak}
+\newenvironment{osquestions}{\par\ignorespaces}{\par}
+\newenvironment{osanswers}{\par\ignorespaces}{\par}
+\newcommand\osanswer[1]{\par\refstepcounter{wdquestion}\noindent\hspace*{\parindent}\makebox[20.4bp][l]{\bfseries\ifnum\value{wdquestion}<10 0\fi\arabic{wdquestion}.}#1\par}
+\newcommand\osnumberedfootnote[1]{\begingroup\renewcommand\thefootnote{\oscircled{\value{footnote}}}\bookfootnote{#1}\endgroup}
+\newcounter{osromanitem}
+\newcommand\osromanitem[1]{\stepcounter{osromanitem}\makebox[13bp][l]{\Roman{osromanitem}.}\enspace #1}
+\newcommand\osromangrid[6]{\par\setcounter{osromanitem}{0}\noindent\hspace*{41bp}\makebox[79bp][l]{\osromanitem{#1}}\makebox[99bp][l]{\osromanitem{#2}}\osromanitem{#3}\par\noindent\hspace*{41bp}\makebox[79bp][l]{\osromanitem{#4}}\makebox[99bp][l]{\osromanitem{#5}}\osromanitem{#6}\par}
+\newenvironment{osromans}{\begin{enumerate}[label=\Roman*.,nosep,leftmargin=54bp,labelwidth=13bp,labelsep=0bp,align=left]}{\end{enumerate}}
+\newcommand\osromangridtwo[4]{\par\setcounter{osromanitem}{0}\noindent\hspace*{41bp}\makebox[193bp][l]{\osromanitem{#1}}\osromanitem{#2}\par\noindent\hspace*{41bp}\makebox[193bp][l]{\osromanitem{#3}}\osromanitem{#4}\par}
+\newenvironment{osquestionsteps}{\begin{enumerate}[nosep,label=\arabic*）,leftmargin=57bp,labelwidth=16bp,labelsep=0bp,align=left]}{\end{enumerate}}
+\newcommand\osunnumfigure[2]{\par\addvspace{3bp}\begingroup\centering\booktarget{#2}\noindent\input{#1}\par\endgroup\addvspace{3bp}}
+\newenvironment{osnotice}[1]{%
+   \par\begingroup\def\osnoticetitle{#1}\setlength\fboxsep{3bp}%
+   \def\FrameCommand##1{\fcolorbox{black!45}{white}{##1}}%
+   \MakeFramed{\advance\hsize-\width\FrameRestore}\noindent\colorbox{black!52}{\textcolor{white}{\bookbold{\enspace\osnoticetitle\enspace}}}\par\kaishu\ignorespaces}{\par\endMakeFramed\endgroup\par}
+\DeclareRobustCommand\oscircleditem{\oscircled{\value{enumi}}}
+\newenvironment{oscircledlist}{\begin{enumerate}[nosep,label=\oscircleditem,leftmargin=36bp,labelwidth=15.4bp,labelsep=0bp,align=left]}{\end{enumerate}}
+\newcommand\ossteptrack[1]{\par\begingroup\leftskip=-15.4bp\booktrack{#1}\endgroup}
+\makeatletter
+\newcommand\osmanualfootnotetext[1]{\let\@footnotetext\H@@footnotetext\footnotetext{#1}}
+\makeatother
+\DeclareRobustCommand\osfootmark{}
+\newcommand\osfootnotesection[3]{%
+  \begingroup
+  \renewcommand\osfootmark{\hyperlink{osnote.#3}{\textsuperscript{\oscircled{1}}}}%
+  \booksubsection{#1\texorpdfstring{\protect\osfootmark}{}}\label{#3}%
+  \endgroup
+  \begingroup\setcounter{footnote}{1}\renewcommand\thefootnote{\oscircled{\value{footnote}}}\osmanualfootnotetext{\hypertarget{osnote.#3}{}#2}\endgroup}
+\newcommand\osromanreset{\setcounter{osromanitem}{0}}
+\newcommand\osromanrow[1]{\par\noindent\hspace*{41bp}#1\par}
+\newcommand\oscircledreset{\setcounter{osinline}{0}}
+\newcommand\oschoicearrow[4]{\oscircled{#1}$\to$\oscircled{#2}$\to$\oscircled{#3}$\to$\oscircled{#4}}

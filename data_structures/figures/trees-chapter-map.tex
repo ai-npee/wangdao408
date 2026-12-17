@@ -1,0 +1,25 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,
+ ds tree branch/.style={decorate,decoration={brace,amplitude=4bp,mirror}},
+ every node/.style={font=\fontsize{7.6bp}{9bp}\selectfont,inner sep=0pt,anchor=west}]
+\node at(0,71){树形结构};
+\draw[ds tree branch](37,28)--(37,114);
+\node at(47,28){二叉树};
+\draw[ds tree branch](81,0)--(81,56);
+\node at(87,0){概念：定义、存储结构};
+\node at(87,22){操作};
+\draw[ds tree branch,decoration={brace,amplitude=2.7bp,mirror}](111,11)--(111,32);
+\node at(117,11){三种遍历};
+\node at(117,30){线索二叉树};
+\node at(87,53){应用};
+\draw[ds tree branch,decoration={brace,amplitude=2.7bp,mirror}](111,41)--(111,65);
+\node at(117,45){并查集};
+\node at(117,64){哈夫曼树};
+\node at(47,114){树和森林};
+\draw[ds tree branch](81,93)--(81,137);
+\node at(87,93){概念：定义、存储结构};
+\node at(87,115){操作};
+\draw[ds tree branch,decoration={brace,amplitude=2.7bp,mirror}](111,107)--(111,123);
+\node at(117,107){与二叉树的转换};
+\node at(117,124){遍历};
+\node at(87,137){应用：并查集};
+\end{tikzpicture}%

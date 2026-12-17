@@ -1,0 +1,13 @@
+% Source page: pages-298; four candidate path traces.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.65}{9},every node/.style={inner sep=.3bp}]
+\tikzset{tn/.style={draw,circle,minimum size=14bp,inner sep=0bp,line width=.67bp}}
+\def\bstpath#1#2#3{\begin{scope}[shift={(#1,0)}]
+ \foreach \key/\x[count=\i from 0] in {#2}{\node[tn](n\i)at(\x,{-20*\i}){\key};}
+ \foreach \i [evaluate=\i as \j using int(\i+1)] in {0,...,4}{\draw(n\i)--(n\j);}
+ \node at(0,-116){#3};
+\end{scope}}
+\bstpath{0}{95/10,22/-5,91/9,24/-9,94/5,71/-4}{(a) 选项A的查找过程}
+\bstpath{80}{92/7,20/-8,91/5,34/-12,88/2,35/-7}{(b) 选项B的查找过程}
+\bstpath{158}{21/8,89/13,77/-3,29/-16,36/-7,38/-1}{(c) 选项C的查找过程}
+\bstpath{238}{12/-8,25/-1,71/6,68/-9,33/-20,34/-12}{(d) 选项D的查找过程}
+\end{tikzpicture}

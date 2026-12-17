@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.53bp,font=\wdsize{7.4}{8.7},>=Stealth]
+\draw[fill=black!7] (47,15) rectangle (101,105) (221,15) rectangle (275,78);
+\foreach \x/\y/\label in {53/75/用户界面,53/48/控制进程,53/22/{数据传送\\进程},227/48/控制进程,227/22/{数据传送\\进程}} {
+ \draw[fill=black!3] (\x,\y) rectangle ++(42.5,23);
+ \node[align=center] at(\x+21.25,\y+11.5){\label};}
+\draw[->](48,88)--(53,88);
+\draw[<->](32,88)--(51,88);
+\draw[<->](32,34)--(52,34);
+\draw[<->](270,34)--(291,34);
+\foreach \x in {18,302}{
+\shade[left color=black!65,right color=black!21,middle color=black!4] (\x-10,44)--(\x-10,22) arc[start angle=180,end angle=360,x radius=10,y radius=3.4]--(\x+10,44)--cycle;
+\draw(\x-10,44)--(\x-10,22) arc[start angle=180,end angle=360,x radius=10,y radius=3.4]--(\x+10,44);
+\draw[fill=black!9](\x,44)ellipse[x radius=10,y radius=3.5];}
+\draw[fill=black!12](19,86)rectangle(30,96);
+\draw[fill=white](20,87)rectangle(29,95);
+\draw(24.5,86)--(24.5,83) (20.5,83)--(28.5,83);
+\draw[fill=black!42](5,82)..controls(5,89)and(11,91)..(15,82)--(21,81)--(21,77)--(14,77)--(11,68)--(4,71)--cycle;
+\draw[fill=black!63](10,94)ellipse[x radius=3.7,y radius=4.1];
+\draw[line width=2bp](11,72)--(21,71)--(24,63)--(27,62) (4,78)--(6,65)--(13,65);
+\draw(7,65)--(7,61) (7,61)--(2,58) (7,61)--(15,59);
+\draw[<->](95.5,60)--(227,60);
+\draw[<->](95.5,34)--(227,34);
+\foreach \x/\y/\s in {160/47/1.06,164/47/1,157/47/.98,160/45/.85}{
+\node[cloud,cloud puffs=12,cloud puff arc=111,draw,fill=white,minimum width=63bp,minimum height=55bp,inner sep=0pt,scale=\s]at(\x,\y){};}
+\node at(160,44){因特网};
+\node at(72,6){客户端};\node at(247,6){服务器端};
+\node at(159,86){TCP控制连接};\node at(158,4){TCP数据连接};
+\draw(116,60)--(144,80) (203,60)--(175,80) (117,34)--(145,10) (206,34)--(175,10);
+\end{tikzpicture}
+

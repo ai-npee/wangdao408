@@ -1,0 +1,60 @@
+% Source page: pages-156
+\bookpoint{银行家算法举例}\label{point:os-bankers-request-example}
+\begin{booktext}
+安全性算法是银行家算法的核心。在典型考题中，通常会给出某个进程的资源请求向量。读者只需执行银行家算法的前三个步骤，即可得到更新后的 Allocation 和 Need 矩阵，再参照\bookxref{point:os-bankers-algorithm-example}{上例}的安全性算法判断系统是否仍处于安全状态，从而决定是否批准该请求。
+
+假设当前系统资源分配及剩余情况如\booktabref{tab:os-bankers-initial-allocation} 所示（\(T_0\) 时刻的状态）。
+\end{booktext}
+\begin{booksteps}
+\item 进程 \(\mathrm P_1\) 发出请求向量 \(\text{Request}_1(1,0,2)\)，系统按银行家算法进行如下检查。
+\begin{bookcircledsteps}
+\item 合法性检查：\(\text{Request}_1(1,0,2)\leq\text{Need}_1(1,2,2)\)，成立。
+\item 资源可用性检查：\(\text{Request}_1(1,0,2)\leq\text{Available}_1(3,3,2)\)，成立。
+\item 试探性分配：系统尝试为 \(\mathrm P_1\) 分配资源，并修改相关数据结构：
+\[
+\begin{aligned}
+\text{Available}&=\text{Available}-\text{Request}_1=(2,3,0)\\
+\text{Allocation}_1&=\text{Allocation}_1+\text{Request}_1=(3,0,2)\\
+\text{Need}_1&=\text{Need}_1-\text{Request}_1=(0,2,0)
+\end{aligned}
+\]
+由此形成的资源变化情况如\booktabref{tab:os-bankers-initial-allocation} 中的圆括号所示。
+\item 安全性检查：令 \(\text{Work}=\text{Available}=(2,3,0)\)，执行安全性算法，过程如\booktabref{tab:os-bankers-p1-safety} 所示。
+\end{bookcircledsteps}
+\end{booksteps}
+\osbanksequence{\(\mathrm P_1\) 申请资源时的安全性检查}{tab:os-bankers-p1-safety}{%
+ \(\mathrm P_1\)&2&3&0&0&2&0&3&0&2&5&3&2&true\\\hline
+ \(\mathrm P_3\)&5&3&2&0&1&1&2&1&1&7&4&3&true\\\hline
+ \(\mathrm P_4\)&7&4&3&4&3&1&0&0&2&7&4&5&true\\\hline
+ \(\mathrm P_0\)&7&4&5&7&4&3&0&1&0&7&5&5&true\\\hline
+ \(\mathrm P_2\)&7&5&5&6&0&0&3&0&2&10&5&7&true\\}
+\begin{booktext}\leftskip=51bp\noindent
+由\bookxref{tab:os-bankers-p1-safety}{表}可知，存在安全序列\(\{\mathrm P_1,\mathrm P_3,\mathrm P_4,\mathrm P_0,\mathrm P_2\}\)，系统处于安全状态。因此，可以正式将 \(\mathrm P_1\) 所请求的资源分配给它。分配后系统的资源状态如\booktabref{tab:os-bankers-p1-allocation} 所示。
+\end{booktext}
+\osbankafter{为 \(\mathrm P_1\) 分配资源后的有关资源数据}{tab:os-bankers-p1-allocation}{%
+ \(\mathrm P_0\)&0&1&0&7&4&3&\multirow{5}{*}{2}&\multirow{5}{*}{3}&\multirow{5}{*}{0}\\\cline{1-7}
+ \(\mathrm P_1\)&3&0&2&0&2&0&&&\\\cline{1-7}
+ \(\mathrm P_2\)&3&0&2&6&0&0&&&\\\cline{1-7}
+ \(\mathrm P_3\)&2&1&1&0&1&1&&&\\\cline{1-7}}{%
+ \(\mathrm P_4\)&0&0&2&4&3&1&&&\\}
+\begin{oscontinuedsteps}{2}
+\item \(\mathrm P_4\) 发出请求向量 \(\text{Request}_4(3,3,0)\)，系统按银行家算法进行检查：
+\begin{bookcircledsteps}
+\item 合法性检查：\(\text{Request}_4(3,3,0)\leq\text{Need}_4(4,3,1)\)，成立。
+\item 资源可用性检查：\(\text{Request}_4(3,3,0)>\text{Available}(2,3,0)\)，不成立，让 \(\mathrm P_4\) 等待。
+\end{bookcircledsteps}
+\item \(\mathrm P_0\) 发出请求向量 \(\text{Requst}_0(0,2,0)\)，系统按银行家算法进行检查：
+\begin{bookcircledsteps}
+\item 合法性检查：\(\text{Request}_0(0,2,0)\leq\text{Need}_0(7,4,3)\)，成立。
+\item 资源可用性检查：\(\text{Request}_0(0,2,0)\leq\text{Available}(2,3,0)\)，成立。
+\item 试探性分配：系统尝试为 \(\mathrm P_0\) 分配资源，并修改相关数据结构：
+\[
+\begin{aligned}
+\text{Available}&=\text{Available}-\text{Request}_0=(2,1,0)\\
+\text{Allocation}_0&=\text{Allocation}_0+\text{Request}_0=(0,3,0)\\
+% Original display continues on printed page 157.
+\text{Need}_0&=\text{Need}_0-\text{Request}_0=(7,2,3)\text{，结果如\booktabref{tab:os-bankers-p0-allocation} 所示。}
+\end{aligned}
+\]
+\end{bookcircledsteps}
+\end{oscontinuedsteps}

@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.55}{9.0},line width=.64bp,>={Stealth[length=4.05bp,width=3.3bp]},br/.style={draw,fill=wdcodebg,minimum height=35.2bp,minimum width=34bp,inner sep=0,align=center,line width=.72bp},unit/.style={draw,minimum height=26.5bp,minimum width=24.6bp,inner sep=0,align=center,line width=.72bp}]
+\path[use as bounding box] (-1,-1) rectangle (366,53);
+\node[br,minimum width=28bp,minimum height=31bp] (pc) at (14,31.4){程序\\计数器};
+\node[unit] (if) at (49,31.4){取指\\IF};
+\node[br] (ifid) at (86.5,33.6){IF/ID\\流水段\\寄存器};
+\node[unit] (id) at (125,31.4){译码\\ID};
+\node[br] (idex) at (162.5,33.6){ID/EX\\流水段\\寄存器};
+\node[unit] (ex) at (200.5,31.4){执行\\EX};
+\node[br] (exmem) at (238.5,33.6){EX/MEM\\流水段\\寄存器};
+\node[unit] (mem) at (276.6,31.4){访存\\MEM};
+\node[br] (memwb) at (314.5,33.6){MEM/WB\\流水段\\寄存器};
+\node[unit] (wb) at (352.4,31.4){写回\\WB};
+\coordinate (row) at (0,31.4);
+\foreach \a/\b in {pc/if,if/ifid,ifid/id,id/idex,idex/ex,ex/exmem,exmem/mem,mem/memwb,memwb/wb}{
+\draw[->] (\a.east |- row)--(\b.west |- row);}
+\draw (14,3.3)--(342.3,3.3);
+\foreach \x/\flag in {14/0,86.5/1,162.5/1,238.5/1,314.5/1}{
+\draw (\x,3.3)--(\x,16); \draw (\x-2.4,16)--(\x,20.5)--(\x+2.4,16);
+\ifnum\flag=1\relax\fill (\x,3.3) circle(1.4bp);\fi
+}
+\node[anchor=west,inner sep=.8bp] at (342.3,3.3){CLK};
+\end{tikzpicture}

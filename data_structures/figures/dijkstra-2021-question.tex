@@ -1,0 +1,6 @@
+% Source page: pages-242; weighted directed graph of question 44.
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,font=\wdsize{7.8}{9.3},every node/.style={inner sep=.9bp}]
+\tikzset{dv/.style={circle,draw,minimum size=15bp,inner sep=0bp,line width=.65bp}}
+\foreach \id/\x/\y in {1/50/28,2/100/0,3/80/-47,4/20/-47,5/0/0}{\node[dv](v\id)at(\x,\y){\id};}
+\foreach \a/\b/\w/\side/\place in {1/5/6/above left/.45,1/2/26/above right/.52,1/3/3/right/.2,5/2/15/above/.38,5/4/8/left/.38,5/3/6/below left/.28,4/2/1/below right/.24,4/3/6/below/.48,3/2/22/right/.44}{\draw[->](v\a)--node[\side,pos=\place]{\w}(v\b);}
+\end{tikzpicture}

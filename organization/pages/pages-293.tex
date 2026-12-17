@@ -1,0 +1,49 @@
+\orgcomponent{固态硬盘（SSD）}
+\begin{booktext}
+采用 Flash 存储器作为存储介质，无机械运动部件，具有读/写速度快、抗震性强、功耗低等优势，广泛应用于轻薄型笔记本电脑及高性能计算设备中。
+\end{booktext}
+\orgcomponent{光盘存储器}
+\begin{booktext}
+利用聚焦激光束以非接触方式在盘片上读/写信息。一个完整的光盘系统由光盘片、光盘驱动器和光盘控制器组成，常见类型包括 CD、DVD 等。
+\end{booktext}
+\begingroup
+\let\orgnormalionum\thesubsection
+\renewcommand{\thesubsection}{*\orgnormalionum}
+\booksubsection{本节习题精选}\label{subsec:io-basic-exercises}
+\endgroup
+\orgquestiongroup{单项选择题}
+\bookquestion{在微型机系统中，I/O 设备通过（\quad）与主板的系统总线相连接。}\label{ex:io-basic-q01}
+\bookchoices[mode=four]{DMA 控制器}{设备控制器}{中断控制器}{I/O 端口}
+\bookquestion{显示汉字采用点阵字库，若每个汉字用 $16\times16$ 的点阵表示，7500 个汉字的字库容量是（\quad）。}\label{ex:io-basic-q02}
+\bookchoices[mode=four]{16KB}{240KB}{320KB}{1MB}
+\bookquestion{CRT 的分辨率为 $1024\times1024$ 像素，像素的颜色数为 256，则刷新存储器的每单元字长为（\quad），总容量为（\quad）。}\label{ex:io-basic-q03}
+\bookchoices[mode=four]{8B，256MB}{8bit，1MB}{8bit，256KB}{8B，32MB}
+\bookquestion{【2010 统考真题】假定一台计算机的显示存储器用 DRAM 芯片实现，若要求显示分辨率为 $1600\times1200$，颜色深度为 24 位，帧频为 85Hz，显存总带宽的 50\%用来刷新屏幕，则需要的显存总带宽至少约为（\quad）。}\label{ex:io-basic-q04}
+\bookchoices[mode=four]{245Mb/s}{979Mb/s}{1958Mb/s}{7834Mb/s}
+\begingroup
+\let\orgnormalionum\thesubsection
+\renewcommand{\thesubsection}{*\orgnormalionum}
+\booksubsection{答案与解析}\label{subsec:io-basic-solutions}
+\endgroup
+\orgquestiongroup{单项选择题}
+\organswer{B}{ex:io-basic-q01}
+\begin{booktext}
+I/O 设备不可能直接与主板总线相连，它总是通过设备控制器来相连的。
+\end{booktext}
+\organswer{B}{ex:io-basic-q02}
+\begin{booktext}
+每个汉字占用 $16\times16/8=32\mathrm{B}$，则汉字的字库容量 $=7500\times32\mathrm{B}=240000\mathrm{B}\approx240\mathrm{KB}$。
+\end{booktext}
+\organswer{B}{ex:io-basic-q03}
+\begin{booktext}
+刷新存储器中存储单元的字长取决于显示的颜色数，颜色数为 $m$，字长为 $n$，二者的关系为 $2^n=m$。本题中的颜色数为 $256=2^8$，因此刷新存储器单元字长为 8 位。刷新存储器的容量是每个像素点的位数和像素点个数的乘积，因此刷新存储器的容量为 $1024\times1024\times8\mathrm{bit}=1\mathrm{MB}$。
+\end{booktext}
+\organswer{D}{ex:io-basic-q04}
+\begin{booktext}
+刷新所需带宽 $=$ 分辨率$\times$颜色深度$\times$帧频 $=1600\times1200\times24\mathrm{bit}\times85\mathrm{Hz}=3916.8\mathrm{Mb/s}$，显存总带宽的 50\%用来刷新屏幕，于是需要的显存总带宽至少为 $3916.8/0.5=7833.6\mathrm{Mb/s}\approx7834\mathrm{Mb/s}$。
+\end{booktext}
+\booksection{I/O 接口}\label{sec:io-interfaces}
+\begin{booktext}
+I/O 接口（也称 I/O 控制器）是主机与外部设备之间的交接界面，用于实现二者之间的信息交换。由于外设种类繁多，在工作方式、数据格式和工作速度等方面存在显著差异，接口正是为弥合这些异构性而设置的。
+\end{booktext}
+

@@ -1,0 +1,23 @@
+\orgquestioncontinues{\bookxref{tab:datapath-comprehensive-fetch-q07}{下表}给出了上述指令取指和译码阶段每个节拍（时钟周期）的功能和有效控制信号，请按\bookxref{tab:datapath-comprehensive-fetch-q07}{表}中描述方式用表格列出指令执行阶段每个节拍的功能和有效控制信号。}
+\bookgrid{\orgmaptarget{tab:datapath-comprehensive-fetch-q07}{\begin{tabular}{c|c|c}
+\toprule
+\makebox[45bp]{时\qquad 钟}&\makebox[120bp]{功\qquad 能}&\makebox[144bp]{有效控制信号}\\\midrule
+C1&MAR$\leftarrow$(PC)&PCout, MARin\\\hline
+\raisebox{-4.5bp}[0bp][0bp]{C2}&MDR$\leftarrow$M(MAR)&MemR, MDRinE\\
+&PC$\leftarrow$(PC) $+$ 1&PC $+$ 1\\\hline
+C3&IR$\leftarrow$(MDR)&MDRout, IRin\\\hline
+C4&指令译码&无\\\bottomrule
+\end{tabular}}}
+\bookquestion{【2015 统考真题】某 16 位计算机的主存按字节编码，存取单位为 16 位；采用 16 位定长指令字格式；CPU 采用单总线结构，主要部分如\bookxref{fig:datapath-comprehensive-incomplete-q08}{下图}所示。\bookxref{fig:datapath-comprehensive-incomplete-q08}{图}中 R0$\sim$R3 为通用寄存器；T 为暂存器；SR 为移位寄存器，可实现直送（mov）、左移一位（left）和右移一位（right）三种操作，控制信号为 SRop，SR 的输出由信号 SRout 控制；ALU 可实现直送 A（mova）、A 加 B（add）、A 减 B（sub）、A 与 B（and）、A 或 B（or）、非 A（not）、A 加 1（inc）七种操作，控制信号为 ALUop。}\label{ex:datapath-comprehensive-q08}
+\orgquestioncontinues{回答下列问题：}
+\begin{booksteps}
+\item 图中哪些寄存器是程序员可见的？为何要设置暂存器 T？
+\item 控制信号 ALUop 和 SRop 的位数至少各是多少？
+\item 控制信号 SRout 所控制部件的名称或作用是什么？
+\item 端点\bookcircled{1}$\sim$\bookcircled{9}中，哪些端点须连接到控制部件的输出端？
+\item 为完善单总线数据通路，需要在端点\bookcircled{1}$\sim$\bookcircled{9}中相应的端点之间添加必要的连线。写出连线的起点和终点，以正确表示数据的流动方向。
+\item 为什么二路选择器 MUX 的一个输入端是 2？
+\end{booksteps}
+\bookgrid{\orgmaptarget{fig:datapath-comprehensive-incomplete-q08}{\input{figures/one-bus-cpu-missing-links-question}}}
+\bookquestion{【2015 统考真题】\bookxref{ex:datapath-comprehensive-q08}{上题}中描述的计算机，某部分指令执行过程的控制信号如下所示。}\label{ex:datapath-comprehensive-q09}
+

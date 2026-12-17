@@ -1,0 +1,34 @@
+% Source page: pages-118; exercise 1 continues on printed page 119.
+\begin{booktext}
+KMP 算法对于初学者来说可能不太容易掌握，强烈建议读者结合配套课程学习。
+\end{booktext}
+\Needspace{67bp}
+\booksubsection{本节试题精选}\label{subsec:kmp-questions}
+\bookgroup{单项选择题}
+\bookquestion{设有两个串 $\mathrm{S}_1$ 和 $\mathrm{S}_2$，求 $\mathrm{S}_2$ 在 $\mathrm{S}_1$ 中首次出现的位置的运算称为（\quad）。}
+\bookchoices[mode=four]{求子串}{判断是否相等}{模式匹配}{连接}
+\bookquestion{KMP 算法的特点是在模式匹配时，指示主串的指针（\quad）。}
+\bookchoices[mode=four]{不会变大}{不会变小}{都有可能}{无法判断}
+\DSLongQuestion{设主串的长度为 $n$，子串的长度为 $m$，则简单的模式匹配算法的时间复杂度为（\quad），KMP 算法的时间复杂度为（\quad）。}
+\bookchoices[mode=four]{$O(m)$}{$O(n)$}{$O(mn)$}{$O(m+n)$}
+\DSLongQuestion{在 KMP 算法中，用 \texttt{next} 数组存放模式串的部分匹配信息，当模式串位 \texttt{j} 与主串位 \texttt{i} 比较时，两个字符不相等，则 \texttt{j} 的位移方式是（\quad）。}
+\bookchoices[mode=four]{\texttt{j=0}}{\texttt{j=j+1}}{\texttt{j} 不变}{\texttt{j=next[j]}}
+\DSLongQuestion{在 KMP 算法中，用 \texttt{next} 数组存放模式串的部分匹配信息，当模式串位 \texttt{j} 与主串位 \texttt{i} 比较时，两个字符不相等，则 \texttt{i} 的位移方式是（\quad）。}
+\bookchoices[mode=four]{\texttt{i=next[i]}}{\texttt{i} 不变}{\texttt{i=0}}{\texttt{i=i+1}}
+\bookquestion{串 \texttt{'ababaaababaa'} 的 \texttt{next} 数组为（\quad）。}
+\bookchoices[mode=two]{$0,1,2,3,4,5,6,7,8,9,9$}{$0,1,2,1,2,1,1,1,1,2,1,2$}{$0,1,1,2,3,4,2,2,3,4,5,6$}{$0,1,2,3,0,1,2,3,2,2,3,4,5$}
+\DSLongQuestion{设主串 \texttt{S='aabaaaba'}，模式串 \texttt{T='aaab'}，采用 KMP 算法进行模式匹配，到匹配成功时为止，在匹配过程中进行的单个字符间的比较次数是（\quad）。}
+\bookchoices[mode=four]{10}{9}{8}{7}
+\DSLongQuestion{设主串 \texttt{S='aabaaaba'}，模式串 \texttt{T='aaab'}，采用改进后的 KMP 算法进行模式匹配，到匹配成功时为止，在匹配过程中进行的单个字符间的比较次数是（\quad）。}
+\bookchoices[mode=four]{9}{8}{7}{6}
+\DSLongQuestion{KMP 算法使用 \texttt{nextval} 数组进行模式匹配，模式串为 \texttt{S='ababa\underline{a}a'}，当主串中的某个字符与 \texttt{S} 中的第 6 个字符失配时，\texttt{S} 向右滑动的距离是（\quad）。}
+\bookchoices[mode=four]{1}{2}{3}{4}
+\DSLongQuestion{【2015 统考真题】已知字符串 \texttt{s} 为 \texttt{'abaabaabacacaabaabcc'}，模式串 \texttt{t} 为 \texttt{'abaabc'}。采用 KMP 算法进行匹配，第一次出现“失配”（\texttt{s[i]}$\ne$\texttt{t[j]}）时，\texttt{i=j=5}，则下次开始匹配时，\texttt{i} 和 \texttt{j} 的值分别是（\quad）。}
+\bookchoices[mode=four]{\texttt{i=1, j=0}}{\texttt{i=5, j=0}}{\texttt{i=5, j=2}}{\texttt{i=6, j=2}}
+\DSLongQuestion{【2019 统考真题】设主串 \texttt{T='abaabaabcabaabc'}，模式串 \texttt{S='abaabc'}，采用 KMP 算法进行模式匹配，到匹配成功时为止，在匹配过程中进行的单个字符间的比较次数是（\quad）。}
+\bookchoices[mode=four]{9}{10}{12}{15}
+\DSLongQuestion{【2024 统考真题】KMP 算法使用修正后的 \texttt{next} 数组进行模式匹配，模式串为 \texttt{S=}\allowbreak\texttt{'aabaab'}，当主串中的某个字符与 \texttt{S} 的某个字符失配时，\texttt{S} 向右滑动的最长距离是（\quad）。}
+\bookchoices[mode=four]{5}{4}{3}{2}
+\Needspace{62bp}
+\bookgroup{综合应用题}
+\DSLongQuestion{在字符串模式匹配的 KMP 算法中，求模式的 \texttt{next} 数组值的定义如下：}

@@ -1,0 +1,33 @@
+% Source page: pages-262
+\NetProofPage
+\begin{booktext}
+\noindent 时器。C 进入 CLOSED 状态至少需 50ms\(+2\times800\)ms\(=1650\)ms。S 在收到 C 对 FIN 的 ACK 后即进入 CLOSED 状态，该 ACK 在 C 发 FIN 后 1.5RTT\(=75\)ms 到达 S，故 S 至少需 75ms。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+TCP 连接建立的前两次握手耗时 1RTT。第三次握手段可携带 1000B 数据（或与数据段合并发送）。H 收到确认后，拥塞窗口增长至 2000B。因此第 3 个 RTT 内，可发送剩余 2000B 数据，至此数据传输完毕。第 4 个 RTT 开始时，H 向服务器发送 FIN 请求断开连接。题目问的是最少时间，因此服务器收到 FIN 后不再发送数据，并立即回复 ACK + FIN。第 4 个 RTT 结束时，H 收到服务器的 FIN，等待 2MSL 时间（60s）后进入 CLOSED 状态，总时间为 40ms\(+60\)s\(=60.04\)s。
+\end{booktext}
+\NetUnnumbered{figures/tcp_q59_complete_timing}{fig:tcp-a59-complete-timing}
+\bookquestion{A}
+\begin{booktext}
+甲收到确认段（ack\_seq \(=3001\)），表明序号 2001～3000 的 1000 B 数据已接收。由于当前拥塞窗口小于阈值，处于慢启动阶段，每收到一个 ACK，拥塞窗口加 1 MSS，故由 2000 B 增至 3000B。接收窗口为 4000B。因此发送窗口 \(=\min\{3000,4000\}=3000\)B。此时甲已发送但尚未确认的数据为序号 3001～4000（1000 B），故可用窗口为 \(3000-1000=2000\)B，还可发送 2 个 TCP 段。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+UDP 是无连接的，客户发送请求后服务器直接返回应答，整个过程需约 1RTT，因此 UDP 的最少时间为 8ms。TCP 需先通过三次握手建立连接：客户发送 SYN，服务器回复 SYN-ACK，客户再发送 ACK（可携带应用请求）。从客户发送 SYN 起，到服务器收到请求共经历 1.5RTT，服务器响应后，再经 0.5RTT 返回客户，总计 2RTT。因此 TCP 的最少时间为 16ms。
+\end{booktext}
+\bookgroup{综合应用题}
+\bookquestion{【解答】}
+\begin{booktext}
+这是因为发送方可能还未重传时，就收到了对更高序号的确认。例如主机 A 连续发送两个报文段（SEQ\(=92\)，DATA 共 8B）和（SEQ\(=100\)，DATA 共 20B），均正确到达主机 B。B 连续发送两个确认（ACK\(=100\) 和 ACK\(=120\)），但前一个确认在传送时丢失。例如 A 在第一个报文段（SEQ\(=92\)，DATA 共 8B）超时之前收到了对第二个报文段的确认（ACK\(=120\)），此时 A 知道，119 号和在 119 号之前的所有字节均已被 B 正确接收，因此 A 不会再重传第一个报文段。
+\end{booktext}
+\bookquestion{【解答】}
+\begin{booktext}
+第一种方法将失序报文段丢弃，会引起被丢弃报文段的重复传送，增加对网络带宽的消耗，但由于用不着将该报文段暂存，可避免对接收方缓冲区的占用。
+
+第二种方法先将失序报文段暂存于接收缓存，待所缺序号的报文段收齐后再一起上交应用层；这样可以减少发送方的重传次数，减少对网络带宽的消耗，但增加了接收方缓冲区的开销。
+\end{booktext}
+\bookquestion{【解答】}
+\begin{booktext}
+TCP 报文段的序号是指其数据部分的第一个字节的序号。因此第一个报文段的序号是 10010，序号范围 10010～11009；第二个报文段的序号是 \(10010+1000=11010\)，序号范围 11010～12009；
+\end{booktext}

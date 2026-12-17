@@ -1,0 +1,37 @@
+% Source p342 tail and printed p343.
+\begin{booksteps}\setcounter{enumi}{1}
+\item[] 典型的磁盘转速为 5400 转/分，相当于旋转一圈需 11.1ms，对应 \(T_\mathrm{r}\approx\mathrm{5.56ms}\)。
+\item \bookkai{数据传输时间} \(T_\mathrm{t}\)。读取或写入 \(b\) 字节数据所需的时间。若每条磁道存储 \(N\) 字节，则
+\[
+T_\mathrm{t}=b/(rN)
+\]
+式中，\(r\) 为磁盘每秒转数。总平均存取时间 \(T_\mathrm{a}\) 可表示为
+\[
+T_\mathrm{a}=T_\mathrm{s}+1/(2r)+b/(rN)
+\]
+\end{booksteps}
+\begin{booktext}
+在磁盘存取时间中，\bookbold{寻道时间占主导地位}，且直接受磁盘调度算法影响；而旋转延迟时间和数据传输时间均与磁盘转速成反比，因此转速是磁盘性能的一个非常重要的硬件参数，难以从操作系统层面进行优化。因此，\bookbold{磁盘调度的主要目标是减少磁盘的平均寻道时间}。
+\end{booktext}
+\bookpoint{磁盘调度算法}
+\begin{booktext}
+目前常用的磁盘调度算法有以下几种。
+\end{booktext}
+\booktrack{各种磁盘调度算法的比较（2010、2018）}
+\booksubpoint{先来先服务（First Come First Served，FCFS）算法}
+\begin{booktext}
+FCFS 算法按进程请求访问磁盘的先后顺序进行调度，是最简单的调度算法（见\bookfigref{fig:os-disk-fcfs}）。优点是\bookbold{公平性好}。当请求较少且访问的扇区在物理位置上较为聚集时，性能尚可；但当大量进程竞争磁盘时，磁头频繁长距离移动，导致效率低下。因此，实际系统通常采用更高效的调度算法。
+\end{booktext}
+\bookfigure{figures/os-05-22}{FCFS 算法}{fig:os-disk-fcfs}
+\begin{booktext}
+例如，假设磁盘请求队列为 55, 58, 39, 18, 90, 160, 150, 38, 184，磁头初始位于磁道 100。采用 FCFS 算法时，磁头的移动过程如\bookfigref{fig:os-disk-fcfs}所示。总移动距离为 \((45+3+19+21+72+70+10+112+146)=498\) 个磁道，平均寻道长度 \(=498/9=55.3\)。
+\end{booktext}
+\booksubpoint{最短寻道时间优先（Shortest Seek Time First，SSTF）算法}
+\booktrack{SSTF 算法的应用（2019、2021）}
+\begin{booktext}
+SSTF 算法每次选择距离当前磁头位置最近的请求进行调度，以使单次寻道时间最短。尽管该策略不能保证平均寻道时间最小，但通常能提供优于 FCFS 算法的性能。该算法可能引发“饥饿”现象，如\bookfigref{fig:os-disk-sstf}所示，若磁头位于 18 号磁道，且附近持续出现新请求，则磁头将长期在 18 号磁道附近来回移动，导致较远磁道（如 184 号）长时间得不到服务。
+\end{booktext}
+\bookfigure{figures/os-05-23}{SSTF 算法}{fig:os-disk-sstf}
+\begin{booktext}
+例如，假设磁盘请求队列为 55, 58, 39, 18, 90, 160, 150, 38, 184，磁头初始位于磁道 100。采用 SSTF 算法时，磁头的移动过程如\bookfigref{fig:os-disk-sstf}所示。总移动距离为 \(10+32+3+16+1+20+132+10+24=248\) 个磁道，平均寻道长度 \(=248/9=27.5\)。
+\end{booktext}

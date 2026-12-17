@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.64bp,t/.style={font=\fontsize{7.4bp}{8.5bp}\selectfont,inner sep=0bp,align=center},>=Stealth]
+\draw(0,8.7)rectangle(46.8,90.9);
+\foreach \y in {17.8,36,54.3,72.6}{\draw(0,\y)--(46.8,\y);}
+\node[t]at(23.4,13.25){MBR};
+\foreach \i in {1,...,4}{\node[t,anchor=east]at(-3,{9+18.3*\i}){分区\i};}
+\draw(68.8,0)rectangle(98.5,39.4) (68.8,19.7)--(98.5,19.7);
+\node[t]at(83.65,9.85){引导\\代码}; \node[t]at(83.65,29.55){分区表};
+\draw[dashed](46.8,8.7)--(68.8,0) (46.8,17.8)--(68.8,39.4);
+\draw[->](98.5,29.55)--(102.4,29.55)--(102.4,63.5)--(46.8,63.5);
+\node[t]at(75.5,58.4){引导分区};
+\end{tikzpicture}

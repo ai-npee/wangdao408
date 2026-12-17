@@ -1,0 +1,29 @@
+% Source page: pages-157
+\NetProofPage
+\bookquestion{\bookbold{【2015 统考真题】}某路由器的路由表\bookxref{tab:ch4-ipv4-q57-routing}{如下所示}：}
+{\par\centering\booktarget{tab:ch4-ipv4-q57-routing}\wdsize{7.8}{9.2}\setlength\tabcolsep{0bp}\setlength\aboverulesep{0pt}\setlength\belowrulesep{0pt}\renewcommand\arraystretch{1.21}%
+\begin{tabular}{c|c|c}
+\toprule
+\makebox[126bp]{\bookhei{目 的 网 络}}&\makebox[109bp]{\bookhei{下\quad 一\quad 跳}}&\makebox[92bp]{\bookhei{接\qquad 口}}\\
+\midrule
+169.96.40.0/23&176.1.1.1&S1\\
+169.96.40.0/25&176.2.2.2&S2\\
+169.96.40.0/27&176.3.3.3&S3\\
+0.0.0.0/0&176.4.4.4&S4\\
+\bottomrule
+\end{tabular}\par}
+\noindent\hangindent=41bp\hangafter=1\hspace*{41bp}若路由器收到一个目的地址为 169.96.40.5 的 IP 分组，则转发该 IP 分组的接口是（\quad）。\par
+\bookchoices[mode=four]{S1}{S2}{S3}{S4}
+\bookquestion{\bookbold{【2016 统考真题】}\bookxref{fig:ch4-ipv4-q58-router-nat-dns}{如下图所示}，假设 H1 与 H2 的默认网关和子网掩码均分别配置为 192.168.3.1 和 255.255.255.128，H3 和 H4 的默认网关和子网掩码均分别配置为 \hfil\break 192.168.3.254 和 255.255.255.128，则下列现象中可能发生的是（\quad）。}
+\NetUnnumbered{figures/ch4_ipv4_q58_router_nat_dns}{fig:ch4-ipv4-q58-router-nat-dns}
+\bookchoices[mode=two]{H1 不能与 H2 进行正常 IP 通信}{H2 与 H4 均不能访问 Internet}{H1 不能与 H3 进行正常 IP 通信}{H3 不能与 H4 进行正常 IP 通信}
+\bookquestion{\bookbold{【2016 统考真题】}在\bookxref{fig:ch4-ipv4-q58-router-nat-dns}{上题的图}中，假设连接 R1、R2 和 R3 之间的点对点链路使用地址 201.1.3.x/30，当 H3 访问 Web 服务器 S 时，R2 转发出去的封装 HTTP 请求报文的 IP 分组是源 IP 地址和目的 IP 地址，它们分别是（\quad）。}
+\bookchoices[mode=two]{192.168.3.251，130.18.10.1}{192.168.3.251，201.1.3.9}{201.1.3.8，130.18.10.1}{201.1.3.10，130.18.10.1}
+\bookquestion{\bookbold{【2017 统考真题】}若将网络 21.3.0.0/16 划分为 128 个规模相同的子网，则每个子网可分配的最大 IP 地址个数是（\quad）。}
+\bookchoices[mode=four]{254}{256}{510}{512}
+\bookquestion{\bookbold{【2017 统考真题】}下列 IP 地址中，只能作为 IP 分组的源 IP 地址但不能作为目的 IP 地址的是（\quad）。}
+\bookchoices[mode=four]{0.0.0.0}{127.0.0.1}{200.10.10.3}{255.255.255.255}
+\bookquestion{\bookbold{【2018 统考真题】}某路由表中有转发接口相同的 4 条路由表项，其目的网络地址分别为 35.230.32.0/21、35.230.40.0/21、35.230.48.0/21 和 35.230.56.0/21，将该 4 条路由聚合后的目的网络地址为（\quad）。}
+\bookchoices[mode=four]{35.230.0.0/19}{35.230.0.0/20}{35.230.32.0/19}{35.230.32.0/20}
+\NetOpenQuestion \bookbold{【2018 统考真题】}路由器 R 通过以太网交换机 S1 和 S2 连接两个网络，R 的接口、主机 H1 和 H2 的 IP 地址与 MAC 地址\bookxref{fig:ch4-ipv4-q63-mac-path}{如下图所示}。若 H1 向 H2 发送一个 IP 分组 P，则%
+\NetIpvExamTail

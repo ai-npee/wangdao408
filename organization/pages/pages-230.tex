@@ -1,0 +1,39 @@
+微指令可产生一个或多个微命令。因此，执行一条机器指令的过程，实质上就是顺序执行其对应微程序的过程。这些微程序预先存放在专用的\bookbold{控制存储器}（Control Memory，CM）中。
+
+微程序设计涉及以下基本术语：
+\end{booktext}
+\orgcomponent{微命令与微操作}
+\begin{booktext}
+在微程序控制的计算机中，控制部件向执行部件发出的最基本控制信号称为\bookkai{微命令}，它是构成控制序列的最小单位。例如，使能某个寄存器的写入信号、打开数据通路中的控制门等。执行部件接收到微命令后所执行的具体动作称为\bookkai{微操作}，二者一一对应。
+
+微命令可分为两类：\bookkai{相容性微命令}是指可同时有效、协同完成某一功能的微命令；\bookkai{互斥性微命令}是指在同一时刻不允许同时有效的微命令。
+\end{booktext}
+\booknotice{硬布线控制器中同样存在微命令与微操作的概念，只是其实现方式不同。}
+\orgcomponent{微指令与微周期}
+\begin{booktext}
+微指令是若干微命令的集合，通常包含两个字段：
+\end{booktext}
+\begin{bookcircledsteps}
+\item \bookkai{操作控制字段}（又称\bookkai{微操作码字段}）：用于生成当前步骤所需的微操作控制信号。
+\item \bookkai{顺序控制字段}（又称\bookkai{下址字段}）：用于确定下一条微指令的地址。
+\end{bookcircledsteps}
+\begin{booktext}
+微周期是执行一条微指令所需的基本时间单位，通常为一个时钟周期。
+
+综上，机器指令、微程序、微指令、微命令与微操作之间的层次关系如\bookfigref{fig:microprogram-hierarchy} 所示。
+\end{booktext}
+\bookfigure{figures/microprogram-hierarchy}{机器指令、微程序、微指令、微命令与微操作之间的层次关系}{fig:microprogram-hierarchy}
+\orgcomponent{主存储器与控制存储器}
+\booktrack{主存储器和控制存储器的区别（2017）}
+\begin{booktext}
+主存储器用于存放程序和数据，位于 CPU 外部，通常用 RAM 实现。控制存储器用于存放微程序，位于 CPU 内部，通常用 ROM 实现。控制存储器中每个存储单元的地址称为\bookkai{微地址}。
+\end{booktext}
+\orgcomponent{程序与微程序}
+\begin{booktext}
+微程序和程序是两个不同的概念。程序是指令的有序集合，由软件开发者编写，用于完成特定功能，最终存放在主存或辅存中；微程序是微指令的有序集合，由计算机体系结构设计者编写，用于解释和执行机器指令，固化于控制存储器中。微程序本质上是机器指令的\bookbold{硬件级解释逻辑}。对程序员而言，微程序的存在完全透明，无须了解其内部结构。
+
+为准确理解微程序控制器的工作机制，需要区分以下关键寄存器：
+\end{booktext}
+\begin{bookcircledsteps}
+\item \bookkai{地址寄存器}（MAR），存放主存读/写地址。
+\item \bookkai{微地址寄存器}（\(\mu\)PC 或 CMAR），存放待执行微指令在控制存储器中的微地址。

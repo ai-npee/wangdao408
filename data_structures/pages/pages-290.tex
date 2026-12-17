@@ -1,0 +1,20 @@
+% Source page: pages-290; red-black delete cases 3–4 and example introduction.
+\begin{booktext}
+\leavevmode\booktarget{step:red-black-deletion-case-three}{\wdsemikai 情形 3（RL 型，先右旋再左旋）：$x$ 的兄弟结点 $w$ 是黑色的，$w$ 的左孩子是红色的，$w$ 的右孩子是黑色的。}
+
+即这个红结点是其爷结点的右孩子的左孩子。交换 $w$ 和其左孩子的颜色，然后对 $w$ 做一次右旋，而不破坏红黑树的任何性质。现在，$x$ 的新兄弟结点 $w$ 的右孩子是红色的，这样就将\bookxref{step:red-black-deletion-case-three}{情形 3}转换为了\bookxref{step:red-black-deletion-case-two}{情形 2}。调整方式如\bookfigref{fig:red-black-deletion-case-three} 所示。
+\end{booktext}
+\bookfigure{figures/red-black-deletion-case-three}{情形 3 的调整方式}{fig:red-black-deletion-case-three}
+\begin{booktext}
+\leavevmode\booktarget{step:red-black-deletion-case-four}{\wdsemikai 情形 4：$x$ 的兄弟结点 $w$ 是黑色的，且 $w$ 的两个孩子结点都是黑色的。}
+
+因为 $w$ 也是黑色的，所以可从 $x$ 和 $w$ 上去掉一重黑色，使得 $x$ 只有一重黑色而 $w$ 变为红色。为了补偿从 $x$ 和 $w$ 中去掉的一重黑色，把 $x$ 的父结点 $x.p$ 额外着一层黑色，以保持局部的黑高不变。通过将 $x.p$ 作为新结点 $x$ 来循环，$x$ 上升一层。若是通过\bookxref{step:red-black-deletion-case-one}{情形 1}进入\bookxref{step:red-black-deletion-case-four}{情形 4}的，因为原来的 $x.p$ 是红色的，将新结点 $x$ 变为黑色，终止循环，结束。调整方式如\bookfigref{fig:red-black-deletion-case-four} 所示。
+\end{booktext}
+\bookfigure{figures/red-black-deletion-case-four}{情形 4 的调整方式}{fig:red-black-deletion-case-four}
+\begin{booktext}
+若 $x$ 是父结点 $x.p$ 的右孩子，则还有四种对称的情形，处理方式类似，不再赘述。
+
+\textbf{归纳总结：}在\bookxref{step:red-black-deletion-case-four}{情形 4}中，因 $x$ 的兄弟结点 $w$ 及左右孩子都是黑色，可以从 $x$ 和 $w$ 中各提取一重黑色（以让 $x$ 变为普通黑结点），不会破坏性质\bookxref{prop:red-black-red-adjacency}{\bookcircled{4}}，并把调整任务向上“推”给它们的父结点 $x.p$。在情形 \bookxref{step:red-black-deletion-case-one}{1}、\bookxref{step:red-black-deletion-case-two}{2} 和 \bookxref{step:red-black-deletion-case-three}{3} 中，因为 $x$ 的兄弟结点 $w$ 或 $w$ 左右孩子中有红结点，所以只能在 $x.p$ 子树内用调整和重新着色的方式，且不能改变 $x$ 原根结点的颜色（否则向上可能破坏性质\bookxref{prop:red-black-red-adjacency}{\bookcircled{4}}）。\bookxref{step:red-black-deletion-case-one}{情形 1}虽可能会转为\bookxref{step:red-black-deletion-case-four}{情形 4}，但因为新 $x$ 的父结点 $x.p$ 是红色的，所以执行一次\bookxref{step:red-black-deletion-case-four}{情形 4}就会结束。情形 \bookxref{step:red-black-deletion-case-one}{1}、\bookxref{step:red-black-deletion-case-two}{2} 和 \bookxref{step:red-black-deletion-case-three}{3} 在各执行常数次的颜色改变和至多 3 次旋转后便终止，\bookxref{step:red-black-deletion-case-four}{情形 4}是可能重复执行的唯一情形，每执行一次指针 $x$ 上升一层，至多 $O(\log_2 n)$次。
+
+以\booksubfigref{fig:red-black-deletion-example}{1}所示的红黑树为例（虚线表示删除前的状态），依次删除 5 和 15 的过程如\bookfigref{fig:red-black-deletion-example} 所示。删除 5，用虚构的黑色 NULL 结点（图中为 N 结点）替换，视为双黑 NULL 结点，属于\bookxref{step:red-black-deletion-case-one}{情形 1}，交换兄弟结点 12 和父结点 8 的颜色，对 8 执行左旋；转变为\bookxref{step:red-black-deletion-case-four}{情形 4}，从双黑 NULL 结点和 10 中各提取一重黑色（提取后，双黑 NULL 结点变为普通 NULL 结点，图中省略，10 变为红色），因原父结点 8 是红色，所以将 8 变为黑色，结束。删除 15，属于\bookxref{step:red-black-deletion-case-three}{情形 3}的对称情形（LR 型），交换 8 和 10 的颜色，对 8 执行左旋；转变为\bookxref{step:red-black-deletion-case-two}{情形 2}的对称情形（LL 型），交换 10 和 12 的颜色（两者颜色一样，无变化），将 10 的左孩子 8 着为黑色，对 12 执行右旋，结束。
+\end{booktext}

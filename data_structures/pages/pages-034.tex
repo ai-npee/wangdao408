@@ -1,0 +1,43 @@
+% Source page: pages-034.
+除其后继结点，并释放内存。假设找到的第 \texttt{i-1} 个结点为\texttt{*p}，其后继为被删结点\texttt{*q}，先将\texttt{*p} 的 \texttt{next} 指向\texttt{*q} 的后继结点，然后释放\texttt{*q} 的存储空间，如\bookfigref{fig:singly-linked-deletion} 所示。
+\end{booktext}
+\bookfigure{figures/singly-linked-deletion}{单链表结点的删除}{fig:singly-linked-deletion}
+\DSListingAfterFigure
+\begin{bookannotatedcode}
+bool ListDelete(LinkList &L,int i,ElemType &e){
+    LNode *p=L;                     //指针 p 指向当前扫描到的结点
+    int j=0;                        //记录当前结点的位序，头结点是第 0 个结点
+    while(p->next!=NULL&&j<i-1){//循环找到第 i-1 个结点
+        p=p->next;
+        j++;
+    }
+    if(p->next==NULL||j>i-1)        //i 值不合法
+        return false;
+    LNode *q=p->next;               //令 q 指向被删除结点
+    e=q->data;                      //用 e 返回元素的值
+    p->next=q->next;                //将*q 结点从链中“断开”
+    free(q);                        //释放结点的存储空间¤DSCodeFootMark«»
+    return true;
+}
+\end{bookannotatedcode}
+\DSCodeFootText{执行 \texttt{free(q)} 的作用是由系统回收一个 \texttt{LNode} 型结点，回收后的空间可供再次生成结点时用。}
+\begin{booktext}
+类似于插入操作，该操作的主要耗时也在查找操作上，时间复杂度为 $O(n)$。
+
+当链表不带头结点时，需判断被删结点是否为首结点，若是，则要做特殊处理，将头指针 \texttt{L} 指向新的首结点。当链表带头结点时，删除首结点和删除其他结点的操作是相同的。
+
+\textbf{扩展}：删除给定结点\texttt{*p}。
+
+常规方法需要从头遍历找到\texttt{*p} 的前驱，时间复杂度为 $O(n)$。若允许修改结点内容，则可采用一种 $O(1)$ 的技巧：将\texttt{*p} 的后继结点的数据复制到\texttt{*p} 中，然后删除其后继结点。该方法的局限性在于不能用于删除尾结点（因其无后继）。主要代码片段如下：
+\end{booktext}
+\begin{bookcode}
+LNode *q=p->next;               //令 q 指向*p 的后继结点
+p->data=p->next->data;          //用后继结点的数据域覆盖
+p->next=q->next;                //将*q 结点从链中“断开”
+free(q);                       //释放后继结点的存储空间
+\end{bookcode}
+\bookpoint{采用头插法建立单链表}
+\begin{booktext}
+该方法从一个空表开始，生成新结点\texttt{*s}，并将读取的数据存入其数据域。然后，令 \texttt{s->\allowbreak{}next} 指向头结点当前 \texttt{next} 所指的结点，再将头结点的 \texttt{next} 指向\texttt{*s}，如\bookfigref{fig:singly-linked-head-insertion} 所示。重复此过程，新结点始终成为第一个数据结点，最终链表中的元素顺序与输入顺序相反。
+\end{booktext}
+\bookfigure{figures/singly-linked-head-insertion}{采用头插法建立单链表}{fig:singly-linked-head-insertion}

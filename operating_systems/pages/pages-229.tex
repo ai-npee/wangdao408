@@ -1,0 +1,34 @@
+% Source page: pages-229. Begins with Q34 options C,D; Q42 options on p230.
+\oslongchoice{C}{不要求进行缺页中断处理}
+\oslongchoice{D}{不要求进行页面置换}
+\bookquestion{\bookkai{提供虚拟存储技术的存储管理方法有（\enspace）。}}\label{ex:os-virtual-memory-mcq-35}
+\bookchoices[mode=two]{\bookkai{动态分区存储管理}}{\bookkai{页式存储管理}}{\bookkai{请求段式存储管理}}{\bookkai{存储覆盖技术}}
+\bookquestion{\bookkai{内存映射可以将一个文件映射到进程的虚拟地址空间的某个区域，实现文件磁盘地址和进程虚拟地址空间的映射关系，下列说法中正确的是（\enspace）。}}\label{ex:os-virtual-memory-mcq-36}
+\oslongchoice{A}{内存映射文件是将整个文件内容一次性加载到内存中的一种方式}
+\oslongchoice{B}{内存映射文件只适用于读取文件，不支持对文件进行写操作}
+\oslongchoice{C}{内存映射文件可以通过修改内存中的数据来实现对文件的写操作}
+\oslongchoice{D}{由于进程的虚拟地址空间是独立的，内存映射文件不支持多进程映射到同一文件}
+\bookquestion{\bookkai{在虚拟分页存储管理系统中，若进程访问的页面不在主存中，且主存中没有可用的空闲帧时，则系统正确的处理顺序为（\enspace）。}}\label{ex:os-virtual-memory-mcq-37}
+\oslongchoice{A}{决定淘汰页\(\to\)页面调出\(\to\)缺页中断\(\to\)页面调入}
+\oslongchoice{B}{决定淘汰页\(\to\)页面调入\(\to\)缺页中断\(\to\)页面调出}
+\oslongchoice{C}{缺页中断\(\to\)决定淘汰页\(\to\)页面调出\(\to\)页面调入}
+\oslongchoice{D}{缺页中断\(\to\)决定淘汰页\(\to\)页面调入\(\to\)页面调出}
+\bookquestion{\bookkai{已知系统为 32 位实地址，采用 48 位虚拟地址，页面大小为 4KB，页表项大小为 8B。假设系统使用纯页式存储，则要采用（\enspace）级页表，页内偏移（\enspace）位。}}\label{ex:os-virtual-memory-mcq-38}
+\bookchoices[mode=four]{3, 12}{3, 14}{4, 12}{4, 14}
+\bookquestion{\bookkai{下列说法中，正确的是（\enspace）。}}\label{ex:os-virtual-memory-mcq-39}
+\begin{osromans}
+\item \bookkai{先进先出（FIFO）页面置换算法会产生 Belady 现象}
+\item \bookkai{最近最少使用（LRU）页面置换算法会产生 Belady 现象}
+\item \bookkai{在进程运行时，若其工作集页面都在虚拟存储器内，则能够使该进程有效地运行，否则会出现频繁的页面调入/调出现象}
+\item \bookkai{在进程运行时，若其工作集页面都在主存储器内，则能够使该进程有效地运行，否则会出现频繁的页面调入/调出现象}
+\end{osromans}
+\bookchoices[mode=four]{I、III}{I、IV}{II、III}{II、IV}
+\bookquestion{\bookkai{测得某个采用按需调页策略的计算机系统的部分状态数据为：CPU 利用率为 20\%，用于交换空间的磁盘利用率为 97.7\%，其他设备的利用率为 5\%。由此判断系统出现异常，这种情况下（\enspace）能提高系统性能。}}\label{ex:os-virtual-memory-mcq-40}
+\bookchoices[mode=two]{\bookkai{安装一个更快的硬盘}}{\bookkai{通过扩大硬盘容量增加交换空间}}{\bookkai{增加运行进程数}}{\bookkai{加内存条来增加物理空间容量}}
+\bookquestion{\bookkai{假定有一个请求分页存储管理系统，测得系统各相关设备的利用率为：CPU 的利用率为 10\%，磁盘交换区的利用率为 99.7\%，其他 I/O 设备的利用率为 5\%。下面（\enspace）措施将显著地改进 CPU 的利用率。}}\label{ex:os-virtual-memory-mcq-41}
+\noindent\hspace*{40bp}\makebox[178bp][l]{I.\enspace\bookkai{增大内存的容量}}II.\enspace\bookkai{增大磁盘交换区的容量}\par
+\noindent\hspace*{40bp}\makebox[178bp][l]{III.\enspace\bookkai{减少多道程序的度数}}IV.\enspace\bookkai{增加多道程序的度数}\par
+\noindent\hspace*{40bp}\makebox[178bp][l]{V.\enspace\bookkai{使用更快速的磁盘交换区}}VI.\enspace\bookkai{使用更快速的 CPU}\par
+\bookchoices[mode=four]{I、II、III、IV}{I、III}{II、III、V}{II、VI}
+\bookquestion{\bookkai{在请求分页存储管理系统中，为了提高 TLB 命中率，可行的方法是（\enspace）。}}\label{ex:os-virtual-memory-mcq-42}
+\noindent\hspace*{40bp}\makebox[91bp][l]{I.\enspace\bookkai{增大 TLB 容量}}\makebox[94bp][l]{II.\enspace\bookkai{采用多级页表}}\makebox[96bp][l]{III.\enspace\bookkai{提高页面大小}}IV.\enspace\bookkai{降低页面大小}\par

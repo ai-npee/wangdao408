@@ -1,0 +1,41 @@
+% Source page: pages-027
+\begin{bookcode}
+short x=-4321;
+int y=x;
+unsigned short u=(unsigned short)x;
+unsigned int v=u;
+printf("x=%d, y=%d\n", x, y);
+printf("u=%u, v=%u\n", u, v);
+\end{bookcode}
+\begin{booktext}
+运行结果如下：
+\end{booktext}
+\begin{bookcode}
+x=-4321, y=-4321
+u=61215, v=61215
+\end{bookcode}
+\begin{booktext}
+其中，x, y, u, v 的十六进制表示分别为 0xEF1F, 0xFFFFEF1F, 0xEF1F, 0x0000EF1F。可见，短类型转换为长类型时，要对高位部分进行扩展，扩展方式取决于源数据的符号性。可见，x 为有符号数，符号位为 1，扩展时高 16 位补 1；u 为无符号数，扩展时高 16 位补 0。
+\end{booktext}
+\booksubsection{本节习题精选}
+\orgquestiongroup{单项选择题}
+\bookquestion{若十进制数为 137.5，则其八进制数为（\quad）。}\label{ex:octal-137}
+\bookchoices[mode=four]{89.8}{211.4}{211.5}{1011111.101}
+\bookquestion{一个 16 位无符号二进制数的表示范围是（\quad）。}\label{ex:unsigned-16-range}
+\bookchoices[mode=two]{$0\sim65536$}{$0\sim65535$}{$-32768\sim32767$}{$-32768\sim32768$}
+\bookquestion{下列说法有误的是（\quad）。}\label{ex:decimal-binary-statements}
+\bookchoices[mode=vertical]{任何二进制整数都可以用十进制表示}{任何二进制小数都可以用十进制表示}{任何十进制整数都可以用二进制表示}{任何十进制小数都可以用二进制表示}
+\bookquestion{对真值 0 表示形式唯一的机器数是（\quad）。}\label{ex:unique-zero}
+\bookchoices[mode=four]{原码}{补码和移码}{反码}{以上都不对}
+\bookquestion{若 $[X]_{\text{补}}=1.1101010$，则 $[X]_{\text{原}}=$（\quad）。}\label{ex:convert-to-signed-magnitude}
+\bookchoices[mode=four]{1.0010101}{1.0010110}{0.0010110}{0.1101010}
+\bookquestion{若 $X$ 为负数，则由 $[X]_{\text{补}}$ 求 $[-X]_{\text{补}}$ 是将（\quad）。}\label{ex:negate-complement}
+\bookchoices[mode=vertical]{$[X]_{\text{补}}$各值保持不变}{$[X]_{\text{补}}$符号位变反，其他各位不变}{$[X]_{\text{补}}$除符号位外，各位变反，末位加 1}{$[X]_{\text{补}}$连同符号位一起变反，末位加 1}
+\bookquestion{8 位原码能表示的不同数据有（\quad）个。}\label{ex:signed-magnitude-count}
+\bookchoices[mode=four]{15}{16}{255}{256}
+\bookquestion{一个 $n+1$ 位整数 $x$ 原码的数值范围是（\quad）。}\label{ex:signed-magnitude-range}
+\bookchoices[mode=two]{$-2^n+1<x<2^n-1$}{$-2^n+1\le x<2^n-1$}{$-2^n+1<x\le2^n-1$}{$-2^n+1\le x\le 2^n-1$}
+\bookquestion{若定点整数为 64 位，含 1 位符号位，则采用补码表示的绝对值最大的负数为（\quad）。}\label{ex:complement-64-range}
+\bookchoices[mode=four]{$-2^{64}$}{$-(2^{64}-1)$}{$-2^{63}$}{$-(2^{63}-1)$}
+\bookquestion{下列关于补码和移码关系的叙述中，（\quad）是不正确的。}\label{ex:biased-and-complement}
+\bookchoices[mode=vertical]{相同位数的补码和移码表示具有相同的数据表示范围}{0 的补码和移码表示相同}{同一个数的补码和移码表示，其数值部分相同，而符号位相反}{一般用移码表示浮点数的阶码，而补码表示定点整数}

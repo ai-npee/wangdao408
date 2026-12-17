@@ -1,0 +1,43 @@
+% Source page: pages-199; choice 14 options through choice 18, applied question and first answer part.
+\bookchoices[mode=four]{$n$}{$e$}{$n-e$}{1}
+\DSLongQuestion{\bookhei{【2009 统考真题】}下列关于无向连通图特性的叙述中，正确的是（\quad）。}
+\begin{dsromansteps}
+\item 所有顶点的度之和为偶数
+\item 边数大于顶点个数减 1
+\item 至少有一个顶点的度为 1
+\end{dsromansteps}
+\bookchoices[mode=four]{\bookkai{只有 I}}{\bookkai{只有 II}}{\bookkai{I 和 II}}{\bookkai{I 和 III}}
+\DSLongQuestion{\bookhei{【2010 统考真题】}若无向图 $G=(V,E)$ 中含有 7 个顶点，要保证图 $G$ 在任何情况下都是连通的，则需要的边数最少是（\quad）。}
+\bookchoices[mode=four]{6}{15}{16}{21}
+\DSLongQuestion{\bookhei{【2017 统考真题】}已知无向图 $G$ 含有 16 条边，其中度为 4 的顶点个数为 3，度为 3 的顶点个数为 4，其他顶点的度均小于 3。图 $G$ 所含的顶点个数至少是（\quad）。}
+\bookchoices[mode=four]{10}{11}{13}{15}
+\DSLongQuestion{\bookhei{【2022 统考真题】}对于无向图 $G=(V,E)$，下列选项中，正确的是（\quad）。}
+\DSWrapChoices
+ {\bookkai{当 $|V|>|E|$ 时，$G$ 一定是连通的}}
+ {\bookkai{当 $|V|<|E|$ 时，$G$ 一定是连通的}}
+ {\bookkai{当 $|V|=|E|-1$ 时，$G$ 一定是不连通的}}
+ {\bookkai{当 $|V|>|E|+1$ 时，$G$ 一定是不连通的}}
+\bookgroup{综合应用题}
+\DSLongQuestion{图 $G$ 是一个非连通无向图，共有 28 条边，该图至少有多少个顶点？}
+\Needspace{78bp}
+\booksubsection{答案与解析}\label{subsec:graph-basics-answers}
+\bookgroup{单项选择题}
+\bookanswer{D}
+\begin{booktext}
+若一个无向图有 $n$ 个顶点和 $n-1$ 条边，可以使它连通但没有环（生成树），但若再加一条边，在不考虑重边的情形下，则必然会构成环。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+强连通图是有向图，与题意矛盾，选项 A 错误；对无向连通图做一次深度优先搜索，可以访问到该连通图的所有顶点，选项 B 正确；有回路的无向图不一定是连通图，因为回路不一定包含图的所有顶点，选项 C 错误；连通图可能是树，也可能存在环，选项 D 错误。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+图与树的区别是逻辑上的区别，而不是边数的区别，图的边数也可能小于树的边数，选项 A 错误；若 $E'$ 中的边对应的顶点不是 $V'$ 的元素，则 $V'$ 和 $\{E'\}$ 无法构成图，选项 B 错误；无向图的极大连通子图称为连通分量，选项 C 正确；图的遍历要求每个顶点只能被访问一次，且若图非连通，则从某一顶点出发无法访问到其他全部顶点，选项 D 的说法不准确。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+强连通有向图的任何顶点到其他所有顶点都有路径，但未必有弧；无向图任意顶点的入度等于出度，但有向图未必满足；若边集中的某条边对应的某个顶点不在对应的顶点集中，则有向图的边集的子集和顶点集的子集无法构成子图。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+考查至少有多少个顶点的情形，我们考虑该非连通图最极端的情况，即它由一个完全图加一个独立的顶点构成，此时若再加一条边，则必然使图变成连通图。在 $28=n(n-1)/2=8\times7/2$%

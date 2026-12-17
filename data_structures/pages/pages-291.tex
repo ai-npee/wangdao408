@@ -1,0 +1,19 @@
+% Source page: pages-291; red-black deletion example and tree-search choices 01–08 stem.
+\bookfigure{figures/red-black-deletion-example}{红黑树的删除过程}{fig:red-black-deletion-example}
+\booksubsection{本节试题精选}\label{subsec:tree-search-questions}
+\bookgroup{单项选择题}
+\DSLongQuestion{对于二叉排序树，下面的说法中，（\quad）是正确的。}
+\DSGraphChoices[vertical]{二叉排序树是动态树表，查找失败时插入新结点，会引起树的重新分裂和组合}{对二叉排序树进行层序遍历可得到有序序列}{用逐点插入法构造二叉排序树，若先后插入的关键字有序，二叉排序树的深度最大}{在二叉排序树中进行查找，关键字的比较次数不超过结点数的 $1/2$}
+\DSLongQuestion{按（\quad）遍历二叉排序树得到的序列是一个有序序列。}
+\DSGraphChoices[four]{先序}{中序}{后序}{层次}
+\DSLongQuestion{在二叉排序树中进行查找的效率与（\quad）有关。}
+\DSGraphChoices[two]{二叉排序树的深度}{二叉排序树的结点的个数}{被查找结点的度}{二叉排序树的存储结构}
+\DSLongQuestion{在常用的描述二叉排序树的存储结构中，关键字值最大的结点（\quad）。}
+\DSGraphChoices[two]{左指针一定为空}{右指针一定为空}{左右指针均为空}{左右指针均不为空}
+\DSLongQuestion{设二叉排序树中关键字由 1 到 1000 的整数构成，现要查找关键字为 363 的结点，下述关键字序列中，不可能是在二叉排序树上查找的序列是（\quad）。}
+\bookchoices[mode=two]{2, 252, 401, 398, 330, 344, 397, 363}{924, 220, 911, 244, 898, 258, 362, 363}{925, 202, 911, 240, 912, 245, 363}{2, 399, 387, 219, 266, 382, 381, 278, 363}
+\DSLongQuestion{分别以下列序列构造二叉排序树，与用其他 3 个序列所构造的结果不同的是（\quad）。}
+\bookchoices[mode=two]{(100, 80, 90, 60, 120, 110, 130)}{(100, 120, 110, 130, 80, 60, 90)}{(100, 60, 80, 90, 120, 110, 130)}{(100, 80, 60, 90, 120, 130, 110)}
+\DSLongQuestion{从空树开始，依次插入元素 52, 26, 14, 32, 71, 60, 93, 58, 24 和 41 后构成了一棵二叉排序树。在该树查找 60，要进行比较的次数为（\quad）。}
+\bookchoices[mode=four]{3}{4}{5}{6}
+\DSLongQuestion{在含有 $n$ 个结点的二叉排序树中查找某个关键字的结点时，最多进行（\quad）次比较。}

@@ -1,0 +1,31 @@
+% Source pages: pages-158 to pages-159 (continued first exercise).
+\booksubsection{本节习题精选}\label{subsec:os-deadlock-practice}
+\bookgroup{单项选择题}
+\bookquestion{\bookkai{下列情况中，可能导致死锁的是（\enspace）。}}\label{ex:os-deadlock-mcq-01}
+% Source choices start here and are joined in pages-159.tex.
+\bookchoices[mode=two]{\bookkai{进程释放资源}}{\bookkai{一个进程进入死循环}}{\bookkai{多个进程竞争资源出现了循环等待}}{\bookkai{多个进程竞争使用共享型设备}}
+\bookquestion{\bookkai{在哲学家进餐问题中，若所有哲学家同时拿起左筷子，则发生死锁，因为他们都需要右筷子才能用餐。为了让尽可能多的哲学家可以同时用餐，并且不发生死锁，可以利用信号量 PV 操作实现同步互斥，下列说法中正确的是（\enspace）。}}\label{ex:os-deadlock-mcq-02}
+\oslongchoice{A}{使用信号量进行控制的方法一定可以避免死锁}
+\oslongchoice{B}{同时检查两支筷子是否可用的方法可以预防死锁，但是会导致饥饿问题}
+\oslongchoice{C}{限制允许拿起筷子的哲学家数量可以预防死锁，它破坏了“循环等待”条件}
+\oslongchoice{D}{对哲学家顺序编号，奇数号哲学家先拿左筷子，然后拿右筷子，而偶数号哲学家刚好相反，可以预防死锁，它破坏了“互斥”条件}
+\bookquestion{\bookkai{下列关于进程死锁的描述中，错误的是（\enspace）。}}\label{ex:os-deadlock-mcq-03}
+\bookchoices[mode=vertical]{\bookkai{若每个进程只能同时申请或拥有一个资源，则不会发生死锁}}{\bookkai{若多个进程可以无冲突共享访问所有资源，则不会发生死锁}}{\bookkai{若所有进程的执行严格区分优先级，则不会发生死锁}}{\bookkai{若进程资源请求之间不存在循环等待，则不会发生死锁}}
+\bookquestion{\bookkai{一次分配所有资源的方法可以预防死锁的发生，它破坏死锁 4 个必要条件中的（\enspace）。}}\label{ex:os-deadlock-mcq-04}
+\bookchoices[mode=four]{\bookkai{互斥}}{\bookkai{占有并请求}}{\bookkai{非剥夺}}{\bookkai{循环等待}}
+\bookquestion{\bookkai{系统产生死锁的可能原因是（\enspace）。}}\label{ex:os-deadlock-mcq-05}
+\bookchoices[mode=two]{\bookkai{独占资源分配不当}}{\bookkai{系统资源不足}}{\bookkai{进程运行太快}}{\bookkai{CPU 内核太多}}
+\bookquestion{\bookkai{死锁的避免是根据（\enspace）采取措施实现的。}}\label{ex:os-deadlock-mcq-06}
+\bookchoices[mode=two]{\bookkai{配置足够的系统资源}}{\bookkai{使进程的推进顺序合理}}{\bookkai{破坏死锁的四个必要条件之一}}{\bookkai{防止系统进入不安全状态}}
+\bookquestion{\bookkai{死锁预防是保证系统不进入死锁状态的静态策略，其解决办法是破坏产生死锁的四个必要条件之一。下列方法中直接破坏了“循环等待”条件的是（\enspace）。}}\label{ex:os-deadlock-mcq-07}
+\bookchoices[mode=two]{\bookkai{银行家算法}}{\bookkai{一次性分配策略}}{\bookkai{剥夺资源法}}{\bookkai{资源有序分配策略}}
+\bookquestion{\bookkai{可以防止系统出现死锁的手段是（\enspace）。}}\label{ex:os-deadlock-mcq-08}
+\bookchoices[mode=two]{\bookkai{用 PV 操作管理共享资源}}{\bookkai{使进程互斥地使用共享资源}}{\bookkai{采用资源静态分配策略}}{\bookkai{定时运行死锁检测程序}}
+\bookquestion{\bookkai{某系统中有三个并发进程都需要四个同类资源，则该系统必然不会发生死锁的最少资源是（\enspace）。}}\label{ex:os-deadlock-mcq-09}
+\bookchoices[mode=four]{9}{10}{11}{12}
+\bookquestion{\bookkai{某系统中共有 11 台磁带机，\(X\) 个进程共享此磁带机设备，每个进程最多请求使用 3 台，则系统必然不会死锁的最大 \(X\) 值是（\enspace）。}}\label{ex:os-deadlock-mcq-10}
+\bookchoices[mode=four]{4}{5}{6}{7}
+\bookquestion{\bookkai{若系统中有 5 个某类资源供若干进程共享，则不会引起死锁的情况是（\enspace）。}}\label{ex:os-deadlock-mcq-11}
+\bookchoices[mode=two]{\bookkai{有 6 个进程，每个进程需 1 个资源}}{\bookkai{有 5 个进程，每个进程需 2 个资源}}{\bookkai{有 4 个进程，每个进程需 3 个资源}}{\bookkai{有 3 个进程，每个进程需 4 个资源}}
+\bookquestion{\bookkai{解除死锁通常不采用的方法是（\enspace）。}}\label{ex:os-deadlock-mcq-12}
+\bookchoices[mode=two]{\bookkai{终止一个死锁进程}}{\bookkai{终止所有死锁进程}}{\bookkai{从死锁进程处抢夺资源}}{\bookkai{从非死锁进程处抢夺资源}}

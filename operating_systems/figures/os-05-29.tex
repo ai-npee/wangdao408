@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.67bp,t/.style={font=\fontsize{7.45bp}{8.45bp}\selectfont,inner sep=0bp}]
+\foreach \x/\y in {0/0,67/1,146/0,213/1}{
+ \draw(\x,0)circle(27.5bp);
+ \foreach \a in {0,45,...,315}{\draw(\x,0)--({\x+27.5*cos(\a)},{27.5*sin(\a)});}
+ \node[t]at(\x,-35){\y 号盘面};
+}
+\foreach \x in {0,67,146}{
+ \foreach \a/\num in {22.5/7,67.5/3,112.5/6,157.5/2,202.5/5,247.5/1,292.5/4,337.5/0}{\node[t]at({\x+18*cos(\a)},{18*sin(\a)}){\num};}
+}
+\foreach \a/\num in {22.5/3,67.5/6,112.5/2,157.5/5,202.5/1,247.5/4,292.5/0,337.5/7}{\node[t]at({213+18*cos(\a)},{18*sin(\a)}){\num};}
+\node[t]at(33.5,-47){(a)普通命名}; \node[t]at(179.5,-47){(b)错位命名};
+\end{tikzpicture}

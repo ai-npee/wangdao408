@@ -1,0 +1,48 @@
+% Source page: pages-076
+正在执行的是低优先级队列中的进程，而有新进程进入系统，则系统将立即抢占当前进程，将其放回原队列末尾，同时将 CPU 分配给新的高优先级进程。
+\end{booksteps}
+\begin{booktext}
+多级反馈队列调度算法的优势主要体现在以下场景中：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{交互型（终端型）用户}：进程通常较短且频繁进行 I/O，能在高优先级队列中快速完成。
+\item \bookkai{短批处理作业用户}：因优先级高、时间片小，可迅速执行完毕，周转时间较短。
+\item \bookkai{长批处理作业用户}：虽最终降至低优先级队列，但已在高优先级队列中获得部分 CPU 时间，不会因长期得不到调度而产生饥饿现象，最终仍能完成。
+\end{booksteps}
+\bookpoint{基于公平原则的调度算法}\label{point:os-fair-scheduling}
+\begin{booktext}
+前面介绍的调度算法主要关注响应时间、吞吐量或周转时间等性能指标，但\bookbold{通常未将调度公平性作为主要设计目标}。本节介绍两种以公平性为核心目标的调度算法。
+\end{booktext}
+\ossubpoint{保证调度算法}
+\begin{booktext}
+保证调度算法并不以“优先运行”为目标，而是为每个进程提供\bookbold{可量化的 CPU 时间分配保证}。例如，在包含 \(n\) 个并发进程的系统中，每个进程应获得约 \(1/n\) 的 CPU 时间。调度器通过动态跟踪各进程的实际 CPU 使用情况，并据此调整调度顺序，以逐步逼近这一公平目标。
+
+为实现这一目标，系统需具备以下功能：
+\end{booktext}
+\begin{booksteps}
+\item 跟踪每个进程自创建以来已获得的 CPU 时间。
+\item 计算每个进程应获得的 CPU 时间，即自进程创建以来的时间除以 \(n\)。
+\item 计算每个进程的公平比率，即实际获得的 CPU 时间与应获得的 CPU 时间之比。若比率小于 1，则表示未达应得份额；若比率大于 1，则表示超额占用。
+\item 调度程序应选择当前比率最小的进程，将 CPU 分配给它，并让它一直运行，直到它的比率超过最接近它的进程的比率为止。
+\end{booksteps}
+\ossubpoint{公平分享调度算法}
+\begin{booktext}
+保证调度算法对进程公平，但未必对用户公平。假设各用户拥有的进程数不同，如用户 1 启动 4 个进程，而用户 2 仅启动 1 个进程，采用 RR 调度，那么对每个进程而言很公平，但用户 1 将获得 80\%的 CPU 时间，而用户 2 仅获得 20\%的 CPU 时间，显然对用户 2 有失公平。
+
+公平分享调度算法则保证每个用户获得相同的 CPU 时间，或按所要求的比例分配。在这种方式下，不论用户启动多少进程，都能确保其获得应得的 CPU 份额。例如，系统中有两个用户，用户 1 拥有 4 个进程 A、B、C 和 D，用户 2 仅拥有 1 个进程 E，若采用 RR 调度，为保证两个用户获得相同的 CPU 时间，可采用如下调度序列：
+\osmetricdisplay{eq:os-fair-share-equal}{\mathrm{A\,E\,B\,E\,C\,E\,D\,E\,A\,E\,B\,E\,C\,E\,D\,E}\;\cdots}
+
+若用户 1 应获得的 CPU 时间是用户 2 的两倍，则可采用如下调度序列：
+\osmetricdisplay{eq:os-fair-share-weighted}{\mathrm{A\,B\,E\,C\,D\,E\,A\,B\,E\,C\,D\,E}\;\cdots}
+
+这类调度策略通过按用户权重分配调度机会，从而在用户层面实现公平性。
+
+\booktabref{tab:os-scheduling-algorithm-comparison} 总结了本章介绍的主要调度算法特性，建议读者在理解的基础上掌握。
+\end{booktext}
+\Needspace{72bp}
+\booktable{几种常见进程调度算法的特点}{tab:os-scheduling-algorithm-comparison}{%
+  \begin{oscomparegrid}
+    \toprule\oscompareheading
+    能否可抢占 & \centering 否 & \centering 可以 & \centering 否 & \centering 可以 & 队列内算法不一定\\\hline
+    优点 & 公平，实现简单 & 平均等待时间、平均周转时间最优 & 兼顾长短作业 & 兼顾长短作业 & 兼顾长短作业，有较好的响应时间，可行性强\\\bottomrule
+  \end{oscomparegrid}}

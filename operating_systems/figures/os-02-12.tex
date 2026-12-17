@@ -1,0 +1,13 @@
+% Source page: pages-109.
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.72bp,>=stealth,
+  box/.style={draw,inner sep=2bp,minimum width=53.7bp,minimum height=18.7bp,font=\fontsize{7.4bp}{8.0bp}\selectfont}]
+\node[box] (dad) at (27,10){爸爸放苹果};
+\node[box] (mom) at (115.5,10){妈妈放橘子};
+\node[box] (daughter) at (27,64.3){女儿吃苹果};
+\node[box] (son) at (115.5,64.3){儿子吃橘子};
+\draw[->] (dad.south)--(daughter.north);
+\draw[->] (mom.south)--(son.north);
+\node[draw,dash dot,align=center,inner sep=2bp,minimum width=42.2bp,minimum height=20.7bp,font=\fontsize{7.3bp}{8.2bp}\selectfont](run) at (71.2,37.2){此处必须\\连续执行};
+\draw[->,dashed,line width=.40bp] (run.west)--(27,37.2);
+\draw[->,dashed,line width=.40bp] (run.east)--(115.5,37.2);
+\end{tikzpicture}%

@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{6.9}{8.55},line width=.48bp,node detail/.style={anchor=west,inner sep=0}]
+\path[use as bounding box] (-1,-1) rectangle (263,85);
+\draw (0,0) rectangle (261,84.5);
+\draw (25,50) rectangle (242,67);
+\foreach \x in {72.6,99.3,126.4,151.9,183.2,210}{\draw (\x,50)--(\x,67);}
+\node at (48.8,58.5){OP};\node at (85.95,58.5){Md};\node at (112.85,58.5){Rd};
+\node at (139.15,58.5){Ms1};\node at (167.55,58.5){Rs1};\node at (196.6,58.5){Ms2};\node at (226,58.5){Rs2};
+\node at (52.2,74.5){\bookbold{指令操作码}};
+\node at (103.6,74.5){\bookbold{目的操作数}};
+\node at (146.4,74.5){\bookbold{源操作数1}};
+\node at (204.9,74.5){\bookbold{源操作数2}};
+\node[node detail] at (21.8,40.2){其中：Md、Ms1、Ms2为寻址方式位，Rd、Rs1、Rs2为寄存器编号。};
+\node[node detail] at (21.8,30.4){三地址指令：};
+\node[node detail] at (21.8,20.5){二地址指令（末3位均为0）：};
+\node[node detail] at (21.8,10.6){单地址指令（末6位均为0）：};
+\node[node detail] at (105,30.4){源操作数1\quad OP\quad 源操作数2 $\to$ 目的操作数地址};
+\node[node detail] at (139,20.5){OP\quad 源操作数1\quad $\to$ 目的操作数地址};
+\node[node detail] at (139,10.6){OP\quad 目的操作数 $\to$ 目的操作数地址};
+\end{tikzpicture}

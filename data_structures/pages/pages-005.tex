@@ -1,0 +1,56 @@
+% Source page: pages-005
+\begin{booksteps}
+\item \bookkai{有穷性}。算法必须在执行有限步后结束，且每一步都能在有限时间内完成。
+\item \bookkai{确定性}。算法中每条指令必须有明确的含义，对于相同的输入，只能产生相同的输出。
+\item \bookkai{可行性}。算法中所描述的操作都可以通过已实现的基本运算执行有限次来完成。
+\item \bookkai{输入}。算法可以有零个或多个输入，这些输入取自某个特定对象的集合。
+\item \bookkai{输出}。算法至少有一个输出，且该输出与输入之间存在某种特定关系。
+\end{booksteps}
+通常，设计一个“好”的算法应力求满足以下目标：
+\begin{booksteps}
+\item \bookkai{正确性}。能够正确地解决所给问题。
+\item \bookkai{可读性}。结构清晰、易于理解，便于阅读和交流。
+\item \bookkai{健壮性}。对非法或异常输入能做出适当处理，而不是产生不可预测的结果。
+\item \bookkai{高效率与低存储量需求}。效率是指算法的执行时间，存储量需求是指执行过程中所需的最大存储空间，二者均与问题规模密切相关。
+\end{booksteps}
+\end{booktext}
+\booksubsection{算法效率的度量}\label{subsec:algorithm-efficiency}
+\booktrack{（算法题）分析时空复杂度（2010—2013、2015、2016、2018—2021、2025）}
+\begin{booktext}
+在算法设计中，正确性只是基础，\textbf{效率才是衡量算法优劣的关键指标}。由于实际运行时间受硬件、编译器等因素影响，无法作为通用标准，因此引入\textbf{渐近复杂度分析}——通过\textbf{时间复杂度}和\textbf{空间复杂度}来抽象描述算法随问题规模增长的资源消耗趋势。
+\end{booktext}
+\bookpoint{时间复杂度}
+\booktrack{分析算法的时间复杂度（2011—2014、2017、2019、2022、2025）}
+\begin{booktext}
+\textbf{时间复杂度描述算法执行时间随问题规模 $\boldsymbol{n}$ 增大而变化的趋势}，是关于 $n$ 的渐近函数。算法执行时间通常由\bookkai{语句频度}（某条语句的执行次数）来衡量。设算法中所有语句的频度之和为 $T(n)$，它是问题规模 $n$ 的函数。当 $n$ 足够大时，低阶项和常数系数对整体增长趋势的影响可以忽略不计，因此只需关注 $T(n)$ 中\textbf{增长最快的项}。这一项通常由算法中的\bookkai{基本运算}（最深层循环内的关键操作）的执行次数决定，该执行次数的数量级即为整个算法的时间复杂度。
+
+时间复杂度通常用大 $O$ 记号表示：若存在正常数 $C$ 和 $n_0$，使得对所有 $n\geqslant n_0$ 时，都有
+\[
+0\leqslant T(n)\leqslant Cf(n)
+\]
+则称 $T(n)=O(f(n))$，它表示\textbf{当 $\boldsymbol{n}$ 足够大时，$\boldsymbol{T(n)}$ 的增长速度不超过 $\boldsymbol{f(n)}$ 的常数倍}。
+
+例如，$T(n)=3n^2+100n+5\ \rightarrow\ O(n^2)$，$T(n)=2^n+n^{100}\ \rightarrow\ O(2^n)$。
+
+算法的实际运行时间不仅依赖于问题规模 $n$，还受\textbf{输入数据初始状态}的影响，同一算法在不同实例下的运行时间可能差异很大。例如，在数组 $A[0\ldots n-1]$ 中逆序查找值 $k$ 的算法：
+\begin{dsannotatedcode}
+¤DSLineNumber«»i=n-1;
+¤DSLineNumber«»while(i>=0&&(A[i]!=k))
+¤DSLineNumber«»  i--;             //基本运算
+¤DSLineNumber«»return i;
+\end{dsannotatedcode}
+\bookkai{最好时间复杂度}：在最有利输入下的运行时间。若 $A[n-1]$ 等于 $k$，则语句 3 的频度 $f(n)=0$。
+
+\bookkai{最坏时间复杂度}：在最不利输入下的运行时间。若 $k$ 不存在，则语句 3 的频度 $f(n)=n$。
+
+\bookkai{平均时间复杂度}：所有输入等概率出现时的期望运行时间。
+
+通常以\textbf{最坏时间复杂度}作为算法效率的评价标准，因为它提供了运行时间的确定性上界。
+
+分析由多个代码段组成的程序时，可用以下规则快速推导整体时间复杂度：
+\begin{booksteps}
+\item \bookkai{加法规则}，若两段代码\textbf{顺序执行}，则总时间复杂度取两者中的\textbf{高阶项}：
+\[
+O(f(n))+O(g(n))=O(\max(f(n),g(n)))
+\]
+\item \bookkai{乘法规则}，若一段代码\textbf{嵌套在另一段内部}中，则总时间复杂度为两者之积：

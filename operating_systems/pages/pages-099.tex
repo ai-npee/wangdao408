@@ -1,0 +1,45 @@
+% Source page: pages-099
+\booksection{同步与互斥}\label{sec:os-synchronization}
+\begin{booktext}
+在学习本节时，请读者思考以下问题：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{为什么要引入进程同步的概念？}
+\item \bookkai{不同的进程之间会存在什么关系？}
+\item \bookkai{当单纯用本节介绍的方法解决这些问题时会遇到什么新的问题吗？}
+\end{booksteps}
+\begin{booktext}
+用 PV 操作解决进程之间的同步互斥问题是这一节的重点，统考中频繁考查这一内容，请读者务必多加练习，掌握好求解该类问题的方法。
+\end{booktext}
+\booksubsection{同步与互斥的基本概念}\label{subsec:os-synchronization-mutex-basics}
+\begin{booktext}
+在多道程序环境下，进程是并发执行的，不同进程之间存在多种相互制约关系。为了协调这些制约关系，引入了\bookbold{进程同步}的概念。下面通过一个简单的例子来帮助理解。例如，计算表达式 \(1+2\times3\)，假设系统为此创建两个进程：一个是乘法进程，一个是加法进程。显然，加法进程必须等待乘法进程完成之后才能正确执行。然而，由于操作系统的异步性，若不加以约束，加法进程完全有可能在乘法进程之前运行，从而导致计算结果错误。因此，需要设计一种机制，确保加法进程只能在乘法进程结束后才开始执行，而这种机制正是本节要讨论的问题。
+\end{booktext}
+\bookpoint{临界资源}\label{point:os-critical-resources}
+\booktrack{同步与互斥的相关分析（2016、2021、2023）}
+\begin{booktext}
+虽然多个进程可以共享系统中的各种资源，但其中许多资源\bookbold{在同一时刻仅允许一个进程访问}，这类资源被称为\bookkai{临界资源}。常见的临界资源包括物理设备（如打印机）以及被多个进程共享的变量、数据结构等。
+\end{booktext}
+\booktrack{临界区和临界资源的分析（2024）}
+\begin{booktext}
+对临界资源的访问必须以互斥方式进行。在每个进程中，访问临界资源的那段代码称为\bookkai{临界区}。为了保证临界资源的正确使用，可将对临界资源的访问过程划分为以下四个部分。
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{进入区}。在进入临界区之前，进程需要检查当前是否允许进入。若允许，则设置一个“正在访问临界区”的标志，以阻止其他进程同时进入临界区。
+\item \bookkai{临界区}。进程中实际访问临界资源的代码段，也称临界段。
+\item \bookkai{退出区}。在离开临界区时，清除“正在访问临界区”的标志，表示已释放该资源。
+\item \bookkai{剩余区}。指代码中除上述三部分之外的其余部分。
+\end{booksteps}
+\begin{bookannotatedcode}
+while(true){
+    entry section;             //进入区
+    critical section;          //临界区
+    ¤textbf«exit section;»              //退出区
+    remainder section;         //剩余区
+}
+\end{bookannotatedcode}
+\bookpoint{同步（直接制约关系）}\label{point:os-synchronization-direct}
+\begin{booktext}
+同步是指为完成某种任务而建立的两个或多个进程，由于需要协调彼此的运行次序，而在执行过程中产生等待或传递信息的制约关系。同步关系源于进程之间的\bookbold{相互合作}。
+
+例如，输入进程 A 通过单缓冲向进程 B 提供数据。当缓冲区为空时，进程 B 因无法获得所%

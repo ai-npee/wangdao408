@@ -1,0 +1,34 @@
+% Source p329 tail and printed p330.
+\bookquestion{\bookkai{缓冲技术中的缓冲池在（\enspace）中。}}\label{ex:os-io-device-independence-mcq-04}
+\bookchoices[mode=four]{\bookkai{主存}}{\bookkai{外存}}{ROM}{\bookkai{寄存器}}
+\bookquestion{\bookkai{支持双向传送的设备应使用（\enspace）。}}\label{ex:os-io-device-independence-mcq-05}
+\bookchoices[mode=four]{\bookkai{单缓冲区}}{\bookkai{双缓冲区}}{\bookkai{多缓冲区}}{\bookkai{缓冲池}}
+\bookquestion{\bookkai{下列关于缓冲区的描述中，正确的是（\enspace）。}}\label{ex:os-io-device-independence-mcq-06}
+\oslongchoice{A}{缓冲区是一种专门的硬件缓冲器，不能用内存来实现}
+\oslongchoice{B}{缓冲区的作用是提高 CPU 和 I/O 设备之间的速度匹配}
+\oslongchoice{C}{缓冲区只能用于输入设备，不能用于输出设备}
+\oslongchoice{D}{缓冲区只能用于块设备，不能用于字符设备}
+\bookquestion{\bookkai{使用单缓冲或双缓冲进行通信时，（\enspace）可以实现数据的双向并行传输。}}\label{ex:os-io-device-independence-mcq-07}
+\bookchoices[mode=four]{\bookkai{只有单缓冲}}{\bookkai{只有双缓冲}}{\bookkai{都}}{\bookkai{都不}}
+\bookquestion{\bookkai{下列各种算法中，（\enspace）是设备分配常用的一种算法。}}\label{ex:os-io-device-independence-mcq-08}
+\bookchoices[mode=four]{\bookkai{首次适应}}{\bookkai{时间片分配}}{\bookkai{最佳适应}}{\bookkai{先来先服务}}
+\bookquestion{\bookkai{设从磁盘将一块数据传送到缓冲区所用的时间为 \(80\,\mu\mathrm{s}\)，将缓冲区中的数据传送到用户区所用的时间为 \(40\,\mu\mathrm{s}\)，CPU 处理一个数据块所用的时间为 \(30\,\mu\mathrm{s}\)。若有多块数据需要处理，并采用单缓冲区传送某磁盘数据，则处理一块数据所用的总时间为（\enspace）。}}\label{ex:os-io-device-independence-mcq-09}
+\bookchoices[mode=four]{\(120\,\mu\mathrm{s}\)}{\(110\,\mu\mathrm{s}\)}{\(150\,\mu\mathrm{s}\)}{\(70\,\mu\mathrm{s}\)}
+\bookquestion{\bookkai{某操作系统采用双缓冲区传送磁盘上的数据。设从磁盘将数据传送到缓冲区所用的时间为 \(T_1\)，将缓冲区中的数据传送到用户区所用的时间为 \(T_2\)，CPU 处理一块数据所用的时间为 \(T_3\)，假设一个磁盘块和一个缓冲区的大小相等，某系统在一段时间内连续处理一大批数据，则平均处理一个磁盘块数据的时间为（\enspace）。}}\label{ex:os-io-device-independence-mcq-10}
+\bookchoices[mode=four]{\(T_1+T_2+T_3\)}{\(\max(T_2,T_3)+T_1\)}{\(\max(T_1,T_3)+T_2\)}{\(\max(T_1,T_2+T_3)\)}
+\bookquestion{\bookkai{若 I/O 所花费的时间比 CPU 的处理时间短得多，则缓冲区（\enspace）。}}\label{ex:os-io-device-independence-mcq-11}
+\bookchoices[mode=two]{\bookkai{最有效}}{\bookkai{几乎无效}}{\bookkai{均衡}}{\bookkai{以上答案都不对}}
+\bookquestion{\bookkai{缓冲区管理者重要考虑的问题是（\enspace）。}}\label{ex:os-io-device-independence-mcq-12}
+\bookchoices[mode=two]{\bookkai{选择缓冲区的大小}}{\bookkai{决定缓冲区的数量}}{\bookkai{实现进程访问缓冲区的同步}}{\bookkai{限制进程的数量}}
+\bookquestion{\bookkai{考虑单用户计算机上的下列 I/O 操作，需要使用缓冲技术的是（\enspace）。}}\label{ex:os-io-device-independence-mcq-13}
+\oslongchoice{I}{图形用户界面下使用鼠标}
+\oslongchoice{II}{多任务操作系统下的磁盘驱动器（假设没有设备预分配）}
+\oslongchoice{III}{包含用户文件的磁盘驱动器}
+\oslongchoice{IV}{使用存储器映射 I/O，直接和总线相连的图形卡}
+\bookchoices[mode=four]{I、III}{II、IV}{II、III、IV}{\bookkai{全选}}
+\bookquestion{\bookkai{以下（\enspace）不属于设备管理数据结构。}}\label{ex:os-io-device-independence-mcq-14}
+\bookchoices[mode=four]{PCB}{DCT}{COCT}{CHCT}
+\bookquestion{\bookkai{下列（\enspace）不是设备的分配方式。}}\label{ex:os-io-device-independence-mcq-15}
+\bookchoices[mode=four]{\bookkai{独享分配}}{\bookkai{共享分配}}{\bookkai{虚拟分配}}{\bookkai{分区分配}}
+\bookquestion{\bookkai{设备分配程序需要访问一系列的数据结构来给进程分配设备，这些数据结构有：设备控制表（DCT），控制器控制表（COCT），通道控制表（CHCT），系统设备表（SDT）。在设备分配的过程中，访问这些数据结构的正确顺序是（\enspace）。}}\label{ex:os-io-device-independence-mcq-16}
+\bookchoices[mode=two]{SDT, DCT, COCT, CHCT}{DCT, COCT, CHCT, SDT}{SDT, COCT, CHCT, DCT}{COCT, CHCT, SDT, DCT}

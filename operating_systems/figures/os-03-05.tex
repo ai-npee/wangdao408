@@ -1,0 +1,42 @@
+% Source page: pages-181. Six native memory maps with sizes.
+\begin{tikzpicture}[x=1bp,y=-1.62bp,line width=.69bp,
+ tx/.style={inner sep=0bp,font=\fontsize{7.25bp}{8.5bp}\selectfont}]
+\foreach \stage in {0,...,5}{
+ \begin{scope}[shift={({62*\stage},0)}]
+ \fill[wdgray] (0,0) rectangle(37.4,8);
+ \node[tx]at(18.7,4){操作系统};
+ \draw (0,8)--(37.4,8);
+ \ifnum\stage=0\relax
+  \node[tx,anchor=west]at(41.3,4){8MB};
+  \node[tx,anchor=west]at(41.3,36){56MB};
+ \else
+  \ifnum\stage<4
+   \fill[wdgray](0,8)rectangle(37.4,28); \node[tx]at(18.7,18){进程1};
+   \node[tx,anchor=west]at(41.3,18){20MB};
+  \fi
+  \ifnum\stage=4 \node[tx,anchor=west]at(41.3,18){20MB};\fi
+  \ifnum\stage=1
+   \fill[wdgray](0,28)rectangle(37.4,42); \node[tx]at(18.7,35){进程2};
+  \fi
+  \ifnum\stage<3
+   \node[tx,anchor=west]at(41.3,35){14MB};
+  \else
+   \fill[wdgray](0,28)rectangle(37.4,36); \node[tx]at(18.7,32){进程4};
+   \draw (0,36)--(37.4,36);
+   \node[tx,anchor=west]at(41.3,32){8MB}; \node[tx,anchor=west]at(41.3,39){6MB};
+  \fi
+  \ifnum\stage=5
+   \fill[wdgray](0,8)rectangle(37.4,22); \node[tx]at(18.7,15){进程2};
+   \draw (0,22)--(37.4,22);
+   \node[tx,anchor=west]at(41.3,15){14MB}; \node[tx,anchor=west]at(41.3,25){6MB};
+  \fi
+  \fill[wdgray](0,42)rectangle(37.4,60);
+  \node[tx]at(18.7,51){进程3};
+  \node[tx,anchor=west]at(41.3,51){18MB};
+  \node[tx,anchor=west]at(41.3,62){4MB};
+  \foreach \y in {8,28,42,60}{\draw (0,\y)--(37.4,\y);}
+ \fi
+ \draw[line width=.79bp](0,0)rectangle(37.4,64);
+ \end{scope}
+}
+\end{tikzpicture}%

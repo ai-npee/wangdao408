@@ -1,0 +1,49 @@
+% Source page: pages-065; first line is the continuation of p64's paragraph.
+ \texttt{S.top==MaxSize}。
+
+顺序栈的入栈操作受数组上界约束。若对栈的最大使用空间估计不足，则可能发生栈上溢，此时，应向用户报告错误信息，以便及时处理，避免程序异常。
+\end{booktext}
+\booknotice{栈和队列的判空、判满条件，会因实际给出的条件不同而变化，下面的代码实现是在栈顶指针初始化为 $-1$ 的条件下的相应方法，而其他情况则需具体问题具体分析。}
+\bookpoint{顺序栈的基本操作}
+\booktrack{出/入栈操作的模拟（2009）}
+\begin{booktext}
+栈操作的示意图如\bookfigref{fig:sequential-stack-states} 所示，\booksubfigref{fig:sequential-stack-states}{1}为空栈，\booksubfigref{fig:sequential-stack-states}{3}为 A、B、C、D、E 依次入栈后的状态，\booksubfigref{fig:sequential-stack-states}{4}为在\booksubfigref{fig:sequential-stack-states}{3}基础上 E、D、C 相继出栈后的结果，此时栈中剩余 2 个元素。尽管 C、D、E 可能仍保留在原存储单元中，但 \texttt{top} 指针已指向新的栈顶，因此它们已不属于当前栈的内容。读者应结合该图理解\textbf{栈顶指针的作用}：它标识了栈中有效元素的边界。
+\end{booktext}
+\bookfigure{figures/sequential-stack-states}{栈顶指针和栈中元素之间的关系}{fig:sequential-stack-states}
+\begin{booktext}
+以下是顺序栈常用基本操作的实现（基于 \texttt{top=-1} 初始化）。
+\end{booktext}
+\DSOpStart
+\DSOperation{初始化}
+\begin{dsbalancedcode}
+void InitStack(SqStack &S){
+    S.top=-1;                    //初始化栈顶指针
+}
+\end{dsbalancedcode}
+\DSOperation{判栈空}
+\begin{dsbalancedcode}
+bool StackEmpty(SqStack S){
+    if(S.top==-1)                //栈空
+        return true;
+    else                         //不空
+        return false;
+}
+\end{dsbalancedcode}
+\DSOperation{入栈}
+\begin{dsbalancedcode}
+bool Push(SqStack &S,ElemType x){
+    if(S.top==MaxSize-1)         //栈满，报错
+        return false;
+    S.data[++S.top]=x;           //指针先加 1，再入栈
+    return true;
+}
+\end{dsbalancedcode}
+\DSOperation{出栈}
+\begin{dsbalancedcode}
+bool Pop(SqStack &S,ElemType &x){
+    if(S.top==-1)                //栈空，报错
+        return false;
+    x=S.data[S.top--];           //先出栈，指针再减 1
+    return true;
+}
+\end{dsbalancedcode}

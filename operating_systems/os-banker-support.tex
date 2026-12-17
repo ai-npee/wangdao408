@@ -1,0 +1,57 @@
+% Gray native two-column mathematical statements, including those in nested steps.
+\makeatletter
+\newcommand\osbankmathbox[2][194bp]{%
+ \par\begingroup\setlength{\fboxsep}{0bp}\setlength{\tabcolsep}{0bp}%
+ \noindent\hspace*{-\@totalleftmargin}%
+ \colorbox{wdcodebg}{\wdsize{9.1}{13}\begin{tabular}{@{\hskip44bp}p{#1}p{\dimexpr373bp-#1\relax}@{}}#2\end{tabular}}%
+ \par\endgroup
+}
+\makeatother
+\newcommand\osmatrixblock[2]{\underset{\text{#2}}{\begin{bmatrix}#1\end{bmatrix}}}
+\newcommand\osbanksequence[3]{%
+ \Needspace{112bp}\booktable{#1}{#2}{%
+ \setlength{\tabcolsep}{3bp}%
+ \begin{tabular}{@{}>{\centering\arraybackslash}p{32bp}|*{4}{c|c|c|}>{\centering\arraybackslash}p{31bp}@{}}\toprule
+ \multirow{3}{*}{\bookhei{进\enspace 程\enspace 名}} & \multicolumn{13}{c@{}}{\bookhei{资源情况}} \\\cline{2-14}
+ & \multicolumn{3}{c|}{\bfseries Work} & \multicolumn{3}{c|}{\bfseries Need}& \multicolumn{3}{c|}{\bfseries Allocation}&\multicolumn{3}{c|}{\bfseries Work+Allocation}&\multirow{2}{*}{\bfseries Finish} \\\cline{2-13}
+ &\bfseries A&\bfseries B&\bfseries C &\bfseries A&\bfseries B&\bfseries C &\bfseries A&\bfseries B&\bfseries C &\bfseries A&\bfseries B&\bfseries C& \\\hline
+ #3\bottomrule
+ \end{tabular}}
+}
+\newcommand\osbankafter[4]{%
+ \Needspace{96bp}\booktable{#1}{#2}{%
+ \setlength{\tabcolsep}{4bp}
+ \begin{tabular}{@{}>{\centering\arraybackslash}p{56bp}|*{2}{c|c|c|}c|c|c@{}}\toprule
+ \multirow{3}{*}{\bookhei{进\enspace 程\enspace 名}} & \multicolumn{9}{c@{}}{\bookhei{资源情况}}\\\cline{2-10}
+ &\multicolumn{3}{c|}{\bfseries Allocation}&\multicolumn{3}{c|}{\bfseries Need}&\multicolumn{3}{c@{}}{\bfseries Available}\\\cline{2-10}
+ &\bfseries A&\bfseries B&\bfseries C&\bfseries A&\bfseries B&\bfseries C&\bfseries A&\bfseries B&\bfseries C\\\hline
+ #3
+ #4
+ \bottomrule
+ \end{tabular}}
+}
+% Preserve a hanging continuation for source answer choices longer than one line.
+\newcommand\oslongchoice[2]{\par\noindent\hspace*{41bp}\makebox[16bp][l]{#1.}\parbox[t]{\dimexpr\linewidth-57bp\relax}{\bookkai{#2}}\par}
+% Native unnumbered resource matrices in the original exercise layout.
+\newcommand\osbankpracticetable[6]{\bookgrid{%
+ \setlength{\tabcolsep}{4.6bp}%
+ \begin{tabular}{@{}>{\centering\arraybackslash}p{44bp}|c|c|c|c|c|c|c|c|c@{}}\toprule
+ \multirow{2}{*}{\booktarget{#1}\bookhei{进\enspace 程\enspace 名}} &\multicolumn{3}{c|}{#2}&\multicolumn{3}{c|}{#3}&\multicolumn{3}{c@{}}{#4}\\\cline{2-10}
+ & #5 \\\hline
+ #6\bottomrule
+ \end{tabular}}}
+\newcommand\osbanksolafter[2]{\bookgrid{%
+ \setlength{\tabcolsep}{4bp}
+ \begin{tabular}{@{}>{\centering\arraybackslash}p{43bp}|*{8}{c|}c@{}}\toprule
+ \multirow{2}{*}{\booktarget{#1}\bookhei{进\enspace 程\enspace 名}}&\multicolumn{9}{c@{}}{\bookhei{资源情况}}\\\cline{2-10}
+ &\multicolumn{3}{c|}{\bfseries Allocation}&\multicolumn{3}{c|}{\bfseries Need}&\multicolumn{3}{c@{}}{\bfseries Available}\\\hline
+ #2\bottomrule
+ \end{tabular}}}
+\newcommand\osbankfourmatrix[6]{\bookgrid{%
+ \setlength{\tabcolsep}{3bp}
+ \begin{tabular}{@{}>{\centering\arraybackslash}p{35bp}|*{15}{c|}c@{}}\toprule
+ \multirow{3}{*}{\booktarget{#1}\bookhei{进\enspace 程\enspace 名}}&\multicolumn{16}{c@{}}{\bookhei{资源情况}}\\\cline{2-17}
+ &\multicolumn{4}{c|}{\bfseries #2}&\multicolumn{4}{c|}{\bfseries #3}&\multicolumn{4}{c|}{\bfseries #4}&\multicolumn{4}{c@{}}{\bfseries #5}\\\cline{2-17}
+ &A&B&C&D&A&B&C&D&A&B&C&D&A&B&C&D\\\hline
+ #6\bottomrule
+ \end{tabular}}}

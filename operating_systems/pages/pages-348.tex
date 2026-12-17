@@ -1,0 +1,37 @@
+% Source printed p348.
+\begin{booktext}
+\bookkai{2）存储文件时，若一个磁道容纳不下，剩余数据应存放在同一盘面的不同磁道，还是同一柱面的不同盘面？}
+
+由于寻道时间对磁盘访问性能影响最大，应优先将剩余数据存放在\bookbold{同一柱面的不同盘面}上。同一柱面的各磁道半径相同，切换盘面仅需选择对应磁头，\bookbold{无须移动磁头臂}，故无寻道开销；而若存放在同一盘面的不同磁道，则须移动磁头臂，产生显著寻道延迟，降低访问效率。
+\end{booktext}
+\booksubsection{本节习题精选}\label{subsec:os-io-disk-practice}
+\bookgroup{单项选择题}
+\bookquestion{\bookkai{文件系统和整个磁盘的关系是（\enspace）。}}\label{ex:os-io-disk-mcq-01}
+\oslongchoice{A}{没有磁盘就没有文件系统}
+\oslongchoice{B}{文件系统的组织信息放在磁盘上，这些信息和代码合在一起形成文件系统}
+\oslongchoice{C}{文件系统就是整个磁盘}
+\oslongchoice{D}{没有关系}
+\bookquestion{\bookkai{磁盘是可共享设备，但在每个时刻（\enspace）作业启动它。}}\label{ex:os-io-disk-mcq-02}
+\bookchoices[mode=four]{\bookkai{可以由任意多个}}{\bookkai{能限定多个}}{\bookkai{至少能由一个}}{\bookkai{至多能由一个}}
+\bookquestion{\bookkai{既可以顺序读/写，又可以按任意次序读/写的存储器有（\enspace）。}}\label{ex:os-io-disk-mcq-03}
+\oslongchoice{I}{光盘\qquad\qquad II.\enspace 磁带\qquad\qquad III.\enspace U 盘\qquad\qquad IV.\enspace 磁盘}
+\bookchoices[mode=four]{II、III、IV}{I、III、IV}{III、IV}{\bookkai{仅 IV}}
+\bookquestion{\bookkai{磁盘调度的目的是缩短（\enspace）时间。}}\label{ex:os-io-disk-mcq-04}
+\bookchoices[mode=four]{\bookkai{寻道}}{\bookkai{延迟}}{\bookkai{传送}}{\bookkai{启动}}
+\bookquestion{\bookkai{下列各种算法中，（\enspace）算法和其他算法存在根本的不同。}}\label{ex:os-io-disk-mcq-05}
+\bookchoices[mode=four]{SCAN}{FCFS}{C-LOOK}{CLOCK}
+\bookquestion{\bookkai{磁盘上的文件以（\enspace）为单位读/写。}}\label{ex:os-io-disk-mcq-06}
+\bookchoices[mode=four]{\bookkai{块}}{\bookkai{记录}}{\bookkai{柱面}}{\bookkai{磁道}}
+\bookquestion{\bookkai{在磁盘中读取数据的下列时间中，影响最大的是（\enspace）。}}\label{ex:os-io-disk-mcq-07}
+\bookchoices[mode=four]{\bookkai{处理时间}}{\bookkai{延迟时间}}{\bookkai{传送时间}}{\bookkai{寻道时间}}
+\bookquestion{\bookkai{硬盘的操作系统引导扇区产生在（\enspace）。}}\label{ex:os-io-disk-mcq-08}
+\bookchoices[mode=two]{\bookkai{对硬盘进行分区时}}{\bookkai{对硬盘进行低级格式化时}}{\bookkai{硬盘出厂时自带}}{\bookkai{对硬盘进行高级格式化时}}
+\bookquestion{\bookkai{在磁盘中，每个扇区的头部和尾部都包含一些磁盘控制器的使用信息，如扇区号等，这些磁盘控制器的使用信息是在（\enspace）阶段被创建的。}}\label{ex:os-io-disk-mcq-09}
+\bookchoices[mode=four]{\bookkai{低级格式化}}{\bookkai{分区}}{\bookkai{高级格式化}}{\bookkai{系统引导}}
+\bookquestion{\bookkai{在下列有关旋转延迟的叙述中，不正确的是（\enspace）。}}\label{ex:os-io-disk-mcq-10}
+\oslongchoice{A}{旋转延迟的大小与磁盘调度算法无关}
+\oslongchoice{B}{旋转延迟的大小取决于磁盘空闲空间的分配程序}
+\oslongchoice{C}{旋转延迟的大小与文件的物理结构有关}
+\oslongchoice{D}{扇区数据的处理时间对旋转延迟的影响较大}
+\bookquestion{\bookkai{当设计针对传统机械式硬盘的磁盘调度算法时，主要考虑下列哪种因素对磁盘 I/O 的性能影响最为显著？（\enspace）。}}\label{ex:os-io-disk-mcq-11}
+\bookchoices[mode=two]{\bookkai{移动磁头的延迟}}{\bookkai{单个磁盘块的读/写时间}}{\bookkai{磁盘平均旋转延迟}}{\bookkai{磁盘最大旋转延迟}}

@@ -1,0 +1,30 @@
+% Source page: pages-094
+\NetProofPage
+\bookfigure{figures/ad_hoc_wireless}{由若干处于平等地位的移动站临时组成的对等网络}{fig:ad-hoc-wireless}
+\begin{booktext}
+需要注意的是，自组网络与移动 IP 有本质区别：移动 IP 旨在支持主机在不同网络间漫游并接入互联网，其底层仍依赖固定网络的路由基础设施；而自组网络是一种分布式的无线自治系统，不仅拥有专用的路由协议，还能独立于互联网运行，无须依赖任何预设的固定基础设施。
+\end{booktext}
+\bookpoint{CSMA/CA 协议}
+\begin{booktext}
+CSMA/CD 协议已成功用于有线局域网，但无线局域网不能简单照搬 CSMA/CD 协议。无线局域网仍使用 CSMA 协议，但\bookbold{无法实现冲突检测}，主要有两个原因：
+\end{booktext}
+\begin{booksteps}
+\item 适配器接收到的信号强度通常远小于其发送信号的强度，且无线信道中信号强度的动态范围极大，若要实现冲突检测，硬件上的成本将会过高。
+\item 在无线通信中，并非所有站点都能互相侦听到对方（却可能产生冲突），即存在\bookbold{隐蔽站}问题，导致冲突检测机制无法发现所有冲突。
+\end{booksteps}
+\begin{booktext}
+在\bookfigref{fig:wireless-hidden-stations} 中，A 站和 B 站均在 AP 的覆盖范围内，但彼此距离较远，无法侦听到对方。当 A 站和 B 站同时检测到信道空闲时，都向 AP 发送数据，导致发生冲突，而双方均无法察觉，这就是隐蔽站问题。这里 A 站和 B 站互为隐蔽站，它们检测不到彼此的信号，却能产生冲突。
+\end{booktext}
+\bookfigure{figures/wireless_hidden_stations}{A 站和 B 站同时向 AP 发送数据，发生冲突}{fig:wireless-hidden-stations}
+\begin{booktext}
+为此，802.11 协议定义了广泛应用于无线局域网的 CSMA/CA 协议。它对 CSMA/CD 协议进行改进，将“冲突检测”改为“\bookkai{冲突避免}”（Collision Avoidance，CA）。“冲突避免”并不是指协议可以完全避免冲突，而是\bookbold{要尽量降低冲突发生的概率}。由于 802.11 协议不支持冲突检测，一旦站点开始发送帧，就\bookbold{必须完整发送该帧}；若在冲突存在时，仍发送整个帧（尤其是长数据帧），将严重降低网络效率，因此必须采用冲突避免技术来降低冲突概率。
+\end{booktext}
+\booktrack{CSMA/CA 协议的确认机制（2011）}
+\begin{booktext}
+鉴于无线信道的通信质量远不如有线信道，802.11 协议在数据链路层引入确认/重传（ARQ）机制：站点每发送完一帧后，必须收到接收方的确认帧（ACK），才能继续发送下一帧。因此，802.11 无线局域网采用的是一种\bookbold{停止-等待式可靠传输协议}。
+
+802.11 协议在 MAC 层定义了两种介质访问控制方式。
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{分布式协调功能}（DCF）。不采用任何中心控制，各站通过争用信道获得发送权。这是 802.11 协议\bookbold{必须实现}的方式，也是目前广泛使用的方式。
+\end{booksteps}

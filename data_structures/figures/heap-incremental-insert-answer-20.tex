@@ -1,0 +1,17 @@
+\input{figures/heap-tree-vector-tools}
+\begin{tikzpicture}[dsheap,font=\wdsize{7.2}{9},heapnode/.append style={minimum size=13.2bp}]
+\foreach \x/\y/\seq in {
+0/-16/{6},55/0/{6,9},108/0/{9,6},158/0/{9,6,1},239/0/{9,6,1,5},311/0/{9,6,1,5,8},
+37/-69/{9,8,1,5,6},106/-69/{9,8,1,5,6,4},175/-69/{9,8,4,5,6,1},250/-69/{9,8,4,5,6,1,7},328/-69/{9,8,7,5,6,1,4}}{
+ \begin{scope}[shift={(\x,\y)},scale=.66]\expandafter\DSHeapTree\expandafter{\seq}\end{scope}}
+\DSHeapArrow{24}{-16}{}
+\DSHeapArrow{74}{-16}{调整}
+\DSHeapArrow{130}{-16}{}
+\DSHeapArrow{203}{-16}{}
+\DSHeapArrow{277}{-16}{}
+\DSHeapArrow{2}{-88}{调整}
+\DSHeapArrow{72}{-88}{}
+\DSHeapArrow{141}{-88}{调整}
+\DSHeapArrow{211}{-88}{}
+\DSHeapArrow{290}{-88}{调整}
+\end{tikzpicture}

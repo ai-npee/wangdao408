@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.65bp,font=\wdsize{7.85}{9.3}]
+\draw[line width=.83bp](0,0)rectangle(244.5,64.5);
+\draw(0,51.5)--(244.5,51.5) (0,38.1)--(244.5,38.1) (0,18.7)--(244.5,18.7)
+ (30.5,51.5)--(30.5,64.5) (91.55,51.5)--(91.55,64.5)
+ (122,38.1)--(122,51.5) (183.5,38.1)--(183.5,51.5);
+\draw[decorate,decoration={brace,mirror,amplitude=4.3bp},line width=.56bp](-1.7,63.6)--(-1.7,1);
+\node[align=center,inner sep=0bp,anchor=east]at(-11,33){IPv6的\\基本首部\\(40 B)};
+\node[inner sep=0bp,anchor=south east]at(-11.7,66.5){位};
+\foreach \x/\n in {2.45/0,32.1/4,93.2/12,126.9/16,186.8/24,242.2/31}{\node[inner sep=0bp,anchor=south]at(\x,66.9){\n};}
+\node[inner sep=0bp]at(15.2,58.3){版 本};
+\node[inner sep=0bp]at(61.5,58.3){通 信 量 类};
+\node[inner sep=0bp]at(168,58.3){流\hspace{7bp}标\hspace{7bp}号};
+\node[inner sep=0bp]at(61,44.7){有 效 载 荷 长 度};
+\node[inner sep=0bp]at(153,44.7){下 一 个 首 部};
+\node[inner sep=0bp]at(214,44.7){跳 数 限 制};
+\node[inner sep=0bp]at(123,28.4){源\hspace{4bp}地\hspace{4bp}址（128 位）};
+\node[inner sep=0bp]at(123,9.5){目\hspace{4bp}的\hspace{4bp}地\hspace{4bp}址（128 位）};
+\end{tikzpicture}

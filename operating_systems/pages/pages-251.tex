@@ -1,0 +1,35 @@
+% Source page: pages-251. Video QR and promotional labels omitted per method.
+\bookchapter{文件管理}\label{ch:os-file-management}
+\bookrole{考纲内容}
+\begin{bookoutline}
+\item 文件
+\bookdetail{文件的基本概念；文件元数据和索引节点（inode）}
+\bookdetail{文件的操作：建立，删除，打开，关闭，读，写}
+\bookdetail{文件的保护；文件的逻辑结构；文件的物理结构}
+\item 目录
+\bookdetail{目录的基本概念；树形目录；目录的操作；硬链接和软链接}
+\item 文件系统
+\bookdetail{文件系统的全局结构（layout）：文件系统在外存中的结构，文件系统在内存中的结构}
+\bookdetail{外存空闲空间管理办法；虚拟文件系统；文件系统挂载（mounting）}
+\end{bookoutline}
+\bookrole{复习提示}
+\begin{booktext}
+本章内容较为具体，要注意对概念的理解。重点掌握文件系统的结构及其实现、文件分配和空闲空间管理等。要掌握文件系统的文件控制块、物理分配方法、索引结构、树形目录结构、文件共享原理、文件系统的布局、虚拟文件系统原理等。这些都是统考真题容易考查的内容。
+\end{booktext}
+\booksection{文件系统基础}\label{sec:os-file-system-basics}
+\begin{booktext}
+在学习本节时，请读者思考以下问题：
+\end{booktext}
+\begin{booksteps}
+\item 什么是文件？
+\item 文件系统在操作系统中的地位如何？
+\end{booksteps}
+\begin{booktext}
+本节聚焦文件系统的理论基础，涵盖文件的定义与基本属性、文件系统的层次结构以及文件的逻辑结构等基本概念。内容偏理论且较为基础，有助于读者构建对文件的整体认知。
+\end{booktext}
+\booksubsection{文件的基本概念}\label{subsec:os-file-concept}
+\begin{booktext}
+\bookkai{文件}（File）是存储在计算机持久性存储设备（如硬盘、固态盘等）上的信息集合，其内容可以是文本文档、图像、程序代码或其他形式的数据。在操作系统中，系统运行时以进程为基本单位进行资源的调度与分配；而用户在进行输入/输出操作时，则通常将文件作为\bookbold{逻辑操作的基本对象}。绝大多数应用程序从文件中读取输入数据，并将处理结果写回文件，从而实现信息的长期保存与后续访问。为了支持用户对文件的创建、读取、修改、删除及安全保护等需求，操作系统提供了专门的\bookkai{文件系统}（File System），用以统一管理文件资源。
+
+要清晰地理解文件的概念，就需要了解文件究竟由哪些要素构成。
+\end{booktext}

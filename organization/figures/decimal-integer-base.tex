@@ -1,0 +1,11 @@
+% Long-division diagram in example 2.2.
+\begin{tikzpicture}[x=1bp,y=-1bp,font=\wdsize{8}{9},inner sep=0pt]
+\node at (21,0){除基}; \node at(52,0){取余};
+\foreach \y/\x/\v/\r in {10/5/{1\ 2\ 3}/1,19/12/{6\ 1}/1,28/12/{3\ 0}/0,37/12/{1\ 5}/1,46/19/7/1,55/19/3/1,64/19/1/1}{
+ \node[anchor=east] at (\x-4,\y){2};
+ \draw (\x,\y-5)--(\x,\y+5)--(38,\y+5);
+ \node[anchor=east] at (33,\y){\v}; \node at(53,\y){\r};
+}
+\node[anchor=east] at(33,74){0};
+\node[anchor=west] at(68,10){最低位}; \node[anchor=west] at(68,64){最高位};
+\end{tikzpicture}%

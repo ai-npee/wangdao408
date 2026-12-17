@@ -1,0 +1,36 @@
+% Source page: pages-157; answer 35 at top and answer 41 at end cross printed pages.
+\begin{bookmap}
+\booktargettop{fig:binary-prepost-build-answer}{\input{figures/binary-prepost-build-answer}}
+\end{bookmap}
+\begin{booktext}
+排除法：显然 $a$ 为根结点，且确定 $e$ 为 $a$ 的孩子结点，排除选项 D。各种遍历算法中左右子树的遍历次序是固定的，若 $b$ 也为 $a$ 的孩子结点，则在先序序列和后序序列中 $e$、$b$ 的相对次序应是不变的，所以排除选项 B，同理排除选项 C。
+
+特殊法：先序序列和后序序列对应多棵不同的二叉树树形，我们只需画出满足该条件的任意一棵二叉树即可，任意一棵二叉树必定满足正确选项的要求。
+
+显然选择选项 A，最终得到的二叉树满足题设中先序序列和后序序列的要求。
+\end{booktext}
+\begin{dssidetext}[331bp]
+\bookanswer{A。}
+根据后序线索二叉树的定义，$X$ 结点为叶结点且有左兄弟，因此这个结点为右孩子结点，利用后序遍历的方式可知 $X$ 结点的后序后继是其父结点，即其右线索指向的是父结点。为了更加形象，在解题的过程中可以画出如\bookxref{fig:binary-threaded-right-leaf-answer}{右}所示的草图。
+\end{dssidetext}%
+\DSSideUnnumbered{86bp}{fig:binary-threaded-right-leaf-answer}{\input{figures/binary-threaded-right-leaf-answer}}
+\bookanswer{D}
+\begin{booktext}
+线索二叉树的线索实际上指向的是相应遍历序列特定结点的前驱结点和后继结点，所以先写出二叉树的中序遍历序列 \textit{debxac}，中序遍历中在 $x$ 左边和右边的字符，就是它在中序线索化的左右线索，即 $b,a$。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+根据二叉树先序遍历和中序遍历的递归算法中递归工作栈的状态变化得出：先序序列和中序序列的关系相当于以先序序列为入栈次序，以中序序列为出栈次序。因为先序序列和中序序列可以唯一地确定一棵二叉树，所以题意相当于“以序列 $a,b,c,d$ 为入栈次序，则出栈序列的个数为？”，对于 $n$ 个不同元素入栈，出栈序列的个数为 $\frac{1}{n+1}C_{2n}^n=14$。
+\end{booktext}
+\begin{dssidetext}[317bp]
+\bookanswer{B}
+后序序列先访问左子树，接着访问右子树，最后访问父结点，递归进行。根结点左子树的叶结点首先被访问，它是 $e$。接下来是它的父结点 $a$，然后是 $a$ 的父结点 $c$。接着访问根结点的右子树。它的叶结点 $b$ 首先被访问，然后是 $b$ 的父结点 $d$，再后是 $d$ 的父结点 $g$，最后是根结点 $f$，如\bookxref{fig:binary-order-level-answer}{右图}所示。因此 $d$ 与 $a$ 同层，选项 B 正确。
+\end{dssidetext}%
+\DSSideUnnumbered{100bp}{fig:binary-order-level-answer}{\input{figures/binary-order-level-answer}}
+\bookanswer{B}
+\begin{booktext}
+先序序列先访问父结点，接着访问左子树，然后访问右子树。中序序列先访问左子树，接着访问父结点，然后访问右子树，递归进行。若所有非叶结点只有右子树，则先序序列和中序序列都先访问父结点，后访问右子树，递归进行。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+对于此类题，每种情况只需举出一个反例即可。如\bookxref{fig:binary-inorder-adjacency-parent}{图 1} 所示，$q$ 是 $p$ 的双亲，中序遍历序列为 $\{p,q\}$，说法 I 可能。如\bookxref{fig:binary-inorder-adjacency-right-child}{图 2} 所示，$q$ 是 $p$ 的右孩子，中序遍历序列为 $\{p,q\}$，说法 II 可能。如\bookxref{fig:binary-inorder-adjacency-grandparent}{图 4} 所示，$q$ 是 $p$ 的双亲的双亲，中序遍历序列为 $\{x,p,q\}$，说法 IV 可能。如\bookxref{fig:binary-inorder-adjacency-sibling}{图 3} 所示，$q$ 是 $p$ 的右兄弟，$F$ 是 $q$ 和 $p$ 的父结点，中序遍历要求先遍历左子树，再访问根结点，最后遍历右子树，%

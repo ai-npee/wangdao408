@@ -1,0 +1,47 @@
+\bookquestion{【2025 统考真题】下列关于 CPU 中的数据通路和控制器的叙述中，错误的是（\quad）。}\label{ex:pipeline-q33}
+\bookchoices[mode=vertical]{通用寄存器组中应该包含程序计数器}{控制器中一定包含指令操作码的译码电路}{单周期 CPU 中的控制器比多周期 CPU 中的更简单}{流水线 CPU 需解决数据相关和控制相关等冒险问题}
+\bookgroup{综合应用题}
+\bookquestion{【2012 统考真题】某 16 位计算机中，有符号整数用补码表示，数据 Cache 和指令 Cache 分离。\bookxref{tab:pipeline-2012-instruction-formats}{下表}给出了指令系统中的部分指令格式，其中 Rs 和 Rd 表示寄存器，mem 表示存储单元地址，(x)表示寄存器 x 或存储单元 x 的内容。}\label{ex:pipeline-comprehensive-q01}
+\bookgrid{\orgmaptarget{tab:pipeline-2012-instruction-formats}{%
+\begin{minipage}{341bp}\centering
+{\bfseries\wdsize{8.8}{11} 表指令系统中部分指令格式\par}\nobreak\vspace{3bp}
+{\wdsize{8}{10}
+\begin{tabular}{c|c|c}
+\toprule
+\makebox[101bp]{名\quad 称}&\makebox[101bp]{指令的汇编格式}&\makebox[101bp]{指令功能}\\\midrule
+加法指令&ADD\quad Rs, Rd&(Rs) $+$ (Rd)$\to$Rd\\\hline
+算术/逻辑左移&SHL\quad Rd&2*(Rd)$\to$Rd\\\hline
+算术右移&SHR\quad Rd&(Rd)/2$\to$Rd\\\hline
+取数指令&Load\quad Rd, mem&(mem)$\to$Rd\\\hline
+存数指令&Store\quad Rs, mem&(Rs)$\to$mem\\\bottomrule
+\end{tabular}}
+\end{minipage}}}
+\orgquestioncontinues{该计算机采用 5 段流水方式执行指令，各流水段分别是取指（IF）、译码/读寄存器（ID）、执行/计算有效地址（EX）、访问存储器（M）和结果写回寄存器（WB），流水线采用“按序发射，按序完成”方式，未采用转发技术处理数据相关，且同一寄存器的读和写操作不能在同一个时钟周期内进行。请回答下列问题：}
+\begin{booksteps}
+\item 若 int 型变量 x 的值为 $-513$，存放在寄存器 R1 中，则执行“SHR R1”后，R1 中的内容是多少（用十六进制表示）？
+\item 若在某个时间段中，有连续的 4 条指令进入流水线，在其执行过程中未发生任何阻塞，则执行这 4 条指令所需的时钟周期数为多少？
+\item 若高级语言程序中某赋值语句为 $x=a+b$，x、a 和 b 均为 int 型变量，它们的存储单元地址分别表示为[x]、[a]和[b]。该语句对应的指令序列及其在指令流中的\bookxref{tab:pipeline-2012-execution}{执行过程}如下所示。
+\end{booksteps}
+\begin{bookcode}
+I1   LOAD     R1, [a]
+I2   LOAD     R2, [b]
+I3   ADD      R1, R2
+I4   STORE    R2, [x]
+\end{bookcode}
+\bookgrid{\orgmaptarget{tab:pipeline-2012-execution}{%
+\wdsize{7.8}{9.5}\setlength\tabcolsep{2.2bp}
+\begin{tabular}{c|*{13}{c|}c}
+\toprule
+\raisebox{-5bp}[0bp][0bp]{指\quad 令}&\multicolumn{14}{c|}{时\quad 钟}\\\cline{2-15}
+\makebox[52bp]{}&\makebox[17bp]{\bfseries1}&\makebox[17bp]{\bfseries2}&\makebox[17bp]{\bfseries3}&\makebox[17bp]{\bfseries4}&\makebox[17bp]{\bfseries5}&\makebox[17bp]{\bfseries6}&\makebox[17bp]{\bfseries7}&\makebox[17bp]{\bfseries8}&\makebox[17bp]{\bfseries9}&\makebox[17bp]{\bfseries10}&\makebox[17bp]{\bfseries11}&\makebox[17bp]{\bfseries12}&\makebox[17bp]{\bfseries13}&\makebox[17bp]{\bfseries14}\\\midrule
+$I_1$&IF&ID&EX&M&WB&&&&&&&&&\\\hline
+$I_2$&&IF&ID&EX&M&WB&&&&&&&&\\\hline
+$I_3$&&&IF&&&&ID&EX&M&WB&&&&\\\hline
+$I_4$&&&&&&&IF&&&&ID&EX&M&WB\\\bottomrule
+\end{tabular}}}
+\noindent\hspace*{54bp}\parbox[t]{\dimexpr\textwidth-54bp\relax}{则这 4 条指令执行过程中 I3 的 ID 段和 I4 的 IF 段被阻塞的原因各是什么？}\par
+\begin{booksteps}
+\setcounter{enumi}{3}
+\item 若高级语言程序中某赋值语句为 $x=x*2+a$，x 和 a 均为 unsigned int 类型的变量，它们的存储单元地址分别表示为[x]、[a]，则执行这条语句至少需要多少个时钟周期？要求模仿\bookxref{tab:pipeline-2012-execution}{上图}画出这条语句对应的指令序列及其在流水线中的执行过程示意图。
+\end{booksteps}
+

@@ -1,0 +1,38 @@
+\bookchapter{中央处理器}\label{ch:cpu}
+\bookrole{考纲内容}
+\begin{bookoutline}
+\item CPU 的功能和基本结构
+\item 指令执行过程
+\item 数据通路的功能和基本结构
+\item 控制器的功能和工作原理
+\item 异常和中断机制
+\bookdetail{异常和中断的基本概念；异常和中断的分类；异常和中断的检测与响应}
+\item 指令流水线
+\bookdetail{指令流水线的基本概念；指令流水线的基本实现；}
+\bookdetail{结构冒险、数据冒险和控制冒险的处理；超标量和动态流水线的基本概念}
+\item 多处理器的基本概念
+\bookdetail{SISD、SIMD、MIMD、向量处理器的基本概念；硬件多线程的基本概念；}
+\bookdetail{多核（multi-core）处理器的基本概念；共享内存多处理器（SMP）的基本概念}
+\end{bookoutline}
+\bookrole{复习提示}
+\begin{booktext}
+中央处理器是计算机的核心，也是本书的难点。其中，数据通路的分析、指令执行阶段的节拍与控制信号的安排、流水线技术与性能分析易出综合题。而关于各种寄存器的特点、各种指令执行的周期与特点、控制器的相关概念、流水线的相关概念易出选择题。
+
+在学习本章时，建议读者思考以下问题：
+\end{booktext}
+\begin{booksteps}
+\item 指令和数据均存放在内存中，计算机如何从时间和空间上区分它们是指令还是数据？
+\item 什么是指令周期和时钟周期？它们之间有何关系？
+\item 什么是微指令？它和\bookxref{ch:instruction-system}{第 4 章}谈到的指令有什么关系？
+\item 什么是指令流水线？指令流水线相对于传统体系结构的优势是什么？
+\end{booksteps}
+\begin{booktext}
+建议读者在学习过程中尝试回答这些问题，\bookxref{sec:cpu-summary}{本章末尾}将提供参考答案。
+\end{booktext}
+\booksection{CPU 的功能和基本结构}\label{sec:cpu-function-structure}
+\booksubsection{CPU 的功能}\label{subsec:cpu-function}
+\begin{booktext}
+CPU 的核心功能是执行程序。在程序运行过程中，可能会遇到各类异常或外中断事件，如译码阶段发现非法操作码、外部设备发出中断请求等。因此，CPU 不仅需高效执行指令，还要具备检测并响应各类异常与中断的能力。其基本功能包括：
+\end{booktext}
+\begin{booksteps}
+\item 取指令并译码：从主存中取出指令，解析操作码，并生成相应的控制信号。

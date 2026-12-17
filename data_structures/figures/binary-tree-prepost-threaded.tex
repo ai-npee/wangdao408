@@ -1,0 +1,31 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,
+ treen/.style={circle,draw,minimum size=14bp,inner sep=0pt,line width=.8bp}]
+\newcommand\dsPrePostBase{%
+ \foreach \dsN/\dsX/\dsY in {A/43/6,B/21/32,F/65/32,C/0/58,D/43/58}
+  \node[treen](ds\dsN)at(\dsX,\dsY){$\dsN$};
+ \foreach \dsP/\dsC in {A/B,A/F,B/C,B/D}\draw(ds\dsP)--(ds\dsC);}
+\dsPrePostBase
+\node at(27,81){\booksubfig{一棵二叉树}};
+\begin{scope}[shift={(98,0)}]
+ \dsPrePostBase
+ \draw[dashed,->](dsC.west)to[bend left=60](dsB.west);
+ \draw[dashed,->](dsC.east)to[bend left=16](dsD.west);
+ \draw[dashed,->](dsD.south west)to[bend left=31](dsC.south east);
+ \draw[dashed,->](dsD.east)to[bend right=34](dsF.south);
+ \draw[dashed,->](dsF.south west)to[bend right=49](dsD.north);
+ \draw[dashed,->](dsF.east)--(88,35);
+ \node at(81,29){Null};
+ \node at(27,81){\booksubfig{先序线索二叉树}};
+\end{scope}
+\begin{scope}[shift={(214,0)}]
+ \dsPrePostBase
+ \draw[dashed,->](dsC.west)--(-20,61);
+ \node at(-17,54){Null};
+ \draw[dashed,->](dsC.east)to[bend left=16](dsD.west);
+ \draw[dashed,->](dsD.south west)to[bend left=31](dsC.south east);
+ \draw[dashed,->](dsD.east)to[bend right=45](dsB.south east);
+ \draw[dashed,->](dsF.south west)to[bend left=25](dsB.east);
+ \draw[dashed,->](dsF.east)to[bend right=53](dsA.east);
+ \node at(27,81){\booksubfig{后序线索二叉树}};
+\end{scope}
+\end{tikzpicture}%

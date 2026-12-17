@@ -1,0 +1,478 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{dscontent}[2026/12/17 Document semantic helpers for annotated source-code fragments]
+% The shared environment owns all listing typography and geometry. Use rare
+% delimiters only in a fragment that needs inline printed annotations.
+\newenvironment{dsannotatedcode}{\VerbatimEnvironment\setcounter{dscodeline}{0}\setcounter{dscodegroup}{0}\fvset{commandchars=¤«»}\begin{bookcode}}{\end{bookcode}}
+\newcounter{dscodeline}
+\newcounter{dscodegroup}
+\newcommand\DSLineNumber{\stepcounter{dscodeline}\makebox[20bp][l]{(\arabic{dscodeline})}}
+\newcommand\DSCodeGroup{\stepcounter{dscodegroup}\makebox[20bp][l]{\bookcircled{\arabic{dscodegroup}}}}
+\newcommand\DSCodeBody{\hspace*{20bp}}
+\providecommand\bookquestioncontinued[1]{\wdrow{#1}}
+\newcommand\DSComplexityN[1]{\ensuremath{O(n^{#1})}}
+\providecommand\bookplainquestiongroup[1]{\par\addvspace{3bp}\stepcounter{wdgroup}\noindent\hspace*{20.6bp}{\bfseries\wdsemikai #1}\par\nobreak\vspace{2bp}}
+\newcommand\DSLongQuestion[1]{\bookquestion{\hangindent=41bp\hangafter=1\bookkai{#1}}}
+\newenvironment{dsromansteps}{\begin{enumerate}[nosep,leftmargin=57bp,labelwidth=16bp,labelsep=0pt,align=left,label=\Roman*.]\kaishu}{\end{enumerate}}
+\newenvironment{dssubquestions}[1][]{\begin{enumerate}[#1,nosep,leftmargin=57bp,labelwidth=16bp,labelsep=0pt,align=left,label=\arabic*）]\kaishu}{\end{enumerate}}
+\newenvironment{dsquestionbody}{\begin{list}{}{\setlength{\leftmargin}{41bp}\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\parsep}{0pt}\setlength{\itemindent}{0pt}\setlength{\itemsep}{0pt}}\item\relax\kaishu}{\end{list}}
+\newcounter{dsanswerstep}
+\newenvironment{dsanswersteps}{\par\setcounter{dsanswerstep}{0}}{\par}
+\newcommand\DSAnswerStep[1]{\par\refstepcounter{dsanswerstep}\noindent\hspace*{\parindent}\hangindent=36bp\hangafter=1\makebox[15.4bp][l]{\arabic{dsanswerstep}）}#1\par\nobreak}
+\newenvironment{dslettersteps}{\begin{enumerate}[nosep,leftmargin=36bp,labelwidth=15.4bp,labelsep=0pt,align=left,label=\alph*）]}{\end{enumerate}}
+\newcommand\DSCodeDots{\ensuremath{\cdots}}
+\RequirePackage{perpage,needspace,colortbl,hhline,multirow}
+\counterwithout*{footnote}{chapter}
+\MakePerPage{footnote}
+\usetikzlibrary{patterns,shapes.geometric}
+\newcommand\DSUnderwaveChar[1]{\begingroup\setbox0=\hbox{#1}\leavevmode\rlap{\lower1.65bp\hbox to\wd0{\xleaders\hbox{\tikz[x=1bp,y=1bp,baseline=0bp]\draw[line width=.22bp](0,.3)--(1,0)--(2,.3);}\hfill}}\box0\endgroup}
+\ExplSyntaxOn
+\NewDocumentCommand \DSUnderwave { m } { \tl_map_inline:nn {#1} {\DSUnderwaveChar{##1}\hskip 0pt plus .07bp\relax} }
+\ExplSyntaxOff
+\newcommand\DSCodeFootMark{\begingroup\renewcommand\@makefnmark{\hbox{\@textsuperscript{\bookcircled[6bp]{\@thefnmark}}}}\footnotemark\endgroup}
+\newcommand\DSCodeFootText[1]{\begingroup\renewcommand\@makefnmark{\hbox{\bookcircled[7bp]{\@thefnmark}\enspace}}\footnotetext{#1}\endgroup}
+\newcommand\DSListNode[4]{\begin{scope}[shift={(#1,#2)}]\draw (0,-7) rectangle (44,7) (22,-7)--(22,7);\ifstrequal{#3}{head}{\fill[pattern=north east lines](.3,-6.7) rectangle(21.7,6.7);}{\node at (11,0){#3};}\ifstrequal{#4}{dot}{\fill (36,0) circle[radius=1.85bp];}{}\ifstrequal{#4}{end}{\node at (33,0){\texttt{\char94}};}{}\end{scope}}
+\tikzset{ds list diagram/.style={x=1bp,y=1bp,>=stealth,line width=.52bp,every node/.style={font=\fontsize{7.3bp}{9bp}\selectfont,inner sep=0pt}}}
+\newcommand\DSLinkedInsertRef{\bookfigref{fig:singly-linked-insertion}}
+\newcommand\DSDListNode[3]{\begin{scope}[shift={(#1,#2)}]\draw (0,-7) rectangle (60,7) (20,-7)--(20,7) (40,-7)--(40,7);\ifstrequal{#3}{head}{\fill[pattern=north east lines](20.3,-6.7) rectangle(39.7,6.7);}{\node at(30,0){#3};}\end{scope}}
+\newcommand\DSDDeleteRef{\bookfigref{fig:doubly-linked-deletion}}
+% Retain the source's small breathing room between a captioned diagram and
+% its directly following gray code explanation.
+\newcommand\DSListingAfterFigure{\par\vspace{-1bp}}
+\newcommand\DSInlineNode[1]{\tikz[ds list diagram,baseline=-.30ex]{
+ \foreach \v [count=\i from 0] in {#1}{\draw({22*\i},-5.9)rectangle({22*(\i+1)},5.9);\node at({22*\i+11},0){\texttt{\v}};}}}
+\newcommand\DSRefCircles[1]{\tikz[x=1bp,y=1bp,baseline=-.30ex]{
+ \foreach \v[count=\i from 0] in {#1}{\node[inner sep=0bp]at({9.2*\i},0){\bookcircled{\v}};}}}
+\newcounter{dsanswerfigure}[wdanswer]
+\newcommand\DSAnswerFigure[2]{\par\noindent\refstepcounter{dsanswerfigure}\label{#1}\input{#2}\par\nobreak\vspace{2bp}{\wdsize{9}{12}图\,\arabic{dsanswerfigure}\par}}
+\newcommand\DSCompactNode[3]{\begin{scope}[shift={(#1,#2)}]\draw (0,-6) rectangle(19,6) (9.5,-6)--(9.5,6);\ifstrequal{#3}{head}{\fill[pattern=north east lines](.25,-5.75)rectangle(9.25,5.75);}{}\end{scope}}
+% Keep the first two and last two lines together in split function listings.
+\newenvironment{dsbalancedcode}{\VerbatimEnvironment\clubpenalty=10000\widowpenalty=10000\begin{bookcode}}{\end{bookcode}}
+\newcommand\DSComplexityM{\ensuremath{O(m)}}
+\newcommand\DSComplexityLinear{\ensuremath{O(n)}}
+% Unbreakable two-column composition for a diagram running alongside its
+% explanatory text. The picture itself holds the figure counter and anchor.
+\newenvironment{dssidetext}[1][311bp]{\par\noindent\begin{minipage}[t]{#1}\vspace{0pt}\setlength{\parindent}{20.6bp}\ignorespaces}{\end{minipage}\hfill}
+\newcommand\DSSideFigure[4][108bp]{\begin{minipage}[t]{#1}\vspace{0pt}\centering\refstepcounter{figure}\label{#4}\input{#2}\par\nobreak\vspace{2bp}{\wdsize{9}{12}图\,\thefigure\quad #3\par}\end{minipage}\par}
+\newcounter{dsoperation}
+\newcommand\DSOpStart{\setcounter{dsoperation}{0}}
+\newcommand\DSOperation[1]{\par\refstepcounter{dsoperation}\noindent\hspace*{20.6bp}（\arabic{dsoperation}）\bookkai{#1}\par\nobreak}
+\newcommand\DSLeadingSideFigure[3]{\par\noindent\begin{minipage}[t]{176bp}\vspace{0pt}\centering\refstepcounter{figure}\label{#3}\input{#1}\par\nobreak\vspace{2bp}{\wdsize{9}{12}图\,\thefigure\quad #2\par}\end{minipage}\hfill}
+\newenvironment{dsfollowingtext}{\begin{minipage}[t]{233bp}\vspace{0pt}\setlength{\parindent}{20.6bp}\noindent\ignorespaces}{\par\end{minipage}\par}
+\newcommand\DSQueueRing[3]{\begin{scope}[shift={(#1,#2)}]
+ \draw (0,0)circle[radius=30bp] (0,0)circle[radius=14bp];
+ \foreach \i in {0,...,5}{\draw ({-60*\i}:14)--({-60*\i}:30);\node at({30-60*\i}:10.25){\i};}
+ \foreach \i/\entry in {#3}{\ifx\entry\empty\else\node at({30-60*\i}:22.8){\texttt{\entry}};\fi}
+ \end{scope}}
+\newcommand\DSQueuePointer[6]{\begin{scope}[shift={(#1,#2)}]
+ \draw (#3-10,#4-5.8)rectangle(#3+10,#4+5.8);
+ \fill (#3,#4)circle[radius=1.7bp];
+ \draw[->] (#3,#4) to[out=#5,in=#6] (#6:30);
+ \end{scope}}
+\newcommand\DSQueuePointerLabel[3]{\node at(#1,#2){\texttt{#3}};}
+\newcommand\DSQueueExampleRef[1]{\bookxref{fig:circular-queue-flow}{图\,\bookrefnumber{fig:circular-queue-flow}(#1)}}
+\newcommand\DSDequeDiagram[2]{\begin{tikzpicture}[ds list diagram]
+  \draw(0,13.5)--(137,13.5) (0,-13.5)--(137,-13.5);
+  \node[anchor=south west]at(0,15.6){前端}; \node[anchor=south east]at(137,15.6){后端};
+  \foreach \x/\v in {9/a_1,32/a_2,54/a_3,74/\cdots,97/a_{n-1},121/a_n}{\node at(\x,0){$\v$};}
+  \draw[->](-31,6.5)--(0,6.5) (0,-6.5)--(-31,-6.5);
+  \node[anchor=east]at(-34,6.5){插入}; \node[anchor=east]at(-34,-6.5){删除};
+  \ifnum#1=1\draw[->](160,6.5)--(130,6.5);\node[anchor=west]at(163,6.5){插入};\fi
+  \ifnum#2=1\draw[->](130,\ifnum#1=1 -6.5\else 0\fi)--(160,\ifnum#1=1 -6.5\else 0\fi);\node[anchor=west]at(163,\ifnum#1=1 -6.5\else 0\fi){删除};\fi
+\end{tikzpicture}}
+\newcommand\DSDequeEndDiagram[2]{\begin{tikzpicture}[ds list diagram]
+  \draw(0,0)--(93,0) (9.5,4)--(9.5,-5.5) (82,4)--(82,-5.5);
+  \node[anchor=north]at(9.5,-7.1){end1}; \node[anchor=north]at(82,-7.1){end2};
+  \ifnum#1=1
+   \draw[->](24,12)--(2,12) (2,7.5)--(24,7.5) (69,9.5)--(90,9.5);
+  \else
+   \draw[->](1,9.5)--(22,9.5) (90,11.5)--(69,11.5) (68,7)--(90,7);
+  \fi
+\end{tikzpicture}}
+\newcommand\DSQueueMove[2]{#1_{#2}}
+\newcommand\DSQueueMoves[1]{\ensuremath{\@for\DSQueueM:=#1\do{\expandafter\DSQueueMove\DSQueueM}}}
+\newcommand\DSCircledSub[1]{\raisebox{-2bp}{\bookcircled[6bp]{#1}}}
+\usetikzlibrary{decorations.markings}
+\newcommand\DSArrayLayout[2]{\begin{tikzpicture}[ds list diagram]
+\node[anchor=east]at(-11,-1){$\mathrm A_{[2][3]}=
+ \begin{bmatrix}
+ a_{[0][0]}&a_{[0][1]}&a_{[0][2]}\\
+ a_{[1][0]}&a_{[1][1]}&a_{[1][2]}
+ \end{bmatrix}$};
+\foreach \r/\c[count=\i from 0] in {#1}{
+ \draw({31*\i},0)rectangle({31*(\i+1)},13.3);
+ \node at({31*\i+15.5},7.5){$a_{[\r][\c]}$};
+}
+\foreach \start/\end/\txt in {#2}{
+ \draw[decorate,decoration={brace,amplitude=2.4bp,mirror}] (\start,-.65)--(\end,-.65);
+ \node[anchor=north]at({(\start+\end)/2},-5){\txt};
+}
+\end{tikzpicture}}
+\newcommand\DSMatrixBrace[3]{\draw[decorate,decoration={brace,amplitude=2bp,mirror}](#1,-.55)--(#2,-.55);
+\node[anchor=north] at({(#1+#2)/2},-4.2){#3};}
+\def\DSTripletRow#1/#2/#3\relax#4{\node at(68.5,{#4-5.75}){$#1$};\node at(105.5,{#4-5.75}){$#2$};\node at(142.5,{#4-5.75}){$#3$};}
+% Use the shared starred-looking numbered section. Omit its note from the TOC
+% and PDF bookmark while preserving the printed marker and native footnote link.
+\newcommand\DSExtraSectionNote[3]{\begingroup
+ \let\DSOriginalAddContentsline\addcontentsline
+ \renewcommand\addcontentsline[3]{\DSOriginalAddContentsline{##1}{##2}{\protect\numberline{\thesection}#1}}%
+ \booksection[extra]{#1\DSCodeFootMark}\label{#2}\endgroup
+ \DSCodeFootText{#3}}
+\newcommand\DSStringBlock[3]{\begin{scope}[shift={(#1,#2)}]
+ \foreach \chr[count=\j from 0] in {#3}{
+  \draw({15.3*\j},-8)rectangle({15.3*(\j+1)},8);
+  \node at({15.3*\j+7.65},0){\chr};
+ }
+ \end{scope}}
+\newcommand\DSBFPass[7]{\begin{scope}[shift={(0,#1)}]
+ \node[anchor=east,font=\wdsemikai\fontsize{7.5bp}{9bp}\selectfont]at(-9,0){第#2趟匹配};
+ \foreach \chr[count=\i from 1] in {a,b,a,b,c,a,b,c,a,c,b,a,b}{
+  \node at({9.9*(\i-1)},0){\texttt{\chr}};
+ }
+ \foreach \chr[count=\i from 0] in {#7}{
+  \node at({9.9*(\i+#3-1)},-13){\texttt{\chr}};
+ }
+ \draw[->]({9.9*(#4-1)},14)--({9.9*(#4-1)},4);
+ \node[anchor=west]at({9.9*(#4-1)+4},9){\texttt{i=#4}};
+ \draw[->]({9.9*(#5-1)},-27)--({9.9*(#5-1)},-16);
+ \node[anchor=west]at({9.9*(#5-1)+4},-22){\texttt{j=#6}};
+ \end{scope}}
+\newcommand\DSKMPMatchStage[3]{\begin{tikzpicture}[ds list diagram]
+ \node[anchor=east] at (-12,0){主串};
+ \node[anchor=east] at (-8,-14){模式串};
+ \ifnum#2>0 \fill[black!28]({16.8*(#2-1)-8.4},-21)rectangle({16.8*(#2-1)+8.4},8);\fi
+ \foreach \ch[count=\i from 0] in {a,b,a,b,c,a,b,c,a,c,b,a,b}{\node at({16.8*\i},0){\texttt{\ch}};}
+ \foreach \ch[count=\i from 0] in {#3}{\node at({16.8*(\i+#1-1)},-14){\texttt{\ch}};}
+ \end{tikzpicture}}
+\newcommand\DSKMPNextStage[4]{\begin{tikzpicture}[ds list diagram]
+ \node[anchor=east]at(-46,0){主串};
+ \node[anchor=east]at(-42,-14){模式串};
+ \ifnum#2>0\node[anchor=east]at(-46,-28){右滑};\fi
+ \node at(-22,0){$\cdots$};
+ \foreach \ch[count=\i from 1] in {a,b,c,a,c}{%
+  \ifnum\i<#1\node at({23*(\i-1)},0){\texttt{\ch}};\fi
+  \node at({23*(\i-1)},-14){\texttt{\ch}\raisebox{-1.7bp}{\fontsize{5.8bp}{6bp}\selectfont\i}};
+  \ifnum#2>0
+    \node at({23*(\i+#2-1)},-28){\texttt{\ch}\raisebox{-1.7bp}{\fontsize{5.8bp}{6bp}\selectfont\i}};
+  \fi
+ }
+ \foreach \i in {#1,...,10}{
+  \node[draw,minimum width=6bp,minimum height=6bp,font=\fontsize{5.5bp}{6bp}\selectfont]at({23*(\i-1)},0){?};
+ }
+ \node[anchor=west]at({23*(#1-1)-3},24){匹配失败，说明此元素不是 \texttt{#4}};
+ \draw[->]({23*(#1-1)},18)--({23*(#1-1)},7);
+ \draw({23*(#1-1)-4.6},-4.8)--({23*(#1-1)+4.6},-4.8)
+      ({23*(#1-1)-4.6},-18.7)--({23*(#1-1)+4.6},-18.7);
+ \ifnum#2>0
+  \draw({23*(#1-1)-4.6},-32.7)--({23*(#1-1)+4.6},-32.7);
+ \fi
+ \ifnum#3=1
+  \draw[line width=.65bp] ({23*(#1-1)-11.5},6)--({23*(#1-1)-11.5},-36);
+ \fi
+ \end{tikzpicture}}
+
+% Native mathematical subscripts inside the original algorithm comment.
+\newcommand{\DSKmpEqual}{\ensuremath{p_i=p_j}}
+% Match demonstration with selective mismatch shading and light unused cells.
+\newcommand{\DSKMPAnswerSteps}[2]{%
+\begin{tikzpicture}[ds list diagram]
+ \foreach \dsOffset/\dsCaption[count=\dsRow from 1] in {#1}{%
+   \ifnum\dsRow<#2
+   \fill[black!19](32,{-12.6*\dsRow})rectangle(48,{-12.6*(\dsRow+1)});
+   \fi
+   \draw(-76,{-12.6*\dsRow})--(128,{-12.6*\dsRow});
+   \node at(-38,{-12.6*(\dsRow+.5)}){\dsCaption};
+   \foreach \dsCh[count=\dsX from 0] in {a,a,a,b}
+    \node at({16*(\dsOffset+\dsX+.5)},{-12.6*(\dsRow+.5)}){\texttt{\dsCh}};
+   \xdef\dsLastAnswerRow{\dsRow}
+ }
+ \fill[black!19](32,0)rectangle(48,-12.6);
+ \foreach \dsCh[count=\dsX from 0] in {a,a,b,a,a,a,b,a}
+  \node at({16*(\dsX+.5)},-6.3){\texttt{\dsCh}};
+ \draw(-76,{-12.6*(\dsLastAnswerRow+1)})--(-76,0)--(128,0);
+ \draw(-76,{-12.6*(\dsLastAnswerRow+1)})--(64,{-12.6*(\dsLastAnswerRow+1)});
+ \draw[dashed](64,{-12.6*(\dsLastAnswerRow+1)})--(128,{-12.6*(\dsLastAnswerRow+1)});
+ \foreach \dsX in {0,...,8}{
+  \draw({16*\dsX},0)--({16*\dsX},-12.6);
+  \ifnum\dsX>4\draw[dashed]({16*\dsX},-12.6)--({16*\dsX},{-12.6*(\dsLastAnswerRow+1)});
+  \else\draw({16*\dsX},-12.6)--({16*\dsX},{-12.6*(\dsLastAnswerRow+1)});\fi
+ }
+\end{tikzpicture}}
+\newcommand{\DSKMPAnswerSlide}[3]{%
+\begin{tikzpicture}[ds list diagram]
+ \node[anchor=east]at(-8,0){主串：};
+ \node[anchor=east]at(-8,-13){模式串：};
+ \node[anchor=east]at(-50,-13){#3};
+ \foreach \dsCh[count=\dsX from 0] in {a,b,a,b,a}
+  \node at({11*\dsX},0){\texttt{\dsCh}};
+ \foreach \dsX in {5,...,9}
+  \node[draw,minimum height=7bp,minimum width=7bp]at({11*\dsX},0){?};
+ \foreach \dsCh[count=\dsX from 0] in {a,b,a,b,a,a,a}
+  \node at({11*(\dsX+#1)},-13){\texttt{\dsCh}};
+ \draw[->](55,13)--(55,5);
+ \node[anchor=west]at(51,20){#2};
+\end{tikzpicture}}
+\newcommand{\DSKMPAnswerCompare}[3]{%
+\begin{tikzpicture}[ds list diagram]
+ \foreach \dsCh[count=\dsX from 0] in {a,a,b,a,a,c}{
+  \node at({21*\dsX},0){\texttt{\dsCh}};
+  \node at({21*(\dsX+#1)},-11){\texttt{\dsCh}};
+ }
+ \node[anchor=west]at({21*(#2-1)-5},12){$\downarrow$\texttt{j-1=#2}};
+ \node[anchor=west]at({21*(#1+#3-1)-5},-23){$\uparrow$\texttt{k=#3}};
+\end{tikzpicture}}
+\newcommand{\DSKMPAnswerMatched}[3]{%
+\begin{tikzpicture}[ds list diagram]
+ \ifnum#3>0
+  \fill[black!22]({16*(#3-1)},0)rectangle({16*#3},-25.4);
+ \fi
+ \draw(-28,0)rectangle(0,-12.7);
+ \node at(-14,-6.35){主串};
+ \foreach \dsCh[count=\dsX from 0] in {a,a,b,a,a,b,a,a,b,a,a,c}{
+  \draw({16*\dsX},0)rectangle({16*(\dsX+1)},-12.7);
+  \node at({16*(\dsX+.5)},-6.35){\texttt{\dsCh}};
+ }
+ \foreach \dsCh[count=\dsX from 0] in {a,a,b,a,a,c}{
+  \draw({16*(#1+\dsX)},-12.7)rectangle({16*(#1+\dsX+1)},-25.4);
+  \node at({16*(#1+\dsX+.5)},-19.05){\texttt{\dsCh}};
+ }
+ \draw({16*(#2-1)+5},-10.5)--+({6},0)({16*(#2-1)+5},-23.1)--+({6},0);
+\end{tikzpicture}}
+\newcommand{\DSSideUnnumbered}[3]{\begin{minipage}[t]{#1}\vspace{0pt}\centering\booktargettop{#2}{#3}\par\end{minipage}\par}
+\newcommand{\DSTreeFourTail}[4]{%
+ \begin{tikzpicture}[ds list diagram,y=-1bp,treen/.style={circle,draw,minimum size=13bp,inner sep=0pt,line width=.75bp}]
+ \foreach \dsY [count=\dsIdx from 1] in {7,32,57} \node[treen](dsN\dsIdx)at(30,\dsY){};
+ \draw(dsN1)--(dsN2); \draw[dashed](dsN2)--(dsN3);
+ \foreach \dsX in {2,20,40,58}{\node[treen](dsC)at(\dsX,82){};\draw(dsN3)--(dsC);}
+ \draw[decorate,decoration={brace,amplitude=3.6bp}](#1,0)--(#1,#2);
+ \node[anchor=west]at({#1+7},#3){#4};
+ \end{tikzpicture}}
+\newcommand{\DSBinaryTreeSparse}{%
+ \foreach \dsN/\dsX/\dsY in {1/37/6,2/19/24,3/55/24,4/36/42,5/72/42,6/19/60}
+  \node[treen](ds\dsN)at(\dsX,\dsY){\dsN};
+ \foreach \dsP/\dsC in {1/2,1/3,2/4,3/5,4/6}\draw(ds\dsP)--(ds\dsC);}
+\newcommand{\DSBinaryTreeArray}[1]{%
+ \foreach \dsData[count=\dsIdx from 0] in {#1}{%
+  \draw({11.75*\dsIdx},0)rectangle({11.75*(\dsIdx+1)},10.7);
+  \node at({11.75*(\dsIdx+.5)},5.35){\dsData};
+ }}
+\newcommand{\DSBinaryTraversalBase}{%
+\foreach \dsN/\dsX/\dsY in {1/33/7,2/0/24,3/57/27,4/22/49,5/73/51,6/5/73}
+ \node[treen](ds\dsN)at(\dsX,\dsY){\dsN};
+\foreach \dsP/\dsC in {1/2,1/3,2/4,3/5,4/6}\draw(ds\dsP)--(ds\dsC);}
+\newcommand{\DSBinaryBuildKey}[6]{%
+\begin{tikzpicture}[ds list diagram,y=-1bp,
+ boxn/.style={draw,rounded corners=2.1bp,minimum height=12.5bp,line width=.75bp, inner xsep=3bp},
+ treen/.style={circle,draw,minimum size=13bp,inner sep=0pt,line width=.75bp}]
+ \node[anchor=east] at(-7,0){#1};
+ \node[anchor=east] at(-7,44){中序序列};
+ \node[treen](firstroot)at(#2,0){根};
+ \node[boxn](leftgroup)at(#3,0){#4};
+ \node[boxn](rightgroup)at(#5,0){#6};
+ \node[boxn,minimum width=74bp](leftseq)at(42,44){左子树的中序序列};
+ \node[treen](rootseq)at(88,44){根};
+ \node[boxn,minimum width=74bp](rightseq)at(146,44){右子树的中序序列};
+ \draw[->,dashed](firstroot.south)--(rootseq.north);
+ \ifnum#2=11
+  \draw[->,dashed,black!45](leftgroup.south)--(leftseq.north);
+  \draw[->,dashed,black!62](rightgroup.south)--(rightseq.north);
+  \node at(146,0){……};
+ \else
+  \draw[double,black!45](leftgroup.south)--(leftseq.north);
+  \draw[double,black!75](rightgroup.south)--(rightseq.north);
+ \fi
+ \node[treen,minimum size=20bp](root)at(258,3){根};
+ \draw(root.south west)--(241,27);
+ \draw(root.south east)--(275,27);
+ \draw[line width=.75bp](241,27)--(223,27)..controls(209,29)and(208,43)..(220,48)..controls(232,54)and(242,45)..(241,39)--cycle;
+ \draw[line width=.75bp](275,27)--(293,27)..controls(307,29)and(308,43)..(296,48)..controls(284,54)and(274,45)..(275,39)--cycle;
+ \node at(227,38){左子树};
+ \node at(289,38){右子树};
+\end{tikzpicture}}
+% The threaded-tree diagrams designate individual record fields as edge origins.
+\newcommand{\DSThreadRecord}[7]{%
+ \begin{scope}[shift={(#2,#3)}]
+ \foreach \dsCell[count=\dsIndex from -2] in {#4,#5,#6,#7}{
+  \draw({12.5*(\dsIndex-.5)},-6.4)rectangle({12.5*(\dsIndex+.5)},6.4);
+  \node at({12.5*\dsIndex},0){\dsCell};
+ }
+ \draw(18.75,-6.4)rectangle(31.25,6.4);
+ \coordinate(#1T)at(0,-6.4);
+ \coordinate(#1B)at(0,6.4);
+ \coordinate(#1L)at(-25,0);
+ \coordinate(#1R)at(25,0);
+ \coordinate(#1LT)at(-31.25,-6.4);
+ \coordinate(#1RT)at(31.25,-6.4);
+ \coordinate(#1LB)at(-31.25,6.4);
+ \coordinate(#1RB)at(31.25,6.4);
+ \end{scope}}
+\newcommand{\DSThreadThreeRecord}[4]{%
+ \begin{scope}[shift={(#2,#3)}]
+ \draw(-21,-6.8)rectangle(21,6.8) (-7,-6.8)--(-7,6.8) (7,-6.8)--(7,6.8);
+ \node at(0,0){#4};
+ \coordinate(#1T)at(0,-6.8);\coordinate(#1B)at(0,6.8);
+ \coordinate(#1L)at(-14,0);\coordinate(#1R)at(14,0);
+ \coordinate(#1LW)at(-21,0);\coordinate(#1RE)at(21,0);
+ \coordinate(#1LB)at(-14,6.8);\coordinate(#1RB)at(14,6.8);
+ \end{scope}}
+% Keep unusually long original answer choices inside the shared choice measure.
+\newcommand{\DSWrapChoices}[4]{%
+ \setcounter{wdoption}{0}%
+ \DSWrapChoice{#1}\DSWrapChoice{#2}\DSWrapChoice{#3}\DSWrapChoice{#4}}
+\newcommand{\DSWrapChoice}[1]{%
+ \par\stepcounter{wdoption}\noindent
+ \hangindent=57bp\hangafter=1\hspace*{41bp}\makebox[16bp][l]{\Alph{wdoption}.}#1\par}
+\newcommand{\DSNarrowFour}[4]{\setcounter{wdoption}{0}\wdrow{\wdoptionbox{75bp}{#1}\wdoptionbox{75bp}{#2}\wdoptionbox{75bp}{#3}\wdoptionbox{75bp}{#4}}}
+\newcommand{\DSNarrowTwo}[4]{\setcounter{wdoption}{0}\wdrow{\wdoptionbox{150bp}{#1}\wdoptionbox{150bp}{#2}}\wdrow{\wdoptionbox{150bp}{#3}\wdoptionbox{150bp}{#4}}}
+\newcommand{\DSBinaryBSTArray}[2]{%
+\begin{tikzpicture}[ds list diagram,y=-1bp]
+\node[anchor=east]at(-17,0){\texttt{#1.SqBiTNode}};
+\node[anchor=east]at(-17,16){\texttt{#1.ElemNum=\ifstrequal{#1}{T1}{10}{11}}};
+\foreach \dsD[count=\dsX from 0] in {#2}{
+ \draw({20.5*\dsX},-7)rectangle({20.5*(\dsX+1)},7);
+ \node at({20.5*(\dsX+.5)},0){\dsD};
+}
+\end{tikzpicture}}
+\newcommand{\DSAnswerPanel}[3]{%
+ \begin{minipage}[b]{#1}\centering\refstepcounter{dsanswerfigure}\label{#2}%
+ \begin{tikzpicture}[ds list diagram,y=-1bp,treen/.style={circle,draw,minimum size=14.2bp,inner sep=0pt,line width=.78bp}]
+ #3
+ \end{tikzpicture}\par\nobreak\vspace{2bp}{\wdsize{9}{12}图\,\arabic{dsanswerfigure}\par}
+ \end{minipage}}
+\newcommand{\DSTreeParentCoordinates}{%
+ \foreach \dsT/\dsX/\dsY in {R/44/7,A/12/29,B/44/29,C/76/29,D/0/51,E/24/51,F/76/51,G/56/73,H/76/73,K/96/73}
+  \node[treen](ds\dsT)at(\dsX,\dsY){$\dsT$};}
+\newcommand{\DSTreeParentChildren}{D/A,E/A,A/R,B/R,C/R,F/C,G/F,H/F,K/F}
+\newcommand{\DSChildIndexCell}[3]{%
+ \pgfmathsetmacro\dsCellX{#1}\pgfmathsetmacro\dsCellY{#2}%
+ \begin{scope}[shift={(\dsCellX,\dsCellY)}]
+ \draw(0,-6)rectangle(25,6)(17,-6)--(17,6);
+ \node at(8.5,0){#3};
+ \end{scope}}
+% Wide source listings use the same frame and type; only local inset changes.
+\newenvironment{dswidecode}[1][19bp]{\VerbatimEnvironment\clubpenalty=10000\widowpenalty=10000\par\begingroup\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\fboxsep}{0pt}\setlength{\FrameSep}{0pt}\setlength{\OuterFrameSep}{0pt}\def\FrameCommand{\colorbox{wdcodebg}}\begin{MakeFramed}{\advance\hsize-\width\FrameRestore}\begin{Verbatim}[xleftmargin=#1,formatcom=\wdsize{8.5}{10.5}]}{\end{Verbatim}\end{MakeFramed}\endgroup\par}
+% Native miniature tree geometry shared by these textbook comparison panels.
+\newcommand{\DSTreePictureNodes}[1]{%
+ \foreach \dsI/\dsX/\dsY/\dsV in {#1}\node[dstree](d\dsI)at(\dsX,\dsY){\ifx\dsV\empty\else$\dsV$\fi};}
+\newcommand{\DSTreePictureEdges}[1]{%
+ \foreach \dsC/\dsP in {#1}\draw(d\dsC)--(d\dsP);}
+\newcommand{\DSTreeOpenArrow}[3][14]{%
+ \begin{scope}[shift={(#2,#3)}]
+ \draw[fill=white](0,-2)--(#1-5,-2)--(#1-5,-5)--(#1,0)--(#1-5,5)--(#1-5,2)--(0,2)--cycle;
+ \end{scope}}
+\tikzset{ds tree panels/.style={ds list diagram,y=-1bp,dstree/.style={circle,draw,minimum size=13.8bp,inner sep=0pt,line width=.78bp}}}
+\newcommand{\DSIndexedUnionRow}[3]{%
+ \begin{scope}[shift={({#1},{#2})}]
+ \foreach \v[count=\j from 0] in {#3}{
+  \node at({\j*\DSUnionWidth+\DSUnionWidth/2},-8){\j};
+  \node at({\j*\DSUnionWidth+\DSUnionWidth/2},2){$\v$};
+  \draw({\j*\DSUnionWidth},-2)--({\j*\DSUnionWidth},6);
+ }
+ \draw({10*\DSUnionWidth},-2)--({10*\DSUnionWidth},6);
+ \ifnum\DSUnionEnclose=1\draw(0,-2)--({10*\DSUnionWidth},-2) (0,6)--({10*\DSUnionWidth},6);\fi
+ \end{scope}}
+% The list label and first lines of a side-by-side figure explanation share the same baseline.
+\newenvironment{dsinlinesidetext}[1]{\leavevmode\begin{minipage}[t]{#1}\setlength{\parindent}{20.6bp}\ignorespaces}{\end{minipage}\hfill}
+% Index-by-pointer rows in graph adjacency figures; arguments are vertex index and list order.
+\newcommand{\DSGraphListRow}[2]{%
+ \pgfmathtruncatemacro\dsGraphCount{0}%
+ \foreach \dsTemp[count=\dsI] in {#2}{\xdef\dsGraphCount{\dsI}}%
+ \begin{scope}[shift={(0,{14*(#1-1)})}]
+ \draw(0,-7)rectangle(14,7);
+ \node at(-4,0){#1};\draw[->](10,0)--(22,0);
+ \foreach \dsV[count=\dsI from 1] in {#2}{
+  \begin{scope}[shift={({22+35*(\dsI-1)},0)}]
+  \draw(0,-6)rectangle(28,6)(14,-6)--(14,6);
+  \node at(7,0){\dsV};
+  \ifnum\dsI<\dsGraphCount\draw[->](23,0)--(35,0);\else\node at(21,0){/};\fi
+  \end{scope}}
+ \end{scope}}
+% Keep a page-top caption and its navigable table target in the same paragraph.
+% This preserves shared typography and is needed only for this page-breaking table.
+\let\DSTrackedTable\booktable
+% Original exercise stems in this section specify types in an unshaded listing.
+\newenvironment{dsplaincode}{\VerbatimEnvironment\begin{Verbatim}[xleftmargin=41bp,formatcom=\wdsize{8.5}{10.5}]}{\end{Verbatim}}
+\newcommand{\DSGraphDottedListRow}[2]{%
+ \foreach \dsTemp[count=\dsI] in {#2}{\xdef\dsGraphCount{\dsI}}%
+ \begin{scope}[shift={(0,{13*(#1-1)})}]
+ \draw(0,-6.5)rectangle(29,6.5)(14.5,-6.5)--(14.5,6.5);
+ \node at(7,0){#1};\fill(23,0)circle[radius=1bp];\draw[->](23,0)--(35,0);
+ \foreach \dsV[count=\dsI from 1] in {#2}{
+  \begin{scope}[shift={({35+30*(\dsI-1)},0)}]
+  \draw(0,-5.5)rectangle(24,5.5)(12,-5.5)--(12,5.5);
+  \node at(6,0){\dsV};
+  \ifnum\dsI<\dsGraphCount\fill(18,0)circle[radius=1bp];\draw[->](18,0)--(30,0);\else\node at(18,0){$\wedge$};\fi
+  \end{scope}}
+ \end{scope}}
+% A logical numbered list may resume outside an adjacent illustration.
+\newenvironment{dsresumesteps}[1]{\begin{enumerate}[nosep,label=\arabic*）,leftmargin=36bp,labelwidth=15.4bp,labelsep=0pt,align=left,#1]}{\end{enumerate}}
+\newcommand{\DSVisitedVertexI}{\ensuremath{v_i}}
+\newcommand{\DSVisitedVertexZero}{\ensuremath{v_0}}
+\newcommand{\DSInfinity}{\ensuremath{\infty}}
+\newcommand{\DSVisitedVertexJ}{\ensuremath{v_j}}
+\newcommand{\DSGraphUnion}{\ensuremath{\cup}}
+\newcommand{\DSGraphEmptySet}{\ensuremath{\varnothing}}
+\newcommand{\DSGraphIn}{\ensuremath{\in}}
+\newcommand{\DSGraphMSTVertices}{\DSTreePictureNodes{a/28/0/{V_1},b/0/20/{V_2},c/28/29/{V_3},d/56/20/{V_4},e/11/52/{V_5},f/46/52/{V_6}}}
+\newcommand{\DSGraphMSTEdges}[1]{%
+ \foreach \dsA/\dsB/\dsX/\dsY/\dsV in {#1}{\draw(d\dsA)--(d\dsB);\node at(\dsX,\dsY){\dsV};}}
+\newcommand{\DSGraphMSTAllEdges}{\DSGraphMSTEdges{a/b/12/8/6,a/c/31/15/1,a/d/45/8/5,b/c/15/21/5,c/d/42/24/5,b/e/1/36/3,c/e/16/39/6,c/f/39/38/4,d/f/54/37/2,e/f/29/49/6}}
+% A numbered figure panel with a bottom-aligned caption, for end-to-end graphics.
+\newcommand\DSAlignedPairFigure[4]{%
+  \begin{minipage}[b]{#1}\centering\leavevmode%
+  \wdview@capture\refstepcounter{figure}\wdview@restore\label{#4}%
+  \wdview@boxwithanchor{\input{#2}}\par\nobreak\vspace{2bp}%
+  {\wdsize{9}{12}图\,\thefigure\quad #3\par}\end{minipage}}
+% Circled steps carrying printed intra-list cross-reference targets.
+\newenvironment{dsgraphcircledsteps}{\begin{enumerate}[nosep,leftmargin=36bp,labelwidth=15.4bp,labelsep=0pt,align=left,label=\bookcircled{\arabic*}]\kaishu}{\end{enumerate}}
+% Repeated small wave under a marked phrase; TeX keeps the phrase editable.
+\newcommand\DSGraphWaveAtom{\tikz[x=1bp,y=1bp,baseline=.1bp]{\draw[line width=.28bp](0,0) .. controls(.7,.8) and(1.4,.8).. (2.1,0) .. controls(2.8,-.8) and(3.5,-.8).. (4.2,0);}}
+\newcommand\DSGraphWave[1]{\begingroup\settowidth\dimen@{#1}\leavevmode\rlap{\raisebox{-2.2bp}[0pt][0pt]{\hbox to \dimen@{\cleaders\hbox{\DSGraphWaveAtom}\hfill}}}#1\endgroup}
+
+\newcommand\DSDijkstraCell[1]{\begin{tabular}[c]{@{}c@{}}\rule{0pt}{9.6bp}#1\rule[-1.5bp]{0pt}{0pt}\end{tabular}}
+
+\newcommand\DSGraphChoices[5][two]{\bookchoices[mode=#1]{\bookkai{#2}}{\bookkai{#3}}{\bookkai{#4}}{\bookkai{#5}}}
+\newenvironment{dsflowquestion}{\par\refstepcounter{wdquestion}\noindent\hspace*{20.6bp}\makebox[20.4bp][l]{\bfseries\ifnum\value{wdquestion}<10 0\fi\arabic{wdquestion}.}\hangindent=41bp\hangafter=1\kaishu\ignorespaces}{\par\nobreak}
+% Number a continuous answer step without placing its page-crossing text inside a macro argument.
+\newenvironment{dsflowanswerstep}{\par\refstepcounter{dsanswerstep}\noindent\hspace*{\parindent}\hangindent=36bp\hangafter=1\makebox[15.4bp][l]{\arabic{dsanswerstep}）}\ignorespaces}{\par\nobreak}
+% One editable data row reused across the four printed states of the search example.
+\newcommand\DSBinarySearchStrip[1]{%
+ \begin{tikzpicture}[x=21bp,y=1bp,>=stealth,font=\wdsize{8.5}{10},every node/.style={inner sep=.8bp}]
+ \foreach \v[count=\i from 0] in {7,10,13,16,19,29,32,33,37,41,43}{\node at(\i,0){\v};}
+ \foreach \xy/\value/\side/\row in {#1}{
+   \begin{scope}[shift={(\xy,0)}]
+    \pgfmathsetlengthmacro\arrowbase{-(\row-1)*11bp-13bp}
+    \draw[->](0,\arrowbase)--++(0,6);
+    \ifdefstring{\side}{east}{\node[anchor=west]at(.14,\arrowbase){\texttt{\value}};}{\node[anchor=east]at(-.10,\arrowbase){\texttt{\value}};}
+   \end{scope}}
+ \end{tikzpicture}%
+}
+% Ordinary numbered section with an actual inline source footnote in its title.
+\newcommand\DSSectionInlineNote[5]{\begingroup
+ \let\DSOriginalAddContentsline\addcontentsline
+ \renewcommand\addcontentsline[3]{\DSOriginalAddContentsline{##1}{##2}{\protect\numberline{\thesection}#1}}%
+ \booksection{#2\DSCodeFootMark#3}\label{#4}\endgroup
+ \DSCodeFootText{#5}}
+% Answer-local numbered figures with native top-of-art hyperlink anchors.
+\newcommand\DSAnswerGraphic[3]{\par\begingroup\centering
+ \noindent\wdview@capture\refstepcounter{dsanswerfigure}\wdview@restore\label{#1}%
+ \wdview@boxwithanchor{\input{#2}}\par\nobreak\vspace{2bp}%
+ {\wdsize{9}{12}图\,\arabic{dsanswerfigure}\quad #3\par}\endgroup}
+% Hash-array answer tables retain original row and column keys as native text.
+\newcommand\DSHashAnswerTable[4][5bp]{\bookgrid{\booktargettop{#2}{%
+ {\wdsize{8.5}{10.5}\setlength{\tabcolsep}{#1}\renewcommand\arraystretch{1.18}%
+ \begin{tabular}{#3}\noalign{\hrule height .9bp}#4\noalign{\hrule height .9bp}\end{tabular}}}}}
+\newcommand\DSSubsectionNote[3]{\begingroup
+ \let\DSOriginalAddContentsline\addcontentsline
+ \renewcommand\addcontentsline[3]{\DSOriginalAddContentsline{##1}{##2}{\protect\numberline{\thesubsection}#1}}%
+ \booksubsection{#1\DSCodeFootMark}\label{#2}\endgroup
+ \DSCodeFootText{#3}}
+\newcommand\DSSubsectionPrintedStar[2]{\begingroup
+  \let\DSplainSubsectionNumber\thesubsection
+  \def\thesubsection{*\DSplainSubsectionNumber}
+  \booksubsection{#1}\label{#2}%
+\endgroup}
+\newcommand\DSFigurePanel[4]{\begin{minipage}[b]{#1}\centering\noindent
+ \wdview@capture\refstepcounter{figure}\wdview@restore\label{#4}%
+ \wdview@boxwithanchor{\input{#2}}\par\nobreak\vspace{2bp}%
+ {\wdsize{9}{12}图\,\thefigure\quad #3\par}%
+\end{minipage}}

@@ -1,0 +1,38 @@
+% Source page: pages-145
+件之后需执行 V(Full\_B)，表示信箱 B 增加了一个邮件。B 的分析同理。
+\end{booktext}
+\bookgrid{%
+\begin{tabular}{@{}l@{}}
+\texttt{coBegin}\\[2bp]
+\begin{tabular}{|p{159bp}|p{169bp}|}\hline
+\texttt{A\{} & \texttt{B\{} \\[3bp]
+\hspace*{27bp}\texttt{while(TRUE)\{} & \hspace*{27bp}\texttt{while(TRUE)\{} \\[3bp]
+\hspace*{46bp}\texttt{P(Full\_A);} & \hspace*{46bp}\texttt{P(Full\_B);} \\[3bp]
+\hspace*{46bp}\texttt{P(mutex\_A);} & \hspace*{46bp}\texttt{P(mutex\_B);} \\[3bp]
+\hspace*{46bp}从 A 的信箱中取出一个邮件; & \hspace*{46bp}从 B 的信箱中取出一个邮件; \\[3bp]
+\hspace*{46bp}\texttt{V(mutex\_A);} & \hspace*{46bp}\texttt{V(mutex\_B);} \\[3bp]
+\hspace*{46bp}\texttt{V(Empty\_A);} & \hspace*{46bp}\texttt{V(Empty\_B);} \\[3bp]
+\hspace*{46bp}回答问题并提出一个新问题; & \hspace*{46bp}回答问题并提出一个新问题; \\[3bp]
+\hspace*{46bp}\texttt{P(Empty\_B);} & \hspace*{46bp}\texttt{P(Empty\_A);} \\[3bp]
+\hspace*{46bp}\texttt{P(mutex\_B);} & \hspace*{46bp}\texttt{P(mutex\_A);} \\[3bp]
+\hspace*{46bp}将新邮件放入 B 的信箱; & \hspace*{46bp}将新邮件放入 A 的信箱; \\[3bp]
+\hspace*{46bp}\texttt{V(mutex\_B);} & \hspace*{46bp}\texttt{V(mutex\_A);} \\[3bp]
+\hspace*{46bp}\texttt{V(Full\_B);} & \hspace*{46bp}\texttt{V(Full\_A);} \\[3bp]
+\hspace*{27bp}\texttt{\}} & \hspace*{27bp}\texttt{\}} \\[3bp]
+\texttt{\}} & \texttt{\}} \\\hline
+\end{tabular}\\[4bp]
+\texttt{coEnd}
+\end{tabular}}
+\oskeepanswer{【解答】}
+\begin{booktext}
+对于这类问题，做法如下：
+
+首先，找出有可能需要互斥访问的变量，只有全局变量才可能需要互斥访问，也就是说，含全局变量的代码段才可能是临界区。而局部变量是不需要互斥访问的，就算不同的进程之间都有相同名字的局部变量，但对不同的进程来说，它们只认识属于自己的局部变量。
+
+其次，有关互斥的难点不在于找出哪些变量有可能需要互斥访问，而要理解互斥是进程之间对某个变量的互斥，不能脱离具体的进程来谈某个变量需不需要互斥访问。前面说了全局变量有可能需要互斥访问，但也不一定，因为这要看进程对它的操作，因此，一组互斥关系需要指出是哪些进程对哪个变量的互斥。例如，考虑两种情况：第一种情况是，进程 1 和进程 2 需要对共享变量 C 互斥访问，进程 1 和进程 3 也需要对变量 C 互斥访问，这是两组不同的互斥关系，而不能简单地理解为对 C 的互斥；第二种情况是，进程 1、2、3 两两之间都需要对变量 C 互斥访问。这种情况与第一种情况的差别是，第一种情况允许进程 2、3 对变量 C 的访问是不互斥的。若题目给出的是第一种情况，而我们采用了第二种情况去解题，则可能有同学认为，我依然满足了题目的要求啊，进程 1、2 之间以及进程 1、3 之间对 C 的访问都是互斥的，但这样降低了并发度，因为第二种情况允许进程 2、3 对变量 C 的访问是不互斥的，这也是 PV 互斥的最大难点，就是在没有准确找准互斥关系的条件下，容易导致程序的并发度降低，从而扣分。
+
+本题的分析如下。
+
+首先，全局变量是 x、y、z，只有对这三个变量的访问才可能需要互斥。线程 1 涉及 x、y 的访问（只读），线程 2 涉及 y、z 的访问（只读），线程 3 涉及 y、z 的访问（读和写）。
+
+其次，找互斥关系，根据什么原则呢？答案是读者-写者原则。读和读之间不需要互斥，读和写之间、写和写之间需要互斥。因此，本题的互斥关系如下：第一对，thread1 和 thread3 之间需要对变量 y 的访问互斥；第二对，线程 2 和线程 3 之间需要对变量 y 的访问互斥；第三对，线程 2 和线程 3 之间需要对变量 z 访问的互斥。正确找出所有互斥关系后，接下来的操作就很简单。因为有三组互斥关系，所以定义三个互斥信号量，分别为 \(\text{mutex\_y1}=1\)、\(\text{mutex\_y2}=1\) 和 \(\text{mutex\_z}=1\)，然后分别将它们加到线程代码段的相应位置。例如，在线程 1 的 w=add(x, y)和线程 3 的 y=add(y, w)%

@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=23.6bp,y=1bp,font=\wdsize{7.8}{9},>=stealth,every node/.style={inner sep=.5bp}]
+\node at (0,19){pivot};
+\draw (-.028,12)--(-.028,6) (.028,12)--(.028,6);
+\foreach \v [count=\i from 0] in {49,38,65,97,76,13,27,$\overline{49}$}
+ \node at (\i,0){\v};
+\draw[->](-.05,-20)--(-.05,-7);
+\draw[->](6.1,-20)--(6.1,-7);
+\draw[->](7,-19)--(7,-7);
+\draw[->](5.94,-7)--(5.94,-14)--(.14,-14)--(.14,-7);
+\draw[->](6.82,-19)--(6.31,-19);
+\node[anchor=east] at(-.1,-19){$\mathrm{i}$};
+\node[anchor=east] at(6.09,-19){$\mathrm{j}$};
+\node[anchor=west] at(7.08,-19){$\mathrm{j}$};
+\end{tikzpicture}

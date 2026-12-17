@@ -1,0 +1,30 @@
+% Source page: pages-343; quicksort recursive and partition listings and performance.
+\begin{booktext}
+假设划分操作已封装为函数 \bookxref{code:quicksort-partition}{\texttt{Partition()}}，其功能是对子表 \texttt{A[low…high]} 进行一趟划分，并返回枢轴元素的最终位置 \texttt{k}。在此基础上，快速排序的递归实现\bookxref{code:quicksort-recursive}{如下}：
+\end{booktext}
+\leavevmode\booktarget{code:quicksort-recursive}\par
+\bookcodefile{listings/quicksort-recursive.c}
+\booktrack{（算法题）快速排序中划分操作的应用（2016）}
+\begin{booktext}
+考研所考查的划分操作，通常以子表的第一个元素作为枢轴来对表进行划分，将比枢轴小的元素逐步移至左侧，比枢轴大的元素移至右侧，最终使枢轴归位。典型实现\bookxref{code:quicksort-partition}{如下}：
+\end{booktext}
+\leavevmode\booktarget{code:quicksort-partition}\par
+\bookcodefile{listings/quicksort-partition.c}
+\begin{booktext}
+快速排序的性能高度依赖于划分的平衡性，其性能分析如下。
+\end{booktext}
+\booktrack{快速排序中递归次数的影响因素分析（2010）}
+\begin{booktext}
+\textbf{空间效率：}由于采用递归实现，算法需借助系统栈保存每层递归的上下文信息，\textbf{栈的容量等于递归调用的最大层数}。最好情况下（每次划分均分）为 $O(\log_2 n)$；最坏情况下（划分极不平衡），需进行 $n-1$ 次递归调用，栈的容量为 $O(n)$；平均情况下为 $O(\log_2 n)$。
+
+\textbf{时间效率：}最坏情况发生在初始序列基本有序或基本逆序时，每趟划分仅减少一个元素，总比较次数约为 $n(n-1)/2$，时间复杂度为 $O(n^2)$。最好情况是每次划分都将序列等分为两部分，此时时间复杂度为 $O(n\log_2 n)$。值得注意的是，快速排序的平均运行时间非常接近其最优情况，远优于最坏情况，因此它是所有内部排序算法中\textbf{平均性能最优}的排序方法。
+
+有很多方法可以提高划分的平衡性：一种是三数取中法，从子序列的首、尾及中间三个位置各取一个元素，以其中位数作为枢轴；或者随机选取子序列中的某个元素作为枢轴。
+
+\textbf{稳定性：}在划分过程中，若右侧区域有两个关键字相等，且均小于枢轴，则交换到左侧区域后，它们的相对位置会发生改变，因此快速排序是不稳定的排序算法。例如，表 $L=\{3,\mathbf{2},2\}$，经过一趟排序后 $L=\{2,\mathbf{2},3\}$，也是最终排序结果，显然，$2$ 与 $\mathbf{2}$ 的相对次序已发生了变化。
+\end{booktext}
+\booktrack{快速排序适合采用的存储方式（2011）}
+\begin{booktext}
+\textbf{适用性：}快速排序要求能够随机访问元素，因此仅适用于顺序存储的线性表。
+\end{booktext}
+\booknotice{快速排序在每趟划分后并不产生全局有序的子序列。然而，每趟划分都能确保当前所选的枢轴元素被精确放置到其在整个序列中的最终位置上。这一特性是快速排序高效性的关键所在。}

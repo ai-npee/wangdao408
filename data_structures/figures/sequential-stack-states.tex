@@ -1,0 +1,18 @@
+\begin{tikzpicture}[ds list diagram]
+\foreach \group/\top/\kind [count=\j from 0] in {空栈/-1/0,1 个元素/0/1,5 个元素/4/5,2 个元素/1/2}{
+ \begin{scope}[shift={({72*\j},0)}]
+ \draw[line width=.68bp] (0,0) rectangle (22,62.5);
+ \foreach \row in {1,...,4}{\draw[line width=.68bp](0,{12.5*\row})--(22,{12.5*\row});}
+ \ifnum\j=3
+   \foreach \c[count=\row from 0] in {A,B,C,D,E}{
+    \ifnum\row<2\node at(11,{6.25+12.5*\row}){\c};\else\node[text=black!28] at(11,{6.25+12.5*\row}){\c};\fi}
+ \else
+   \foreach \c[count=\row from 0] in {A,B,C,D,E}{
+    \ifnum\row<\kind\node at(11,{6.25+12.5*\row}){\c};\fi}
+ \fi
+ \draw[->](-14,{6.25+12.5*\top})--(0,{6.25+12.5*\top});
+ \node[anchor=east] at(-15,{6.25+12.5*\top}){\texttt{top}};
+ \node at(11,-18.5){\booksubfig{\group}};
+ \end{scope}
+}
+\end{tikzpicture}%

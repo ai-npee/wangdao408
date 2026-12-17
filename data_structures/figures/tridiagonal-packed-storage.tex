@@ -1,0 +1,6 @@
+\begin{tikzpicture}[ds list diagram]
+\foreach \cell[count=\i from 0] in {a_{1,1},a_{1,2},a_{2,1},a_{2,2},a_{2,3},\cdots,a_{n-1,n},a_{n,n-1},a_{n,n}}{
+ \draw({33.2*\i},0)rectangle({33.2*(\i+1)},13.5);
+ \node at({33.2*\i+16.6},7){$\cell$};
+}
+\end{tikzpicture}%

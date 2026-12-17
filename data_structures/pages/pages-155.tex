@@ -1,0 +1,43 @@
+% Source page: pages-155; closing answer 27 continues printed p156.
+\bookanswer{B}
+\begin{booktext}
+可构造出二叉树如\bookxref{fig:binary-level-in-build-answer}{下图}所示。因此，先序序列为 \textit{ABCDEF}。
+\end{booktext}
+\begin{bookmap}
+\booktargettop{fig:binary-level-in-build-answer}{\input{figures/binary-level-in-build-answer}}
+\end{bookmap}
+\bookanswer{B}
+\begin{booktext}
+先序遍历是根左右，祖先 $a$ 先于子孙 $b$ 访问，即 $\operatorname{pre}(a)<\operatorname{pre}(b)$，因此选项 A 一定成立。后序遍历是左右根，子孙 $b$ 先于祖先 $a$ 访问，即 $\operatorname{post}(b)<\operatorname{post}(a)$，因此选项 B 一定不成立。中序遍历是左根右，左子树中的子孙先于祖先访问，右子树中的子孙后于祖先访问，因此子孙的编号可能小于祖先的编号，也可能大于祖先的编号，选项 C 和 D 都有可能。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+删除一个结点时，需要先递归地删除它的左右孩子，并释放它们所占的存储空间，然后删除该结点，并删除它所占的存储空间，这正好和后序遍历的访问顺序相吻合。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+只要交换 $T$ 中所有分支结点的左右子树，就能得到一棵中序遍历序列为降序序列的树，而这并不会改变根结点，叶结点也仅仅交换位置，仍是原 $T$ 中的叶结点，选项 C、D 错误。交换 $T$ 中所有分支结点的左右子树，要么先处理根结点，然后递归地处理左右子树，即先序遍历；要么先处理左右子树，然后处理根结点，即后序遍历；中序遍历是不适合的。选项 A 错误，选项 B 正确。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+线索是前驱结点和后继结点的指针，引入线索的目的是加快对二叉树的遍历。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+$n$ 个结点共有链域指针 $2n$ 个，其中，除根结点外，每个结点都被一个指针指向。剩余的链域建立线索，共 $2n-(n-1)=n+1$ 个线索。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+线索二叉树中用 \texttt{ltag/rtag} 标识结点的左/右指针域是否为线索，其值为 1 时，对应指针域为线索，其值为 0 时，对应指针域为左/右孩子。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+对左子树为空的二叉树进行先序线索化，根结点的左子树为空并且也没有前驱结点（先遍历根结点），先序遍历的最后一个元素为叶结点，左右子树均为空且有前驱无后继结点，所以线索化后，树中空链域有 2 个。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+不是每个结点通过线索都可以直接找到它的前驱和后继。在先序线索二叉树中查找一个结点的先序后继很简单，而查找先序前驱必须知道该结点的双亲结点。同样，在后序线索二叉树中查找一个结点的后序前驱也很简单，而查找后序后继也必须知道该结点的双亲结点，二叉链表中没有存放双亲的指针。
+\end{booktext}
+\bookanswer{D}
+\begin{dssidetext}[314bp]
+后序线索二叉树不能有效解决求后序后继的问题。如\bookxref{fig:binary-threaded-postorder-answer}{右图}所示，结点 $E$ 的右指针指向右孩子，而在后序序列中 $E$ 的后继结点为 $B$，在查找%

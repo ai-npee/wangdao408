@@ -1,0 +1,35 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.6}{9.4},line width=.68bp,>={Stealth[length=4.4bp,width=3.4bp]},arrow/.style={->},process/.style={draw,fill=white,minimum width=72bp,minimum height=13bp,inner sep=0,align=center},phase/.style={anchor=west,inner sep=0,font=\wdsize{8.4}{10}}]
+\path[use as bounding box] (0,0) rectangle (280,213);
+\fill[black!2] (0,0) rectangle (280,55);
+\draw[dashed,line width=.55bp] (0,55)--(280,55) (0,175)--(280,175);
+\node[phase] at (7,194){取指阶段};
+\node[phase] at (7,117){执行阶段};
+\node[phase] at (7,27){中断阶段};
+\draw[decorate,decoration={brace,amplitude=2.3bp}] (51,68)--(51,164);
+\draw[decorate,decoration={brace,amplitude=2.3bp}] (51,6)--(51,48);
+\node[process,minimum width=34bp,rounded corners=3bp] (start) at (176,206){开始};
+\node[process] (fetch) at (176,185){取指令，修改PC值};
+\node[process] (decode) at (176,162.5){指令译码};
+\draw (176,147.5)--(206,138)--(176,128.5)--(146,138)--cycle;
+\node at (176,138){分支指令?};
+\node[process,minimum width=56bp,minimum height=28.5bp] (branch) at (90,90.5){如需分支则\\计算分支地址，\\修改PC值};
+\node[process] (read) at (176,110.5){取操作数};
+\node[process] (exec) at (176,88.5){执行指令};
+\node[process] (write) at (176,66.5){存操作数};
+\filldraw[fill=wdcodebg] (176,52)--(206,42.5)--(176,33)--(146,42.5)--cycle;
+\node at (176,42.5){中断/异常?};
+\node[process,fill=wdcodebg,minimum height=22.5bp] (interrupt) at (176,11.5){保存断点\\中断入口$\to$PC};
+\node[anchor=east,inner sep=0] at (136,11.5){中断响应};
+\draw[arrow] (start)--(fetch); \draw[arrow] (fetch)--(decode); \draw[arrow] (decode.south)--(176,147.5);
+\draw[arrow] (146,138)--(90,138)--(branch.north);
+\node at (141,132.5){Y};
+\draw[arrow] (176,128.5)--(read.north);
+\node at (183,123.5){N};
+\draw[arrow] (read)--(exec); \draw[arrow] (exec)--(write); \draw[arrow] (write.south)--(176,52);
+\draw[arrow] (branch.south)|-(146,42.5);
+\draw[arrow] (176,33)--(interrupt.north);
+\node at (182,28.5){Y};
+\draw[arrow] (206,42.5)--(234,42.5);
+\node at (212,48){N};
+\draw[arrow] (interrupt.east)--(234,11.5)--(234,185)--(fetch.east);
+\end{tikzpicture}

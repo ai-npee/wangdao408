@@ -1,0 +1,28 @@
+% Source page: pages-248. Application 17 answer crosses into p249.
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item 页面大小为 4KB，所以页内偏移量占 12 位，物理页框号占 \(24-12=12\) 位，页表项大小为 4B，所以每个页面能存放 \(4\mathrm{KB}/4\mathrm B=1\mathrm K\) 个页表项，因此二级页号和一级页号各占 10 位。页表基址寄存器中存放的是当前进程的一级页表的起始物理地址，一级页表页表项中的内容是此页表项对应的二级页表所在的物理页框号。
+\item TLB 的命中率为 98\%，若 TLB 命中，则地址转换时间为 10ns。\par
+\noindent 若 TLB 未命中，则还要分别查找一级页表和二级页表，且均未缺页，所以地址转换时间为 210ns。地址转换的平均时间为 \(10\times98\%+210\times2\%=14\mathrm{ns}\)。
+\item 若 TLB 未命中且一级页表命中，但二级页表缺失，则处理缺页中断后再访问 TLB，所以地址转换时间为 \(220\mathrm{ns}+10\mathrm{ms}\)。地址转换的平均时间为 \(10\mathrm{ns}\times98\%+210\mathrm{ns}\times2\%\times90\%+(220\mathrm{ns}+10\mathrm{ms})\times2\%\times10\%\approx20014\mathrm{ns}\)。
+\end{booksteps}
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item 根据页式管理的工作原理，应先考虑页面大小，以便将页号和页内位移分解出来。页面大小为 4KB，即 \(2^{12}\)，得到页内位移占虚地址的低 12 位，页号占剩余高位。可得三个虚地址的页号 \(P\) 如下（十六进制的一位数字转换成二进制的 4 位数字，因此十六进制的低三位正好为页内位移，最高位为页号）：\par
+\noindent 2362H：\(P=2\)，访问快表 10ns，因初始为空，访问页表 100ns 得到页框号，合成物理地址后访问主存 100ns，共计 \(10\mathrm{ns}+100\mathrm{ns}+100\mathrm{ns}=210\mathrm{ns}\)。\par
+\noindent 1565H：\(P=1\)，访问快表 10ns，落空，访问页表 100ns 落空，进行缺页中断处理 \(10^8\mathrm{ns}\)，访问快表 10ns，合成物理地址后访问主存 100ns，共计 \(10\mathrm{ns}+100\mathrm{ns}+10^8\mathrm{ns}+10\mathrm{ns}+100\mathrm{ns}=100000220\mathrm{ns}\)。\par
+\noindent 25A5H：\(P=2\)，访问快表，因第一次访问已将该页号放入快表，因此花费 10ns 便可合成物理地址，访问主存 100ns，共计 \(10\mathrm{ns}+100\mathrm{ns}=110\mathrm{ns}\)。
+\item 当访问虚地址 1565H 时，产生缺页中断，合法驻留集为 2，必须从页表中淘汰一个页面，根据题目的置换算法，应淘汰 0 号页面，因此 1565H 的对应页框号为 101H。由此可得 1565H 的物理地址为 101565H。
+\end{booksteps}
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item 因为该计算机的逻辑地址空间和物理地址空间均为 \(64\mathrm{KB}=2^{16}\mathrm B\)，按字节编址，且页的大小为 \(1\mathrm K=2^{10}\)，所以逻辑地址和物理地址的地址格式均为
+\osproofexerciseimage{figures/os-vmem-answer-app16-address}{fig:os-vmem-answer-2010-format}
+\noindent 17CAH \(=\) 0001 0111 1100 1010B，可知该逻辑地址的页号为 000101B \(=5\)。
+\item 采用 FIFO 算法，与最早调入的页面即 0 号页面置换，其所在的页框号为 7，于是对应的物理地址为 0001 1111 1100 1010B \(=\) 1FCAH。
+\item 采用 CLOCK 算法，首先从当前位置（2 号页框）开始顺时针找访问位为 0 的页面，当指针指向的页面的访问位为 1 时，就将该访问位清零，指针遍历一周后，回到 2 号页框，此时 2 号页框的访问位为 0，置换该页框的页面，于是对应的物理地址为 0000 1011 1100 1010B \(=\) 0BCAH。
+\end{booksteps}
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item 页框号为 21。因为起始驻留集为空，而 0 页对应的页框为空闲链表中的第三个空闲页框（21），其对应的页框号为 21。
+% Items 2 and following are joined on source p249.

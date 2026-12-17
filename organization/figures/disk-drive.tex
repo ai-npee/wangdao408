@@ -1,0 +1,59 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.56bp,
+ every node/.style={inner sep=0pt,outer sep=0pt,align=center,font=\wdsize{7.4}{8.3}},
+ callout/.style={-{Stealth[length=4.3bp,width=2.25bp]}}]
+ % (a) Platform, gaps, track and sector. Editable polar geometry.
+ \begin{scope}[shift={(76,80)}]
+ \fill[black!15](0,0)circle(55);
+ \begin{scope}
+  \clip (0,0)circle(54.7);
+  \foreach \r in {40,47,53}{\draw[white,line width=1.65bp](0,0)circle(\r);}
+  \foreach \a in {0,45,...,315}{\draw[white,line width=1.7bp](0,0)--(\a:56);}
+ \end{scope}
+ \draw (0,0)circle(55);
+ \fill[white] (0,0)circle(19.5); \draw (0,0)circle(19.5);
+ \draw[callout](-35,-34)arc(226:266:48);
+ \draw[callout](-30,-28)arc(226:266:42);
+ \draw[callout](5,-42)--(5,-50);
+ \draw[callout](7,-54)--(7,-45);
+ \end{scope}
+ \node[anchor=west]at(2,25){扇区间隙};
+ \draw(22,31)--(51,54);
+ \node at(57,9){扇区};\draw(57,14)--(60,37);
+ \node at(104,9){磁道};\draw(104,14)--(83,36) (105,15)--(84,27);
+ \node at(139,27){磁道间隙};\draw(137,32)--(103,41);
+ \node[anchor=north]at(76,143){(a) 磁盘盘片};
+ % (b) Three platters, their common cylinder, and the read/write actuator.
+ \draw[line width=2.6bp,black!60,line cap=round](227,4)--(227,125);
+ \foreach \y in {102,59,30}{
+   \fill[black!17](227,\y)ellipse (51 and 11.5);
+   \draw (227,\y)ellipse(51 and 11.5);
+   \fill[white](227,\y)ellipse(23 and 5.5);
+   \draw (227,\y)ellipse(23 and 5.5) (227,\y)ellipse(17.5 and 4);
+   \foreach \a in {0,30,...,330}{
+     \draw ({227+17.5*cos(\a)},{\y+4*sin(\a)})--({227+23*cos(\a)},{\y+5.5*sin(\a)});
+   }
+   \draw[line width=2.6bp,black!60,line cap=round](227,\y-13)--(227,\y-1);
+   \filldraw[fill=black!9,draw=black] (249,\y-1)--(264,\y+1)--(296,\y+8)--(296,\y+13)--(264,\y+5)--(245,\y+2)--cycle;
+   \fill (251,\y-1) --(257,\y)--(255,\y+2)--(248,\y+1)--cycle;
+   \draw(265,\y+5)--(296,\y+11);
+ }
+ \draw[line width=2.6bp,black!60,line cap=round](227,3)--(227,29);
+ \draw[line width=2.6bp,black!60,line cap=round](227,40.5)--(227,58);
+ \draw[line width=2.6bp,black!60,line cap=round](227,70.5)--(227,101);
+ \draw[dashed](204,30)--(204,102) (250,32)--(250,100);
+ \filldraw[fill=black!9](294,16)--(302,13)--(312,16)--(304,19)--cycle;
+ \filldraw[fill=black!7](294,16)--(304,19)--(304,130)--(294,127)--cycle;
+ \filldraw[fill=black!36](304,19)--(312,16)--(312,127)--(304,130)--cycle;
+ \draw[callout](231,119)arc(310:110:8 and 6);
+ \node[anchor=north]at(228,131){旋转};
+ \node at(194,7){磁道};\draw[callout](194,12)--(207,27);
+ \node[anchor=west]at(241,9){转轴};\draw[callout](240,9)--(230,9);
+ \node at(181,44){扇区};\draw[callout](183,47)--(205,55);
+ \node at(186,84){柱面};\draw[callout](193,84)--(204,84);
+ \node at(185,120){盘面};\draw[callout](186,116)--(196,107);
+ \node at(276,83){读/写\\磁头};\draw[callout](269,89)--(256,101);
+ \node at(267,129){磁头臂};\draw[callout](267,125)--(278,115);
+ \node[anchor=west]at(318,34){机械臂杆};\draw[callout](317,34)--(307,34);
+ \node[anchor=north]at(246,143){(b) 磁盘的组成};
+\end{tikzpicture}%
+

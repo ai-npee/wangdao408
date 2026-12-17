@@ -1,0 +1,38 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.53bp,
+ every node/.style={inner sep=0pt,outer sep=0pt,align=center,font=\wdsize{7.3}{8.1}},
+ sig/.style={-{Stealth[length=4bp,width=2.3bp]}}]
+ \draw (27,10)rectangle(40,74);\node at(33.5,42){地\\址\\寄\\存\\器};
+ \draw (52,10)rectangle(65,74);\node at(58.5,42){X\\译\\码\\器};
+ \draw (78,10)rectangle(91,74);\node at(84.5,42){驱\\动\\器};
+ \foreach \y/\idx in {21/0,26/1,64/5}{\draw[sig](10,\y)--(27,\y);\node[anchor=east]at(9,\y-3){$\mathrm{A}_{\idx}$};}
+ \node at(16,44){$\vdots$};
+ \foreach \y in {21,26,64}{\draw(40,\y)--(52,\y);}
+ \foreach \y in {21,26,70}{\draw(65,\y)--(78,\y);}
+ \node at(71,16){0};\node at(71,64){63};\node at(71,44){$\vdots$};\node at(97,44){$\vdots$};
+ \draw (125,0)rectangle(176,51);\node at(172,5){8};
+ \fill[white] (111,17)rectangle(162,67);\draw (111,17)rectangle(162,67);\node at(159,22){2};
+ \fill[white] (104,24)rectangle(155,74);\draw (104,24)rectangle(155,74);
+ \node at(150,30){1};\node at(129.5,48){$64\times64$\\存储矩阵};
+ \node at(166,10){\reflectbox{$\ddots$}};
+ \draw[sig](91,21)--(111,21);
+ \foreach \y in {26,70}{\draw[sig](91,\y)--(104,\y);}
+ \draw (104,86)rectangle(177,97); \node at(140.5,91.5){I/O电路};
+ \draw (104,108)rectangle(177,119);\node at(140.5,113.5){Y译码器};
+ \draw (104,130)rectangle(177,141);\node at(140.5,135.5){地址寄存器};
+ \foreach \x/\y in {109/74,116/74,171/51}{\draw[sig](\x,86)--(\x,\y); \draw(\x,97)--(\x,108);}
+ \node at(105.8,82){0};\node at(113,82){1};\node at(166,82){63};
+ \foreach \y in {81,104,126,146}{\node at(140.5,\y){$\cdots$};}
+ \draw(116,119)--(116,130) (165,119)--(165,130);
+ \foreach \x/\idx in {116/6,122/7,165/11}{\draw[sig](\x,154)--(\x,141);\node at(\x+1,157){$\mathrm{A}_{\idx}$};}
+ \draw (206,86)rectangle(263,97);\node at(234.5,91.5){输出驱动};
+ \draw (206,114)rectangle(263,125);\node at(234.5,119.5){控制电路};
+ \draw[sig](177,91.5)--(206,91.5);
+ \draw[sig](234.5,114)--(234.5,97);
+ \draw[sig](206,119.5)--(190,119.5)--(190,95)--(177,95);
+ \draw[sig](263,91.5)--(290,91.5);\node at(282,83){输出};
+ \draw[sig](290,119.5)--(263,119.5);\node at(282,111){输入};
+ \draw(271,89.5)--(275,93.5) (273,117.5)--(277,121.5);
+ \draw[sig](215,140)--(215,125);\node at(216,146){读/写$\overline{\mathrm{WE}}$};
+ \draw[sig](253,140)--(253,125);\node at(254,146){片选$\overline{\mathrm{CS}}$};
+\end{tikzpicture}%
+

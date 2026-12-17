@@ -1,0 +1,23 @@
+% Source page: pages-034
+\begin{tikzpicture}[x=28.5bp,y=-1bp,line width=.67bp,
+ every node/.style={inner sep=1.1bp,font=\fontsize{7.45bp}{8.7bp}\selectfont}]
+\path[use as bounding box](-2.52,0)rectangle(8.02,207);
+\foreach \i in {0,...,8}{\draw[dashed,line width=.4bp](\i,0)--(\i,207);}
+\foreach \y/\lab in {15/基带信号,70/幅移键控 (ASK),128/频移键控 (FSK),184/相移键控 (PSK)}{\node[anchor=east]at(-.43,\y){\lab};}
+\draw(0,25)--(1,25)--(1,2)--(2,2)--(2,25)--(4,25)--(4,2)--(7,2)--(7,25)--(8,25);
+\foreach \i/\b in {0/0,1/1,2/0,3/0,4/1,5/1,6/1,7/0}{
+ \node at({\i+.5},15){\b};
+ \ifnum\b=1
+ \node at({\i+.5},46){有幅度};
+ \draw plot[domain=0:1,samples=65](\i+\x,{69-15*sin(1440*\x)});
+ \def\F{1440}\def\psk{180}\def\Flabel{1}
+ \else
+ \node at({\i+.5},64){无幅度};\draw(\i,69)--({\i+1},69);
+ \def\F{720}\def\psk{0}\def\Flabel{2}
+ \fi
+ \node at({\i+.5},106){频率\(f_{\Flabel}\)};
+ \draw plot[domain=0:1,samples=65](\i+\x,{127-15*sin(\F*\x)});
+ \ifnum\b=1\node at({\i+.5},162){相位\(\pi\)};\else\node at({\i+.5},162){相位0};\fi
+ \draw plot[domain=0:1,samples=65](\i+\x,{183-15*sin(720*\x+\psk)});
+}
+\end{tikzpicture}

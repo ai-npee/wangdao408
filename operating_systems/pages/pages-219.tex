@@ -1,0 +1,26 @@
+% Source page: pages-219. Final example paragraph continues on p220.
+\booktrack{LRU 算法的应用分析（2009、2015、2019、2025）}
+\begin{booktext}
+仍用上面的例子采用 LRU 算法进行置换，如\bookfigref{fig:os-lru-replacement-trace}所示。首次访问页面 2 时发生缺页，将最近最久未使用的页面 7 换出；随后访问页面 3 时再次缺页，将最近最久未使用的页面 1 换出。
+\end{booktext}
+\bookfigure{figures/os-03-24}{LRU 页面置换算法时的置换图}{fig:os-lru-replacement-trace}
+\begin{booktext}
+由\bookxref{fig:os-lru-replacement-trace}{图}可见，前 5 次缺页处理的结果与 OPT 算法相同，但这仅是巧合，并无必然联系。实际上，\bookbold{LRU 算法根据页面过去的使用情况}来判断，是“向前看”的；而 \bookbold{OPT 算法则根据页面未来的使用情况}来判断，是“向后看”的。而页面过去与未来的走向之间并无必然联系。
+
+OPT 算法的性能最好，但无法实现。FIFO 算法实现简单，但忽略局部性，性能较差。LRU 算法性能接近 OPT 算法，具有良好的实际效果，但其实现通常需要硬件支持，开销较大。
+\end{booktext}
+\bookpoint{时钟（CLOCK）算法}\label{point:os-replacement-clock}
+\begin{booktext}
+LRU 算法的性能接近 OPT 算法，但其实现开销较大。因此，操作系统的设计者尝试了许多算法，试图以较小的开销接近 LRU 算法的性能，这类算法统称为 CLOCK 算法的变体。
+\end{booktext}
+\booksubpoint{简单的 CLOCK 算法}
+\booktrack{类 CLOCK 算法的过程分析（2012）}
+\begin{booktext}
+简单的 CLOCK 算法为每个页面设置一个访问位，当某页首次被装入内存或被访问时，其访问位被置为 1。系统将所有页框组织成一个循环队列，并维护一个替换指针，指向当前检查位置。发生缺页且需置换时，算法按以下规则操作：若指针所指页面的访问位为 0，则直接淘汰该页；若为 1，则将其置为 0，指针顺移至下一页面，给予该页一次“宽恕”机会——即暂不淘汰，待后续轮询时再行判断。由于指针在队列中循环移动，形如时钟指针，故称 CLOCK 算法。又因其仅依据“最近是否被使用”这一粗略信息进行决策，也被称为\bookkai{最近未用}（NRU）算法。
+\end{booktext}
+\booktrack{CLOCK 算法的应用分析（2010）}
+\begin{booktext}
+假设页面访问需列为 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 3, 2，采用简单 CLOCK 算法，分配 4 个页框，每个页框记录（页面号，访问位），具体过程如\bookfigref{fig:os-clock-replacement-trace}所示。
+\end{booktext}
+\bookfigure{figures/os-03-25}{CLOCK 算法时的置换图}{fig:os-clock-replacement-trace}
+% Example prose at the end continues on p220.

@@ -1,0 +1,56 @@
+% Source page: pages-092; opening paragraph continues p91.
+的最大容量（最大深度）。有时该信息以中缀与后缀表达式的形式间接提供。掌握栈“后进先出”的特性，并通过手工模拟转换或求值过程，是解决此类问题的有效方法。
+\end{booktext}
+\bookpoint{后缀表达式求值}
+\booktrack{用栈实现表达式求值的分析（2018）}
+\begin{booktext}
+后缀表达式的求值过程：从左至右依次扫描表达式，若当前项为操作数，则将其压入栈中；若为操作符\texttt{<op>}，则从栈中弹出两个操作数，先弹出的是右操作数 \texttt{Y}，后弹出的是左操作数 \texttt{X}，执行运算 \texttt{X<op>Y}，并将结果压回栈中。所有项处理完毕后，栈顶元素即为最终计算结果。
+
+例如，后缀表达式 \texttt{ABCD-*+EF/-} 的求值过程共需 12 步，如\booktabref{tab:postfix-evaluation} 所示。
+\end{booktext}
+\booktable{后缀表达式 \texttt{ABCD-*+EF/-} 的求值过程}{tab:postfix-evaluation}{%
+\begin{tabular}{c|c|c|l|c}
+\toprule
+\makebox[23bp]{步}&\makebox[50bp]{扫\quad 描\quad 项}&\makebox[48bp]{项\quad 类\quad 型}&\multicolumn{1}{c|}{动\quad 作}&\makebox[34bp]{栈中内容}\\\hline
+1&&&置空栈&空\\\hline
+2&\texttt{A}&操作数&入栈&\texttt{A}\\\hline
+3&\texttt{B}&操作数&入栈&\texttt{A B}\\\hline
+4&\texttt{C}&操作数&入栈&\texttt{A B C}\\\hline
+5&\texttt{D}&操作数&入栈&\texttt{A B C D}\\\hline
+6&\texttt{-}&操作符&\texttt{D}、\texttt{C} 出栈，计算 \texttt{C-D}，结果 $\mathrm R_1$ 入栈&\texttt{A B} $\mathrm R_1$\\\hline
+7&\texttt{*}&操作符&$\mathrm R_1$、\texttt{B} 出栈，计算 $\mathrm B\times\mathrm R_1$，结果 $\mathrm R_2$ 入栈&\texttt{A} $\mathrm R_2$\\\hline
+8&\texttt{+}&操作符&$\mathrm R_2$、\texttt{A} 出栈，计算 $\mathrm A+\mathrm R_2$，结果 $\mathrm R_3$ 入栈&$\mathrm R_3$\\\hline
+9&\texttt{E}&操作数&入栈&$\mathrm R_3$ \texttt{E}\\\hline
+10&\texttt{F}&操作数&入栈&$\mathrm R_3$ \texttt{E F}\\\hline
+11&\texttt{/}&操作符&\texttt{F}、\texttt{E} 出栈，计算 \texttt{E/F}，结果 $\mathrm R_4$ 入栈&$\mathrm R_3\ \mathrm R_4$\\\hline
+12&\texttt{-}&操作符&$\mathrm R_4$、$\mathrm R_3$ 出栈，计算 $\mathrm R_3-\mathrm R_4$，结果 $\mathrm R_5$ 入栈&$\mathrm R_5$\\\bottomrule
+\end{tabular}}
+\Needspace{52bp}
+\booksubsection{栈在递归中的应用}\label{subsec:stack-recursion}
+\begin{booktext}
+递归是一种重要的程序设计方法。简单来说，若一个函数、过程或数据结构在其定义中直接或间接地引用了自身，则称其为递归定义，简称递归。递归通过将原问题逐层分解为规模更小但结构相同的子问题来求解。借助递归策略，仅需少量代码即可简洁地表达解题过程中反复出现的相同计算模式，显著减少程序代码量。然而，在一般情况下，递归的执行效率并不高。
+
+以斐波那契数列为例，其数学定义为
+\[
+F(n)=\begin{cases}
+F(n-1)+F(n-2),&n>1\\
+1,&n=1\\
+0,&n=0
+\end{cases}
+\]
+这是递归的典型范例，其程序实现如下：
+\end{booktext}
+\begin{dsbalancedcode}
+int F(int n){                  //斐波那契数列的实现
+    if(n==0)
+        return 0;              //边界条件
+    else if(n==1)
+        return 1;              //边界条件
+    else
+        return F(n-1)+F(n-2);  //递归表达式
+}
+\end{dsbalancedcode}
+\begin{booktext}
+必须注意，递归定义不能是循环或无终止的，必须满足以下两个条件：
+\begin{bookbullets}
+\item \textbf{递归体}（递归表达式）：描述问题如何分解为更小规模的同类子问题。

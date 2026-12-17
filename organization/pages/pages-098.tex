@@ -1,0 +1,30 @@
+% Printed body page 98.
+\bookpoint{位扩展法}
+\begin{booktext}
+位扩展用于增加存储字的长度，适用于 CPU 数据总线宽度大于单个芯片数据位宽的情况。通过并联多个芯片，使其总数据位宽与 CPU 总线匹配。
+
+\bookbold{连接方式}：各芯片的地址线、片选线和读/写控制线并联，接至系统对应总线；数据线单独引出，分别连接到系统数据总线的不同位。所有芯片同时工作，共同提供一个完整字。
+
+如\bookfigref{fig:memory-width-expansion} 所示，使用 8 片 $8\mathrm{K}\times1$ 位的 RAM 芯片构成 $8\mathrm{K}\times8$ 位的存储器。各芯片的地址线 $\mathrm A_{12}$～$\mathrm A_0$、片选线和读/写控制线均连在一起，每片的数据线依次对应 CPU 数据总线的一位。
+\end{booktext}
+\bookfigure{figures/memory-width-expansion}{位扩展连接示意图}{fig:memory-width-expansion}
+\bookpoint{字扩展法}
+\begin{booktext}
+字扩展用于增加存储单元的数量（扩大地址空间），而存储字的位数已满足系统要求。此时，系统数据总线宽度等于芯片数据位宽，而地址总线位数多于芯片地址线位数。
+
+\bookbold{连接方式}：各芯片的地址线连接至系统地址总线的低位；数据线和读/写控制线并联至系统总线；系统地址总线的高位经译码器生成片选信号，分时选中不同芯片。各芯片分时工作。
+\end{booktext}
+\booktrack{字扩展（或字位扩展）后存储芯片的地址范围（2010、2016）}
+\begin{booktext}
+如\bookfigref{fig:memory-depth-expansion} 所示，用 4 片 $16\mathrm{K}\times8$ 位的 RAM 芯片构成 $64\mathrm{K}\times8$ 位的存储器。所有芯片的数据线 $\mathrm D_0$～$\mathrm D_7$ 并联至系统数据总线。地址线 $\mathrm A_{15}\mathrm A_{14}$ 作为高位地址输入译码器，产生 4 个片选信号：$\mathrm A_{15}\mathrm A_{14}=00$ 时，译码器输出端 0 有效，选中 1 号芯片；$\mathrm A_{15}\mathrm A_{14}=01$ 时，译码器输出端 1 有效，选中 2 号芯片，以此类推（同一时刻只能有一个芯片被选中）。各芯片的地址分配如下：
+
+第一片，最低地址：\bookbold{00}00000000000000；最高地址：\bookbold{00}11111111111111（16 位）
+
+第二片，最低地址：\bookbold{01}00000000000000；最高地址：\bookbold{01}11111111111111
+
+第三片，最低地址：\bookbold{10}00000000000000；最高地址：\bookbold{10}11111111111111
+
+第四片，最低地址：\bookbold{11}00000000000000；最高地址：\bookbold{11}11111111111111
+\end{booktext}
+\bookfigure{figures/memory-depth-expansion}{字扩展连接示意图}{fig:memory-depth-expansion}
+

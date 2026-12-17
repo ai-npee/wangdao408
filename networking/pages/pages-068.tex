@@ -1,0 +1,28 @@
+% Source page: pages-068
+100ms，忽略确认帧的发送时延。信道的利用率为 40\%时，数据帧的长度为（\quad）。\par\nobreak
+\bookchoices[mode=four]{240 比特}{320 比特}{600 比特}{800 比特}
+\bookquestion{在停止-等待协议中，若发送方发送的数据帧中途丢失，则可能发生的情况是（\quad）。}
+\bookchoices[mode=vertical]{接收方发送 NAK 帧，请求重发此帧}{发送方在经过超时时间后未收到 ACK 帧，自动重发此帧}{接收方在经过超时时间后，向发送方发送 ACK 帧，请求重发此帧}{发送方继续发送后续帧，直到经过超时时间后未收到 ACK 帧，重发此帧}
+\bookquestion{下列关于连续 ARQ 的说法中，错误的是（\quad）。}
+\bookchoices[mode=vertical]{发送方可以连续发送若干数据帧，而不是发完一个数据帧就停下来等待确认帧}{发送方收到了接收方发来的确认帧，还可以接着发送数据帧}{相比停止-等待协议，连续 ARQ 因为减少了等待时间，所以提高了信道利用率}{接收方可以不按序接收数据帧}
+\bookquestion{数据链路层采用后退 \(N\) 帧协议进行流量控制，发送方已发送编号为 \(0\text{～}6\) 的帧，之后收到 5 号数据帧的确认，发送方的滑动窗口向后移动后，发送方可发送的数据帧数量为 6 个，假设整个过程未发生超时，则应采用（\quad）位给数据帧编号。}
+\bookchoices[mode=four]{3}{4}{5}{6}
+\bookquestion{数据链路层采用后退 \(N\) 帧协议，发送方已经发送了编号从 0 到 6 的帧。当计时器超时的时候，只收到对 1、2、4 号帧的确认，发送方需要重传的帧的数量是（\quad）。}
+\bookchoices[mode=four]{1}{2}{5}{6}
+\bookquestion{数据链路层采用了后退 \(N\) 帧协议（GBN），若发送窗口的大小是 32，则至少需要（\quad）位的序列号才能保证协议不出错。}
+\bookchoices[mode=four]{4}{5}{6}{7}
+\bookquestion{若采用后退 \(N\) 帧的 ARQ 协议进行流量控制，帧编号字段为 7 位，则发送窗口的最大长度为（\quad）。}
+\bookchoices[mode=four]{7}{8}{127}{128}
+\bookquestion{一个使用选择重传协议的数据链路层，若采用 5 位的帧序列号，则可以选用的最大接收窗口是（\quad）。}
+\bookchoices[mode=four]{15}{16}{31}{32}
+\bookquestion{对于窗口总大小为 \(n\) 的滑动窗口，最多可以有（\quad）帧已发送但没有确认。}
+\bookchoices[mode=four]{0}{\(n-1\)}{\(n\)}{\(n/2\)}
+\bookquestion{数据链路层采用选择重传协议（SR）传输数据，若帧序号采用 4 比特编号，接收窗口大小为 7，则发送窗口最大是（\quad）。}
+\bookchoices[mode=four]{17}{8}{9}{10}
+\bookquestion{对无序接收的滑动窗口协议，若序号位数为 \(n\)，则接收窗口最大尺寸为（\quad）。}
+\bookchoices[mode=four]{\(2^n-1\)}{\(2n\)}{\(2n-1\)}{\(2^{n-1}\)}
+\bookquestion{采用滑动窗口机制对两个相邻节点 A 和 B 的通信过程进行流量控制。A 和 B 之间的数据传输速率为 20kb/s，数据帧和确认帧的长度都为 2000B，往返传播时延为 1400ms，采用 3 比特给数据帧编号，测得在 A 和 B 的通信过程中信道利用率大于 80\%，则（\quad）。}
+\par\noindent\hspace*{41bp}（注：在 SR 协议中，默认发送窗口大小等于接收窗口大小。）\par
+\setcounter{wdoption}{0}
+\wdrow{\wdoptionbox{379bp}{节点 A、B 之间只能采用停止等待协议}}
+\wdrow{\wdoptionbox{379bp}{节点 A、B 之间只能采用 GBN 协议}}

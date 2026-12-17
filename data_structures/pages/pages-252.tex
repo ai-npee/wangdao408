@@ -1,0 +1,35 @@
+% Source page: pages-252; closing answer 38 and solutions 39–41.
+\bookgrid{\booktargettop{tab:aoe-timing-activity-answer-38}{%
+\begin{tabular}{|c|*{8}{c|}}\hline
+\makebox[48bp]{}&\makebox[22bp]{$a$}&\makebox[22bp]{$b$}&\makebox[22bp]{$c$}&\makebox[22bp]{$d$}&\makebox[22bp]{$e$}&\makebox[22bp]{$f$}&\makebox[22bp]{$g$}&\makebox[22bp]{$h$}\\\hline
+$e(i)$&0&8&0&12&12&8&19&18\\\hline
+$l(i)$&9&8&0&14&12&8&21&18\\\hline
+$l(i)-e(i)$&9&0&0&2&0&0&2&0\\\hline
+\end{tabular}}}
+\begin{booktext}
+从\bookxref{tab:aoe-timing-activity-answer-38}{表}中可知，活动 $d$ 的最早开始时间和最迟开始时间分别为 12 和 14，所以选择选项 C。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+先将该表达式转换成有向二叉树，该二叉树中有些顶点是重复的，为了节省存储空间，去除重复的顶点，将有向二叉树去重转换成有向无环图，如\bookxref{fig:expression-dag-answer-39}{下图}所示。
+\end{booktext}
+\begin{bookmap}
+\booktargettop{fig:expression-dag-answer-39}{\input{figures/expression-dag-answer-39}}
+\end{bookmap}
+\bookanswer{A}
+\begin{booktext}
+Kruskal 算法：按权值递增顺序依次选取 $n-1$ 条边，并保证这 $n-1$ 条边不构成回路。初始构造一个仅含 $n$ 个顶点的森林；第一步，选取权值最小的边 $(b,f)$ 加入最小生成树；第二步，剩余边中权值最小的边为 $(b,d)$，加入最小生成树，第二步操作后权值最小的边 $(d,f)$ 不能选，因为会与之前已选取的边形成回路；接下来依次选取权值 9、10、11 对应的边加入最小生成树，此时 6 个顶点形成了一棵树，最小生成树构造完成。按照上述过程，加到最小生成树的边依次为 $(b,f)$, $(b,d)$, $(a,e)$, $(c,e)$, $(b,e)$。其生成过程如\bookxref{fig:kruskal-construction-answer-40}{下}所示。
+\end{booktext}
+\begin{bookmap}
+\booktargettop{fig:kruskal-construction-answer-40}{\input{figures/kruskal-construction-answer-40}}
+\end{bookmap}
+\bookanswer{B}
+\begin{booktext}
+根据题干所提供的信息可知：
+\begin{dsgraphcircledsteps}
+\item 图 $G$ 为有向无环图，因此一定存在拓扑序列和逆拓扑序列。
+\item\booktarget{step:reverse-postorder-answer-41} DFS 的性质是顶点 $v_i$ 的所有后继顶点 $v_j$ 出栈后，$v_i$ 才会出栈。
+\item 本题要求执行输出语句后立刻退出递归，即执行完输出语句后立即出栈，因此后入栈的顶点先输出，结合\bookxref{step:reverse-postorder-answer-41}{\bookcircled{2}}不难得出只有输出顶点 $v_i$ 的所有后继顶点 $v_j$ 后，$v_i$ 才会输出。
+\end{dsgraphcircledsteps}
+综合上述分析，输出的顶点序列是逆拓扑有序序列。
+\end{booktext}

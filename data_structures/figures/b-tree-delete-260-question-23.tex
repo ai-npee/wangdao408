@@ -1,0 +1,9 @@
+% Source page: pages-311; five child blocks of the 2022 test B-tree.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.65}{9}]
+\input{figures/b-tree-flow-tools}\tikzset{bnode/.append style={rounded corners=2bp,minimum height=11.5bp}}
+\btnode{r}{0}{0}{86}{60\quad90\quad260\quad350}
+\btnode{a}{-99}{-25}{45}{30\quad50}\btnode{b}{-49}{-25}{45}{70\quad80\quad85}
+\btnode{c}{1}{-25}{45}{100\quad110}\btnode{d}{51}{-25}{45}{280\quad300}\btnode{e}{101}{-25}{45}{400\quad500}
+\draw(-35,-2)--(a.north) (-24,-2)--(b.north) (-4,-2)--(c.north)
+ (14,-2)--(d.north) (36,-2)--(e.north);
+\end{tikzpicture}

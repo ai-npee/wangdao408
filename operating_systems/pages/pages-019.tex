@@ -1,0 +1,45 @@
+% Source page: pages-019
+\bookfigure{figures/os-01-04}{系统调用的执行过程}{fig:os-system-call-flow}
+\begin{booktext}
+常见的用户态转向内核态的情形包括：
+\end{booktext}
+\begin{booksteps}
+\item 用户程序请求操作系统服务（系统调用）。
+\item 发生外中断（如 I/O 完成、时钟信号）。
+\item 用户程序执行过程中产生异常（如除零、缺页）。
+\item 用户程序试图执行特权指令，从而触发异常。
+\end{booksteps}
+\begin{booktext}
+从内核态返回用户态由内核通过特定的返回指令（如 IRET）完成，该操作在内核态执行。
+\end{booktext}
+\booksubsection{本节习题精选}\label{subsec:os-runtime-exercises}
+\osproblemgroup{单项选择题}
+\begin{osquestions}
+\bookquestion{下列关于操作系统的说法中，错误的是（\quad）。}\label{ex:os-runtime-os-claims}
+\begin{osromans}
+\item 在通用操作系统管理下的计算机上运行程序，需要向操作系统预订运行时间
+\item 在通用操作系统管理下的计算机上运行程序，需要确定起始地址，并从这个地址开始执行
+\item 操作系统需要提供高级程序设计语言的编译器
+\item 管理计算机系统资源是操作系统关心的主要问题
+\end{osromans}
+\bookchoices[mode=four]{I}{I、III}{II、III}{I、II、III、IV}
+\bookquestion{下列说法中，正确的是（\quad）。}\label{ex:os-runtime-correct-claims}
+\begin{osromans}
+\item 批处理的主要缺点是需要大量内存
+\item 当计算机提供了内核态和用户态时，输入/输出指令必须在内核态下执行
+\item 操作系统中采用多道程序设计技术的最主要原因是提高 CPU 和外部设备的可靠性
+\item 操作系统中，通道技术是一种硬件技术
+\end{osromans}
+\bookchoices[mode=four]{I、II}{I、III}{II、IV}{II、III、IV}
+\bookquestion{下列关于系统调用的说法中，正确的是（\quad）。}\label{ex:os-runtime-system-call-claims}
+\begin{osromans}
+\item 用户程序使用系统调用命令，该命令经过编译后形成若干参数和陷入指令
+\item 用户程序使用系统调用命令，该命令经过编译后形成若干参数和屏蔽中断指令
+\item 用户程序创建一个新进程，需使用操作系统提供的系统调用接口
+\item 当操作系统完成用户请求的系统调用功能后，应使 CPU 从内核态转到用户态
+\end{osromans}
+\bookchoices[mode=four]{I、III}{III、IV}{I、III、IV}{II、III、IV}
+\bookquestion{（\quad）是操作系统必须提供的功能。}\label{ex:os-runtime-mandatory-function}
+\bookchoices[mode=two]{图形用户界面（GUI）}{为进程提供系统调用命令}{中断处理}{编译源程序}
+\bookquestion{CPU 执行的指令被分为两类，其中有一类称为特权指令，它只允许（\quad）使用。}\label{ex:os-runtime-privileged-eligibility}
+\bookchoices[mode=four]{管理员}{联机用户}{目标程序}{操作系统}

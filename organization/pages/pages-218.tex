@@ -1,0 +1,14 @@
+\begin{booksteps}
+\item 请补充各部件之间的主要连接线（总线自己画），并注明数据流动方向。
+\item 画出“ADD (R1), (R2) $+$”指令周期流程图，该指令的含义是进行求和运算，源操作数地址在 R1 中，目的操作数寻址方式为自增型寄存器间接寻址方式（先取地址后加 1），并将相加结果写回 R2 寄存器。
+\end{booksteps}
+\bookquestion{已知单总线计算机结构如\bookxref{fig:datapath-comprehensive-indexed-q06}{下图}所示，其中 M 为主存，XR 为变址寄存器，EAR 为有效地址寄存器，LATCH 为暂存器。假设指令地址已存在于 PC 中，请给出 ADD X, D 指令周期信息流程和相应的控制信号。说明：}\label{ex:datapath-comprehensive-q06}
+\begin{booksteps}
+\item ADD X, D 指令字中，X 为变址寄存器 XR，D 为形式地址，指令的功能是将变址寻址得到的操作数和 ACC 中的操作数相加，结果送回 ACC。
+\item 寄存器的输入/输出均采用控制信号控制，如 $\mathrm{PC_i}$ 表示 PC 的输入控制信号，$\mathrm{MDR_o}$ 表示 MDR 的输出控制信号。
+\item 凡需要经过总线的传送，都需要注明，如(PC)$\to$MAR，相应的控制信号为 $\mathrm{PC_o}$ 和 $\mathrm{MAR_i}$。
+\end{booksteps}
+\bookgrid{\orgmaptarget{fig:datapath-comprehensive-indexed-q06}{\input{figures/indexed-add-latch-question}}}
+\bookquestion{【2009 统考真题】某计算机字长 16 位，采用 16 位定长指令字结构，部分数据通路结构如\bookxref{fig:datapath-comprehensive-buses-q07}{下图}所示。图中所有控制信号为 1 时表示有效，为 0 时表示无效。例如，控制信号 MDRinE 为 1 表示允许数据从 DB 打入 MDR，MDRin 为 1 表示允许数据从总线打入 MDR。假设 MAR 的输出一直处于使能状态。加法指令“ADD (R1), R0”的功能为(R0)+((R1))$\to$(R1)，即将 R0 中的数据与 R1 的内容所指主存单元的数据相加，并将结果送入 R1 的内容所指主存单元中保存。}\label{ex:datapath-comprehensive-q07}
+\bookgrid{\orgmaptarget{fig:datapath-comprehensive-buses-q07}{\input{figures/internal-and-external-bus-question}}}
+

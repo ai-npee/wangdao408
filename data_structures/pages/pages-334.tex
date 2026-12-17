@@ -1,0 +1,22 @@
+% Source page: pages-334; direct insertion example and binary insertion code.
+照上述算法进行直接插入排序的过程如\bookfigref{fig:direct-insertion-pass-example} 所示，括号内为当前已排好序的子序列。
+\end{booktext}
+\bookfigure{figures/direct-insertion-pass-example}{直接插入排序示例}{fig:direct-insertion-pass-example}
+\begin{booktext}
+直接插入排序的性能分析如下。
+
+\textbf{空间效率：}仅使用常数个辅助单元，空间复杂度为 $O(1)$。
+
+\textbf{时间效率：}整个排序过程共进行 $n-1$ 趟插入操作，每趟包括关键字比较和元素移动，\textbf{具体次数取决于初始序列的状态}。最好情况下，表中元素已有序。每插入一个元素只需一次比较，无须移动，时间复杂度为 $O(n)$。最坏情况下，表中元素完全逆序。此时每趟插入需比较 $i-1$ 次并移动 $i-1$ 个元素，总时间复杂度为 $O(n^2)$。平均情况下，假设元素随机排列，平均比较次数和移动次数均约为 $n^2/4$，故时间复杂度仍为 $O(n^2)$。因此直接插入排序算法的时间复杂度为 $O(n^2)$。
+
+\textbf{稳定性：}由于插入时总是从后往前比较，并在找到插入位置后才移动元素，因此相同关键字的元素相对顺序不会改变。直接插入排序是稳定的排序算法。
+
+\textbf{适用性：}该算法适用于顺序存储和链式存储的线性表，采用\textbf{链式存储时无须移动元素}。
+\end{booktext}
+\booksubsection{折半插入排序}\label{subsec:binary-insertion-sort}
+\begin{booktext}
+从直接插入排序算法可以看出，每趟插入过程包含两项操作：\bookcircled{1} 在前面的有序子表中查找待插入元素的正确位置；\bookcircled{2} 为该位置腾出空间，并将待插入元素放入其中。在直接插入排序中，总是边比较边移动元素。而\textbf{折半插入排序则将二者分离}：先通过折半查找确定插入位置，再统一移动元素。当排序表采用顺序存储时，可以在查找有序子表时使用折半查找来提高效率。一旦确定了插入位置，便可将该位置及其后的所有元素统一后移一位，从而空出插入位置。
+
+折半插入排序的排序过程示例见本书配套视频，其代码实现如下：
+\end{booktext}
+\bookcodefile{listings/binary-insertion-sort.c}

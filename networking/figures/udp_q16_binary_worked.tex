@@ -1,0 +1,7 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.44bp,font=\wdsize{7.6}{9},>=stealth]
+\foreach \y/\n in {56/{1011 1001 1011 0110},45/{0110 0101 1100 0101},34/{0001 1111 0111 1011},12/{0001 1111 0111 1100},1/{1110 0000 1000 0011}}{\node[inner sep=0bp]at(8,\y){\n};}
+\draw(-37,40)--(49,40) (-37,18.5)--(49,18.5);
+\node at(-34,45){\(+\)};\node at(-34,23){\(+\)};\node at(-31,34){[1]};\node at(39,23){1};
+\draw[->](51,34)--(69,34); \node[anchor=west,inner sep=0bp]at(72,34){最高位产生了进位，最低位要加1};
+\draw[->](51,13.5)--(69,13.5); \node[anchor=west,inner sep=0bp]at(72,13.5){最后一步要取反};
+\end{tikzpicture}

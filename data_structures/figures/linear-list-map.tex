@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=.375bp,y=-.375bp,line width=.48bp,
+    wdbrace/.style={decorate,decoration={brace,amplitude=3.5bp,mirror}},
+    every node/.style={font=\fontsize{7.5bp}{9bp}\selectfont,inner sep=0pt,anchor=west}]
+  \node at (0,81) {线性表};
+  \node at (96,10) {顺序存储};
+  \node at (278,10) {顺序表};
+  \node at (96,150) {链式存储};
+  \node at (211,94) {单链表};
+  \node at (211,131) {双链表};
+  \node at (211,170) {循环链表};
+  \node at (211,208) {静态链表（借助数组实现）};
+  \node at (330,129) {指针实现};
+  \draw (185,10)--(268,10);
+  \draw[wdbrace] (80,10)--(80,152);
+  \draw[wdbrace] (197,93)--(197,209);
+  \draw[decorate,decoration={brace,amplitude=3bp},densely dotted] (307,91)--(307,171);
+\end{tikzpicture}%

@@ -1,0 +1,25 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,
+treen/.style={circle,draw,minimum size=13.7bp,inner sep=0pt,line width=.78bp}]
+\foreach \dsN/\dsX/\dsY in {A/41/12,B/17/34,C/41/34,D/66/34,E/0/53,F/28/53,G/84/53}
+ \node[treen](l\dsN)at(\dsX,\dsY){$\dsN$};
+\foreach \dsP/\dsC in {A/B,A/C,A/D,B/E,B/F,D/G}\draw(l\dsP)--(l\dsC);
+\foreach \dsN/\dsX/\dsY in {A/209/6,B/191/25,C/212/41,D/229/59,E/173/42,F/193/59,G/216/78}
+ \node[treen](r\dsN)at(\dsX,\dsY){$\dsN$};
+\foreach \dsP/\dsC in {A/B,B/E,B/C,E/F,C/D,D/G}\draw(r\dsP)--(r\dsC);
+\draw[<->,>=Latex,line width=.9bp](97,31)--(157,31);
+\node at(127,22){对应};
+\draw[->,>=Latex,color=black!55,line width=2bp](57,65)--(82,88);
+\draw[->,>=Latex,color=black!55,line width=2bp](183,64)--(158,88);
+\foreach \dsN/\dsX/\dsY in {A/125/90,B/89/110,C/119/131,D/159/153,E/60/131,F/92/156,G/130/177}{
+ \draw({\dsX-18.5},{\dsY-6})rectangle({\dsX+18.5},{\dsY+6});
+ \draw({\dsX-6.2},{\dsY-6})--({\dsX-6.2},{\dsY+6})
+      ({\dsX+6.2},{\dsY-6})--({\dsX+6.2},{\dsY+6});
+ \node at(\dsX,\dsY){$\dsN$};
+ \coordinate(dsL\dsN)at({\dsX-12.3},\dsY);
+ \coordinate(dsR\dsN)at({\dsX+12.3},\dsY);
+ \coordinate(dsT\dsN)at(\dsX,{\dsY-6});
+}
+\draw[->](125,71)--(dsTA);
+\foreach \dsP/\dsC in {A/B,B/E,D/G}\draw[->](dsL\dsP)--(dsT\dsC);
+\foreach \dsP/\dsC in {B/C,C/D,E/F}\draw[->](dsR\dsP)--(dsT\dsC);
+\end{tikzpicture}%

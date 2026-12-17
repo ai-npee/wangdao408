@@ -1,0 +1,40 @@
+% Printed body page 77.
+\bookchapter{存储系统}\label{ch:memory-system}
+\bookrole{考纲内容}
+\begin{bookoutline}
+\item 存储器的分类
+\item 层次化存储器的基本结构
+\item 半导体随机存储器（RAM）
+\bookdetail{SRAM、DRAM、Flash 存储器}
+\item 主存储器
+\bookdetail{DRAM 芯片和内存条、多模块存储器、主存储器和 CPU 之间的连接}
+\item 外部存储器
+\bookdetail{磁盘存储器、固态硬盘（SSD）}
+\item 高速缓冲存储器（Cache）
+\bookdetail{Cache 的基本原理；Cache 和主存储器之间的映射方式}
+\bookdetail{Cache 中主存块的替换算法；Cache 写策略}
+\item 虚拟存储器
+\bookdetail{虚拟存储器的基本概念}
+\bookdetail{页式虚拟存储器：基本原理、页表、地址转换、TLB（快表）}
+\bookdetail{段式虚拟存储器的基本原理；段页式虚拟存储器的基本原理}
+\end{bookoutline}
+\bookrole{复习提示}
+\begin{booktext}
+本章是历年命题重点，特别是有关 Cache 和虚拟存储器的考点容易出综合题。此外，存储器的特点，存储器的扩展（芯片选择、连接方式、地址范围等），交叉存储器，Cache 的相关计算与替换算法，虚拟存储器与 TLB 也容易出选择题。读者应在掌握基本原理的基础上，多结合习题进行反复训练，以加深巩固。另外，读者需掌握存在 Cache 和 TLB 的计算机中的地址翻译与 Cache 映射问题，也建议结合《操作系统考研复习指导》复习。
+
+在学习本章时，建议读者思考以下问题：
+\end{booktext}
+\begin{booksteps}
+\item 存储器系统为何要分这些层次？计算机如何管理这些层次？
+\item 影响 Cache 性能的因素有哪些？
+\item 虚拟存储系统的页面是设置得大一些好还是设置得小一些好？
+\end{booksteps}
+\begin{booktext}
+建议读者在学习过程中尝试回答这些问题，\bookxref{sec:memory-summary}{本章末尾}将提供参考答案。
+\end{booktext}
+\booksection{存储器概述}\label{sec:memory-overview}
+\booksubsection{存储器的分类}\label{subsec:memory-categories}
+\begin{booktext}
+存储器种类繁多，可从不同角度进行分类。
+\end{booktext}
+

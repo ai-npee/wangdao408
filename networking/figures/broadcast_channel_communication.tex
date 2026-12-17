@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line cap=round,every node/.style={font=\fontsize{7.7bp}{8.5bp}\selectfont,inner sep=1.1bp}]
+\draw[line width=.52bp](0,-8)--(88,-8) (0,8)--(88,8);
+\draw[line width=.52bp](0,8)arc[start angle=90,end angle=270,x radius=2.2,y radius=8];
+\draw[line width=.52bp](88,0)ellipse[x radius=2.2,y radius=8];
+\node at(44,0){广播信道};
+\foreach \x/\side/\tag in {8/1/A,43/1/B,80/1/C,19/-1/D,61/-1/E}{
+  \draw[line width=.46bp](\x,8*\side)--(\x,15*\side);
+  \node[draw=black!80,circle,minimum size=11.5bp] at(\x,20.1*\side){\tag};
+}
+\end{tikzpicture}%

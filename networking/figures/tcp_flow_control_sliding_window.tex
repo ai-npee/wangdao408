@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.6bp,font=\wdsize{7.4}{9},>=Stealth]
+\draw[dashed](0,0)--(0,151) (118,0)--(118,151);
+\node at(0,158){主机A};\node at(118,158){主机B};
+\foreach \y/\lab/\detail in {145/{seq = 1, DATA}/A发送了序号1至100，还能发送300字节,129/{seq = 101, DATA}/A发送了序号101至200，还能发送200字节,82/{seq = 301, DATA}/A发送了序号301至400，还能再发送100字节新数据,66/{seq = 401, DATA}/A发送了序号401至500，不能再发送新数据,50/{seq = 201, DATA}/A超时重发旧的数据，但不能发送新的数据,19/{seq = 501, DATA}/A发送了序号501至600，不能再发送}{
+\draw[->](0,\y)--(118,\y) node[pos=.39,above,inner sep=.7bp]{\lab};
+\node[anchor=west,inner sep=0bp]at(126,\y){\detail};}
+\draw[->](0,113)--(80,113)node[pos=.57,above,inner sep=.7bp]{seq = 201, DATA};
+\node[starburst,starburst points=9,starburst point height=4.8bp,draw,fill=black!13,minimum height=16bp,minimum width=36bp,inner sep=.1bp]at(101,117){丢失};
+\foreach \y/\lab/\detail in {97/{ACK = 1, ack = 201, rwnd = 300}/允许A发送序号201至500共300字节,34/{ACK = 1, ack = 501, rwnd = 100}/允许A发送序号501至600共100字节,3/{ACK = 1, ack = 601, rwnd = 0}/{不允许A再发送（到序号600为止的数据都收到）}}{
+\draw[->,line width=1.05bp](118,\y)--(0,\y)node[pos=.48,above,inner sep=.6bp]{\lab};
+\node[anchor=west,inner sep=0bp]at(126,\y){\detail};}
+\end{tikzpicture}

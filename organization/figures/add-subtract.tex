@@ -1,0 +1,25 @@
+% Source figure 2.9, common add/subtract datapath, drawn as vectors.
+\begin{tikzpicture}[x=.4bp,y=-.4bp,line width=.65bp,
+ every node/.style={inner sep=0pt,outer sep=0pt,font=\fontsize{8bp}{9bp}\selectfont},
+ signal/.style={-{Stealth[length=5bp,width=2.6bp]}}]
+\draw(299,0)--(379,34)--(379,111)--(299,154)--(299,92)--(315,76)--(299,62)--cycle;
+\node[rotate=90]at(347,75){加法器};
+\draw(166,83)--(221,112)--(221,156)--(166,184)--cycle;
+\node[rotate=90]at(198,135){MUX};\node[anchor=west]at(172,114){0};\node[anchor=west]at(172,152){1};
+\draw[signal](2,18)--(299,18);\node[anchor=east]at(-5,18){$X$};
+\draw[signal](2,115)--(166,115);\node[anchor=east]at(-5,115){$Y$};
+\draw(45,115)--(45,151)--(64,151);\fill(45,115)circle[radius=1.4bp];
+\draw(64,141)--(86,151)--(64,161)--cycle;
+\draw(90,151)circle[radius=3];\draw[signal](93,151)--(166,151);
+\node[anchor=south]at(102,147){$\overline{Y}$};
+\draw[signal](221,133)--(299,133);\node[anchor=south]at(235,128){$Y'$};
+\draw[signal,dashed](191,-60)--(191,97);\node[anchor=east]at(186,-59){Sub};
+\fill(191,-32)circle[radius=1.4bp];
+\draw[signal](191,-32)--(343,-32)--(343,19);\node[anchor=west]at(354,-16){$C_{\mathrm{in}}$};
+\draw[signal](347,128)--(347,183);\node[anchor=west]at(357,176){$C_{\mathrm{out}}$};
+\foreach \y/\t in {44/ZF,60/OF,91/SF,112/CF}{
+  \draw[signal](379,\y)--(441,\y);\node[anchor=west]at(450,\y){\t};}
+\draw[signal](379,76)--(520,76);\node[anchor=west]at(530,77){$F$};
+\foreach \x/\y in {250/18,126/115,126/151,250/133,491/76}{
+ \draw(\x-6,\y+6)--(\x+6,\y-6);\node at(\x+8,\y+13){$n$};}
+\end{tikzpicture}%

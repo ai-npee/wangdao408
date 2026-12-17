@@ -1,0 +1,35 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,line join=round,every node/.style={font=\fontsize{7.35bp}{8.6bp}\selectfont,inner sep=1.12bp}]
+\draw[line width=.66bp](59,0)rectangle(313,17);
+\draw[line width=.66bp](168,36)rectangle(292,51);
+\node at(230,43.5){IP 数据报};
+\node[anchor=west] at(320,38){IP 层};
+\node[anchor=west] at(319,9){MAC层};
+\node[anchor=west] at(319,-29){物理层};
+\draw[dashed,line width=.48bp](320,30)--(350,30) (4,-9)--(354,-9);
+\node at(51,24){字节};
+\foreach \a/\b/\len/\tag in {59/96/6/目的地址,96/132/6/源地址,132/168/2/类型,168/292/{46～1500}/{数\qquad 据},292/313/4/FCS}{
+  \ifnum\a>59\draw[line width=.57bp](\a,0)--(\a,17);\fi
+  \ifnum\a=168 \node at(254,23){\len};\else\node at({(\a+\b)/2},23){\len};\fi
+  \node at({(\a+\b)/2},8.7){\tag};
+}
+\draw[fill=white,line width=.53bp](228,36)--(232,36)--(232,24)--(236,24)--(230,13)--(224,24)--(228,24)--cycle;
+\draw[fill=white,line width=.67bp](18,-38)rectangle(59,-19);
+\draw[fill=black!34,line width=.67bp](59,-38)rectangle(313,-19);
+\node at(39,-28.3){8B};
+\node at(186,-28.3){以太网MAC帧};
+\draw[dashed,line width=.49bp](59,0)--(59,-19) (313,0)--(313,-19);
+\draw[fill=white,line width=.53bp](185,0)--(189,0)--(189,-12)--(193,-12)--(187,-23)--(181,-12)--(185,-12)--cycle;
+\node[draw=black,rounded corners=2bp,fill=white] (insert) at(21,-9){插入};
+\draw[->,line width=.55bp](insert.south east)--(34,-25);
+\draw[dashed,line width=.57bp](18,-38)--(5,-57) (59,-38)--(165,-57);
+\draw[line width=.69bp](5,-73)rectangle(165,-57);
+\draw[line width=.56bp](132,-73)--(132,-57);
+\node at(69,-65){10101010101010 \(\cdots\) 101010101010};
+\node at(148.5,-65){10101011};
+\node at(69,-51){7B};
+\node at(158,-51){1B};
+\node at(78,-78.5){前同步码};
+\node[align=center] at(148,-83){帧开始\\定界符};
+\draw[->,line width=.61bp](5,-85)--(5,-74);
+\node at(18,-87){发送在前};
+\end{tikzpicture}%

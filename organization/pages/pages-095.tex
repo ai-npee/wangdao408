@@ -1,0 +1,46 @@
+% Printed body page 95.
+\organswer{A}{ex:primary-memory-q28}
+\begin{booktext}
+存储器总线的宽度是 64 位，内存条一次向计算机提供 8B 的数据，每个 DRAM 芯片提供 1B 的数据，因此一定采用多模块交叉编址，选项 A 错误。DRAM 芯片的行缓冲采用 SRAM。在此内存条中，同时读出的 64 位只可能是第 0～7 单元、第 8～15 单元$\cdots\cdots$第 $8k$～$8k+7$ 单元，根据变量 x 和 y 的主存地址可知，读取 x 需要一个存取周期，读取 y 需要两个存取周期。
+\end{booktext}
+\organswer{A}{ex:primary-memory-q29}
+\begin{booktext}
+RAM（分 DRAM 和 SRAM）断电后会失去信息，而 ROM 断电后不会丢失信息，它们都采用随机存取方式。Cache 一般采用高速的 SRAM 制成，而 ROM 只可读，不能用作 Cache，说法 III 错误。DRAM 需要定期刷新，而 ROM 不需要刷新，所以说法 IV 错误。
+\end{booktext}
+\organswer{B}{ex:primary-memory-q30}
+\begin{booktext}
+随机存取是指 CPU 可对存储器的任意一个存储单元中的内容随机存取，而且存取时间与存储单元的物理位置无关。选项 A、C 和 D 均采用随机存取方式，CD-ROM 即光盘，采用串行存取方式（直接存取）。注意，CD-ROM 是只读型光盘存储器，不属于只读存储器（ROM）。
+\end{booktext}
+\organswer{A}{ex:primary-memory-q31}
+\begin{booktext}
+闪存是 $\mathrm{E^2PROM}$ 的进一步发展，可读可写，用 MOS 管的浮栅上有无电荷来存储信息。闪存依然是 ROM 的一种，写入时必须先擦除原有数据，所以写速度要比读速度慢。闪存是一种非易失性存储器，它采用随机访问方式。现在常见的 SSD 固态硬盘，即由 Flash 存储器芯片组成。
+\end{booktext}
+\organswer{A}{ex:primary-memory-q32}
+\begin{booktext}
+$4\mathrm{M}\times8$ 位的芯片数据线应为 8 根，地址线应为 $\log_2 4\mathrm{M}=22$ 根，而 DRAM 采用地址复用技术，地址线是原来的 1/2，且地址信号分行、列两次传送。地址线数为 $22/2=11$ 根，所以地址引脚与数据引脚的总数为 $11+8=19$ 根，选择选项 A。此题需要注意 DRAM 采用的是传两次地址的策略，所以地址线为正常的一半，这是很多考生容易忽略的地方。
+\end{booktext}
+\organswer{B}{ex:primary-memory-q33}
+\begin{booktext}
+DRAM 使用电容存储，所以必须隔一段时间刷新一次，若存储单元未被刷新，则存储的信息就会丢失。同步动态随机存储器 SDRAM 是现在最常用的一种 DRAM。
+\end{booktext}
+\organswer{D}{ex:primary-memory-q34}
+\begin{booktext}
+每个访存地址对应的存储模块序号（0, 1, 2, 3）如\bookxref{tab:interleave-conflict-q34}{下}所示：
+\end{booktext}
+\bookgrid{%
+\orgmaptarget{tab:interleave-conflict-q34}{%
+\begin{tabular}{|>{\centering\arraybackslash}m{39bp}|*{9}{>{\centering\arraybackslash}m{22bp}|}}
+\hline
+访存地址&8005&8006&8007&8008&8001&8002&8003&8004&8000\\\hline
+模块序号&1&2&3&0&1&2&3&0&0\\\hline
+\end{tabular}}}
+\begin{booktext}
+其中，模块序号 $=$ 访存地址\%存储器交叉模块数。
+
+判断可能发生访存冲突的规则如下：给定的访存地址在相邻的四次访问中出现在同一个存储模块内。据此，根据\bookxref{tab:interleave-conflict-q34}{上表}可知 8004 和 8000 对应的模块号都为 0，即表明这两次的访问出现在同一模块内且在相邻的访问请求中，满足发生冲突的条件。
+\end{booktext}
+\organswer{C}{ex:primary-memory-q35}
+\begin{booktext}
+交叉编址多模块存储器有轮流启动和同时启动两种方式，本题中所有存储模块一次并行读/写的总位数正好等于系统总线中的数据线数，所以可以判定采用的是同时启动方式。在同时启动方式下，一个存取周期可以对所有芯片的同一行都读取一个字节。double 型变量占 64 位（8B）。其主存地址 804 001AH 的最低两位是 10，说明它从编号为 2 的芯片开始存储（编号从 0 开始），共占 3 行，因此需要同时启动 3 轮才能完成对 double 型变量的读取。从本题也可发现，采用同时启动方式时，一次读行也许会有没用的数据读入。
+\end{booktext}
+

@@ -1,0 +1,48 @@
+% Source page: pages-006
+\bookquestion{下列关于库函数和系统调用的区别与联系的说法中，错误的是（\quad）。}\label{ex:os-library-vs-call}
+\bookchoices[mode=vertical]{系统调用用于请求内核服务，部分库函数通过系统调用实现功能}{系统调用需要陷入内核态执行，而普通库函数（如字符串处理）通常在用户态执行}{所有库函数的实现都依赖系统调用，没有系统调用则无法完成任何功能}{库函数具有良好的可移植性，可跨平台使用；系统调用则与具体操作系统紧密耦合}
+\bookquestion{【2010 统考真题】下列选项中，操作系统提供给应用程序的接口是（\quad）。}\label{ex:os-2010-application-interface}
+\bookchoices[mode=four]{系统调用}{中断}{库函数}{原语}
+\end{osquestions}
+\booksubsection{答案与解析}\label{subsec:os-concept-answers}
+\osproblemgroup{单项选择题}
+\begin{osanswers}
+\osanswer{C}\label{ans:os-managed-resources}
+\begin{booktext}
+操作系统管理计算机的硬件和软件资源，这些资源统称为计算机资源。注意，操作系统不仅管理处理机、存储器等硬件资源，还管理文件，文件不属于硬件资源，但属于计算机资源。
+\end{booktext}
+\osanswer{D}\label{ans:os-source-code}
+\begin{booktext}
+操作系统负责管理计算机系统的硬件和软件资源，包括 CPU、内存、外存等，以提供高效、安全、抽象的运行环境。源程序虽以文件形式存储在外存中，但其具体内容（如代码语义、编程逻辑）并不属于操作系统管理的范畴。操作系统对文件的管理关注的是文件的逻辑组织、存储分配、访问控制及元数据（如文件名、大小、权限、创建时间等），而非文件内容的语义。因此，源程序作为具有特定语义的用户数据，其内容本身并非操作系统的管理对象。
+\end{booktext}
+\osanswer{D}\label{ans:os-compiler}
+\begin{booktext}
+操作系统管理计算机软/硬件资源，扩充裸机以提供功能更强大的扩充机器，并充当用户与硬件交互的中介。高级程序设计语言的编译器显然不是操作系统关心的问题。编译器的实质是一段程序指令，它存储在计算机中，是上述水杯中的水。
+\end{booktext}
+\osanswer{D}\label{ans:os-basic-functions}
+\begin{booktext}
+操作系统是指控制和管理整个计算机系统的硬件和软件资源，合理地组织、调度计算机的工作和资源的分配，以便为用户和其他软件提供方便的接口与环境的程序集合。选项 A、B、C 都可理解成应用程序为用户提供的服务，是应用程序的功能，而不是操作系统的功能。
+\end{booktext}
+\osanswer{C}\label{ans:os-concurrency}
+\begin{booktext}
+并发性是指若干事件在同一时间间隔内发生，而并行性是指若干事件在同一时刻发生。
+\end{booktext}
+\osanswer{B}\label{ans:os-system-call}
+\begin{booktext}
+系统调用是操作系统为应用程序使用内核功能所提供的接口。
+\end{booktext}
+\osanswer{C}\label{ans:os-programmer-interface}
+\begin{booktext}
+操作系统为编程人员提供的接口是程序接口，即系统调用。
+\end{booktext}
+\osanswer{A}\label{ans:os-call-purpose}
+\begin{booktext}
+操作系统不允许用户直接操作各种硬件资源，因此用户程序只能通过系统调用的方式来请求内核为其服务，间接地使用各种资源。
+\end{booktext}
+\osanswer{D}\label{ans:os-description}
+\begin{booktext}
+操作系统是用来管理资源的程序，用户程序也是在操作系统的管理下完成的。配置了操作系统的机器与裸机相比，资源利用率大大提高。操作系统不能直接用来编程，选项 D 错误。
+\end{booktext}
+\osanswer{C}\label{ans:os-library-vs-call}
+\begin{booktext}
+并非所有库函数都依赖系统调用。例如，字符串处理、数学计算等纯用户态操作完全在用户%

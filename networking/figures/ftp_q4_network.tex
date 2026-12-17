@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.55bp,font=\wdsize{7.35}{8.8}]
+\input{figures/ch4_exercise_devices}
+\draw[line width=.9bp](14,29)--(166,29);
+\node[cloud,cloud puffs=11,cloud puff arc=119,aspect=1.69,minimum width=85bp,minimum height=48bp,inner sep=0bp,fill=blue!19!gray!37]at(205,29){};
+\pic[scale=.72]at(60,31){reviewswitch={2}};
+\pic[scale=.95]at(112,31){reviewrouter={}/1};
+\begin{scope}[shift={(13,27)},rotate=-20]
+\draw[fill=black!80,line width=.9bp](-6,0)--(6,0)--(6,11)--(-6,11)--cycle;
+\draw[fill=white](-4.8,.8)rectangle(4.8,9.55);
+\draw[fill=black!15](-6,0)--(-11,-7)--(3.8,-7)--(6,0)--cycle;
+\draw[fill=black!52](-11,-7)--(-11,-8.6)--(3.7,-8.6)--(3.8,-7)--cycle;
+\draw[line width=.29bp](-8.5,-4.5)--(3.2,-4.5) (-7.5,-3)--(4.1,-3);
+\end{scope}
+\begin{scope}[shift={(195,32)}]
+\draw[fill=black!25](-7,-1)--(-7,11)--(1,16)--(8,12)--(8,-1)--(0,-5)--cycle;
+\draw[fill=black!6](-7,11)--(0,7)--(8,12)--(1,16)--cycle;
+\draw[fill=black!37](0,7)--(8,12)--(8,-1)--(0,-5)--cycle;
+\draw(-5,8)--(-2,7) (-5,6)--(-2,5) (-4,1)--(-3,.5);
+\end{scope}
+\node at(218,44){Internet};
+\node at(13,12){H};\node at(60,12){交换机};\node at(112,12){路由器};\node at(195,18){FTP服务器};
+\end{tikzpicture}
+

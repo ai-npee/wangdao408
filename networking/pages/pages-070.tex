@@ -1,0 +1,21 @@
+% Source page: pages-070
+\NetProofPage
+\bookquestion{\bookbold{【2019 统考真题】}对于滑动窗口协议，若分组序号采用 3 比特编号，发送窗口大小为 5，则接收窗口最大是（\quad）。}
+\bookchoices[mode=four]{2}{3}{4}{5}
+\bookquestion{\bookbold{【2020 统考真题】}假设主机甲采用停止-等待协议向主机乙发送数据帧，数据帧长与确认帧长均为 1000B，数据传输速率是 10kb/s，单向传播时延是 200ms。则主机甲的最大信道利用率为（\quad）。}
+\bookchoices[mode=four]{80\%}{66.7\%}{44.4\%}{40\%}
+\bookquestion{\bookbold{【2023 统考真题】}假设通过同一条信道，数据链路层分别采用停止-等待协议、GBN 协议和 SR 协议（发送窗口和接收窗口相等）传输数据，三个协议的数据帧长相同，忽略确认帧长，帧序号位数为 3 比特。若对应三个协议的发送方最大信道利用率分别是 \(U_1\)、\(U_2\) 和 \(U_3\)，则 \(U_1\)、\(U_2\) 和 \(U_3\) 满足的关系是（\quad）。}
+\bookchoices[mode=four]{\(U_1\le U_2\le U_3\)}{\(U_1\le U_3\le U_2\)}{\(U_2\le U_3\le U_1\)}{\(U_3\le U_2\le U_1\)}
+\bookquestion{\bookbold{【2024 统考真题】}主机甲通过选择重传（SR）滑动窗口协议向主机乙发送帧的部分过程如\bookxref{fig:ch3-q31-sr-transfer}{下图}所示，Fx 为数据帧，ACKx 为确认帧，\(x\) 是位数为 3 比特的序号。主机乙只对正确接收的数据帧进行独立确认，发送窗口与接收窗口大小相同且均为最大值。主机甲在 \(t_1\) 时刻和 \(t_2\) 时刻发送的数据帧分别是（\quad）。}
+\NetUnnumbered{figures/ch3_q31_sr_transfer}{fig:ch3-q31-sr-transfer}
+\bookchoices[mode=four]{F1，F3}{F1，F4}{F3，F1}{F4，F1}
+\bookgroup{综合应用题}
+\bookquestion{在选择重传协议中，设序号用 3 比特编号，发送窗口 \(W_{\mathrm T}=6\)，接收窗口 \(W_{\mathrm R}=3\)。试找出一种情况，使得在此情况下协议不能正确工作。}
+\bookquestion{假设一个信道的数据传输速率为 5kb/s，单向传播时延为 30ms，帧长在什么范围内时，才能使用于差错控制的停止-等待协议的效率至少为 50\%？（忽略确认帧的发送时延。）}
+\bookquestion{假定信道的数据传输速率为 100kb/s，单程传播时延为 250ms，每个数据帧的长度均为 2000 位，且不考虑确认帧长、首部和处理时间等开销，为了达到最大的传输效率，试问帧的序号应为多少位？此时的信道利用率是多少？}
+\bookquestion{在数据传输速率为 50kb/s 的信道上传送长度为 1kbit 的帧，总是采用捎带确认，帧序号长度为 3bit，单向传播延迟为 270ms。对于下面三种协议，信道的最大利用率是多少？}
+\begin{enumerate}[nosep,label=\arabic*）,leftmargin=56.4bp,labelwidth=15.4bp,labelsep=0pt,align=left]
+\item 停止-等待协议。
+\item 后退 \(N\) 帧协议。
+\item 选择重传协议（假设发送窗口和接收窗口相等）。
+\end{enumerate}

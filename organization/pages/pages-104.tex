@@ -1,0 +1,55 @@
+% Printed body page 104; continues the list of disk-delay components.
+\item \bookkai{旋转等待时间}：目标扇区旋转至磁头下方所需时间。平均旋转等待时间等于磁盘旋转半周的时间。
+\item \bookkai{数据传输时间}：读取或写入一个扇区所需时间，取决于磁盘转速和数据密度。
+\end{orgbullets}
+\item 数据传输速率。指磁盘在单位时间内向主机传送的数据量（单位为 B/s）。若磁盘转速为 $r$ 转/秒，单磁道容量为 $N$ 字节，则\bookbold{最大数据传输速率}为
+\[
+D_{\mathrm r}=rN
+\]
+\end{bookcircledsteps}
+\orgcomponent{磁盘地址}
+\booktrack{磁盘地址结构的计算（2022）}
+\begin{booktext}
+主机向磁盘控制器发送寻址信息，磁盘地址通常由三部分组成，如\bookxref{fig:disk-address-fields}{下图}所示。
+\end{booktext}
+\begin{bookmap}
+\orgmaptarget{fig:disk-address-fields}{%
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.57bp,every node/.style={inner sep=0pt,font=\wdsize{7.8}{9}}]
+\draw(0,0)rectangle(265,15); \draw(107,0)--(107,15) (198,0)--(198,15);
+\node at(53.5,7.5){柱面（磁道）号};\node at(152.5,7.5){盘面（磁头）号};\node at(231.5,7.5){扇区号};
+\end{tikzpicture}}
+\end{bookmap}
+\begin{booktext}
+例如，磁盘有 16 个盘面，每个盘面有 256 个磁道，每个磁道划分为 16 个扇区，则每个扇区的地址可用 16 位二进制代码表示：其中柱面号占 8 位，盘面号占 4 位，扇区号占 4 位。
+\end{booktext}
+\orgcomponent{磁盘的工作过程}
+\begin{booktext}
+磁盘的主要操作包括寻址、读盘和写盘。每种操作对应一个控制字。磁盘工作时，首先读取控制字，然后执行该控制字。由于磁盘是机械式部件，因此其读/写操作为串行执行。
+\end{booktext}
+\bookpoint{磁盘阵列}
+\begin{booktext}
+RAID（独立冗余磁盘阵列）是指将多个独立的物理磁盘组合成一个逻辑磁盘，数据在多个物理盘上交叉分割存储并并行访问，从而获得更高的存储性能、可靠性与安全性。
+\end{booktext}
+\booktrack{提高 RAID 可靠性的措施（2013）}
+\begin{booktext}
+RAID 的分级如下所示。在 RAID1～RAID5 等方案中，当任意磁盘发生故障时，可随时拔出损坏磁盘并插入新盘，系统仍能恢复或维持数据完整性，显著提升了可靠性。
+\end{booktext}
+\begin{orgbullets}
+\item RAID0：无冗余、无校验的磁盘阵列。
+\item RAID1：镜像磁盘阵列。
+\item RAID2：采用海明码进行纠错的磁盘阵列。
+\item RAID3：位交叉奇偶校验的磁盘阵列。
+\item RAID4：块交叉奇偶校验的磁盘阵列。
+\item RAID5：无独立校验盘的分布式奇偶校验磁盘阵列。
+\end{orgbullets}
+\begin{booktext}
+RAID0 将连续的多个数据块交替存放在不同物理磁盘的扇区中，利用多个磁盘交叉并行读/写，即条带化技术，不仅扩展了存储容量，还显著提高了存取速度，但不具备容错能力。
+
+为提高可靠性，RAID1 通过两个磁盘同步进行读/写操作，互为镜像备份。当一个磁盘故障时，可从另一磁盘完整读取数据。其代价是有效容量减半（两盘仅当一盘使用）。
+
+总之，RAID 通过多磁盘并行工作提升数据传输速率；通过并行存取大幅提高存储系统的吞吐量；通过镜像实现高可用性；通过校验机制提高容错能力。
+\end{booktext}
+\booksubsection{固态硬盘}\label{subsec:ssd}
+\bookpoint{固态硬盘的特性}
+\begin{booktext}
+固态硬盘（SSD）是一种\bookbold{基于闪存技术}的存储设备。其存储介质与 U 盘类似，但容量更大、存取性能更优。一个 SSD 由一个或多个闪存芯片以及闪存翻译层组成，如\bookfigref{fig:ssd-layout} 所示。其中，闪存芯片替代了传统磁盘中的机械驱动器；而闪存翻译层负责将 CPU 发出的逻辑块读/写请求转

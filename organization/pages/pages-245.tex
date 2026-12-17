@@ -1,0 +1,24 @@
+\bookchoices[mode=two]{一条指令执行结束}{I/O 设备提出中断}{取指周期结束}{指令周期结束}
+\bookquestion{下列选项中，不属于外部中断事件的是（\quad）。}\label{ex:interrupts-q07}
+\bookchoices[mode=two]{采样定时时间到}{无效操作码}{打印机缺纸}{键盘缓冲满}
+\bookquestion{下列关于异常/中断机制与进程上下文切换机制的叙述中，错误的是（\quad）。}\label{ex:interrupts-q08}
+\bookchoices[mode=vertical]{进程上下文切换和异常/中断响应两者都会产生异常控制流}{进程上下文切换后，CPU 执行的是另一个进程的代码}{响应异常/中断请求后，CPU 执行的是内核程序的代码}{进程上下文切换和异常/中断响应处理都通过执行内核程序实现}
+\bookquestion{异常或中断处理结束后，返回到被中断原程序继续执行的指令地址称为“断点”，下列关于“断点”的说法中，错误的是（\quad）。}\label{ex:interrupts-q09}
+\bookchoices[mode=vertical]{“陷阱”类异常的断点为陷阱指令下一条指令的地址}{“故障”类异常的断点为当前发生异常的指令的地址}{外部中断的断点总是当前刚执行完的指令的地址}{“终止”类异常的断点可以是当前指令或下一条指令的地址}
+\bookquestion{【2015 统考真题】内部异常（内中断）可分为故障（fault）、陷阱（trap）和终止（abort）三类。下列有关内部异常的叙述中，错误的是（\quad）。}\label{ex:interrupts-q10}
+\bookchoices[mode=vertical]{内部异常的产生与当前执行指令相关}{内部异常的检测由 CPU 内部逻辑实现}{内部异常的响应发生在指令执行过程中}{内部异常处理后返回到发生异常的指令继续执行}
+\bookquestion{【2016 统考真题】异常是指令执行过程中在处理器内部发生的特殊事件，中断是来自处理器外部的请求事件。下列关于中断或异常情况的叙述中，错误的是（\quad）。}\label{ex:interrupts-q11}
+\bookchoices[mode=two]{“访存时缺页”属于中断}{“整数除以 0”属于异常}{“DMA 传送结束”属于中断}{“存储保护错”属于异常}
+\bookquestion{【2020 统考真题】下列关于“自陷”（Trap，也称陷阱）的叙述中，错误的是（\quad）。}\label{ex:interrupts-q12}
+\bookchoices[mode=vertical]{自陷是通过陷阱指令预先设定的一类外部中断事件}{自陷可用于实现程序调试时的断点设置和单步跟踪}{自陷发生后 CPU 将转去执行操作系统内核相应程序}{自陷处理完成后返回到陷阱指令的下一条指令执行}
+\bookquestion{【2021 统考真题】异常事件在当前指令执行过程中进行检测，中断请求则在当前指令执行后进行检测。下列事件中，相应处理程序执行后，必须回到当前指令重新执行的是（\quad）。}\label{ex:interrupts-q13}
+\bookchoices[mode=four]{系统调用}{页缺失}{DMA 传送结束}{打印机缺纸}
+\booksubsection{答案与解析}\label{subsec:interrupt-answers}
+\orgquestiongroup{单项选择题}
+\setcounter{organswer}{0}
+\organswer{C}{ex:interrupts-q01}
+\begin{booktext}
+自陷是人为设定的特殊中断机制，不是出现某些异常情况而产生的，选项 C 错误。
+\end{booktext}\organswer{C}{ex:interrupts-q02}
+\begin{booktext}
+异常是 CPU 执行指令过程中发生的与当前指令执行有关的意外事件，而中断请求则是 CPU 外部的 I/O 部件或时钟等向 CPU 发出的与当前指令执行无关的意外事件。指令执行结果出现异常

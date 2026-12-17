@@ -1,0 +1,32 @@
+% Source page: pages-232
+\NetProofPage
+\bookchoices[mode=two]{给出数据的按序投递}{不允许多路复用}{拥有流量控制机制}{是无连接的}
+\bookquestion{接收方收到有差错的 UDP 数据报时的处理方式是（\quad）。}
+\bookchoices[mode=four]{丢弃}{请求重传}{差错校正}{忽略差错}
+\bookquestion{下列关于 UDP 检验和的说法中，错误的是（\quad）。}
+\bookchoices[mode=vertical]{计算检验和时需按 2B 对齐，若数据部分不足，则需用一个全 0B 填充}{若 UDP 检验和计算结果为 0，则在检验和字段填充 0}{UDP 检验和字段的计算包括一个伪首部、UDP 首部和携带的用户数据}{UDP 检验和的计算方法是二进制反码运算求和再取反}
+\bookquestion{下列关于 UDP 检验的描述中，错误的是（\quad）。}
+\setcounter{wdoption}{0}
+\NetRoutingChoice{UDP 检验和字段是可选的，若源主机不想计算检验和，则应置其为全 0}
+{\wdsize{9.65}{15.25}\NetRoutingChoice{在计算检验和的过程中，需要生成一个伪首部，源主机需要把该伪首部发送给目的主机}}
+\NetRoutingChoice{检验出 UDP 数据报出错时，可以丢弃或交付给上层}
+\NetRoutingChoice{UDP 检验和还能检验 IP 数据报的源 IP 地址和目的 IP 地址}
+\bookquestion{下列网络应用中，不适合使用 UDP 的是（\quad）。}
+\bookchoices[mode=two]{客户/服务器领域}{远程调用}{实时多媒体应用}{远程登录}
+\bookquestion{一个 UDP 数据报的数据字段长度为 9192B，如在数据链路层要采用以太网来传送，则应当将其划分为 IP 数据报片的片数是（\quad）。}
+\bookchoices[mode=four]{6}{7}{8}{9}
+\bookquestion{某应用层数据大小为 200B，传输层使用 UDP，网际层使用 IP（采用最大首部长度），使用以太网进行传输（不考虑前导码和 VLAN），则该应用层数据的传输效率是（\quad）。}
+\bookchoices[mode=four]{82.6\%}{77.5\%}{69.9\%}{67.1\%}
+\bookquestion{在进行跨网络的 IP 通信时，不考虑 NAT，传输层使用 UDP 进行封装，数据链路层采用以太网 MAC 帧进行封装，则下列字段中一定保持不变的是（\quad）。}
+\wdrow{\makebox[96bp][l]{I.\enspace UDP 总长度}\makebox[109bp][l]{II.\enspace UDP 检验和}\makebox[151bp][l]{III.\enspace FCS 帧检验序列}}
+\wdrow{\makebox[124bp][l]{IV.\enspace 目的 MAC 地址}\makebox[106bp][l]{V.\enspace 目的 IP 地址}\makebox[130bp][l]{VI.\enspace IP 检验和}}
+\bookchoices[mode=four]{V}{I、II、V}{IV、VI}{III、IV、V}
+\bookquestion{【2014 统考真题】下列关于 UDP 的叙述中，正确的是（\quad）。}
+\wdrow{\makebox[95bp][l]{I.\enspace 提供无连接服务}\makebox[109bp][l]{II.\enspace 提供复用/分用服务}\makebox[174bp][l]{{\wdsize{9.3}{12}III.\enspace 通过差错检验，保障可靠数据传输}}}
+\bookchoices[mode=four]{仅 I}{仅 I、II}{仅 II、III}{I、II、III}
+\bookquestion{【2018 统考真题】UDP 实现分用时所依据的首部字段是（\quad）。}
+\bookchoices[mode=four]{源端口号}{目的端口号}{长度}{检验和}
+{\wdsize{9.6}{15.25}\bookquestion{【2024 统考真题】UDP 在计算检验和的过程中，计算得到中间结果为 \mbox{1011 1001 1011 0110} 时，还需要加上最后一个 16 位数 \mbox{0110 0101 1100 0101}，最终计算得到的检验和是（\quad）。}}
+\bookchoices[mode=two]{0001 1111 0111 1011}{0001 1111 0111 1100}{1110 0000 1000 0011}{1110 0000 1000 0100}
+\bookquestion{【2025 统考真题】假设路由器实现 NAT 功能，内网中主机 H 的 IP 地址为 192.168.1.5/24。若 H 运行某应用向 Internet 发送了一个 UDP 报文段，则路由器在转发封装该 UDP 报文段的 IP 数据报的过程中，UDP 报文段的首部字段会被修改的是（\quad）。}
+\wdrow{\makebox[88bp][l]{I.\enspace 源端口号}\makebox[92bp][l]{II.\enspace 目的端口号}\makebox[90bp][l]{III.\enspace 总长度}\makebox[98bp][l]{IV.\enspace 检验和}}

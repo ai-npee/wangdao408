@@ -1,0 +1,23 @@
+\bookchoices[mode=vertical]{系统中每个进程有一个页表}{页表中每个表项与一个虚页对应}{每个页表项中都包含装入位（有效位）}{所有进程都可以访问页表}
+\bookquestion{下列有关缺页处理的叙述中，错误的是（\quad）。}\label{ex:virtual-memory-q09}
+\bookchoices[mode=vertical]{若对应页表项中的有效位为 0，则发生缺页}{缺页是一种外部中断，需要调用操作系统提供的中断服务程序来处理}{缺页处理过程中需根据页表中给出的磁盘地址去读磁盘数据}{缺页处理完后要重新执行发生缺页的指令}
+\bookquestion{下列关于段式虚拟存储管理的叙述中，错误的是（\quad）。}\label{ex:virtual-memory-q10}
+\bookchoices[mode=vertical]{段是逻辑结构上相对独立的程序块，因此段是可变长的}{按程序中实际的段来分配主存，所以分配后的存储块是可变长的}{每个段表项必须记录对应段在主存的起始位置和段的长度}{分段方式对低级语言程序员和编译器来说是透明的}
+\bookquestion{虚拟存储器中的页表有快表和慢表之分，下面关于页表的叙述中正确的是（\quad）。}\label{ex:virtual-memory-q11}
+\bookchoices[mode=vertical]{快表与慢表都存储在主存中，但快表比慢表容量小}{快表采用了优化的搜索算法，因此查找速度快}{快表比慢表的命中率高，因此快表可以得到更多的搜索结果}{快表采用相联存储器件组成，按照查找内容访问，因此比慢表查找速度快}
+\bookquestion{【2010 统考真题】下列命令组合的一次访存过程中，不可能发生的是（\quad）。}\label{ex:virtual-memory-q12}
+\bookchoices[mode=vertical]{TLB 未命中，Cache 未命中，Page 未命中}{TLB 未命中，Cache 命中，Page 命中}{TLB 命中，Cache 未命中，Page 命中}{TLB 命中，Cache 命中，Page 未命中}
+\bookquestion{【2013 统考真题】某计算机主存地址空间大小为 256 MB，按字节编址。虚拟地址空间大小为 4GB，采用页式存储管理，页面大小为 4KB，TLB（快表）采用全相联映射，有 4 个页表项，内容如下\bookxref{tab:virtual-memory-q13-tlb}{表}所示。}\label{ex:virtual-memory-q13}
+\bookgrid{\orgmaptarget{tab:virtual-memory-q13-tlb}{\begin{tabular}{c|c|c|c}\toprule
+\makebox[25bp]{有效位}&\makebox[25bp]{标记}&\makebox[25bp]{页框号}&\makebox[25bp]{$\cdots$}\\\hline
+0&FF180H&0002H&$\cdots$\\\hline
+1&3FFF1H&0035H&$\cdots$\\\hline
+0&02FF3H&0351H&$\cdots$\\\hline
+1&03FFFH&0153H&$\cdots$\\\bottomrule
+\end{tabular}}}
+\orgquestioncontinues{则对虚拟地址 03FF F180H 进行虚实地址变换的结果是（\quad）。}
+\bookchoices[mode=four]{015 3180H}{003 5180H}{TLB 缺失}{缺页}
+\bookquestion{【2015 统考真题】假定编译器将赋值语句“x=x+3;”转换为指令“add xaddr, 3”，其中 xaddr 是 x 对应的存储单元地址。若执行该指令的计算机采用页式虚拟存储管理方式，并配有相应的 TLB，且 Cache 使用直写方式，则完成该指令功能需要访问主存的次数至少是（\quad）。}\label{ex:virtual-memory-q14}
+\bookchoices[mode=four]{0}{1}{2}{3}
+\bookquestion{【2019 统考真题】下列关于缺页处理的叙述中，错误的是（\quad）。}\label{ex:virtual-memory-q15}
+

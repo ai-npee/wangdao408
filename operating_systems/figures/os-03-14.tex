@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.68bp,>=Stealth,
+ t/.style={inner sep=0bp,font=\fontsize{7.3bp}{8.4bp}\selectfont},
+ block/.style={t,align=center}, route/.style={->,line width=.6bp}]
+\node[t]at(38,3){作业空间};
+\node[t]at(144,11.5){段\quad 表};
+\node[t]at(252,3){内存空间};
+\draw (109,31)rectangle(186,92) (147.5,31)--(147.5,92);
+\foreach \yy in {46.25,61.5,76.75}{\draw (109,\yy)--(186,\yy);}
+\node[t]at(100,25){段号}; \node[t]at(128,25){段长}; \node[t]at(165.5,25){基址};
+\foreach \i/\lbl/\yy/\l/\sz/\base/\hi/\lo in
+  {0/MAIN/16/39/30KB/40KB/29/47.5,1/X/47/54/20KB/80KB/57/75.5,
+   2/D/78/69/15KB/120KB/84.5/103,3/S/108/85/10KB/150KB/113/131.5}{
+ \pgfmathsetmacro{\yup}{\yy+15.5}
+ \draw (19,\yy)rectangle(63,\yup);
+ \node[t]at(40,{\yy-5}){(\lbl)=\i};
+ \node[t]at(7,\yy){0}; \node[t]at(7,\yup){\sz};
+ \node[t]at(100,\l){\i};
+ \node[t]at(128,\l){\sz}; \node[t]at(166,\l){\base};
+ \draw[route,dashed] (63,{\yy+7.75})--(109,\l);
+ \draw[route] (186,\l)--(233,\hi);
+ \node[t,anchor=west]at(283,\hi){\base};
+ \node[block] at(256.5,{(\hi+\lo)/2}){(\lbl)=\i\\\sz};
+}
+\foreach \lo/\hi in {10/29,47.5/57,75.5/84.5,103/113}{\fill[black!11] (233,\lo)rectangle(280,\hi);}
+\draw (233,10)rectangle(280,131.5);
+\foreach \yy in {29,47.5,57,75.5,84.5,103,113}{\draw (233,\yy)--(280,\yy);}
+\node[t,anchor=west]at(283,10){0};
+\end{tikzpicture}

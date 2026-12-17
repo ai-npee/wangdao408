@@ -1,0 +1,66 @@
+% Stable top-aligned illustration for wrapped prose adjoining a numbered list.
+\newenvironment{ospairfigure}[4]{%
+  \par\addvspace{2bp}\noindent
+  \def\OSrightwidth{#1}\def\OSrightfile{#2}\def\OSrightcaption{#3}\def\OSrightlabel{#4}%
+  \begin{minipage}[t]{\dimexpr\linewidth-#1-10bp\relax}%
+  \vspace{0bp}\setlength{\parindent}{20.6bp}\ignorespaces
+}{%
+  \par\end{minipage}\hfill
+  \begin{minipage}[t]{\OSrightwidth}\vspace{0bp}%
+  \bookfigure{\OSrightfile}{\OSrightcaption}{\OSrightlabel}%
+  \end{minipage}\par\addvspace{2bp}%
+}
+
+\newcommand\osprocindex[1]{\textrm{\(\mathrm P_{#1}\)}}
+\newcommand\osverbatimtarget[1]{\expanded{\noexpand\booktarget{\detokenize{#1}}}}
+
+% Two text/figure panels need zero accidental interword glue at their outer edges.
+\newenvironment{osiofigurepair}[4]{%
+  \par\addvspace{2bp}%
+  \def\OSrightwidth{#1}\def\OSrightfile{#2}\def\OSrightcaption{#3}\def\OSrightlabel{#4}%
+  \noindent\begin{minipage}[t]{\dimexpr\linewidth-#1-10bp\relax}%
+  \vspace{0bp}\setlength{\parindent}{20.6bp}\ignorespaces
+}{%
+  \par\end{minipage}\hspace{10bp}%
+  \begin{minipage}[t]{\OSrightwidth}\vspace{0bp}%
+  \bookfigure{\OSrightfile}{\OSrightcaption}{\OSrightlabel}%
+  \end{minipage}\par\addvspace{2bp}%
+}
+
+\newenvironment{ospairfiguretext}[3]{%
+  \par\addvspace{2bp}%
+  \def\OSrightwidth{#1}\def\OSrightfile{#2}\def\OSrightlabel{#3}%
+  \noindent\begin{minipage}[t]{\dimexpr\linewidth-#1-10bp\relax}%
+  \vspace{0bp}\setlength{\parindent}{20.6bp}\ignorespaces
+}{%
+  \par\end{minipage}\hspace{10bp}%
+  \begin{minipage}[t]{\OSrightwidth}\vspace{0bp}\centering
+  \noindent\booktargettop{\OSrightlabel}{\input{\OSrightfile}}\par
+  \end{minipage}\par\addvspace{2bp}%
+}
+
+\newcommand\osfootnotelevelsection[3]{%
+  \begingroup
+  \renewcommand\osfootmark{\hyperlink{osnote.#3}{\textsuperscript{\oscircled{1}}}}%
+  \booksection{#1\texorpdfstring{\protect\osfootmark}{}}\label{#3}%
+  \endgroup
+  \begingroup\setcounter{footnote}{1}\renewcommand\thefootnote{\oscircled{\value{footnote}}}\osmanualfootnotetext{\hypertarget{osnote.#3}{}#2}\endgroup}
+
+% Horizontal address scale, explicit positions and dashed seek transitions.
+\newcommand\osdiskseekplot[2]{%
+\begin{tikzpicture}[x=1.235bp,y=-1bp,line width=.52bp,>=Stealth,t/.style={font=\fontsize{7.45bp}{8.45bp}\selectfont,inner sep=0bp}]
+\draw(0,0)--(200,0);
+\foreach \x/\lx in {0/0,18/18,38/35.5,39/43,55/53.5,58/62,90/89,100/100,150/149,160/161,184/184,200/200}{
+ \draw(\x,0)--(\x,-5);
+ \node[t]at(\lx,-10.4){\x};
+}
+\node[t,anchor=east]at(-11,-10.4){#1};
+\draw(100,0)circle(1.55bp);
+\foreach \xa/\ya/\xb/\yb/\openend in {#2}{
+ \pgfmathtruncatemacro{\osshortsegment}{(abs(\xa-\xb)<4) && (abs(\ya-\yb)<4)}
+ \ifnum\osshortsegment=1\relax
+ \draw[densely dotted](\xa,\ya)--(\xb,\yb);
+ \else\draw[->,densely dotted,shorten <=1.35bp,shorten >=1.45bp](\xa,\ya)--(\xb,\yb);\fi
+ \ifnum\openend=1 \draw(\xb,\yb)circle(1.5bp);\else\fill(\xb,\yb)circle(1.52bp);\fi
+}
+\end{tikzpicture}}

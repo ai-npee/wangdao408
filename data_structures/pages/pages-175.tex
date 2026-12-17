@@ -1,0 +1,36 @@
+% Source page: pages-175; final answer 06 finishes in p176.
+\booksubsection{答案与解析}\label{subsec:tree-forest-answers}
+\bookgroup{单项选择题}
+\bookanswer{D}
+\begin{booktext}
+若 $n$ 个结点的二叉树是一棵单支树，则其高度为 $n$。完全二叉树中最多存在一个度为 1 的结点且只有左孩子，若不存在左孩子，则一定也不存在右孩子，因此必是叶结点，说法 II 正确。只有满二叉树才具有性质 III，如\bookxref{fig:full-complete-binary-forest-answer}{下图}所示。
+\end{booktext}
+\begin{bookmap}
+\booktargettop{fig:full-complete-binary-forest-answer}{\input{figures/full-complete-binary-forest-answer}}
+\end{bookmap}
+\begin{booktext}
+在树转换为二叉树时，若有几个叶结点具有共同的双亲，则转换成二叉树后只有一个叶结点（最右边的叶结点），如\bookxref{fig:tree-leaf-count-conversion-answer}{下图}所示，说法 IV 错误。注意，若树中的任意两个叶结点都不存在相同的双亲，则树中的叶子数才有可能与其对应的二叉树中的叶子数相等。
+\end{booktext}
+\begin{bookmap}
+\booktargettop{fig:tree-leaf-count-conversion-answer}{\input{figures/tree-leaf-count-conversion-answer}}
+\end{bookmap}
+\bookanswer{D}
+\begin{booktext}
+森林与二叉树具有对应关系，因此，我们存储森林时应先将森林转换成二叉树，转换的方法就是“左孩子右兄弟”，与树不同的是，若存在第二棵树，则二叉链表的根结点的右指针指向的是森林中的第二棵树的根结点。若此森林只有一棵树，则根结点的右指针为空。因此，右指针可能为空也可能不为空。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+与树转换为二叉树不同，森林中的每棵树是独立的，因此先要将每棵树的根结点全部视为兄弟结点的关系。森林转换为二叉树后，树 2 作为树 1 的根结点的右子树，树 3 作为树 2 的根结点的右子树，因此森林 $F$ 对应的二叉树根结点的右子树上的结点数是 $M_2+M_3$。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+森林转换为二叉树后，二叉树的根结点为第 1 棵树的根结点，二叉树的根结点的左子树包含第 1 棵树的所有孩子，因此森林 $F$ 对应的二叉树的根结点的左子树上的结点数是 $a-1$。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+森林转换成二叉树时采用孩子兄弟表示法，根结点及其左子树为森林中的第一棵树。右子树为其他剩余的树。所以，第一棵树的结点数为 $m-n$。
+\end{booktext}
+\Needspace{94bp}
+\bookanswer{D}
+\begin{dssidetext}[225bp]
+森林转换为二叉树后，二叉树的根结点及其左子树由第 1 棵树转换得到，二叉树的根结点的右子树由剩余的森林转换得到，以此类推，可以划分出第 2, 3,$\ldots$ 棵树的结点。具有 16 个结点的完全二叉树的形态如\bookxref{fig:forest-complete-sixteen-answer}{右图}所示，沿二叉树的根结点往右下遍历，共有 4 个结点，可知森林中有 4 棵树，其中第 1 棵树的结点数最多，%

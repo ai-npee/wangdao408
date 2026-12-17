@@ -1,0 +1,43 @@
+% Source page: pages-114
+\begin{booktext}
+还有一种特殊情况：若模式串的第一个字符即与主串当前字符失配，则已匹配字符数为 0，按规则将模式串整体右移一位，并从主串下一个位置开始新一轮匹配。
+\end{booktext}
+\bookpoint{\texttt{next} 数组的手算方法}
+\begin{booktext}
+在实际匹配过程中，模式串在内存中的存储位置是固定的，并不会真正“滑动”；发生变化的只是指针。前文通过模拟滑动的方式，是为了直观地帮助读者理解 KMP 算法的匹配逻辑。
+\booktrack{KMP 算法中指针变化/比较次数的分析（2015、2019）}
+KMP算法的核心特性是：\textbf{每趟匹配失败时，主串指针\texttt{i}不回溯，仅模式串指针\texttt{j}调整}。为此，可定义一个\texttt{next}数组，\textbf{\texttt{next[j]} 的含义是}：当模式串的第 \texttt{j} 个字符失配时，下一轮应从模式串的第\texttt{next[j]}个位置继续与主串当前字符比较。
+
+下面介绍一种手算 \texttt{next} 数组的方法，仍以模式串\texttt{'abcac'}为例。
+
+\textbf{第 1 个字符失配时}：令 \texttt{next[1]=0}，然后指针 \texttt{i} 加 1，指针 \texttt{j} 重置为 1，即下一轮将模式串的第 1 个位置与主串当前位置的下一位置进行比较（注意，图中下标为字符编号）。
+\end{booktext}
+\begin{bookmap}
+\DSKMPNextStage{1}{0}{0}{a}
+\end{bookmap}
+\begin{booktext}
+\textbf{第 2 个字符失配时}：令 \texttt{next[2]=1}，模式串下次的比较位置为 1，相当于向右滑动 1 位（注，\texttt{next[1]=0}、\texttt{next[2]=1} 是固定规则）。
+\end{booktext}
+\begin{bookmap}
+\DSKMPNextStage{2}{1}{0}{b}
+\end{bookmap}
+\begin{booktext}
+在后续的手算过程中，可在失配位置前画一条分界线，尝试将模式串向右移动，直到分界线左侧的部分能够首尾对齐（存在相等的前后缀），或模式串完全跨过分界线为止。
+
+\textbf{第 3 个字符失配时}：模式串下次的比较位置为 1，即 \texttt{next[3]=1}，相当于向右滑动 2 位。
+\end{booktext}
+\begin{bookmap}
+\DSKMPNextStage{3}{2}{1}{c}
+\end{bookmap}
+\begin{booktext}
+\textbf{第 4 个字符失配时}：模式串下次的比较位置为 1，即 \texttt{next[4]=1}，相当于向右滑动 3 位。
+\end{booktext}
+\begin{bookmap}
+\DSKMPNextStage{4}{3}{1}{a}
+\end{bookmap}
+\begin{booktext}
+\textbf{第 5 个字符失配时}：模式串下次的比较位置为 2，即 \texttt{next[5]=2}，相当于向右滑动 3 位。
+\end{booktext}
+\begin{bookmap}
+\DSKMPNextStage{5}{3}{1}{c}
+\end{bookmap}

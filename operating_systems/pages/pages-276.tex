@@ -1,0 +1,30 @@
+% Source p275 tail and printed p276.
+\bookquestion{\bookkai{【2012 统考真题】若一个用户进程通过 read 系统调用读取一个磁盘文件中的数据，则下列关于此过程的叙述中，正确的是（\enspace）。}}\label{ex:os-files-directory-mcq-54}
+\oslongchoice{I}{若该文件的数据不在内存，则该进程进入睡眠等待状态}
+\oslongchoice{II}{请求 read 系统调用会导致 CPU 从用户态切换到核心态}
+\oslongchoice{III}{read 系统调用的参数应包含文件的名称}
+\bookchoices[mode=four]{\bookkai{仅 I、II}}{\bookkai{仅 I、III}}{\bookkai{仅 II、III}}{\bookkai{I、II 和 III}}
+\bookquestion{\bookkai{【2013 统考真题】用户在删除某文件的过程中，操作系统不可能执行的操作是（\enspace）。}}\label{ex:os-files-directory-mcq-55}
+\bookchoices[mode=two]{\bookkai{删除此文件所在的目录}}{\bookkai{删除与此文件关联的目录项}}{\bookkai{删除与此文件对应的文件控制块}}{\bookkai{释放与此文件关联的内存缓冲区}}
+\bookquestion{\bookkai{【2013 统考真题】若某文件系统索引节点（inode）中有直接地址项和间接地址项，则下列选项中，与单个文件长度无关的因素是（\enspace）。}}\label{ex:os-files-directory-mcq-56}
+\bookchoices[mode=two]{\bookkai{索引节点的总数}}{\bookkai{间接地址索引的级数}}{\bookkai{地址项的个数}}{\bookkai{文件块大小}}
+\bookquestion{\bookkai{【2013 统考真题】为支持 CD-ROM 中视频文件的快速随机播放，播放性能最好的文件数据块组织方式是（\enspace）。}}\label{ex:os-files-directory-mcq-57}
+\bookchoices[mode=two]{\bookkai{连续结构}}{\bookkai{链式结构}}{\bookkai{直接索引结构}}{\bookkai{多级索引结构}}
+\bookquestion{\bookkai{【2014 统考真题】在一个文件被用户进程首次打开的过程中，操作系统需做的是（\enspace）。}}\label{ex:os-files-directory-mcq-58}
+\oslongchoice{A}{将文件内容读到内存中}
+\oslongchoice{B}{将文件控制块读到内存中}
+\oslongchoice{C}{修改文件控制块中的读/写权限}
+\oslongchoice{D}{将文件的数据缓冲区首指针返回给用户进程}
+\bookquestion{\bookkai{【2015 统考真题】在文件的索引节点中存放直接索引指针 10 个，一级和二级索引指针各 1 个。磁盘块大小为 1KB，每个索引指针占 4B。若某文件的索引节点已在内存中，则把该文件偏移量（按字节编址）为 1234 和 307400 处所在的磁盘块读入内存，需要访问的磁盘块个数分别是（\enspace）。}}\label{ex:os-files-directory-mcq-59}
+\bookchoices[mode=four]{1, 2}{1, 3}{2, 3}{2, 4}
+\bookquestion{\bookkai{【2017 统考真题】某文件系统中，针对每个文件，用户类别分为 4 类：安全管理员、文件主、文件主的伙伴、其他用户；访问权限分为 5 种：完全控制、执行、修改、读取、写入。若文件控制块中用二进制位串表示文件权限，为表示不同类别用户对一个文件的访问权限，则描述文件权限的位数至少应为（\enspace）。}}\label{ex:os-files-directory-mcq-60}
+\bookchoices[mode=four]{5}{9}{12}{20}
+\bookquestion{\bookkai{【2017 统考真题】若文件 f1 的硬链接为 f2，两个进程分别打开 f1 和 f2，获得对应的文件描述符为 fd1 和 fd2，则下列叙述中正确的是（\enspace）。}}\label{ex:os-files-directory-mcq-61}
+\oslongchoice{I}{f1 和 f2 的读/写指针位置保持相同}
+\oslongchoice{II}{f1 和 f2 共享同一个内存索引节点}
+\oslongchoice{III}{fd1 和 fd2 分别指向各自的用户打开文件表中的一项}
+\bookchoices[mode=four]{\bookkai{仅 III}}{\bookkai{仅 II、III}}{\bookkai{仅 I、II}}{\bookkai{I、II 和 III}}
+\bookquestion{\bookkai{【2017 统考真题】某文件系统的簇和磁盘扇区大小分别为 1KB 和 512B。若一个文件的大小为 1026B，则系统分配给该文件的磁盘空间大小是（\enspace）。}}\label{ex:os-files-directory-mcq-62}
+\bookchoices[mode=four]{1026B}{1536B}{1538B}{2048B}
+\bookquestion{\bookkai{【2020 统考真题】某文件系统的目录项由文件名和索引节点号构成。若每个目录项长度为 64 字节，其中 4 字节存放索引节点号，60 字节存放文件名。文件名由小写英文字母构成，则该文件系统能创建的文件数量的上限为（\enspace）。}}\label{ex:os-files-directory-mcq-63}
+\bookchoices[mode=four]{\(2^{26}\)}{\(2^{32}\)}{\(2^{60}\)}{\(2^{64}\)}

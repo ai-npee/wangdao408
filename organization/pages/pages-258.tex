@@ -1,0 +1,33 @@
+\bookchoices[mode=four]{仅 II}{仅 I、III}{仅 II、III}{I、II 和 III}
+\bookquestion{【2017 统考真题】下列关于指令流水线数据通路的叙述中，错误的是（\quad）。}\label{ex:pipeline-q26}
+\bookchoices[mode=vertical]{包含生成控制信号的控制部件}{包含算术逻辑运算部件（ALU）}{包含通用寄存器组和取指部件}{由组合逻辑电路和时序逻辑电路组合而成}
+\bookquestion{【2018 统考真题】若某计算机最复杂指令的执行需要完成 5 个子功能，分别由功能部件 A～E 实现，各功能部件所需时间分别为 80ps、50ps、50ps、70ps 和 50ps，采用流水线方式执行指令，流水段寄存器延时为 20ps，则 CPU 时钟周期至少为（\quad）。}\label{ex:pipeline-q27}
+\bookchoices[mode=four]{60ps}{70ps}{80ps}{100ps}
+\bookquestion{【2019 统考真题】在采用“取指、译码/取数、执行、访存、写回”5 段流水线的处理器中，执行如下指令序列，其中 s0、s1、s2、s3 和 t2 表示寄存器编号。}\label{ex:pipeline-q28}
+\noindent\hspace*{41bp}\begin{tabular}{@{}l@{\hspace{70bp}}l@{}}
+I1：add s2, s1, s0 & //R[s2] $\gets$ R[s1] $+$ R[s0]\\
+I2：load s3, 0(t2) & //R[s3] $\gets$ M[R[t2] $+$ 0]\\
+I3：add s2, s2, s3 & //R[s2] $\gets$ R[s2] $+$ R[s3]\\
+I4：store s2, 0(t2) & //M[R[t2] $+$ 0] $\gets$ R[s2]
+\end{tabular}\par
+\orgquestioncontinues{下列指令对中，不存在数据冒险的是（\quad）。}
+\bookchoices[mode=four]{I1 和 I3}{I2 和 I3}{I2 和 I4}{I3 和 I4}
+\bookquestion{【2020 统考真题】下列给出的处理器类型中，理想情况下，CPI 为 1 的是（\quad）。}\label{ex:pipeline-q29}
+{\settowidth{\dimen0}{\orgcandidate{单周期 CPU}}%
+\noindent\hspace*{41bp}\setcounter{orgcandidate}{0}\orgcandidate{单周期 CPU}\enspace\orgcandidate{多周期 CPU}\enspace\orgcandidate{基本流水线 CPU}\enspace\orgcandidate{超标量流水线 CPU}\par}
+\bookchoices[mode=four]{仅 I、II}{仅 I、III}{仅 II、IV}{仅 III、IV}
+\bookquestion{【2023 统考真题】在采用“取指、译码/取数、执行、访存、写回”5 段流水线的 RISC 处理器中，执行如下指令序列（第一列为指令序号），其中 s0、s1、s2、s3 和 t2 表示寄存器编号。}\label{ex:pipeline-q30}
+\noindent\hspace*{41bp}\begin{tabular}{@{}l@{\hspace{15bp}}l@{\hspace{42bp}}l@{}}
+I1 & \quad add\quad s2, s1, s0 & // R[s2]$\gets$R[s1] $+$ R[s0]\\
+I2 & \quad load\quad s3, 0(s2) & // R[s3]$\gets$M[R[s2] $+$ 0]\\
+I3 & \quad beq\quad t2, s3, L1 & // if R[t2] $=$ R[s3] jump to L1\\
+I4 & \quad addi\quad t2, t2, 20 & // R[t2]$\gets$R[t2] $+$ 20\\
+I5 & L1：\ldots\ldots &
+\end{tabular}\par
+\orgquestioncontinues{若采用转发（旁路）技术处理数据冒险，采用硬件阻塞方式处理控制冒险，则在指令 I1～I4 的执行过程中，发生流水线阻塞的指令有（\quad）。}
+\bookchoices[mode=four]{仅 I3}{仅 I2、I4}{仅 I3、I4}{仅 I2、I3、I4}
+\bookquestion{【2024 统考真题】对于采用“取指、译码/取数、执行、访存、写回”5 段流水线的 RISC 数据通路，下列关于指令流水线数据冒险处理的叙述中，错误的是（\quad）。}\label{ex:pipeline-q31}
+\bookchoices[mode=vertical]{相邻两条指令中的操作数相关可能引起数据冒险}{在数据相关的指令间插入“气泡”能避免数据冒险}{所有数据冒险都可以通过加入转发（旁路）电路解决}{所有数据冒险都能通过调整指令顺序和插入 nop 指令解决}
+\bookquestion{【2025 统考真题】下列关于 CPI 和 CPU 时钟周期的叙述中，错误的是（\quad）。}\label{ex:pipeline-q32}
+\bookchoices[mode=vertical]{不同类型指令的 CPI 可能不一样}{程序的 CPI 与 Cache 缺失率无关}{单周期 CPU 的时钟周期以最耗时指令所用时间为准}{流水线 CPU 的时钟周期以最长流水段所用时间为准}
+

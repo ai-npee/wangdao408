@@ -1,0 +1,56 @@
+\begin{tikzpicture}[ds list diagram,scale=.90]
+\foreach \state/\x/\y in {1/45/0,2/238/0,3/4/-67,4/157/-67,5/310/-67}{
+  \begin{scope}[shift={(\x,\y)}]
+    \node[inner sep=0pt] at(0,10){\hypertarget{ds-move-\state}{}};
+    \DSCompactNode{0}{0}{head}
+    \foreach \i in {1,2,3,4}{\ifnum\i=4\ifnum\state>3\else\DSCompactNode{\i*27}{0}{}\fi\else\DSCompactNode{\i*27}{0}{}\fi}
+    \foreach \i in {0,1,2,3}{
+      \ifnum\state=3
+        \ifnum\i=2
+          \draw[densely dashed,->](73,0)--(81,0);
+          \node at(77,0){$\times$};
+        \else \draw[->](\i*27+19,0)--(\i*27+27,0);\fi
+      \else\ifnum\state>3
+        \ifnum\i=0
+          \ifnum\state=4\draw[->](19,0)--(27,0);\else\node at(23,0){$\times$};\fi
+        \else\ifnum\i<3\draw[->](\i*27+19,0)--(\i*27+27,0);\fi\fi
+      \else\draw[->](\i*27+19,0)--(\i*27+27,0);\fi\fi
+    }
+    \ifnum\state<4 \draw[->](127,0)--(136,0);\else\draw[->](100,0)--(109,0);\fi
+    \draw[densely dashed,->](9.5,-18)--(9.5,-6);
+    \node at(9.5,-23){\texttt{h}};
+    \ifnum\state<5
+      \node at(63.5,-23){\texttt{p}};\draw[densely dashed,->](63.5,-18)--(63.5,-6);
+    \fi
+    \ifnum\state=5
+      \node at(63.5,-23){\texttt{p}};\draw[densely dashed,->](63.5,-18)--(63.5,-6);
+    \fi
+    \ifnum\state>1\ifnum\state<4
+      \node at(90.5,-23){\texttt{q}};\draw[densely dashed,->](90.5,-18)--(90.5,-6);
+    \fi\fi
+    \ifnum\state=3
+      \draw[->](68,6)--(68,15)--(117,15)--(117,6);
+    \fi
+    \ifnum\state>3
+      \DSCompactNode{22}{-29}{}
+      \draw[->](41,-29)--(36,-29)--(36,-6);
+      \node at(31.5,-51){\texttt{q}};
+      \draw[densely dashed,->](31.5,-45)--(31.5,-35);
+      \ifnum\state=4
+        \draw[densely dashed,->](41,-29)--(89,-29)--(89,-6);
+        \node at(65,-29){$\times$};
+      \else
+        \draw[->](14,-6)--(14,-29)--(22,-29);
+      \fi
+    \fi
+    \ifnum\state=1\node at(68,-33){\bookcircled{1}初始状态};\fi
+    \ifnum\state=2\node at(68,-33){\bookcircled{2}执行\texttt{q=p->next}后};\fi
+    \ifnum\state=3\node at(64,-59){\bookcircled{3}执行\texttt{p->next=q->next}后};\fi
+    \ifnum\state=4\node at(64,-59){\bookcircled{4}执行\texttt{q->next=h->next}后};\fi
+    \ifnum\state=5\node at(64,-59){\bookcircled{5}执行\texttt{h->next=q}后};\fi
+  \end{scope}
+}
+\foreach \x/\y in {199/-16,143/-96,296/-96}{
+ \draw[fill=black!16](\x-5,\y-2)--(\x+8,\y-2)--(\x+8,\y-5)--(\x+13,\y)--(\x+8,\y+5)--(\x+8,\y+2)--(\x-5,\y+2)--cycle;
+}
+\end{tikzpicture}%

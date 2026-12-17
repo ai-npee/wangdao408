@@ -1,0 +1,33 @@
+% Source page: pages-309; B+ tree chart and B-tree choices 01–08.
+\bookfigure{figures/b-plus-tree-linked-leaves}{B+树结构示意图}{fig:b-plus-tree-linked-leaves}
+\begin{booktext}
+B+树的查找、插入和删除操作与 B 树基本类似。\textbf{区别在于：}在查找过程中，即使在非叶结点中遇到与给定关键字相等的值，也不会终止查找，而是继续向下，直到到达对应的叶结点为止。因此，\textbf{无论查找成功与否，每次查找都对应一条从根结点到某个叶结点的路径}。
+\end{booktext}
+\booksubsection{本节试题精选}\label{subsec:b-tree-questions}
+\bookgroup{单项选择题}
+\begin{dssidetext}[266bp]
+\DSLongQuestion{\bookxref{fig:b-tree-order-question-01}{右图}所示是一棵（\quad）。}
+\setcounter{wdoption}{0}
+\wdrow{\wdoptionbox{127bp}{4 阶 B 树}\wdoptionbox{94bp}{3 阶 B 树}}
+\wdrow{\wdoptionbox{127bp}{4 阶 B+树}\wdoptionbox{94bp}{\bookkai{无法确定}}}
+\end{dssidetext}\DSSideUnnumbered{141bp}{fig:b-tree-order-question-01}{\input{figures/b-tree-order-question-01}}
+\DSLongQuestion{下列关于 $m$ 阶 B 树的说法中，错误的是（\quad）。}
+\DSGraphChoices[vertical]{根结点至多有 $m$ 棵子树}{所有叶结点都在同一层次上}{非叶结点至少有 $m/2$（$m$ 为偶数）或 $(m+1)/2$（$m$ 为奇数）棵子树}{根结点中的数据是有序的}
+\DSLongQuestion{下列关于高度为 3 的 3 阶 B 树的说法中，正确的是（\quad）。}
+\begin{dsromansteps}
+\item 每个内部结点至少有两棵非空子树
+\item 树中每个结点至多有 2 个关键字
+\item 树中最多能存储 26 个关键字
+\item 插入一个元素引起 B 树结点分裂后，树的高度变为 4
+\end{dsromansteps}
+\bookchoices[mode=four]{I、II}{I、II、III}{III、IV}{I、II、IV}
+\DSLongQuestion{在一棵 $m$ 阶 B 树中做插入操作前，若一个结点中的关键字个数等于（\quad），则插入操作后必须分裂成两个结点；在一棵 $m$ 阶 B 树中做删除操作前，若一个结点中的关键字个数等于（\quad），则删除操作后可能需要同它的左兄弟或右兄弟结点合并成一个结点。}
+\bookchoices[mode=two]{$m$，$\lceil m/2\rceil-2$}{$m-1$，$\lceil m/2\rceil-1$}{$m+1$，$\lceil m/2\rceil$}{$m/2$，$\lceil m/2\rceil+1$}
+\DSLongQuestion{具有 $n$ 个关键字的 $m$ 阶 B 树，应有（\quad）个叶结点。}
+\bookchoices[mode=four]{$n+1$}{$n-1$}{$mn$}{$nm/2$}
+\DSLongQuestion{高度为 5 的 3 阶 B 树至少有（\quad）个结点，至多有（\quad）个结点。}
+\bookchoices[mode=four]{32}{31}{120}{121}
+\DSLongQuestion{含有 $n$ 个非叶结点的 $m$ 阶 B 树中至少包含（\quad）个关键字。}
+\setcounter{wdoption}{0}\wdrow{\wdoptionbox{87bp}{$n(m+1)$}\wdoptionbox{87bp}{$n$}\wdoptionbox{88bp}{$n(\lceil m/2\rceil-1)$}\wdoptionbox{116bp}{$(n-1)(\lceil m/2\rceil-1)+1$}}
+\DSLongQuestion{已知一棵 5 阶 B 树中共有 53 个关键字，则树的最大高度为（\quad），最小高度为（\quad）。}
+\bookchoices[mode=four]{2}{3}{4}{5}

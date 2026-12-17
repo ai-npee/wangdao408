@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.5bp,font=\wdsize{7.25}{9}]
+\input{figures/question_devices}
+\input{figures/ch4_exercise_devices}
+\draw[dashed,line width=.87bp,rounded corners=15bp](-129,1)rectangle(-12,89) (12,1)rectangle(129,89);
+\foreach \x in {-101,-41,40,100}{\draw[line width=.68bp](\x,30)circle(28.8bp);}
+\draw(-71,82)--(71,82);
+\draw(-71,82)--(-98,53)--(-119,19) (-98,53)--(-82,19) (-71,82)--(-38,53)--(-59,19) (-38,53)--(-22,19)
+(71,82)--(41,53)--(20,19) (41,53)--(57,19) (71,82)--(102,53)--(81,19) (102,53)--(118,19);
+\pic[scale=.83]at(0,82){router};
+\foreach \x in {-71,71}{\pic[scale=.81]at(\x,83){reviewswitch=0};}
+\foreach \x in {-98,-38,41,102}{\pic[scale=.8]at(\x,53){reviewswitch=1};}
+\foreach \x in {-119,-59,20,81}{\pic[scale=.72]at(\x,18){reviewpc};}
+\foreach \x in {-82,-22,57,118}{\pic[scale=.71]at(\x,18){laptop};}
+\draw[dashed,line width=.8bp](136,80)--(156,80);
+\draw[line width=.7bp](136,70)--(156,70);
+\node[anchor=west,inner sep=0bp]at(160,80){广播域};
+\node[anchor=west,inner sep=0bp]at(160,70){冲突域};
+\end{tikzpicture}

@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.7}{9.65},line width=.55bp,>=Stealth]
+\path[use as bounding box] (-50,-10) rectangle (220,68);
+\draw[->] (0,0)--(218,0) node[below left,inner sep=.9bp]{\(t\)};
+\draw (0,-5)--(0,0);
+\node[anchor=east,inner sep=3.5bp] at (0,0){主存工作时间};
+\node[anchor=east,inner sep=3.5bp] at (0,49){\shortstack{CPU控制\\并使用主存}};
+\node[anchor=east,inner sep=3.5bp] at (0,23){\shortstack{DMA控制\\并使用主存}};
+\ifcase\orgdmatiming
+ \foreach \x in {0,74,163}{\draw[dashed] (\x,0)--(\x,67);}
+ \draw (0,49)--(74,49) (163,49)--(218,49);
+ \draw[<->] (74,49)--(163,49) node[fill=white,inner sep=2.3bp,midway]{CPU不执行程序};
+ \draw[<->] (0,23)--(74,23) node[fill=white,inner sep=1.6bp,midway]{DMA不工作};
+ \draw (74,23)--(163,23);
+ \draw[<->] (74,12.2)--(163,12.2) node[anchor=south,inner sep=1.3bp,midway]{DMA工作};
+ \node[inner sep=0] at (191,23){DMA不工作};
+\or
+ \draw[dashed] (0,0)--(0,67);
+ \foreach \x in {0,40,60,80,120,140,180}{\draw (\x,49)--++(19.5,0);}
+ \foreach \x in {20,100,160}{\draw (\x,23)--++(19.5,0);}
+\or
+ \foreach \x in {0,40,80,120,160,200}{\draw[dashed] (\x,0)--(\x,67);}
+ \foreach \x in {0,40,80,120,160}{\draw (\x,23)--++(19.5,0);}
+ \foreach \x in {20,60,100,140,180}{\draw (\x,49)--++(19.5,0);}
+\fi
+\end{tikzpicture}
+

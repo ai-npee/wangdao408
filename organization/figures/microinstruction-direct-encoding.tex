@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.8}{9.25},line width=.65bp,>={Stealth[length=4.4bp,width=3.35bp]}]
+\path[use as bounding box] (-1,-1) rectangle (175,41);
+\draw (0,12.1) rectangle (174.3,25.9);
+\foreach \x in {13,26,38.8,51.5,64,76.8,89.7,102.3,114.9,127.5}{\draw (\x,12.1)--(\x,25.9);}
+\node at (151,19){下地址};
+\draw (0,12.1)--(0,.6) (127.5,12.1)--(127.5,.6);
+\draw[<-] (0,5.4)--(48.9,5.4);
+\draw[->] (78.7,5.4)--(127.5,5.4);
+\node at (63.75,5.5){操作控制};
+\foreach \x in {7,19.4,32.5,95.2,108,120.5}{\draw[->] (\x,25.9)--(\x,35);}
+\node at (64,36.8){控制信号};\node at (64,29.4){\(\cdots\)};
+\end{tikzpicture}

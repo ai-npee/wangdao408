@@ -1,0 +1,27 @@
+% Source page: pages-264; Chapter 7 opening, exam outline and first definition.
+\bookchapter{查\quad 找}\label{ch:searching}
+\bookrole{考纲内容}
+\begin{bookoutline}
+\item 查找的基本概念
+\item 顺序查找法
+\item 分块查找法
+\item 折半查找法
+\item 树形查找
+\bookdetail{二叉搜索树；平衡二叉树；红黑树}
+\item B 树及其基本操作、B+树的基本概念
+\item 散列（Hash）表
+\item 查找算法的分析及应用
+\end{bookoutline}
+\bookrole{知识框架}
+\begin{bookmap}
+\input{figures/searching-chapter-map}
+\end{bookmap}
+\bookrole{复习提示}
+\begin{booktext}
+本章是考研命题的重点。对于折半查找，应掌握折半查找的过程、构造判定树、分析平均查找长度等。对于二叉排序树、二叉平衡树和红黑树，要了解它们的概念、性质和相关操作等。B 树和 B+树是本章的难点。对于 B 树，考研大纲要求掌握插入、删除和查找的操作过程；对于 B+树，仅要求了解其基本概念和性质。对于散列查找，应掌握散列表的构造、冲突处理方法（各种方法的处理过程）、查找成功和查找失败的平均查找长度、散列查找的特征和性能分析。
+\end{booktext}
+\Needspace{62bp}
+\booksection{查找的基本概念}\label{sec:searching-basics}
+\begin{booktext}
+\begin{booksteps}
+\item 查找。在数据集合中寻找满足某种条件的数据元素的过程称为查找。查找的结果一般分为两种：一是查找成功，即在数据集合中找到了满足条件的数据元素；二是查找失败。%

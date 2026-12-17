@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.7}{9.25},line width=.65bp]
+\path[use as bounding box] (-1,-1) rectangle (304,55);
+\draw (0,12) rectangle (302.4,26.4);
+\foreach \x in {43.2,86.4,129.6,172.8,216,259.2}{\draw (\x,12)--(\x,26.4);}
+\foreach \x/\n/\b in {21.6/5/3,64.8/8/4,108/2/2,151.2/15/4,194.4/22/5}{
+\node at (\x,47.6){\n\ 个};\node at (\x,33.7){微命令};\node at (\x,4){\b\ 位};}
+\node at (237.6,47.6){2 个};\node at (237.6,33.7){判断条件};\node at (280.8,33.7){后继地址};
+\node at (237.6,19.2){条件测试};\node at (280.8,19.2){后继地址};
+\node at (237.6,4){2 位};\node at (280.8,4){8 位};
+\end{tikzpicture}

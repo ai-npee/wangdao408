@@ -1,0 +1,45 @@
+% Source page: pages-059
+位位号之和。另外，检验位不需要再被检验。分组形成的检验关系\bookxref{tab:hamming-parity-groups}{如下}。
+\end{booktext}
+\NetUnnumbered{figures/hamming_parity_groups}{tab:hamming-parity-groups}
+\NetParenPoint{检验位取值}
+\begin{booktext}
+检验位 \(P_i\) 的值为其对应校验组中所有位（含信息位）求异或（\bookbold{偶校验结果}）。
+
+根据（3）中的分组有
+\[
+\begin{array}{r@{\;}l@{\qquad}c@{\qquad}l}
+P_1&\text{检验 }D_1,D_2,D_4 &\to&P_1=D_1\oplus D_2\oplus D_4=0\oplus1\oplus1=0\\
+P_2&\text{检验 }D_1,D_3,D_4 &\to&P_2=D_1\oplus D_3\oplus D_4=0\oplus0\oplus1=1\\
+P_3&\text{检验 }D_2,D_3,D_4 &\to&P_3=D_2\oplus D_3\oplus D_4=1\oplus0\oplus1=0
+\end{array}
+\]
+\noindent 因此，1010 对应的海明码为 101\underline{\bookbold{0}}0\underline{\bookbold{10}}（下划线为检验位，其余为信息位）。
+\end{booktext}
+\NetParenPoint{海明码的检验原理}
+\begin{booktext}
+每个检验组分别利用检验位和参与形成该检验位的信息位进行奇偶检验检查，构成 \(k\) 个检验方程：
+\[
+\begin{array}{l}
+S_1=P_1\oplus D_1\oplus D_2\oplus D_4\\
+S_2=P_2\oplus D_1\oplus D_3\oplus D_4\\
+S_3=P_3\oplus D_2\oplus D_3\oplus D_4
+\end{array}
+\]
+\noindent 若 \(S_3S_2S_1\) 的值为“000”，表示无错误；否则表示出错，且这个数就是错误位的位号，如 \(S_3S_2S_1=001\)，表示第 1 位出错，即 \(H_1\) 出错，直接将其取反即可达到纠错的目的。
+
+海明码的优势在于：通过少量冗余检验位，可实现单比特错误的自动定位与纠正。
+\end{booktext}
+\booksubsection{本节习题精选}
+\bookgroup{单项选择题}
+\bookquestion{下列有关数据链路层差错控制的叙述中，错误的是（\quad）。}
+\bookchoices[mode=vertical]{数据链路层只能提供差错检测，而不提供对差错的纠正}{奇偶检验码只能检测出错误而无法对其进行修正，也无法检测出双位错误}{CRC 检验码可以检验出所有的单比特错误}{海明码可以纠正一位差错}
+\bookquestion{下列关于奇偶检验码特征的描述中，正确的是（\quad）。}
+\bookchoices[mode=two]{只能检查出奇数个比特的错误}{能检查出任意比特的错误}{比 CRC 检验更可靠}{只能检查出偶数个比特的错误}
+\bookquestion{字符 S 的 ASCII 编码从低到高依次为 1100101，采用奇检验，在下述收到的传输后字符中，错误（\quad）不能检测。}
+\bookchoices[mode=four]{11000011}{11001010}{11001100}{11010011}
+\bookquestion{为纠正 2 比特错误，编码的码距至少应为（\quad）。}
+\bookchoices[mode=four]{2}{3}{4}{5}
+\bookquestion{对于 10 位要传输的数据，若采用海明码检验，则需要增加的冗余信息位数是（\quad）。}
+\bookchoices[mode=four]{3}{4}{5}{6}
+\bookquestion{下列关于循环冗余检验的说法中，错误的是（\quad）。}

@@ -1,0 +1,55 @@
+% Source page: pages-077
+\begin{booktext}
+队列的顺序存储类型可定义为
+\end{booktext}
+\begin{dsbalancedcode}
+#define MaxSize 50              //定义队列中元素的最大个数
+typedef struct{
+    ElemType data[MaxSize];     //用数组存放队列元素
+    int front,rear;             //队首指针和队尾指针
+}SqQueue;
+\end{dsbalancedcode}
+\begin{booktext}
+\textbf{初始状态}：\texttt{Q.front=Q.rear=0}。
+
+\textbf{入队操作}：当队列未满时，先将元素存入队尾，再将队尾指针加 1。
+
+\textbf{出队操作}：当队列非空时，先取出队首元素，再将队首指针加 1。
+
+如\booksubfigref{fig:sequential-queue-states}{1}所示，初始时空队列满足 \texttt{Q.front==Q.rear==0}，该条件可作为\textbf{判空依据}。
+\end{booktext}
+\bookfigure{figures/sequential-queue-states}{队列的操作}{fig:sequential-queue-states}
+\begin{booktext}
+然而，能否以 \texttt{Q.rear==MaxSize} 作为队满条件呢？显然不能。如\booksubfigref{fig:sequential-queue-states}{4}所示，队列中仅剩一个元素，但 \texttt{rear} 已达 \texttt{MaxSize}，若此时继续入队，则会出现“上溢”。但这种溢出并非真正溢出，实际上数组中仍有空闲单元，因此称此现象为\textbf{假溢出}。
+\end{booktext}
+
+\bookpoint{循环队列}
+\begin{booktext}
+为了解决顺序队列的假溢出问题，引入\textbf{循环队列}：将顺序存储空间在逻辑上组织为环状结构。当指针到达数组末尾时，自动回到起始位置，这可通过取模运算（\texttt{\%}）实现。
+\booktrack{特定条件下循环队列队头/队尾指针的初值（2011）}
+\textbf{初始状态}：\texttt{Q.front=Q.rear=0}。
+
+\textbf{队首指针进 1}：\texttt{Q.front=(Q.front+1)\%MaxSize}。
+
+\textbf{队尾指针进 1}：\texttt{Q.rear=(Q.rear+1)\%MaxSize}。
+
+\textbf{队列长度}：\texttt{(Q.rear+MaxSize-Q.front)\%MaxSize}。
+
+\textbf{出入队操作}：指针均按顺时针方向移动（见\bookfigref{fig:circular-queue-flow}）。
+\booktrack{循环队列判空/满的条件（2014）}
+那么，循环队列判空和判满的条件是什么呢？队空条件显然为 \texttt{Q.front==Q.rear}。但当入队速度远快于出队时，\texttt{rear} 会追上 \texttt{front}，此时同样满足 \texttt{Q.front==Q.rear}，却表示队满。因此，仅凭 \texttt{front==rear} 无法区分队空与队满。循环队列出入队的示意图如\bookfigref{fig:circular-queue-flow} 所示。
+
+为解决这一问题，常用以下三种方法：
+\end{booktext}
+\begin{booksteps}
+\item \textbf{牺牲一个存储单元}：入队时少用一个存储单元，这是一种较为普遍的做法，约定以“队尾指针的下一位置为队首”作为队满标志，如\DSQueueExampleRef{d2}所示。
+
+\textbf{队满条件}：\texttt{(Q.rear+1)\%MaxSize==Q.front}。
+
+\textbf{队空条件}：\texttt{Q.front==Q.rear}。
+
+\textbf{队列中元素个数}：\texttt{(Q.rear-Q.front+MaxSize)\%MaxSize}。
+\item \textbf{增设 \texttt{size} 成员}：记录当前元素个数。若入队成功，则 \texttt{size++}，若出队成功，则 \texttt{size--}。
+
+\textbf{队空条件}：\texttt{Q.size==0}。
+% The step continues across the original page boundary.

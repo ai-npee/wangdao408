@@ -1,0 +1,16 @@
+\item 若操作码 0010B 表示加法操作（助记符为 add），寄存器 R4 和 R5 的编号分别为 100B 和 101B，R4 的内容为 1234H，R5 的内容为 5678H，地址 1234H 中的内容为 5678H，5678H 中的内容为 1234H，则汇编语句“add (R4), (R5)+”（逗号前为源操作数，逗号后为目的操作数）对应的机器码是什么（用十六进制表示）？该指令执行后，哪些寄存器和存储单元的内容会改变？改变后的内容是什么？
+\end{booksteps}
+\bookquestion{【2013 统考真题】某计算机采用 16 位定长指令字格式，其 CPU 中有一个标志寄存器，其中包含进位/借位标志 CF、零标志 ZF 和符号标志 NF。假定为该机设计了条件转移指令，其\bookxref{fig:conditional-branch-format}{格式}如下：}\label{ex:addressing-comprehensive-q04}
+\bookgrid{\orgmaptarget{fig:conditional-branch-format}{\def\orgconditionalformatmode{1}\input{figures/addressing-conditional-branch-formats}}}
+\orgquestioncontinues{其中，00000 为操作码 OP；C、Z 和 N 分别为 CF、ZF 和 NF 的对应检测位，某检测位为 1 时表示需检测对应标志，需检测的标志位中只要有一个为 1 就转移，否则不转移。例如，若 $\mathrm C=1$，$\mathrm Z=0$，$\mathrm N=1$，则需检测 CF 和 NF 的值，当 $\mathrm{CF}=1$ 或 $\mathrm{NF}=1$ 时发生转移；OFFSET 是相对偏移量，用补码表示。转移执行时，转移目标地址为 $(\mathrm{PC})+2+2\times\mathrm{OFFSET}$；顺序执行时，下一条指令地址为 $(\mathrm{PC})+2$。请回答下列问题：}
+\begin{booksteps}
+\item 该计算机存储器是按字节编址还是按字编址？该条件转移指令向后（反向）最多可转移多少条指令？
+\item 某条件转移指令的地址为 200CH，指令内容如下\bookxref{fig:conditional-branch-instance}{图}所示，若该指令执行时 $\mathrm{CF}=0$，$\mathrm{ZF}=0$，$\mathrm{NF}=1$，则该指令执行后 PC 的值是多少？若该指令执行时 $\mathrm{CF}=1$，$\mathrm{ZF}=0$，$\mathrm{NF}=0$，则该指令执行后 PC 的值又是多少？请给出计算过程。
+\bookgrid{\orgmaptarget{fig:conditional-branch-instance}{\def\orgconditionalformatmode{2}\input{figures/addressing-conditional-branch-formats}}}
+\item 实现“无符号数比较小于或等于时转移”功能的指令中，C、Z 和 N 应各是什么？
+\item 以下是该指令对应的数据通路示意\bookxref{fig:conditional-branch-datapath}{图}，要求给出\bookxref{fig:conditional-branch-datapath}{图中}部件\bookcircled{1}～\bookcircled{3}的名称或功能说明。
+\bookgrid{\orgmaptarget{fig:conditional-branch-datapath}{\input{figures/addressing-conditional-branch-datapath}}}
+\end{booksteps}
+\bookquestion{【2021 统考真题】假定计算机 M 字长为 16 位，按字节编址，连接 CPU 和主存的系统总线中地址线为 20 位、数据线为 8 位，采用 16 位定长指令字，\bookxref{fig:addressing-mixed-instruction-types}{指令格式及说明}如下：}\label{ex:addressing-comprehensive-q05}
+\bookgrid{\orgmaptarget{fig:addressing-mixed-instruction-types}{\input{figures/addressing-mixed-instruction-types}}}
+

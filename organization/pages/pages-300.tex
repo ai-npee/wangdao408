@@ -1,0 +1,35 @@
+平均消耗 4 个时钟周期，故每秒用于 I/O 的时钟周期数为 $5\times10^5\times10\times4=2\times10^7$；CPU 主频为 500MHz（每秒 $5\times10\square$ 个时钟周期），因此 I/O 时间占比为 $(2\times10^7)\div(5\times10\square)=4\%$。
+
+程序查询方式的优点是设计简单、硬件开销小。缺点是 CPU 需耗费大量时间进行查询与等待，且在同一时间段内只能与一台外设通信，导致 CPU 与外设串行工作，效率很低。
+\end{booktext}
+\booksubsection{程序中断方式}\label{subsec:io-program-interrupt}
+\bookpoint{程序中断的基本概念}
+\begin{booktext}
+\bookkai{程序中断}是指在计算机执行程序的过程中，当出现某些急需处理的外部事件或内部异常时，CPU 暂停当前程序的执行，转去处理该事件或异常；处理完毕后，再返回到原程序的断点处继续执行。中断技术最初被用于实现主机与 I/O 设备之间的异步通信。
+\end{booktext}
+\booktrack{中断方式的特点（2022、2023）}
+\begin{booktext}
+随着计算机系统的发展，中断技术被赋予了多种重要功能，主要包括：
+\end{booktext}
+\begin{bookcircledsteps}
+\item 实现 CPU 与 I/O 设备的并行工作。
+\item 处理硬件故障和软件异常。
+\item 支持人机交互（如键盘输入、鼠标点击）。
+\item 支撑多道程序与分时操作系统的任务切换。
+\item 满足实时系统对快速响应的需求。
+\item 实现用户程序向操作系统的切换（如通过软中断或系统调用指令）。
+\item 在多处理器系统中协调各处理器间的通信与任务迁移。
+\end{bookcircledsteps}
+\begin{booktext}
+\bookbold{中断的基本工作思想：}当前进程发起 I/O 操作时，会启动相应外设，并主动进入阻塞状态；CPU 随即转而执行就绪队列中的另一进程，实现外设与 CPU 的并行工作。外设完成数据准备后，主动向 CPU 发出中断请求。CPU 响应后，暂停当前指令流，保存现场，并转入中断服务程序，完成主机与外设之间的数据传送。数据传送结束后，CPU 恢复被中断进程的现场，并返回断点处继续执行。此后，外设与 CPU 再次并行工作，如\bookfigref{fig:program-interrupt-lanes} 所示。
+\end{booktext}
+\bookfigure{figures/program-interrupt-lanes}{程序中断方式示意图}{fig:program-interrupt-lanes}
+\booktrack{程序中断的效率分析及相关计算（2009、2014、2016、2018、2019）}
+\begin{orgexample}{ex:io-interrupt-throughput}
+假设计算机主频为 500MHz、CPI 为 4，某外设的数据传输速率为 40MB/s，其 I/O 接口配备一个 32 位数据缓冲寄存器。在中断 I/O 方式下，若每次中断响应与中断处理共需至少 400 个时钟周期，则该外设能否采用中断 I/O 方式？为什么？
+\end{orgexample}
+\orgsolution
+\begin{booktext}
+中断响应与中断处理所需时间为 $400\times1/500\mathrm{M}=0.8\mu\mathrm{s}$。外设填满（4B）缓冲区所需时间为 $4\mathrm{B}\div40\mathrm{MB/s}=0.1\mu\mathrm{s}$。由于外设准备数据的时间（$0.1\mu\mathrm{s}$）远小于中断处理时间（$0.8\mu\mathrm{s}$），若采用每 32 位触发一次中断的方式，则新数据将在 CPU 处理完前次中断前就已到达，导致缓冲区被覆盖而丢失数据。因此，该高速外设不适合直接使用单字中断方式。
+\end{booktext}
+

@@ -1,0 +1,43 @@
+% Source printed p296.
+\booksubpoint{空闲盘块链}
+\begin{booktext}
+空闲盘块链以\bookbold{单个盘块}为单位，将所有空闲盘块链接成一条链，每个盘块包含一个指向下一个空闲盘块的指针。\bookbold{分配时}：从链首依次摘下所需数量的盘块分配给用户。\bookbold{回收时}：将释放的盘块逐个插入链尾。
+
+空闲盘块链的\bookbold{优点}：单个盘块的分配与回收操作极为简单。\bookbold{缺点}：为一个文件分配多个盘块需要多次访问链表，效率较低；且由于管理粒度细，空闲盘块链通常较长，管理开销大。
+\end{booktext}
+\booksubpoint{空闲盘区链}
+\begin{booktext}
+空闲盘区链以\bookbold{空闲盘区}（一组连续的盘块）为单位构建链表。每个盘区包含两项信息：本盘区的盘块数和指向下一个空闲盘区的指针。\bookbold{分配时}：采用与内存动态分区分配类似的策略（如首次适应算法），查找满足需求的空闲盘区进行分配。\bookbold{回收时}：需要判断回收区是否与链表中相邻的空闲盘区在物理上连续，若相邻则合并，从而有效减少外部碎片。
+
+空闲盘区链的优缺点与空闲盘块链恰好相反，\bookbold{优点}：分配与回收的效率较高，且空闲盘区链的长度较短。\bookbold{缺点}：分配与回收的过程较为复杂，需要处理盘区的分割与合并操作。
+\end{booktext}
+\bookpoint{位示图法}
+\booktrack{位示图的应用及相关计算（2010、2014、2015、2023）}
+\begin{booktext}
+\bookkai{位示图法}利用二进制的一位来表示磁盘中一个盘块的使用状态：磁盘上的每个盘块均对应位示图中的一个比特位。当该位为\bookbold{“0”}时，表示对应盘块空闲；为\bookbold{“1”}时，表示已被分配。因此，一个由 \(m\times n\) 位组成的位示图，恰好可描述 \(m\times n\) 个盘块的使用情况，如\bookfigref{fig:os-free-block-bitmap}所示。
+
+\bookkai{盘块的分配：}
+\end{booktext}
+\begin{booksteps}
+\item 顺序扫描位示图，查找一个（或一组）值为\bookbold{“0”}的位。
+\item 将找到的一个（或一组）比特位转换为对应的盘块号。假设该位位于位示图中的第 \(i\) 行、第 \(j\) 列（行、列编号从 1 开始），每行包含 \(n\) 位，则对应盘块号 \(b\) 按下式计算：
+\[
+b=n(i-1)+j
+\]
+\item 修改位示图，置 \(\mathrm{map}[i,j]=1\)。
+\end{booksteps}
+\bookfigure{figures/os-04-21}{位示图法示意图}{fig:os-free-block-bitmap}
+\begin{booktext}
+\bookkai{盘块的回收：}
+\end{booktext}
+\begin{booksteps}
+\item 将回收盘块的盘块号 \(b\) 转换为位示图中的行号和列号。计算公式为
+\[
+i=(b-1)\;\mathrm{DIV}\;n+1
+\]
+\[
+j=(b-1)\;\mathrm{MOD}\;n+1
+\]
+\item 修改位示图，置 \(\mathrm{map}[i,j]=0\)。
+\end{booksteps}
+\booknotice{本书中位示图的行和列均从 1 开始编号。若题目指定从 0 开始，则上述公式需要相应调整。}

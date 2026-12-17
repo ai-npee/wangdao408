@@ -1,0 +1,33 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,line join=round,every node/.style={font=\fontsize{7.5bp}{8.6bp}\selectfont,inner sep=1.1bp}]
+\input{figures/sliding_window_base.tex}
+\newcommand\NetRWindow[3]{%
+ \fill[black!14](#1,-6)rectangle(#2,16);
+ \NetFrameWindowRows{#1}{#2}{#3}
+ \draw[line width=.52bp](#1,-6)rectangle(#2,16);
+ \draw[line width=.45bp](#1,16)--(#1,30) (#2,16)--(#2,30);
+ \draw[->,line width=.54bp](#1-20,23)--(#1,23);
+ \draw[->,line width=.54bp](#2+25,23)--(#2,23);
+ \node at({(#1+#2)/2},23){\(W_{\mathrm R}\)};
+ \draw[-{Triangle[open,length=5bp,width=4bp]},line width=.54bp](#2,14)--(#2+21,14);
+}
+\begin{scope}
+\NetRWindow{0}{28}{a}
+\NetWindowBrace{28}{324}{不允许接收这些帧}
+\draw[->,line width=.45bp](14,-14)--(14,-6);
+\node[anchor=north] at(16,-15){准备接收0号帧};
+\end{scope}
+\begin{scope}[yshift=-66bp]
+\NetRWindow{28}{56}{b}
+\NetWindowBrace{56}{324}{不允许接收这些帧}
+\draw[->,line width=.45bp](14,-12)--(14,-.9) (42,-15)--(42,-6);
+\node[anchor=north] at(13,-12){已收到};
+\node[anchor=north,align=center] at(43,-15){准备接收\\1号帧};
+\end{scope}
+\begin{scope}[yshift=-130bp]
+\NetRWindow{112}{140}{c}
+\NetWindowBrace{0}{112}{已收到}
+\NetWindowBrace{140}{324}{不允许接收这些帧}
+\draw[->,line width=.45bp](126,-13)--(126,-6);
+\node[anchor=north] at(128,-14){准备接收4号帧};
+\end{scope}
+\end{tikzpicture}%

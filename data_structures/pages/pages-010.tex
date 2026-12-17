@@ -1,0 +1,55 @@
+% Source page: pages-010. Uncaptioned table concludes the previous answer.
+\bookgrid{\leavevmode\booktarget{tab:recursive-halving}\begin{tabular}{|c|c|c|}
+\hline
+循环变量 \texttt{i} & 单层循环语句 & 单层循环执行次数 \\ \hline
+\texttt{n} & \texttt{if(n==1) return 1;} & 1 \\ \hline
+\texttt{n/2} & \texttt{if(n==1) return 1;} & 1 \\ \hline
+\texttt{n/4} & \texttt{if(n==1) return 1;} & 1 \\ \hline
+$\cdots$ & $\cdots$ & $\cdots$ \\ \hline
+\texttt{1} & \texttt{if(n==1) return 1;} & 1 \\ \hline
+\end{tabular}}
+\bookanswer{A}\label{a:algorithm-12}
+\begin{booktext}
+基本运算（执行频率最高的语句）为 \texttt{x=2*x}，每执行一次，\texttt{x} 乘以 2，设执行次数为 $t$，则有 $2^{t+1}<n/2$，所以 $t<\log_2(n/2)-1=\log_2 n-2$，得 $T(n)=O(\log_2 n)$。
+\end{booktext}
+\bookanswer{B}\label{a:algorithm-13}
+\begin{booktext}
+本题求的是递归调用的时间复杂度，递归调用可视为多重循环，每次递归执行的基本语句是 \texttt{if(n<=1) return 1;}，因此，可以认为单层循环的执行次数为 1，共执行了 $n$ 次递归调用，总执行次数 $T=1+1+\cdots+1=n$，所以时间复杂度为 $O(n)$。
+\end{booktext}
+\bookgrid{\leavevmode\booktarget{tab:factorial-recursion}\begin{tabular}{|c|c|c|}
+\hline
+循环变量 \texttt{i} & 单层循环语句 & 单层循环执行次数 \\ \hline
+\texttt{n} & \texttt{if(n<=1) return 1;} & 1 \\ \hline
+\texttt{n-1} & \texttt{if(n<=1) return 1;} & 1 \\ \hline
+\texttt{n-2} & \texttt{if(n<=1) return 1;} & 1 \\ \hline
+$\cdots$ & $\cdots$ & $\cdots$ \\ \hline
+\texttt{1} & \texttt{if(n<=1) return 1;} & 1 \\ \hline
+\end{tabular}}
+\bookanswer{C}\label{a:algorithm-14}
+\begin{booktext}
+对于单层循环如 \texttt{for(j=1;j<=n;j++) count++;}，可以直接数出执行次数为 $n$，因此可将多层循环转换成多个并列的单层循环，且列出每个单层循环如下（假设 $t$ 为循环变量的幂次）：
+\end{booktext}
+\bookgrid{\leavevmode\booktarget{tab:loop-doubling-fixed-inner}\begin{tabular}{|c|c|c|}
+\hline
+循环变量 \texttt{k} & 单层循环语句 & 单层循环执行次数 \\ \hline
+$1$ & \texttt{for(j=1;j<=n;j++)} & $n$ \\ \hline
+$2^1$ & \texttt{for(j=1;j<=n;j++)} & $n$ \\ \hline
+$2^2$ & \texttt{for(j=1;j<=n;j++)} & $n$ \\ \hline
+$\cdots$ & $\cdots$ & $\cdots$ \\ \hline
+$2^t$ & \texttt{for(j=1;j<=n;j++)} & $n$ \\ \hline
+\end{tabular}}
+\begin{booktext}
+进入外层循环的条件是 $k\leqslant n$，当循环结束时，循环变量的幂次 $t$ 满足 $2^t\leqslant n<2^{t+1}$，即 $t\leqslant\log_2 n$。所以总执行次数 $T=n(t+1)=n\,(\log_2 n+1)$，时间复杂度为 $O(n\log_2 n)$。
+\end{booktext}
+\bookanswer{B}\label{a:algorithm-15}
+\begin{booktext}
+基本运算为 \texttt{sum+=++i}，等价于“\texttt{++i; sum=sum+i}”，每执行一次，\texttt{i} 都自增 1。当 \texttt{i=1} 时，\texttt{sum=0+1}；当 \texttt{i=2} 时，\texttt{sum=0+1+2}；当 \texttt{i=3} 时，\texttt{sum=0+1+2+3}，以此类推，得出 \texttt{sum=}\allowbreak$0+1+2+3+\cdots+i=(1+i)\times i/2$，可知循环次数 $t$ 满足 $(1+t)\cdot t/2<n$，故时间复杂度为 $O(n^{1/2})$。
+\end{booktext}
+\booknotice{统考真题中常将 $\log_2$ 书写为 $\log$，此时默认底数为 2。}
+\bookanswer{B}\label{a:algorithm-16}
+\begin{booktext}
+假设第 $k$ 次循环终止，则第 $k$ 次执行时，$(x+1)^2>n$，$x$ 的初始值为 0，第 $k$ 次判断时，$x=k-1$，即 $k^2>n$，$k>\sqrt{n}$，因此该程序段的时间复杂度为 $O(n^{1/2})$。
+\end{booktext}
+\bookanswer{B}\label{a:algorithm-17}
+\begin{booktext}
+对于单层循环如 \texttt{for(j=0;j<=i;j++) sum++;}，可以直接数出执行次数为 $i$，因此可将多%

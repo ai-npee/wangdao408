@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.62bp,t/.style={font=\fontsize{7.45bp}{8.55bp}\selectfont,inner sep=0bp},>=Stealth]
+\foreach \r in {21,27,32.7,38.5,44.2,50,56.2}{\draw(0,0)circle(\r bp);}
+\foreach \a in {0,45,...,315}{\draw(0,0)--(\a:56.2);}
+\filldraw[fill=white](0,0)circle(10bp);
+\draw[->](45.4,29.1)--(59,46); \node[t,anchor=west]at(53.7,50){0号磁道};
+\draw[->](-29.2,10.5)--(-67.8,30.1); \node[t,anchor=east]at(-60,36){随机分布的某扇区};
+\draw[->](20.9,-12.7)--(66.3,-29.4); \node[t,anchor=west]at(67.4,-31){100号磁道};
+\fill(32.8,7.4)circle(3.75bp); \draw[line width=1.75bp](32.8,7.4)--(63.5,7.4);
+\node[t,anchor=west]at(67.4,7.4){磁头移动方向};
+\end{tikzpicture}

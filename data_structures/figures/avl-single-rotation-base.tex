@@ -1,0 +1,34 @@
+% Source page: pages-283; reusable coordinate family for the mirrored LL and RR schematics.
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,font=\wdsize{7.8}{9.1},every node/.style={inner sep=.7bp}]
+\tikzset{tn/.style={draw,circle,minimum size=14bp,line width=.65bp,inner sep=0bp}}
+\foreach \off/\step in {0/1,106/2,220/3}{
+ \begin{scope}[shift={(\off,0)},xscale=\DSAVLDirection]
+  \ifnum\step<3
+    \node[tn](a)at(0,0){$A$};\node[tn](b)at(-17,-20){$B$};
+    \draw(a)--(b);
+    \node at(-14,1){$\ifnum\step=1\DSAVLBalanceBefore\else\DSAVLBalanceAfter\fi$};
+    \node at(-31,-18){$\ifnum\step=1 0\else\DSAVLBalanceBefore\fi$};
+    \foreach \id/\height/\x/\y/\parent in {B\DSAVLBChild/{\ifnum\step=2 H+1\else H\fi}/-31/-38/b,B\DSAVLBMid/H/-3/-38/b,A\DSAVLALone/H/19/-17/a}{
+     \draw(\parent)--(\x,\y);\draw({\x-9},\y)rectangle({\x+9},{\y-16});
+     \draw({\x-9},{\y-12})--({\x+9},{\y-12});
+     \node at(\x,{\y-6}){\id};\node at(\x,{\y-21}){$\height$};
+    }
+    \ifnum\step=2
+     \draw[->,double=black!15,double distance=1.6bp,line width=.38bp](-8,-21)to[out=85,in=100](10,-19);
+    \fi
+  \else
+    \node[tn](b)at(0,0){$B$};\node[tn](a)at(24,-20){$A$};
+    \node at(10,3){0};\node at(34,-15){0};
+    \draw(b)--(a);
+    \foreach \id/\height/\x/\y/\parent in {B\DSAVLBChild/{H+1}/-22/-15/b,B\DSAVLBMid/H/9/-38/a,A\DSAVLALone/H/38/-38/a}{
+     \draw(\parent)--(\x,\y);\draw({\x-9},\y)rectangle({\x+9},{\y-16});
+     \draw({\x-9},{\y-12})--({\x+9},{\y-12});
+     \node at(\x,{\y-6}){\id};\node at(\x,{\y-21}){$\height$};
+    }
+  \fi
+ \end{scope}
+ \ifcase\step\or\node at(\off-5,-71){\booksubfig{插入结点前}};
+ \or\node at(\off-3,-71){\booksubfig{插入结点导致不平衡}};
+ \or\node at(\off+10,-71){\booksubfig{\DSAVLRotationCaption}};\fi
+}
+\end{tikzpicture}

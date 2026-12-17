@@ -1,0 +1,24 @@
+% Source page: pages-297; tree-search choice answers 17 continuation through 22 start.
+自平衡二叉树，选项 A 正确。两者的查找、插入、删除操作的时间复杂度都为 $O(\log_2 n)$，选项 B 正确。在红黑树中删除结点时，\bookxref{step:red-black-deletion-case-one}{情况 1}可能变为情况 \bookxref{step:red-black-deletion-case-two}{2}、\bookxref{step:red-black-deletion-case-three}{3} 或 \bookxref{step:red-black-deletion-case-four}{4}，\bookxref{step:red-black-deletion-case-two}{情况 2}会变为\bookxref{step:red-black-deletion-case-three}{情况 3}，可能会出现旋转次数超过 2 次的情况，选项 C 错误。从任一结点到每个叶结点的所有路径都包含相同数目的黑结点，没有两个连续的红结点，且叶结点是黑色的，这意味着在任一结点到其左右子树中最远和最近的叶结点之间，红结点的数目小于或等于黑结点的数目，路径长度之比不超过 2，选项 D 正确。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+红黑树的红结点数目最大可以是黑结点数目的 2 倍（如一棵有 3 个结点的红黑树，第 1 层为黑色，第 2 层为红色），选项 A 错误。从根结点出发到所有叶结点的黑结点数是相同的，若所有结点都是黑色，则一定是满二叉树，选项 B 正确。考虑某个黑结点，它可以有一个空叶结点孩子和一个非空红结点孩子，选项 C 错误。红黑树中可能存在红结点，根结点为红色的子树不是红黑树，选项 D 错误。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+红黑树是一种特殊的二叉排序树，选项 B 不满足二叉排序树的性质。选项 C 中，结点 2 的左右黑结点数不同。在选项 D 中，结点 3 的左右黑结点数不同。只有选项 A 满足红黑树的定义。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+关键字 1, 2, 3, 4, 5, 6, 7 依次插入红黑树后的形态变化\bookxref{fig:red-black-insert-ascending-answer-20}{如下}：
+\end{booktext}
+\begin{bookmap}\booktargettop{fig:red-black-insert-ascending-answer-20}{\input{figures/red-black-insert-ascending-answer-20}}\end{bookmap}
+\bookanswer{D}
+\begin{booktext}
+关键字 5, 4, 3, 2, 1 依次插入红黑树后的形态变化\bookxref{fig:red-black-insert-descending-answer-21}{如下}：
+\end{booktext}
+\begin{bookmap}\booktargettop{fig:red-black-insert-descending-answer-21}{\input{figures/red-black-insert-descending-answer-21}}\end{bookmap}
+\bookanswer{B}
+\begin{booktext}
+插入结点 2 且将其染成红色后违反不红红原则，并且叔结点是黑色，应进行 LL 旋转，将结%

@@ -1,0 +1,37 @@
+% Source page: pages-219
+\NetProofPage
+\wdrow{和路由器这两类网络互连设备可供选择。}
+\NetUnnumbered{figures/ch4_router_app3_devices}{fig:ch4-router-app3-devices}
+\wdrow{请回答下列问题：}
+\begin{NetPracticeSteps}
+\item 设备 1、设备 2 和设备 3 分别应选择什么类型的网络设备？
+\item 设备 1、设备 2 和设备 3 中，哪个设备的接口需要配置 IP 地址？为对应的接口配置正确的 IP 地址。
+\item 为确保主机 H1～H4 能够访问 Internet，R 需要提供什么服务？
+\item 若主机 H3 发送一个目的地址为 192.168.1.127 的 IP 数据报，网络中哪几个主机会接收该数据报？
+\end{NetPracticeSteps}
+\booksubsection{答案与解析}
+\bookgroup{单项选择题}
+\bookquestion{B}
+\begin{booktext}
+网桥和交换机是第二层设备，能够分割冲突域，但不能分割广播域。路由器是第三层设备，不转发全网广播（目的地 255.255.255.255），因此可以分割广播域。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+冲突域是指能产生冲突的所有设备的集合，也就是说，若这些设备同时发送数据，则会发生信号干扰和冲突。冲突域的大小取决于网络拓扑和设备类型。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+路由器工作在网络层，不转发广播包（目的地址为 255.255.255.255 的 IP 包），因此能够分隔广播域，抑制网络风暴。交换机工作在数据链路层，能够分隔冲突域，但不能分隔广播域。集线器和中继器是物理层设备，既不能分隔广播域，又不能分隔冲突域。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+局域网的互连需要路由器作为连接设备，同时是远程的局域网，因此要用到广域网技术。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+路由器是网络层设备，所以它也必须处理网络层以下的功能，即物理层和数据链路层。而传输层和应用层是网络层之上的，它们使用网络层的接口，路由器不实现它们的功能。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+路由器是第三层设备，要处理的内容比第二层设备交换机更多，因而转发速度比交换机慢，选
+\end{booktext}

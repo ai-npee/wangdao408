@@ -1,0 +1,55 @@
+% Source page: pages-164; opening code owned by p163, final listing runs to p165.
+\booknotice{本题队列中的结点，在出队后仍需要保留在队列中，以便求二叉树的宽度，所以设置的队列采用非环形队列，否则在出队后可能被其他结点覆盖，无法再求二叉树的宽度。}
+\bookanswer{【解答】}
+\begin{booktext}
+对一般二叉树，仅根据先序或后序序列，不能确定另一个遍历序列。但对满二叉树，任意一个结点的左右子树均含有相等的结点数，同时，先序序列的第一个结点作为后序序列的最后一个结点，由此得到将先序序列 \texttt{pre[l1..h1]} 转换为后序序列 \texttt{post[l2..h2]} 的递归模型如下：
+\end{booktext}
+\begin{bookmap}
+\wdsize{9.2}{13.5}%
+\begin{tabular}{@{}ll@{}}
+\texttt{f(pre,l1,h1,post,l2,h2)=}不做任何事情&\texttt{h1<l1} 时\\
+\texttt{f(pre,l1,h1,post,l2, h2)=post[h2]=pre[l1]}&其他情况\\
+\quad\quad 取中间位置 \texttt{half=(h1-l1)/2;}\\
+\quad\quad 将 \texttt{pre[l1+1,l1+half]} 左子树转换为 \texttt{post[l2,l2+half-1]}，\\
+\quad\quad 即 \texttt{f(pre,l1+1,l1+half,post,l2,l2+half-1);}\\
+\quad\quad 将 \texttt{pre[l1+half+1,h1]} 右子树转换为 \texttt{post[l2+half,h2-1]}，\\
+\quad\quad 即 \texttt{f(pre,l1+half+1,h1,post,l2+half,h2-1)}。
+\end{tabular}
+\end{bookmap}
+\begin{booktext}
+其中，\texttt{post[h2]=pre[l1]} 表示后序序列的最后一个结点（根结点）等于先序序列的第一个结点（根结点）。相应的算法实现如下：
+\end{booktext}
+\begin{dswidecode}[24bp]
+void PreToPost(ElemType pre[],int l1,int h1,ElemType post[],int l2,int h2){
+    int half;
+    if(h1>=l1){
+        post[h2]=pre[l1];
+        half=(h1-l1)/2;
+        PreToPost(pre,l1+1,l1+half,post,l2,l2+half-1); //转换左子树
+        PreToPost(pre,l1+half+1,h1,post,l2+half,h2-1); //转换右子树
+    }
+}
+\end{dswidecode}
+\begin{booktext}
+例如，有以下代码：
+\end{booktext}
+\begin{dsbalancedcode}
+ElemType *pre="ABCDEFG";
+ElemType post[MaxSize];
+PreToPost(pre,0,6,post,0,6);
+printf("后序序列: ");
+for(int i=0;i<=6;i++)
+    printf("%c",post[i]);
+printf("\n");
+\end{dsbalancedcode}
+\begin{booktext}
+执行结果如下：
+\end{booktext}
+\begin{dsbalancedcode}
+后序序列：C D B F G E A
+\end{dsbalancedcode}
+\bookanswer{【解答】}
+\begin{booktext}
+通常使用的先序、中序和后序遍历对于叶结点的访问顺序都是从左到右，这里选择中序递归遍历。算法思想：设置前驱结点指针 \texttt{pre}，初始化为空。第一个叶结点由指针 \texttt{head} 指向，遍历到叶结点时，就将它前驱的 \texttt{rchild} 指针指向它，最后一个叶结点的 \texttt{rchild} 为空。算法实现如下：
+\end{booktext}
+\bookcodefile{listings/binary-tree-leaf-chain.c}

@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,line join=round,every node/.style={font=\fontsize{7.05bp}{8.1bp}\selectfont,inner sep=.8bp}]
+\node[anchor=east] at(-11,62){发送方};
+\node[anchor=east] at(-11,0){接收方};
+\foreach \num[count=\i from 0] in {0,1,2,3,4,5,6,7,2,8,9,10,11,12,10}{
+  \node[draw=black,line width=.55bp,minimum width=12.4bp,minimum height=11.7bp] (sent\i) at(\i*17.8,62){\num};
+}
+\foreach \num[count=\i from 0] in {0,1,D,3,4,5,6,7,2,8,9,E,11,12,10}{
+  \ifnum\i=2
+    \node[minimum width=12.4bp,minimum height=11.7bp] (received\i) at(\i*17.8+11.4,0){\num};
+  \else\ifnum\i=11
+    \node[minimum width=12.4bp,minimum height=11.7bp] (received\i) at(\i*17.8+11.4,0){\num};
+  \else
+    \node[draw=black,line width=.55bp,minimum width=12.4bp,minimum height=11.7bp] (received\i) at(\i*17.8+11.4,0){\num};
+  \fi\fi
+  \draw[->,line width=.5bp](sent\i.south)--(received\i.north);
+}
+\foreach \src/\dest/\tag/\pos in {0/3/ACK0/.52,1/4/ACK1/.45,3/6/ACK3/.47,4/7/ACK4/.45,5/8/ACK5/.48,6/9/ACK6/.45,7/10/ACK7/.44,8/11/ACK2/.46,9/12/ACK8/.45,10/13/ACK9/.45,11/14/NAK10/.48}{
+  \draw[dashed,->,line width=.44bp](received\src.north)--(sent\dest.south)node[pos=\pos,sloped,below=.45bp]{\tag};
+}
+\foreach \src/\tag/\reach in {12/ACK11/37,13/ACK12/26,14/ACK10/22}{
+  \draw[dashed,->,line width=.44bp](received\src.north)--++({.72*\reach},\reach)node[pos=.65,sloped,below=.45bp]{\tag};
+}
+\draw[<->,line width=.55bp](43,73.2)--(133.7,73.2)node[midway,fill=white]{超时间隔};
+\draw[line width=.55bp](43,67)--(43,79) (133.7,67)--(133.7,79);
+\draw[line width=.55bp](64.8,-5.8)--(64.8,-11.3)--(136,-11.3)--(136,-5.8) (100.5,-11.3)--(100.5,-15.8);
+\node at(99.7,-19.5){由数据链路层缓冲的帧};
+\draw[->,line width=.48bp](153.8,-14.9)--(153.8,-6.1);
+\node[anchor=west] at(139,-19.5){将分组2～7传给网络层};
+\end{tikzpicture}%

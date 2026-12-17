@@ -1,0 +1,32 @@
+% Printed body page 87.
+\booktrack{交叉存储器存取时间和带宽的计算（2012、2013）}
+\begin{booktext}
+按每隔 $1/m$ 个存取周期轮流启动各模块，则每隔 $1/m$ 个存取周期就可读/写一个数据，存取速度提高 $m$ 倍。\bookfigref{fig:interleave-staggered-access} 展示了 4 体低位交叉轮流启动的存取时间示意图。交叉存储器要求其模块数大于或等于 $m$，以保证启动某模块后经过 $mr$ 的时间后再次启动该模块时，其上次的存取操作已经完成（以保证流水线不间断）。这样，连续存取 $m$ 个字所需的时间为
+\[
+t_1=T+(m-1)r
+\]
+而顺序方式连续读取 $m$ 个字所需的时间为 $t_2=mT$。可见交叉存储器的带宽大大提高。
+\end{booktext}
+\bookfigure{figures/interleave-staggered-access}{低位交叉轮流启动的存取时间示意图}{fig:interleave-staggered-access}
+\booktrack{交叉存储器中访存冲突的分析（2015）}
+\begin{booktext}
+在理想情况下，$m$ 体交叉存储器每隔 $1/m$ 存取周期可读/写一个数据。若相邻的 $m$ 次访问的访存地址出现在同一个模块内，则会发生\bookbold{访存冲突}，此时需延迟发生冲突的访问请求。
+\end{booktext}
+\orgcomponent{同时启动方式}
+\begin{booktext}
+当所有存储模块一次并行读/写的总位数恰好等于存储器数据总线宽度时，可采用同时启动方式。例如，使用 8 个 $16\mathrm{M}\times8$ 位的 DRAM 芯片构成一个 128MB 内存条：每个 DRAM 芯片内部为 $4096\times4096\times8$ 位的存储阵列（行地址与列地址各 12 位），含 8 个位平面。
+
+CPU 发出的主存地址被拆分为行地址和列地址，通过分时复用方式先后送入 DRAM 芯片的行、列地址译码器，选中行列交叉处的 8 位单元进行读/写操作。因此，单个芯片每次传输 8 位，8 个芯片\bookbold{同步工作}，可一次性提供 64 位数据，匹配 64 位总线宽度。
+
+需要注意的是，并行访问以\bookbold{连续 8 字节为单位}进行，即每次读取的数据只能来自地址对齐的块（如第 0～7, 8～15, $\cdots$, $8k$～$8k+7$ 单元）。若访问一个 int 型（4 字节）数据时起始地址未对齐（如地址 6，占用第 6～9 单元，横跨两个访问块），则需两次访问；若地址按 4 字节对齐（4 的倍数），则一次即可完成。这正是内存访问要求\bookbold{数据对齐}的根本原因。
+\end{booktext}
+\booksubsection{本节习题精选}
+\bookgroup{单项选择题}
+\bookquestion{某一 SRAM 芯片，容量为 $1024\times8$ 位，该芯片的地址引脚和数据引脚总数至少是（\quad）。}\label{ex:primary-memory-q01}
+\bookchoices[mode=four]{8}{10}{18}{13}
+\bookquestion{某存储器容量为 $32\mathrm{K}\times16$ 位，则（\quad）。}\label{ex:primary-memory-q02}
+\bookchoices[mode=two]{地址线为 16 根，数据线为 32 根}{地址线为 32 根，数据线为 16 根}{地址线为 15 根，数据线为 16 根}{地址线为 15 根，数据线为 32 根}
+\bookquestion{DRAM 的刷新是以（\quad）为单位的。}\label{ex:primary-memory-q03}
+\bookchoices[mode=four]{存储单元}{行}{列}{存储字}
+\bookquestion{下面是有关 DRAM 和 SRAM 存储芯片的叙述：}\label{ex:primary-memory-q04}
+

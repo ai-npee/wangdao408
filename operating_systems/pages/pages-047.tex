@@ -1,0 +1,39 @@
+% Source page: pages-047
+\item \bookkai{支持多处理器系统}。对于单线程进程，尽管可以在不同时间被调度到任意 CPU 上运行，但在任一时刻只能在一个 CPU 上执行。而对于多线程进程，系统可将其中的多个线程同时调度到多个 CPU 上并行执行，从而真正发挥多核处理器的性能优势。
+\end{booksteps}
+\bookpoint{线程的状态与生命周期}\label{point:os-thread-lifecycle}
+\begin{booktext}
+由于线程之间共享资源，并存在同步与互斥等制约关系，其执行过程具有明显的间断性。相应地，线程在其生命周期中会经历以下三种\bookbold{基本状态}：
+\end{booktext}
+\begin{itemize}[nosep,label=\ensuremath{\bullet},leftmargin=31bp,labelwidth=10.4bp,labelsep=0pt,align=left]
+\item \bookkai{运行态}：线程已获得 CPU，正在执行。
+\item \bookkai{就绪态}：线程已具备所有运行条件，只需获得 CPU 即可立即执行。
+\item \bookkai{阻塞态}：线程因等待某一事件（如 I/O 完成、锁释放等）而暂时无法继续执行。
+\end{itemize}
+\begin{booktext}
+线程这三种基本状态之间的转换与进程基本状态之间的转换是类似的。
+
+线程具有完整的\bookbold{生命周期}：由创建而产生，经调度而执行，最终因终止而消亡。为支持这一过程，操作系统提供了相应的系统调用或库函数。
+
+用户程序启动时，通常仅有一个\bookkai{初始线程}在执行，其主要任务是创建其他线程。创建新线程时，需调用线程创建函数，并传入必要的参数，例如：指向线程主函数的入口地址、堆栈大小、调度优先级等。创建成功后，系统返回\bookbold{唯一的线程标识符}，供后续操作使用。
+
+操作系统的调度器根据线程的优先级和其他调度策略决定哪个线程获得 CPU 使用权。调度机制可选用多种方式。当线程被调度到 CPU 上时，它进入运行态，开始执行其主函数中的代码。在此期间，线程可能会与其他线程进行同步或互斥操作，以确保数据一致性。
+
+线程终止的原因可能有多种。例如，线程正常执行完其主函数；在运行过程中发生未处理的异常而被迫退出；主动调用线程终止函数；或被其他线程通过取消机制强制终止。在大多数操作系统中，线程终止后并不会立即释放其所占用的资源。只有当进程中的其他线程执行了相应的分离操作后，被终止的线程才会与资源分离，其资源才能被系统回收并供其他线程使用。
+
+已被终止但尚未释放资源的线程仍可被其他线程调用，以使其重新恢复运行。
+\end{booktext}
+\bookpoint{线程控制块}\label{point:os-thread-control-block}
+\booktrack{线程的私有资源（2024）}
+\begin{booktext}
+与进程类似，操作系统为每个线程维护一个线程控制块（Thread Control Block, TCB），用于记录和管理线程的运行信息。TCB 通常包含以下内容：\bookcircled{1} \bookbold{线程标识符}（Thread ID）；\bookcircled{2} \bookbold{寄存器集合}，包括程序计数器、状态寄存器和通用寄存器；\bookcircled{3} \bookbold{线程当前状态}，用于描述线程正处于何种状态；\bookcircled{4} \bookbold{调度优先级}；\bookcircled{5} \bookbold{线程局部存储区}，用于保存线程私有的数据；\bookcircled{6} \bookbold{堆栈指针}，指向该线程的私有栈，用于过程调用时保存局部变量、返回地址等。
+
+同一进程中的所有线程共享该进程的地址空间和全局变量。每个线程拥有\bookbold{独立的私有栈}，这些栈位于进程的地址空间内，因此从技术上讲，一个线程可以访问另一个线程的栈内容。然而，这种做法\bookbold{严重违反编程规范}，会破坏线程封装性和程序正确性，实际开发中应严格避免。
+\end{booktext}
+\bookpoint{线程的实现方式}\label{point:os-thread-implementation}
+\booktrack{两种线程的特点与比较（2019）}
+\begin{booktext}
+线程的实现可以分为两类：\bookkai{用户级线程}（User-Level Thread，ULT）和\bookkai{内核级线程}（Kernel-Level Thread，KLT）。其中，内核级线程也称为\bookkai{内核支持的线程}。
+\end{booktext}
+\ossubpoint{用户级线程（ULT）}
+\begin{booktext}

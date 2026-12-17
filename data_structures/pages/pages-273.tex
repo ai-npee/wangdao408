@@ -1,0 +1,45 @@
+% Source page: pages-273; sequential and binary search multiple-choice answers 02–11.
+\bookanswer{B}
+\begin{booktext}
+对于顺序查找，不管线性表是有序的还是无序的，成功查找第一个元素的比较次数为 1，成功查找第二个元素的比较次数为 2，以此类推，即每个元素查找成功的比较次数只与其位置有关（与是否有序无关），因此查找成功的平均时间两者相同。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+在有序单链表上做顺序查找，查找成功的平均查找长度与在无序顺序表或有序顺序表上做顺序查找的平均查找长度相同，都是 $(n+1)/2$。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+在长度为 3 的顺序表中，查找第一个元素的查找长度为 1，查找第二个元素的查找长度为 2，查找第三个元素的查找长度为 3，所以有
+\[
+\booktarget{eq:sequential-search-mixed-probabilities-answer-04}
+\mathrm{ASL}_{\text{成功}}=\frac12\times1+\frac13\times2+\frac16\times3=\frac53
+\]
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+二分查找通过下标来定位中间位置元素，所以应采用顺序存储，且二分查找能够进行的前提是查找表是有序的，但具体是从大到小还是从小到大的顺序则不做要求。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+折半查找的快体现在一般情况下，在大部分情况下要快，但是对于某些特殊情况，顺序查找可能会快于折半查找。例如，查找一个含 1000 个元素的有序表中的第一个元素时，顺序查找的比较次数为 1 次，而折半查找的比较次数却将近 10 次。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+A 显然排除。对于选项 C，\bookxref{fig:binary-search-decision-tree}{考点精析示例中的判定树}就不是完全二叉树。由选项 C 也可排除选项 D，且满二叉树对结点数有要求。只可能选择选项 B。事实上，由折半查找的定义不难看出，每次把一个数组从中间结点分割时，总是把数组分为结点数相差最多不超过 1 的两个子数组，从而使得对应的判定树的两棵子树高度差的绝对值不超过 1，所以应是平衡二叉树。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+折半查找的性能分析可以用二叉判定树来衡量，\hfil\break 平均查找长度和最大查找长度都是 $O(\log_2n)$；二叉排序树的查找性能与数据的输入顺序有关，最好情况下的平均查找长度与折半查找相同，但最坏情况即形成单支树时，其查找长度为 $O(n)$。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+依据折半查找算法的思想，第一次 \texttt{mid}=$\lfloor\texttt{(1+11)/2}\rfloor=6$，\hfil\break 第二次 \texttt{mid}=$\lfloor\texttt{[(6+1)+11]/2}\rfloor=9$，第三次 \texttt{mid}=$\lfloor\texttt{[(9+1)+11]/2}\rfloor=10$，第四次 \texttt{mid=11}。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+开始时 \texttt{low} 指向 13，\texttt{high} 指向 134，\texttt{mid} 指向 50，比较第一次 $90>50$，所以将 \texttt{low} 指向 62，\texttt{high} 指向 134，\texttt{mid} 指向 90，第二次比较找到 90。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+在折半查找算法中，\texttt{mid} 取值的方式是确定的，要么采用向上取整，要么采用向下取整，而不能出现两种情况。对于选项 A，第 1 次比较的元素是 $f$，为向下取整；第 2 次比较的元素是 $c$，为向下取整；第 3 次比较的元素是 $b$，为向下取整，查找成功，符合二分查找。对于选项 B，第 1 次比较的元素是 $f$，为向下取整；第 2 次比较的元素是 $d$，为向上取整，两次 \texttt{mid} 取值的方式不同，不符合二分查找。对于选项 C，第 1 次比较的元素是 $g$，为向上取整；第 2 次比较的元素是 $c$，为向下取整，不符合二分查找。对于选项 D，第 1 次比较的元素是 $g$，为向上取整；第 2 次比较的元素是 $d$，为正中间元素；第 3 次比较的元素为 $b$，为向下取整，不符合二分查找。
+\end{booktext}

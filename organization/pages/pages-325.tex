@@ -1,0 +1,36 @@
+大小为 5000B，则 1 秒内需产生的 DMA 次数为 $5\mathrm{MB}/5000\mathrm{B}=1000$。
+
+CPU 用于 DMA 处理的总开销为 $1000\times500=500000=0.5\mathrm{M}$ 个时钟周期。
+
+CPU 用于外设 I/O 的时间占整个 CPU 时间的百分比为 $0.5\mathrm{M}/500\mathrm{M}=0.1\%$。
+\end{booksteps}
+\organswer{【解答】}{ex:io-methods-comprehensive-q08}
+\begin{booktext}
+本题涉及多个考点：计算机的性能指标、存储器的性能指标、DMA 的性能分析、DMA 方式的特点及多体交叉存储器的性能分析。
+\end{booktext}
+\begin{booksteps}
+\item 平均每秒 CPU 执行的指令数为 $80\mathrm M/4=20\mathrm M$，因此 MIPS 数为 20。平均每条指令访存 1.5 次，因此平均每秒 Cache 缺失的次数 $=20\mathrm M\times1.5\times(1-99\%)=300\mathrm K$。当 Cache 缺失时，CPU 访问主存，主存与 Cache 之间以块为传送单位，此时主存带宽为 $16\mathrm B\times300\mathrm{k/s}=4.8\mathrm{MB/s}$。在不考虑 DMA 传送的情况下，主存带宽至少达到 4.8MB/s 才能满足 CPU 的访存要求。
+\item 题中假定在 Cache 缺失的情况下访问主存，平均每秒产生缺页中断 $300000\times0.0005\%=1.5$ 次。因为存储器总线宽度为 32 位，所以每传送 32 位数据，磁盘控制器发出一次 DMA 请求，因此平均每秒磁盘 DMA 请求的次数至少为 $1.5\times4\mathrm{KB}/4\mathrm B=1.5\mathrm K=1536$。
+\item CPU 和 DMA 控制器同时要求使用存储器总线时，DMA 请求的优先级更高。因为，若 DMA 请求得不到及时响应，I/O 传输数据可能丢失。
+\item 4 体交叉存储模式能提供的最大带宽为 $4\times4\mathrm B/50\mathrm{ns}=320\mathrm{MB/s}$。
+\end{booksteps}
+\organswer{【解答】}{ex:io-methods-comprehensive-q09}
+\begin{booksteps}
+\item 每传送一个 ASCII 码字符，需要传输的位数有 1 位起始位、7 位数据位（ASCII 码字符占 7 位）、1 位奇校验位和 1 位停止位，因此总位数为 $1+7+1+1=10$。
+
+I/O 端口每秒最多可接收 $1000/0.5=2000$ 个字符。
+\item 一个字符传送时间包括：设备 D 将字符送 I/O 端口的时间、中断响应时间和中断服务程序前 15 条指令的执行时间。时钟周期为 $1\div50\mathrm{MHz}=20\mathrm{ns}$，设备 D 将字符送 I/O 端口的时间为 $0.5\mathrm{ms}/20\mathrm{ns}=2.5\times10^4$ 个时钟周期。一个字符的传送时间约为 $2.5\times10^4+10+15\times4=25070$ 个时钟周期。完成 1000 个字符传送所需的时间约为 $1000\times25070=25070000$ 个时钟周期。
+
+CPU 用于该任务的时间约为 $1000\times(10+20\times4)=9\times10^4$ 个时钟周期。
+
+在中断响应阶段，CPU 主要进行以下操作：关中断、保存断点和程序状态、识别中断源。
+\end{booksteps}
+\organswer{【解答】}{ex:io-methods-comprehensive-q10}
+\begin{booksteps}
+\item 程序定时向缓存端口查询数据，由于缓存端口大小有限，必须在传输完端口大小的数据时访问端口，以防止部分数据未被及时读取而丢失。设备 A 准备 32 位数据所用的时间为 $4\mathrm B/2\mathrm{MB}=2\mathrm{\mu s}$，所以最多每隔 $2\mathrm{\mu s}$ 必须查询一次，每秒的查询次数至少是 $1\mathrm s/2\mathrm{\mu s}=5\times10^5$，每秒 CPU 用于设备 A 输入/输出的时间至少为 $5\times10^5\times10\times4=2\times10^7$ 个时钟周期，占整个 CPU 时间的百分比至少是 $2\times10^7\div500\mathrm M=4\%$。
+\item 中断响应和中断处理的时间为 $400\times(1/500\mathrm M)=0.8\mathrm{\mu s}$，这时只需判断设备 B 准备 32 位数据要多久，若准备数据的时间小于中断响应和中断处理的时间，则数据被刷新，造成丢失。经过计算，设备 B 准备 32 位数据所用的时间为 $4\mathrm B/40\mathrm{MB}=0.1\mathrm{\mu s}$，因此设备 B 不适合采用中断 I/O 方式。
+\item 在 DMA 方式中，只有预处理和后处理需要 CPU 处理。设备 B 每秒的 DMA 次数最多为 $40\mathrm{MB/s}\div1000\mathrm B=40000$，CPU 用于设备 B 输入/输出的时间最多为 $40000\times500=2\times10^7$ 个时钟周期，占 CPU 总时间的百分比最多为 $(2\times10^7)/500\mathrm M=4\%$。
+\end{booksteps}
+\organswer{【解析】}{ex:io-methods-comprehensive-q11}
+\begin{booksteps}
+\item 3 个字段的名称为柱面号（或磁道号）、磁头号（或盘面号）、扇区号。每个盘面有 20000 个磁道，因此该磁盘共有 20000 个柱面，柱面号字段至少占 $\lceil\log_2 20000\rceil=15$ 位；该磁盘%

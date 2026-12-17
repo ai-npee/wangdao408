@@ -1,0 +1,9 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,
+ treen/.style={circle,draw,minimum size=13.8bp,inner sep=0pt,line width=.8bp}]
+\foreach \dsN/\dsX/\dsY in {a/19/7,b/0/24,c/38/24,d/19/41,e/57/41,f/38/58,g/76/58,h/57/75,i/95/75}
+ \node[treen](ds\dsN)at(\dsX,\dsY){};
+\foreach \dsP/\dsC in {a/b,a/c,c/d,c/e,e/f,g/h,g/i}\draw(ds\dsP)--(ds\dsC);
+\draw[dashed](dse)--(dsg);
+\draw[decorate,decoration={brace,amplitude=3.3bp}](109,0)--(109,82);
+\node[anchor=west]at(117,41){$h$};
+\end{tikzpicture}%

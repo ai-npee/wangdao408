@@ -1,0 +1,60 @@
+\bookgrid{\orgmaptarget{fig:virtual-memory-comprehensive-q02}{%
+\begin{tabular}{c|c}\toprule
+\makebox[32bp]{页号}&\makebox[104bp]{该页在主存中的起始位置}\\\midrule
+32&42000\\\hline25&38000\\\hline7&96000\\\hline6&60000\\\hline4&40000\\\hline15&80000\\\hline5&50000\\\hline34&70000\\\bottomrule
+\end{tabular}\qquad
+\begin{tabular}{c|c|c}\toprule
+虚拟地址&页号&页内地址\\\midrule
+1&15&0324\\\hline2&7&0128\\\hline3&48&0516\\\bottomrule
+\end{tabular}}}
+\begin{booksteps}
+\item 当 CPU 按虚拟地址 1 去访问主存时，主存的实地址码是多少？
+\item 当 CPU 按虚拟地址 2 去访问主存时，主存的实地址码是多少？
+\item 当 CPU 按虚拟地址 3 去访问主存时，主存的实地址码是多少？
+\end{booksteps}
+\bookquestion{一个两级存储器系统有 8 个磁盘上的虚拟页面需要映像到主存中的 4 个页中。某程序生成以下访存页面序列：$1,0,2,2,1,7,6,7,0,$\allowbreak\ $1,2,0,3,0,4,5,1,5,$\allowbreak\ $2,4,5,6,7,6,7,2,4,2,7,3$。采用 LRU 算法，设初始时主存为空。}\label{ex:virtual-memory-comprehensive-q03}
+\begin{booksteps}
+\item 画出每个页号访问请求之后存放在主存中的位置。
+\item 计算主存的命中率。
+\end{booksteps}
+\bookquestion{【2011 统考真题】某计算机存储器按字节编址，虚拟（逻辑）地址空间大小为 16MB，主存（物理）地址空间大小为 1MB，页面大小为 4KB；Cache 采用直接映射方式，共 8 行；主存与 Cache 之间交换的块大小为 32B。系统运行到某一时刻时，页表的部分内容和 Cache 的部分内容分别如下的\bookxref{tab:virtual-memory-comprehensive-q04-pages}{左图}和\bookxref{tab:virtual-memory-comprehensive-q04-cache}{右图}所示，\bookxref{tab:virtual-memory-comprehensive-q04-pages}{图中}页框号及标记字段的内容为十六进制形式。回答下列问题：}\label{ex:virtual-memory-comprehensive-q04}
+\begin{booksteps}
+\item 虚拟地址共有几位，哪几位表示虚页号？物理地址共有几位，哪几位表示页框号（物理页号）？
+\item 使用物理地址访问 Cache 时，物理地址应划分成哪几个字段？要求说明每个字段的位数及在物理地址中的位置。
+\bookgrid{%
+\orgmaptarget{tab:virtual-memory-comprehensive-q04-pages}{%
+\begin{tabular}{c|c|c|c|}
+\multicolumn{1}{c}{虚页号}&\multicolumn{1}{c}{有效位}&\multicolumn{1}{c}{页框号}&\multicolumn{1}{c}{$\cdots$}\\\cline{2-4}
+0&1&06&$\cdots$\\\cline{2-4}
+1&1&04&$\cdots$\\\cline{2-4}
+2&1&15&$\cdots$\\\cline{2-4}
+3&1&02&$\cdots$\\\cline{2-4}
+4&0&—&$\cdots$\\\cline{2-4}
+5&1&2B&$\cdots$\\\cline{2-4}
+6&0&—&$\cdots$\\\cline{2-4}
+7&1&32&$\cdots$\\\cline{2-4}
+\end{tabular}}%
+\qquad
+\orgmaptarget{tab:virtual-memory-comprehensive-q04-cache}{%
+\begin{tabular}{c|c|c|c|}
+\multicolumn{1}{c}{行号}&\multicolumn{1}{c}{有效位}&\multicolumn{1}{c}{标记}&\multicolumn{1}{c}{$\cdots$}\\\cline{2-4}
+0&1&020&$\cdots$\\\cline{2-4}
+1&0&—&$\cdots$\\\cline{2-4}
+2&1&01D&$\cdots$\\\cline{2-4}
+3&1&105&$\cdots$\\\cline{2-4}
+4&1&064&$\cdots$\\\cline{2-4}
+5&1&14D&$\cdots$\\\cline{2-4}
+6&0&—&$\cdots$\\\cline{2-4}
+7&1&27A&$\cdots$\\\cline{2-4}
+\end{tabular}}}
+\item 虚拟地址 001C60H 所在的页面是否在主存中？若在主存中，则该虚拟地址对应的物理地址是什么？访问该地址时是否 Cache 命中？要求说明理由。
+\item 假定为该机配置一个 4 路组相联的 TLB，共可存放 8 个页表项，若其当前内容（十六进制）如下\bookxref{tab:virtual-memory-comprehensive-q04-tlb}{图}所示，则此时虚拟地址 024BACH 所在的页面是否存在主存中？要求说明理由。
+\bookgrid{\orgmaptarget{tab:virtual-memory-comprehensive-q04-tlb}{%
+\setlength{\tabcolsep}{3.25bp}%
+\begin{tabular}{c|c|c|c||c|c|c||c|c|c||c|c|c|}
+\multicolumn{1}{c}{组号}&\multicolumn{1}{c}{有效位}&\multicolumn{1}{c}{标记}&\multicolumn{1}{c}{页框号}&\multicolumn{1}{c}{有效位}&\multicolumn{1}{c}{标记}&\multicolumn{1}{c}{页框号}&\multicolumn{1}{c}{有效位}&\multicolumn{1}{c}{标记}&\multicolumn{1}{c}{页框号}&\multicolumn{1}{c}{有效位}&\multicolumn{1}{c}{标记}&\multicolumn{1}{c}{页框号}\\\cline{2-13}
+0&0&—&—&1&001&15&0&—&—&1&012&1F\\\cline{2-13}
+1&1&013&2D&0&—&—&1&008&7E&0&—&—\\\cline{2-13}
+\end{tabular}}}
+\end{booksteps}
+

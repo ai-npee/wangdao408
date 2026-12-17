@@ -1,0 +1,19 @@
+% Source page: pages-123, comprehensive question 14.
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.69bp,>=stealth,
+  pro/.style={draw,circle,minimum size=16.4bp,inner sep=0pt,font=\fontsize{8.1bp}{9bp}\selectfont},
+  al/.style={inner sep=1.7bp,font=\fontsize{7.5bp}{8.4bp}\selectfont}]
+\node[pro](p1)at(0,0){\(\mathrm P_1\)};
+\node[pro](p3)at(44,-27.6){\(\mathrm P_3\)};
+\node[pro](p2)at(44,27.6){\(\mathrm P_2\)};
+\node[pro](p5)at(104,-27.6){\(\mathrm P_5\)};
+\node[pro](p4)at(104,27.6){\(\mathrm P_4\)};
+\node[pro](p6)at(147,0){\(\mathrm P_6\)};
+\draw[->](p1)--node[al,above left]{b}(p3);
+\draw[->](p1)--node[al,above]{a}(p2);
+\draw[->](p2)--node[al,above]{c}(p4);
+\draw[->](p2)--node[al,above left,pos=.23]{d}(p5);
+\draw[->](p3)--node[al,above right,pos=.23]{e}(p4);
+\draw[->](p3)--node[al,above]{f}(p5);
+\draw[->](p4)--node[al,above left]{g}(p6);
+\draw[->](p5)--node[al,above right]{h}(p6);
+\end{tikzpicture}%

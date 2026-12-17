@@ -1,0 +1,34 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.65bp,font=\wdsize{7.85}{9.3}]
+\input{figures/ch4_exercise_devices}
+\input{figures/question_devices}
+\draw(-65,102)--(-15,102) (-4,94)--(-4,58) (-88,49)--(77,49)
+ (-97,44)--(-124,22) (-91,44)--(-74,22) (89,44)--(70,22) (97,44)--(115,22);
+\node[cloud,cloud puffs=12,cloud puff arc=126,aspect=2.1,fill=black!11,inner sep=1bp,minimum width=76bp,minimum height=35bp,align=center] at(-102,95){\hspace*{-31bp}Internet\\213.48.226.31/24\\Web服务器S};
+\begin{scope}[shift={(-93,107)}]
+\filldraw[fill=black!24,line width=.5bp](-6,0)--(0,3.5)--(5.2,.8)--(-.8,-2.6)--cycle;
+\filldraw[fill=black!24,line width=.5bp](-6,0)--(-.8,-2.6)--(-.8,-10)--(-6,-7)--cycle;
+\filldraw[fill=black!9,line width=.5bp](-.8,-2.6)--(5.2,.8)--(5.2,-6.5)--(-.8,-10)--cycle;
+\draw(-4.9,-2)--(-2.5,-3.3) (-4.9,-3.6)--(-2.5,-4.9);
+\end{scope}
+\pic[scale=.92]at(-4,107){reviewrouter={R1/0}};
+\pic[scale=.92]at(-4,51.6){reviewrouter={R2/0}};
+\pic[scale=.86]at(-99,51.2){reviewswitch=0};
+\pic[scale=.86]at(92,51.2){reviewswitch=1};
+\node[anchor=east,inner sep=0bp]at(-15.8,116){203.10.3.2/24};
+\node[anchor=east,inner sep=0bp]at(-16.8,107.2){E0};
+\node[anchor=east,inner sep=0bp]at(-6.8,89.4){E1};
+\node[anchor=east,inner sep=0bp]at(-7.5,81){203.10.2.2/30};
+\node[anchor=west,inner sep=0bp]at(-2,63.3){E1};
+\node[anchor=east,inner sep=0bp]at(-15,53.4){E0};
+\node[anchor=west,inner sep=0bp]at(9.3,53.4){E2};
+\node[anchor=east,inner sep=0bp]at(-15,43.2){172.18.1.126/25};
+\node[anchor=west,inner sep=0bp]at(9.4,43.2){172.18.1.254/25};
+\node[anchor=north,inner sep=0bp]at(-2.5,38.3){NAT};
+\node[anchor=south,inner sep=0bp]at(-97.5,59.7){Switch};
+\node[anchor=south,inner sep=0bp]at(92,59.7){Hub};
+\foreach \xx/\yy/\show/\ip in {-124.6/16/H1/33,-71.3/16/H2/11,69.6/17/H3/211,115.3/17/H4/233}{
+ \pic[scale=.76]at(\xx,\yy){pc};
+ \node[anchor=west,inner sep=0bp]at(\xx+10.7,\yy+2.9){\show};
+ \def\labelshift{0}\ifnum\ip=211 \def\labelshift{-3.6}\fi\ifnum\ip=233 \def\labelshift{3.6}\fi
+ \node[anchor=north,inner sep=0bp]at(\xx+\labelshift,\yy-8.3){172.18.1.\ip/25};}
+\end{tikzpicture}

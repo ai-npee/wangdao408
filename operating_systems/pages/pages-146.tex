@@ -1,0 +1,36 @@
+% Source page: pages-146
+上下用 mutex\_y1 夹住；在线程 2 的 w = add(y, z)和线程 3 的 z = add(z, w)上下用 mutex\_y2 夹住；在线程 2 的 w = add(y, z)和线程 3 的 y = add(y, w)上下用 mutex\_z 夹住。
+\end{booktext}
+\begin{bookcode}
+semaphore mutex_y1=1; //mutex_y1 用于 thread1 与 thread3 对变量 y 的互斥访问
+semaphore mutex_y2=1; //mutex_y2 用于 thread2 与 thread3 对变量 y 的互斥访问
+semaphore mutex_z=1;  //mutex_z 用于 thread2 与 thread3 对变量 z 的互斥访问
+\end{bookcode}
+\begin{booktext}
+互斥代码如下：
+\end{booktext}
+\bookgrid{%
+\begin{tabular}{|p{79bp}|p{79bp}|p{79bp}|}\hline
+thread1 & thread2 & thread3 \\[4bp]
+\{ & \{ & \{ \\[4bp]
+\hspace*{8bp}cnum w; & \hspace*{8bp}cnum w; & \hspace*{8bp}cnum w; \\[4bp]
+\hspace*{8bp}wait( mutex\_y1); & \hspace*{8bp}wait( mutex\_y2); & \hspace*{8bp}w.a = 1; \\[4bp]
+\hspace*{8bp}w = add (x, y); & \hspace*{8bp}wait( mutex\_z); & \hspace*{8bp}w.b = 1; \\[4bp]
+\hspace*{8bp}signal( mutex\_y1); & \hspace*{8bp}w = add (y, z); & \hspace*{8bp}wait( mutex\_z); \\[4bp]
+\hspace*{8bp}... & \hspace*{8bp}signal( mutex\_z); & \hspace*{8bp}z = add (z, w); \\[4bp]
+\} & \hspace*{8bp}signal( mutex\_y2); & \hspace*{8bp}signal( mutex\_z); \\[4bp]
+ & \hspace*{8bp}... & \hspace*{8bp}wait( mutex\_y1); \\[4bp]
+ & \} & \hspace*{8bp}wait( mutex\_y2); \\[4bp]
+ & & \hspace*{8bp}y = add (y, w); \\[4bp]
+ & & \hspace*{8bp}signal( mutex\_y1); \\[4bp]
+ & & \hspace*{8bp}signal( mutex\_y2); \\[4bp]
+ & & \hspace*{8bp}... \\[4bp]
+ & & \} \\\hline
+\end{tabular}}
+\oskeepanswer{【解答】}
+\begin{booktext}
+回顾传统的\bookxref{point:os-dining-philosophers}{哲学家问题}，假设餐桌上有 \(n\) 名哲学家、\(n\) 根筷子，那么可以用这种方法避免死锁（本书考点讲解中提供了这一思路）：限制至多允许 \(n-1\) 名哲学家同时“抢”筷子，那么至少会有 1 名哲学家可以获得两根筷子并顺利进餐，于是不可能发生死锁的情况。
+
+本题可以用碗这个限制资源来避免死锁：当碗的数量 \(m\) 小于哲学家的数量 \(n\) 时，可以直接让碗的资源量等于 \(m\)，确保不会出现所有哲学家都拿一侧筷子而无限等待另一侧筷子进而造成死锁的情况；当碗的数量 \(m\) 大于或等于哲学家的数量 \(n\) 时，为了让碗起到同样的限制效果，我们让碗的资源量等于 \(n-1\)，这样就能保证最多只有 \(n-1\) 名哲学家同时进餐，所以得到碗的资源量为 \(\min\{n-1,m\}\)。在进行 PV 操作时，碗的资源量起限制哲学家取筷子的作用，所以需要先对碗的资源量进行 P 操作。具体过程如下：
+\end{booktext}
+% The code listing begins here and continues in pages-147.tex.

@@ -1,0 +1,6 @@
+% Source page: pages-241; question 40. One vector graph for the whole question.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.3}{8.8},every node/.style={inner sep=.8bp}]
+\tikzset{dv/.style={circle,draw,minimum size=14bp,inner sep=0bp,line width=.65bp}}
+\foreach \id/\x/\y in {a/0/21,b/55/21,c/0/-21,d/55/-21,e/29/0,f/86/0}{\node[dv](\id)at(\x,\y){$\id$};}
+\foreach \a/\b/\w/\side in {a/b/20/above,a/c/12/left,a/e/9/above right,c/e/10/above left,e/b/11/above left,e/d/14/above right,b/d/6/right,c/d/18/below,b/f/5/above right,d/f/7/below right}{\draw(\a)--node[\side]{\w}(\b);}
+\end{tikzpicture}

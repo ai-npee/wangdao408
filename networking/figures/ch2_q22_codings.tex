@@ -1,0 +1,9 @@
+% Source page: pages-037
+\begin{tikzpicture}[x=11.65bp,y=-1.0bp,line width=.77bp,
+ every node/.style={inner sep=1bp,font=\fontsize{7.5bp}{8.8bp}\selectfont}]
+\foreach \x in {0,2,...,16}{\draw[dashed,black!60,line width=.42bp](\x,8)--(\x,81);}
+\node[anchor=east]at(-.42,2){比特流};\node[anchor=east]at(-.42,24){编码1};\node[anchor=east]at(-.42,64){编码2};
+\foreach \i/\b in {1/0,3/1,5/1,7/0,9/0,11/1,13/1,15/1}{\node at(\i,2){\b};}
+\draw(0,35)--(2,35)--(2,14)--(6,14)--(6,35)--(10,35)--(10,14)--(16,14);
+\draw(0,76)--(1,76)--(1,55)--(3,55)--(3,76)--(4,76)--(4,55)--(5,55)--(5,76)--(7,76)--(7,55)--(8,55)--(8,76)--(9,76)--(9,55)--(11,55)--(11,76)--(12,76)--(12,55)--(13,55)--(13,76)--(14,76)--(14,55)--(15,55)--(15,76)--(16,76);
+\end{tikzpicture}

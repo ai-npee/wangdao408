@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,line join=round,every node/.style={font=\fontsize{7.35bp}{8.3bp}\selectfont,inner sep=1.6bp}]
+\draw[line width=.65bp](0,0)rectangle(260,13.5);
+\foreach \d [count=\i from 0] in {5,1,2,3,4,5,6,7,8,9,8,0,1,2,3,4,5,6,8,7,8,9,0,1,2,3}{
+  \ifnum\i>0 \draw[line width=.48bp](10*\i,0)--(10*\i,13.5);\fi
+  \node at(10*\i+5,6.5){\d};
+}
+\foreach \a/\b/\n/\s in {0/50/1/5,50/100/2/5,100/180/3/8,180/260/4/8}{
+ \draw[decorate,decoration={brace,mirror,amplitude=2.3bp},line width=.5bp] (\a,-.8)--(\b,-.8);
+ \node[align=center,anchor=north] at({(\a+\b)/2},-6){第\n 帧\\\s 个字符};
+}
+\node at(85,26){字符计数};
+\draw[->,line width=.54bp](68,26)--(13,26)--(4,15);
+\draw[->,line width=.54bp](65,26)--(56,15);
+\draw[->,line width=.54bp](99,26)--(105,15);
+\draw[->,line width=.54bp](102,26)--(175,26)--(184,15);
+\node at(247,26){1 个字符};
+\draw[->,line width=.54bp](248,22)--(255,15);
+\end{tikzpicture}%

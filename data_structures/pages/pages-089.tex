@@ -1,0 +1,43 @@
+% Source page: pages-089; leading code continuation is owned by pages-088.
+\begin{booktext}
+判断队列为空的算法：
+\end{booktext}
+\begin{dsbalancedcode}
+int QueueEmpty(Stack S1,Stack S2){
+    if(StackEmpty(S1)&&StackEmpty(S2))
+        return 1;
+    else
+        return 0;
+}
+\end{dsbalancedcode}
+\bookanswer{【解答】}
+\begin{booksteps}
+\item 顺序存储无法满足要求\bookcircled{2}的队列占用空间随着入队操作而增加。根据要求来分析：要求\bookcircled{1}容易满足；链式存储方便开辟新空间，要求\bookcircled{2}容易满足；对于要求\bookcircled{3}，出队后的结点并不真正释放，用队首指针指向新的队头结点，新元素入队时，有空余结点则无须开辟新空间，赋值到队尾后的第一个空结点即可，然后用队尾指针指向新的队尾结点，这就需要设计成一个首尾相接的循环单链表，类似于循环队列的思想。设置队头、队尾指针后，链式队列的入队操作和出队操作的时间复杂度均为 $O(1)$，要求\bookcircled{4}可以满足。
+
+因此，采用链式存储结构（两段式单向循环链表），队首指针为 \texttt{front}，队尾指针为 \texttt{rear}。
+\item 该循环链式队列的实现可以参考循环队列，不同之处在于循环链式队列可以方便地增加空间，出队的结点可以循环利用，入队时空间不够也可以动态增加。同样，循环链式队列也要区分队满和队空的情况，这里参考循环队列牺牲一个单元来判断。
+\par\noindent\begin{minipage}[t]{300bp}\vspace{0pt}\noindent
+初始时，创建只有一个空结点的循环单链表，头指针 \texttt{front} 和尾指针 \texttt{rear} 均指向空结点，如\bookxref{fig:reusable-queue-initial}{右图}所示。\par
+\noindent 队空的判定条件：\texttt{front==rear}。\par
+\noindent 队满的判定条件：\texttt{front==rear->next}。
+\end{minipage}\hfill
+\begin{minipage}[t]{83bp}\vspace{0pt}\centering
+\booktargettop{fig:reusable-queue-initial}{\input{figures/reusable-queue-initial}}
+\end{minipage}
+\item 插入第一个元素后的状态如\bookxref{fig:reusable-queue-one-element}{下图}所示。
+\begin{bookmap}
+\booktargettop{fig:reusable-queue-one-element}{\input{figures/reusable-queue-one-element}}
+\end{bookmap}
+\item 操作的基本过程\bookxref{tab:reusable-queue-operations}{如下}：
+\bookgrid{\booktargettop{tab:reusable-queue-operations}{\begin{tabular}{|p{243bp}|}
+\hline
+\rowcolor{wdgray} 入队操作：\\\hline
+若 \texttt{(front==rear->next)}\hfill //队满\hspace*{45bp}\\
+\hspace*{16bp} 则在\texttt{rear}后面插入一个新的空闲结点；\\
+入队元素保存到\texttt{rear}所指结点中；\texttt{rear=rear->next}；返回。\\\hline
+\rowcolor{wdgray} 出队操作：\\\hline
+若 \texttt{(front==rear)}\hfill //队空\hspace*{45bp}\\
+\hspace*{16bp} 则出队失败，返回；\\
+取\texttt{front}所指结点中的元素\texttt{e}；\texttt{front=front->next}；返回\texttt{e}。\\\hline
+\end{tabular}}}
+\end{booksteps}

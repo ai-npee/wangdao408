@@ -1,0 +1,22 @@
+% Source page: pages-035
+\begin{tikzpicture}[x=1bp,y=1bp,>=Stealth,line width=.46bp,
+ every node/.style={inner sep=1.2bp,font=\fontsize{7.2bp}{8.7bp}\selectfont}]
+\path[use as bounding box](-62,-76)rectangle(246,64);
+\foreach \x in {0,180}{
+ \draw[->](\x,-60)--(\x,61);
+ \draw[->]({\x-59},0)--({\x+62},0);
+}
+\foreach \i/\a/\b/\c/\d in {-44/0000/0001/0011/0010,-15/0100/0101/0111/0110,15/1100/1101/1111/1110,44/1000/1001/1011/1010}{
+ \draw(\i,-1.3)--(\i,1.3);
+ \foreach \y/\z in {44/\a,15/\b,-15/\c,-44/\d}{
+ \fill[black!50](\i,\y)circle(2.7bp);
+ \node at(\i,{\y+7.5}){\z};}
+}
+\foreach \y in {-44,-15,15,44}{\draw(-1.25,\y)--(1.25,\y);}
+\foreach \x in {-52.5,-37.5,-22.5,-7.5,7.5,22.5,37.5,52.5}{
+ \draw({180+\x},-1.3)--({180+\x},1.3);
+ \draw(178.7,\x)--(181.3,\x);
+ \foreach \y in {-52.5,-37.5,-22.5,-7.5,7.5,22.5,37.5,52.5}{\fill[black!50]({180+\x},\y)circle(2.7bp);}
+}
+\node at(0,-69){\booksubfig{QAM-16}};\node at(180,-69){\booksubfig{QAM-64}};
+\end{tikzpicture}

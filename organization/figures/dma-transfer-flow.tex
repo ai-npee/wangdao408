@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.55}{9.1},line width=.59bp,>=Stealth,
+ action/.style={draw,minimum width=93bp,inner sep=2bp,align=center}]
+\path[use as bounding box] (0,0) rectangle (270,211);
+\node[anchor=south,inner sep=1.55bp] at (47,197.5){CPU};
+\node[action,minimum height=51bp] (pre) at (47,168.5){预处理：\\主存起始地址$\to$AR\\I/O设备地址$\to$DAR\\传送数据个数$\to$WC\\启动I/O设备};
+\node[action,minimum height=35bp] (main) at (47,109){数据传送：\\继续执行主程序\\同时完成一批数据的传送};
+\node[action,minimum height=35bp] (post) at (47,57.5){后处理：\\中断服务程序\\做DMA结束处理};
+\node[action,minimum height=13bp] (cont) at (47,17){继续执行主程序};
+\draw[->] (pre.south)--(main.north); \draw[->] (main.south)--(post.north); \draw[->] (post.south)--(cont.north);
+\draw (93.5,126.5)--(126,209) (93.5,91.5)--(126,1.5);
+\draw[dashed] (126,1.5) rectangle (270,209);
+\node[anchor=south,inner sep=0] at (207,196.6){数据传送阶段的细化};
+\node[inner sep=1bp,anchor=south] at (206,182){DMA请求};
+\draw[->] (206,182)--(206,167);
+\draw (206,167)--(246.5,152)--(206,137)--(166,152)--cycle;
+\node[inner sep=0] at (206,152){允许传送?};
+\draw[->] (206,137)--(206,124) node[above right,inner sep=2.2bp,pos=.37]{Y};
+\node[action,minimum height=42bp] (transfer) at (206,103){主存起始地址送总线\\数据送I/O设备（或主存）\\修改主存地址\\修改字计数器};
+\draw[->] (transfer.south)--(206,69);
+\draw (206,69)--(248.5,51)--(206,33)--(164.5,51)--cycle;
+\node[inner sep=0] at (206,51){数据块传送结束?};
+\node[action,minimum height=13.2bp] (irq) at (206,13){向CPU申请程序中断};
+\draw[->] (206,33)--(irq.north) node[below right,inner sep=2.1bp,pos=.27]{Y};
+\draw (164.5,51)--(143,51)--(143,176.6);
+\draw[->] (166,152)--(143,152);
+\draw[->] (143,176.6)--(206,176.6);
+\node[anchor=south,inner sep=1.8bp] at (158,152){N};
+\node[anchor=south,inner sep=1.8bp] at (157,51){N};
+\end{tikzpicture}
+

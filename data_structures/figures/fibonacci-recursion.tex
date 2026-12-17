@@ -1,0 +1,14 @@
+\begin{tikzpicture}[ds list diagram,
+ f/.style={draw,line width=.75bp,minimum width=27bp,minimum height=12bp,font=\fontsize{7.4bp}{9bp}\selectfont\ttfamily}]
+\foreach \key/\x/\y/\arg in {
+ root/142/88/5,
+ b/71/66/4,c/214/66/3,
+ d/36/44/3,e/106/44/2,f/178/44/2,g/249/44/1,
+ h/18/22/2,i/54/22/1,j/89/22/1,k/124/22/0,l/160/22/1,m/196/22/0,
+ n/0/0/1,o/36/0/0}{
+ \node[f](\key)at(\x,\y){F(\arg)};
+}
+\foreach \from/\to in {root/b,root/c,b/d,b/e,c/f,c/g,d/h,d/i,e/j,e/k,f/l,f/m,h/n,h/o}{
+ \draw(\from.south)--(\to.north);
+}
+\end{tikzpicture}%

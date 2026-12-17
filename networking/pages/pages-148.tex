@@ -1,0 +1,21 @@
+% Source page: pages-148
+\NetProofPage
+\booktrack{ARP 的解析过程（2011、2015）}
+\begin{booktext}
+\bookbold{ARP 工作在网络层}，其核心功能是解析同一个局域网内 IP 地址对应的 MAC 地址。以主机 A 向本局域网中的主机 B 发送 IP 数据报为例：主机 A 首先在其 \bookbold{ARP 高速缓存}中查找主机 B 的 IP 地址。若存在对应表项，则直接获取其 MAC 地址，填入 MAC 帧的目的地址字段，并发送该帧。若未找到，则自动发起 ARP 请求，按以下步骤获取主机 B 的 MAC 地址，如\bookfigref{fig:arp-working-principle}所示。
+\end{booktext}
+\bookfigure{figures/arp_working_principle}{ARP 的工作原理}{fig:arp-working-principle}
+\begin{booksteps}
+\item 主机 A 构造 ARP 请求分组，封装在目的 MAC 地址为 \mbox{FF-FF-FF-FF-FF-FF} 的帧中并\bookbold{广播发送}，本局域网内所有主机均会收到。请求内容为“我的 IP 地址是 166.1.128.2，MAC 地址是 \mbox{AA-BB-CC-DD-EE-33}，我想知道 IP 地址为 166.1.150.1 的主机的 MAC 地址”。
+\item 主机 B 收到广播帧后，发现请求解析的 IP 地址正是自己的地址，便向主机 A \bookbold{单播发送 ARP 响应分组}，其中包含自身的 MAC 地址。响应内容为“我的 IP 地址是 166.1.150.1，MAC 地址是 \mbox{AA-BB-CC-DD-EE-66}”。同时，主机 B 将\bookbold{主机 A 的 IP 地址和 MAC 地址的映射写入自己的 ARP 缓存}，以便后续通信。
+\item 主机 A 收到 ARP 响应分组后，将\bookbold{主机 B 的 IP 地址和 MAC 地址的映射写入其 ARP 缓存}，随后即可使用该 MAC 地址封装并发送数据帧。
+\end{booksteps}
+\begin{booktext}
+之所以将 ARP 归为网络层协议，是因为它处理的是 IP 地址。一般而言，可根据某协议是否使用或依赖某一层的地址或端口信息来判断其所属的协议层次。
+\end{booktext}
+\NetNote{ARP \NetWavy{仅作用于同一局域网（广播域）}，无法跨网络工作。
+\par\indent 跨网通信时，ARP 解析的是\NetWavy{下一跳路由器接口的 MAC 地址}，而非最终目的主机。}
+\begin{booktext}
+使用 ARP 的 4 种典型情况总结如下（见\bookfigref{fig:arp-four-scenarios}）。
+\end{booktext}
+\bookfigure{figures/arp_four_scenarios}{使用 ARP 的 4 种典型情况}{fig:arp-four-scenarios}

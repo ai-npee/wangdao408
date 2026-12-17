@@ -1,0 +1,56 @@
+% Source page: pages-256; continues applied answer 04 and completes answer 05.
+\begin{booktext}
+\noindent\hspace*{36bp}求关键路径的算法如下：
+\end{booktext}
+\begin{dsgraphcircledsteps}
+\item 输入 $e$ 条弧 $\langle j,k\rangle$，建立 AOE 网的存储结构。
+\item 从源点 $v_1$ 出发，令 $v_e(1)=0$，求 $v_e(j)$，$2\le j\le n$。
+\item 从汇点 $v_n$ 出发，令 $v_l(n)=v_e(n)$，求 $v_l(i)$，$1\le i\le n-1$。
+\item 根据各顶点的 $v_e$ 和 $v_l$ 值，求每条弧 $s$（活动）的最早开始时间 $e(s)$ 和最晚开始时间 $l(s)$，其中 $e(s)=l(s)$ 为关键活动。
+\end{dsgraphcircledsteps}
+\DSAnswerStep{根据以上算法可以得到至少需要时间 16。}
+\DSAnswerStep{关键路径为 $(V_1,V_3,V_5,V_7,V_9)$。}
+\DSAnswerStep{活动 $a_2,a_6,a_9,a_{12}$ 加速，可以缩短工程所需的时间。}
+\end{dsanswersteps}
+\bookanswer{\bookhei{【解答】}}
+\begin{dsanswersteps}
+\DSAnswerStep{根据\bookxref{tab:critical-project-tasks-applied}{题表}可以画出 AOE 网如\bookxref{fig:aoe-project-applied-answer-05}{下图}所示。}
+\begin{bookmap}
+\booktargettop{fig:aoe-project-applied-answer-05}{\input{figures/aoe-project-applied-answer-05}}
+\end{bookmap}
+\begin{booktext}
+\noindent\hspace*{36bp}\booktarget{eq:aoe-timing-formulas-applied-answer-05}求解各事件和活动的最早发生时间与最迟发生时间公式分别如下：
+\end{booktext}
+\begin{dsgraphcircledsteps}
+\item $v_e(\text{源点})=0$，$v_e(k)=\operatorname{Max}\{v_e(j)+\operatorname{Weight}(v_j,v_k)\}$，$\operatorname{Weight}(v_j,v_k)$表示从 $v_j$ 指向 $v_k$ 的弧的权值。
+\item $v_l(\text{汇点})=v_e(\text{汇点})$，$v_l(j)=\operatorname{Min}\{v_l(k)-\operatorname{Weight}(v_j,v_k)\}$，$\operatorname{Weight}(v_j,v_k)$表示从 $v_j$ 指向 $v_k$ 的弧的权值。
+\item 若边 $\langle v_k,v_j\rangle$表示活动 $a_i$，则有 $e(i)=v_e(k)$。
+\item 若边 $\langle v_k,v_j\rangle$表示活动 $a_i$，则有 $l(i)=v_l(j)-\operatorname{Weight}(v_k,v_j)$。
+\item $d(i)=l(i)-e(i)$。
+\end{dsgraphcircledsteps}
+\begin{booktext}
+\noindent\hspace*{36bp}关键路径即由 $d(i)=0$ 的 $i$ 构成。
+\end{booktext}
+\DSAnswerStep{根据\bookxref{eq:aoe-timing-formulas-applied-answer-05}{上述公式}，各事件的最早发生时间 $v_e$ 和最迟发生时间 $v_l$ 如\bookxref{tab:aoe-event-times-applied-answer-05}{下表}所示。}
+\bookgrid{\booktargettop{tab:aoe-event-times-applied-answer-05}{%
+\begin{tabular}{c|*{5}{c|}c}
+\noalign{\hrule height .8bp}
+\makebox[20bp]{}&\makebox[21bp]{$v_1$}&\makebox[21bp]{$v_2$}&\makebox[21bp]{$v_3$}&\makebox[21bp]{$v_4$}&\makebox[21bp]{$v_5$}&\makebox[21bp]{$v_6$}\\\hline
+$v_e(i)$&0&3&2&6&6&8\\\hline
+$v_l(i)$&0&4&2&6&7&8\\
+\noalign{\hrule height .8bp}
+\end{tabular}}}
+\DSAnswerStep{根据\bookxref{eq:aoe-timing-formulas-applied-answer-05}{上述公式}，各活动最早发生时间 $e$、最迟发生时间 $l$ 和时间余量 $d(i)=l(i)-e(i)$ 如\bookxref{tab:aoe-activity-times-applied-answer-05}{下表}所示。}
+\bookgrid{\booktargettop{tab:aoe-activity-times-applied-answer-05}{%
+\begin{tabular}{c|*{7}{c|}c}
+\noalign{\hrule height .8bp}
+ &$A$&$B$&$C$&$D$&$E$&$F$&$G$&$H$\\\hline
+$e(i)$&0&0&3&3&2&3&6&6\\\hline
+$l(i)$&1&0&4&4&2&5&6&7\\\hline
+$l(i)-e(i)$&1&0&1&1&0&2&0&1\\
+\noalign{\hrule height .8bp}
+\end{tabular}}}
+\end{dsanswersteps}
+\begin{booktext}
+所以关键路径为 $B$、$E$、$G$，完成该工程最少需要 8（单位依题意而定）。
+\end{booktext}

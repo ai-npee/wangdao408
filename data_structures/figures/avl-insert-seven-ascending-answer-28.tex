@@ -1,0 +1,25 @@
+% Source page: pages-299; ascending AVL construction with marked RR imbalances.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.65}{9},>=stealth,every node/.style={inner sep=.4bp}]
+\input{figures/tree-stage-outline-tools}
+\def\youngtree#1#2#3#4{\begin{scope}[shift={(#1,#2)}]
+ \foreach \key/\x/\y in {#3}{\node[outline tree node](n\key)at(\x,\y){\key};}
+ \foreach \a/\b in {#4}{\draw[->](n\a)--(n\b);}
+ \end{scope}}
+\node[outline tree node]at(0,-34){1};
+\outlinedarrow{15}{-34}{13}
+\youngtree{39}{-24}{1/0/0,2/18/-21}{1/2}
+\outlinedarrow{66}{-34}{13}
+\youngtree{95}{-12}{1/0/0,2/17/-21,3/35/-41}{1/2,2/3}
+\draw[dashed](86,-3)rectangle(138,-62);\node at(130,-10){RR};
+\outlinedarrow{147}{-34}{13}
+\youngtree{190}{0}{2/0/0,1/-19/-21,3/18/-21,4/35/-41,5/52/-61}{2/1,2/3,3/4,4/5}
+\draw[dashed](199,-12)rectangle(251,-69);\node at(237,-19){RR};
+\outlinedarrow{260}{-34}{13}
+\youngtree{22}{-82}{2/0/0,1/-19/-20,4/18/-21,3/6/-40,5/27/-40,6/39/-61}{2/1,2/4,4/3,4/5,5/6}
+\draw[dashed](-6,-74)rectangle(70,-151);\node at(64,-81){RR};
+\outlinedarrow{78}{-108}{13}
+\youngtree{126}{-81}{4/0/0,2/-18/-20,5/18/-20,1/-28/-40,3/-8/-40,6/29/-41,7/41/-62}{4/2,4/5,2/1,2/3,5/6,6/7}
+\draw[dashed](134,-91)rectangle(177,-150);\node at(170,-98){RR};
+\outlinedarrow{190}{-108}{13}
+\youngtree{239}{-82}{4/0/0,2/-18/-20,6/18/-20,1/-27/-40,3/-8/-40,5/10/-40,7/29/-40}{4/2,4/6,2/1,2/3,6/5,6/7}
+\end{tikzpicture}

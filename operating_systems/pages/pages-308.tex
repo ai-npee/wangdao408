@@ -1,0 +1,20 @@
+% Source printed p308. Last paragraph is completed in p309.
+\begin{booktext}
+缺点：I/O 端口占用主存地址空间，\bookbold{减少了系统可用内存容量}；由于需根据完整地址判断是否为 I/O 区域，译码电路相对复杂，通常会降低译码速度。
+\end{booktext}
+\osfootnotesection{I/O 控制方式}{本节的内容在《计算机组成原理考研复习指导》一书的 7.3 节中描述得比较详细，建议读者结合复习。}{subsec:os-io-control-methods}
+\begin{booktext}
+I/O 控制是指控制设备和主机之间的数据传送。在 I/O 控制方式的发展过程中，始终贯穿着这样一个宗旨：尽量减少 CPU 对 I/O 控制的干预，将 CPU 从繁杂的 I/O 控制事务中解脱出来，以便其能更多地去执行运算任务。I/O 控制方式共有 4 种，下面分别加以介绍。
+\end{booktext}
+\bookpoint{程序直接控制方式}
+\begin{booktext}
+CPU 对 I/O 设备的控制采取\bookkai{轮询的 I/O 方式}，也称\bookkai{程序轮询方式}。如\booksubfigref{fig:os-io-control-flow}{1}所示，CPU 向设备控制器发出一条 I/O 指令，从 I/O 设备读取一个字（节），然后不断地\bookbold{循环测试设备状态}（称为轮询），直到确定该字（节）已在设备控制器的数据寄存器中。于是 CPU 将数据寄存器中的数据取出，送入内存的指定单元，这样便完成了一个字（节）的 I/O 操作。
+\end{booktext}
+\bookfigure{figures/os-05-03}{I/O 控制方式的操作流程}{fig:os-io-control-flow}
+\begin{booktext}
+这种方式简单且易于实现，但缺点也很明显。CPU 的绝大部分时间都处于等待 I/O 设备状态的循环测试中，CPU 和 I/O 设备只能串行工作，由于 CPU 和 I/O 设备的速度差异很大，导致 CPU 的利用率相当低。而 CPU 之所以要不断地测试 I/O 设备的状态，就是因为在 CPU 中未采用中断机制，使 I/O 设备无法向 CPU 报告它已完成了一个字（节）的输入操作。
+\end{booktext}
+\bookpoint{中断驱动方式}
+\begin{booktext}
+中断驱动方式的思想是允许 I/O 设备主动打断 CPU 的运行并请求服务，从而“解放”CPU，使得 CPU 向设备控制器发出一条 I/O 指令后可以继续做其他有用的工作。如\booksubfigref{fig:os-io-control-flow}{2}所示，我们从设备控制器和 CPU 两个角度分别来看中断驱动方式的工作过程。
+\end{booktext}

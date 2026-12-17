@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.6}{9.1},line width=.61bp,>={Stealth[length=4bp,width=3.4bp]},flow/.style={->}]
+\path[use as bounding box] (0,0) rectangle (192,64);
+\draw[dashed,line width=.52bp] (0,0) rectangle (138,63.5);
+\draw[line width=.74bp] (8,20.9) rectangle (44.5,42.7);
+\node[align=center,inner sep=0] at (26.3,31.8){下地址\\逻辑};
+\draw[line width=.74bp] (61,4.5) rectangle (72.1,47.7);
+\node[rotate=270,inner sep=0] at (66.5,26.3){PC};
+\draw[line width=.74bp] (89.2,16) rectangle (130.5,47.4);
+\node[align=center,inner sep=0] at (109.85,31.9){Address\\指令\\存储器};
+\draw[flow] (44.5,31.8)--(61,31.8);
+\draw[flow] (72.1,31.8)--(89.2,31.8);
+\draw[flow] (77.4,31.8)--(77.4,57.7)--(26.3,57.7)--(26.3,42.7);
+\fill (77.4,31.8) circle(1.25bp);
+\draw[flow] (130.5,31.8)--(191,31.8);
+\node at (155.7,37.9){指令字};
+\draw (169.3,29.9)--(173.2,33.9);
+\node at (169.3,25.2){32};
+\draw (72.1,6.4)--(69.3,8.3)--(72.1,10.2) (75.2,8.3)--(87.6,8.3);
+\draw (73.7,8.3) circle(1.48bp);
+\node[anchor=west,inner sep=1.8bp] at (87.6,8.3){CLK};
+\end{tikzpicture}

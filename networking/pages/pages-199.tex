@@ -1,0 +1,18 @@
+% Source page: pages-199
+\NetProofPage
+\bookchoices[mode=four]{I、II}{II、III}{I、IV}{I、II、III、IV}
+\bookquestion{考虑如\bookxref{fig:ch4-routing-q22-distance-vector}{下图}所示的子网，该子网使用了距离-向量算法，下面的向量刚刚到达路由器 C：来自 B 的向量为(5, 0, 8, 12, 6, 2)；来自 D 的向量为(16, 12, 6, 0, 9, 10)；来自 E 的向量为(7, 6, 3, 9, 0, 4)。经过测量，C 到 B、D 和 E 的延迟分别为 6、3 和 5，则 C 到达所有节点的最短路径是（\quad）。}
+\NetUnnumbered{figures/ch4_routing_q22_distance_vector}{fig:ch4-routing-q22-distance-vector}
+\bookchoices[mode=four]{(5, 6, 0, 9, 6, 2)}{(11, 6, 0, 3, 5, 8)}{(5, 11, 0, 12, 8, 9)}{(11, 8, 0, 7, 4, 9)}
+\bookquestion{某分组交换网络的拓扑如\bookxref{fig:ch4-routing-q23-ospf-transfer}{下图}所示，各路由器使用 OSPF 协议且均已收敛，各链路的度量已在\bookxref{fig:ch4-routing-q23-ospf-transfer}{图中}标注。假设各段链路的带宽均为 100Mb/s，分组长度为 1000B，其中分组的首部长度为 20B。若主机 A 向主机 B 发送一个大小为 980000B 的文件，忽略分组的传播时延和封装/解封时间，从 A 发送开始到 B 接收完毕为止，需要的时间是（\quad）。}
+\bookchoices[mode=four]{80.08ms}{80.16ms}{80.32ms}{80.64ms}
+\NetUnnumbered{figures/ch4_routing_q23_ospf_transfer}{fig:ch4-routing-q23-ospf-transfer}
+\bookquestion{【2010 统考真题】某自治系统内采用 RIP，若该自治系统内的路由器 R1 收到其邻居路由器 R2 的距离向量，距离向量中包含信息\textless Net1, 16\textgreater，则能得出的结论是（\quad）。}
+\setcounter{wdoption}{0}
+\NetRoutingChoice{R2 可以经过 R1 到达 Net1，跳数为 17}
+\NetRoutingChoice{R2 可以到达 Net1，跳数为 16}
+\NetRoutingChoice{R1 可以经过 R2 到达 Net1，跳数为 17}
+\NetRoutingChoice{R1 不能经过 R2 到达 Net1}
+\bookquestion{【2016 统考真题】假设\bookxref{fig:ch4-routing-q25-rip-nat}{下图}中的 R1、R2、R3 采用 RIP 交换路由信息，且均已收敛。若 R3 检测到网络 201.1.2.0/25 不可达，并向 R2 通告一次新的距离向量，则 R2 更新后，其到达该网络的距离是（\quad）。}
+\bookchoices[mode=four]{2}{3}{16}{17}
+\NetUnnumbered{figures/ch4_ipv4_q58_router_nat_dns}{fig:ch4-routing-q25-rip-nat}

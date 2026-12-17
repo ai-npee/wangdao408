@@ -1,0 +1,36 @@
+\def\osClockUp{up}\def\osClockLeft{left}\def\osClockRight{right}
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.55bp,>=Stealth,
+t/.style={font=\fontsize{7.15bp}{8bp}\selectfont,inner sep=0bp},
+frame/.style={fill=black!85,text=white,minimum width=23.5bp,minimum height=13.8bp,t},
+victim/.style={fill=black!17,text=black,minimum width=23.5bp,minimum height=13.8bp,t,font=\fontsize{7.15bp}{8bp}\selectfont\bfseries}]
+% Five states, transcribed from the two original panels.
+\foreach \clockCase/\nx/\clockPageOne/\clockPageTwo/\clockPageThree/\clockPageFour/\clockVictim/\ptr in {
+ 1/34/{7(1)}/{0(1)}/{1(1)}/{2(1)}/0/up,
+ 2/111/{7(0)}/{0(0)}/{1(0)}/{2(0)}/0/up,
+ 3/188/{3(1)}/{0(0)}/{1(0)}/{2(0)}/1/right,
+ 4/277/{3(1)}/{0(1)}/{1(0)}/{2(0)}/0/right,
+ 5/355/{3(1)}/{0(0)}/{4(1)}/{2(0)}/3/left}{
+ \begin{scope}[xshift=\nx bp]
+ \foreach \clockCell/\name/\xx/\yy/\val in {1/A/0/14/\clockPageOne,2/B/21/34/\clockPageTwo,3/C/0/54/\clockPageThree,4/D/-21/34/\clockPageFour}{
+  \ifnum\clockCell=\clockVictim \node[victim](\name)at(\xx,\yy){页\val};
+  \else \node[frame](\name)at(\xx,\yy){页\val};\fi
+ }
+ \draw[->] (A.east)--(B.north);
+ \draw[->] (B.south)--(C.east);
+ \draw[->] (C.west)--(D.south);
+ \draw[->] (D.north)--(A.west);
+ \ifx\ptr\osClockUp\draw[->] (0,36)--(A.south);\fi
+ \ifx\ptr\osClockRight\draw[->] (-6,34)--(B.west);\fi
+ \ifx\ptr\osClockLeft\draw[->] (6,34)--(D.east);\fi
+ \ifnum\clockCase=1
+  \node[t]at(0,0){帧1}; \node[t,anchor=west]at(24,21){帧2};
+  \node[t]at(0,67){帧3}; \node[t,anchor=east]at(-24,22){帧4};
+ \fi
+ \end{scope}
+}
+\draw[->] (67.5,34)--(77,34);
+\draw[->] (144.5,34)--(154,34);
+\draw[->] (310.5,34)--(321.5,34);
+\node[t]at(111,73){\booksubfig{第5次缺页中断}};
+\node[t]at(316,73){\booksubfig{第6次缺页中断}};
+\end{tikzpicture}

@@ -1,0 +1,10 @@
+\tikzset{dsfourheap/.style={x=1bp,y=1bp,font=\wdsize{7.5}{9},fourheapnode/.style={circle,draw=black,fill=white,line width=.83bp,inner sep=0bp,minimum size=14.5bp},>=stealth}}
+\providecommand\DSFourHeap[1]{%
+ \foreach \x/\y[count=\i from 1] in {44/0,-43/-28,18/-25,60/-25,98/-25,-89/-53,-66/-53,-43/-53,-20/-53,2/-53,25/-53}{
+  \coordinate(h\i)at(\x,\y);}
+ \foreach \v[count=\i from 1] in {#1}{%
+  \ifnum\i>1\relax
+   \pgfmathtruncatemacro\pid{floor((\i-2)/4)+1}
+   \draw[line width=.55bp](h\i)--(h\pid);
+  \fi}
+ \foreach \v[count=\i from 1] in {#1}{\node[fourheapnode](n\i)at(h\i){\v};}}

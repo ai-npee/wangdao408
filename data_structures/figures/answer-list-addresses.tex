@@ -1,0 +1,14 @@
+\begin{tikzpicture}[ds list diagram]
+\foreach \x/\a/\v in {0/c/1008H,55/a/1000H,110/e/1010H,165/b/1004H,220/d/100CH}{
+ \draw(\x,-8)rectangle(\x+38,8) (\x+30,-8)--(\x+30,8);
+ \node at(\x+15,0){\texttt{\a}};
+ \node at(\x+15,13){\v};
+}
+\foreach \x in {0,55,110,165}{
+ \draw[fill=white](\x+34,-1.5)--(\x+48,-1.5)--(\x+48,-5.5)--(\x+54,0)--(\x+48,5.5)--(\x+48,1.5)--(\x+34,1.5)--cycle;
+}
+\node at(254,0){/};
+\draw (80,-40)rectangle(118,-24) (110,-40)--(110,-24);
+\node at(96,-32){\texttt{f}};\node at(87,-20){1014H};
+\draw[fill=white](91,-18)--(91,-14)--(82,-14)--(96,-11)--(110,-14)--(101,-14)--(101,-18)--cycle;
+\end{tikzpicture}%

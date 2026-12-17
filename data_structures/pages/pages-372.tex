@@ -1,0 +1,37 @@
+% Source page: pages-372; application answer 03 opens, subsequent substeps on p373.
+\bookanswer{C}
+\begin{booktext}
+从左至右对这三个有序序列进行 2 路归并排序的过程如下。
+
+\bookcircled{1} 合并 $(3,5)$ 和 $(7,9)$：比较 3 和 7（1 次），选择 3；比较 5 和 7（1 次），选择 5；剩余元素 7 和 9 直接加入。\bookcircled{2} 合并 $(3,5,7,9)$ 和 $(6)$：比较 3 和 6（1 次），选择 3；比较 5 和 6（1 次），选择 5；比较 7 和 6（1 次），选择 6；剩余元素 7 和 9 直接加入。总共比较 5 次。
+\end{booktext}
+\bookgroup{综合应用题}
+\bookanswer{【解答】}
+\begin{booktext}
+$n=10$，需要排序的趟数 $=\lceil\log_2 10\rceil=4$，各趟的排序结果\bookxref{tab:two-way-merge-applied-answer-01}{如下}：
+
+\noindent\hspace*{20.6bp}\booktargettop{tab:two-way-merge-applied-answer-01}{%
+\begin{tabular}{@{}l@{\hspace{4bp}}l@{\hspace{4bp}}l@{}}
+初始序列：&503, 87, 512, 61, 908, 170, 897, 275, 653, 462&\\
+第一趟：&87, 503, 61, 512, 170, 908, 275, 897, 462, 653&（长度为 2）\\
+第二趟：&61, 87, 503, 512, 170, 275, 897, 908, 462, 653&（长度为 4）\\
+第三趟：&61, 87, 170, 275, 503, 512, 897, 908, 462, 653&（长度为 8）\\
+第四趟：&61, 87, 170, 275, 462, 503, 512, 653, 897, 908&（长度为 10）\\
+\end{tabular}}\par
+\end{booktext}
+\bookanswer{【解答】}
+\begin{booktext}
+使用链式队列的基数排序的排序过程如\bookxref{fig:radix-two-pass-applied-answer-02}{下图}所示。
+\end{booktext}
+\begin{center}
+\booktargettop{fig:radix-two-pass-applied-answer-02}{\input{figures/radix-two-pass-applied-answer-02}}
+\end{center}
+\begin{booktext}
+需要通过 2 次分配和收集完成排序。
+\end{booktext}
+\bookanswer{【解答】}
+\begin{booktext}
+\texttt{cmpCountSort} 算法基于计数排序的思想，对序列进行排序。\texttt{cmpCountSort} 算法遍历数组中的元素，\texttt{count} 数组记录比对应待排序数组元素下标大的元素个数，例如，\texttt{count[1]=3} 的意思是数组 \texttt{a} 中有三个元素比 \texttt{a[1]} 小，即 \texttt{a[1]} 是第四大元素，\texttt{a[1]} 的正确位置应是 \texttt{b[3]}。
+\end{booktext}
+\begin{dsanswersteps}
+\DSAnswerStep{排序结果为 \texttt{b[6]=\{-10,10,11,19,25,25\}}。}

@@ -1,0 +1,59 @@
+% Source page: pages-288
+\NetProofPage
+\wdrow{首部长度为 20B。请回答：}
+\par\addvspace{3bp}\begingroup\centering\booktarget{tab:email-captured-segment}{}%
+\wdsize{7.4}{8.3}\ttfamily\setlength{\tabcolsep}{3.2bp}\renewcommand{\arraystretch}{1.02}%
+\begin{tabular}{@{}l l l l l@{}}
+0020 & \verb|      c0 e6 00 19 b0 ca| & \verb|d5 6f eb c9 10 e9 50 18| & \verb|  ......| & \verb|.o....P.|\\
+0030 & \verb|f9 98 51 bd 00 00 4d 65| & \verb|73 73 61 67 65 2d 49 44| & \verb|..Q...Me| & \verb|ssage-ID|\\
+0040 & \verb|3a 20 3c 34 44 43 45 39| & \verb|32 42 41 2e 32 30 31 30| & \verb|: <4DCE9| & \verb|2BA.2010|\\
+0050 & \verb|39 30 32 40 31 36 33 2e| & \verb|63 6f 6d 3e 0d 0a 44 61| & \verb|902@163.| & \verb|com>..Da|\\
+0060 & \verb|74 65 3a 20 53 61 74 2c| & \verb|20 31 34 20 4d 61 79 20| & \verb|te: Sat,| & \verb| 14 May |\\
+0070 & \verb|32 30 31 31 20 32 32 3a| & \verb|33 33 3a 33 30 20 2b 30| & \verb|2011 22:| & \verb|33:30 +0|\\
+0080 & \verb|38 30 30 0d 0a 46 72 6f| & \verb|6d 3a 20 63 73 6b 61 6f| & \verb|800..Fro| & \verb|m: cskao|\\
+0090 & \verb|79 61 6e 32 30 31 32 40| & \verb|31 36 33 2e 63 6f 6d 0d| & \verb|yan2012@| & \verb|163.com.|\\
+\end{tabular}\par\endgroup\addvspace{3bp}
+\begin{NetPracticeSteps}
+\item 用户代理和服务器之间使用的应用层协议是什么？
+\item 用户代理使用的端口号是多少？
+\item 该邮件的发件人邮箱是什么？
+\end{NetPracticeSteps}
+\booksubsection{答案与解析}
+\NetSingleHeading
+\bookquestion{D}
+\begin{booktext}
+电子邮件是互联网最基本、最常用的服务功能。要使用电子邮件服务，首先要拥有自己的电子邮件地址，其格式为：用户名@邮箱所在主机的域名。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+SMTP 和 POP3 都是基于 TCP 的协议，提供可靠的邮件通信。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+SMTP 服务器使用的熟知端口号是 25。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+在基于万维网的电子邮件中，用户浏览器与 Hotmail 或 Gmail 的邮件服务器之间的邮件发送或接收使用的是 HTTP，而仅在不同邮件服务器之间传送邮件时才使用 SMTP。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+用户代理使用 POP3 协议接收邮件。通常用户在配置电子邮件用户代理时需要设置邮件服务器的 POP3 地址（如 pop3.gmail.com），若这个地址设置错误，则会导致用户无法接收邮件。用户代理中的 SMTP 地址错误时会导致无法发送邮件。收件人 E-mail 地址错误时，可能会发错人，也可能会导致投递失败（不存在的地址）。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+SMTP 是一种“推”协议，用于发送端用户代理与发送端服务器之间及发送端服务器与接收端服务器之间，不能用于接收端用户从服务器上读取邮件。常用的邮件读取协议有 POP3、HTTP 和 IMAP。大家平时通过浏览器登录 163 邮箱、Gmail 邮箱时，使用的邮件读取协议就是 HTTP。IMAP 是另一个专用于读取邮件的协议，它要比 POP3 复杂得多，功能也更为强大。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+邮件头是由多项内容构成的，其中一部分是由系统自动生成的，如发信人地址（From:）、发送时间；另一部分是由发件人输入的，如收信人地址（To:）、邮件主题（Subject:）等。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+SMTP 采用推的通信方式，即用户代理向邮件服务器及邮件服务器之间发送邮件时，SMTP 客户主动将邮件推送到 SMTP 服务器。而 POP3 采用拉的通信方式，即用户读取邮件时，用户代理向邮件服务器发出请求，拉取用户邮箱中的邮件。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+根据\bookxref{subsec:email-system}{6.4.1 节}可知，SMTP 用于用户代理向邮件服务器发送邮件，或在邮件服务器之间发送
+\end{booktext}
+

@@ -1,0 +1,55 @@
+% Source page: pages-024
+值 $x$ 的元素时，直接将最右端值非 $x$ 的元素左移至值为 $x$ 的数据元素位置，直到两指针相遇。但这种方法会改变原表中元素的相对位置。
+\end{booktext}
+\bookanswer{【解答】}\label{a:sequential-applied-04}
+\begin{booktext}
+算法思想：从前向后扫描顺序表 $L$，用 $k$ 记录值在 $s$ 和 $t$ 之间的元素个数（初始时 $k=0$）。对于当前扫描的元素，若其值不在 $s$ 和 $t$ 之间，则前移 $k$ 个位置；否则执行 $k$++。每个不在 $s$ 和 $t$ 之间的元素仅移动一次，因此算法效率高。
+
+本题代码如下：
+\end{booktext}
+\begin{bookcode}
+bool Del_s_t(SqList &L,ElemType s,ElemType t){
+//删除顺序表 L 中值在给定值 s 和 t（要求 s<t）之间的所有元素
+    int i,k=0;
+    if(L.length==0||s>=t)
+        return false;                 //线性表为空或 s、t 不合法，返回
+    for(i=0;i<L.length;i++){
+        if(L.data[i]>=s&&L.data[i]<=t)
+            k++;
+        else
+            L.data[i-k]=L.data[i];     //当前元素前移 k 个位置
+    } //for
+    L.length-=k;                      //长度减小
+    return true;
+}
+\end{bookcode}
+\booknotice{本题也可从后向前扫描顺序表，每遇到一个值在 $s$ 和 $t$ 之间的元素，就删除该元素，其后的所有元素全部前移。但移动次数远大于前者，效率不够高。}
+\bookanswer{【解答】}\label{a:sequential-applied-05}
+\begin{booktext}
+算法思想：注意是有序顺序表，值相同的元素一定在连续的位置上，用类似于直接插入排序的思想，初始时将第一个元素视为非重复的有序表。之后依次判断后面的元素是否与前面非重复有序表的最后一个元素相同，若相同，则继续向后判断，若不同，则插入前面的非重复有序表的最后，直至判断到表尾为止。
+
+本题代码如下：
+\end{booktext}
+\begin{bookcode}
+bool Delete_Same(SeqList& L){
+    if(L.length==0)
+        return false;
+    int i,j;                         //i 存储第一个不相同的元素，j 为工作指针
+    for(i=0,j=1;j<L.length;j++)
+        if(L.data[i]!=L.data[j])      //查找下一个与上一个元素值不同的元素
+            L.data[++i]=L.data[j];   //找到后，将元素前移
+    L.length=i+1;
+    return true;
+}
+\end{bookcode}
+\begin{booktext}
+对于本题的算法，请读者用序列 $1,2,2,2,2,3,3,3,4,4,5$ 来手动模拟算法的执行过程，在模拟过程中要标注 $i$ 和 $j$ 所指示的元素。
+
+思考：若将本题中的有序表改为无序表，你能想到时间复杂度为 $O(n)$ 的方法吗？
+
+\bookkai{（提示：使用散列表。）}
+\end{booktext}
+\bookanswer{【解答】}\label{a:sequential-applied-06}
+\begin{booktext}
+算法思想：首先，按顺序不断取下两个顺序表表头较小的结点存入新的顺序表中。然后，看哪个表还有剩余，将剩下的部分加到新的顺序表后面。
+\end{booktext}

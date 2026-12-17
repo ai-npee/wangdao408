@@ -1,0 +1,37 @@
+% Source pages: pages-226 tail and pages-227.
+\bookquestion{\bookkai{虚拟地址指的是（\enspace）。}}\label{ex:os-virtual-memory-mcq-11}
+\bookchoices[mode=two]{\bookkai{程序访问内存时使用的地址}}{\bookkai{访问内存总线上的地址}}{\bookkai{内存与磁盘交换数据时使用的地址}}{\bookkai{寄存器的地址}}
+\bookquestion{\bookkai{在采用页式虚拟存储管理和固定分配局部置换策略的系统中，数组采用行优先存储，页框大小为 512B。某个进程中有如下代码段（该代码段已提前读入内存）：}}\label{ex:os-virtual-memory-mcq-12}
+\begin{bookannotatedcode}
+¤osverbatimtarget«ex:os-virtual-memory-column-code»int a[128][128];
+for(int i=0;i<128;i++)
+    for(int j=0;j<128;j++)
+        a[j][i]=0;
+\end{bookannotatedcode}
+\osmemoryextext{系统为该进程分配的数据区只有 1 个页框，则执行该\bookxref{ex:os-virtual-memory-column-code}{代码}会发生（\enspace）次缺页中断。}
+\bookchoices[mode=four]{1}{2}{128}{16384}
+\bookquestion{\bookkai{假设某个进程分配有 4 个页框，每个页框大小为 128 个字（一个整数占一个字）。进程的代码段正好可以存放在一页中，而且总是占用 0 号页框。数据会在其他 3 个页框中换进或换出。数组 X 为按行优先存储，则执行该进程会发生（\enspace）次缺页中断。}}\label{ex:os-virtual-memory-mcq-13}
+\begin{bookannotatedcode}
+¤osverbatimtarget«ex:os-virtual-memory-code64»int X[64][64];
+for(int j=0;j<64;j++)
+    for(int i=0;i<64;i++)
+        X[i][j]=0;
+\end{bookannotatedcode}
+\bookchoices[mode=four]{32}{1024}{2048}{\bookkai{其他都不对}}
+\bookquestion{\bookkai{在配置了 TLB 的页式虚拟存储管理的系统中，假设 TLB 的命中率约为 75\%，忽略访问 TLB 的时间，并且使用二级页表，则每次存取的平均访存次数是（\enspace）。}}\label{ex:os-virtual-memory-mcq-14}
+\bookchoices[mode=four]{1.25}{1.5}{1.75}{2}
+\bookquestion{\bookkai{下面关于请求页式系统的页面调度算法中，说法错误的是（\enspace）。}}\label{ex:os-virtual-memory-mcq-15}
+\oslongchoice{A}{一个好的页面调度算法应减少和避免抖动现象}
+\oslongchoice{B}{FIFO 算法实现简单，选择最先进入主存储器的页面调出}
+\oslongchoice{C}{LRU 算法基于局部性原理，首先调出最近一段时间内最长时间未被访问过的页面}
+\oslongchoice{D}{CLOCK 算法首先调出一段时间内被访问次数多的页面}
+\bookquestion{\bookkai{考虑页面置换算法，系统有 \(m\) 个物理块供调度，初始时全空，页面引用串长度为 \(p\)，包含了 \(n\) 个不同的页号，无论用什么算法，缺页次数不会少于（\enspace）。}}\label{ex:os-virtual-memory-mcq-16}
+\bookchoices[mode=four]{\(m\)}{\(p\)}{\(n\)}{\(\min(m,n)\)}
+\bookquestion{\bookkai{在请求分页存储管理中，若采用 FIFO 算法，则当可供分配的页帧数增加时，缺页中断的次数（\enspace）。}}\label{ex:os-virtual-memory-mcq-17}
+\bookchoices[mode=two]{\bookkai{减少}}{\bookkai{增加}}{\bookkai{无影响}}{\bookkai{可能增加也可能减少}}
+\bookquestion{\bookkai{设主存容量为 1MB，外存容量为 400MB，计算机系统的地址寄存器有 32 位，那么虚拟存储器的最大容量是（\enspace）。}}\label{ex:os-virtual-memory-mcq-18}
+\bookchoices[mode=four]{1MB}{401MB}{\(1\mathrm{MB}+2^{32}\mathrm{MB}\)}{\(2^{32}\mathrm B\)}
+\bookquestion{\bookkai{一台机器有 32 位虚拟地址和 16 位物理地址，若页面大小为 512B，采用单级页表，则页表共有（\enspace）个页表项。}}\label{ex:os-virtual-memory-mcq-19}
+\bookchoices[mode=four]{\(2^7\)}{\(2^{16}\)}{\(2^{23}\)}{\(2^{32}\)}
+\bookquestion{\bookkai{在某分页存储管理的系统中，逻辑地址为 16 位，页面大小为 1KB，第 0, 1, 2, 3 号页依次存放在 3, 7, 11, 10 号页框中，则逻辑地址 0A6FH 对应的物理地址为（\enspace）。}}\label{ex:os-virtual-memory-mcq-20}
+% The four options are printed on p228.

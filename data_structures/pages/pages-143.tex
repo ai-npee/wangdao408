@@ -1,0 +1,30 @@
+% Source page: pages-143; final paragraph continues printed p144.
+构成右子树的中序序列。然后，由先序序列可知 $B$ 是左子树的根结点，$D$ 是右子树的根结点。以此类推，将剩余结点递归分解，最终构造出的二叉树如\booksubfigref{fig:binary-tree-build-abc}{3} 所示。
+\end{booktext}
+\bookfigure{figures/binary-tree-build-abc}{一棵二叉树的构造过程}{fig:binary-tree-build-abc}
+\DSOperation{由后序序列和中序序列构造二叉树}
+\booktrack{由后序序列和树形构造一棵二叉树（2017、2023）}
+\begin{booktext}
+同理，后序序列与中序序列也可唯一确定一棵二叉树。后序序列的最后一个结点即为整棵树的根结点，它同样能将中序序列划分为左右子树的中序序列。随后，根据左右子树的结点数，可从后序序列中分离出对应的左右子树的后序序列，并递归构造，如\bookfigref{fig:binary-tree-build-post-in} 所示。
+\end{booktext}
+\bookfigure{figures/binary-tree-build-post-in}{由后序序列和中序序列构造二叉树}{fig:binary-tree-build-post-in}
+\begin{booktext}
+请读者分析后序序列（\textit{CBEHGIFDA}）和中序序列（\textit{BCAEDGHFI}）所确定的二叉树。
+\end{booktext}
+\DSOperation{由层序序列和中序序列构造二叉树}
+\begin{booktext}
+在层序序列中，第一个结点必为二叉树的根结点，由此可在中序序列中划分出左右子树的中序序列。若存在左子树，则层序序列的第二个结点一定是左子树的根，可以进一步划分左子树；若存在右子树，则层序序列中紧接着的下一个结点一定是右子树的根，可以进一步划分右子树，如\bookfigref{fig:binary-tree-build-level-in} 所示。通过逐层确定各子树的根结点并递归划分，即可唯一确定这棵二叉树。
+\end{booktext}
+\bookfigure{figures/binary-tree-build-level-in}{由层序序列和中序序列构造二叉树}{fig:binary-tree-build-level-in}
+\begin{booktext}
+请读者分析层序序列（\textit{ABDCEFGIH}）和中序序列（\textit{BCAEDGHFI}）所确定的二叉树。
+\end{booktext}
+\begin{dssidetext}[299bp]
+注意，\textbf{仅凭先序、后序和层序序列中的任意两种组合，通常无法唯一确定一棵二叉树}。例如，\bookfigref{fig:binary-tree-nonunique-shapes} 所示的两棵二叉树的先序序列均为 \textit{AB}，后序序列均为 \textit{BA}，层序序列均为 \textit{AB}。
+\end{dssidetext}%
+\DSSideFigure[118bp]{figures/binary-tree-nonunique-shapes}{两棵不同的二叉树}{fig:binary-tree-nonunique-shapes}
+\Needspace{90bp}
+\booksubsection{线索二叉树}\label{subsec:binary-threaded-tree}
+\bookpoint{线索二叉树的基本概念}
+\begin{booktext}
+遍历二叉树是按照特定规则将树中所有结点排列成一个线性序列，从而得到相应的遍历序%

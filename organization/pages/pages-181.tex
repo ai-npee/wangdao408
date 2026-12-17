@@ -1,0 +1,32 @@
+也可以不使用 leave 指令，而是通过显式的 pop 操作配合对 ESP 的调整来实现栈帧的回收。
+
+add 过程经 GCC 编译并链接后，对应的机器代码如下：
+\end{booktext}
+\begin{bookcode}
+8048469:55              push ebp
+804846a:89 e5           mov  ebp,esp
+804846c:8b 45 0c        mov  eax,dword ptr [ebp+12]
+804846f:8b 55 08        mov  edx,dword ptr [ebp+8]
+8048472:8d 04 02        lea  eax,[edx+eax]
+8048475:5d              pop  ebp
+8048476:c3              ret
+\end{bookcode}
+\begin{booktext}
+通常，一个过程的机器级代码可分为三个部分：准备阶段、过程体和结束阶段。
+
+\bookbold{准备阶段}（第 1、2 行）：“push ebp”将 caller 的 EBP 值保存到栈中，随后“mov ebp, esp”使 EBP 指向当前栈帧的基址。如\bookfigref{fig:caller-add-stack}所示，EBP 指向 add 栈帧底部。这里 add 的入口参数 x 和 y 对应的值（125 和 80）分别在地址为 R[ebp]$+8$、R[ebp]$+12$ 的存储单元中。
+
+\bookbold{过程体}（第 3、4、5 行）：第 3 行将 y（[ebp+12]）加载到 EAX，第 4 行将 x（[ebp+8]）加载到 EDX。第 5 行使用 lea 指令计算 edx $+$ eax，并将结果存回 EAX，作为函数的返回值。这里好像没有加法指令，实际上 lea 指令执行的是加法运算 R[edx]$+$R[eax]$=x+y$。
+
+\bookbold{结束阶段}（第 6、7 行）：“pop ebp”恢复 caller 的 EBP 值，使栈帧指针回到调用前的状态；随后 ret 指令从栈顶弹出返回地址，并转移回调用点。此时栈顶正是 call 指令执行时压入的返回地址，对应 caller 中紧接在“call add”之后的那条指令（mov [ebp-4], eax）。
+
+由于 add 过程不包含局部变量、未使用任何被调用者保存的寄存器，且不再调用其他过程（没有入口参数和返回地址要保存）。因此，其栈帧结构极为简洁：仅需保存 EBP 以维持调用链的完整性，无须额外空间用于寄存器保存、局部变量或嵌套调用。
+\end{booktext}
+\booksubsection{本节习题精选}
+\bookgroup{单项选择题}
+\bookquestion{假设 R[ax] $=\mathrm{FFE8H}$，R[bx] $=\mathrm{7FE6H}$，执行指令“add ax, bx”后，寄存器的内容和各标志的变化为（\quad）。}\label{ex:machine-code-q01}
+\bookchoices[mode=vertical]{R[ax] $=\mathrm{7FCEH}$，OF $=1$，SF $=0$，CF $=0$，ZF $=0$}{R[bx] $=\mathrm{7FCEH}$，OF $=1$，SF $=0$，CF $=0$，ZF $=0$}{R[ax] $=\mathrm{7FCEH}$，OF $=0$，SF $=0$，CF $=1$，ZF $=0$}{R[bx] $=\mathrm{7FCEH}$，OF $=0$，SF $=0$，CF $=1$，ZF $=0$}
+\bookquestion{假设 R[ax] $=\mathrm{7FE6H}$，R[bx] $=\mathrm{FFE8H}$，执行指令“sub bx, ax”后，寄存器的内容和各标志的变化为（\quad）。}\label{ex:machine-code-q02}
+\bookchoices[mode=vertical]{R[ax] $=\mathrm{8002H}$，OF $=0$，SF $=1$，CF $=1$，ZF $=0$}{R[bx] $=\mathrm{8002H}$，OF $=0$，SF $=1$，CF $=0$，ZF $=0$}{R[ax] $=\mathrm{8002H}$，OF $=1$，SF $=1$，CF $=0$，ZF $=0$}{R[bx] $=\mathrm{8002H}$，OF $=1$，SF $=1$，CF $=0$，ZF $=0$}
+\bookquestion{某计算机的数据采用小端方式存储，减法指令“sub ax, imm”的功能为 $(\mathrm{ax})-\mathrm{imm}\to\mathrm{ax}$，imm 表示立即数，该指令对应的十六进制机器码为 2dxxxx（从左到右以字节为单位由低地址到高地址），其中 xxxx 对应 imm 的机器码，若 $\mathrm{imm}=-3$，$(\mathrm{ax})=7$，则该指令对应的机器码和执行后 OF 标志位的值分别为（\quad）。}\label{ex:machine-code-q03}
+\bookchoices[mode=four]{2DFFFDH，0}{2DFFFDH，1}{2DFDFFH，0}{2DFDFFH，1}

@@ -1,0 +1,6 @@
+\begin{tikzpicture}[ds list diagram]
+\draw[line width=.85bp](0,0)rectangle(141,15);
+\draw(47,0)--(47,15)(94,0)--(94,15);
+\foreach \dsT[count=\dsX from 0]in{lchild,data,rchild}
+ \node at({47*(\dsX+.5)},7.5){\texttt{\dsT}};
+\end{tikzpicture}%

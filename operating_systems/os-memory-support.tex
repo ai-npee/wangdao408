@@ -1,0 +1,84 @@
+% Shared diagrams for address components, preserving the original cell edges.
+\newcommand\osmemorybitrow[4]{%
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.68bp,
+ t/.style={inner sep=0bp,font=\fontsize{7.7bp}{8.6bp}\selectfont}]
+\draw (0,0)rectangle(219,24.8) (0,12.4)--(219,12.4) (109.5,0)--(109.5,24.8);
+\foreach \xx/\v in {11.5/31,56.4/{$\cdots$},98/#1,120.2/#2,163.5/{$\cdots$},209/0}
+ {\node[t]at(\xx,5.6){\v};}
+\node[t]at(54.75,18.5){#3};
+\node[t]at(164.25,18.5){#4};
+\end{tikzpicture}}
+
+% Unnumbered exercise tables with literal width and a top landing point.
+\newcommand\osmemorypracticegrid[3]{%
+\par\addvspace{2bp}\begingroup\centering\setlength{\tabcolsep}{2.5bp}\renewcommand\arraystretch{.91}%
+\noindent\booktargettop{#1}{\small\begin{tabular}{#2}\hline#3\\\hline\end{tabular}}\par
+\endgroup\addvspace{2bp}}
+\newcommand\osmemoryextext[1]{\par\noindent\hspace*{40bp}\parbox[t]{\dimexpr\linewidth-40bp\relax}{\bookkai{#1}}\par}
+\newcommand\osmemorypairedtables[2]{%
+\par\addvspace{3bp}\noindent\hspace*{39bp}%
+\begin{minipage}[t]{178bp}\vspace{0bp}#1\end{minipage}\hfill
+\begin{minipage}[t]{185bp}\vspace{0bp}#2\end{minipage}\par\addvspace{2bp}}
+\newcommand\osmemorynamedgrid[4]{%
+\par\begingroup\centering\setlength{\tabcolsep}{2bp}\renewcommand\arraystretch{.92}%
+\noindent\booktargettop{#1}{\begin{tabular}{@{}c@{}}\bookbold{#2}\\[1bp]
+{\small\begin{tabular}{#3}\hline#4\\\hline\end{tabular}}\end{tabular}}\par\endgroup}
+% Native replacement traces. A dot token is an intentionally blank cell.
+\newenvironment{osreplacegrid}[5]{%
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.63bp,
+ osg/.style={inner sep=0bp,font=\fontsize{7.55bp}{8.4bp}\selectfont}]
+\def\osgx{#2}\def\osgdx{#3}\def\osgdy{#5}%
+\node[osg]at({#2/2},{-#5/2}){访问页面};
+\foreach \pg[count=\i from 0] in {#4}{%
+ \node[osg]at({#2+#3*(\i+.5)},{-#5/2}){\pg};%
+ \draw ({#2+#3*\i},0)--({#2+#3*\i},{#1*#5});%
+ \xdef\osgww{\i}%
+}
+\draw (0,0)rectangle({#2+#3*(\osgww+1)},{#1*#5});
+\foreach \j in {1,...,#1}{\draw (0,{#5*\j})--({#2+#3*(\osgww+1)},{#5*\j});}
+}{\end{tikzpicture}}
+\newcommand\osreplaceframe[3]{%
+\node[osg]at({\osgx/2},{\osgdy*(#1-.5)}){#2};
+\foreach \v[count=\i from 0] in {#3}{%
+ \ifx\v\osreplacedot\else
+ \node[osg]at({\osgx+\osgdx*(\i+.5)},{\osgdy*(#1-.5)}){\v};
+ \fi
+}}
+\def\osreplacedot{.}
+\newcommand\osreplacefault[3]{%
+\node[osg]at({\osgx/2},{\osgdy*(#1-.5)}){缺页否};
+\foreach \i in {#3}{\node[osg]at({\osgx+\osgdx*(\i-.5)},{\osgdy*(#1-.5)}){#2};}}
+% Keep the printed exam-scope asterisk with the real semantic subsection number.
+\newcommand\osmarkedsubsection[2]{%
+ \begingroup\let\osmemoryPlainSubnumber\thesubsection
+ \renewcommand\thesubsection{*\osmemoryPlainSubnumber}%
+ \booksubsection{#1}\label{#2}\endgroup}
+\newcommand\osmemorynumberedtable[3]{%
+\par\addvspace{3bp}\begingroup\centering
+\noindent\refstepcounter{table}\label{#1}{\wdsize{9}{11.5}\bfseries 表\,\thetable\quad #2}\par\nobreak\vspace{2bp}%
+\noindent{\wdsize{7.5}{10.1}\setlength{\tabcolsep}{1.4bp}\renewcommand\arraystretch{1.03}#3}\par\endgroup\addvspace{3bp}}
+\newcommand\osplainquestiongroup[1]{\par\addvspace{3bp}\refstepcounter{wdgroup}\noindent\hspace*{20.6bp}{\bfseries\wdsemikai #1}\par\nobreak\vspace{2bp}}
+
+% Native vectors shared by this book's disk-allocation sequence.
+\newcommand\osdiskblock[2]{%
+ \pgfmathtruncatemacro{\osDCol}{mod(#1,4)}
+ \pgfmathtruncatemacro{\osDRow}{int(#1/4)}
+ \pgfmathsetmacro{\osDX}{12+29*\osDCol}
+ \pgfmathsetmacro{\osDY}{28+17.4*\osDRow+ifthenelse(\osDCol==0 || \osDCol==3,0,3.3)}
+ \pgfmathsetmacro{\osSlope}{(1.5-\osDCol)*1.7}
+ \path[#2] (\osDX,\osDY) ..controls ({\osDX+4},{\osDY+.34*\osSlope}) and ({\osDX+10},{\osDY+.83*\osSlope}) .. ({\osDX+15.1},{\osDY+\osSlope})
+  --({\osDX+15.1},{\osDY+\osSlope+7.6})
+  ..controls ({\osDX+10},{\osDY+.83*\osSlope+7.6}) and ({\osDX+4},{\osDY+.34*\osSlope+7.6}) ..(\osDX,{\osDY+7.6})--cycle;%
+ \coordinate (db#1) at ({\osDX+7.55},{\osDY+3.8+\osSlope/2});
+ \coordinate (dbl#1) at (\osDX,{\osDY+3.8});
+ \coordinate (dbr#1) at ({\osDX+15.1},{\osDY+3.8+\osSlope});
+ \coordinate (dbt#1) at ({\osDX+7.55},{\osDY+\osSlope/2});
+ \coordinate (dbb#1) at ({\osDX+7.55},{\osDY+7.6+\osSlope/2});
+}
+\newcommand\osdiskrender[1]{%
+ \draw (0,0)..controls (40,20) and (82.5,20)..(122.5,0)
+ --(122.5,166.2)..controls (82.5,186.2) and (40,186.2)..(0,166.2)--cycle;
+ \foreach \n in {#1}{\osdiskblock{\n}{fill=black!13}}
+ \foreach \n in {0,...,31}{\osdiskblock{\n}{draw}
+ \node[t,anchor=east]at([xshift=-2.4bp]dbl\n){\n};}
+}

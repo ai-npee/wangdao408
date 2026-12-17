@@ -1,0 +1,53 @@
+% Source pages: pages-104 to pages-105 (one continued code block).
+\begin{bookannotatedcode}
+void ¤textbf«wait»(semaphore S){      //相当于申请资源
+    S.value--;
+    if(S.value<0){
+        add this process to S.L;
+        block(S.L);
+    }
+}
+void ¤textbf«signal»(semaphore S){    //相当于释放资源
+    S.value++;
+    if(S.value<=0){
+        remove a process P from S.L;
+        wakeup(P);
+    }
+}
+\end{bookannotatedcode}
+\begin{booktext}
+执行 wait(S)时，进程首先将 S.value 减 1，表示请求一个该类资源。若减 1 后 \(\text{S.value}<0\)，则表明该类资源已分配完毕，当前进程调用 block 原语\bookbold{自我阻塞}，主动放弃 CPU，并加入等待队列 S.L，从而\bookbold{实现“让权等待”}。
+
+执行 signal(S)时，进程将 S.value 加 1，表示释放一个该类资源。若加 1 后 \(\text{S.value}\leq0\)，则说明仍有进程在等待该类资源，此时应调用 wakeup 原语，从 S.L 中移出一个进程并将其唤醒。
+\end{booktext}
+\bookpoint{利用信号量实现进程互斥}\label{point:os-semaphore-mutex}
+\booktrack{利用信号量实现互斥的实现（2024）}
+\begin{booktext}
+为使多个进程能够互斥地访问某一临界资源，可为该资源设置一个\bookbold{互斥信号量 S}，其初值设为 1（表示该资源的可用数量为 1）。随后，将各进程中访问该资源的临界区置于 P(S)与 V(S)操作之间。具体而言，每个进程在进入临界区前必须执行 P(S)操作：若此时资源空闲（\(S=1\)），则 P(S)成功，S 被减为 0，进程进入临界区；若资源已被占用（\(S=0\)），则后续进程执行 P(S)时会因 \(S\leq0\) 而被阻塞，并加入该信号量的等待队列。当进程退出临界区后，执行 V(S)操作，将 S 加 1，表示释放资源，并唤醒等待队列中的一个进程（若存在）。其实现如下：
+\end{booktext}
+\Needspace{173bp}
+\begin{bookcode}
+semaphore S=1;                 //初始化信号量，初值为1
+P1(){
+    ...
+    P(S);                      //申请临界资源，加锁
+    进程P1的临界区;
+    V(S);                      //释放临界资源，解锁
+    ...
+}
+P2(){
+    ...
+    P(S);                      //申请临界资源，加锁
+    进程P2的临界区;
+    V(S);                      //释放临界资源，解锁
+    ...
+}
+\end{bookcode}
+\begin{booktext}
+在仅有两个进程竞争该资源的情形下，S 的取值仅可能为 1、0 或\(-1\)。若 \(S=1\)，表示两个进程均未进入临界区；若 \(S=0\)，表示有一个进程正在临界区中；若 \(S=-1\)，则表示一个进程在临界区，另一个进程因请求资源而阻塞在等待队列中，需等待临界区中的进程执行 V(S)后方可被唤醒。
+\end{booktext}
+\booknotice{\bookcircled{1} 不同的临界资源应配置独立的互斥信号量，避免相互干扰。\bookcircled{2} P(S)与V(S)必须严格成对出现：缺少P(S)将无法保证互斥访问，缺少V(S)则会导致资源永不释放，使等待进程永久阻塞。\bookcircled{3} 若系统中存在多个同类资源，应将信号量初值设为资源总数，进程申请资源时执行P(S)，释放时执行V(S)。}
+\bookpoint{利用信号量实现同步}\label{point:os-semaphore-synchronization}
+\booktrack{利用信号量实现同步（2024）}
+\begin{booktext}
+进程间的同步源于协作需求。在并发执行中，各进程具有异步性，其推进次序不确定。若某%

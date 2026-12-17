@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,font=\wdsize{7.1}{8.6},every node/.style={inner sep=.4bp},line width=.55bp,
+ losernode/.style={circle,draw,fill=white,line width=.8bp,minimum size=13.6bp,inner sep=0bp},
+ loserleaf/.style={draw,minimum size=10bp,inner sep=.4bp}]
+\def\stage#1#2#3#4#5#6#7#8#9{%
+ \node[losernode](champ)at(0,0){#1};
+ \node[anchor=west]at(7.5,-1){输出#2（#1号段）};
+ \node[losernode](a)at(0,-18){#3};
+ \node[losernode](b)at(-24,-32){#4};
+ \node[losernode](c)at(24,-32){#5};
+ \node[losernode](d)at(-42,-53){2};
+ \node[losernode](e)at(-6,-53){5};
+ \foreach \i/\x/\y/\p[count=\j from 1] in {0/16/-53/c,1/32/-53/c,2/-49/-72/d,3/-33/-72/d,4/-12/-72/e,5/2/-72/e}{
+  \foreach \v[count=\k from 1] in {#6}{\ifnum\j=\k\relax\node[loserleaf](run\i)at(\x,\y){\v};\fi}
+  \node[anchor=south]at({\x-3},{\y+5}){\i};
+  \draw(run\i)--(\p);
+ }
+ \draw(champ)--(a)--(b)--(d)(b)--(e)(a)--(c);
+ \draw[->]([yshift=-10bp]run#7.south)--(run#7.south);
+ \node[anchor=north west]at([xshift=2bp,yshift=-3bp]run#7.south){#8替补};
+}
+\begin{scope}[xshift=0bp]\stage{3}{6}{1}{4}{0}{10,9,22,6,12,84}{3}{15}{}\end{scope}
+\begin{scope}[xshift=92bp]\stage{1}{9}{4}{3}{0}{10,9,22,15,12,84}{1}{20}{}\end{scope}
+\begin{scope}[xshift=202bp]\stage{0}{10}{4}{3}{1}{10,20,22,15,12,84}{0}{15}{}\end{scope}
+\begin{scope}[xshift=33bp,yshift=-96bp]\stage{4}{12}{0}{3}{1}{15,20,22,15,12,84}{4}{37}{}\end{scope}
+\begin{scope}[xshift=143bp,yshift=-96bp]\stage{3}{15}{0}{4}{1}{15,20,22,15,37,84}{3}{42}{}\end{scope}
+\end{tikzpicture}

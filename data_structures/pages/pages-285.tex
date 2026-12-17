@@ -1,0 +1,30 @@
+% Source page: pages-285; AVL continuation figure, deletion, and lookup.
+\begin{bookmap}
+\booktargettop{fig:avl-construction-stages-continued}{\input{figures/avl-construction-stages-continued}}\par\nobreak
+{\wdsize{9}{12}\bookfigref{fig:avl-construction-stages}\quad 平衡二叉树的生成过程（续）\par}
+\end{bookmap}
+\bookpoint{平衡二叉树的删除}
+\begin{booktext}
+与插入操作相似，以删除结点 $w$ 为例说明平衡二叉树删除操作的步骤：
+\end{booktext}
+\begin{dsanswersteps}
+\DSAnswerStep{使用二叉排序树的方法删除结点 $w$。}
+\DSAnswerStep{若导致不平衡，则从结点 $w$ 开始向上回溯，找到第一个不平衡的结点 $z$（最小不平衡子树的根）。设 $y$ 是 $z$ 的较高子树的根结点，$x$ 是 $y$ 的较高子树的根结点。}
+\DSAnswerStep{对以 $z$ 为根的子树进行平衡调整，其中 $x$、$y$ 和 $z$ 的相对位置有以下四种情况：}
+\end{dsanswersteps}
+{\begin{itemize}[nosep,label=$\bullet$,leftmargin=31bp,labelwidth=10.4bp,labelsep=0pt,align=left]
+\item $y$ 是 $z$ 的左孩子，$x$ 是 $y$ 的左孩子（LL，右单旋转）；
+\item $y$ 是 $z$ 的左孩子，$x$ 是 $y$ 的右孩子（LR，先左后右双旋转）；
+\item $y$ 是 $z$ 的右孩子，$x$ 是 $y$ 的右孩子（RR，左单旋转）；
+\item $y$ 是 $z$ 的右孩子，$x$ 是 $y$ 的左孩子（RL，先右后左双旋转）。
+\end{itemize}}
+\begin{booktext}
+这些调整方式与插入操作相同。不同之处在于：插入操作只需对以 $z$ 为根的子树进行一次平衡调整，而删除操作则可能需要多次调整。若一次调整导致子树的高度减 1，则可能还需对 $z$ 的祖先结点进行平衡调整，甚至回溯到根结点（导致整棵树的高度减 1）。
+
+以删除\booksubfigref{fig:avl-deletion-worked-rotation}{1}中的结点 32 为例，由于 32 是叶结点，直接删除即可。然后向上回溯，找到第一个不平衡结点 44（$z$），$z$ 的较高子树的根为 78（$y$），$y$ 的较高子树的根为 50（$x$），满足 RL 情况，需执行先右后左的双旋转。调整后的结果如\booksubfigref{fig:avl-deletion-worked-rotation}{3}所示。
+\end{booktext}
+\bookfigure{figures/avl-deletion-worked-rotation}{平衡二叉树的删除}{fig:avl-deletion-worked-rotation}
+\bookpoint{平衡二叉树的查找}
+\booktrack{指定条件下平衡二叉树的结点数的分析（2012）}
+\begin{booktext}
+在平衡二叉树上进行查找的过程与普通二叉排序树相同，因此关键字的比较次数最多等于树的深度。设 $n_h$ 表示深度为 $h$（根结点深度为 1）的平衡二叉树中所含的最少结点数。显然有 $n_0=0$，$n_1=1$，$n_2=2$，且满足 $n_h=n_{h-2}+n_{h-1}+1$，如\bookfigref{fig:avl-minimum-node-trees} 所示，依次推出 $n_3=4$，$n_4=7$，$n_5=12$，$\cdots$。含%

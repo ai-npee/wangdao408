@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.49bp,
+ every node/.style={inner sep=.55bp,outer sep=0pt,font=\wdsize{7.5}{8.4},align=center},
+ wire/.style={-{Stealth[length=4.0bp,width=2.15bp]}}]
+ \draw(0,0)rectangle(81.5,160.6);
+ \foreach \y in {14.6,29.2,43.8,58.4,73,87.6,102.2,116.8,131.4}{\draw(0,\y)--(81.5,\y);}
+ \foreach \y/\txt in {7.3/{EBP在P中的旧值},21.9/sum,36.5/{$\mathrm{temp2}=80$},51.1/{$\mathrm{temp1}=125$},65.7/未使用,80.3/80,94.9/125,109.5/返回地址,124.1/{EBP在caller中的值},146.1/{$\vdots$}} {
+ \node at(40.75,\y){\txt};}
+ \node[anchor=east]at(-4.8,.8){高地址}; \node[anchor=east]at(-4.8,160.3){低地址};
+ \node[anchor=east]at(-13.4,14.6){EBP}; \draw[wire](-11,14.6)--(0,14.6);
+ \node[anchor=east]at(-13.4,116.8){ESP}; \draw[wire](-11,116.8)--(0,116.8);
+ \node[anchor=east]at(-13.4,131.4){EBP}; \draw[wire,dashed](-11,131.4)--(0,131.4);
+ \draw (86.5,0)..controls(91.1,.2) and(91,5)..(91,9)--(91,51.2)
+    ..controls(91,55.4)and(92.4,58.05)..(94,58.4)
+    ..controls(92.4,58.75)and(91,61.4)..(91,65.6)--(91,107.8)
+    ..controls(91,112.4)and(91.1,116.6)..(86.5,116.8);
+ \node[anchor=west]at(95.2,58.4){caller的栈帧};
+ \node[anchor=west]at(85.3,124.1){add栈帧底部};
+\end{tikzpicture}%
+

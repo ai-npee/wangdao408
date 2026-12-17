@@ -1,0 +1,36 @@
+% Source page: pages-037
+\bookpoint{双链表的删除操作}
+\booktrack{双链表中删除操作的实现（2016）}
+\begin{booktext}
+删除双链表中结点\texttt{*p} 的后继结点\texttt{*q}，其指针的变化过程如\bookfigref{fig:doubly-linked-deletion} 所示。
+\end{booktext}
+\bookfigure{figures/doubly-linked-deletion}{双链表删除结点过程}{fig:doubly-linked-deletion}
+\DSListingAfterFigure
+\begin{bookannotatedcode}
+p->next=q->next;                  //¤DSDDeleteRef«» 中步骤¤bookcircled«1»
+q->next->prior=p;                 //¤DSDDeleteRef«» 中步骤¤bookcircled«2»
+free(q);                          //释放结点空间
+\end{bookannotatedcode}
+\begin{booktext}
+若问题改成要求删除结点\texttt{*q} 的前驱结点\texttt{*p}，请读者尝试写出对应的操作步骤。
+
+建立双链表时，同样可以采用类似单链表的头插法或尾插法，但要\textbf{注意}：每次插入新结点时，要同时正确设置 \texttt{next} 和 \texttt{prior} 两个指针，以维持双向链接的完整性。
+\end{booktext}
+\booksubsection{循环链表}\label{subsec:circular-linked-lists}
+\bookpoint{循环单链表}
+\begin{booktext}
+循环单链表与普通单链表的\textbf{主要区别}在于：表中最后一个结点的\texttt{next}域不再为\texttt{NULL}，而是指向头结点，从而使整个链表形成一个环。这种结构使得从任意一个结点出发均可遍历整个循环单链表，而不仅限于从表头开始，如\bookfigref{fig:circular-singly-linked}所示。
+\end{booktext}
+\bookfigure{figures/circular-singly-linked}{循环单链表}{fig:circular-singly-linked}
+\begin{booktext}
+尾结点\texttt{*r} 的 \texttt{next} 指向头结点，因此链表中\textbf{不存在 \texttt{next} 为 \texttt{NULL} 的结点}。判空条件不再是检查头指针 \texttt{L} 是否为空，而是检查头结点的 \texttt{next} 是否指向自身（\texttt{L->next==L}）。
+\end{booktext}
+\booktrack{循环单链表中删除首元素的操作（2021）}
+\begin{booktext}
+循环单链表的插入和删除操作与普通单链表基本相同，但有一个关键差异：在表尾进行操作时，需要特别处理以维持链表的循环特性。然而，正是因为\textbf{循环单链表是一个环，在任何位置上的插入和删除操作都是等价的}，因此无须判断是否到达表尾。
+
+为了提高效率，循环单链表有时不设头指针，而\textbf{仅设置尾指针 \texttt{r}}。此时，在表头或表尾插入元素的时间复杂度均为 $O(1)$。若使用头指针，则表尾插入需要遍历整个链表，时间复杂度为 $O(n)$。例如，在表尾插入新结点\texttt{*s} 时，需要执行以下步骤：令 \texttt{s->next=r->next}（使新结点的后继指向头结点，以维持环状结构）；将 \texttt{r->next} 指向新结点\texttt{*s}；更新 \texttt{r} 为新结点\texttt{*s}。
+\end{booktext}
+\bookpoint{循环双链表}
+\begin{booktext}
+基于循环单链表的概念，不难推导出循环双链表。不同之处在于：循环双链表中的每个结点不仅包含指向下一个结点的\texttt{next}域，还包含指向前一个结点的\texttt{prior}域。特别地，头结点的\texttt{prior}%

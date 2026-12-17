@@ -1,0 +1,39 @@
+% Source page: pages-226; 6.4 opens, MST definitions, properties and general framework.
+\booksection{图的应用}\label{sec:graph-applications}
+\begin{booktext}
+本节是历年考查的重点，但直接考查算法设计题的概率偏小，更多是结合具体的图实例，考查算法的具体操作过程。读者必须掌握如何手工模拟各类图算法在给定图上的执行过程。此外，还需要具备将实际问题抽象为图模型，并据此构建合适的图结构以解决问题的能力。
+\end{booktext}
+\booksubsection{最小生成树}\label{subsec:graph-minimum-spanning-tree}
+\begin{booktext}
+一个连通图的生成树包含了图的所有顶点，并且仅包含尽可能少的边。对生成树来说，若移除一条边，则会使该生成树变成非连通图；若增加一条边，则会在图中形成一条回路。
+
+对于带权连通无向图 $G$ 而言，不同的生成树其总权重（树中所有边的权值之和）可能不同。具有最小总权重的生成树称为图 $G$ 的\textbf{最小生成树}（Minimum-Spanning-Tree, MST）。
+\booktrack{最小生成树的性质（2012、2017）}
+不难看出，最小生成树具有以下特性：
+\end{booktext}
+\begin{booksteps}
+\item 若图 $G$ 中含有权值相同的边，则最小生成树\textbf{可能不唯一}，即可能存在多个不同的最小生成树。当图 $G$ 中所有边的权值互不相同时，最小生成树\textbf{是唯一的}。此外，若无向连通图 $G$ 本身的边数等于顶点数减 1（$G$ 本身就是一棵树），则其最小生成树就是它本身。
+\item 虽然最小生成树可能不唯一，但所有最小生成树的\textbf{总权重都是相同的}，且为最小值。
+\item 最小生成树的\textbf{边数等于顶点数减 1}。
+\end{booksteps}
+\booktrack{最小生成树中某顶点到其他顶点是否具有最短路径的分析（2023）}
+\booknotice{最小生成树中所有边的权值之和最小，但不能保证任意两个顶点之间的路径是最短路径。如\bookxref{fig:mst-not-shortest-path-example}{下图}所示，最小生成树中 $A$ 到 $C$ 的路径长度为 5，但图中 $A$ 到 $C$ 的最短路径长度为 4。\par\smallskip
+\centering\booktargettop{fig:mst-not-shortest-path-example}{\input{figures/mst-not-shortest-path-example}}\par}
+\begin{booktext}
+构造最小生成树的方法有多种，但大多数算法都基于这样一个\textbf{核心性质}：假设 $G=(V,E)$ 是一个带权连通无向图，$U$ 是顶点集 $V$ 的一个非空子集。若 $(u,v)$ 是一条权值最小的边，其中 $u\in U$，$v\in V-U$，则图 $G$ 中\textbf{必存在一棵包含边} $(u,v)$ \textbf{的最小生成树}。
+
+基于此原理的主要算法包括 Prim 算法和 Kruskal 算法，二者均采用贪心策略。对这两种算法，应重点掌握其本质含义与基本思想，并能动手模拟其执行过程。
+
+以下是通用的最小生成树算法框架：
+\end{booktext}
+\begin{bookannotatedcode}
+GENERIC_MST(G){
+    T=NULL;
+    while T 未形成一棵生成树;
+        do 找到一条最小代价边(u,v)并且加入 T 后不会产生回路;
+            T=T¤DSGraphUnion«»(u,v);
+}
+\end{bookannotatedcode}
+\begin{booktext}
+通过逐步添加边来逐渐构造一棵生成树，下面介绍实现上述框架的两种经典算法。
+\end{booktext}

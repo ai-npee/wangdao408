@@ -1,0 +1,19 @@
+\newcommand\DSFiveVerticesForSpanning{\DSTreePictureNodes{a/12/0/1,b/48/0/2,c/55/28/3,d/29/46/4,e/0/28/5}}
+\booktargettop{fig:traversal-spanning-source-applied}{%
+\begin{tikzpicture}[ds tree panels]
+\DSFiveVerticesForSpanning
+\DSTreePictureEdges{a/b,a/c,a/d,b/c,b/d,b/e,c/d,d/e}
+\node at(28,62){(a)\enspace 图$G$};
+\end{tikzpicture}}\hspace{22bp}%
+\booktargettop{fig:traversal-spanning-dfs-applied}{%
+\begin{tikzpicture}[ds tree panels]
+\DSFiveVerticesForSpanning
+\DSTreePictureEdges{a/b,b/c,c/d,d/e}
+\node at(28,62){(b)\enspace 深度优先生成树};
+\end{tikzpicture}}\hspace{22bp}%
+\booktargettop{fig:traversal-spanning-bfs-applied}{%
+\begin{tikzpicture}[ds tree panels]
+\DSFiveVerticesForSpanning
+\DSTreePictureEdges{a/b,a/c,a/d,b/e}
+\node at(28,62){(c)\enspace 广度优先生成树};
+\end{tikzpicture}}%

@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.58bp,font=\wdsize{7.5}{9},>=Stealth]
+\input{figures/question_devices}
+\draw(0,70)--(-49,55)--(-77,35)--(-90,17) (-77,35)--(-65,17)
+(-49,55)--(-27,35)--(-40,17) (-27,35)--(-14,17)
+(0,70)--(51,52)--(25,34)--(13,17) (25,34)--(37,17) (51,52)--(74,34)--(61,17) (74,34)--(88,17);
+\foreach \x/\y/\lab in {0/70/R1,-49/55/R2,-77/35/R4,-27/35/R5,51/52/R3,25/34/R6,74/34/R7}{\pic[scale=.8]at(\x,\y){router};}
+\foreach \x/\y/\lab in {-14/76/R1,-65/59/R2,-92/37/R4,-42/37/R5,66/54/R3,11/37/R6,62/37/R7}{\node[inner sep=0bp]at(\x,\y){\lab};}
+\foreach[count=\i] \x in {-90,-65,-40,-14,13,37,61,88}{\pic[scale=.85]at(\x,11){pc};\node[inner sep=0bp]at(\x,16){H\i};}
+\foreach \a/\b/\yy/\txt in {40/24/62/{链路带宽 = 4Mb/s},83/69/45/{链路带宽 = 2Mb/s},100/85/25/{链路带宽 = 1Mb/s}}{
+\draw[->](\a,\yy)--(\b,\yy);
+\node[anchor=west,inner sep=0bp]at(\a+2.5,\yy){\txt};}
+\end{tikzpicture}

@@ -1,0 +1,12 @@
+% Source page: pages-268; 11-key, 12-interval ordered binary search decision tree.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.7}{9.2},every node/.style={inner sep=.7bp}]
+\tikzset{real/.style={draw,circle,minimum size=14bp,inner sep=0bp,line width=.65bp},
+ miss/.style={draw,rectangle,minimum width=25bp,minimum height=11bp,line width=.55bp}}
+\foreach \key/\x/\y in {29/124/0,13/71/-24,37/200/-24,7/29/-48,16/99/-48,32/164/-48,41/235/-48,10/50/-77,19/124/-77,33/192/-77,43/265/-77}{
+ \node[real](v\key)at(\x,\y){\key};
+ \node at(\x,{\y-11}){$=$};}
+\foreach \id/\x/\y/\lo/\hi in {a/12/-70/-\infty/7,b/35/-105/7/10,c/65/-105/10/13,d/83/-70/13/16,e/106/-105/16/19,f/140/-105/19/29,g/152/-70/29/32,h/174/-105/32/33,i/211/-105/33/37,j/225/-70/37/41,k/250/-105/41/43,l/283/-105/43/+\infty}{
+ \node[miss](\id)at(\x,\y){$(\lo,\hi)$};}
+\foreach \from/\to in {v29/v13,v13/v7,v37/v32,v7/a,v16/d,v32/g,v41/j,v10/b,v19/e,v33/h,v43/k}{\draw(\from)--node[above left,pos=.52]{$<$}(\to);}
+\foreach \from/\to in {v29/v37,v13/v16,v37/v41,v7/v10,v16/v19,v32/v33,v41/v43,v10/c,v19/f,v33/i,v43/l}{\draw(\from)--node[above right,pos=.52]{$>$}(\to);}
+\end{tikzpicture}

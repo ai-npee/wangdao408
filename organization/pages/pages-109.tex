@@ -1,0 +1,38 @@
+% Printed body page 109; finishes the disk practice explanation.
+向方向上移动 1/2 个半径长度所用的时间为平均值来估算，题中给出的是 10.5ms。
+
+找扇区的时间是指磁头从当前所处扇区运动到目标扇区的时间，一般选用磁盘旋转半周所用的时间作为平均值来估算，题中给出磁盘转速为 6000 转/分，即 100 转/秒，所以磁盘转一周用时 10ms，转半周用时 5ms。
+
+题中给出每个磁道有 12 个扇区，磁头扫过一个扇区用时为 $10/12=0.83\mathrm{ms}$，因此磁盘平均存取时间为 $10.5+5+0.83=16.33\mathrm{ms}$。
+\end{booksteps}
+\booksection{高速缓冲存储器}\label{sec:cache}
+\begin{booktext}
+程序的转移概率通常较高，数据分布也较为离散，因此单纯依赖并行主存系统来提升主存效率是有限的。高速缓存（Cache）具有比主存更快的访问速度，因此在 CPU 与主存之间设置 Cache 可以显著提升存储系统的整体效率。Cache 由 SRAM 组成，通常集成在 CPU 内部。
+\end{booktext}
+\booksubsection{程序访问的局部性原理}\label{subsec:locality}
+\begin{booktext}
+Cache 的设计基于程序访问的局部性原理，包括\bookbold{时间局部性}和\bookbold{空间局部性}。
+\end{booktext}
+\booktrack{分析给定代码的时空局部性（2017、2023）}
+\begin{booktext}
+\bookkai{时间局部性}是指如果某条指令或数据项当前被访问，则在不久的将来很可能再次被访问。这源于程序中存在循环、重复调用的子程序，以及对同一数据的多次操作。\bookkai{空间局部性}是指如果某存储单元被访问，则其邻近的存储单元在不久的将来很可能也被访问。这是因为指令通常顺序存放并顺序执行，而数据（如数组、向量）也往往以连续块的形式存储。
+
+高速缓冲技术正是利用局部性原理，将程序当前活跃的部分数据暂存于容量小但速度极快的 Cache 中，使 CPU 的多数访存操作直接在 Cache 中完成，从而显著提升程序执行效率。
+\end{booktext}
+\begin{orgexample}{ex:row-column-locality}
+假设数组元素按行优先方式存储，对于以下两个程序：
+\end{orgexample}
+\par\noindent\orgsidecode{程序 A：}{code/cache-row-major.c}\hfill\orgsidecode{程序 B：}{code/cache-column-major.c}\par
+\begin{booksteps}
+\item 对于数组 a 的访问，哪个程序的空间局部性更好？哪个时间局部性更好？
+\item 对于指令访问，for 循环体的空间局部性和时间局部性如何？
+\end{booksteps}
+\begin{booktext}
+\bookkai{解：}假设 M 和 N 均为 2048，按字节编址，每个数组元素占 4 字节，则指令和数据在主存中的存放情况如\bookfigref{fig:instructions-data-memory} 所示。
+\end{booktext}
+\booktrack{数组按行或列访问的命中率分析（2010），数组循环访问的命中率分析（2016、2020）}
+\begin{booksteps}
+\item 对于数组 a，程序 A 和程序 B 的空间局部性差异显著。
+
+程序 A 按行访问：a[0][0], a[0][1], $\cdots$, a[0][2047]; a[1][0], a[1][1], $\cdots$, a[1][2047]; $\cdots$。访问顺序与存放顺序是一致的，由于连续访问的元素位于相邻地址，空间局部性良好。
+

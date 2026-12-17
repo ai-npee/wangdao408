@@ -1,0 +1,20 @@
+\begin{tikzpicture}[ds tree panels]
+\def\dsMatrixSize{\wdsize{7.35}{8.5}\setlength{\arraycolsep}{2bp}\renewcommand\arraystretch{.82}}
+\DSTreePictureNodes{a/0/0/1,b/42/0/2,c/0/40/3,d/42/40/4}
+\foreach \s/\t in {a/b,a/c,c/d,d/a}\draw[->](d\s)--(d\t);
+\node[anchor=west]at(54,20){\dsMatrixSize $A_1=\begin{bmatrix}0&1&1&0\\0&0&0&0\\0&0&0&1\\1&0&0&0\end{bmatrix}$};
+\node at(45,55){\booksubfig{有向图$G_1$及其邻接矩阵}};
+\begin{scope}[shift={(169,0)}]
+\DSTreePictureNodes{a/0/0/1,b/43/0/2,c/21/18/3,d/0/40/4,e/43/40/5}
+\DSTreePictureEdges{a/b,a/d,b/c,b/e,c/d,c/e}
+\node[anchor=west]at(56,20){\dsMatrixSize $A_2=\begin{bmatrix}0&1&0&1&0\\1&0&1&0&1\\0&1&0&1&1\\1&0&1&0&0\\0&1&1&0&0\end{bmatrix}$};
+\node at(72,55){\booksubfig{无向图$G_2$及其邻接矩阵}};
+\end{scope}
+\begin{scope}[shift={(59,68)}]
+\DSTreePictureNodes{a/21/0/1,b/74/0/2,c/102/19/3,d/67/53/4,e/16/43/5,f/0/19/6}
+\foreach \s/\t in {a/b,b/c,c/a,c/f,d/c,d/f,e/d,f/a,f/e}\draw[->](d\s)--(d\t);
+\foreach \x/\y/\v in {46/-1/5,90/4/4,75/8.7/8,32/15/9,78/36/5,30/29/6,25/53/5,7/6/3,7/33/1}\node at(\x,\y){\v};
+\node[anchor=west]at(120,29){\dsMatrixSize $A_3=\begin{bmatrix}\infty&5&\infty&\infty&\infty&\infty\\\infty&\infty&4&\infty&\infty&\infty\\8&\infty&\infty&\infty&\infty&9\\\infty&\infty&5&\infty&\infty&6\\\infty&\infty&\infty&5&\infty&\infty\\3&\infty&\infty&\infty&1&\infty\end{bmatrix}$};
+\node at(100,67){\booksubfig{网及其邻接矩阵（对角线元素也经常用0表示）}};
+\end{scope}
+\end{tikzpicture}%

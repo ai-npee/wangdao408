@@ -1,0 +1,30 @@
+% Source page: pages-328; hash applied answer 03 chaining and 04 construction.
+\[\mathrm{ASL}_{\text{失败}}=(9+8+7+6+5+4+3+2+1+1+1)/11=47/11\]
+\end{booktext}
+\DSAnswerStep{链地址法构造的表\bookxref{fig:hash-chained-applied-03}{如下}：}
+\begin{booktext}
+在链地址表中查找成功时，查找关键字为 33 的记录需进行 1 次比较，查找关键字为 22 的记录需进行 2 次比较，以此类推。因此有
+\[\mathrm{ASL}_{\text{成功}}=(1\times4+2\times3+3)/8=13/8\]
+\end{booktext}
+\begin{bookmap}\booktargettop{fig:hash-chained-applied-03}{\input{figures/hash-chained-applied-03}}\end{bookmap}
+\begin{booktext}
+查找失败时，对于地址 0，比较 3 次后确定元素不在表中（空指针算 1 次），所以其查找长度为 3；对于地址 1，其查找长度为 4；对于地址 2，查找长度为 2；以此类推。因此有
+\[\mathrm{ASL}_{\text{失败}}=(3+4+2+1+1+3+1+1+1+1+1)/11=19/11\]
+\end{booktext}
+\end{dsanswersteps}
+\booknotice{求查找失败的平均查找长度时有两种观点：其一，认为比较到空结点才算失败，所以比较次数等于冲突次数加 1；其二，认为只有与关键字的比较才算比较次数。}
+\bookanswer{\bookhei{【解答】}}
+\begin{booktext}
+由装填因子的计算\bookxref{eq:hash-load-factor}{公式} $\alpha=n/N$（$n$ 为关键字个数，$N$ 为表长），不难得出表长，而根据散列函数的选择要求，$P$ 应该取不大于表长的最大素数，从而可以确定 $P$ 的大小，也就构造出了散列函数。采用链地址法解决冲突。具体解答如下。
+\end{booktext}
+\begin{dsanswersteps}
+\DSAnswerStep{由 $\alpha=n/N$ 得 $N=n/\alpha$，即 $N=n/\alpha\approx15$，从而 $P=13$。因此散列函数为 $H(\mathrm{key})=\mathrm{key}\mathbin{\%}13$。}
+\DSAnswerStep{由 1）求出的散列函数，计算各关键字对应的散列地址如\bookxref{tab:hash-chained-addresses-applied-04}{下表}所示。}
+\end{dsanswersteps}
+\DSHashAnswerTable{tab:hash-chained-addresses-applied-04}{c*{11}{|c}}{
+\bookhei{关键字}&26&36&41&38&44&15&68&12&6&51&25\\\hline
+\bookhei{散列地址}&0&10&2&12&5&2&3&12&6&12&12\\}
+\begin{booktext}
+由此构造的链地址法处理冲突的散列表\bookxref{fig:hash-chained-applied-04}{为}
+\end{booktext}
+\begin{bookmap}\booktargettop{fig:hash-chained-applied-04}{\input{figures/hash-chained-applied-04}}\end{bookmap}

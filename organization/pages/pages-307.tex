@@ -1,0 +1,32 @@
+\def\orgdmatiming{0}
+\bookfigure{figures/dma-timing-modes}{停止 CPU 访存}{fig:dma-stop-cpu}
+\begin{booktext}
+\bookbold{优点：}控制逻辑简单，适用于数据传输速率很高的 I/O 设备进行成组数据传送。
+
+\bookbold{缺点：}DMA 访存期间，CPU 基本处于空闲状态，资源利用率较低。
+\end{booktext}
+\orgcomponent{周期挪用}
+\booktrack{周期挪用的特点及挪用次数分析（2012、2020、2022）}
+\begin{booktext}
+对于高速 I/O 设备，若不及时访存可能导致数据丢失，因此其访存请求具有较高优先级。周期挪用允许 I/O 设备挪用一个主存存储周期，传送完一个数据字后立即释放总线（见\bookfigref{fig:dma-cycle-stealing}），属于单字传送方式。当 I/O 设备发起 DMA 请求时，可能出现以下三种情况：\bookcircled{1} CPU 当前不在访存，I/O 请求无冲突，可直接使用总线；\bookcircled{2} CPU 正在访存，则需等待当前存储周期结束，再释放总线控制权；\bookcircled{3} I/O 与 CPU 同时请求访存，发生冲突，此时 CPU 暂时放弃总线控制权。
+\end{booktext}
+\def\orgdmatiming{1}
+\bookfigure{figures/dma-timing-modes}{周期挪用}{fig:dma-cycle-stealing}
+\begin{booktext}
+\bookbold{优点：}既满足了 I/O 数据传送需求，又较好地发挥了 CPU 与主存的效率。
+
+\bookbold{缺点：}每次挪用均需申请并释放总线控制权，带来一定开销。
+\end{booktext}
+\orgcomponent{DMA 与 CPU 交替访存}
+\begin{booktext}
+将 CPU 工作周期划分为两个子周期：一个供 CPU 访存，另一个供 DMA 访存。这样，在每个 CPU 周期内，两者可以轮流访问主存（见\bookfigref{fig:dma-cpu-alternating}）。该方式适用于 CPU 工作周期长于主存存储周期的场景。例如，若 CPU 工作周期为 $1.2\mu\mathrm{s}$，主存存储周期小于 $0.6\mu\mathrm{s}$，则可将其分为 $\mathrm{C}_1$ 和 $\mathrm{C}_2$ 两个子周期，其中 $\mathrm{C}_1$ 专供 DMA 访存，$\mathrm{C}_2$ 专供 CPU 访存。总线控制权通过 $\mathrm{C}_1$ 和 $\mathrm{C}_2$ 分时固定分配，无须动态申请或释放。
+
+\bookbold{优点：}无须总线控制权的申请与释放过程，数据传送速率高。
+
+\bookbold{缺点：}硬件控制逻辑较为复杂。
+\end{booktext}
+\def\orgdmatiming{2}
+\bookfigure{figures/dma-timing-modes}{DMA 与 CPU 交替访存}{fig:dma-cpu-alternating}
+\booktrack{DMA 方式的效率分析及相关计算（2011、2018）}
+\begin{orgexample}{ex:dma-efficiency}
+假定计算机的主频为 500MHz，CPI 为 4，某外设的数据率为 40MB/s，I/O 接口中

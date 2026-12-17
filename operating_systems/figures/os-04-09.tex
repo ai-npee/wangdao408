@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.59bp,>=Stealth,t/.style={inner sep=0bp,font=\fontsize{7.55bp}{8.45bp}\selectfont}]
+\draw (65,0)rectangle(88.75,15.5) (76.9,0)--(76.9,15.5);
+\node[t,anchor=west]at(93.8,8.4){root};
+\draw (0,33)rectangle(47.5,48.5);
+\foreach \x in {11.875,23.75,35.625}{\draw(\x,33)--(\x,48.5);}
+\draw (106.2,33)rectangle(141.9,48.5) (118.1,33)--(118.1,48.5) (130,33)--(130,48.5);
+\node[t,anchor=west]at(50.5,41){dict}; \node[t,anchor=west]at(145,41){spell};
+\draw[->] (71,15.5)--(29.8,33);
+\draw[->] (83.6,15.5)--(111.6,33);
+\draw (59.4,73.3)rectangle(95.1,89.1) (71.3,73.3)--(71.3,89.1) (83.2,73.3)--(83.2,89.1);
+\node[t,anchor=west]at(99.1,81.2){p};
+\foreach \x/\name in {65.35/root,77.25/rade,89.15/W7}{
+ \draw (\x,104.1)circle(4.6bp);
+ \draw[->] (\x,89.1)--(\x,99.5);
+}
+\node[t,anchor=east]at(61,111.5){root};
+\node[t]at(77.25,115){rade};
+\node[t,anchor=west]at(93.65,111.5){W7};
+\draw (77.4,58.6)circle(4.6bp);
+\node[t]at(73.5,66.5){count};
+\draw (5.95,63.4)circle(4.6bp); \node[t]at(5.95,73.8){list};
+\draw (136,63.4)circle(4.6bp); \node[t]at(136,73.8){list};
+\draw[->] (5.95,48.5)--(5.95,58.8);
+\draw[->] (136,48.5)--(136,58.8);
+\draw[->] (41.6,48.5)--(72.8,58.6);
+\draw[->] (112.15,48.5)--(82,58.6);
+\draw[->] (29.7,48.5)--(64.2,73.3);
+\draw[->] (124.05,48.5)--(77.25,73.3);
+\draw[->] (17.8,48.5)--(60.75,103.6);
+\end{tikzpicture}

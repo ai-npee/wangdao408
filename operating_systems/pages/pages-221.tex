@@ -1,0 +1,37 @@
+% Source page: pages-221. The idle-page list first item continues on p222.
+\booktrack{抖动的处理措施（2011）}
+\begin{booktext}
+系统发生抖动的根本原因在于：分配给进程的物理块数量过少，无法满足其正常运行的基本需求，导致进程在执行过程中频繁触发缺页中断，不得不反复请求系统将所缺页面调入内存。此时，磁盘 I/O 频率急剧上升，进程的大部分时间都消耗在页面的换入与换出操作上，几乎无法完成有效计算，进而造成 CPU 利用率急剧下降，甚至趋近于零。
+
+抖动是虚拟存储系统中的严重性能问题，必须加以解决。由于抖动的发生直接源于系统为进程分配的页框数（驻留集）过少，于是又提出了工作集的概念，用以动态指导页框分配。
+\end{booktext}
+\bookpoint{工作集}\label{point:os-working-set}
+\begin{booktext}
+\bookkai{工作集}是指在某段时间间隔内，进程实际访问过的页面集合。通常，\bookkai{工作集} \(W\) 可由时间 \(t\) 和工作集窗口尺寸 \(\Delta\) 共同确定。例如，某进程对页面的访问序列如下：
+\end{booktext}
+\osproofexerciseimage{figures/os-working-set-window}{fig:os-working-set-window}
+\booktrack{工作集的应用分析（2016）}
+\begin{booktext}
+假设工作集窗口尺寸 \(\Delta\) 设置为 5，则在 \(t_1\) 时刻，进程的工作集为 \(\{2,3,5\}\)；在 \(t_2\) 时刻，工作集为 \(\{1,2,3,4\}\)。在实际应用中，工作集窗口通常设置得较大，对于局部性较好的程序，其工作集大小一般远小于窗口尺寸 \(\Delta\)。由于工作集反映了进程在随后一段时间内很可能频繁访问的页面集合，因此\bookbold{驻留集的大小不应小于工作集的大小}，否则进程在运行过程中将频繁发生缺页。
+\end{booktext}
+\booksubsection{页框回收}\label{subsec:os-frame-reclaim}
+\begin{booktext}
+本节为 2025 年大纲新增考点。实际上，2012 年统考真题第 \bookxref{ex:os-virtual-memory-app-17}{45 题}已涉及页框回收，其将页框回收的过程描述为“被系统回收的页框，放入空闲页框链尾，其中内容在下一次分配之前不清空”，这一描述正是页面缓冲算法中空闲页面链表的定义。因此，本节主要介绍页面缓冲算法。页框回收算法较为复杂，且主流操作系统教材通常未系统介绍相关内容，其细节多见于深入剖析 Linux 内核的图书，而 408 考试中出现的概率也极低，因此本书不做介绍。
+\end{booktext}
+\bookpoint{页面缓冲算法}\label{point:os-page-buffering}
+\begin{booktext}
+在页式虚拟存储系统中，\bookbold{页面换入/换出的开销}对系统性能影响显著。
+
+影响页面换入/换出效率的主要因素有如下几种。
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{页面置换算法的选择}。一个好的置换算法可有效降低进程运行过程中的缺页率，从而减少页面换入/换出的频率，显著提升系统性能。
+\item \bookkai{已修改页面写回磁盘的频率}。对于已被修改的页面（脏页），换出时必须写回磁盘。若采用“每次换出即写回”的策略，则会导致频繁的磁盘 I/O 操作。
+\item \bookkai{磁盘内容读入内存的频率}。若每次访问缺失页面都需从磁盘重新读取，则会引发高频率的磁盘 I/O，进而增加页面换入的开销。
+\end{booksteps}
+\begin{booktext}
+\bookkai{页面缓冲算法}在原页面置换算法的基础上增设一个修改页面链表，保存已修改且需要被换出的页面，等被换出的页面数量达到一定值时，再批量写回磁盘，以减少页面换出的开销。
+
+为显著降低页面换入/换出的频率，系统在内存中维护如下两个专用链表。
+\end{booktext}
+% First paragraph of the list continues over p222.

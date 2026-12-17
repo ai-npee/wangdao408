@@ -1,0 +1,44 @@
+% Source page: pages-078; the leading graphic interrupts the second list item.
+\par\noindent\hspace*{-36bp}\begin{minipage}{420bp}
+\bookfigure{figures/circular-queue-flow}{循环队列出入队的示意图}{fig:circular-queue-flow}
+\end{minipage}\par
+\textbf{队满条件}：\texttt{Q.size==MaxSize}。
+
+两种情形均有 \texttt{Q.front==Q.rear}，由 \texttt{size} 区分队空与队满。
+\item \textbf{增设 \texttt{tag} 标志位}：
+
+出队后置 \texttt{tag=0}，若此时 \texttt{Q.front==Q.rear}，则为\textbf{队空}。
+
+入队后置 \texttt{tag=1}，若此时 \texttt{Q.front==Q.rear}，则为\textbf{队满}。
+\end{booksteps}
+\bookpoint{循环队列的操作（基于牺牲一个单元法）}
+\DSOpStart
+\DSOperation{初始化}
+\begin{dsbalancedcode}
+void InitQueue(SqQueue &Q){
+    Q.rear=Q.front=0;             //初始化队首、队尾指针
+}
+\end{dsbalancedcode}
+\Needspace{33bp}
+\DSOperation{判队空}
+\begin{dsbalancedcode}
+bool QueueEmpty(SqQueue Q){
+    if(Q.rear==Q.front)           //队空条件
+        return true;
+    else
+        return false;
+}
+\end{dsbalancedcode}
+\DSOperation{入队}
+\begin{dsbalancedcode}
+bool EnQueue(SqQueue &Q,ElemType x){
+    if((Q.rear+1)%MaxSize==Q.front) //队满则报错
+        return false;
+    Q.data[Q.rear]=x;
+    Q.rear=(Q.rear+1)%MaxSize;      //队尾指针加 1 取模
+    return true;
+}
+\end{dsbalancedcode}
+\DSOperation{出队}
+% Figure and prefixes belong to p78; one native code asset owns pp78–79.
+\bookcodefile{listings/circular-queue-dequeue.c}

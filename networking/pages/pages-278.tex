@@ -1,0 +1,32 @@
+% Source page: pages-278
+\NetProofPage
+\begin{booktext}
+\noindent \bookbold{接}（服务器端口 20）。采用两个独立端口有助于协议的清晰实现。
+\end{booktext}
+\bookfigure{figures/ftp_control_data}{控制连接和数据连接}{fig:ftp-control-data}
+\bookpoint{控制连接}
+\booktrack{FTP 控制连接的功能（2009）}
+\begin{booktext}
+服务器监听 21 号端口，等待客户连接。建立在此端口上的连接称为控制连接，用于传输控制命令（如登录、目录操作、传送命令等）。FTP 客户通过控制连接向服务器发送文件传送请求，但\bookbold{控制连接本身不用于传输文件数据}。在文件传输过程中，仍可通过控制连接发送中断等指令，因此控制连接\bookbold{在整个会话期间保持打开状态}。
+\end{booktext}
+\bookpoint{数据连接}
+\begin{booktext}
+当服务器的控制进程收到客户发来的文件传输请求后，会创建一个数据传送进程并建立数据连接。该连接用于客户端与服务器端的数据传送进程之间的通信，\bookbold{实际完成文件内容的传输}。传输结束后，数据连接关闭，数据传送进程随之终止。
+
+数据连接支持两种传输模式：\bookbold{主动模式}（PORT）和\bookbold{被动模式}（PASV）。
+\end{booktext}
+\begin{itemize}[nosep,leftmargin=35.5bp,labelwidth=14.9bp,labelsep=0pt,align=left,label=\NetBullet]
+\item \bookbold{PORT 模式}：客户端首先连接服务器的 21 号端口，并完成登录。需要传输数据时，客户端随机选择一个本地端口，并通过 \bookbold{PORT 命令}将该端口号告知服务器。随后，\bookbold{服务器通过 20 号端口主动连接}到客户端指定的端口以传输数据。
+\item \bookbold{PASV 模式}：客户端登录后发送 \bookbold{PASV 命令}。服务器收到后，在本地随机开放一个端口，并通过控制连接将该端口号返回给客户端。\bookbold{客户端再主动连接}到该端口以传输数据。
+\end{itemize}
+\begin{booktext}
+可见，两种模式的区别在于：是服务器主动连接客户端（主动模式）还是服务器被动响应客户端的连接（被动模式），由客户端决定。
+\end{booktext}
+\NetNote{许多教材未详细介绍这两种模式。若无特别说明，可默认采用\NetWavy{主动模式}。}
+\begin{booktext}
+由于 FTP 使用独立的控制连接传输命令，其控制信息属于带外（Out-of-band）传送。使用 FTP 修改远程文件时，需先将文件下载到本地，修改后再传回服务器，整个过程涉及两次完整传输，效率较低。网络文件系统（NFS）采用不同的思路：它允许进程直接打开远程文件，并在指定位置进行读/写操作。这样，用户只需传输大文件中的特定片段，而无须复制整个文件。
+\end{booktext}
+\booksubsection{本节习题精选}
+\bookgroup{单项选择题}
+\bookquestion{文件传输协议（FTP）的一个主要特征是（\quad）。}
+

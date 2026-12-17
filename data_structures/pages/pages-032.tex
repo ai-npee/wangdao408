@@ -1,0 +1,55 @@
+% Source page: pages-032. Head-node initialization listing is owned by pages-031.
+\DSCodeFootText{执行 \texttt{s=(LNode*)malloc(sizeof(LNode))} 的作用是由系统生成一个 \texttt{LNode} 型结点，并将该结点的起始位置赋给指针变量 \texttt{s}。}
+\begin{booktext}
+不带头结点的单链表初始化时，只需将头指针 \texttt{L} 初始化为 \texttt{NULL}。
+\end{booktext}
+\begin{bookcode}
+bool InitList(LinkList &L){        //不带头结点的单链表初始化
+    L=NULL;
+    return true;
+}
+\end{bookcode}
+\booknotice{设 \texttt{p} 为指向链表结点的结构体指针，则 \texttt{*p} 表示该结点本身。可通过 \texttt{p->data} 或 \texttt{(*p).data} 访问其数据域，二者完全等价。成员运算符（\texttt{.}）左侧应为结构体变量，指向运算符（\texttt{->}）左侧应为结构体指针。例如，\texttt{p->next->data} 等价于 \texttt{(*(*p).next).data}，表示当前结点后继结点的数据。}
+\bookpoint{求表长操作}
+\begin{booktext}
+求表长是指统计单链表中\textbf{数据结点的个数}（不包括头结点）。从第一个数据结点开始依次遍历，为此需要设置一个计数变量，每访问一个结点，其值加 1，直到遇到 \texttt{NULL}。
+\end{booktext}
+\begin{bookcode}
+int Length(LinkList L){
+    int len=0;                 //计数变量，初始为 0
+    LNode *p=L;
+    while(p->next!=NULL){
+        p=p->next;
+        len++;                 //每访问一个结点，计数加 1
+    }
+    return len;
+}
+\end{bookcode}
+\begin{booktext}
+求表长操作的时间复杂度为 $O(n)$。
+
+另外，需要注意的是，由于表长不包含头结点，带头结点与不带头结点的实现细节略有不同。
+\end{booktext}
+\bookpoint{按序号查找结点}
+\begin{booktext}
+从单链表的第一个数据结点开始，沿 \texttt{next} 指针逐个查找，返回第 \texttt{i} 个结点的指针；若 \texttt{i} 超出表长，则返回 \texttt{NULL}。
+\end{booktext}
+\begin{bookcode}
+LNode *GetElem(LinkList L,int i){
+    LNode *p=L;                    //指针 p 指向当前扫描结点
+    int j=0;                       //j 记录当前位序，头结点为第 0 个结点
+    while(p!=NULL&&j<i){           //循环找到第 i 个结点
+        p=p->next;
+        j++;
+    }
+    return p;                      //返回第 i 个结点的指针或 NULL
+}
+\end{bookcode}
+\begin{booktext}
+按序号查找操作的时间复杂度为 $O(n)$。
+\end{booktext}
+\bookpoint{按值查找表结点}
+\begin{booktext}
+从单链表的第一个数据结点开始，依次比较各结点的数据域，若等于给定值 \texttt{e}，则返回该结点指针；否则返回 \texttt{NULL}。
+\end{booktext}
+\bookcodefile{listings/list-locate-by-value.c}

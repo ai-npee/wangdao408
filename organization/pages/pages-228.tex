@@ -1,0 +1,27 @@
+\item 因为在单总线结构中，每一时刻总线上只有一个数据有效，而 ALU 有两个输入端和一个输出端。因此，当 ALU 运算时，需要先用暂存器 Y 缓存其中一个输入端的数据，再通过总线传送另一个输入端的数据。与此同时，ALU 的输出端产生运算结果，但总线正被占用，因此需要暂存器 Z，以缓存 ALU 的输出端数据。
+\item 由\bookxref{fig:datapath-comprehensive-2022-q10}{图}可知，rs 和 rd 都是 4bit，因此 GPRs 中最多有 $2^4=16$ 个通用寄存器；rs 和 rd 来自指令寄存器（IR）；rd 表示寄存器编号，应连接地址译码器。
+\item 取指阶段需要根据程序计数器（PC）取出主存中的指令，并将指令写入指令寄存器（IR）中。控制信号序列如下：
+\begin{bookannotatedcode}
+¤bookcircled«1» PCout, MARin      //将指令的地址写入 MAR
+¤bookcircled«2» Read             //读主存，并将读出的数据写入 MDR
+¤bookcircled«3» MDRout, IRin     //将 MDR 的内容写入指令寄存器（IR）
+\end{bookannotatedcode}
+步骤\bookcircled{1}需要 1 个时钟周期，步骤\bookcircled{2}需要 5 个时钟周期，步骤\bookcircled{3}需要 1 个时钟周期，因此取指令阶段至少需要 7 个时钟周期。
+\item \bookxref{fig:datapath-comprehensive-2022-q10}{图}中控制信号由控制部件（CU）产生。指令寄存器（IR）和标志寄存器（FR）的输出信号会连到控制部件的输入端。
+\end{booksteps}
+\booksection{控制器的功能和工作原理}\label{sec:cpu-controller}
+\booksubsection{控制器的结构和功能}\label{subsec:cpu-controller-structure}
+\begin{booktext}
+在计算机硬件系统中（见\bookfigref{fig:computer-hardware-controller}），主要由执行部件、主存储器、输入/输出设备及控制器组成。各组件通过数据总线、地址总线和控制总线相互连接，其中虚线框内为控制器。
+\end{booktext}
+\bookfigure{figures/computer-hardware-controller-blocks}{计算机硬件系统和控制器部件的组成}{fig:computer-hardware-controller}
+\begin{booktext}
+各部件的主要连接关系如下：
+\end{booktext}
+\begin{booksteps}
+\item 执行部件经由数据总线与主存及 I/O 设备交换数据。
+\item 输入/输出设备通过接口电路接入系统总线。
+\item 主存及 I/O 设备根据地址总线上的地址信号判断是否被选中，并依据控制总线上的读/写等控制信号，通过数据总线完成数据传输。
+\item 控制器通过地址总线发送指令地址（PC 的值）访问主存，并将获取的指令通过数据总线送入指令寄存器（IR），由控制器解析并控制执行。
+\end{booksteps}
+

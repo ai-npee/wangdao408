@@ -1,0 +1,22 @@
+% Source pages: pages-233 tail and pages-234.
+\bookquestion{\bookkai{有一个矩阵 int A[100, 100]以行优先方式进行存储。计算机采用虚拟存储系统，物理内存共有三页，其中一页用来存放程序，其余两页用于存放数据。假设程序已在内存中占一页，其余两页空闲。若每页可存放 200 个整数，则程序 1、程序 2 执行的过程中各会发生多少次缺页？每页只能存放 100 个整数时，会发生多少次缺页？以上结果说明了什么问题？}}\label{ex:os-virtual-memory-app-12}
+\par\noindent\hspace*{70bp}\makebox[171bp][c]{\bookkai{程序 1：}}\makebox[157bp][c]{\bookkai{程序 2：}}\par
+\begin{bookannotatedcode}
+¤osverbatimtarget«ex:os-vmem-practice-array-columns»for(i=0; i<100; i++)                   for(j=0; j<100; j++)
+  for(j=0; j<100; j++)                   for(i=0; i<100; i++)
+      A[i,j]=0;                             A[i,j]=0;
+\end{bookannotatedcode}
+\bookquestion{\bookkai{Gribble 公司正在开发一款 64 位的计算机体系结构，也就是说，在访问内存时，最多可以使用 64 位的地址。假设采用的是虚拟页式存储管理，现在要为这款机器设计相应的地址映射机制。}}\label{ex:os-virtual-memory-app-13}
+\osmemoryextext{1）假设页面的大小是 4KB，每个页表项的长度是 4B，而且必须采用三级页表结构，每级页表结构中的每个页表都必须正好存放在一个物理页面中，请问在这种情形下，如何实现地址的映射？具体来说，对于给定的一个虚拟地址，应该将它划分为几部分，每部分的长度分别是多少，功能是什么？另外，采用这种地址映射机制后，可以访问的虚拟地址空间有多大？（提示：64 位地址并不一定全部用上。）}
+\osmemoryextext{2）假设每个页表项的长度变成了 8B，而且必须采用四级页表结构，每级页表结构中的页表都必须正好存放在一个物理页面中，请问在这种情形下，系统能够支持的最大的页面大小是多少？此时，虚拟地址应该如何划分？}
+\bookquestion{\bookkai{某设备 TLB 的分页管理系统按字节编址，虚拟地址为 32 位，物理地址为 24 位，页面大小为 4KB，页表项大小为 4B，采用二级页表，TLB 命中率为 98\%，TLB 的访问时间为 10ns，内存的访问时间为 100ns，处理一次缺页中断的时间为 10ms。请回答：}}\label{ex:os-virtual-memory-app-14}
+\osmemoryextext{1）物理地址中的页框号占多少位？虚拟地址中的一级页号和二级页号各占多少位？系统的页表基址寄存器中存放的内容是什么？一级页表页表项中的内容是什么？}
+\osmemoryextext{2）若访问一级页表和二级页表的过程中均不发生缺页，则系统进行地址转换的平均时间是多少？}
+\osmemoryextext{3）若访问一级页表不发生缺页，访问二级页表的缺页率为 10\%，则系统进行地址转换的平均时间是多少？}
+\bookquestion{\bookkai{【2009 统考真题】请求分页管理系统中，假设某进程的页表内容如\bookxref{tab:os-vmem-practice-page-table-2009}{下表}所示。}}\label{ex:os-virtual-memory-app-15}
+\osmemorypracticegrid{tab:os-vmem-practice-page-table-2009}{@{}C{42bp}|C{79bp}|C{61bp}@{}}{页\quad 号&页框号&有效位（存在位）\\\hline
+0&101H&1\\\hline 1&—&0\\\hline 2&254H&1}
+\osmemoryextext{页面大小为 4KB，一次内存的访问时间是 100ns，一次快表（TLB）的访问时间是 10ns，处理一次缺页的平均时间为 \(10^8\mathrm{ns}\)（已含更新 TLB 和页表的时间），进程的驻留集大小固定为 2，采用最近最少使用（LRU）置换算法和局部淘汰策略。假设：\bookcircled{1} TLB 初始为空；\bookcircled{2} 地址转换时先访问 TLB，若 TLB 未命中，则再访问页表（忽略访问页表后的 TLB 更新时间）；\bookcircled{3} 有效位为 0 表示页面不在内存，产生缺页中断，缺页中断处理后，返回到产生缺页中断的指令处重新执行。设有虚地址访问序列 2362H, 1565H, 25A5H，请问：}
+\osmemoryextext{1）依次访问上述三个虚拟地址，各需多少时间？给出计算过程。}
+\osmemoryextext{2）基于上述访问序列，虚地址 1565H 的物理地址是多少？请说明理由。}
+\bookquestion{\bookkai{【2010 统考真题】设某计算机的逻辑地址空间和物理地址空间均为 64KB，按字节编址。若某个进程最多需要 6 页（Page）数据存储空间，页的大小为 1KB，则操作系统采用固定分配局部置换策略为此进程分配 4 个页框（Page Frame），见\bookxref{tab:os-vmem-practice-page-table-2010}{下表}。在装入时刻 260 前，该进程的访问情况也见\bookxref{tab:os-vmem-practice-page-table-2010}{下表}（访问位即使用位）。}}\label{ex:os-virtual-memory-app-16}

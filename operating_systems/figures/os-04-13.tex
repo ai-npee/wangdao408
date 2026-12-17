@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.65bp,>=Stealth,t/.style={inner sep=0bp,font=\fontsize{7.6bp}{8.45bp}\selectfont}]
+\osdiskrender{1,9,10,16,25}
+\draw (139.5,2.2)rectangle(223,34.2);
+\node[t]at(183.3,-4.1){目录};
+\node[t]at(151,12){file}; \node[t]at(193.7,12){index block};
+\node[t]at(152.5,26){jeep}; \node[t]at(194,26){19};
+\draw[->] (194,34.2)--(194,41)--(132,41)|-(122.5,104);
+\draw (190.6,102.5)circle(48.5bp);
+\draw (157,70.5)--(157,135)--(223,135)--(223,69.8);
+\foreach \v [count=\i from 0] in {9,16,1,10,25,{\(-1\)},{\(-1\)},{\(-1\)}}{
+ \node[t]at(190,{71.7+8.45*\i}){\v};
+}
+\node[t]at(151,102.5){19};
+\draw(db19)ellipse(11bp and 8bp);
+\draw (dbr19)--(151.7,73.3) (dbr19)--(154.7,139.5);
+\draw[->] (dbb19)to[bend left=12](dbt16);
+\draw[->] (dbl19)--(dbb9);
+\draw[->] (dbt19)--(dbb1);
+\draw[->] (dbt19)--(dbb10);
+\draw[->] (dbb19)--(dbt25);
+\end{tikzpicture}

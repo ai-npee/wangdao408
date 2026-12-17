@@ -1,0 +1,39 @@
+% Source page: pages-080; opening code continuation owned by pages-079.
+\DSOperation{入队}
+\begin{dsbalancedcode}
+void EnQueue(LinkQueue &Q,ElemType x){
+    LinkNode *s=(LinkNode *)malloc(sizeof(LinkNode)); //创建新结点
+    s->data=x;
+    s->next=NULL;
+    Q.rear->next=s;              //插入链尾
+    Q.rear=s;                    //修改尾指针
+}
+\end{dsbalancedcode}
+\DSOperation{出队}
+\begin{dsbalancedcode}
+bool DeQueue(LinkQueue &Q,ElemType &x){
+    if(Q.front==Q.rear)
+        return false;            //空队
+    LinkNode *p=Q.front->next;
+    x=p->data;
+    Q.front->next=p->next;
+    if(Q.rear==p)
+        Q.rear=Q.front;          //若原队列中只有一个结点，删除后变空
+    free(p);
+    return true;
+}
+\end{dsbalancedcode}
+\booksubsection{双端队列}\label{subsec:deque}
+\begin{booktext}
+双端队列是一种允许在两端进行插入和删除操作的线性表，如\bookfigref{fig:deque-full} 所示。双端队列两端的地位是平等的，为便于理解，可将左端视为前端，右端视为后端。
+\end{booktext}
+\bookfigure{figures/deque-full}{双端队列}{fig:deque-full}
+\begin{booktext}
+在双端队列入队时：前端插入的元素排列在队列中后端插入的元素之前；后端插入的元素排列在队列中前端插入的元素之后。在双端队列出队时：无论是从前端还是后端出队，先出的元素总是排列在后出的元素之前。\textbf{思考}：如何由入队序列 $a,b,c,d$ 得到出队序列 $d,c,a,b$？
+\booktrack{双端队列出入队操作的分析（2010、2021）}
+\textbf{输出受限的双端队列}：允许在一端进行插入和删除，但在另一端仅允许插入的双端队列称为输出受限的双端队列，如\bookfigref{fig:deque-output-restricted} 所示。
+\end{booktext}
+\bookfigure{figures/deque-output-restricted}{输出受限的双端队列}{fig:deque-output-restricted}
+\begin{booktext}
+\textbf{输入受限的双端队列}：允许在一端进行插入和删除，但在另一端仅允许删除的双端队列称为输入受限的双端队列，如\bookfigref{fig:deque-input-restricted} 所示。若限定双端队列从某个端点插入的元素只能从该端点删除，则该双端队列就蜕变为两个栈底相邻接的栈。
+\end{booktext}

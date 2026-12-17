@@ -1,0 +1,10 @@
+\tikzset{dsradix/.style={x=26.8bp,y=1bp,font=\wdsize{7.65}{9},>=stealth,elem/.style={rectangle,draw=black,inner sep=0pt,minimum width=16.5bp,minimum height=10.5bp},line width=.52bp}}
+\providecommand\DSRadixChain[2]{%
+ \foreach \v[count=\i from 0] in {#2}{\node[elem](chain\i)at(\i,#1){\v};
+  \ifnum\i=0\relax \draw[->](-.68,#1)--(chain0.west);
+  \else\pgfmathtruncatemacro\p{\i-1}\draw[->](chain\p.east)--(chain\i.west);\fi}}
+\providecommand\DSRadixQueue[2]{%
+ \foreach \v[count=\i from 1] in {#2}{\node[elem](q#1x\i)at(#1,{-20*\i}){\v};
+  \ifnum\i=1\relax \draw[->](#1,-5)--(q#1x1.north);
+  \else\pgfmathtruncatemacro\p{\i-1}\draw[->](q#1x\p.south)--(q#1x\i.north);\fi}}
+\providecommand\DSRadixLabels{\foreach \i in {0,...,9}{\node at(\i,0){q[\i]};}}

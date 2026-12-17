@@ -1,0 +1,29 @@
+% Source page: pages-041. All choices belong to the previous question.
+\bookchoices[mode=two]{\bookkai{与数组 $a$ 的元素次序相同}}{\bookkai{与数组 $a$ 的元素次序相反}}{\bookkai{与数组 $a$ 的元素次序无关}}{\bookkai{以上都错误}}
+\DSLongQuestion{下面关于线性表的一些说法中，正确的是（\quad）。}\label{q:linked-list-14}
+\bookchoices[mode=vertical]{\bookkai{对一个设有头指针和尾指针的单链表执行删除最后一个元素的操作与链表长度无关}}{\bookkai{线性表中每个元素都有一个直接前驱和一个直接后继}}{\bookkai{为了方便插入和删除数据，可以使用双链表存放数据}}{\bookkai{取线性表第 $i$ 个元素的时间与 $i$ 的大小有关}}
+\DSLongQuestion{在双链表中向 \texttt{p} 所指的结点之前插入一个结点 \texttt{q} 的操作为（\quad）。}\label{q:linked-list-15}
+\bookchoices[mode=vertical]{\texttt{p->prior=q; q->next=p; p->prior->next=q; q->prior=p->prior;}}{\bookfitoption{\texttt{q->prior=p->prior; p->prior->next=q; q->next=p; p->prior=q->next;}}}{\texttt{q->next=p; p->next=q; q->prior->next=q; q->next=p;}}{\texttt{p->prior->next=q; q->next=p; q->prior=p->prior; p->prior=q;}}
+\DSLongQuestion{在双链表存储结构中，删除 \texttt{p} 所指的结点时必须修改指针（\quad）。}\label{q:linked-list-16}
+\bookchoices[mode=vertical]{\texttt{p->prior->next=p->next; p->next->prior=p->prior;}}{\texttt{p->prior=p->prior->prior; p->prior->next=p;}}{\texttt{p->next->prior=p; p->next=p->next->next;}}{\texttt{p->next=p->prior->prior; p->prior=p->next->next;}}
+\DSLongQuestion{在如\bookxref{fig:linked-list-question-insertion}{下图}所示的双链表中，已知指针 \texttt{p} 指向结点 $A$，若要在结点 $A$ 和 $C$ 之间插入指针 \texttt{q} 所指的结点 $B$，则依次执行的语句序列可以是（\quad）。}\label{q:linked-list-17}
+\begin{bookmap}
+\leavevmode\booktarget{fig:linked-list-question-insertion}\input{figures/q-linked-insertion}
+\end{bookmap}
+\begin{dsquestionbody}
+\wdsize{9}{13}\bookcircled{1}\enspace\texttt{q->next=p->next;}\quad\bookcircled{2}\enspace\texttt{q->prior=p;}\quad\bookcircled{3}\enspace\texttt{p->next=q;}\quad\bookcircled{4}\enspace\texttt{p->next->prior=q;}
+\end{dsquestionbody}
+\bookchoices[mode=four]{\DSRefCircles{1,2,4,3}}{\DSRefCircles{4,3,2,1}}{\DSRefCircles{3,4,1,2}}{\DSRefCircles{1,3,4,2}}
+\DSLongQuestion{在双链表的两个结点之间插入一个新结点，需要修改（\quad）个指针域。}\label{q:linked-list-18}
+\bookchoices[mode=four]{1}{3}{4}{2}
+\DSLongQuestion{在长度为 $n$ 的有序单链表中插入一个新结点，并仍然保持有序的时间复杂度是（\quad）。}\label{q:linked-list-19}
+\bookchoices[mode=four]{$O(1)$}{$O(n)$}{$O(n^2)$}{$O(n\log_2 n)$}
+\DSLongQuestion{与单链表相比，双链表的优点之一是（\quad）。}\label{q:linked-list-20}
+\bookchoices[mode=two]{\bookkai{插入、删除操作更方便}}{\bookkai{可以进行随机访问}}{\bookkai{可以省略表头指针或表尾指针}}{\bookkai{访问前后相邻结点更灵活}}
+\DSLongQuestion{对于一个带头结点的循环单链表 \texttt{L}，判断该表为空表的条件是（\quad）。}\label{q:linked-list-21}
+\bookchoices[mode=two]{\bookkai{头结点的指针域为空}}{\bookkai{\texttt{L} 的值为 \texttt{NULL}}}{\bookkai{头结点的指针域与 \texttt{L} 的值相等}}{\bookkai{头结点的指针域与 \texttt{L} 的地址相等}}
+\DSLongQuestion{对于一个带头结点的循环双链表 \texttt{L}，判断该表为空表的条件是（\quad）。}\label{q:linked-list-22}
+\bookchoices[mode=two]{\texttt{L->prior==L\&\&L->next==NULL}}{\texttt{L->prior==NULL\&\&L->next==NULL}}{\texttt{L->prior==NULL\&\&L->next==L}}{\texttt{L->prior==L\&\&L->next==L}}
+\DSLongQuestion{一个链表最常用的操作是在末尾插入结点和删除结点，则选用（\quad）最节省时间。}\label{q:linked-list-23}
+\bookchoices[mode=two]{\bookkai{带头结点的循环双链表}}{\bookkai{循环单链表}}{\bookkai{带尾指针的循环单链表}}{\bookkai{单链表}}
+\DSLongQuestion{设对 $n$（$n>1$）个元素的线性表的运算只有 4 种：删除第一个元素；删除最后一个元素；在第一个元素之前插入新元素；在最后一个元素之后插入新元素，则最好使用（\quad）。}\label{q:linked-list-24}

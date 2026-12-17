@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.52bp,font=\wdsize{7.55}{9}]
+\fill[black!12](0,66)--(214,66)--(60,45)--(22,45)--cycle;
+\fill[black!35](61,29)--(211,29)--(113,15)--(77,15)--cycle;
+\filldraw[fill=black!10](0,66)rectangle(214,81);
+\filldraw[fill=black!32](22,29)rectangle(211,44);
+\filldraw[fill=white](22,29)rectangle(61,44);
+\filldraw[fill=black!21](77,0)rectangle(254,15);
+\foreach \x in {71,142,160,176}{\draw(\x,66)--(\x,81);}
+\foreach \x in {100,136,173}{\draw(\x,29)--(\x,44);}
+\draw(113,0)--(113,15);
+\foreach \x/\y/\lab in {-9/87/字节,38/87/4,108/87/4,151/87/1,168/87/1,195/87/2,
+35/74/源IP地址,106/74/目的IP地址,151/74/0,168/74/17,195/74/UDP长度,
+3/50/字节,41/50/12,81/50/2,119/50/2,156/50/2,191/50/2,
+41/36.5/伪首部,81/36.5/源端口,119/36.5/目的端口,156/36.5/长度,192/36.5/检验和,
+55/7.5/UDP数据报,95/7.5/首部,178/7.5/数\qquad 据}{\node[inner sep=0bp]at(\x,\y){\lab};}
+\end{tikzpicture}

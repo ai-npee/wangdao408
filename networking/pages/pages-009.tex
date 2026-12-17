@@ -1,0 +1,28 @@
+% Source page: pages-009
+\NetProofPage
+\begin{booksteps}
+\setcounter{enumi}{6}
+\item \bookkai{信道利用率}。指信道有数据通过的时间占总时间的百分比。
+\[\text{信道利用率}=\text{有数据通过的时间}/(\text{有数据通过的时间}+\text{无数据通过的时间})\]
+\bookbold{信道利用率并非越高越好}：过低会浪费网络资源；过高则会导致排队时延显著增加，引发网络拥塞。这就好比当公路上的车流量很大时，容易出现拥堵。
+\end{booksteps}
+\booksubsection{本节习题精选}
+\bookgroup{单项选择题}
+\bookquestion{计算机网络可被理解为（\quad）。}
+\bookchoices[mode=vertical]{执行计算机数据处理的软件模块}{由自治的计算机互连起来的集合体}{多个处理器通过共享内存实现的紧耦合系统}{用于共同完成一项任务的分布式系统}
+\bookquestion{下列不属于计算机网络功能的是（\quad）。}
+\bookchoices[mode=two]{提高系统可靠性}{提高工作效率}{分散数据的综合处理}{使各计算机相对独立}
+\bookquestion{下列关于网络中的计算机的描述，正确的是（\quad）。}
+\bookchoices[mode=two]{各自独立，没有联系}{拥有独立的操作系统}{互相干扰}{拥有共同的操作系统}
+\bookquestion{分组交换相比报文交换的主要改进是（\quad）。}
+\bookchoices[mode=two]{差错控制更加完善}{路由算法更加简单}{传输单位更小且有固定的最大长度}{传输单位更大且有固定的最大长度}
+\bookquestion{下列（\quad）是分组交换网络的缺点。}
+\bookchoices[mode=two]{信道利用率低}{附加信息开销大}{传播时延大}{不同规格的终端很难相互通信}
+\bookquestion{不同的数据交换方式有不同的性能。为了使数据在传输期间的时延最小，首选的交换方式是（\NetCircled{1}）；为保证数据无差错地传送，不应选用的交换方式是（\NetCircled{2}）；分组交换对报文交换的主要改进是（\NetCircled{3}），这种改进产生的直接结果是（\NetCircled{4}）。}
+\setcounter{netpick}{0}
+\NetPickThree{电路交换}{报文交换}{分组交换}
+\NetPickThree{电路交换}{报文交换}{分组交换}
+\NetPickFour[mode=vertical]{传输单位更小且有固定的最大长度}{传输单位更大且有固定的最大长度}{差错控制更完善}{路由算法更简单}
+\NetPickFour{降低了误码率}{提高了数据传输速率}{减少传输时延}{增加传输时延}
+\bookquestion{下列说法中，（\quad）是数据报方式的特点。}
+\bookchoices[mode=vertical]{同一报文的不同分组可以经过不同的传输路径通过通信子网}{同一报文的不同分组到达目的节点时顺序是确定的}{适合于短报文的通信}{同一报文的不同分组在路由选择时只需要进行一次}

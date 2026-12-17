@@ -1,0 +1,45 @@
+% Source page: pages-234
+\NetProofPage
+\begin{booktext}
+\noindent 报只能找到目的主机而无法找到目的进程，UDP 提供端口功能及复用和分用功能，可以将数据报投递给对应的进程。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+UDP 是不可靠的，所以没有数据的按序投递，排除选项 A；UDP 只在 IP 层的数据报服务上增加了很少的一点功能，即复用和分用功能及差错检测功能，排除选项 B；显然 UDP 没有流量控制，排除选项 C；UDP 是传输层的无连接协议，答案为选项 D。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+接收端通过检验发现数据有差错，就直接丢弃该数据报，仅此而已。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+UDP 检验和不是必需的，若不使用检验和，则将检验和字段设置为 0。而若检验和的计算结果恰好为 0，则将检验和字段置为全 1（这个结论了解即可）。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+UDP 数据报的伪首部包含了 IP 地址信息，目的是通过数据检验保证 UDP 数据报正确到达目的主机。伪首部是临时添加的，只是为了计算检验和，既不向下传送，又不向上递交。若检验出 UDP 数据报出错，则可以丢弃，也可以交付给上层，但是需要告诉上层这是错误的数据报。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+UDP 的特点是开销小、时间性能好且易于实现。在客户/服务器模型中，它们之间的请求报文都很短，使用 UDP 不但编码简单，而且只需要很少的消息。远程调用使用 UDP 的理由和客户/服务器模型的类似。对于实时多媒体应用，需要保证数据及时传送，而比例不大的错误是可以容忍的，所以使用 UDP 也是合适的，而且使用 UDP 可以实现多播，为多个客户端服务。而远程登录需要依靠一个客户端到服务器的可靠连接，必须保证数据传输的安全性，使用 UDP 是不合适的。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+UDP 数据字段长度为 9192B，UDP 首部长度为 8B，共 9200B。每个 IP 数据报片的最大长度为 1500B，减去 IP 首部 20B，剩下 1480B 用来存放 UDP 数据报。因此需要将 UDP 数据报划分为 \(\lceil9200/1480\rceil=7\) 个 IP 数据报片。每个 IP 数据报片的数据字段长度为 1480B，除了最后一个为 320B。每个 IP 数据报片的偏移字段的值依次为 0, 185, 370, 555, 740, 925, 1110。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+以太网 MAC 帧首部和尾部为 18B，网际层 IP 首部为 60B（采用最大首部长度），传输层 UDP 首部为 8B，所以该应用层数据的传输效率为 \(200\div(200+18+60+8)=69.9\%\)。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+UDP 总长度等于应用层数据加 UDP 首部长度，传输过程中保持不变。UDP 检验和覆盖伪首部（含源/目的 IP）、UDP 首部及数据内容；由于中间节点不修改这些字段，检验和无须更新。FCS 是以太网帧的校验码，每经过一跳都需要重新封装帧，因此必须重新计算。MAC 地址是链路层地址，路由器转发时会将其更新为下一跳的 MAC 地址。路由器依据目的 IP 地址转发分组，不改变 IP 地址，但每转发一次会将 TTL 减 1，并重新计算 IP 首部检验和。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+UDP 提供无连接服务（说法 I 正确），并在发送/接收时通过端口号实现复用与分用功能（说法 II 正确）。虽然 UDP 首部包含检验和字段用于差错检测，但其仅能发现传输错误并丢弃出错报文，\bookbold{不具备重传、确认等机制，无法保障可靠数据传输}，可靠性需由应用层实现。因此，说法 III 错误。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+传输层的分用是指接收方根据报文首部信息将数据交付给正确的应用进程。UDP 使用目的端
+\end{booktext}

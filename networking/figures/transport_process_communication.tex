@@ -1,0 +1,42 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.55bp,font=\wdsize{7.35}{9},>=Stealth]
+\input{figures/question_devices}
+\fill[black!13](-137,142)rectangle(139,157);
+\draw(-137,111)rectangle(-91,191) (94,111)rectangle(140,191);
+\foreach \x/\r in {-137/-91,94/140}{
+\foreach \y in {126,142,157,171}{\draw(\x,\y)--(\r,\y);}}
+\foreach \y/\lab in {116/1,132/2,147/3,162/4,176/5}{
+\node at(-132,\y){\lab};\node at(136,\y){\lab};}
+\foreach \x in {-51,19}{
+\draw(\x,111)rectangle(\x+32,157) (\x+16,111)--(\x+16,142);
+\draw(\x,126)--(\x+32,126) (\x,142)--(\x+32,142);
+}
+\draw[line width=.75bp,fill=black!11](-92,165)--(-66,171)--(-66,168)--(68,168)--(68,171)--(94,165)--(68,159)--(68,162)--(-66,162)--(-66,159)--cycle;
+\node[inner sep=0bp]at(1,172){运输层提供应用进程间的逻辑通信};
+\node at(0,149){IP 层};
+\tikzset{apnode/.style={draw,fill=black!9,ellipse,inner sep=.4bp,minimum width=20bp,minimum height=8bp}}
+\node[apnode](aa)at(-124,184){AP1};\node[apnode](ab)at(-103,181){AP2};
+\node[apnode](ba)at(106,180){AP3};\node[apnode](bb)at(126,185){AP4};
+\draw[line width=1.28bp,dotted](aa.south)--(-115,157) (ab.south)--(-115,157)
+(-115,157)--(-115,107) arc[start angle=180,end angle=270,radius=4] --(-48,103) arc[start angle=270,end angle=360,radius=4] --(-44,144)
+arc[start angle=180,end angle=90,radius=4]--(-28,148) arc[start angle=90,end angle=0,radius=4]--(-24,107)
+arc[start angle=180,end angle=270,radius=4]--(24,103) arc[start angle=270,end angle=360,radius=4]--(28,144)
+arc[start angle=180,end angle=90,radius=4]--(43,148) arc[start angle=90,end angle=0,radius=4]--(47,107)
+arc[start angle=180,end angle=270,radius=4]--(114,103) arc[start angle=270,end angle=360,radius=4]--(118,157)--(bb.south)
+(ba.south)--(118,157);
+\node at(-115,198){主机A的协议栈}; \node at(117,198){主机B的协议栈};
+\draw(-93,182)--(-83,186) (96,182)--(80,187);
+\node[anchor=west]at(-83,189){应用进程};\node[anchor=east]at(80,189){应用进程};
+\draw(-142,52)rectangle(-94,81) (94,52)rectangle(142,81);
+\node at(-119,87){主机A};\node at(117,87){主机B};
+\node[apnode](ac)at(-124,72){AP1};\node[apnode](ad)at(-124,60){AP2};
+\node[apnode](bc)at(119,72){AP3};\node[apnode](bd)at(119,60){AP4};
+\draw[line width=1.13bp](ac.east)--(-94,66)--(ad.east) (bc.west)--(94,66)--(bd.west);
+\draw[line width=1.5bp](-94,66)--(94,66);
+\foreach \x/\lab in {-73/LAN1,0/WAN,73/LAN2}{\node[cloud,cloud puffs=9,cloud puff arc=120,aspect=1.83,draw,fill=black!13,inner sep=0bp,minimum width=30bp,minimum height=14bp]at(\x,66){\lab};}
+\foreach \x/\n in {-37/1,36/2}{\pic[scale=.99]at(\x,66){router};\node at(\x,77){路由器\n};}
+\draw[fill=white,line width=.72bp](-94,66)circle(2.25bp) (94,66)circle(2.25bp);
+\draw[dashed](-94,62)--(-94,31) (94,62)--(94,31) (-126,55)--(-126,12) (119,55)--(119,12);
+\draw[<->](-94,37)--(94,37); \draw[<->](-126,16)--(119,16);
+\node[fill=white,align=center,inner sep=1bp]at(0,35){IP协议的作用范围\\（提供主机之间的逻辑通信）};
+\node[fill=white,align=center,inner sep=1bp]at(0,14){传输层协议的作用范围\\（提供进程之间的逻辑通信）};
+\end{tikzpicture}

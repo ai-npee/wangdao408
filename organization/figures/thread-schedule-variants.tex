@@ -1,0 +1,39 @@
+\wdsize{7.45}{9.2}
+\setlength\tabcolsep{4bp}
+\begin{minipage}{342bp}\centering
+\begin{minipage}[b]{131bp}\centering
+\begin{tabular}{|c|l|}
+\hline
+时钟&\multicolumn{1}{c|}{CPU}\\\hline
+i&发射线程 A 的指令j、j+1\\\hline
+i+1&发射线程 B 的指令k、k+1\\\hline
+i+2&发射线程 A 的指令j+2、j+3\\\hline
+i+3&发射线程 B 的指令k+2、k+3\\\hline
+\end{tabular}\par\vspace{3bp}
+\booksubfig{细粒度多线程示例}\par
+\end{minipage}\hspace{15bp}%
+\begin{minipage}[b]{185bp}\centering
+\begin{tabular}{|c|l|}
+\hline
+时钟&\multicolumn{1}{c|}{CPU}\\\hline
+i&发射线程 A 的指令j、j+1\\\hline
+i+1&发射线程 A 的指令j+2、j+3，发现Cache缺失\\\hline
+i+2&线程调度，从 A 切换到B\\\hline
+i+3&发射线程 B 的指令k、k+1\\\hline
+i+4&发射线程 B 的指令k+2、k+3\\\hline
+\end{tabular}\par\vspace{3bp}
+\booksubfig{粗粒度多线程示例}\par
+\end{minipage}
+\par\vspace{8bp}\noindent
+\begin{minipage}[b]{238bp}\centering
+\begin{tabular}{|c|l|}
+\hline
+时钟&\multicolumn{1}{c|}{CPU}\\\hline
+i&发射线程 A 的指令j、j+1，线程 B 的指令k、k+1\\\hline
+i+1&发射线程 A 的指令j+2，线程 B 的指令k+2，线程 C 的指令m\\\hline
+i+2&发射线程 A 的指令j+3，线程 C 的指令m+1、m+2\\\hline
+\end{tabular}\par\vspace{3bp}
+\booksubfig{同时多线程示例}\par
+\end{minipage}%
+
+\end{minipage}%

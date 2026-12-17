@@ -1,0 +1,6 @@
+% Small red-black numbered tree stages; source nodes and edges supplied per picture.
+\def\rbstage#1#2#3#4{%
+ \begin{scope}[shift={(#1,#2)}]
+ \foreach \key/\x/\y/\ink in {#3}{\node[rb\ink](n\key)at(\x,\y){\key};}
+ \foreach \a/\b in {#4}{\ifx\a\empty\else\draw(n\a)--(n\b);\fi}
+ \end{scope}}

@@ -1,0 +1,32 @@
+% Source page: pages-091
+再次冲突概率，提升系统稳定性。
+
+此外，以太网规定：一旦检测到冲突，站点除立即停止发送数据外，还需继续发送 32 比特或 48 比特的\bookkai{人为干扰信号}，以确保所有站点都能感知到冲突，这被称为\bookkai{强化碰撞机制}。
+
+以太网还规定\bookkai{帧间最小间隔}为 9.6\(\mu\)s（相当于 96 比特的发送时间）。以便接收站有足够时间清空缓存，为接收下一帧做好准备。
+
+CSMA/CD 协议的归纳如下：
+\end{booktext}
+\begin{NetCircledSteps}
+\item \bookkai{准备发送}：适配器从网络层获取分组，封装成帧，放入适配器的缓存。
+\item \bookkai{检测信道}：若信道忙，则持续监听直至空闲；若信道在 \bookbold{9.6\(\mu\)s 时间}内保持空闲（满足帧间最小间隔），则开始发送该帧。
+\item 发送过程中持续检测信道，可能出现两种情况：
+\begin{itemize}[nosep,leftmargin=14bp,labelwidth=12bp,labelsep=0pt,align=left,label={\protect\tikz[baseline=-.3bp]{\fill (0,0) circle[radius=1.8bp];}}]
+\item \bookbold{发送成功}：争用期内未检测到冲突，帧发送成功。
+\item \bookbold{发送失败}：争用期内检测到冲突，立即停止发送，执行退避算法，等待随机时间后返回步骤\NetCircled{2}；若重传 16 次仍未成功，则放弃发送并向高层报告出错。
+\end{itemize}
+\end{NetCircledSteps}
+\bookpoint{以太网的 MAC 帧}
+\begin{booktext}
+以太网 MAC 帧格式有两种标准：DIX Ethernet V2 标准（以太网 V2）和 IEEE 802.3 标准。此处仅介绍最常用的以太网 V2 标准的帧格式，如\bookfigref{fig:ethernet-v2-mac-frame} 所示。
+\end{booktext}
+\bookfigure{figures/ethernet_v2_mac_frame}{以太网 V2 标准的 MAC 帧格式}{fig:ethernet-v2-mac-frame}
+\booktrack{以太网 MAC 帧的格式（2010、2011）}
+\begin{booksteps}
+\item 帧前插入的 \bookbold{8B 前导码}分为两个字段：第一个字段是 7B 的前同步码，用于实现比特同步；第二个字段是 1B 的\bookkai{帧开始定界符}，标志 MAC 帧的开始。
+\end{booksteps}
+\NetNote{以太网帧\underline{不需要帧结束定界符}。因为当以太网传送帧时，各帧之间必须保持至少 \underline{96 比特时间}的间隙，因此，接收方只要找到帧开始定界符，其后连续到达的比特流即属于同一帧。此外，以太网采用了违规编码法的思想，这种编码（曼彻斯特编码）的特点是在每个码元中间都有一次电压跳变。当发送方把一个帧发送完毕后，就不再发送其他码元，因此发送方网络接口上的电压也不再变化，这样接收方就能很容易地找到帧的结束位置，这个位置往前数 4B 就是 FCS 字段，从而确定数据字段的结束位置。}
+\booktrack{以太网帧中地址字段的功能（2018）}
+\begin{enumerate}[nosep,label=\arabic*）,leftmargin=36bp,labelwidth=15.4bp,labelsep=0pt,align=left,start=2]
+\item \bookkai{目的地址}：6B，帧在局域网中的目的适配器的 MAC 地址。
+\end{enumerate}

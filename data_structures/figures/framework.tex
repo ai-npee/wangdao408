@@ -1,0 +1,26 @@
+% Root and three successive brace levels mirror the printed knowledge framework.
+\begin{tikzpicture}[x=.375bp,y=-.375bp,line width=.48bp,
+    every node/.style={font=\fontsize{7.5bp}{9bp}\selectfont,inner sep=0pt,anchor=west}]
+  \node at (0,217) {绪论};
+  \node[align=center] at (76,99) {数据结构\\（三要素）};
+  \node at (83,331) {算法};
+  \node at (199,33) {逻辑结构};
+  \node at (199,99) {存储结构（物理结构）};
+  \node at (199,164) {数据的运算};
+  \node at (314,11) {线性结构：线性表、栈、队列};
+  \node at (314,59) {非线性结构：树、图、集合};
+  \node at (156,266) {算法定义};
+  \node at (156,335) {五个特性：有穷性、确定性、可行性、输入、输出};
+  \node at (156,402) {效率的度量};
+  \node at (286,377) {时间复杂度};
+  \node at (286,428) {空间复杂度};
+  \foreach \x/\ya/\yb/\d in {60/101/333/15,188/34/166/15,305/11/59/14,146/268/401/14,282/377/427/14}{
+    \pgfmathsetmacro{\m}{(\ya+\yb)/2}
+    \draw (\x,\ya) .. controls (\x-\d/2,\ya) and (\x-\d/2,\ya+\d/2) .. (\x-\d/2,\ya+\d)
+      -- (\x-\d/2,\m-\d)
+      .. controls (\x-\d/2,\m-\d/2) and (\x-\d/2,\m) .. (\x-\d,\m)
+      .. controls (\x-\d/2,\m) and (\x-\d/2,\m+\d/2) .. (\x-\d/2,\m+\d)
+      -- (\x-\d/2,\yb-\d)
+      .. controls (\x-\d/2,\yb-\d/2) and (\x-\d/2,\yb) .. (\x,\yb);
+  }
+\end{tikzpicture}%

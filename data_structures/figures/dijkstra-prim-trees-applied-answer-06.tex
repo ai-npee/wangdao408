@@ -1,0 +1,21 @@
+% Source page: pages-257; left graph, right overlay of Prim (long dashes) vs. Dijkstra (short).
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.8}{9},every node/.style={inner sep=1bp}]
+\tikzset{dv/.style={circle,draw,minimum size=14bp,inner sep=0bp,line width=.65bp}}
+\foreach \xx in {0,181}{
+ \begin{scope}[shift={(\xx,0)}]
+  \foreach \id/\x/\y in {a/0/0,b/60/43,c/60/-45,d/111/0}{\node[dv](\id)at(\x,\y){$\id$};}
+  \ifnum\xx=0
+   \foreach \a/\b/\w/\side in {a/b/5/above left,a/d/5/above,a/c/5/below left,b/d/1/above right,c/d/1/below right}{\draw(\a)--node[\side]{\w}(\b);}
+   \node at(58,-63){(a) 图 $G$};
+  \else
+   \foreach \a/\b/\w/\side in {a/b/5/above left,a/c/5/below left}{\draw[densely dashed](\a)--node[\side]{\w}(\b);}
+   \foreach \a/\b/\w/\side in {b/d/1/above right,c/d/1/below right}{\draw[loosely dashed](\a)--node[\side]{\w}(\b);}
+   \draw[loosely dashed]([yshift=2.5bp]a.east)--node[above]{5}([yshift=2.5bp]d.west);
+   \draw[densely dashed]([yshift=-2.5bp]a.east)--([yshift=-2.5bp]d.west);
+   \draw[loosely dashed](108,42)--(125,42)node[right]{Prim};
+   \draw[densely dashed](108,33)--(125,33)node[right]{Dijkstra};
+   \node at(70,-63){(b) 两种算法产生的生成树};
+  \fi
+ \end{scope}
+}
+\end{tikzpicture}

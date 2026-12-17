@@ -1,0 +1,7 @@
+% An unnumbered metric as in the original, with a same-line stable PDF target.
+\newcommand\osmetricdisplay[2]{%
+  \par\nobreak\begingroup\centering\noindent\booktarget{#1}\(#2\)\par\endgroup}
+\usetikzlibrary{decorations.pathmorphing}
+\newcommand\oswave[1]{\tikz[baseline=(oswave.base)]{%
+  \node[inner sep=0pt,outer sep=0pt] (oswave) {#1};%
+  \draw[line width=.23bp,decorate,decoration={snake,amplitude=.48bp,segment length=1.9bp}] ([yshift=-.3bp]oswave.south west)--([yshift=-.3bp]oswave.south east);}}

@@ -1,0 +1,45 @@
+% Source printed p287 (including predecessor tail where noted).
+\oskeepanswer{A}
+\begin{booktext}
+对于说法 I，当所读文件的数据不在内存时，产生中断（缺页中断），原进程进入阻塞态，直到所需数据从外存调入内存后，才将该进程唤醒。对于说法 II，read 系统调用通过陷入将 CPU 从用户态切换到核心态，从而获取操作系统提供的服务。对于说法 III，要读一个文件，首先要用 open 系统调用打开该文件。open 中的参数包含文件的路径名与文件名，而 read 只需使用 open 返回的文件描述符，并不使用文件名作为参数。read 要求用户提供三个输入参数：\bookcircled{1} 文件描述符 fd；\bookcircled{2} buf 缓冲区首址；\bookcircled{3} 传送的字节数 \(n\)。read 的功能是试图从 fd 所指示的文件中读入 \(n\) 字节的数据，并将它们送至由指针 buf 所指示的缓冲区中。
+\end{booktext}
+\oskeepanswer{A}
+\begin{booktext}
+此文件所在目录下可能还存在其他文件，因此删除文件时不能（也不需要）删除文件所在的目录，而与此文件关联的目录项和文件控制块需要随着文件一同删除，同时释放文件关联的内存缓冲区。
+\end{booktext}
+\oskeepanswer{A}
+\begin{booktext}
+索引节点的总数即文件的总数，与单个文件的长度无关。间接地址级数越多、地址项数越多、文件块越大，单个文件的长度就会越大。
+\end{booktext}
+\oskeepanswer{A}
+\begin{booktext}
+为了实现快速随机播放，要保证最短的查询时间，即不能选取链表和索引结构，因此连续结构最优。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+一个文件被用户进程首次打开即被执行了 open 操作，会把文件的 FCB 调入内存，而不会把文件内容读到内存中，只有进程希望获取文件内容时才会读入文件内容。选项 C、D 明显错误。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+10 个直接索引指针指向的数据块大小为 \(10\times\mathrm{1KB}=\mathrm{10KB}\)。每个索引指针占 4B，则每个磁盘块可存放 \(\mathrm{1KB}/\mathrm{4B}=256\) 个索引指针，一级索引指针指向的数据块大小为 \(256\times\mathrm{1KB}=\mathrm{256KB}\)，二级索引指针指向的数据块大小为 \(256\times256\times\mathrm{1KB}=2^{16}\text{KB}=\mathrm{64MB}\)。
+
+按字节编址，偏移量为 1234 时，因 \(\mathrm{1234B}<\mathrm{10KB}\)，由直接索引指针可得到其所在的磁盘块地址。文件的索引节点已在内存中，因此地址可直接得到，因此仅需 1 次访盘即可。
+
+偏移量为 307400 时，因 \(\mathrm{10KB}+\mathrm{256KB}<\mathrm{307400B}<\mathrm{64MB}\)，可知该偏移量的内容在二级索引指针所指向的某个磁盘块中，索引节点已在内存中，因此先访盘 2 次得到文件所在的磁盘块地址，再访盘 1 次即可读出内容，共需要 3 次访盘。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+需要注意的是，二进制位串表示的访问权限是这个文件所持有的，而不是某个用户所持有的，这个二进制位串要表示所有类别的用户的访问权限，每个要访问该文件的用户在访问之前都要查这个二进制位串。对于每类用户来说，都需要用 5 位来表示 5 种访问权限中的哪几种访问权限，共有四类用户，因此可将用户访问权限抽象为一个矩阵，其行代表用户类别，列代表访问权限。这个矩阵有 4 行 5 列，1 代表 true，0 代表 false，所以需要 20 位。
+
+例如，\bookxref{tab:os-files-directory-answer60-permissions}{下表}是一个用二进制位串表示的文件权限。
+\end{booktext}
+\begin{center}
+\noindent\booktargettop{tab:os-files-directory-answer60-permissions}{\begin{tabular}{@{}C{55bp}|C{40bp}|C{33bp}|C{33bp}|C{33bp}|C{33bp}@{}}\toprule
+\multirow{2}{*}{用户类别}&\multicolumn{5}{c}{访问权限}\\\cline{2-6}
+&完全控制&执\enspace 行&修\enspace 改&读\enspace 取&写\enspace 入\\\hline
+安全管理员&1&1&1&1&0\\\hline
+文件主&1&1&1&1&1\\\hline
+文件主的伙伴&0&1&0&1&0\\\hline
+其他用户&0&0&0&1&0\\\bottomrule
+\end{tabular}}
+\end{center}

@@ -1,0 +1,18 @@
+% Source page: pages-169, multiple-choice solution 32.
+\begin{tikzpicture}[x=1bp,y=-1bp,>=stealth,line width=.58bp,
+ pr/.style={draw,circle,minimum size=16bp,inner sep=0pt,line width=.83bp,font=\fontsize{7.3bp}{8.5bp}\selectfont},
+ res/.style={draw,minimum width=20.4bp,minimum height=13.2bp,inner sep=0pt,line width=.75bp},
+ tl/.style={inner sep=0pt,font=\fontsize{7.1bp}{8.5bp}\selectfont}]
+\node[pr](p1)at(43,0){\(\mathrm P_1\)};
+\node[pr](p2)at(43,51){\(\mathrm P_2\)};
+\node[res](r1)at(2,24){};
+\node[res](r2)at(80,24){};
+\node[tl,anchor=east]at(r1.west){\(\mathrm R_1\)\,};
+\node[tl,anchor=west]at(r2.east){\,\(\mathrm R_2\)};
+\foreach \x in {-2.6,6.4,80}{\draw[line width=.75bp] (\x,24) circle (2.9);}
+\draw[->](p1.west)..controls(24,0) and(10,5.5)..(r1.north);
+\draw[->](r1.north east)..controls(15,9) and(23,6)..(p1.south west);
+\draw[->](r1.south)..controls(8,42) and(24,50)..(p2.west);
+\draw[->](p2.east)..controls(65,50) and(78,40)..(r2.south);
+\draw[->](r2.north)..controls(78,4) and(61,.2)..(p1.east);
+\end{tikzpicture}%

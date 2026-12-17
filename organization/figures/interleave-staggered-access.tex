@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.53bp,
+ every node/.style={inner sep=0pt,outer sep=0pt,align=center,font=\wdsize{7.5}{8.6}},
+ sig/.style={-{Stealth[length=4bp,width=2.25bp]}}]
+ \draw[sig](0,78)--(226,78);\node[anchor=north]at(222,81){时间};
+ \draw[sig](0,78)--(0,2);\node[anchor=east]at(-3,5){字};
+ \node[anchor=north east]at(-2,77){$O$};
+ \foreach \i in {0,...,4}{
+  \pgfmathsetmacro\xx{33+16.2*\i}
+  \pgfmathsetmacro\yy{54-10.7*\i}
+  \ifnum\i=0\def\orgtone{black!17}\else\ifnum\i=4\def\orgtone{black!17}\else\def\orgtone{white}\fi\fi
+  \draw[fill=\orgtone](\xx,\yy)rectangle(\xx+64,\yy+10.7);
+  \node[anchor=east]at(-3,\yy+5.3){$W_{\i}$};
+  \ifnum\i<4\ifnum\i>0
+   \draw[dashed](\xx+64,\yy+10.7)--(\xx+64,78);
+   \node[anchor=north]at(\xx+64,78){$t$};
+  \fi\fi
+ }
+ \draw(33,64.7)--(33,93) (97,64.7)--(97,93);
+ \draw[{Stealth[length=4bp,width=2.25bp]}-{Stealth[length=4bp,width=2.25bp]}](33,88)--(97,88);
+ \node[anchor=south]at(65,87){$T$};
+\end{tikzpicture}%
+

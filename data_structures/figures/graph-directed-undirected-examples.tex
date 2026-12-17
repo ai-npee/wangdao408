@@ -1,0 +1,18 @@
+\begin{tikzpicture}[ds tree panels]
+\DSTreePictureNodes{a/0/24/1,b/34/24/2,c/68/24/3}
+\draw[->]([yshift=2.6bp]db.west)--([yshift=2.6bp]da.east);
+\draw[->]([yshift=-2.6bp]da.east)--([yshift=-2.6bp]db.west);
+\draw[->](db)--(dc);
+\node at(34,66){\booksubfig{有向图$G_1$}};
+\begin{scope}[shift={(116,0)}]
+\DSTreePictureNodes{a/27/0/1,b/0/26/2,c/54/26/3,d/27/52/4}
+\DSTreePictureEdges{a/b,a/c,a/d,b/c,b/d,c/d}
+\node at(27,66){\booksubfig{无向图$G_2$}};
+\end{scope}
+\begin{scope}[shift={(222,0)}]
+\DSTreePictureNodes{a/0/24/1,b/34/24/2}
+\draw[->]([yshift=2.6bp]db.west)--([yshift=2.6bp]da.east);
+\draw[->]([yshift=-2.6bp]da.east)--([yshift=-2.6bp]db.west);
+\node at(17,66){\booksubfig{有向完全图$G_3$}};
+\end{scope}
+\end{tikzpicture}%

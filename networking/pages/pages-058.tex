@@ -1,0 +1,43 @@
+% Source page: pages-058
+于按位异或；从最高位开始，每次对齐除数进行异或，直到处理完所有位。
+\item \bookbold{取余数}：最终余数为 001（必须保留为 3 位）。
+\item \bookbold{构造发送帧}：将余数作为 FCS 附加到原始数据后，即 101001001（共 9 位）。
+\end{booksteps}
+\bookfigure{figures/crc_long_division}{循环冗余码的运算过程}{fig:crc-long-division}
+\begin{booktext}
+CRC 的生成与校验通常由专用硬件电路实现，速度极快，几乎不会引入额外的延迟。若传输过程中无差错，则 CRC 检验所得余数必定为 0；若出现误码，余数仍为 0 的概率极低。因此，在工程实践中通常认为“\bookbold{凡是被数据链路层接受的帧，几乎可以确定在传输过程中未发生差错}”。而那些被丢弃的帧，尽管物理上曾被收到，却因 CRC 校验失败而未被上层接受。
+\end{booktext}
+\booksubsection{纠错编码}\label{subsec:error-correcting-codes}
+\begin{booktext}
+最常见的纠错编码是\bookkai{海明码}。其基本原理是在原始信息位中插入若干\bookbold{检验位}，构成具有检错与纠错能力的海明码。每个检验位对应一个\bookbold{校验组}（通常采用偶校验），用于校验海明码中的若干信息位。通过将每个信息位分配到多个检验组中，当某一位出错时，会引发其所属的多个检验组同时出现校验错误，从而不仅能\bookbold{检测出错误}，还能\bookbold{确定错误位置}，实现\bookbold{单比特纠错}。
+
+下面以信息位 1010 为例，详细介绍海明码的构造与纠错过程。
+\end{booktext}
+\NetParenStart
+\NetParenPoint{确定海明码的总位数}
+\begin{booktext}
+设信息位有 \(n\) 位，检验位有 \(k\) 位。\(k\) 个检验位可表示 \(2^k\) 种状态：信息位和检验位共有 \(n+k\) 种\bookbold{单比特出错}的位置，此外还需 1 种表示\bookbold{无错状态}。因此，\(n\) 与 \(k\) 需满足
+\[2^k\ge n+k+1\]
+本例中 \(n=4\)，尝试 \(k=3\)：\(2^3\ge4+3+1\) 成立。故取 \(k=3\)，海明码共 \(n+k=7\) 位。记信息位为 \(D_4D_3D_2D_1=1010\)，检验位为 \(P_3P_2P_1\)，海明码位号从右至左依次为 \(H_7H_6H_5H_4H_3H_2H_1\)。
+\end{booktext}
+\NetParenPoint{确定检验位的分布}
+\begin{booktext}
+规定：\bookbold{检验位 \(P_i\) 放在\underline{海明位号为 \(2^{i-1}\)}的位置上}，其余各位放置信息位，因此：
+
+\(P_1\) 的海明码位号为 \(2^{i-1}=2^0=1\)，即 \(H_1\) 为 \(P_1\)。
+
+\(P_2\) 的海明码位号为 \(2^{i-1}=2^1=2\)，即 \(H_2\) 为 \(P_2\)。
+
+\(P_3\) 的海明码位号为 \(2^{i-1}=2^2=4\)，即 \(H_4\) 为 \(P_3\)。
+
+将信息位按原顺序放在剩余位置，得到海明码的分布如下：
+\[
+\begin{array}{ccccccc}
+H_7&H_6&H_5&H_4&H_3&H_2&H_1\\
+D_4&D_3&D_2&P_3&D_1&P_2&P_1
+\end{array}
+\]
+\end{booktext}
+\NetParenPoint{分组以形成检验关系}
+\begin{booktext}
+\NetFitOriginalLine{每个信息位由多个检验位共同校验，需满足条件：\bookbold{信息位所在位号} \(=\) 其所参与的所有检验}\vadjust{\penalty-10000}\hfil\break%

@@ -1,0 +1,22 @@
+% Source page: pages-284; first six actual trees in figure 7.15.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.8}{9.1},every node/.style={inner sep=.6bp}]
+\tikzset{tn/.style={draw,circle,minimum size=14bp,inner sep=0bp,line width=.65bp}}
+\node at(0,-22){\wdsize{18}{20}$\varnothing$};\node at(0,-69){\booksubfig{空树}};
+\node[tn]at(43,-22){15};\node at(43,-69){\booksubfig{插入15}};
+\begin{scope}[shift={(91,0)}]
+ \node[tn](a)at(2,-9){15};\node[tn](b)at(-13,-33){3};\draw(a)--(b);
+ \node at(0,-69){\booksubfig{插入3}};
+\end{scope}
+\begin{scope}[shift={(153,0)}]
+ \node[tn](a)at(0,0){15};\node[tn](b)at(-15,-24){3};\node[tn](c)at(0,-48){7};
+ \draw(a)--(b)--(c);\node at(0,-69){\booksubfig{插入7}};
+\end{scope}
+\begin{scope}[shift={(208,0)}]
+ \node[tn](a)at(0,0){7};\node[tn](b)at(-15,-24){3};\node[tn](c)at(15,-24){15};
+ \draw(a)--(b) (a)--(c);\node at(0,-69){\booksubfig{LR旋转}};
+\end{scope}
+\begin{scope}[shift={(271,0)}]
+ \node[tn](a)at(0,0){7};\node[tn](b)at(-15,-24){3};\node[tn](c)at(15,-24){15};\node[tn](d)at(0,-48){10};
+ \draw(a)--(b) (a)--(c)--(d);\node at(0,-69){\booksubfig{插入10}};
+\end{scope}
+\end{tikzpicture}

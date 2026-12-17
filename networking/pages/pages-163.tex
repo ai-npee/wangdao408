@@ -1,0 +1,27 @@
+% Source page: pages-163
+\NetProofPage
+\NetUnnumbered{figures/ch4_ipv4_problem15_two_subnets}{fig:ch4-ipv4-problem15-two-subnets}
+\noindent\hspace*{36bp}回答下列问题：\par
+\begin{NetPracticeSteps}
+\item 销售部子网的广播地址是什么？技术部子网的子网地址是什么？若每台主机仅分配一个 IP 地址，则技术部子网还可以连接多少台主机？
+\item 假设主机 192.168.1.1 向主机 192.168.1.208 发送一个总长度为 1500B 的 IP 分组，IP 分组的首部长度为 20B，路由器在通过接口 F1 转发该 IP 分组时进行了分片。若分片时尽可能分为最大片，则一个最大 IP 分片封装数据的字节数是多少？至少需要分为几个分片？每个分片的片偏移量是多少？
+\end{NetPracticeSteps}
+\bookquestion{\bookbold{【2020 统考真题】}某校园网有两个局域网，通过路由器 R1、R2 和 R3 互连后接入 Internet，S1 和 S2 为以太网交换机。局域网采用静态 IP 地址配置，路由器部分接口以及各主机的 IP 地址\bookxref{fig:ch4-ipv4-problem16-double-nat}{如下图所示}。}
+\NetUnnumbered{figures/ch4_ipv4_problem16_double_nat}{fig:ch4-ipv4-problem16-double-nat}
+\noindent\hspace*{41bp}假设 NAT 转换表结构为\par
+{\par\centering\booktarget{tab:ch4-ipv4-problem16-nat-structure}\wdsize{7.8}{9.3}\setlength\tabcolsep{0bp}
+\begin{tabular}{|c|c|c|c|}
+\hline
+\multicolumn{2}{|c|}{外网}&\multicolumn{2}{c|}{内网}\\
+\hline
+\makebox[70bp]{IP 地址}&\makebox[70bp]{端口号}&\makebox[70bp]{IP 地址}&\makebox[70bp]{端口号}\\
+\hline
+& & &\\
+\hline
+\end{tabular}\par}
+\noindent\hspace*{41bp}请回答下列问题：\par
+\begin{NetPracticeSteps}
+\item 为使 H2 和 H3 能够访问 Web 服务器（使用默认端口号），需要进行什么配置？
+\item 若 H2 主动访问 Web 服务器时，将 HTTP 请求报文封装到 IP 数据报 P 中发送，则 H2 发送的 P 的源 IP 地址和目的 IP 地址分别是什么？经过 R3 转发后，P 的源 IP 地址和目的 IP 地址分别是什么？经过 R2 转发后，P 的源 IP 地址和目的 IP 地址分别是什么？
+\end{NetPracticeSteps}
+\bookquestion{\bookbold{【2022 统考真题】}某网络拓扑\bookxref{fig:ch4-ipv4-problem17-wired-wifi}{如下图所示}，R 为路由器，S 为以太网交换机，AP 是 802.11 接入点，路由器的 E0 接口和 DHCP 服务器的 IP 地址配置如图中所示；H1 与 H2 属于同一个广播域，但不属于同一个冲突域；H2 和 H3 属于同一个冲突域；H4 和 H5 已经接入网络，并通过 DHCP 动态获取了 IP 地址。现有路由器、100Base-T 以太网交换机和 100Base-T 集线器（Hub）三类设备各若干。}

@@ -1,0 +1,26 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,
+ treen/.style={circle,draw,minimum size=13bp,inner sep=0pt,line width=.75bp}]
+\foreach \dsN/\dsX/\dsY in {A/46/16,B/20/35,C/74/35,D/33/62,E/62/62}
+ \node[treen](s\dsN)at(\dsX,\dsY){$\dsN$};
+\foreach \dsP/\dsC in {A/B,A/C,B/D,C/E}\draw(s\dsP)--(s\dsC);
+\draw[->,dashed](sB.south west)to[bend left=40](1,42);
+\draw[->,dashed](sD.south west)to[bend left=47](sB.south);
+\draw[->,dashed](sD.south east)to[bend right=58](sA.south west);
+\draw[->,dashed](sE.south west)to[bend left=45](sA.south east);
+\draw[->,dashed](sE.south east)to[bend right=48](sC.south);
+\draw[->,dashed](sC.south east)to[bend right=41](93,42);
+\DSThreadRecord{rA}{197}{7}{}{0}{$A$}{0}
+\DSThreadRecord{rB}{140}{35}{\texttt{\string^}}{1}{$B$}{0}
+\DSThreadRecord{rC}{254}{35}{}{0}{$C$}{1}
+\DSThreadRecord{rD}{154}{68}{}{1}{$D$}{1}
+\DSThreadRecord{rE}{230}{68}{}{1}{$E$}{1}
+\node at(rCR){\texttt{\string^}};
+\draw[->](rAL)--(rBT);
+\draw[->](rAR)--(rCT);
+\draw[->](rBR)--(rDT);
+\draw[->](rCL)--(rET);
+\draw[->,dashed](rDL)--(rBLB);
+\draw[->,dashed](rDR)to[bend right=22]([xshift=-7bp]rAB);
+\draw[->,dashed](rEL)to[bend left=18]([xshift=6bp]rAB);
+\draw[->,dashed](rER)--(rCRB);
+\end{tikzpicture}%

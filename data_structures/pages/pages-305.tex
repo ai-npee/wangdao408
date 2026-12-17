@@ -1,0 +1,40 @@
+% Source page: pages-305; B-tree definition and order-five example.
+求掌握其建立、插入和删除操作；而对 B+树，仅考查基本概念。
+\end{booktext}
+\booksubsection{B 树及其基本操作}\label{subsec:b-tree-operations}
+\begin{booktext}
+$m$ 阶 B 树是一种自平衡的 $m$ 路查找树，其所有叶结点都位于同一层次。
+\end{booktext}
+\booktrack{B 树的定义和特点（2009、2025）}
+\begin{booktext}
+具体而言，一棵 $m$ 阶 B 树或为空树，或为满足以下特性的 $m$ 叉树。
+\end{booktext}
+\begin{dsanswersteps}
+\DSAnswerStep{每个结点至多有 $m$ 棵子树，即至多包含 $m-1$ 个关键字。}
+\DSAnswerStep{若根结点不是叶结点，则至少有 2 棵子树，即至少包含 1 个关键字。}
+\DSAnswerStep{除根结点外，所有非叶结点至少有 $\lceil m/2\rceil$ 棵子树，即至少包含 $\lceil m/2\rceil-1$ 个关键字。}
+\DSAnswerStep{每个非叶结点的结构\bookxref{tab:b-tree-node-layout}{如下}}
+\bookgrid{\booktargettop{tab:b-tree-node-layout}{\begin{tabular}{|*{9}{c|}}\hline
+\makebox[21bp]{$n$}&\makebox[26bp]{$P_0$}&\makebox[26bp]{$K_1$}&\makebox[26bp]{$P_1$}&\makebox[26bp]{$K_2$}&\makebox[26bp]{$P_2$}&\makebox[26bp]{$\cdots$}&\makebox[26bp]{$K_n$}&\makebox[26bp]{$P_n$}\\\hline
+\end{tabular}}}
+\begin{booktext}
+\hangindent=36bp\hangafter=0\noindent
+其中，$K_i$（$i=1,2,\cdots,n$）为关键字，且满足 $K_1<K_2<\cdots<K_n$；$P_i$（$i=0,1,\cdots,n$）为指向子树根结点的指针；指针 $P_{i-1}$ 所指子树中所有关键字均小于 $K_i$，指针 $P_i$ 所指子树中所有关键字均大于 $K_i$（更准确地说，介于 $K_i$ 和 $K_{i+1}$ 之间）；$n$ 为该结点中关键字的个数。
+\end{booktext}
+\DSAnswerStep{所有叶结点\DSCodeFootMark\DSCodeFootText{多数教材将 B 树的叶结点定义为失败结点，本书也采用此定义，但统考真题将 B 树的叶结点定义为最底层终端结点。}都出现在同一层次上，且不实际存储数据（对应指针为空，可视为查找失败的外部结点，作用类似于折半查找判定树中的失败结点）。}
+\end{dsanswersteps}
+\booktrack{B 树中关键字数和结点数的分析（2013、2014、2018、2021）}
+\begin{booktext}
+\bookfigref{fig:b-tree-order-five-example} 所示为一棵 5 阶 B 树，可借助该实例分析 B 树的性质。
+\end{booktext}
+\bookfigure{figures/b-tree-order-five-example}{一棵 5 阶 B 树的实例}{fig:b-tree-order-five-example}
+\begin{dsanswersteps}
+\DSAnswerStep{任意结点的子树个数等于其关键字个数加 1。}
+\DSAnswerStep{若 B 树为空，则无结点；若非空，则根结点至少包含 1 个关键字，因此至少有 2 棵子树。}
+\DSAnswerStep{除根结点外，所有非叶结点至少有 $\lceil m/2\rceil=\lceil 5/2\rceil=3$ 棵子树（至少包含 $\lceil m/2\rceil-1=2$ 个关键字）；至多有 5 棵子树（至多包含 $m-1=4$ 个关键字）。}
+\DSAnswerStep{结点中的关键字从左到右严格递增。每个关键字两侧的指针指向其对应的子树：左侧指针所指子树中的所有关键字均小于该关键字，右侧指针所指子树中的所有关键字均大于该关键字。也可理解为，下层子树中的所有关键字均落在由上层结点的关键字划分出的对应区间内。例如，第二层最左结点的关键字为 5 和 11，可将关键字空间划分为三个区间 $(-\infty,5)$, $(5,11)$, $(11,+\infty)$，其三个子树中的关键字分别落在这三个区间内。}
+\DSAnswerStep{所有叶结点（外部结点）均位于第 4 层，代表查找失败的位置。}
+\end{dsanswersteps}
+\bookpoint{B 树的查找}\label{pt:b-tree-lookup}
+\begin{booktext}
+在 B 树上进行查找与二叉排序树相似，只是每个结点都是多关键字的有序表。在每个结点上%

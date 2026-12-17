@@ -1,0 +1,10 @@
+\begin{tikzpicture}[ds tree panels]
+\DSTreePictureNodes{a/0/12/1,b/30/12/2,c/60/12/3,d/89/12/4,e/0/45/5,f/30/45/6,g/60/45/7,h/89/45/8}
+\node[dstree,fill=black!10](db)at(30,12){2};
+\DSTreePictureEdges{a/b,a/e,b/f,f/c,f/g,c/d,c/g,d/g,d/h,g/h}
+\DSTreeOpenArrow[28]{105}{28}
+\begin{scope}[shift={(151,0)}]
+\DSTreePictureNodes{a/39/0/2,b/20/19/6,c/60/19/1,d/0/39/3,e/41/39/7,f/79/39/5,g/0/64/4,h/41/64/8}
+\DSTreePictureEdges{b/a,c/a,d/b,e/b,f/c,g/d,h/e}
+\end{scope}
+\end{tikzpicture}%

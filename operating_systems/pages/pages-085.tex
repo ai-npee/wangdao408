@@ -1,0 +1,48 @@
+% Source page: pages-085
+的进程开始占用 CPU 或 I/O 设备，高优先级进程也要等待到其结束后方可占用。
+\end{oscontinuestem}
+\osanchoredgrid{fig:os-three-job-resource-traces}{\input{figures/os-ex-cpu-resource-traces}}
+\wdrow{请回答下面的问题：}
+\begin{osquestionsteps}
+\item 最早结束的作业是哪个？
+\item 最后结束的作业是哪个？
+\item 计算这段时间 CPU 的利用率（三个作业全部结束为止）。
+\end{osquestionsteps}
+\bookquestion{某分时系统中的进程可能出现如\bookxref{fig:os-exercise-state-diagram}{下图}所示的状态变化，请回答下列问题：}\label{ex:os-rr-state-diagram}
+\begin{osquestionsteps}
+\item 根据\bookxref{fig:os-exercise-state-diagram}{图示}，该系统应采用什么进程调度策略？
+\item 将\bookxref{fig:os-exercise-state-diagram}{图中}每个状态变化的可能原因填写在\bookxref{tab:os-exercise-state-cause}{下表}中。
+\end{osquestionsteps}
+\bookgrid{%
+  \begin{minipage}[t]{203bp}\vspace{0pt}\centering
+  \booktargettop{fig:os-exercise-state-diagram}{\input{figures/os-ex-scheduling-state-diagram}}\par
+  \end{minipage}\hspace{20bp}%
+  \begin{minipage}[t]{131bp}\vspace{0pt}\centering
+  \booktargettop{tab:os-exercise-state-cause}{%
+  \begin{tabular}{@{}C{42bp}|C{74bp}@{}}\toprule
+  \bookhei{变\quad 化}&\bookhei{原\quad 因}\\\hline
+  1&\\\hline 2&\\\hline 3&\\\hline 4&\\\hline 5&\\\hline 6&\\\bottomrule
+  \end{tabular}}\par
+  \end{minipage}%
+}
+\Needspace{145bp}
+\bookquestion{假定要在一台处理器上执行\bookxref{tab:os-five-job-priorities}{下表}所示的作业，且假定这些作业在时刻 0 以 1, 2, 3, 4, 5 的顺序到达。说明分别使用 FCFS、RR（时间片=1）、SJF 及非剥夺式优先级调度算法时，这些作业的执行情况（优先级的高低顺序依次为 1 到 5）。}\label{ex:os-five-jobs-policy-comparison}
+\begin{oscontinuestem}
+针对上述每种调度算法，给出平均周转时间和平均带权周转时间。
+\end{oscontinuestem}
+\osanchoredgrid{tab:os-five-job-priorities}{%
+  \begin{tabular}{@{}C{56bp}|C{51bp}|C{56bp}@{}}\toprule
+   \bookhei{作业号}&\bookhei{执行时间}&\bookhei{优先级}\\\hline
+   1&10&3\\\hline 2&1&1\\\hline 3&2&3\\\hline 4&1&4\\\hline 5&5&2\\\bottomrule
+  \end{tabular}}
+\bookquestion{有一个具有两道作业的批处理系统，作业调度采用短作业优先调度算法，进程调度采用抢占式优先级调度算法。作业的运行情况见\bookxref{tab:os-two-job-buffer-arrivals}{下表}，其中作业的优先数即进程的优先数，优先数越小，优先级越高。}\label{ex:os-two-job-buffer}
+\osanchoredgrid{tab:os-two-job-buffer-arrivals}{%
+  \begin{tabular}{@{}C{43bp}|C{43bp}|C{43bp}|C{43bp}@{}}\toprule
+  \bookhei{作业号}&\bookhei{到达时间}&\bookhei{运行时间}&\bookhei{优先数}\\\hline
+  1&8:00&40min&5\\\hline
+  2&8:20&30min&3\\\hline
+  3&8:30&50min&4\\\hline
+  4&8:50&20min&6\\\bottomrule
+  \end{tabular}}
+\begin{osquestionsteps}
+\item 列出所有作业进入内存的时间及结束的时间（以分为单位）。

@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.7bp,t/.style={inner sep=0bp,font=\fontsize{7.7bp}{9bp}\selectfont}]
+\foreach \l/\r/\pnl in {0/41/a,110/151/b}{
+ \fill[black!13](\l,0)rectangle(\r,41.3);
+ \fill[black!13](\l,77.5)rectangle(\r,101.6);
+ \node[t]at({(\l+\r)/2},20.65){reg150KB};
+ \node[t]at({(\l+\r)/2},89.55){reg100KB};
+ \node[t]at({(\l+\r)/2},140.6){(\pnl)};
+ \foreach \yy/\addr in {3.5/0,41.3/150,77.5/300,101.6/400,127.4/512}
+  {\node[t,anchor=east]at({\l-4},\yy){\addr KB};}
+}
+\fill[black!13](0,41.3)rectangle(41,72.5);
+\fill[black!13](110,41.3)rectangle(151,60);
+\fill[black!13](110,101.6)rectangle(151,113.4);
+\draw (0,0)rectangle(41,128) (110,0)rectangle(151,128);
+\foreach \y in {41.3,52.7,72.5,77.5,101.6}{\draw (0,\y)--(41,\y);}
+\foreach \y in {41.3,60,77.5,101.6,113.4}{\draw (110,\y)--(151,\y);}
+\node[t,anchor=east]at(-4,52.7){200KB}; \node[t,anchor=east]at(-4,71){290KB};
+\node[t,anchor=east]at(106,60){240KB}; \node[t,anchor=east]at(106,113.4){450KB};
+\node[t]at(20.5,47){reg50KB}; \node[t]at(20.5,62.6){reg90KB}; \node[t]at(130.5,50.65){reg90KB};
+\node[t]at(130.5,107.5){reg50KB};
+\end{tikzpicture}

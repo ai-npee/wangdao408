@@ -1,0 +1,40 @@
+% Source page: pages-152
+\NetProofPage
+\bookchoices[mode=four]{总长度}{标识}{标志}{片偏移}
+\bookquestion{下列关于 IP 分组的分片与组装的描述中，错误的是（\quad）。}
+\bookchoices[mode=vertical]{IP 分组头中与分片和组装相关的字段是：标识、标志与片偏移}{IP 分组规定的最大长度为 65535B}{以太网的 MTU 为 1500B}{片偏移的单位是 4B}
+\bookquestion{若一个 IP 分组的片偏移字段的值为 100，则意味着（\quad）。}
+\bookchoices[mode=vertical]{该 IP 分组没有分片}{该 IP 分组的长度为 100B}{该 IP 分组的第一个字节是分片前的第 100 个字节}{该 IP 分组的第一个字节是分片前的第 800 个字节}
+\bookquestion{下列关于 IP 分组分片基本方法的描述中，错误的是（\quad）。}
+\bookchoices[mode=vertical]{IP 分组长度大于 MTU 时，就必须对其进行分片}{DF = 1，分组的长度又超过 MTU 时，则丢弃该分组，不需要向源主机报告}{分片的 MF 值为 1 表示接收到的分片不是最后一个分片}{属于同一原始 IP 分组的分片具有相同的标识}
+\bookquestion{某 IP 分组的片偏移字段值为 100，首部长度字段值为 5，总长度字段值为 100，则该 IP 分组的数据部分的第一个字节的编号与最后一个字节的编号是（\quad）。}
+\bookchoices[mode=four]{100, 200}{100, 500}{800, 879}{800, 900}
+\bookquestion{路由器 R0 的路由表见\bookxref{tab:ch4-ipv4-q12-routing}{下表}。若进入路由器 R0 的分组的目的地址为 132.19.237.5，则该分组应该被转发到（\quad）下一跳路由器。}
+\bookchoices[mode=four]{R1}{R2}{R3}{R4}
+{\par\centering\booktarget{tab:ch4-ipv4-q12-routing}\wdsize{7.8}{9.2}\setlength\tabcolsep{8bp}\setlength\aboverulesep{0pt}\setlength\belowrulesep{0pt}\renewcommand\arraystretch{1.13}%
+\begin{tabular}{c|c}
+\toprule
+\bookhei{目的网络}&\bookhei{下一跳路由器}\\
+\midrule
+132.0.0.0/8&R1\\
+\midrule
+132.0.0.0/11&R2\\
+\midrule
+132.19.232.0/22&R3\\
+\midrule
+0.0.0.0/0&R4\\
+\bottomrule
+\end{tabular}\par}
+\bookquestion{IP 规定每个 C 类网络最多可以有（\quad）台主机或路由器。}
+\bookchoices[mode=four]{254}{256}{32}{1024}
+\bookquestion{在下列 4 个地址中，属于子网 86.32.0.0/12 的地址是（\quad）。}
+\bookchoices[mode=four]{86.33.224.123}{86.79.65.126}{86.79.65.216}{86.68.206.154}
+\bookquestion{在下列 4 个地址中，属于单播地址的是（\quad）。}
+\bookchoices[mode=two]{172.31.128.255/18}{10.255.255.255}{192.168.24.59/30}{224.105.5.211}
+\bookquestion{在下列 4 个地址中，属于本地回路地址的是（\quad）。}
+\bookchoices[mode=four]{10.10.10.1}{255.255.255.0}{192.0.0.1}{127.0.0.1}
+\bookquestion{访问互联网的每台主机都需要分配 IP 地址（假定采用默认子网掩码），下列可以分配给主机的 IP 地址是（\quad）。}
+\bookchoices[mode=four]{192.46.0.1}{110.47.10.0}{127.10.10.17}{211.60.256.21}
+\bookquestion{IP 规定，一些特殊的 IP 地址一般是不会被指派的，下列说法错误的是（\quad）。}
+\setcounter{wdoption}{0}
+\wdrow{\wdoptionbox{379bp}{0.0.0.0 可以作为 DHCP 客户的源 IP 地址}}

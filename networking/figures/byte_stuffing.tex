@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line join=round,every node/.style={font=\fontsize{7.4bp}{8.9bp}\selectfont,inner sep=1.35bp}]
+\newcommand\NetByte[4]{\node[draw=black,line width=.73bp,fill=#4,minimum width=19bp,minimum height=10.5bp,inner sep=.4bp] at(#1,#2){#3};}
+\node[anchor=west,align=left] at(0,35){(a) 网络层发出的数据};
+\node[anchor=west,align=left] at(0,16){(b) 经数据链路层填充\\\phantom{(b) }后的数据};
+\node[anchor=west,align=left] at(0,-3){(c) 接收方传送给网络\\\phantom{(c) }层的数据};
+\foreach \y in {0,36}{
+ \NetByte{92}{\y}{SOH}{white}
+ \NetByte{116}{\y}{A}{white}
+ \NetByte{140}{\y}{EOT}{white}
+ \NetByte{164}{\y}{ESC}{white}
+ \NetByte{188}{\y}{B}{white}
+ \NetByte{214}{\y}{EOT}{white}
+ \draw[dash dot,line width=.48bp](103,\y-8.5)--(103,\y+8.5) (201,\y-8.5)--(201,\y+8.5);
+}
+\foreach \x/\txt/\f in {92/SOH/white,116/A/white,140/ESC/black!18,164/EOT/white,188/ESC/black!18,212/ESC/white,236/B/white,262/EOT/white}
+ \NetByte{\x}{18}{\txt}{\f}
+\draw[dash dot,line width=.48bp](103,9.5)--(103,26.5) (249,9.5)--(249,26.5);
+\end{tikzpicture}%

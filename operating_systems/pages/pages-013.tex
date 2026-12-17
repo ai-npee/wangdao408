@@ -1,0 +1,46 @@
+% Source page: pages-013
+时间片，这是一种公平的 CPU 分配策略。分时操作系统的响应时间好，因为分时操作系统采用了时间片轮转法来调度进程，可以使得每个任务在较短的时间内得到响应，提高用户的满意度。分时操作系统是一种多用户操作系统，因为分时操作系统可以支持多个终端同时连接到同一台计算机上。
+\end{booktext}
+\osanswer{C}\label{ans:os-evolution-response-time}
+\begin{booktext}
+采用优先级+非抢占式调度算法，既可使重要的作业/进程通过高优先级尽快获得系统响应，又可保证次要的作业/进程在非抢占式调度下不会迟迟得不到系统响应，这样有利于改善系统的响应时间。加大时间片会延迟系统响应时间；静态页式管理和代码可重入与系统响应时间无关。
+\end{booktext}
+\osanswer{B}\label{ans:os-evolution-time-sharing-goal}
+\begin{booktext}
+要求快速响应用户是导致分时操作系统出现的重要原因。
+\end{booktext}
+\osanswer{C}\label{ans:os-evolution-user-count}
+\begin{booktext}
+在分时操作系统中，当时间片固定时，用户数越多，每个用户分到的时间片就越少，响应时间就相应变长。注意，分时操作系统的响应时间 $T$ 可表示为 $T\approx QN$，其中 $Q$ 是时间片，而 $N$ 是用户数。
+\end{booktext}
+\osanswer{B}\label{ans:os-evolution-time-slice-max}
+\begin{booktext}
+响应时间不超过 $2\mathrm{s}$，即在 $2\mathrm{s}$ 内必须响应所有进程。所以时间片最大为 $2\mathrm{s}/100=20\mathrm{ms}$。
+\end{booktext}
+\osanswer{B、A、C、D}\label{ans:os-evolution-os-types}
+\begin{booktext}
+这是操作系统发展过程中的几种主要类型。
+\end{booktext}
+\osanswer{B}\label{ans:os-evolution-parallel-types}
+\begin{booktext}
+多个进程并发执行的系统是指在一段时间内宏观上有多个进程同时运行，但在单处理器系统中，每个时刻只能有一道程序执行，所以微观上这些程序只能分时地交替执行。只有多处理器系统才能使多个进程并行执行，每个处理器上分别运行不同的进程。
+\end{booktext}
+\osanswer{B}\label{ans:os-evolution-rt-correctness}
+\begin{booktext}
+实时操作系统要求能在规定时间内完成特定的功能。批处理操作系统不需要在响应时间内处理完一个任务。分时操作系统不要求在周转时间或调度时间内处理完外部事件。
+\end{booktext}
+\osanswer{C}\label{ans:os-evolution-multiprogramming-precondition}
+\begin{booktext}
+多道程序设计技术要求进程间能实现并发，需要实现进程调度以保证 CPU 的工作效率，而并发性的实现需要中断功能的支持。
+\end{booktext}
+\osanswer{A}\label{ans:os-evolution-2016}
+\begin{booktext}
+批处理系统中，作业执行时用户无法干预其运行，只能通过事先编制作业控制说明书来间接干预，缺少交互能力，说法 I 错误。批处理系统按发展历程又分为单道批处理系统、多道批处理系统，说法 II 正确。多道程序设计技术允许把多个程序同时装入内存，并允许它们在 CPU 中交替运行，共享系统中的各种硬/软件资源，当一道程序因 I/O 请求而暂停运行时，CPU 便立即转去运行另一道程序，即多道批处理系统的 I/O 设备可与 CPU 并行工作，这是借助中断技术实现的，说法 III 正确。
+\end{booktext}
+\osanswer{D}\label{ans:os-evolution-2017}
+\begin{booktext}
+多道程序系统中总有一个作业在 CPU 上执行，因此提高了 CPU 的利用率、系统吞吐量和 I/O 设备利用率，说法 I、III、IV 正确。但是，系统要付出额外的开销来组织作业和切换作业，说法 II 错误。
+\end{booktext}
+\osanswer{C}\label{ans:os-evolution-2018}
+\begin{booktext}
+现代操作系统都是多任务的，允许用户把程序分为若干个任务，使它们并发执行。在单 CPU 中，这些任务并发执行，即宏观上并行执行，微观上分时地交替执行；在多 CPU 中，这些任务是真正的并行执行。此外，引入中断之后才出现了多任务操作系统，而中断方式的特点是 CPU 与外设并行工作，因此说法 I 正确。多个任务必须互斥地访问共享资源，为达到这一目标必须对共享%

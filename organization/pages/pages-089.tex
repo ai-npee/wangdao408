@@ -1,0 +1,27 @@
+% Printed body page 89; choices complete question 13.
+\bookchoices[mode=vertical]{EPROM 是可改写的，因此可以作为随机存储器}{EPROM 是可改写的，但不能作为随机存储器}{EPROM 是不可改写的，因此不能作为随机存储器}{EPROM 只能改写一次，因此不能作为随机存储器}
+\bookquestion{下列（\quad）是动态半导体存储器的特点。}\label{ex:primary-memory-q14}
+\begin{orgromanlist}
+\item 在工作中存储器内容会产生变化
+\item 每隔一定时间，需要根据原存内容重新写入一遍
+\item 一次完整的刷新过程需要占用两个存取周期
+\item 一次完整的刷新过程只需要占用一个存取周期
+\end{orgromanlist}
+\bookchoices[mode=four]{I、III}{II、III}{II、IV}{只有 III}
+\bookquestion{下列关于存储器层次结构的说法中，错误的是（\quad）。}\label{ex:primary-memory-q15}
+\bookchoices[mode=vertical]{Flash 存储器读/写速度差异显著，读速接近 RAM，写速接近 ROM}{存储器层次结构基于程序局部性原理，通常采用缓冲技术缓解层级间速率差异}{Cache 位于 CPU 与主存之间，容量通常大于主存，旨在提升平均访问速率}{辅存（如机械硬盘）容量大、成本低但速度慢，仅作为主存的补充与备份}
+\bookquestion{下列关于 Flash 存储器特性与应用的说法中，正确的是（\quad）。}\label{ex:primary-memory-q16}
+\bookchoices[mode=vertical]{读写速度一致，均接近 DRAM 的访问速率}{属于易失性存储器，断电后数据丢失}{写操作前需先擦除目标块，故写速慢于读速}{仅能用作辅助存储器（如 U 盘）}
+\bookquestion{DRAM 具有破坏性读出的特性，需要定时刷新，下列说法中不正确的是（\quad）。}\label{ex:primary-memory-q17}
+\bookchoices[mode=vertical]{刷新是以行为单位的}{刷新是为了给 DRAM 存储单元中的存储电容重新充电}{刷新是通过对存储单元进行“读但不输出数据”，即“假读”的操作来实现的}{DRAM 内部设有专门的刷新电路，不会影响到 CPU 的正常访存}
+\bookquestion{下列关于 DRAM 和 SDRAM 的说法中，不正确的是（\quad）。}\label{ex:primary-memory-q18}
+\bookchoices[mode=vertical]{传统 DRAM 芯片与 CPU 采用异步方式交换数据}{SDRAM 芯片与 CPU 采用同步方式交换数据}{DRAM 需要定期刷新，而 SDRAM 不需要定期刷新}{SDRAM 的行缓冲器通常用 SRAM 实现}
+\bookquestion{每推出新一代 DRAM 芯片，地址引脚至少增加 1 根，则容量至少提高到原来的（\quad）倍。}\label{ex:primary-memory-q19}
+\bookchoices[mode=four]{2}{4}{8}{16}
+\bookquestion{若一个内存条中有 16 个 DRAM 芯片，每个芯片中有 4 个位平面，每个位平面的存储阵列为 4096 行$\times$4096 列，则内存条的总容量为（\quad）MB。}\label{ex:primary-memory-q20}
+\bookchoices[mode=four]{64}{128}{256}{512}
+\bookquestion{某 DRAM 芯片容量为 $4\mathrm{M}\times4$ 位，下列说法中错误的是（\quad）。}\label{ex:primary-memory-q21}
+\bookchoices[mode=vertical]{芯片有 11 个地址引脚}{芯片内部的行地址生成器（刷新计数器）为 11 位}{芯片内部的行缓冲器容量为 2Kb}{芯片有 4 个数据引脚}
+\bookquestion{已知单个存储体的存取周期为 110ns，总线传输周期为 10ns，采用低位交叉编址的多模块存储器时，存储体数应（\quad）。}\label{ex:primary-memory-q22}
+\bookchoices[mode=four]{小于 11}{等于 11}{大于 11}{大于或等于 11}
+

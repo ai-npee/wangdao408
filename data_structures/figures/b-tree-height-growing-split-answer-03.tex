@@ -1,0 +1,29 @@
+% Source page: pages-312; a root split that increases B-tree height.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.5}{8.9},>=stealth,every node/.style={inner sep=.5bp}]
+\input{figures/b-tree-flow-tools}\tikzset{bnode/.append style={rounded corners=2bp,minimum height=11.5bp}}
+\def\segment#1#2#3{\begin{scope}[shift={(#1,0)}]
+\btnode{r}{0}{0}{28}{30\enspace52}
+\btnode{a}{-23}{-24}{19}{20}\btnode{b}{0}{-24}{19}{50}
+\btnode{c}{25}{-24}{#2}{#3}
+\draw[->](r.south west)--(a.north) (r.south)--(b.north) (r.south east)--(c.north);
+\end{scope}}
+\segment{0}{26}{60\enspace68}
+\draw[->](24,-7)--(55,-7);\node at(39,-2){插入70};
+\segment{76}{38}{60\enspace68\enspace70}
+\draw[->](112,-7)--(142,-7);\node at(125,-2){结点分裂};
+\begin{scope}[shift={(171,0)}]
+\btnode{r}{0}{0}{40}{30\enspace52\enspace68}
+\btnode{a}{-33}{-24}{19}{20}\btnode{b}{-10}{-24}{19}{50}
+\btnode{c}{12}{-24}{19}{60}\btnode{d}{34}{-24}{19}{70}
+\draw[->](-14,-5.7)--(a.north) (-7,-5.7)--(b.north) (6,-5.7)--(c.north) (14,-5.7)--(d.north);
+\end{scope}
+\draw[->](201,-7)--(226,-7);\node at(213,-2){再分裂};
+\begin{scope}[shift={(258,0)}]
+\btnode{r}{3}{20}{19}{52}
+\btnode{a}{-19}{-2}{19}{30}\btnode{b}{25}{-2}{19}{68}
+\btnode{c}{-30}{-24}{18}{20}\btnode{d}{-9}{-24}{18}{50}
+\btnode{e}{13}{-24}{18}{60}\btnode{f}{35}{-24}{18}{70}
+\draw[->](r.south west)--(a.north) (r.south east)--(b.north);
+\draw[->](a.south west)--(c.north) (a.south east)--(d.north) (b.south west)--(e.north) (b.south east)--(f.north);
+\end{scope}
+\end{tikzpicture}

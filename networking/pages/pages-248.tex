@@ -1,0 +1,25 @@
+% Source page: pages-248
+\NetProofPage
+\noindent\hangindent=41bp\hangafter=1\hspace*{41bp}认报文给 B 便建立了连接（注意，ACK 的下标为捎带的序号）。\par
+\setcounter{netpick}{0}
+\NetPickFour{SYN\(=1\)，序号\(=X\)}{SYN\(=1\)，序号\(=X+1\)，\(\mathrm{ACK}_X=1\)}{SYN\(=1\)，序号\(=Y\)}{SYN\(=1\)，序号\(=Y\)，\(\mathrm{ACK}_{Y+1}=1\)}
+\NetPickFour{SYN\(=1\)，序号\(=X+1\)}{SYN\(=1\)，序号\(=X+1\)，\(\mathrm{ACK}_X=1\)}{SYN\(=1\)，序号\(=Y\)，\(\mathrm{ACK}_{X+1}=1\)}{SYN\(=1\)，序号\(=Y\)，\(\mathrm{ACK}_{Y+1}=1\)}
+\bookquestion{TCP“三次握手”过程中，第二次“握手”时，发送的报文段中（\quad）标志位被置为 1。}
+\bookchoices[mode=two]{SYN}{ACK}{ACK 和 RST}{SYN 和 ACK}
+\bookquestion{TCP 采用三报文握手建立连接，其中第三个报文是（\quad）。}
+\bookchoices[mode=two]{TCP 连接请求}{对 TCP 连接请求的确认}{对 TCP 连接请求确认的确认}{TCP 普通数据}
+\bookquestion{主机 A 和 B 之间建立了一个 TCP 连接，A 向 B 发送的第一个 SYN 报文段中的序号值（seq）等于 211，数据传输结束在释放连接时，A 向 B 发送的第 4 次挥手报文段的 seq 等于 985，则在本次通信过程中，A 向 B 总共发送了（\quad）字节的数据。}
+\bookchoices[mode=four]{771}{772}{773}{774}
+\bookquestion{A 和 B 之间建立了 TCP 连接，A 向 B 发送了一个报文段，其中序号字段 seq\(=200\)，确认序号字段 ack\(=201\)，数据部分有 2B，那么在 B 对该报文的确认报文段中（\quad）。}
+\bookchoices[mode=two]{seq\(=202\)，ack\(=200\)}{seq\(=201\)，ack\(=201\)}{seq\(=201\)，ack\(=202\)}{seq\(=202\)，ack\(=201\)}
+\bookquestion{TCP 的通信双方，有一方发送了带有 FIN 标志的数据段后，表示（\quad）。}
+\bookchoices[mode=vertical]{将断开通信双方的 TCP 连接}{单方面释放连接，表示本方已经无数据发送，但可以接收对方的数据}{中止数据发送，双方都不能发送数据}{连接被重新建立}
+\bookquestion{某客户与服务器建立 TCP 连接，当连接断开时，客户先向服务器发送一个标志 FIN\(=1\) 的报文段 A，此报文段中 seq 值为 \(x\)，ack 值为 \(y\)。一段时间后，客户收到了服务器发来的一个标志 FIN\(=1\) 的报文段 B，则下列关于报文段 B 的说法中，正确的是（\quad）。}
+\bookchoices[mode=two]{B 中的 seq 值一定为 \(y\)}{B 中的 seq 值一定为 \(y+1\)}{B 中的 ack 值一定为 \(x\)}{B 中的 ack 值一定为 \(x+1\)}
+\bookquestion{某应用程序每秒产生一个 60B 的数据块，每个数据块被封装在一个 TCP 报文中，然后封装在一个 IP 数据报中，则最后每个数据报所包含的应用数据所占的百分比是（\quad）。（注意：TCP 报文和 IP 数据报文的首部没有附加字段。）}
+\bookchoices[mode=four]{20\%}{40\%}{60\%}{80\%}
+\bookquestion{假设 TCP 客户与 TCP 服务器的通信已结束，端到端的往返时间为 RTT。\(t\) 时刻 TCP 客户请求断开连接，则从 \(t\) 时刻起 TCP 服务器释放该连接的最短时间是（\quad）。}
+\bookchoices[mode=four]{0.5RTT}{1RTT}{1.5RTT}{2RTT}
+\bookquestion{甲发起与乙的 TCP 连接，甲选择的初始序号为 200，若甲和乙建立连接过程中最后一个报文段不携带数据，则 TCP 连接建立后，甲给乙发送的数据报文段的序号为（\quad）。}
+\bookchoices[mode=four]{203}{202}{201}{200}
+\bookquestion{A 发起与 B 的 TCP 连接，A 选择的初始序号为 1666，连接建立过程中未发送任何数据，TCP 连接建立后，A 给 B 发送了 1000B 数据，B 正确接收后发送给 A 的确认序号是（\quad）。}

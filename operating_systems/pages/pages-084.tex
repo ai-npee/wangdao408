@@ -1,0 +1,40 @@
+% Source page: pages-084
+\begin{oscontinuestem}
+若系统采用基于优先权的抢占式进程调度算法，则从 0ms 时刻开始调度，到 4 个进程都运行结束为止，发生进程调度的总次数为（\quad）。
+\end{oscontinuestem}
+\bookchoices[mode=four]{4}{5}{6}{7}
+\bookquestion{【2023 统考真题】进程 \(\mathrm{P}_1\)、\(\mathrm{P}_2\) 和 \(\mathrm{P}_3\) 进入就绪队列的时刻、优先级（值越大优先权越高）和 CPU 执行时间如\bookxref{tab:os-priority-ready-queue-2023}{下表}所示。}\label{ex:os-priority-ready-queue-2023}
+\osanchoredgrid{tab:os-priority-ready-queue-2023}{%
+  \begin{tabular}{@{}C{40bp}|C{95bp}|C{49bp}|C{70bp}@{}}\toprule
+  \bookhei{进 程 名}&\bookhei{进入就绪队列的时刻}&\bookhei{优 先 级}&\bookhei{CPU 执行时间}\\\hline
+  \(\mathrm{P}_1\)&0ms&1&60ms\\\hline
+  \(\mathrm{P}_2\)&20ms&10&42ms\\\hline
+  \(\mathrm{P}_3\)&30ms&100&13ms\\\bottomrule
+  \end{tabular}}
+\begin{oscontinuestem}
+若系统采用基于优先权的抢占式 CPU 调度算法，从 0ms 时刻开始进行调度，则 \(\mathrm{P}_1\)、\(\mathrm{P}_2\) 和 \(\mathrm{P}_3\) 的平均周转时间为（\quad）。
+\end{oscontinuestem}
+\bookchoices[mode=four]{60ms}{61ms}{70ms}{71ms}
+\bookquestion{【2024 统考真题】假设某系统使用时间片轮转调度算法进行 CPU 调度，时间片大小为 5ms，系统共有 10 个进程，初始时均处于就绪队列，执行结束前仅处于运行态或就绪态。若队尾的进程 P 所需的 CPU 时间最短，时间为 25ms，不考虑系统开销，则进程 P 的周转时间为（\quad）。}\label{ex:os-rr-queue-tail-2024}
+\bookchoices[mode=four]{200ms}{205ms}{250ms}{295ms}
+\bookquestion{【2024 统考真题】在支持页式存储管理的系统中，进程切换时操作系统需要执行的操作是（\quad）。}\label{ex:os-switch-virtual-memory-2024}
+\osromanreset
+\osromanrow{{\wdsize{9.55}{15.2}\makebox[112bp][l]{\osromanitem{更新程序计数器的值}}\makebox[122bp][l]{\osromanitem{更新栈基址寄存器的值}}\osromanitem{更新页表基地址寄存器的值}}}
+\bookchoices[mode=four]{仅 III}{仅 I、II}{仅 I、III}{I、II、III}
+\bookquestion{【2025 统考真题】在某基于优先权的进程调度程序中，进程就绪队列采用优先权从高到低的有序单链表实现。若就绪队列长度为 \(n\)，则就绪队列的插入操作和从就绪队列中选出将要执行进程的操作的时间复杂度分别是（\quad）。}\label{ex:os-priority-ready-queue-complexity-2025}
+\bookchoices[mode=four]{\(O(1),O(1)\)}{\(O(1),O(n)\)}{\(O(n),O(1)\)}{\(O(n),O(n)\)}
+\bookquestion{【2025 统考真题】在采用页式虚拟存储管理方式的系统中，当发生进程上下文切换时，在下列寄存器中，操作系统不需要更新的是（\quad）。}\label{ex:os-context-register-unchanged-2025}
+\bookchoices[mode=two]{通用寄存器}{页表基址寄存器}{程序计数器}{内核中断向量表基址寄存器}
+\end{osquestions}
+\bookgroup{综合应用题}
+\begin{osquestions}
+\bookquestion{有一个 CPU 和两台外设 \(\mathrm{D}_1,\ \mathrm{D}_2\)，且在能够实现抢占式优先级调度算法的多道程序环境中，同时进入优先级由高到低的 \(\mathrm{P}_1,\mathrm{P}_2,\mathrm{P}_3\) 三个作业，每个作业的处理顺序和使用资源的时间如下。}\label{ex:os-priority-three-device-jobs}
+\wdrow{\(\mathrm{P}_1\)：\(\mathrm{D}_2\)（30ms），CPU（10ms），\(\mathrm{D}_1\)（30ms），CPU（10ms）}
+\wdrow{\(\mathrm{P}_2\)：\(\mathrm{D}_1\)（20ms），CPU（20ms），\(\mathrm{D}_2\)（40ms）}
+\wdrow{\(\mathrm{P}_3\)：CPU（30ms），\(\mathrm{D}_1\)（20ms）}
+\begin{oscontinuestem}
+假设忽略不计其他辅助操作的时间，每个作业的周转时间 \(T_1,T_2,T_3\) 分别为多少？CPU 和 \(\mathrm{D}_1\) 的利用率各是多少？
+\end{oscontinuestem}
+\bookquestion{有三个作业 A, B, C，它们分别单独运行时的 CPU 和 I/O 占用时间如\bookxref{fig:os-three-job-resource-traces}{下图}所示。}\label{ex:os-three-job-resource-traces}
+\begin{oscontinuestem}
+现在请考虑三个作业同时开始执行。系统中的资源有一个 CPU 和两台输入/输出设备（\(\mathrm{I/O}_1\) 和 \(\mathrm{I/O}_2\)）同时运行。三个作业的优先级为 A 最高、B 次之、C 最低，一旦低优先级%

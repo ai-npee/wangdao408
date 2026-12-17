@@ -1,0 +1,28 @@
+% Source page: pages-302; applied answer 03 steps 3–4, answers 04–05 and 06 opening.
+\begin{bookmap}
+\def\DSAvlMixedStep{3}\input{figures/avl-insert-mixed-steps-three-four-applied-03}
+\end{bookmap}
+\begin{booktext}
+第三步：插入结点 28 后，需要根结点 23 的子树做 RL 调整。
+\end{booktext}
+\begin{bookmap}
+\def\DSAvlMixedStep{4}\input{figures/avl-insert-mixed-steps-three-four-applied-03}
+\end{bookmap}
+\begin{booktext}
+第四步：插入结点 107 后，需要根结点 98 的子树做 RL 调整。
+\end{booktext}
+\bookanswer{\bookhei{【解答】}}
+\begin{dssidetext}[282bp]
+当各关键字的查找概率相等时，最佳二叉排序树应是高度最小的二叉排序树。构造过程分两步走：首先对各关键字按值从小到大排序，然后仿照折半查找的判定树的构造方法构造二叉排序树。这样得到的就是最佳二叉排序树，结果如\bookxref{fig:bst-optimal-shape-applied-04}{右图}所示。
+\end{dssidetext}\DSSideUnnumbered{129bp}{fig:bst-optimal-shape-applied-04}{\input{figures/bst-optimal-shape-applied-04}}
+\bookanswer{\bookhei{【解答】}}
+\begin{booktext}
+对二叉排序树来说，其中序遍历序列为一个递增有序序列。因此，对给定的二叉树进行中序遍历，若始终能保持前一个值比后一个值小，则说明该二叉树是一棵二叉排序树。算法实现如下：
+\end{booktext}
+\bookcodefile{listings/judge-inorder-bst-applied-05.c}
+\bookanswer{\bookhei{【解答】}}
+\begin{booktext}
+算法思想：设二叉树采用二叉链表存储结构。在二叉排序树中，查找一次就下降一层。因此，查找该结点所用的次数就是该结点在二叉排序树中的层次。采用二叉排序树非递归查找算法，用 $n$ 保存查找层次，每查找一次，$n$ 就加 1，直到找到相应的结点。算法如下：
+\end{booktext}
+% The one actual listing begins on source p302 and ends at the start of source p303.
+\bookcodefile{listings/bst-node-depth-applied-06.c}

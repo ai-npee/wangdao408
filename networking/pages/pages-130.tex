@@ -1,0 +1,41 @@
+% Source page: pages-130
+\NetProofPage
+\begin{booktext}
+注意，\bookfigref{fig:virtual-circuit-flow}所示的数据传输是有确认的，接收方收到分组后需返回确认。
+
+通过上述例子，可总结出虚电路服务具有\NetWavy{以下特点}：
+\end{booktext}
+\begin{booksteps}
+\item 建立与释放连接开销大。不适合交互应用或少量数据交换，适合长时间或大量数据交换。
+\item 路由选择在连接建立阶段完成。建立完成后，就固定了传输路径。
+\item 提供可靠、有序的分组交付，并支持端到端的流量控制。
+\item 对节点或链路的故障敏感。任一故障都会导致所有经过该节点或链路的虚电路中断。
+\item 分组首部开销小。因为其无须携带完整的目的地址，而只需携带虚电路号。
+\end{booksteps}
+\begin{booktext}
+虚电路之所以是虚的，是因为这条链路\bookbold{并非专用的}，而是可被多条虚电路共享。
+\end{booktext}
+\bookpoint{数据报}
+\begin{booktext}
+在数据报方式中，发送分组前\bookbold{无须建立连接}。源主机将应用层报文分割为若干数据段，并封装成携带完整源地址和目的地址的独立分组。中间节点对分组短暂缓存，\bookbold{独立选路后随即转发}。网络层不提供服务质量保证，也不确保可靠传输，因此分组可能丢失、重复、失序或出错。这就使得网络中的路由器比较简单，且造价低廉（与电话网络相比）。
+
+下面以\bookfigref{fig:datagram-forwarding}为例说明数据报服务的工作原理，假设主机 A 向主机 B 发送分组。
+\end{booktext}
+\bookfigure{figures/datagram_forwarding}{数据报方式转发分组}{fig:datagram-forwarding}
+\begin{booksteps}
+\item 主机 A 将分组逐个发送至与其直连的节点 A，该节点对分组进行短暂缓存。
+\item 随后，节点 A 查询其转发表。网络状态动态变化，导致转发表随之更新，各分组独立进行路由选择，可能经由不同路径转发（例如部分发往节点 C，部分发往节点 D）。
+\item 后续节点以相同的方式转发分组，直至其最终抵达主机 B。
+\end{booksteps}
+\begin{booktext}
+在传输过程中，\bookbold{分组仅占用当前链路的资源}。得益于存储转发机制和资源共享，多个主机可以同时通信——例如主机 A 在发送分组的同时，主机 B 也可向其他主机发送数据。
+
+通过上述例子，可总结出数据报服务具有\NetWavy{以下特点}：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{无须建立连接}。发送方可随时发送分组，交换节点也可随时接收并处理。
+\item \bookkai{尽最大努力交付}。网络不保证可靠性，分组可能丢失、出错或失序；由于每个分组独立选路，转发路径可能不同，可能导致失序到达。
+\item \bookkai{分组携带完整地址}。每个分组均包含完整的源地址和目的地址，以支持独立路由。
+\item \bookkai{存在排队时延与丢包风险}。分组在交换节点中需排队处理；网络拥塞时，时延显著增加，还可能被主动丢弃。
+\item \bookkai{故障适应能力强}。当某节点或链路失效时，可通过更新转发表动态选择绕行路径。
+\end{booksteps}

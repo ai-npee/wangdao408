@@ -1,0 +1,19 @@
+% Source page: pages-279; two BST insertions. Gray leaves and dashed search paths are stage-specific.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.8}{9.1},every node/.style={inner sep=.7bp}]
+\tikzset{tn/.style={draw,circle,minimum size=14bp,inner sep=0bp,line width=.65bp}}
+\foreach \off/\sub in {0/1,158/2}{
+ \begin{scope}[shift={(\off,0)}]
+  \foreach \id/\x/\y in {54/34/0,20/4/-18,66/66/-18,40/29/-41,79/91/-41}{\node[tn](v\id)at(\x,\y){\id};}
+  \ifnum\sub=1
+   \node[tn,fill=black!13](v28)at(0,-60){28};
+   \draw[dashed](v54)--(v20)--(v40);
+   \draw(v54)--(v66)--(v79);\draw[line width=.82bp](v40)--(v28);
+   \node at(46,-71){\booksubfig{插入28}};
+  \else
+   \node[tn](v28)at(0,-60){28};\node[tn,fill=black!13](v58)at(46,-41){58};
+   \draw(v54)--(v20)--(v40)--(v28);\draw[dashed](v54)--(v66);\draw(v66)--(v79);\draw[line width=.82bp](v66)--(v58);
+   \node at(46,-71){\booksubfig{插入58}};
+  \fi
+ \end{scope}}
+\draw[line width=.55bp](116,-40)--(135,-40)--(135,-36)--(142,-44)--(135,-52)--(135,-48)--(116,-48)--cycle;
+\end{tikzpicture}

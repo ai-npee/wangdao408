@@ -1,0 +1,7 @@
+% Source page: pages-295; constructed tree for single-choice 07.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.8}{9}]
+\tikzset{tn/.style={draw,circle,minimum size=14bp,inner sep=0bp,line width=.66bp}}
+\foreach \id/\x/\y in {52/0/0,26/-34/-23,71/31/-23,14/-49/-48,32/-19/-48,60/19/-47,93/47/-46,24/-39/-69,41/-9/-69,58/8/-68}{
+ \node[tn](n\id)at(\x,\y){\id};}
+\foreach \a/\b in {52/26,52/71,26/14,26/32,71/60,71/93,14/24,32/41,60/58}{\draw(n\a)--(n\b);}
+\end{tikzpicture}

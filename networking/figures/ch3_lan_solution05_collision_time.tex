@@ -1,0 +1,31 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,line join=round,every node/.style={font=\fontsize{7.5bp}{8.5bp}\selectfont,inner sep=1bp}]
+\newcommand\NetCollisionPair[1]{%
+ \node[draw,fill=white,minimum size=13bp,line width=.65bp] at(0,#1){甲};
+ \node[draw,fill=white,minimum size=13bp,line width=.65bp] at(107,#1){乙};
+}
+\foreach \xs/\style/\desc in {0/1/{(a) 时间最短的情况},144/2/{(b) 时间最长的情况}}{
+ \begin{scope}[xshift=\xs bp]
+ \foreach \y in {38,19,0}{\NetCollisionPair{\y}}
+ \foreach \a/\b/\y in {6.5/11/40,6.5/101/2}{
+    \draw[fill=white,line width=.5bp](\a,\y)rectangle(\b,\y+2.7);
+    \draw[->,line width=.48bp](\b,\y+1.35)--++(3,0);
+ }
+ \ifnum\style=1
+  \draw[fill=white,line width=.5bp](6.5,20)rectangle(54,22.7);
+  \draw[->,line width=.48bp](54,21.35)--++(3,0);
+  \draw[fill=black!32,line width=.5bp](54,13)rectangle(100.5,15.7);
+  \draw[->,line width=.48bp](54,14.35)--++(-3,0);
+  \draw[fill=black!32,line width=.5bp](97,33.8)rectangle(100.5,36.5);
+  \draw[->,line width=.48bp](97,35.15)--++(-3,0);
+ \else
+  \draw[fill=white,line width=.5bp](6.5,20)rectangle(100.5,22.7);
+  \draw[->,line width=.48bp](100.5,21.35)--++(2.5,0);
+  \draw[fill=black!32,line width=.5bp](97,13)rectangle(100.5,15.7);
+  \draw[->,line width=.48bp](97,14.35)--++(-2.8,0);
+ \fi
+ \draw[fill=black!32,line width=.5bp](7,-3.8)rectangle(100.5,-1.1);
+ \draw[->,line width=.48bp](7,-2.45)--++(-3,0);
+ \node at(49,-18){\desc};
+ \end{scope}
+}
+\end{tikzpicture}%

@@ -1,0 +1,32 @@
+% Source page: pages-039
+\begin{booktext}
+在进程的整个生命周期内，系统始终依赖 PCB 对其进行管理。操作系统通过 PCB 记录并维护进程的当前状态，以便在需要调度、切换或干预时，能够准确地控制其行为。
+
+具体而言，当操作系统准备调度某个进程运行时，首先从其 PCB 中读取当前状态、优先级等调度所需信息；一旦该进程被选中，系统便根据 PCB 中保存的 CPU 上下文（如寄存器值）恢复其执行现场，并依据其中记录的内存地址找到对应的程序段和数据段。在进程运行过程中，若需与其他进程实现同步、通信，或访问文件，同样需要查询 PCB 中的相关资源信息。而当进程因某种原因而暂停执行时，其当前的 CPU 状态会被保存回 PCB，以便后续重新调度时能从中断处继续执行。当进程正常结束或被强制终止时，系统将回收其 PCB，该进程也随之消亡。由此可见，从创建到终止，系统对进程的所有操作，都离不开对其 PCB 的访问与更新。
+
+PCB 主要包括如\bookxref{tab:os-pcb-contents}{表 2.1} 所示的四类信息，各部分的主要说明如下。
+\end{booktext}
+\booktable{PCB 通常包含的内容}{tab:os-pcb-contents}{%
+\begin{tabular}{@{}>{\centering\arraybackslash}p{74bp}|>{\centering\arraybackslash}p{73bp}|>{\centering\arraybackslash}p{80bp}|>{\centering\arraybackslash}p{71bp}@{}}
+\toprule
+\bookhei{进程标识信息} & \bookhei{进程调度信息} & \bookhei{资源和内存信息} & \bookhei{处理机状态信息}\\\hline
+进程 ID（PID） & 进程当前状态 & 代码段指针 & 通用寄存器值\\\hline
+父进程 ID（PPID） & 进程优先级 & 数据段指针 & 程序计数器值\\\hline
+用户 ID（UID） & CPU 占用时间 & 堆栈段指针 & 程序状态字（PSW）\\\hline
+ & 等待时间 & 文件描述符列表 & 栈指针（SP）\\\hline
+ & 进入内存时间 & I/O 资源清单 & \\\hline
+ & 阻塞原因 & & \\\bottomrule
+\end{tabular}}
+\begin{booksteps}
+\item \bookkai{进程标识信息}。用于唯一标识一个进程及其归属关系。\bookbold{进程 ID}（PID）是系统为每个进程分配的唯一编号；\bookbold{父进程 ID}（PPID）记录创建该进程的父进程标识符；\bookbold{用户 ID}（UID）指明进程所属用户，为资源共享与安全保护提供依据。
+\item \bookkai{进程调度信息}。支持操作系统的调度决策与状态管理。\bookbold{进程当前状态}是 CPU 分配的基本依据；\bookbold{进程优先级}决定其抢占 CPU 的能力；此外，还包括 CPU 占用时间、等待时间、进入内存时间等统计信息，以及阻塞原因，用于调整调度策略及后续唤醒。
+\item \bookkai{资源和内存信息}。记录进程所占用的各类系统资源。包括\bookbold{代码段、数据段和堆栈段在内存中的起始地址}（或指针）、已打开文件的描述符列表，以及所占用的 I/O 资源。
+\item \bookkai{处理机状态信息}。也称 CPU 上下文，主要包括通用寄存器、程序计数器、栈指针及程序状态字（PSW）等\bookbold{寄存器的值}。当进程被切换出 CPU 时，这些信息必须完整保存到 PCB 中；再次被调度运行时，系统将其恢复至 CPU，从而能从中断处继续执行。
+\end{booksteps}
+\begin{booktext}
+在一个实际系统中，通常同时存在大量进程，有的处于就绪态，有的处于阻塞态，并且阻塞原因各不相同。为高效地进行调度与管理，操作系统需将各进程的 PCB 以适当方式组织起来。常用的组织方法主要有两种：\bookbold{链接方式}和\bookbold{索引方式}。在\bookkai{链接方式}中，系统将处于相同状态的 PCB 通过指针链接成一个队列，如就绪队列、阻塞队列；对于阻塞进程，还可根据其阻塞原因（如等待 I/O 完成、等待信号量等）进一步划分为多个阻塞子队列。在\bookkai{索引方式}中，系统为每种状态建立一个索引表（如就绪索引表、阻塞索引表等），表项指向对应状态的 PCB。
+\end{booktext}
+\bookpoint{程序段}\label{point:os-process-program-segment}
+\begin{booktext}
+程序段是进程中可被 CPU 执行的代码部分。需要指出的是，\bookbold{程序本身是静态的，可被多个进程共享}。例如，多个用户同时运行同一个文本编辑器程序时，系统只需在内存中保留一份代码副本，各进程通过各自的 PCB 指向该共享代码段，从而节省内存空间并提高系统效率。
+\end{booktext}

@@ -1,0 +1,24 @@
+% Source page: pages-017
+地址越界、运算溢出、虚存系统的缺页及专门的陷入指令等引起的事件。异常一旦发生，就必须立即处理，不可被屏蔽。关于异常和外中断的联系与区别如\bookxref{fig:os-interrupt-taxonomy}{图 1.3} 所示。
+\end{booktext}
+\bookfigure{figures/os-01-03}{异常和外中断的联系与区别}{fig:os-interrupt-taxonomy}
+\bookpoint{中断和异常的分类}\label{point:os-interrupt-classification}
+\booktrack{中断和异常的分类（2016）}
+\begin{booktext}
+外中断可分为\bookkai{可屏蔽中断}和\bookkai{不可屏蔽中断}。可屏蔽中断是指通过 INTR 线发出的中断请求，通过改变屏蔽字可以实现多重中断，从而使得中断处理更加灵活。不可屏蔽中断是指通过 NMI 线发出的中断请求，通常是紧急的硬件故障，如电源掉电等。此外，异常也是不能被屏蔽的。
+
+异常可分为故障、自陷和终止。\bookkai{故障}（Fault）通常是由指令执行引起的异常，如非法操作码、缺页故障、除数为 0、运算溢出等。\bookkai{自陷}（Trap，也称陷入）是一种事先安排的“异常”事件，用于在用户态下调用操作系统内核程序，如条件陷阱指令、系统调用指令等。\bookkai{终止}（Abort）是指出现了使得 CPU 无法继续执行的硬件故障，如控制器出错、存储器校验错等。故障和自陷异常属于\bookkai{软件中断}（程序性异常），终止异常和外中断属于\bookkai{硬件中断}。
+\end{booktext}
+\bookpoint{中断和异常的处理过程}\label{point:os-interrupt-handling}
+\booktrack{中断和异常的处理过程（2015、2020、2024）}
+\begin{booktext}
+中断和异常处理过程的大致描述如下：当 CPU 在执行用户程序的第 $i$ 条指令时，若该指令引发异常（如缺页、除零），或在指令执行结束后检测到中断请求信号，则 CPU 会打断当前程序，转入相应的中断或异常处理程序执行。若问题可被处理程序解决，则对于异常，通常在处理完成后返回第 $i$ 条指令重新执行（例如，缺页处理完成后重访原内存地址）；而对于中断，则在处理完成后返回第 $i+1$ 条指令继续执行。若处理程序判定为不可恢复的致命错误，则终止该用户程序。通常情况下，中断和异常的具体处理由操作系统（及设备驱动程序）完成。
+\end{booktext}
+\booktrack{中断处理和子程序调用的比较（2012）}
+\begin{booktext}
+注意区分中断处理和子程序调用：\setcounter{osinline}{0}\osinlineitem{} 中断处理程序与被中断的程序相互独立，无固定关联；而子程序与主程序属于同一程序的主从关系。\osinlineitem{} 中断的产生通常是随机的；而子程序调用由 CALL 指令显式触发，是程序员事先安排的。\osinlineitem{} 子程序调用完全由软件实现；而中断处理需要硬件电路支持才能完成。\osinlineitem{} 中断处理程序的入口地址由中断向量表直接提供；子程序的入口地址则由 CALL 指令中的地址码指定。\osinlineitem{} 调用中断处理程序和子程序均需保护程序计数器（PC）的内容：前者由硬件在中断响应过程中自动保存，后者由 CALL 指令在执行时将当前 PC 压入栈中。\osinlineitem{} 响应中断时，需对同时到达的多个中断请求进行优先级裁决；而子程序调用不存在此类操作。
+\end{booktext}
+\booksubsection{系统调用}\label{subsec:os-system-calls}
+\booktrack{系统调用的定义、功能及性质（2019、2021、2024）}
+\begin{booktext}
+\bookkai{系统调用}是\bookbold{操作系统提供给应用程序（程序员）使用的接口}，可视为一种特殊的公共子程序%

@@ -1,0 +1,30 @@
+\bookpoint{超流水线技术}
+\begin{booktext}
+超流水线通过进一步细分流水段来缩短时钟周期，从而提高主频和指令吞吐率。然而，流水级数增加会带来更大的流水段寄存器开销和更高的控制复杂度，因此流水线深度并非越多越好。
+\end{booktext}
+\booktrack{基本流水线与超标量流水线 CPU 的 CPI（2020）}
+\begin{booktext}
+在理想情况下：超流水线 CPU 在流水线充满后，每个时钟周期完成一条指令，$\mathrm{CPI}=1$，但主频更高；多发射 CPU 每个时钟周期可完成多条指令，$\mathrm{CPI}<1$，但硬件成本更高、控制更复杂。
+\end{booktext}
+\booksubsection{本节习题精选}\label{subsec:pipeline-exercises}
+\bookgroup{单项选择题}
+\bookquestion{下列关于流水线 CPU 的叙述中，正确的是（\quad）。}\label{ex:pipeline-q01}
+\bookchoices[mode=vertical]{流水线技术通过复制多个功能部件实现空间并行处理}{只有精简指令集（RISC）处理器才能采用流水线技术}{流水线 CPU 必须采用多核结构才能工作}{流水线是一种通过时间并行性提高指令执行效率的技术}
+\bookquestion{流水段 CPU 是由一系列称为“段”的处理电路组成的。一个 $m$ 段流水线稳定时的 CPU 的吞吐能力，与 $m$ 个并行部件的 CPU 的吞吐能力相比，（\quad）。}\label{ex:pipeline-q02}
+\bookchoices[mode=two]{具有同等水平的吞吐能力}{不具备同等水平的吞吐能力}{吞吐能力大于前者的吞吐能力}{吞吐能力小于前者的吞吐能力}
+\bookquestion{设指令由取指、分析、执行 3 个子部件完成，并且每个子部件的时间均为 $\Delta t$，若采用常规标量单流水线处理机（处理机的度为 1），连续执行 12 条指令，共需（\quad）。}\label{ex:pipeline-q03}
+\bookchoices[mode=four]{$12\Delta t$}{$14\Delta t$}{$16\Delta t$}{$18\Delta t$}
+\bookquestion{设指令由取指、分析、执行 3 个子部件完成，并且每个子部件的时间均为 $\Delta t$，若采用度为 4 的超标量流水线处理机，连续执行 20 条指令，只需（\quad）。}\label{ex:pipeline-q04}
+\bookchoices[mode=four]{$3\Delta t$}{$5\Delta t$}{$7\Delta t$}{$9\Delta t$}
+\bookquestion{设指令流水线把一条指令分为取指、分析、执行 3 部分，3 部分执行时间不等长，且 3 部分的时间分别是 $t_{\text{取指}}=2\mathrm{ns}$，$t_{\text{分析}}=2\mathrm{ns}$，$t_{\text{执行}}=1\mathrm{ns}$，则 100 条指令全部执行完毕需（\quad）。}\label{ex:pipeline-q05}
+\bookchoices[mode=four]{163ns}{183ns}{193ns}{203ns}
+\bookquestion{下列关于指令流水线设计的叙述中，错误的是（\quad）。}\label{ex:pipeline-q06}
+\bookchoices[mode=vertical]{指令执行过程中的各个子功能都需要包含在某个流水段中}{所有子功能都必须按一定的顺序经过流水段}{虽然各个子功能所用实际时间可能不同，但经过每个流水段的时间都一样}{任何时候各个流水段的功能部件都不可能执行空操作}
+\bookquestion{下列关于流水段寄存器的叙述中，正确的是（\quad）。}\label{ex:pipeline-q07}
+\bookchoices[mode=vertical]{指令译码得到的控制信号需通过流水段寄存器传递到下一个流水段}{每个流水段之间的流水段寄存器位数一定相同}{每个流水段之间的流水段寄存器存放的信息一定相同}{用户程序可以通过指令指定访问哪个流水段寄存器}
+\bookquestion{下列关于流水线数据通路的描述中，错误的是（\quad）。}\label{ex:pipeline-q08}
+\setcounter{wdoption}{0}
+\wdrow{\wdoptionbox{379bp}{每个流水段由执行指令子功能的功能部件和流水段寄存器组成}}
+\wdrow{\wdoptionbox{379bp}{控制信号仅作用在功能部件上，时钟信号仅作用在流水段寄存器上}}
+\wdrow{\wdoptionbox{379bp}{在没有阻塞的情况下，PC 的值在每个时钟周期都会改变}}
+

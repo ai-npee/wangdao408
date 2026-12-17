@@ -1,0 +1,32 @@
+% Source page: pages-138
+\NetProofPage
+\begin{booktext}
+IPv4 首部的部分重要字段含义如下：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{版本}。占 4 位。表示 IP 协议的版本，IPv4 中该字段的值为 4。
+\item \bookkai{首部长度}。占 4 位。\bookbold{以 4B 为单位}，可表示的最大首部长度为 60B（\(15\times4\)B）。最常用的首部长度是 20B（\(5\times4\)B），该字段的值是 5，表示不使用可选字段。IP 首部长度必须是 4B 的整数倍，若可选字段导致长度不足，则通过填充字段加以填充。
+\end{booksteps}
+\NetNote{IP 首部前两个字节往往以 0x45 开头，解题时可用于定位 IP 数据报的开始位置。}
+\begin{booksteps}
+\setcounter{enumi}{2}
+\item \bookkai{总长度}。占 16 位，表示首部和数据之和的长度，\bookbold{以 1B 为单位}，因此 IP 数据报的最大长度为 \(2^{16}-1=65535\)B。由于以太网 MTU 为 1500B，因此当一个数据报封装成帧时，数据报的总长度（首部加数据）一定不能超过当前链路的 MTU。
+\item \bookkai{标识}。占 16 位。源主机用一个递增计数器，为每个数据报设置标识字段。它并不是“序号”（因为 IP 是无连接服务）。分片时，所有分片复制原始数据报的标识字段值，以便目的主机据此正确重组为原数据报。
+\item \bookkai{标志}（Flag）。占 3 位，目前只有低 2 位有意义。MF（More Fragment，更多分片），\bookbold{MF = 1} 表示后面还有分片，\bookbold{MF = 0} 表示这是最后一个分片。DF（Don't Fragment，不能分片），仅当 \bookbold{DF = 0} 时允许分片，若 DF = 1，则禁止分片。
+\item \bookkai{片偏移}。占 13 位，\bookbold{以 8B 为单位}，指出该分片数据部分起始位置相对于原始数据报数据部分开头的偏移量。除最后一个分片外，其他分片的数据长度必须是 8B 的整数倍。
+\end{booksteps}
+\booktrack{TTL 机制的分析（2014、2024）}
+\begin{booksteps}
+\setcounter{enumi}{6}
+\item \bookkai{生存时间}（TTL）。占 8 位，表示数据报在网络中允许经过的路由器数的最大值，防止其在网络中无限循环。每经过一个路由器，TTL 减 1。若\bookbold{ TTL 被减为 0，则丢弃该数据报}。若 TTL 的初值设为 1，则该数据报仅限在本局域网内传输。
+\item \bookkai{协议}。占 8 位，指出此数据报携带的数据使用何种协议，即指示数据应交付给哪个上层协议（如 TCP、UDP）。其中值为 6 表示 TCP，值为 17 表示 UDP。
+\item \bookkai{首部检验和}。占 16 位，\bookbold{只检验首部}（不含数据部分），不检验数据部分可减少计算的工作量。数据报每经过一个路由器，首部中的某些字段（如生存时间、总长度、标志、片偏移、源/目的地址）都可能发生变化，因此路由器都要重新计算检验和。首部检验和的计算方法与 UDP 和 TCP 检验和的计算方法类似，具体见\bookxref{subsec:udp-checksum}{5.2.2 节}。
+\item \bookkai{源地址字段}。占 4B，标识发送方的 IP 地址。
+\item \bookkai{目的地址字段}。占 4B，标识接收方的 IP 地址。
+\end{booksteps}
+\NetNote{\hangindent16bp\hangafter=1\relax\NetCircled{1} IP 数据报首部包含 3 个与长度相关的字段：\NetWavy{首部长度}、\NetWavy{总长度}、\NetWavy{片偏移}，它们的基本单位分别为 4B、1B、8B，计算时要注意换算。读者应理解 IP 首部各字段的意义和功能，但无须死记首部格式，若题目需要，通常会直接给出。这一原则同样适用于\bookxref{ch:transport-layer}{第 5 章}对 TCP 和 UDP 首部的学习。
+\par\indent\hangindent16bp\hangafter=1\relax\NetCircled{2} 在分析 IP 首部的十六进制原始数据时，IP 地址以连续 4B 的十六进制形式呈现。将其转换为点分十进制形式时要格外小心，极易因字节顺序或进制转换错误而导致结果偏差。}
+\bookpoint{IP 数据报分片}
+\begin{booktext}
+一个链路层数据帧能承载的最大数据量称为\bookkai{最大传送单元}（MTU）。由于 IP 数据报被封装在%
+\NetBridgeBatchContinue

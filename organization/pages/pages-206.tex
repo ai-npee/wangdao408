@@ -1,0 +1,27 @@
+存器，无须访问主存或 I/O。因此选项 D 正确。选项 A 错在取操作数不一定访存；选项 B 错在地址计算属于执行阶段，而非译码阶段；选项 C 错在并非所有指令都需要访问主存或 I/O。
+\end{booktext}
+\organswer{C}{ex:cpu-exec-q10}
+\begin{booktext}
+虽然指令和数据都以二进制形式存放在存储器中，但 CPU 可以根据指令周期的不同阶段来区分是指令还是数据，通常在取指阶段取出的是指令，在执行阶段取出的是数据。本题容易误选选项 A，需要清楚的是，CPU 只有在确定取出的是指令后，才会将其操作码送去译码，因此不可能依据译码的结果来区分指令和数据。
+\end{booktext}
+\organswer{C}{ex:cpu-exec-q11}
+\begin{booktext}
+因为不采用指令预取技术，每个指令周期都需要取指令，而不采用 Cache 技术，所以每次取指令都至少要访存一次（当指令字长与存储字长相等且按边界对齐时），选项 A 正确。时钟周期是 CPU 的最小时间单位，每个指令周期一定大于或等于一个 CPU 时钟周期，选项 B 正确。即使是空操作指令，在取指操作结束后，PC 也会自动加 1，选项 C 错误。因为机器处于“开中断”状态，所以在每条指令执行结束时都可能被外部中断打断。
+\end{booktext}\booksection{数据通路的功能和基本结构}\label{sec:cpu-datapath}
+\booksubsection{数据通路的功能}\label{subsec:datapath-function}
+\begin{booktext}
+随着技术的发展，越来越多的功能逻辑被集成到 CPU 芯片中，但不论 CPU 的内部结构多么复杂，它都可视为由数据通路（Data Path）和控制部件（Control Unit）两大部分组成。
+
+数据在指令执行过程中所经过的路径，以及路径上涉及的硬件部件，称为\bookkai{数据通路}。ALU、通用寄存器、状态寄存器等，都是指令执行时数据流经的部件，属于数据通路的一部分。数据通路描述了数据从何处开始，中间经过哪些部件，最终被传送到哪里。整个数据通路由控制部件控制，后者根据每条指令的功能，生成相应的控制信号，以驱动数据通路完成指定操作。
+\end{booktext}
+\booksubsection{数据通路的组成}\label{subsec:datapath-components}
+\begin{booktext}
+数据通路的基本构成元件可分为\bookbold{组合逻辑元件}和\bookbold{时序逻辑元件}两大类。
+\end{booktext}
+\booktrack{数据通路的组成部件（2017、2021、2025）}
+\bookpoint{组合逻辑元件（操作元件）}
+\begin{booktext}
+组合逻辑元件主要用于执行数据运算与路径选择，也称操作元件。其特征是：任意时刻的输出\bookbold{仅由当前输入决定}，不依赖历史状态；内部不含记忆单元，不受时钟控制，且无输出到输入的反馈通路，因而具有确定性和即时响应性。数据通路中常用的组合逻辑元件包括加法器、算术逻辑单元（ALU）、译码器、多路选择器（MUX）和三态门等，如\bookfigref{fig:common-datapath-combinational-elements} 所示。
+\end{booktext}
+\bookfigure{figures/common-datapath-combinational-elements}{数据通路中的几种常用组合逻辑元件}{fig:common-datapath-combinational-elements}
+

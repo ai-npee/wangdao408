@@ -1,0 +1,59 @@
+% Source page: pages-183
+\NetProofPage
+\booktrack{IPv6 首部格式及字段含义（2023）}
+\begin{booktext}
+下面简要介绍 IPv6 基本首部中各字段的含义：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{版本}。占 4 位，指明 IP 协议的版本。对于 IPv6，该字段的值为 6。
+\item \bookkai{通信量类}。占 8 位，用于区分不同 IPv6 数据报的类别或优先级。
+\item \bookkai{流标号}。占 20 位，IPv6 提出了流的抽象概念。流是指互联网上从特定源点到特定终点（单播或多播）的一系列数据报（如实时音频/视频传输），路径上的路由器可据此提供特定的服务质量保证。所有属于同一个流的数据报都具有相同的流标号。
+\item \bookkai{有效载荷长度}。占 16 位，表示 IPv6 数据报中基本首部之后的字节数，包括所有扩展首部和上层数据。最大值为 65535（单位为字节）。
+\item \bookkai{下一个首部}。占 8 位，功能类似于 IPv4 的协议字段。若无扩展首部，则标识上层协议类型；若存在扩展首部，则标识紧随其后的第一个扩展首部的类型。
+\item \bookkai{跳数限制}。占 8 位，作用等同于 IPv4 的 TTL 字段。源主机在发送数据报时设定初始值（最大为 255），每经过一个路由器，其值减 1，减至 0 时丢弃该数据报。
+\item \bookkai{源地址和目的地址}。占 128 位，分别表示数据报的发送方/接收方的 IPv6 地址。
+\end{booksteps}
+\booksubsection{IPv6 地址}\label{subsec:ipv6-addresses}
+\begin{booktext}
+IPv6 数据报的目的地址有以下三种基本类型：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{单播}。即传统的点对点通信，数据报发送给唯一指定的接收方。
+\item \bookkai{多播}。一点对多点的通信，数据报发送给所有加入该多播组的接口。
+\item \bookkai{任播}。是 IPv6 新增的一种地址类型，其特点可概括为“一址多用、就近交付”。任播地址标识一组接口，但网络会将数据报仅交付给其中路由距离最近的一个。
+\end{booksteps}
+\begin{booktext}
+IPv4 地址通常采用点分十进制表示法。若 IPv6 也沿用此方式，其 128 位地址将显得冗长。因此，IPv6 标准采用\bookkai{冒号十六进制记法}：将地址划分为 8 组，每组 16 位（4 个十六进制数），各组之间用冒号分隔。例如，\mbox{4BF5:AA12:0216:FEBC:BA5F:039A:BE9A:2170}。
+
+为了书写简便，还规定了如下\bookbold{两种缩写规则}。
+
+\bookbold{省略前导零}。每组中前面连续的十六进制零可以省略，但至少要保留一个数字。例如，可以把地址 \mbox{4BF5:0000:0000:0000:BA5F:039A:000A:2176} 缩写为 \mbox{4BF5:0:0:0:BA5F:39A:A:2176}。
+
+\bookbold{双冒号替换连续全零组}。当地址中出现一个或多个连续的全零组时，可用双冒号（::）替代。但“::”在一个地址中只能使用一次，否则无法确定省略了多少个全零组（因总组数需恢复为 8）。因此，上述地址可被更紧凑地缩写为 \mbox{4BF5::BA5F:39A:A:2176}。
+
+IPv6 地址的分类如\bookxref{tab:ipv6-address-classification}{表 4.3}所示。
+\end{booktext}
+\NetTable{IPv6 地址的分类}{tab:ipv6-address-classification}{
+\setlength\tabcolsep{0bp}\setlength\aboverulesep{0pt}\setlength\belowrulesep{0pt}\renewcommand\arraystretch{1.05}
+\begin{tabular}{c|c|c}
+\toprule
+\makebox[110bp]{\bookhei{地址类型}}&\makebox[106bp]{\bookhei{二进制前缀}}&\makebox[99bp]{\bookhei{CIDR 记法}}\\
+\midrule
+未指明地址&00…0(128 位)&::/128\\
+\midrule
+环回地址&00…01 (128 位)&::1/128\\
+\midrule
+多播地址&11111111(8 位)&FF00::/8\\
+\midrule
+本地链路单播地址&1111111010 (10 位)&FE80::/10\\
+\midrule
+全球单播地址&\multicolumn{2}{c}{见\bookfigref{fig:ipv6-global-unicast}}\\
+\bottomrule
+\end{tabular}}
+\begin{booktext}
+对\bookxref{tab:ipv6-address-classification}{表 4.3}给出的五类地址简单解释如下：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{未指明地址：}不能用作目的地址，仅用于尚未配置 IPv6 地址的主机作为源地址。
+\item \bookkai{环回地址：}作用与 IPv4 的环回地址相同，但 IPv6 中仅定义这一个环回地址。
+\end{booksteps}

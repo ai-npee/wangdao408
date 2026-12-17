@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=37bp,y=12.8bp,font=\wdsize{7.8}{10},every node/.style={inner sep=1bp}]
+\def\bc#1#2#3{\foreach \num[count=\i from 0] in {#3}{%
+ \ifnum\i<#2 \fill (#1-.15,-\i-.45) rectangle (#1+.15,-\i+.45);\node[text=white]at(#1,-\i){\num};
+ \else \node at(#1,-\i){\num};\fi}}
+\def\bfl#1#2{\foreach \t[count=\i from 0] in {#2}{\node at(#1,{-8.45-.94*\i}){\t};}}
+\def\mm{$\overline{49}$}
+\bc{0}{0}{49,38,65,97,76,13,27,\mm}
+\bc{1}{1}{13,49,38,65,97,76,27,\mm}
+\bc{2}{2}{13,27,49,38,65,97,76,\mm}
+\bc{3}{3}{13,27,38,49,\mm,65,97,76}
+\bc{4}{4}{13,27,38,49,\mm,65,76,97}
+\bc{5}{5}{13,27,38,49,\mm,65,76,97}
+\bc{6}{8}{13,27,38,49,\mm,65,76,97}
+\bfl{0}{初,始,状,态}
+\bfl{1}{第,一,趟,后}
+\bfl{2}{第,二,趟,后}
+\bfl{3}{第,三,趟,后}
+\bfl{4}{第,四,趟,后}
+\bfl{5}{第,五,趟,后}
+\bfl{6}{最,终,状,态}
+\end{tikzpicture}

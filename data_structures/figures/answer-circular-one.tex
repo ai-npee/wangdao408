@@ -1,0 +1,11 @@
+\begin{tikzpicture}[ds list diagram]
+\foreach \x in {0,52}{\draw (\x,-7)rectangle(\x+32,7) (\x+16,-7)--(\x+16,7);}
+\draw[->](32,0)--(52,0);
+\draw[->](76,-7)--(76,-21)--(8,-21)--(8,-7);
+\draw[->,dashed](24,7)--(24,17)--(8,17)--(8,7);
+\node[anchor=east] at(-8,5){\texttt{h}};
+\draw[->](-7,4)--(0,0);
+\node at(76,20){\texttt{p}、\texttt{q}};
+\draw[->](70,16)--(61,8);
+\node at(23,-13){表头结点};\node at(61,-13){待删结点};
+\end{tikzpicture}%

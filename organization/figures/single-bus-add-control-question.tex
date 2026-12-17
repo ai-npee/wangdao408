@@ -1,0 +1,46 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.4}{9.0},line width=.60bp,>={Stealth[length=4.1bp,width=3.1bp]},flow/.style={->},sig/.style={->,densely dashed},reg/.style={draw,minimum width=72bp,minimum height=13bp,inner sep=0}]
+\path[use as bounding box] (-9,-1) rectangle (227,237);
+\draw[line width=1.95bp] (205.7,2.9)--(205.7,224.2);
+\node[anchor=west,inner sep=0] at (209.4,215){总线};
+\node[reg] (cu) at (115.2,229){指令译码/控制器};
+\node[reg] (ir) at (115.2,204.7){IR};
+\node[reg] (pc) at (115.2,179.1){PC};
+\node[reg] (ma) at (115.2,153.8){MAR};
+\node[reg] (md) at (115.2,133.9){MDR};
+\node[reg] (r0) at (115.2,109.5){R$_0$};
+\node at (115.2,96.9){\(\cdots\)};
+\node[reg] (rn) at (115.2,82.6){R$_{n-1}$};
+\node[reg] (y) at (115.2,60.1){Y};
+\node[reg] (z) at (115.2,6.5){Z};
+\node[draw,minimum width=19.5bp,minimum height=42bp,align=center] (mem) at (32.5,144.3){主\\存};
+\draw[sig] (115,211.2)--(115,222.5);
+\draw[sig] (79.2,229)--(62,229);
+\node[anchor=east,inner sep=0] at (60,229){控制信号};
+\draw[flow] (65,181.5)--(79.2,181.5);
+\node[anchor=east,inner sep=0] at (65,181.5){PC+1};
+\foreach \yy/\t in {208/IRin,181.5/PCin,155.3/MARin,136/MDRin,110.6/R0in,84.1/{R\textit{n}−1in},61.8/Yin}{
+\draw[flow] (205.7,\yy)--(151.2,\yy); \fill (185,\yy) circle(.51bp);
+\node at (177,\yy+3.7){\t};}
+\foreach \yy/\t/\dy in {202.4/AdIRout/-4.7,176.4/PCout/-4.1,130.9/MDRout/-4.0,106.1/R0out/-4.1,79.6/{R\textit{n}−1out}/-4.0,6.1/Zout/3.6}{
+\draw[flow] (151.2,\yy)--(205.7,\yy); \fill (185,\yy) circle(.53bp);
+\node at (177,\yy+\dy){\t};}
+\draw[flow] (79.2,157.5)--(42.3,157.5); \fill (63,157.5) circle(.52bp);
+\node at (63.8,161.1){MARout};
+\draw[flow] (79.2,138.2)--(42.3,138.2); \fill (64,138.2) circle(.52bp);
+\node at (61.7,142){MDRoutE};
+\draw[flow] (42.3,130.9)--(79.2,130.9); \fill (63.3,130.9) circle(.52bp);
+\node at (63,126.8){MDRinE};
+\draw[flow] (12.5,154.8)--(22.7,154.8);
+\draw[flow] (12.5,132.2)--(22.7,132.2);
+\node[anchor=east,inner sep=.6bp] at (12,154.8){MemR};
+\node[anchor=east,inner sep=.6bp] at (12,132.2){MemW};
+\draw (82,40.4)--(109,40.4)--(116.8,35.1)--(124,40.4)--(151.4,40.4)--(140.5,24.2)--(93,24.2)--cycle;
+\node at (116.8,30.4){ALU};
+\draw[flow] (93.3,53.6)--(93.3,40.4);
+\draw[flow] (205.7,48.6)--(135.2,48.6)--(135.2,40.4);
+\fill (183,48.6) circle(.54bp);
+\node at (176.7,44.3){ALUin};
+\draw[sig] (69.2,30.25)--(88.7,30.25);
+\node[anchor=east,inner sep=0] at (68.2,30.25){控制信号};
+\draw[flow] (116,24.2)--(116,13);
+\end{tikzpicture}

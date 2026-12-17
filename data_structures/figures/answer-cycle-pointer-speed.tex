@@ -1,0 +1,14 @@
+\begin{tikzpicture}[ds list diagram]
+\draw(-108,22.5)--(0,22.5);
+\draw(0,0)circle[radius=22.5bp];
+\fill (0,22.5) circle[radius=3.25bp];
+\fill (5.3,-21.9) circle[radius=3.25bp];
+\node[anchor=west] at(-85,38){\texttt{head}};
+\node[anchor=west] at(23,34){\texttt{slow}};
+\node[anchor=west] at(34,-21){\texttt{fast}};
+\foreach \x/\y/\a in {-104/26/24,4/26/24,14/-22/5}{
+  \begin{scope}[shift={(\x,\y)},rotate=\a]
+    \draw[line width=.58bp] (0,0)--(3,2.9)--(3,1.05)--(18,1.05)--(18,-1.05)--(3,-1.05)--(3,-2.9)--cycle;
+  \end{scope}
+}
+\end{tikzpicture}%

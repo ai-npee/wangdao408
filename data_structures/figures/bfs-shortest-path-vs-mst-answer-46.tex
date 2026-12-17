@@ -1,0 +1,12 @@
+% Source page: pages-253; triangle and its minimum spanning tree.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.6}{9.1},every node/.style={inner sep=1bp}]
+\tikzset{dv/.style={circle,draw,minimum size=14bp,inner sep=0bp,line width=.65bp}}
+\foreach \off in {0,117}{
+ \begin{scope}[shift={(\off,0)}]
+  \node[dv](a)at(15,27){$a$};\node[dv](b)at(0,0){$b$};\node[dv](c)at(32,0){$c$};
+  \draw(a)--(b)--(c);\ifnum\off=0 \draw(a)--(c);\fi
+ \end{scope}
+}
+\node at(73,24){求出最小生成树};
+\draw[fill=black!60] (45,12)--(102,12)--(102,15)--(106,11)--(102,7)--(102,9)--(45,9)--cycle;
+\end{tikzpicture}

@@ -1,0 +1,20 @@
+\begin{tikzpicture}[ds tree panels,dstree/.append style={minimum size=4.1bp},dsleaf/.style={rectangle,draw,line width=.52bp,minimum width=10.4bp,minimum height=10.4bp,inner sep=.75bp}]
+\foreach \k/\x/\y in {a/10/0,b/23/7,c/35/14,d/47/21}\node[dstree](d\k)at(\x,\y){};
+\foreach \k/\x/\y/\v in {p/0/13/3,q/13/20/5,r/26/27/6,s/39/34/9,t/59/34/12}\node[dsleaf](d\k)at(\x,\y){\v};
+\DSTreePictureEdges{b/a,c/b,d/c,p/a,q/b,r/c,s/d,t/d}\node at(32,53){A.};
+\begin{scope}[shift={(85,0)}]
+\foreach \k/\x/\y in {a/50/0,b/39/6,c/26/12,d/9/21}\node[dstree](d\k)at(\x,\y){};
+\foreach \k/\x/\y/\v in {p/0/34/3,q/20/34/5,r/33/27/6,s/45/20/9,t/57/13/12}\node[dsleaf](d\k)at(\x,\y){\v};
+\DSTreePictureEdges{b/a,c/b,d/c,p/d,q/d,r/c,s/b,t/a}\node at(32,53){B.};
+\end{scope}
+\begin{scope}[shift={(170,0)}]
+\foreach \k/\x/\y in {a/39/0,b/27/9,c/52/10,d/11/21}\node[dstree](d\k)at(\x,\y){};
+\foreach \k/\x/\y/\v in {p/0/34/3,q/19/34/5,r/33/24/6,s/46/24/9,t/66/24/12}\node[dsleaf](d\k)at(\x,\y){\v};
+\DSTreePictureEdges{b/a,c/a,d/b,p/d,q/d,r/b,s/c,t/c}\node at(34,53){C.};
+\end{scope}
+\begin{scope}[shift={(262,0)}]
+\foreach \k/\x/\y in {a/43/0,b/27/11,c/11/21,d/42/21}\node[dstree](d\k)at(\x,\y){};
+\foreach \k/\x/\y/\v in {p/0/34/3,q/20/34/5,r/33/34/6,s/53/34/9,t/56/14/12}\node[dsleaf](d\k)at(\x,\y){\v};
+\DSTreePictureEdges{b/a,c/b,d/b,p/c,q/c,r/d,s/d,t/a}\node at(35,53){D.};
+\end{scope}
+\end{tikzpicture}%

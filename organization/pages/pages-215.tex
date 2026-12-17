@@ -1,0 +1,23 @@
+\bookchoices[mode=vertical]{单周期 CPU 的 CPI 总比多周期 CPU 的 CPI 大}{单周期 CPU 的时钟周期通常比多周期 CPU 的时钟周期短}{\orgwrapped{在一条指令执行过程中，单周期 CPU 中的每个控制信号取值一直不变，而多周期 CPU 中的控制信号可能发生改变}}{\orgwrapped{在一条指令执行过程中，单周期数据通路和多周期数据通路中的每个部件都可使用多次}}
+\bookquestion{下列关于单周期 CPU 与采用单总线结构的多周期 CPU 的说法中，正确的是（\quad）。}\label{ex:datapath-q11}
+\bookchoices[mode=vertical]{单周期 CPU 可基于单总线结构实现}{运行相同程序时，单周期 CPU 的总执行时间一定更短}{\orgwrapped{多周期 CPU 可将指令和数据存放在同一单端口存储器中，而单周期 CPU 不行}}{单周期 CPU 的硬件实现成本通常低于多周期 CPU}
+\bookquestion{与专用通路结构的数据通路相比，单总线结构的数据通路（\quad）。}\label{ex:datapath-q12}
+\bookchoices[mode=two]{性能更高}{数据冲突更严重}{硬件规模更大、实现更复杂}{控制逻辑更复杂}
+\bookquestion{CPU 的读/写控制信号的作用是（\quad）。}\label{ex:datapath-q13}
+\setcounter{wdoption}{0}
+\wdrow{\wdoptionbox{187bp}{决定数据总线上的数据流方向}\wdoptionbox{192bp}{控制存储器操作的读/写类型}}
+\wdrow{\wdoptionbox{187bp}{控制流入、流出存储器信息的方向}\wdoptionbox{192bp}{以上都是}}
+\bookquestion{下列有关取指令操作部件的叙述中，错误的是（\quad）。}\label{ex:datapath-q14}
+\bookchoices[mode=vertical]{取指令操作的时延主要由存储器的访问时间决定}{取指令操作可与下条指令地址的计算并行进行}{在单周期数据通路中，需设置指令寄存器（IR）暂存取出的指令}{在单周期数据通路中，程序计数器（PC）无须“写使能”控制信号}
+\bookquestion{【2016 统考真题】单周期处理器中所有指令的指令周期为一个时钟周期。下列关于单周期处理器的叙述中，错误的是（\quad）。}\label{ex:datapath-q15}
+\bookchoices[mode=two]{可以采用单总线结构数据通路}{处理器时钟频率较低}{在指令执行过程中控制信号不变}{每条指令的 CPI 为 1}
+\bookquestion{【2019 统考真题】下列有关处理器时钟信号的叙述中，错误的是（\quad）。}\label{ex:datapath-q16}
+\bookchoices[mode=vertical]{时钟信号由机器脉冲源发出的脉冲信号经整形和分频后形成}{时钟信号的宽度称为时钟周期，时钟周期的倒数为机器主频}{时钟周期以相邻状态单元间组合逻辑电路的最大延迟为基准确定}{处理器总是在每来一个时钟信号时就开始执行一条新的指令}
+\bookquestion{【2021 统考真题】下列关于数据通路的叙述中，错误的是（\quad）。}\label{ex:datapath-q17}
+\bookchoices[mode=vertical]{数据通路包含 ALU 等组合逻辑（操作）元件}{数据通路包含寄存器等时序逻辑（状态）元件}{数据通路不包含用于异常事件检测及响应的电路}{数据通路中的数据流动路径由控制信号进行控制}
+\bookquestion{【2023 统考真题】数据通路由组合逻辑元件（操作元件）和时序逻辑元件（状态元件）组成。下列给出的元件中，属于操作元件的是（\quad）。}\label{ex:datapath-q18}
+\orgromantwo{算术逻辑单元（ALU）}{程序计数器（PC）}{通用寄存器组（GPRs）}{多路选择器（MUX）}
+\bookchoices[mode=four]{仅 I、II}{仅 I、IV}{仅 II、III}{仅 I、II、IV}
+\bookgroup{综合应用题}
+\bookquestion{某计算机的数据通路结构如\bookxref{fig:datapath-comprehensive-add-q01}{下图}所示，写出实现 ADD R1, (R2)的微操作序列（取指令及指令执行的过程，包括 PC 自增的过程）。}\label{ex:datapath-comprehensive-q01}
+

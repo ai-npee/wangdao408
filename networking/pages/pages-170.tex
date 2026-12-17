@@ -1,0 +1,39 @@
+% Source page: pages-170
+\NetProofPage
+\NetNote{路由器接收到分组后，剥离该分组的数据链路层协议头，然后在分组被转发之前，给分组加上一个新的链路层协议头。}
+\bookquestion{A}
+\begin{booktext}
+255.255.255.255 是受限的广播地址，仅用于主机配置过程中 IP 分组的目的地址。在任何情况下，路由器都不转发目的地址为受限广播地址的 IP 分组，这种 IP 分组仅出现在本地网络中。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+先判断乙和甲是否在同一个子网内，用 IP 地址和子网掩码进行按位“与”运算，然后检查它们的网络前缀是否相同。若乙和甲在同一个子网内，则直接交付，无须经过网关，因此将乙的 MAC 地址作为帧的目的 MAC 地址。若乙和甲不在同一个子网内，则要通过网关转发，因此将网关的 MAC 地址作为帧的目的 MAC 地址。经计算，甲的网络前缀为 211.71.128.0/20，乙的网络前缀为 211.71.128.0/20，乙和甲在同一个子网内，因此帧的目的 MAC 地址为乙的 MAC 地址。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+当源主机向本地局域网上的某主机发送 IP 数据报时，先在其 ARP 高速缓存中查看有无目的 IP 地址与 MAC 地址的映射。若有，就把这个硬件地址写入 MAC 帧，然后通过局域网把该 MAC 帧发送往此硬件地址；若没有，则先通过广播 ARP 请求分组，在获得目的主机的 ARP 响应分组后，将目的主机的 IP 地址与硬件地址的映射写入 ARP 高速缓存。若目的主机不在本局域网上，则将 IP 分组发送给本局域网上的路由器，当然要先通过同样的方法获得路由器的 IP 地址和硬件地址的映射关系。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+H3 向 H1 发送数据：\NetCircled{1} H3 用目的 IP 地址、子网掩码逐位“与”，192.168.3.2 \& 255.255.255.128 = 192.168.3.0，因为与 H3 自身的网络前缀不同，所以判定 H3 和 H1 不属于同一个网络。\NetCircled{2} H3 使用 ARP 获得默认网关 E1 的 MAC 地址，并将发往 H1 的 IP 数据报封装成 MAC 帧（H3 判定和 H1 不属于同一个网络，因此目的 MAC 地址是默认网关 E1），该帧经过集线器、交换机的转发，最终被默认网关 E1 接收（H1 收不到这个帧），路由器不再向入口 E1 转发 IP 数据报。综上，H3 不会向 H1 发送 ARP 响应报文，选项 B 错误。读者可尝试分析其他选项的通信过程。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+DHCP 提供了一种机制，使得使用 DHCP 可自动获得 IP 的配置信息而无须手工干预。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+若路由器收到一个 TTL 值为 1 的 IP 数据报，则它先将 TTL 值减 1，然后判断是否为 0。若为 0，则丢弃该 IP 数据报并向源主机发送类型为时间超过的 ICMP 差错报告报文。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+ICMP 属于网络层协议，ICMP 报文被封装在 IP 数据报中发送，但 ICMP 不是高层协议。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+PING 命令使用了 ICMP 的询问报文中的回送请求和回答报文。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+因为该网络的 IP 地址为 192.168.5.0/24，所以网络号为前 24 位，后 8 位为子网号 + 主机号。子网掩码为 255.255.255.248，第 4 个字节 248 转换成二进制为 11111000，因此后 8 位中，前 5 位%
+\NetIpvSubnetAnswerTail

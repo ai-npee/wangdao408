@@ -1,0 +1,14 @@
+% Source page: pages-258; two original edge-node records and one router record.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.9}{9.6},every node/.style={inner sep=0bp}]
+\node at(63,11){弧结点的两种基本形态};
+\foreach \offset/\flag/\second/\third in {0/1/ID/IP,74/2/Prefix/Mask}{
+ \begin{scope}[shift={(\offset,0)}]
+  \draw(0,0)rectangle(59,-46) (0,-11.5)--(59,-11.5) (0,-23)--(59,-23) (0,-34.5)--(59,-34.5) (29.5,0)--(29.5,-11.5);
+  \node at(14.75,-5.75){Flag=\flag};\node at(44.25,-5.75){Next};
+  \node at(29.5,-17.25){\second};\node at(29.5,-28.75){\third};\node at(29.5,-40.25){Metric};
+ \end{scope}
+}
+\node[align=left]at(171,-27){表头结点\\结构示意};
+\draw(192,-11.5)rectangle(240,-46) (192,-23)--(240,-23) (192,-34.5)--(240,-34.5);
+\node at(216,-17.25){RouterID};\node at(216,-28.75){LN\_link};\node at(216,-40.25){Next};
+\end{tikzpicture}

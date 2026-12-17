@@ -1,0 +1,15 @@
+% A locally numbered prompt whose answer keeps the original body paragraph.
+\newcounter{osreviewprompt}[subsection]
+\newcommand\osreviewprompt[1]{\par\refstepcounter{osreviewprompt}\noindent\hspace*{\parindent}\bookkai{\arabic{osreviewprompt}）#1}\par\nobreak}
+% Retain two-column choices with a wider first column only when the original requires one.
+\newcommand\oschoiceswidefirst[4]{\setcounter{wdoption}{0}%
+  \wdrow{\wdoptionbox{200bp}{#1}\wdoptionbox{179bp}{#2}}%
+  \wdrow{\wdoptionbox{200bp}{#3}\wdoptionbox{179bp}{#4}}}
+% Hang a wrapped full-row option below its text rather than below its letter.
+\newcommand\oschoicewrapped[1]{\stepcounter{wdoption}%
+  \wdrow{\makebox[16bp][l]{\Alph{wdoption}.}%
+    \parbox[t]{362bp}{\raggedright\strut #1\strut}}}
+% A long two-column Roman list entry may hang within its own cell.
+\newcommand\osromanwrapped[2]{\stepcounter{osromanitem}%
+  \makebox[17bp][l]{\Roman{osromanitem}.}%
+  \parbox[t]{\dimexpr#1-17bp\relax}{\raggedright\strut #2\strut}}

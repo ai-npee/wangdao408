@@ -1,0 +1,47 @@
+% Printed body page 48.
+\item $x$ 和 $y$ 相减后的结果存放在寄存器 D 中，寄存器 D 中的内容是什么？此时，溢出标志 OF、符号标志 SF 各是什么？
+\end{booksteps}
+\par\noindent\begin{minipage}{\linewidth}
+\bookquestion{【2011 统考真题】假定在一个 8 位字长的计算机中运行如下 C 程序段：}\label{ex:circuits-practice03}
+\begin{bookcode}
+unsigned int  x=134;
+unsigned int  y=246;
+int  m=x;
+int  n=y;
+unsigned int  z1=x-y;
+unsigned int  z2=x+y;
+int  k1=m-n;
+int  k2=m+n;
+\end{bookcode}
+\end{minipage}\par
+\orgquestioncontinues{若编译器编译时将 8 个 8 位寄存器 R1～R8 分别分配给变量 x, y, m, n, z1, z2, k1 和 k2。请回答下列问题（提示：有符号整数用补码表示）。}
+\begin{booksteps}
+\item 执行上述程序段后，寄存器 R1、R5 和 R6 的内容分别是什么（用十六进制数表示）？
+\item 执行上述程序段后，变量 m 和 k1 的值分别是多少（用十进制数表示）？
+\item 上述程序段涉及有符号整数加减、无符号整数加减运算，这四种运算能否利用同一个加法器辅助电路实现？简述理由。
+\item 计算机内部如何判断有符号整数加减运算的结果是否发生溢出？上述程序段中，哪些有符号整数运算语句的执行结果会发生溢出？
+\end{booksteps}
+\bookquestion{【2020 统考真题】有实现 $x\times y$ 的两个 C 语言函数如下：}\label{ex:circuits-practice04}
+\begin{bookcode}
+unsigned umul (unsigned x, unsigned y)   { return x*y; }
+int imul (int x, int y)  {return x * y; }
+\end{bookcode}
+\orgquestioncontinues{假定某计算机 M 中的 ALU 只能进行加减运算和逻辑运算。请回答下列问题。}
+\begin{booksteps}
+\item 若 M 的指令系统中没有乘法指令，但有加法、减法和位移等指令，则在 M 上也能实现上述两个函数中的乘法运算，为什么？
+\item 若 M 的指令系统中有乘法指令，则基于 ALU、位移器、寄存器及相应控制逻辑实现乘法指令时，控制逻辑的作用是什么？
+\item 针对以下三种情况：a）没有乘法指令；b）有使用 ALU 和位移器实现的乘法指令；c）有使用阵列乘法器实现的乘法指令，函数 umul()在哪种情况下执行的时间最长？在哪种情况下执行的时间最短？说明理由。
+\item $n$ 位整数乘法指令可保存 $2n$ 位乘积，当只取低 $n$ 位作为乘积时，其结果可能发生溢出。当 $n=32$，$x=2^{31}-1$，$y=2$ 时，有符号整数乘法指令和无符号整数乘法指令得到的 $x\times y$ 的 $2n$ 位乘积分别是什么（用十六进制数表示）？此时函数 umul()和 imul()的返回结果是否溢出？对于无符号整数乘法运算，当仅取乘积的低 $n$ 位作为乘法结果时，如何用 $2n$ 位乘积进行溢出判断？
+\end{booksteps}
+\booksubsection{答案与解析}
+\bookgroup{单项选择题}
+\organswer{C}{ex:circuits-q01}
+\begin{booktext}
+ALU 的核心功能是算术与逻辑运算，其中加法是最基础的操作：减法可用补码加法实现，乘除可由加法和移位组合而成。因此，加法器是 ALU 最核心的部件。
+\end{booktext}
+\organswer{C}{ex:circuits-q02}
+\begin{booktext}
+ALU 既能进行算术运算又能进行逻辑运算。
+\end{booktext}
+\organswer{B}{ex:circuits-q03}
+

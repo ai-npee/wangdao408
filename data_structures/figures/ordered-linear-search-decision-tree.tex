@@ -1,0 +1,26 @@
+% Source page: pages-266; ordered decision chain with six keys, seven miss leaves and two traces.
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,font=\wdsize{7.5}{9},every node/.style={inner sep=1.15bp}]
+\tikzset{real/.style={circle,draw,minimum size=14bp,inner sep=0bp,line width=.62bp},
+ miss/.style={rectangle,draw,minimum width=32bp,minimum height=11bp,line width=.58bp}}
+\node[anchor=west]at(-56,14){查找序列\quad $(10,20,30,40,50,60,)$};
+\node[anchor=east]at(-64,-4){查找25};
+\node[anchor=west]at(62,1){查找40};
+\foreach \key/\low/\i in {10/\! -\infty/0,20/10/1,30/20/2,40/30/3,50/40/4,60/50/5}{
+ \node[real](n\i)at({22*\i},{-15*\i}){\key};
+ \node[miss](f\i)at({22*\i-29},{-15*\i-17}){$(\low,\key)$};
+ \draw(n\i)--node[above left,pos=.37]{$<$}(f\i.north east);
+ \node at({22*\i},{-15*\i-9}){$=$};
+}
+\node[miss](f6)at(139,-92){$(60,\infty)$};
+\draw(n5)--node[above right]{$>$}(f6.north west);
+\foreach \i/\j in {0/1,1/2,2/3,3/4,4/5}{\draw(n\i)--node[above right,pos=.46]{$>$}(n\j);}
+\node[anchor=east] at(-17,-6){$25>10$};
+\node[anchor=east] at(-23,-32){$25>20$};
+\node[anchor=east] at(-4,-47){$25<30$};
+\draw[->](-7,-11)--(4,-17);\draw[->](15,-25)--(26,-32);\draw[->](26,-32)--(16,-39);
+\foreach \i/\key in {0/10,1/20,2/30}{
+ \node[anchor=west] at({22*\i+17},{-15*\i-1}){$40>\key$};
+ \draw[->]({22*\i+11},{-15*\i})--({22*\i+22},{-15*\i-8});
+}
+\node[anchor=west] at(83,-45){$40=40$};
+\end{tikzpicture}

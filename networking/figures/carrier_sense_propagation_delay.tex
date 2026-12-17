@@ -1,0 +1,47 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,line join=round,every node/.style={font=\fontsize{7.2bp}{8.2bp}\selectfont,inner sep=1.2bp}]
+\draw[line width=.55bp](43,0)--(43,43) (210,0)--(210,43);
+\draw[<->,line width=.56bp](43,52)--(210,52)node[midway,fill=white]{1km};
+\node at(39,49){A};
+\node at(215,49){B};
+\draw[->,line width=.55bp](25,43)--(43,43);
+\node[anchor=east] at(25,43){\(t=0\)};
+\draw[->,line width=.55bp](23,0)--(43,0);
+\node[anchor=east] at(23,0){\(t=2\tau-\delta\)};
+\draw[->,line width=.55bp](39,34)--(39,3);
+\node at(34,22){\(t\)};
+\draw[->,line width=.6bp](43,43)--(211,19);
+\draw[->,line width=.6bp](210,25)--(43,0);
+\draw[->,line width=.52bp](226,25)--(212,25) (226,19)--(212,19);
+\node[anchor=west] at(227,26){\(t=\tau-\delta\)};
+\node[anchor=west] at(227,19){\(t=\tau\)};
+\node[anchor=west,align=center] at(218,7){单程端到端\\传播时延记为\(\tau\)};
+\draw[fill=white,line width=.52bp] (164,28)--(171,32)--(164,34)--(175,36)--(164,40)--(180,39)--(178,44)--(186,40)--(191,44)--(192,40)--(201,41)--(197,37)--(205,36)--(198,33)--(205,29)--(195,30)--(191,25)--(188,29)--(182,25)--(179,29)--(172,25)--(174,29)--cycle;
+\node at(185,35){冲突};
+\node[draw=black,fill=white,rounded corners=2.4bp] (rightbox) at(251,41){B发送数据};
+\draw[->,line width=.48bp] (rightbox.south west)--(213,25);
+\node[draw=black,fill=white,rounded corners=2.4bp,minimum width=78bp] (abox) at(86,24){A检测到发生冲突};
+\draw[->,line width=.48bp] (abox.south west)--(44,1);
+\node[draw=black,fill=white,rounded corners=2.4bp,minimum width=78bp] (bbox) at(163,1){B检测到发生冲突};
+\draw[->,line width=.48bp] (bbox.north east)--(209,19);
+\foreach \y in {-20,-41,-62,-83,-104}{
+ \node[draw,minimum size=14.2bp,line width=.7bp,fill=white] at(42,\y){A};
+ \node[draw,minimum size=14.2bp,line width=.7bp,fill=white] at(211,\y){B};
+}
+\foreach \y/\end in {-20/57,-41/171,-62/189,-83/205,-104/205}{
+ \draw[fill=white,line width=.52bp](49,\y+1.2)rectangle(\end,\y+4.5);
+ \ifdim\y bp>-100bp\draw[->,line width=.6bp](\end,\y+2.9)--++(7,0);\fi
+}
+\foreach \y/\first in {-41/200,-62/188,-83/166}{
+ \draw[fill=black!26,line width=.5bp](\first,\y-5.2)rectangle(204,\y-1.9);
+ \ifdim\y bp>-70bp\draw[->,line width=.6bp](\first,\y-3.6)--++(-6,0);\fi
+}
+\draw[fill=black!25,line width=.5bp](49,-109)rectangle(90,-105.7);
+\draw[->,line width=.55bp](49,-107.3)--(42,-107.3);
+\node[anchor=east,align=center] at(32,-20){\(t=0\)\\A发送数据};
+\node[anchor=west,align=left] at(221,-43){\(t=\tau-\delta\)\\B检测到信道空闲\\发送数据};
+\node[anchor=west,align=left] at(221,-61){\(t=\tau-\delta/2\)\\发生冲突};
+\node[anchor=west,align=left] at(221,-84){\(t=\tau\)\\B检测到发生冲突\\停止发送};
+\node[anchor=east,align=center] at(30,-106){\(t=2\tau-\delta\)\\A检测到\\发生冲突};
+\node at(153,-90){STOP};
+\node at(70,-95){STOP};
+\end{tikzpicture}%

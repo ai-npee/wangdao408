@@ -1,0 +1,17 @@
+% Source page: pages-028
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={font=\fontsize{7.1bp}{8.3bp}\selectfont,align=center,inner sep=1bp}]
+ \draw[line width=.75bp] (0,0) rectangle (247,50);
+ \draw[line width=.55bp] (0,25)--(247,25);
+ \foreach \x in {34,68,102,135,169,202}{\draw[line width=.55bp] (\x,0)--(\x,25);}
+ \foreach \x/\t in {17/{客户\\进程},51/{客户\\进程},85/{进程\\服务器},118.5/{I/O设备\\服务器},152/{\dots},185.5/{文件\\服务器},224.5/{虚拟存储器\\服务器}}{\node at (\x,12.5){\t};}
+ \node at (44.5,44.5){请求};
+ \node at (118.5,44.5){核心};
+ \node at (194,44.5){回答};
+ \draw[->,>=stealth,line width=.55bp] (43,25)--(43,38);
+ \draw[->,>=stealth,line width=.55bp] (194,25)--(194,38);
+ \draw[<->,>=stealth,line width=.55bp] (57,25)--(57,39)--(180,39)--(180,25);
+ \draw[decorate,decoration={brace,amplitude=3bp},line width=.55bp] (249,25)--(249,0);
+ \draw[decorate,decoration={brace,amplitude=3bp},line width=.55bp] (249,50)--(249,25);
+ \node[anchor=west] at (257,12.5){用户方式};
+ \node[anchor=west] at (257,37.5){核心方式};
+\end{tikzpicture}%

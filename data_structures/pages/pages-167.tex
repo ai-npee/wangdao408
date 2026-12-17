@@ -1,0 +1,58 @@
+% Source page: pages-167; begins within applied answer 16, ends within answer 17's second solution.
+得到所需的表达式。
+
+表达式树中分支结点所对应的子表达式的计算次序，由该分支结点所处的位置决定。为得到正确的中缀表达式，需要在生成遍历序列的同时，在适当位置增加必要的括号。显然，表达式的最外层（对应根结点）和操作数（对应叶结点）不需要添加括号。
+\item 算法实现。
+
+将二叉树的中序遍历递归算法稍加改造即可得本题的答案。除根结点和叶结点外，遍历到其他结点时在遍历其左子树之前加上左括号，遍历完右子树后加上右括号。
+\end{booksteps}
+\begin{dsbalancedcode}
+void BtreeToE(BTree *root){
+    BtreeToExp(root,1);               //根的高度为 1
+}
+void BtreeToExp( BTree *root,int deep){
+    if(root==NULL) return;            //空结点返回
+    else if(root->left==NULL&&root->right==NULL) //若为叶结点
+        printf("%s", root->data);     //输出操作数，不加括号
+    else{
+        if(deep>1) printf("(");        //若有子表达式则加一层括号
+        BtreeToExp(root->left, deep+1);
+        printf("%s", root->data);     //输出操作符
+        BtreeToExp(root->right, deep+1);
+        if(deep>1) printf(")");        //若有子表达式则加一层括号
+    }
+}
+\end{dsbalancedcode}
+\Needspace{3\baselineskip}
+\bookanswer{【解答 1】}
+\begin{booksteps}
+\item 算法的基本设计思想。
+
+对于采用顺序存储方式保存的二叉树，根结点保存在 \texttt{SqBiTNode[0]} 中；当某结点保存在 \texttt{SqBiTNode[i]} 中时，若有左孩子，则其值保存在 \texttt{SqBiTNode[2i+1]} 中；若有右孩子，则其值保存在 \texttt{SqBiTNode[2i+2]} 中；若有双亲结点，则其值保存在 \texttt{SqBiTNode[(i-1)/2]} 中。
+
+二叉搜索树需要满足的条件是：任意一个结点值大于其左子树中的全部结点值，小于其右子树中的全部结点值。中序遍历二叉搜索树得到一个升序序列。
+
+使用整型变量 \texttt{val} 记录中序遍历过程中已遍历结点的最大值，初值为一个负整数。若当前遍历的结点值小于或等于 \texttt{val}，则算法返回 \texttt{false}，否则，将 \texttt{val} 的值更新为当前结点的值。
+\item 算法实现。
+\end{booksteps}
+\begin{dsbalancedcode}
+#define false 0
+#define true 1
+typedef int bool;
+bool judgeInOrderBST(SqBiTree bt,int k,int *val){//初始调用时 k 的值是 0
+    if(k<bt.ElemNum&&bt.SqBiTNode[k]!=-1){
+        if(!judgeInOrderBST(bt,2*k+1,val)) return false;
+        if(bt.SqBiTNode[k]<=*val) return false;
+        *val=bt.SqBiTNode[k];
+        if(!judgeInOrderBST(bt,2*k+2,val)) return false;
+    }
+    return true;
+}
+\end{dsbalancedcode}
+\begin{booktext}
+【解答 2】
+\end{booktext}
+\begin{booksteps}
+\item 算法的基本设计思想。
+
+对于采用顺序存储方式保存的二叉树，根结点保存在 \texttt{SqBiTNode[0]} 中；当某结点保存在 \texttt{SqBiTNode[i]} 中时，若有左孩子，则其值保存在 \texttt{SqBiTNode[2i+1]} 中；若有右孩子，则其值保存在 \texttt{SqBiTNode[2i+2]} 中；若有双亲结点，则其值保存在 \texttt{SqBiTNode[(i-1)/2]} 中。

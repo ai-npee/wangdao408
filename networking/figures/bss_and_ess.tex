@@ -1,0 +1,33 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,line join=round,every node/.style={font=\fontsize{7.25bp}{8.3bp}\selectfont,inner sep=1.05bp}]
+\input{figures/wifi_icons.tex}
+\draw[rounded corners=21bp,fill=black!13,line width=.68bp] (0,0)rectangle(290,98);
+\draw[fill=black!9,line width=.55bp](83,43)ellipse[x radius=80,y radius=33];
+\draw[fill=white,line width=.55bp](218,42)ellipse[x radius=70,y radius=31.5];
+\node[align=center] at(26,86){扩展的服务集\\ESS};
+\node[align=center] at(58,63){基本服务集\\BSS};
+\node[align=center] at(250,55){基本服务集\\BSS};
+\draw[line width=.64bp](89,105)--(252,105) (95,105)--(95,81) (206,105)--(206,81);
+\node[draw,fill=white,minimum width=27bp,minimum height=11bp] (portal) at(78,105){Portal};
+\draw[->,line width=.56bp](portal.west)--(51,105);
+\node[align=center] at(39,109){至其他802.x\\局域网};
+\node at(167,113){分配系统DS};
+\begin{scope}[shift={(229,105)}]
+\fill[black!75](0,-2)ellipse[x radius=10,y radius=3.2];
+\fill[black!48](0,1.1)ellipse[x radius=10,y radius=3.3];
+\draw[white,->,line width=.46bp](-5,-.8)--(4,2.6) (5,-.8)--(-4,2.6);
+\end{scope}
+\draw[fill=white,line width=.56bp](250,101)..controls(244,105)and(248,111)..(254,112)..controls(252,118)and(259,123)..(265,119)..controls(270,124)and(278,121)..(280,117)..controls(287,120)and(291,116)..(290,111)..controls(297,109)and(295,102)..(290,101)..controls(292,94)and(285,91)..(280,94)..controls(275,89)and(270,90)..(266,94)..controls(261,91)and(254,93)..(254,97)..controls(250,96)and(249,99)..cycle;
+\node at(271,105){因特网};
+\foreach \x/\t in {98/AP1,209/AP2}{
+ \begin{scope}[shift={(\x,73)}]\NetWiAccessPoint\end{scope}
+ \node at(\x+11,85){\t};
+}
+\foreach \x/\y/\t in {25/40/{A},57/20/{},92/18/{},148/52/{},171/58/{},189/30/{},219/17/{A\(^{\prime}\)},244/26/{},267/31/{B}}{
+ \begin{scope}[shift={(\x,\y)}]\NetWiLaptop\NetWiRadio\ifnum\x<100 \node at(-11,1){\t};\else\node at(10,1){\t};\fi\end{scope}
+}
+\foreach \x/\y in {28/43,62/23,97/21,143/55}{\draw[densely dotted,->,line width=.78bp](96,67)--(\x,\y);}
+\foreach \x/\y in {176/60,194/33,215/22,239/30,261/35}{\draw[densely dotted,->,line width=.78bp](206,66)--(\x,\y);}
+\draw[densely dotted,->,line width=2.1bp](36,37)--(208,19);
+\node[draw,rounded corners=2bp,fill=white] (move) at(154,8){漫游};
+\draw[->,line width=.54bp](move.north east)--(176,22);
+\end{tikzpicture}%

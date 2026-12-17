@@ -1,0 +1,57 @@
+% Source page: pages-115
+\begin{booktext}
+\textbf{\texttt{next} 数组和 PM 表}的关系是怎样的？
+
+通过上述举例，可推导出\textbf{\texttt{next} 数组和 PM 表之间的关系}：
+\end{booktext}
+\begin{bookmap}
+\wdsize{10.2}{15.2}%
+\booktarget{eq:kmp-next-pm}\begin{tabular}{@{}r@{\enspace}c@{\enspace}l@{}}
+\texttt{next[j]}&$=$&\texttt{j-}右滑位数 $=$ \texttt{j-(}已匹配的字符数\DSCodeFootMark\texttt{-}对应的部分匹配值\texttt{)}\\
+&$=$&\texttt{j-[(j-1)-PM[j-1]]}\\
+&$=$&\texttt{PM[j-1]+1}
+\end{tabular}
+\end{bookmap}
+\DSCodeFootText{注意，当模式串匹配到位置 \texttt{j} 失配时，已匹配成功的字符数为 \texttt{j-1}。}
+\begin{booktext}
+因此，\textbf{\texttt{next} 数组等于将 PM 表右移一位，再整体加 1}。经验证，该结论与手算结果一致。
+\end{booktext}
+\bookgrid{\booktargettop{tab:kmp-next-example}{\begin{tabular}{c|c|c|c|c|c}
+\toprule 编号&1&2&3&4&5\\\hline
+S&\texttt{a}&\texttt{b}&\texttt{c}&\texttt{a}&\texttt{c}\\\hline
+\texttt{next}&0&1&1&1&2\\\bottomrule
+\end{tabular}}}
+\begin{booktext}
+我们注意到：
+\end{booktext}
+\begin{booksteps}
+\item PM 表右移后空出的第一个位置补 0，因为若模式串首字符失配，算法规定 \texttt{next[j]=0}，表示将主串和模式串同步右移一位。
+\item PM 表最后一个元素右移后移出，因为原来的模式串中，最后一个字符的部分匹配值是供其下一个字符使用的，但显然其没有下一个字符，所以可以舍去。
+\end{booksteps}
+\booknotice{以上讨论均假设串的编号从 1 开始；若串的编号从 0 开始，则 \texttt{next} 数组需要整体减 1。}
+\bookpoint[extra]{\texttt{next} 数组的推理公式}
+\begin{booktext}
+如何推理 \texttt{next} 数组的一般公式？设主串为 $\text{'}s_1s_2\cdots s_n\text{'}$，模式串为 $\text{'}p_1p_2\cdots p_m\text{'}$。当主串的第 \texttt{i} 个字符与模式串的第 \texttt{j} 个字符失配时，应将主串当前位置与模式串的哪个字符进行比较？
+
+假设此时应与模式串的第 \texttt{k}（$k<j$）个字符比较，则模式串的前 \texttt{k-1} 个字符的子串必须满足以下条件，且不存在更大的 $k'>k$ 满足条件：
+\[
+\text{'}p_1p_2\cdots p_{k-1}\text{'}=\text{'}p_{j-k+1}p_{j-k+2}\cdots p_{j-1}\text{'}
+\]
+若存在满足上述条件的子串，则发生失配时，仅需将模式串的第 \texttt{k} 个字符与主串的第 \texttt{i} 个字符对齐。此时，模式串的前 \texttt{k-1} 个字符必然与主串中第 \texttt{i} 个字符之前的 \texttt{k-1} 个字符相等，因此，可直接从模式串的第 \texttt{k} 个字符开始，与主串的第 \texttt{i} 个字符继续比较，如\bookfigref{fig:kmp-fallback-align} 所示。
+\end{booktext}
+\bookfigure{figures/kmp-fallback-align}{模式串右滑到合适位置（阴影对齐部分表示上下字符相等）}{fig:kmp-fallback-align}
+\begin{booktext}
+若在已匹配的序列中不存在满足上述条件的相等前后缀（可视为 \texttt{k=1}），则应让主串的第 \texttt{i} 个字符与模式串的第 1 个字符重新比较。
+
+特别地，当模式串的第 1 个字符（\texttt{j=1}）与主串失配时，规定 \texttt{next[1]=0}。
+
+通过上述分析可得出 \texttt{next} 函数的公式：
+\[
+\booktarget{eq:kmp-next-function}\texttt{next[j]}=\begin{cases}
+0,&\texttt{j=1}\\
+\max\{k\mid 1<k<j\text{ 且 }\text{'}p_1\cdots p_{k-1}\text{'}=\text{'}p_{j-k+1}\cdots p_{j-1}\text{'}\},&\text{当此集合不为空时}\\
+1,&\text{其他情况}
+\end{cases}
+\]
+要用代码来实现，貌似难度不小，下面尝试推理求解的科学步骤。
+\end{booktext}

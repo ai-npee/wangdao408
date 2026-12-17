@@ -1,0 +1,36 @@
+% Source page: pages-014
+资源进行必要的保护，说法 II 正确。多任务操作系统并不一定需要运行在多 CPU 的硬件上，单个 CPU 通过分时使用也能满足要求，说法 III 错误。综上所述，说法 I、II 正确，说法 III 错误。
+\end{booktext}
+\osanswer{D}\label{ans:os-evolution-2022}
+\begin{booktext}
+操作系统的基本特点：并发、共享、虚拟、异步，其中最基本、一定要实现的是并发和共享。早期的多道批处理系统会将所有进程的数据全部调入主存，再让多道程序并发执行，即使不支持虚拟存储管理，也能实现多道程序并发。进程多并不意味着 CPU 的利用率高，进程数量越多，进程之间的资源竞争越激烈，甚至可能因为资源竞争而出现死锁现象，导致 CPU 的利用率低。
+\end{booktext}
+\end{osanswers}
+\bookgroup{综合应用题}
+\begin{osanswers}
+\osanswer{【解答】}\label{ans:os-evolution-cpu-utilization}
+\begin{booktext}
+单道环境下，CPU 的运行时间为 $(10+5+10)\mathrm{s}+(10+5)\mathrm{s}=40\mathrm{s}$，两个程序运行的总时间为 $40\mathrm{s}+40\mathrm{s}=80\mathrm{s}$，因此利用率是 $40/80=50\%$。
+
+多道环境下，CPU 运行时间为 $40\mathrm{s}$，两个程序运行总时间为 $45\mathrm{s}$，因此利用率为 $40/45\approx88.9\%$，如\bookxref{fig:os-gantt-programs}{下图}所示。
+\end{booktext}
+\osunnumfigure{figures/os-gantt-programs}{fig:os-gantt-programs}
+\begin{osnotice}{注 意}
+此图为甘特图，甘特图也称横道图，它以图示的方式通过活动列表和时间刻度形象地表示任意特定项目的活动顺序与持续时间。
+\end{osnotice}
+\begin{booktext}
+以后遇到此类题目，即给出几个不同的程序，每个程序以各个任务时间片给出时，一定要用甘特图来求解，因为其直观、快捷。为节省读者研究甘特图画法的时间，下面给出既定的步骤，读者可按下列步骤快速、正确地画出甘特图：
+\end{booktext}
+\begin{oscircledlist}
+\item 横坐标上标出合适的时间间隔，纵坐标上的点是程序的名字。
+\item 过横坐标上每个标出的时间点，向上作垂直于横坐标的虚线。
+\item 用几种不同的线（推荐用“直线”“波浪线”“虚线”三种，较易区分）代表对不同资源的占用，按题目给出的任务时间片，平行于横坐标把不同程序对应的线段分别画出来。
+\end{oscircledlist}
+\begin{booktext}
+画图时要注意，如处理器、打印设备等资源是不能让两个程序同时使用的，有一个程序正在使用时，其他程序的请求只能排队。
+\end{booktext}
+\osanswer{【解答】}\label{ans:os-evolution-gantt}
+\begin{booktext}
+这类实际的 CPU 和输入/输出设备调度的题目一定要画图，画出运行时的甘特图后就能清楚地看到不同进程间的时序关系，进程运行情况如\bookxref{fig:os-gantt-processes}{下图}所示。
+\end{booktext}
+\osunnumfigure{figures/os-gantt-processes}{fig:os-gantt-processes}

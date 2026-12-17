@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.61bp,t/.style={font=\fontsize{7.45bp}{8.2bp}\selectfont,inner sep=0bp},>=Stealth]
+\draw[dashed](0,0)rectangle(193,75) (201.5,0)rectangle(324,75);
+\node[t,anchor=west]at(2.5,-7){用户空间、运行在用户态}; \node[t]at(263.5,-7){内核空间、运行在内核态};
+\foreach \x/\fname/\ftxt/\middle in {11/main()/用户程序/printf();,72/printf()/printf()标准库函数/xxxx();,133/write()/write()封装函数/int \$0x80,209/system\_call()/系统调用处理程序/xxxx();,270/sys\_write()/系统调用服务例程/{\(\cdots\)}}{
+ \draw(\x,8)rectangle({\x+48.5},62.5);
+ \node[t,anchor=west]at({\x+6},15){\fname};
+ \node[t,anchor=west]at({\x+6},24){\{};
+ \node[t,anchor=west]at({\x+12},32){\(\cdots\)};
+ \node[t,anchor=west]at({\x+12},40){\middle};
+ \node[t,anchor=west]at({\x+12},48){\(\cdots\)};
+ \node[t,anchor=west]at({\x+6},57){\}};
+ \node[t]at({\x+24.25},68.5){\ftxt};
+}
+\draw[->](47,38.5)--(76.8,16.1); \draw[->](77,55.5)--(39,47.7);
+\draw[->,dashed](108,38.5)--(137.4,15.8); \draw[->,dashed](136,55.5)--(99,47.7);
+\draw[->](174.4,37.5)--(214,16); \draw[->](214.1,56)--(162.4,47.7);
+\draw[->](244.5,38.5)--(274,16); \draw[->](275,56)--(234.9,48);
+\end{tikzpicture}

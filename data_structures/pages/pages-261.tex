@@ -1,0 +1,14 @@
+% Source page: pages-261; routine continuation is already in the listing owned by 260; applied solution 14 begins here.
+\bookanswer{\bookhei{【解答】}}
+\begin{dsanswersteps}
+\DSAnswerStep{计算 AOE 网中各事件的最早发生时间 $v_e$ 和最晚发生时间 $v_l$，以确定关键路径。}
+\begin{dsgraphcircledsteps}
+\item 求各事件的最早发生时间 $v_e$：从源点（事件 1）出发，按拓扑顺序递推。$v_e(1)=0$；$v_e(3)=v_e(1)+a=0+2=2$；$v_e(6)=v_e(3)+c=2+1=3$；$v_e(4)=\max\{v_e(1)+d,\allowbreak v_e(3)+e,\allowbreak v_e(6)+g\}=\max\{0+3,\allowbreak 2+3,\allowbreak 3+1\}=5$；$v_e(2)=\max\{v_e(1)+b,\allowbreak v_e(4)+f\}=\max\{0+5,\allowbreak 5+4\}=9$；$v_e(7)=\max\{v_e(6)+h,\allowbreak v_e(4)+m\}=\max\{5+4,\allowbreak 3+1\}=9$；$v_e(5)=\max\{v_e(2)+k,\allowbreak v_e(4)+j,\allowbreak v_e(7)+n\}=\max\{9+2,\allowbreak 5+1,\allowbreak 9+3\}=12$。\par
+\noindent 汇点(5)的值就是\textbf{\songti 完成工程的最短时间，即 12}。
+\item 求各事件的最晚发生时间 $v_l$：从汇点（事件 5）开始，按逆拓扑顺序反向递推。$v_l(5)=v_e(5)=12$；$v_l(2)=v_l(5)-k=12-2=10$；$v_l(7)=v_l(5)-n=12-3=9$；$v_l(6)=v_l(7)-h=9-1=8$；$v_l(4)=\min\{v_l(2)-f,\allowbreak v_l(5)-j,\allowbreak v_l(7)-m\}=\min\{10-4,\allowbreak 12-1,\allowbreak 9-4\}=5$；$v_l(3)=\min\{v_l(4)-e,\allowbreak v_l(6)-c\}=\min\{5-3,\allowbreak 8-1\}=2$；$v_l(1)=\min\{v_l(3)-a,\allowbreak v_l(2)-b,\allowbreak v_l(4)-d\}=\min\{2-2,\allowbreak 10-5,\allowbreak 5-3\}=0$。
+\item 关键活动是满足 $v_e(i)=v_l(i)$、$v_e(j)=v_l(j)$且 $v_l(j)-v_e(i)=\operatorname{duration}(i,j)$ 的活动。满足条件的事件序列为 $1,3,4,7,5$，对应的活动为 $a,e,m,n$，它们构成了\textbf{\songti 关键路径}。
+\end{dsgraphcircledsteps}
+\DSAnswerStep{关键活动 $e(3\to4)$ 的最早开始时间 $v_e(3)=2$，最早结束时间 $v_e(3)+3=5$，执行时间窗口为 $[2,5]$，因此与它同时进行的活动是其时间窗口与 $[2,5]$ 有重叠的活动。活动 $b$ 开始的时间窗口为 $[0,5]$，有重叠；活动 $c$ 开始的时间窗口为 $[2,3]$，完全被包含；活动 $d$ 开始的时间窗口为 $[0,3]$，有重叠。因此，与活动 $e$ 同时进行的活动可能有 $b,c,d$。}
+\DSAnswerStep{活动的时间余量 $d(i)=v_l(j)-v_e(i)-w(i,j)$。$d(j)=v_l(5)-v_e(4)-1=6$；$d(b)=v_l(2)-v_e(1)-5=5$；$d(c)=v_l(6)-v_e(3)-1=5$；$d(h)=v_l(7)-v_e(6)-1=5$。其他非关键活动的时间余量更小。故时间余量最大的活动是 $j$，其时间余量是 6。}
+\begin{dsflowanswerstep}
+活动 $b$ 的最晚开始时间为 $v_l(2)-\operatorname{duration}(b)=10-5=5$。现于时刻 6 开始，已延迟 1 个单位时间，这将导致工程延期。为保证工程不延期，\bookcircled{1}\enspace\textbf{调整 $b$ 的持续时间：}若 $b$ 在时刻 6 开始，则事件 2 的最早发生时间变为 $6+w(b)$。后续事件 5 的最早发生时间为 $6+w(b)+k=6+w(b)+2$。要使工程不延期，需满足 $6+w(b)+2\le 12$，解得 $w(b)\le 4$。因此 $b$ 的持续时间最多为 4。\bookcircled{2}\enspace\textbf{不调整 $b$ 的持续时间：}若 $b$ 的持续时间仍为 5，它在时刻 6 开始，%

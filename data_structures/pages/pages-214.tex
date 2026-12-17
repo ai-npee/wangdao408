@@ -1,0 +1,39 @@
+% Source page: pages-214; closes 6.2 and starts 6.3 graph traversal and BFS.
+\bookanswer{【解答】}
+\begin{booksteps}
+\item 算法的基本设计思想：
+
+采用邻接矩阵表示有向图时，一行中 1 的个数为该行对应顶点的出度，一列中 1 的个数为该列对应顶点的入度。使用一个初值为零的计数器记录 K 顶点的个数。对图 \texttt{G} 的每个顶点，根据邻接矩阵计算其出度 \texttt{outdegree} 和入度 \texttt{indegree}。若 \texttt{outdegree-indegree>0}，则输出该顶点且计数器加 1。最后返回计数器的值。
+\item 用 C 语言描述的算法：
+\begin{dsbalancedcode}
+int printVertices(MGraph G){
+//采用邻接矩阵存储，输出 K 顶点，返回个数
+    int indegree,outdegree,k,m,count=0;
+    for(k=0;k<G.numVertices;k++){
+        indegree=outdegree=0;
+        for(m=0;m<G.numVertices;m++)     //计算顶点的出度
+            outdegree+=G.Edge[k][m];
+        for(m=0;m<G.numVertices;m++)     //计算顶点的入度
+            indegree+=G.Edge[m][k];
+        if(outdegree>indegree){
+            printf("%c",G.VerticesList[k]);
+            count++;
+        }
+    }
+    return count;                      //返回 K 顶点的个数
+}
+\end{dsbalancedcode}
+\end{booksteps}
+\Needspace{80bp}
+\booksection{图的遍历}\label{sec:graph-traversal}
+\begin{booktext}
+\textbf{图的遍历}是指从图中某一顶点出发，按照某种搜索策略，沿着图中的边访问所有顶点，且每个顶点仅被访问一次。注意到树是一种特殊的图，因此树的遍历可视为图遍历的一种特例。图的遍历算法是求解连通性问题、拓扑排序、关键路径等图算法的基础。
+
+与树的遍历相比，\textbf{图的遍历要复杂得多}，因为图中任意一个顶点都可能与其余多个顶点相邻接。访问某个顶点后，沿着某条路径继续搜索时，可能再次回到该顶点。为避免重复访问，遍历过程中需记录已访问过的顶点，通常设置一个辅助数组 \texttt{visited[]} 来标记各顶点是否已被访问。图的遍历主要有两种基本算法：\textbf{广度优先搜索}和\textbf{深度优先搜索}。
+\end{booktext}
+\booksubsection{广度优先搜索}\label{subsec:graph-breadth-first-search}
+\begin{booktext}
+广度优先搜索（Breadth-First-Search, BFS）\textbf{类似于树的层序遍历}。其\textbf{基本思想}是：首先访问起始顶点 $v$，然后从 $v$ 出发，依次访问 $v$ 的所有未被访问过的邻接顶点 $w_1,w_2,\ldots,w_i$；随后依次访问 $w_1,w_2,\ldots,w_i$ 的所有尚未访问过的邻接顶点；再从这些访问过的顶点出发，访问它们所有未被访问过的邻接顶点，直至图中所有可达顶点都被访问为止。若此时图中仍有未被访问的顶点，则另选一个未访问的顶点作为新的起始点，重复上述过程，直至图中所有顶点均被访问。Dijkstra 单源最短路径算法和 Prim 最小生成树算法也应用了类似的思想。
+
+换句话说，广度优先搜索以起始顶点 $v$ 为中心，按路径长度递增的顺序访问所有从 $v$ 可达的顶点，即先访问距离为 1 的顶点，再访问距离为 2 的顶点，以此类推。BFS 是一种分层遍历过程：每完成一层的访问，便会处理下一层的所有顶点，而不会沿已访问路径回溯，因此通常以非递归方式实现。BFS 算法\textbf{必须借助一个辅助队列}，用于暂存当前层顶点的下一层邻接顶点。
+\end{booktext}

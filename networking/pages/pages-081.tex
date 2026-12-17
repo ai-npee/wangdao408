@@ -1,0 +1,29 @@
+% Source page: pages-081
+\NetProofPage
+\begin{booktext}
+可见，若采用信道划分机制，节点之间的通信要么共享时间，要么共享空间，要么两者兼有；而若采用随机访问控制机制，则节点在发送时既不预留时间，也不独占频段。因此，随机介质访问控制实质上是\bookbold{将广播信道动态地转化为点到点信道}的机制。
+\end{booktext}
+\bookpoint{ALOHA 协议}
+\begin{booktext}
+ALOHA 协议分为纯 ALOHA 协议和时隙 ALOHA 协议两种。
+\end{booktext}
+\NetParenStart
+\NetParenPoint{纯 ALOHA 协议}
+\begin{booktext}
+纯 ALOHA 协议的\bookbold{基本思想}：当总线形网络中的任一站点需要发送数据时，可立即发送，无须事先检测信道状态。若在一段时间内未收到确认，则认为传输过程中发生了冲突。此时，该站点需等待一段随机时间后重传，直至发送成功。
+
+\bookfigref{fig:pure-aloha-principle} 展示了纯 ALOHA 协议的工作原理。假设所有帧长度固定，帧长不用比特数表示，而用发送该帧所需的时间表示，图中以 \(T_0\) 表示这一时间。
+\end{booktext}
+\bookfigure{figures/pure_aloha_principle}{一个纯 ALOHA 协议的工作原理}{fig:pure-aloha-principle}
+\begin{booktext}
+在\bookfigref{fig:pure-aloha-principle} 的示例中，站 1 发送帧 1 时，其他站点均未发送数据，因此帧 1 成功传输。但随后站 2 和站 \(N-1\) 发送的帧 2 与帧 3 在时间上部分重叠，发生冲突。发生冲突的各站必须重传，但不能立即重传（否则会再次冲突），而是等待一段随机时间后再尝试。若重传仍冲突，则重复此过程，直至成功。图中其他帧的发送情况为：帧 4 成功，帧 5 与帧 6 发生冲突。
+
+由于冲突概率较高，该协议的吞吐量很低。为克服这一缺点，提出了时隙 ALOHA 协议。
+\end{booktext}
+\NetParenPoint{时隙 ALOHA 协议}
+\begin{booktext}
+时隙 ALOHA 协议将时间划分为等长的时隙（Slot），并要求所有站点同步时钟。站点只能在每个时隙的起始时刻发送帧，且一帧的发送时间必须小于或等于一个时隙长度。这种约束减少了发送的随意性，从而降低了冲突概率，提高了信道利用率。
+
+\bookfigref{fig:slotted-aloha-principle} 展示了两个站点的时隙 ALOHA 协议工作原理。每个帧到达后，通常需在缓存中等待不足一个时隙的时间，才能在下一个时隙开始时发送。若在一个时隙内有两个或更多帧待发，则它们将在下一可用时隙同时发送，导致冲突。冲突后的重传策略与纯 ALOHA 协议类似。
+\end{booktext}
+\bookfigure{figures/slotted_aloha_principle}{两个站点的时隙 ALOHA 协议的工作原理}{fig:slotted-aloha-principle}

@@ -1,0 +1,26 @@
+% Source page: pages-134
+\NetProofPage
+\bookquestion{下列有关数据报和虚电路的叙述中，错误的是（\quad）。}
+\bookchoices[mode=vertical]{数据报方式中，若某个节点因故障而丢失分组，则其他分组仍可正常传输}{数据报方式中，每个分组独立地进行路由选择和转发，不同分组之间没有必然联系}{虚电路方式中，属于同一条虚电路的分组按照同一路由转发}{尽管虚电路方式是面向连接的，但它并不保证分组的有序到达}
+\bookquestion{下列关于虚电路和数据报的叙述中，正确的是（\quad）。}
+\bookchoices[mode=vertical]{虚电路是一种分组交换技术，但不能按照存储转发的方式工作}{虚电路的连接是临时性连接，当会话结束时就释放这种连接}{数据报服务不提供可靠传输，但可以保证分组的有序到达}{数据报服务中，每个分组都必须携带源地址和目的地址}
+\bookquestion{下列关于虚电路的说法中，正确的是（\quad）。}
+\bookchoices[mode=vertical]{虚电路依赖其他协议实现差错控制}{采用虚电路方式发送分组时，分组首部都必须包含目的地址}{虚电路结合了电路交换的思想，适合对实时性要求较高的长时间通信}{多站点同时使用一段物理链路实行虚电路交换会产生冲突，无法正常通信}
+\bookquestion{下列关于虚电路的说法中，正确的是（\quad）。}
+\bookchoices[mode=vertical]{虚电路和电路交换一样，在数据传输前要建立物理连接}{虚电路中间节点发生故障后，可沿其他路径继续通信，无须重新建立连接}{虚电路中只有建立连接的分组需要携带源地址和目的地址}{在虚电路上传送的同一个会话的数据分组可以走不同的路径}
+\bookquestion{下列 4 种传输方式中，由网络负责差错控制和流量控制，分组按顺序被递交的是（\quad）。}
+\bookchoices[mode=two]{电路交换}{报文交换}{虚电路分组交换}{数据报分组交换}
+\bookquestion{下列各种描述中，（\quad）不是软件定义网络（SDN）的特点。}
+\bookchoices[mode=two]{控制与转发功能分离}{控制平面集中化}{接口开放可编程}{Openflow 取代了路由协议}
+\bookquestion{下列关于 SDN（软件定义网络）的描述中，错误的是（\quad）。}
+\wdrow{I.\quad SDN 是近年来出现的一种新型物理网络结构}
+\wdrow{II.\quad OpenFlow 交换机基于“流表”来转发分组}
+\wdrow{III.\quad SDN 远程控制器位于 OpenFlow 交换机中}
+\wdrow{IV.\quad OpenFlow 可视为 SDN 的控制层面与数据层面的通信接口}
+\bookchoices[mode=four]{I 和 III}{I 和 IV}{II 和 IV}{I、III 和 IV}
+\bookquestion{\bookbold{【2011 统考真题】}TCP/IP 模型的网络层提供的是（\quad）。}
+\bookchoices[mode=two]{无连接、不可靠的数据报服务}{无连接、可靠的数据报服务}{有连接、不可靠的虚电路服务}{有连接、可靠的虚电路服务}
+\bookquestion{\bookbold{【2020 统考真题】}下列关于虚电路网络的叙述中，错误的是（\quad）。}
+\bookchoices[mode=vertical]{可以确保数据分组传输顺序}{需要为每条虚电路预分配带宽}{建立虚电路时需要进行路由选择}{依据虚电路号（VCID）进行数据分组转发}
+\NetOpenQuestion \bookbold{【2022 统考真题】}在 SDN 网络体系结构中，SDN 控制器向数据平面的 SDN 交换机下发%
+\NetLayerQuestionTail

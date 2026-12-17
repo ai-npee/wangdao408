@@ -1,0 +1,42 @@
+% Source page: pages-086; first line completes answer 12.
+因为有首指针，所以适合删除首结点；因为有队尾指针，所以适合在其后插入结点。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+因为非循环双链表只带队首指针，所以在执行入队操作时需要修改队尾结点的指针域，而查找队尾结点需要 $O(n)$ 的时间。选项 B、C 和 D 均可在 $O(1)$ 的时间内找到队首和队尾。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+因为在队头做出队操作，为便于删除队首元素，所以总是选择链头作为队头。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+队列采用链式存储时，删除元素要从表头删除，通常仅需修改头指针，但若队列中仅有一个元素，则队尾指针也需要被修改，仅有一个元素时，删除后队列为空，需要修改队尾指针为 \texttt{rear=front}。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+插入操作时，先将结点 \texttt{x} 插入到链表尾部，再让 \texttt{rear} 指向这个结点 \texttt{x}。选项 C 的做法不够严密，因为是队尾，所以队尾 \texttt{x->next} 必须置为空。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+依题意，入队操作是在队尾进行，即链表表头。题中已明确说明链表只设头指针，即没有头结点和尾指针，入队后，循环单链表必须保持循环的性质，在只带头指针的循环单链表中寻找表尾结点的时间复杂度为 $O(n)$，所以入队的时间复杂度为 $O(n)$。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+此类题可对各选项进行模拟，假设队列为 $\mathrm{Q}_1$ 和 $\mathrm{Q}_2$。对于选项 A，元素依次入队 $\mathrm{Q}_1$，然后依次出队。对于选项 B，5 最先出队，只可能是 $1,2,3,4$ 入队 $\mathrm{Q}_1$，5 入队 $\mathrm{Q}_2$，然后 5 出队，只能得到 $5,1,2,3,4$。对于选项 C，$1,2,5$ 入队 $\mathrm{Q}_1$，$3,4$ 入队 $\mathrm{Q}_2$，然后按要求出队。选项 D 的分析同选项 C。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+使用排除法。先看可由输入受限的双端队列产生的序列：设右端输入受限，$1,2,3,4$ 依次左入，则依次左出可得 $4,3,2,1$，排除选项 A；左出、右出、左出、左出可得到 $4,1,3,2$，排除选项 B；再看可由输出受限的双端队列产生的序列：设右端输出受限，$1,2,3,4$ 依次左入、左入、右入、左入，依次左出可得到 $4,2,1,3$，排除选项 D。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+本题的队列实际上是一个输出受限的双端队列，如\bookfigref{fig:deque-output-restricted} 所示。A 操作：$a$ 左入（或右入）、$b$ 左入、$c$ 右入、$d$ 右入、$e$ 右入。B 操作：$a$ 左入（或右入）、$b$ 左入、$c$ 右入、$d$ 左入、$e$ 右入。D 操作：$a$ 左入（或右入）、$b$ 左入、$c$ 左入、$d$ 右入、$e$ 左入。C 操作：$a$ 左入（或右入）、$b$ 右入、因 $d$ 未出，此时只能入队，$c$ 怎么进都不可能在 $b$ 和 $a$ 之间。
+
+【另解】初始时队列为空，第 1 个元素 $a$ 左入（或右入）后，第 2 个元素 $b$ 无论是左入还是右入都必与 $a$ 相邻，而选项 C 中 $a$ 与 $b$ 不相邻，不合题意。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+根据题意，第一个元素进入队列后存储在 \texttt{A[0]} 处，此时 \texttt{front} 和 \texttt{rear} 值都为 0。入队时因为要执行 \texttt{(rear+1)\%n} 操作，所以若入队后指针指向 0，则 \texttt{rear} 初值为 \texttt{n-1}，而因为第一个元素在 \texttt{A[0]} 中，插入操作只改变 \texttt{rear} 指针，所以 \texttt{front} 为 0 不变。
+\end{booktext}
+\booknotice{\bookcircled{1} 循环队列是指顺序存储的队列，而不是指逻辑上的循环，如循环单链表表示的队列不能称为循环队列。\bookcircled{2} \texttt{front} 和 \texttt{rear} 的初值并不是固定的。}

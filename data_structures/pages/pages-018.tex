@@ -1,0 +1,40 @@
+% Source page: pages-018
+因此，删除操作的平均时间复杂度为 $O(n)$。
+
+可见，顺序表的插入和删除操作的时间开销\textbf{主要耗费在移动元素上}，而移动元素的个数取决于操作位置。\bookfigref{fig:sequential-list-insertion} 显示了顺序表插入和删除操作前、后的状态，以及数据元素在存储空间中的位置和表长变化。\booksubfigref{fig:sequential-list-insertion}{1}将第 4～7 个元素从后往前依次后移一位，为新元素腾出位置。\booksubfigref{fig:sequential-list-insertion}{2}将第 5～7 个元素从前往后依次前移一位，填补删除后的空缺。
+\end{booktext}
+\bookfigure{figures/sequential-list-insertion}{顺序表的插入和删除}{fig:sequential-list-insertion}
+\bookpoint{按值查找（顺序查找）}
+\begin{booktext}
+在顺序表 \texttt{L} 中查找第一个值等于 \texttt{e} 的元素，返回其位序；若未找到，则返回 0。
+\end{booktext}
+\begin{bookcode}
+int LocateElem(SqList L,ElemType e){
+    int i;
+    for(i=0;i<L.length;i++)
+        if(L.data[i]==e)
+            return i+1;    //下标为 i 的元素值等于 e，返回其位序 i+1
+    return 0;              //查找失败
+}
+\end{bookcode}
+\begin{booktext}
+\textbf{最好情况：}目标元素在表头（$i=1$），比较 1 次，时间复杂度为 $O(1)$。
+
+\textbf{最坏情况：}目标元素在表尾或不存在，需要比较 $n$ 次，时间复杂度为 $O(n)$。
+
+\textbf{平均情况：}设目标元素在第 $i$ 位的概率为 $p_i=1/n$，则平均比较次数为
+\[
+\sum_{i=1}^{n} p_i\cdot i = \sum_{i=1}^{n} \frac{1}{n}\cdot i = \frac{1}{n}\frac{n(n+1)}{2}=\frac{n+1}{2}
+\]
+
+因此，按值查找的平均时间复杂度为 $O(n)$。
+
+顺序表的\textbf{按序号查找}非常简单，直接通过数组下标访问即可，时间复杂度为 $O(1)$。
+\end{booktext}
+\booksubsection{本节试题精选}\label{subsec:sequential-list-questions}
+\bookgroup{单项选择题}
+\bookquestion{\bookkai{下列叙述中，（\quad ）是顺序存储结构的优点。}}\label{q:sequential-list-01}
+\bookchoices[mode=two]{\bookkai{存储密度大}}{\bookkai{插入运算方便}}{\bookkai{删除运算方便}}{\bookkai{方便地运用于各种逻辑结构的存储表示}}
+\bookquestion{\bookkai{下列关于顺序表的叙述中，正确的是（\quad ）。}}\label{q:sequential-list-02}
+\bookchoices[mode=vertical]{\bookkai{顺序表可以利用一维数组表示，因此顺序表与一维数组在逻辑结构上是相同的}}{\bookkai{在顺序表中，逻辑上相邻的元素物理位置上不一定相邻}}{\bookkai{顺序表和一维数组一样，都可以进行随机存取}}{\bookkai{在顺序表中，每个元素的类型不必相同}}
+\bookquestion{\bookkai{通常说顺序表具有随机存取的特性，指的是（\quad ）。}}\label{q:sequential-list-03}

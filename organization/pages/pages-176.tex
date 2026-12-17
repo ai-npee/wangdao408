@@ -1,0 +1,55 @@
+\begin{bookcircledsteps}
+\setcounter{enumi}{5}
+\item 操作数长度指定方式不同：AT\&T 格式在指令助记符后加后缀，表明操作数大小，“b”表示 byte（字节）、“w”表示 word（字）或“l”表示 long（双字）；Intel 格式则在内存操作数前使用“byte ptr”、“word ptr”或“dword ptr”显式指定长度。
+\end{bookcircledsteps}
+\booknotice{在 x86 体系结构中，32 或 64 位都是由 16 位扩展来的，因此 word（字）始终表示 16 位。}
+\begin{booktext}
+\booktabref{tab:att-vs-intel-format}所示为 AT\&T 格式与 Intel 格式的指令对比。其中，mov 指令用于在寄存器与内存之间或寄存器之间传送数据；lea 指令用于将\bookbold{有效地址}（而非内存内容）加载到寄存器。
+\end{booktext}
+\orgbooktable{AT\&T 格式指令和 Intel 格式指令的对比}{tab:att-vs-intel-format}{%
+\begin{tabular}{l|l|l}\toprule
+\multicolumn{1}{c|}{\bookbold{AT\&T 格式}}&\multicolumn{1}{c|}{\bookbold{Intel 格式}}&\multicolumn{1}{c}{\bookbold{含\qquad 义}}\\\midrule
+\texttt{mov \$100, \%eax}&\texttt{mov eax, 100}&$100\to\mathrm{R[eax]}$\\\hline
+\texttt{mov \%eax, \%ebx}&\texttt{mov ebx, eax}&$\mathrm{R[eax]}\to\mathrm{R[ebx]}$\\\hline
+\texttt{mov \%eax, (\%ebx)}&\texttt{mov [ebx], eax}&$\mathrm{R[eax]}\to\mathrm{M[R[ebx]]}$\\\hline
+\texttt{mov \%eax, -8(\%ebp)}&\texttt{mov [ebp-8], eax}&$\mathrm{R[eax]}\to\mathrm{M[R[ebp]-8]}$\\\hline
+\texttt{lea 8(\%edx,\%eax,2), \%eax}&\texttt{lea eax, [edx+eax*2+8]}&$\mathrm{R[edx]}+\mathrm{R[eax]}*2+8\to\mathrm{R[eax]}$\\\hline
+\texttt{movl \%eax, \%ebx}&\texttt{mov dword ptr [ebx], eax}&32 位 $\mathrm{R[eax]}\to\mathrm{M[R[ebx]]}$\\\bottomrule
+\end{tabular}}
+\begin{booktext}
+{\wdsize{8.2}{10.3}注：R[r] 表示寄存器 r 的内容，M[addr] 表示主存单元 addr 的内容，$\to$ 或 $\gets$ 表示信息传送方向。}
+
+两种汇编格式的相互转换并不复杂，历年统考真题通常采用 Intel 格式。
+\end{booktext}
+\booksubsection{选择语句的机器级表示}\label{subsec:machine-level-selection}
+\begin{booktext}
+常见的选择结构语句有 if-then、if-then-else 等。编译器通过\bookbold{条件码（标志位）设置指令和各类条件转移指令}来实现程序中的选择结构。条件码描述了最近算术或逻辑运算操作的结果属性，程序通过检测这些标志位来决定是否执行条件分支。常用的条件码有 CF、ZF、SF 和 OF。
+
+常见的算术逻辑运算指令（add, sub, imul, or, and, shl, inc, dec, not, sal 等）在执行时会自动设置条件码。此外，cmp 和 test 指令专门用于设置条件码，它们执行相应的运算（cmp 相当于 sub，test 相当于 and），但不保存结果，仅根据运算结果更新标志位。
+
+之前介绍的 j\textit{condition} 条件转移指令，就是根据条件码 ZF、OF 或 SF 来实现转移的。
+
+if-else 语句的通用形式如下：
+\end{booktext}
+\begin{bookannotatedcode}
+if(test_expr)         //test_expr 为条件测试表达式
+    ¤textbf«then_statement»    //当 test_expr 为真时，执行 then_statement 语句
+else
+    ¤textbf«else_statement»    //当 test_expr 为假时，执行 else_statement 语句
+\end{bookannotatedcode}
+\begin{booktext}
+在 C 语言中，test\_expr 是一个整数表达式，其值为 0 时表示“假”，非 0（包括负数）时表示“真”。两个分支语句（then\_statement 或 else\_statement）中只会执行其中一个。
+
+这种通用形式可以被翻译成如下等价的 goto 语句形式：
+\end{booktext}
+\begin{bookannotatedcode}
+t=test_expr;          //暂存测试表达式的结果
+if(!t)                //若条件为假（t=0）
+    goto false;       //转移至 false 标签，进入假分支
+¤textbf«then_statement»        //真分支：仅当 t≠0 时执行
+goto done;            //执行完真分支后，跳过假分支，转移至结束点
+false:                //假分支入口标签
+¤textbf«else_statement»        //假分支：仅当 t=0 时执行
+done:                 //整个 if-else 结构的结束点
+\end{bookannotatedcode}
+

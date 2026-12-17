@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.54bp,font=\wdsize{7.6}{9},>=Stealth]
+\input{figures/ch4_exercise_devices}
+\pic[scale=1.13]at(0,74){reviewpc};
+\draw[fill=white](147,60)--(147,77)--(154,81)--(163,77)--(163,63)--(154,58)--cycle;
+\draw[fill=black!15](147,77)--(154,74)--(163,77)--(154,81)--cycle;
+\draw(154,74)--(154,58) (148,73)--(153,71) (148,70)--(153,68);
+\node at(0,89){甲};\node at(155,89){乙};
+\draw[->](0,57)--(0,0) (155,58)--(155,0);
+\draw[->](0,48)--node[pos=.46,sloped,above,inner sep=.75bp]{seq=501, 200B数据}(91,42);
+\draw[->](155,31)--node[pos=.53,sloped,above,inner sep=.7bp]{seq=601, ack\_seq=501, rcvwnd=500B}(0,17);
+\draw[->](0,17)--(26,8);
+\foreach \n/\y in {0/48,1/17}{\fill(0,\y)circle(1.7bp);\node[anchor=east,inner sep=3.3bp]at(0,\y){\(t_\n\)};}
+\node[anchor=east]at(-1,3){时间};
+\end{tikzpicture}

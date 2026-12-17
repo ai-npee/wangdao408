@@ -1,0 +1,37 @@
+% Source page: pages-093; opening list item continues p92.
+\item \textbf{边界条件}（递归出口）：确保递归在有限步内终止。
+\end{bookbullets}
+递归的精髓在于能否将原问题转化为\textbf{属性相同但规模更小}的问题。
+\booktrack{栈在函数调用中的作用和工作原理（2015、2017）}
+在递归调用过程中，系统为每一层调用的返回地址、局部变量及形参等信息分配存储空间，这些信息被保存在递归工作栈中。因此，递归深度过大时容易导致\textbf{栈溢出}。此外，递归效率低下的主要原因是\textbf{存在大量重复计算}。以 $n=5$ 为例，其递归调用过程如\bookfigref{fig:fibonacci-recursion} 所示。
+\end{booktext}
+\bookfigure{figures/fibonacci-recursion}{\texttt{F(5)} 的递归执行过程}{fig:fibonacci-recursion}
+\begin{booktext}
+显然，在该过程中，\texttt{F(3)} 被计算2次，\texttt{F(2)} 被计算3次。\texttt{F(1)} 被调用5次，\texttt{F(0)} 被调用3次。由此可见，递归虽然代码简洁、易于理解，但存在明显的性能缺陷。在\bookxref{ch:trees}{第5章}讨论树的遍历时，采用递归可使代码极为简洁，但初学者往往难以清晰理解其执行过程。若希望深入理解递归的底层实现机制，可参考《编译原理》教材中关于运行时栈与活动记录的相关内容。
+
+任何递归算法均可转换为非递归算法，通常需借助显式栈来模拟递归调用过程。
+\end{booktext}
+\Needspace{52bp}
+\booksubsection{队列在层次遍历中的应用}\label{subsec:queue-breadth-first}
+\begin{dssidetext}[230bp]
+在信息处理中，有一类典型问题需要逐层或逐行处理。解决这类问题的常用策略是：在处理当前层的同时，将下一层的元素按序加入待处理队列。队列正适用于此类场景，因其先进先出的特性，能够自然地保存后续待处理元素的顺序。以二叉树的层次遍历为例（见\bookfigref{fig:breadth-first-traversal-example}），可清晰体现队列的应用价值。\booktabref{tab:breadth-first-traversal} 展示了该遍历过程的具体执行步骤。
+\end{dssidetext}%
+\DSSideFigure[182bp]{figures/breadth-first-traversal-example}{二叉树}{fig:breadth-first-traversal-example}
+\booktable{层次遍历二叉树的过程}{tab:breadth-first-traversal}{%
+\begin{tabular}{c|c|c|c}
+\toprule
+\makebox[28bp]{序\quad 号}&\makebox[68bp]{说\quad 明}&\makebox[31bp]{队\quad 内}&\makebox[76bp]{队\quad 外}\\\hline
+1&$A$ 入&$A$&\\\hline
+2&$A$ 出，$BC$ 入&$BC$&$A$\\\hline
+3&$B$ 出，$D$ 入&$CD$&$AB$\\\hline
+4&$C$ 出，$EF$ 入&$DEF$&$ABC$\\\hline
+5&$D$ 出，$G$ 入&$EFG$&$ABCD$\\\hline
+6&$E$ 出，$HI$ 入&$FGHI$&$ABCDE$\\\hline
+7&$F$ 出&$GHI$&$ABCDEF$\\\hline
+8&$GHI$ 出&&$ABCDEFGHI$\\\bottomrule
+\end{tabular}}
+\begin{booktext}
+该过程可简要描述如下：
+\end{booktext}
+\begin{bookcircledsteps}
+\item 将根结点入队。

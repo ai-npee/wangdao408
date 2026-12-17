@@ -1,0 +1,41 @@
+% Source page: pages-198
+\NetProofPage
+\NetRoutingChoice{不更新自己的路由表}
+\bookquestion{对路由选择协议的一个要求是必须能够快速收敛，所谓“路由收敛”是指（\quad）。}
+\setcounter{wdoption}{0}
+\NetRoutingChoice{路由器能把分组发送到预定的目标}
+\NetRoutingChoice{路由器处理分组的速度足够快}
+\NetRoutingChoice{网络设备的路由表与网络拓扑结构保持一致}
+\NetRoutingChoice{能把多个子网聚合成一个超网}
+\bookquestion{下列关于 RIP 和 OSPF 协议的叙述中，错误的是（\quad）。}
+\setcounter{wdoption}{0}
+\NetRoutingChoice{RIP 和 OSPF 协议都是网络层协议}
+\NetRoutingChoice{在进行路由信息交换时，RIP 中的路由器仅向自己相邻的路由器发送信息，OSPF 协议中的路由器向本自治系统中的所有路由器发送信息}
+\NetRoutingChoice{在进行路由信息交换时，RIP 中的路由器发送的信息是整个路由表，OSPF 协议中的路由器发送的信息只是路由表的一部分}
+\NetRoutingChoice{RIP 的路由器不知道全网的拓扑结构，OSPF 协议的任何一个路由器都知道自己所在区域的拓扑结构}
+\bookquestion{OSPF 协议使用（\quad）分组来保持与其邻居的连接。}
+\bookchoices[mode=two]{Hello}{Keepalive}{SPF（最短路径优先）}{LSU（链路状态更新）}
+\bookquestion{以下关于 OSPF 协议的描述中，最准确的是（\quad）。}
+\setcounter{wdoption}{0}
+\NetRoutingChoice{OSPF 协议根据链路状态法计算最佳路由}
+\NetRoutingChoice{OSPF 协议是用于自治系统之间的外部网关协议}
+\NetRoutingChoice{OSPF 协议不能根据网络通信情况动态地改变路由}
+\NetRoutingChoice{OSPF 协议只适用于小型网络}
+\bookquestion{在 OSPF 协议中，划分区域的最主要目的是（\quad）。}
+\bookchoices[mode=two]{减少路由表的大小}{减少洪泛法交换的通信量}{增加路由选择的灵活性}{增加网络的安全性}
+\bookquestion{下列关于 OSPF 协议特征的描述中，错误的是（\quad）。}
+\setcounter{wdoption}{0}
+\NetRoutingChoice{OSPF 协议将一个自治域划分成若干域，有一种特殊的域称为主干区域}
+\NetRoutingChoice{域之间通过区域边界路由器互连}
+\NetRoutingChoice{在自治系统中有 4 类路由器：区域内部路由器、主干路由器、区域边界路由器和自治域边界路由器}
+\NetRoutingChoice{主干路由器不能兼作区域边界路由器}
+\bookquestion{BGP 交换的网络可达性信息是（\quad）。}
+\bookchoices[mode=two]{到达某个网络所经过的路径}{到达某个网络的下一跳路由器}{到达某个网络的链路状态摘要信息}{到达某个网络的最短距离及下一跳路由器}
+\bookquestion{RIP、OSPF 协议、BGP 的路由选择过程分别使用（\quad）。}
+\setcounter{wdoption}{0}
+\NetRoutingChoice{路径向量协议、链路状态协议、距离向量协议}
+\NetRoutingChoice{距离向量协议、路径向量协议、链路状态协议}
+\NetRoutingChoice{路径向量协议、距离向量协议、链路状态协议}
+\NetRoutingChoice{距离向量协议、链路状态协议、路径向量协议}
+\bookquestion{从数据封装的角度看，下列（\quad）协议属于 TCP/IP 模型的应用层。}
+\wdrow{\makebox[88bp][l]{I.\enspace OSPF}\makebox[92bp][l]{II.\enspace RIP}\makebox[90bp][l]{III.\enspace BGP}\makebox[98bp][l]{IV.\enspace ICMP}}

@@ -1,0 +1,50 @@
+% Source page: pages-257
+\NetProofPage
+\bookquestion{B}
+\begin{booktext}
+TCP 使用滑动窗口机制来进行流量控制。在 ACK 应答信息中，TCP 在接收端用 ACK 加上接收方允许接收数据范围的最大值回送给发送方，发送方把这个最大值当作发送窗口值，表明发送端在未收到确认之前可以发送的最大字节数，即 2000B。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+TCP 的确认序号是指明接收方下一次希望收到的报文段的数据部分第一个字节的编号，可以看出，前一个已收到的报文段的最后一个字节的编号为 99，所以选项 C 正确。报文段的序号是其数据部分第一个字节的编号。选项 A、B 不正确，因为有可能已收到的这个报文段的数据部分不止一个字节，则报文段的编号就不为 99，但可以说编号为 99 的字节已收到。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+两端主机在发出建立 TCP 连接的请求时，会在 TCP 首部写入 MSS（最大报文段长度）选项，告诉对方自己的接口能够适应的 MSS 的大小，然后在二者之间选择一个较小的值投入使用，此后 TCP 将以 MSS 的大小对数据进行分割发送。MSS 是在三次握手时计算得出的。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+TCP 让每个发送方仅发送正确数量的数据，保持网络资源被利用但又不会过载。为了避免网络拥塞和接收方缓冲区溢出，TCP 发送方在任意时刻可以发送的最大数据流是接收方允许的窗口和拥塞窗口中的最小值。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+TCP 为每个连接设有一个持续计时器，只要发送方收到对方的零窗口通知，就启动持续计时器。若计时器超时，则发送一个零窗口探测报文段，而对方就在确认这个探测报文段时给出现在的窗口值。若窗口值仍然为零，则发送方收到确认报文段后就重新设置持续计时器。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+在 40Gb/s 的线路上传送数据，每秒可传送 \(5\times10^9\)B 的数据，TCP 的序号字段有 32 位，共有 \(2^{32}\) 个不同的序号，则可发送的时间是 \(2^{32}/(5\times 10^9)=0.859\)s \(=859\)ms。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+拥塞窗口是发送端根据网络拥塞情况确定的窗口值。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+参与 TCP 连接的两个进程中的任何一个都能提出释放连接的请求。
+\end{booktext}
+\bookquestion{A、C}
+\begin{booktext}
+TCP 使用三次握手来建立连接，第一次握手时，A 发给 B 的 TCP 报文中应置其首部 SYN 位为 1，并选择序号 seq\(=X\)，表明传送数据时的第一个数据字节的序号是 \(X\)；在第二次握手中，即 B 接收到报文后，发给 A 的确认报文段中应使 SYN\(=1\)、ACK\(=1\)，且序号 \(\mathrm{ACK}_{X+1}=1\)（ACK 的下标为捎带的序号），同时告诉自己选择的序号 seq\(=Y\)。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+在 TCP 的“三次握手”中，第二次握手时，SYN 和 ACK 均被置为 1。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+TCP 采用三报文握手建立连接，其中第一个报文是 TCP 连接请求，第二个报文是对 TCP 连接请求的确认，第三个报文是对 TCP 连接请求确认的确认。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+A 向 B 发送的第一个 SYN 段虽然不携带数据，但仍会消耗一个序号 211，A 向 B 发送的第 4 次挥手报文段的 seq 等于 985，说明之前发送的数据的序号为 212～984，因为在断开连接时发送
+\end{booktext}

@@ -1,0 +1,59 @@
+\begin{booksteps}
+\item \bookkai{I/O 软件}。主要包括设备驱动程序、I/O 管理程序以及用户应用程序等，负责实现 CPU 与 I/O 设备之间的信息交换。
+\item \bookkai{I/O 硬件}。包括外部设备、设备控制器、I/O 接口以及 I/O 总线等。其中，设备控制器负责控制外设的具体操作，I/O 接口则实现与主机总线的连接。
+\end{booksteps}
+\begingroup
+\let\orgnormalionum\thesubsection
+\renewcommand{\thesubsection}{*\orgnormalionum}
+\booksubsection{外部设备}\label{subsec:io-external-devices}
+\endgroup
+\begin{booktext}
+常见的外部设备主要包括键盘、鼠标、显示器、打印机、磁盘存储器和光盘存储器等。
+\end{booktext}
+\bookpoint{输入设备}
+\orgcomponent{键盘}
+\begin{booktext}
+键盘是最常用的输入设备，用于输入字符、数字及各种控制命令。
+\end{booktext}
+\orgcomponent{鼠标}
+\begin{booktext}
+鼠标是一种定位输入设备，能够将用户的操作映射为屏幕上的光标位置，实现人机交互。
+\end{booktext}
+\bookpoint{输出设备}
+\orgcomponent{显示器}
+\begin{booktext}
+按显示器类型，显示器可分为阴极射线管（CRT）、液晶显示器（LCD）和发光二极管（LED）等。显示器以点阵方式工作，其主要性能参数包括：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{屏幕尺寸}：以对角线长度表示，单位为英寸，常见规格为 12～32 英寸。
+\item \bookkai{分辨率}：分辨率指屏幕上可显示的像素总数，常表示为“宽度$\times$高度”，如 $1920\times1080$ 等。
+\item \bookkai{色彩深度}：表示每个像素所能呈现的颜色数量。在黑白显示器中体现为\bookbold{灰度级}（如 8 位对应 256 级）；在彩色显示器中，通常采用 24 位真彩色（约 1677 万种颜色）或更高。
+\item \bookkai{刷新机制}：由于像素发光持续时间极短，必须周期性重绘整屏图像，以维持画面稳定。
+\item \bookkai{刷新频率}：刷新频率指每秒刷新屏幕的次数。人眼通常在刷新频率高于 30Hz 时才不会感知闪烁，现代显示器一般支持 60～120Hz。
+\end{booksteps}
+\booktrack{显存刷新带宽的计算（2010）}
+\begin{booksteps}
+\setcounter{enumi}{5}
+\item \bookkai{显示存储器}（\bookbold{VRAM}，即\bookkai{刷新存储器}）：用于存储一帧完整的图像数据。其容量与带宽可按以下公式计算：
+\[
+\begin{gathered}
+\text{VRAM 容量}=\text{分辨率}\times\text{色彩深度（位数）}\\
+\text{VRAM 带宽}=\text{分辨率}\times\text{色彩深度（位数）}\times\text{帧频}
+\end{gathered}
+\]
+\end{booksteps}
+\orgcomponent{打印机}
+\begin{booktext}
+打印机用于将计算机的输出结果打印到纸张等介质上。按工作原理可分为以下几类：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{针式打印机}。属于点阵式击打打印机，通过打印针撞击色带在纸张上形成字符。其优点是支持多层复写（如发票打印）、耗材便宜；缺点是噪声大、分辨率低、速度慢。
+\item \bookkai{喷墨式打印机}。通过精确喷射微小墨滴形成图像，基于青、品红、黄三基色的混合原理实现高质量彩色打印，广泛应用于家庭和办公场景。
+\item \bookkai{激光打印机}。结合激光扫描与静电成像技术。计算机输出的数字信号经调制后控制激光束，在感光鼓上形成静电潜像，再经过显影、转印和定影等步骤，将图像牢固地呈现在纸张上。其特点是打印速度快、质量高、处理能力强，广泛应用于办公环境。
+\end{booksteps}
+\bookpoint{外部存储器（辅存）}
+\orgcomponent{磁表面存储器}
+\begin{booktext}
+利用磁性材料涂覆在金属或塑料基片上存储信息，典型代表包括硬盘、软盘、磁带和磁鼓等。
+\end{booktext}
+

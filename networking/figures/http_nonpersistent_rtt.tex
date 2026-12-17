@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=.868bp,y=.99bp,font=\wdsize{7.05}{8.35},line width=.56bp,>=Stealth]
+\input{figures/ch4_exercise_devices}
+\pic[scale=.99]at(63,150){reviewpc};
+\draw[fill=black!25](153,147)--(153,162)--(163,169)--(174,164)--(174,147)--(164,141)--cycle;
+\draw[fill=black!10](153,162)--(164,157)--(174,164)--(163,169)--cycle;
+\draw[fill=black!19](164,157)--(164,141)--(174,147)--(174,164)--cycle;
+\draw(155,158)--(160,156) (155,155)--(158,154);
+\node at(62,173){万维网客户}; \node at(165,173){万维网服务器};
+\draw[->](63,138)--(63,10);\draw[->](163,138)--(163,10);
+\draw[->](63,134)--(163,112);
+\draw[->](163,111)--(63,88);
+\draw[->](63,87)--(163,64);
+\draw[fill=black!20,draw=none](63,41)--(163,64)--(163,50)--(63,27)--cycle;
+\draw[fill=white](100,40)--(104,48)--(104,44)--(126,49)--(127,45)--(104,40)--(104,36)--cycle;
+\node[rotate=13]at(108,54){HTTP响应报文};
+\draw[<->](54,134)--(54,88);\draw[<->](54,88)--(54,41);
+\draw(48,41)--(63,41);
+\draw[decorate,decoration={brace,amplitude=2bp}](165,64)--(165,50) node[midway,right=5bp]{传输文档时间};
+\foreach \y/\lab in {134/发起TCP连接,88/HTTP请求报文,27/整个文档收到}{
+\draw[->](48,\y)--(63,\y);\node[anchor=east,inner sep=1.3bp]at(48,\y){\lab};}
+\node[anchor=east,inner sep=1.3bp]at(54,111){RTT};\node[anchor=east,inner sep=1.3bp]at(54,65){RTT};
+\node at(63,4){时间};\node at(163,4){时间};
+\end{tikzpicture}
+

@@ -1,0 +1,27 @@
+% Source page: pages-052
+\oschoicehalfnext{为进程分配 CPU}{将进程插入就绪队列}
+\bookquestion{下列关于进程和程序的叙述中，错误的是（\quad）。}\label{ex:os-process-program-misstatement}
+\bookchoices[mode=vertical]{一个进程在其生命周期中可执行多个程序}{一个进程在同一时刻可执行多个程序}{一个程序的多次运行可形成多个不同的进程}{一个程序的一次执行可产生多个进程}
+\bookquestion{下列选项中，导致创建新进程的操作是（\quad）。}\label{ex:os-new-process-operations}
+\osromangridtwo{用户登录}{高级调度发生时}{操作系统响应用户提出的请求}{用户打开了一个浏览器程序}
+\bookchoices[mode=four]{仅 I 和 IV}{仅 II 和 IV}{I、II 和 IV}{全部}
+\bookquestion{操作系统是根据（\quad）来对并发执行的进程进行控制和管理的。}\label{ex:os-process-control-basis}
+\bookchoices[mode=four]{进程的基本状态}{进程控制块}{多道程序设计}{进程的优先权}
+\bookquestion{在任何时刻，一个进程的状态变化（\quad）引起另一个进程的状态变化。}\label{ex:os-process-state-dependency}
+\bookchoices[mode=four]{必定}{一定不}{不一定}{不可能}
+\bookquestion{在单处理器系统中，若同时存在 10 个进程，则处于就绪队列中的进程最多有（\quad）个。}\label{ex:os-ready-queue-maximum}
+\bookchoices[mode=four]{1}{8}{9}{10}
+\bookquestion{一个进程释放了一台打印机，它可能改变（\quad）的状态。}\label{ex:os-printer-release-state}
+\bookchoices[mode=two]{自身进程}{输入/输出进程}{另一个等待打印机的进程}{所有等待打印机的进程}
+\bookquestion{系统进程所请求的一次 I/O 操作完成后，将使进程状态从（\quad）。}\label{ex:os-system-io-completion-state}
+\bookchoices[mode=two]{运行态变为就绪态}{运行态变为阻塞态}{就绪态变为运行态}{阻塞态变为就绪态}
+\bookquestion{一个进程的基本状态可以从其他两种基本状态转变过去，这个基本的状态一定是（\quad）。}\label{ex:os-process-inbound-states}
+\bookchoices[mode=four]{运行态}{阻塞态}{就绪态}{终止态}
+\bookquestion{在分时系统中，通常处于（\quad）的进程最多。}\label{ex:os-time-sharing-majority-state}
+\bookchoices[mode=four]{运行态}{就绪态}{阻塞态}{终止态}
+\bookquestion{并发进程失去封闭性，是指（\quad）。}\label{ex:os-process-loss-of-closure}
+\bookchoices[mode=vertical]{多个相对独立的进程以各自的速度向前推进}{并发进程的执行结果与速度无关}{并发进程执行时，在不同时刻发生的错误}{并发进程共享变量，其执行结果与速度有关}
+\bookquestion{通常用户进程被建立后，（\quad）。}\label{ex:os-process-after-creation}
+\bookchoices[mode=vertical]{便一直存在于系统中，直到被操作人员撤销}{随着进程运行的正常或不正常结束而撤销}{随着时间片轮转而撤销与建立}{随着进程的阻塞或者唤醒而撤销与建立}
+\bookquestion{进程在处理器上执行时，（\quad）。}\label{ex:os-process-execution-relation}
+\bookchoices[mode=vertical]{进程之间是无关的，具有封闭特性}{进程之间都有交互性，相互依赖、相互制约，具有并发性}{具有并发性，即同时执行的特性}{进程之间可能是无关的，但也可能是有交互性的}

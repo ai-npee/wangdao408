@@ -1,0 +1,46 @@
+% Printed body page 69, continuation of answer 23.
+0x8049824，所以 phone 的起始地址为 0x8049828。结构体 x 的存放方式如\bookxref{tab:struct-cont-info}{下}所示。
+\end{booktext}
+\bookgrid{%
+\orgmaptarget{tab:struct-cont-info}{%
+\begin{tabular}{c|*{4}{>{\centering\arraybackslash}m{58bp}|}}
+\cline{2-5}
+地址&8049820H&8049821H&8049822H&8049823H\\\cline{2-5}
+&char&&&\\\cline{2-5}
+地址&8049824H&8049825H&8049826H&8049827H\\\cline{2-5}
+&\multicolumn{4}{|l|}{\makebox[58bp]{post}}\\\cline{2-5}
+地址&8049828H&8049829H&804982AH&804982BH\\\cline{2-5}
+&phone&&&\\\cline{2-5}
+\end{tabular}}}
+\organswer{D}{ex:float-q24}
+\begin{booktext}
+对于选项 A 和 B，int 型的有效位数不会超过 31 位，float 型的有效位数比 double 型的小得多，因此都能精确转换为具有 53 位有效位的 double 型。对于选项 C，$12345<1024\times16=2^{14}$，因此 12345 对应的二进制的位数一定小于 14，因此可精确转换为具有 24 位有效位的 float 型。对于选项 D，$\mathrm{f}=1234.5$，转换为 int 型后，小数点后面的数字丢失，因此与原来的 f 不相等。
+\end{booktext}
+\organswer{B}{ex:float-q25}
+\begin{booktext}
+整数与整数运算，结果为整数，所以 m/2 的结果为 6。实数与整数运算，结果为实数，所以 a/2 的结果为 6.3，相加为 12.3。C 语言的输出格式可使输出值保留小数点后 6 位，输出为 12.300000。
+\end{booktext}
+\organswer{D}{ex:float-q26}
+\begin{booktext}
+$X$ 的浮点数格式为 00, 111; 00, 11101（分号前为阶码，分号后为尾数），$Y$ 的浮点数格式为 00, 101; 00, 10100。然后根据浮点数的加法步骤进行运算。
+\end{booktext}
+\begin{bookcircledsteps}
+\item 对阶。$X$、$Y$ 阶码相减，即 $00,111-00,101=00,111+11,011=00,010$，可知 $X$ 的阶码比 $Y$ 的阶码大 2（这一步可直接目测）。根据小阶码向大阶码看齐的原则，将 $Y$ 的阶码加 2，尾数右移 2 位，将 $Y$ 变为 00, 111; 00, 00101。
+\item 尾数相加。即 $00,11101+00,00101=01,00010$，尾数相加结果符号位为 01，因此需要右规。
+\item 规格化。将尾数右移 1 位，阶码加 1，得 $X+Y$ 为 01, 000; 00, 10001。
+\item 判断溢出。阶码符号位为 01，说明发生溢出。
+\end{bookcircledsteps}
+\begin{booktext}
+本题容易误选选项 B、C，因为选项 B、C 本身并无计算错误，只是它们不是最终结果，选项 B 少了第 3 步和第 4 步，选项 C 少了第 4 步。
+\end{booktext}
+\organswer{B}{ex:float-q27}
+\begin{booktext}
+题中三种数据类型强制类型转换的顺序为 int\orgarrow{}float\orgarrow{}double。若将 float 型转换为 int 型，小数位部分会被舍去，int 型是精确到 32 位的整数，而 float 型只保存到 $1+23$ 位，因此一个 32 位的 int 型整数在转换为 float 型时可能有损失，具体判断方法如下：先将 int 型整数转换为二进制真值，然后将真值写为 $\pm1.x\ldots x\times2^n$ 的形式，若小数点后的位数超过 23 位，则转换为 float 型会发生精度损失。本题中 $\mathrm{i}=785$，转换为二进制真值为 $1.100010001\times2^9$，小数点后只有 9 位，不会发生精度损失，说法 I 正确。对于说法 II，将 float 型的 f 转换为 int 型，小数点后的数位丢失，结果非真。double 型的精度和范围都比 float 型的大，float 型转换为 double 型不会有损失，说法 III 正确。对于说法 IV，初看似乎没有问题，但浮点运算 $\mathrm{d}+\mathrm{f}$ 时需要对阶，对阶后 f 的尾数有效位被舍去而变为 0，因此 $\mathrm{d}+\mathrm{f}$ 仍然为 d，再减去 d 后结果为 0，结果非真。注意，从 int 型转换为 float 型时，虽然不会发生溢出，但由于尾数位数的关系，可能有数据舍入，影响精度，而转换为 double 型则能保留精度。
+\end{booktext}
+\organswer{A}{ex:float-q28}
+\begin{booktext}
+本题的目的在于考查 IEEE 754 单精度浮点数的表示。首先先将 x 转换为二进制数，即 $-1000.01=-1.000\ 01\times2^3$，然后计算阶码 $E$，根据 IEEE 754 单精度浮点数格式，有 $E-127=3$，因此 $E=130$，转换为二进制数，即 1000 0010。最后，根据 IEEE 754 标准，最高位的 1 是被隐藏的。
+
+IEEE 754 单精度浮点数格式：符号（1 位）$+$ 阶码（8 位）$+$ 尾数（23 位）。
+\end{booktext}
+

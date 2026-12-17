@@ -1,0 +1,27 @@
+% Source page: pages-259; network adjacency-list realization and routing costs, then answer 11 opening.
+\begin{booktext}
+其数据类型定义如下：
+\end{booktext}
+\bookcodefile{listings/ospf-link-state-list-applied-answer.c}
+\begin{booktext}
+对应表的链式存储结构示意图如\bookxref{fig:ospf-linked-records-applied-answer-10}{下图}所示。
+\end{booktext}
+\begin{bookmap}
+\booktargettop{fig:ospf-linked-records-applied-answer-10}{\input{figures/ospf-linked-records-applied-answer-10}}
+\end{bookmap}
+\DSAnswerStep{计算结果如\bookxref{tab:ospf-route-costs-applied-answer-10}{下表}所示。}
+\bookgrid{\booktargettop{tab:ospf-route-costs-applied-answer-10}{%
+\begin{tabular}{c|c|l|c}
+\noalign{\hrule height .8bp}
+ &目 的 网 络&\multicolumn{1}{c|}{路\quad 径}&代价（费用）\\\hline
+步骤 1&192.1.1.0/24&直接到达&1\\\hline
+步骤 2&192.1.5.0/24&R1$\to$R3$\to$192.1.5.0/24&3\\\hline
+步骤 3&192.1.6.0/24&R1$\to$R2$\to$192.1.6.0/24&4\\\hline
+步骤 4&192.1.7.0/24&R1$\to$R2$\to$R4$\to$192.1.7.0/24&8\\
+\noalign{\hrule height .8bp}
+\end{tabular}}}
+\end{dsanswersteps}
+\bookanswer{\bookhei{【解答】}}
+\begin{dsanswersteps}
+\begin{dsflowanswerstep}
+Prim 算法属于贪心策略。算法从一个任意的顶点开始，一直长大到覆盖图中的所有顶点%

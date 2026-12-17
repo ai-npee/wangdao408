@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.57bp,font=\wdsize{7.4}{9},>=stealth]
+\input{figures/question_devices}
+\tikzset{ascloud/.style={fill=black!36,cloud,cloud puffs=9,cloud puff arc=119,aspect=2.1,inner sep=1bp}}
+\node[ascloud,minimum width=44bp,minimum height=21bp](a)at(-86,48){AS1};
+\node[ascloud,minimum width=25bp,minimum height=14bp](b)at(-21,63){AS2};
+\node[ascloud,minimum width=25bp,minimum height=14bp](c)at(37,63){AS3};
+\node[ascloud,minimum width=37bp,minimum height=23bp](d)at(98,46){AS5};
+\node[ascloud,minimum width=110bp,minimum height=37bp]at(11,36){};
+\node at(14,26){AS4};
+\draw(-66,49)--(b)--(c)--(83,44) (-66,49)--(-42,35)--(-21,43)--(-5,28)--(13,46)--(31,31)--(47,49)--(68,31)--(83,44);
+\foreach \x/\y in {-66/49,-42/35,-21/43,-5/28,13/46,31/31,47/49,68/31,83/44}{\pic[scale=.53]at(\x,\y){router};}
+\draw[->,line width=.9bp](-74,62).. controls(-38,82)and(51,79)..(90,58);
+\draw[->,line width=.9bp](-78,33).. controls(-46,7)and(50,6)..(94,29);
+\node[draw,inner sep=2bp]at(9,86){经过2个AS};
+\node at(10,4){优先选择经过1个AS的BGP路由};
+\end{tikzpicture}

@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.64bp,>=Stealth,t/.style={inner sep=0bp,font=\fontsize{7.6bp}{8.4bp}\selectfont}]
+\draw (0,0)rectangle(108,84.5) (54,0)--(54,84.5);
+\foreach \y in {12,24,36,48}{\draw(0,\y)--(108,\y);}
+\node[t]at(27,6){键}; \node[t]at(81,6){逻辑地址};
+\node[t]at(27,18){An Qi}; \node[t]at(27,30){Bao Rong}; \node[t]at(27,42){Chen Lin};
+\draw (150,0)rectangle(258,107.5) (204,0)--(204,107.5);
+\foreach \y in {12,24,36,48,60,72,84}{\draw(150,\y)--(258,\y);}
+\node[t]at(177,6){姓名}; \node[t]at(231,6){其他属性}; \node[t]at(177,18){An Qi};
+\node[t]at(177,30){An Kang}; \node[t]at(177,66){Bao Rong}; \node[t]at(177,95.75){\(\vdots\)};
+\foreach \from/\to in {18/12,30/60}{
+ \fill(102.5,\from)circle(1.05bp);
+ \draw[->] (102.5,\from)--(150,\to);
+}
+\node[t]at(54,91){索引表};\node[t]at(204,114){逻辑文件};
+\end{tikzpicture}

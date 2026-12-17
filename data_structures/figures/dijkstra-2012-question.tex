@@ -1,0 +1,6 @@
+% Source page: pages-240; directed weighted question 29 graph.
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,font=\wdsize{7.7}{9.2},every node/.style={inner sep=1bp}]
+\tikzset{dv/.style={circle,draw,minimum size=14bp,inner sep=0bp,line width=.65bp}}
+\foreach \id/\x/\y in {a/0/0,b/38/18,c/38/-20,d/81/18,e/81/-20,f/122/0}{\node[dv](\id)at(\x,\y){$\id$};}
+\foreach \from/\to/\weight/\side in {a/b/2/above left,a/c/5/below left,b/c/1/left,b/d/3/above,c/d/3/above left,c/e/4/below,c/f/1/above,d/e/1/left,d/f/4/above right,e/f/1/below right}{\draw[->](\from)--node[\side]{\weight}(\to);}
+\end{tikzpicture}

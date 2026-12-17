@@ -1,0 +1,45 @@
+% Source page: pages-284; editable shared geometry for the rooted double-rotation schematics.
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,font=\wdsize{7.8}{9.1},every node/.style={inner sep=.8bp}]
+\tikzset{tn/.style={circle,draw,minimum size=14bp,inner sep=0bp,line width=.65bp}}
+\def\subtree#1#2#3#4#5{%
+ \draw(#1)--(#2,#3);
+ \draw({#2-9},#3)rectangle({#2+9},{#3-16});
+ \draw({#2-9},{#3-12})--({#2+9},{#3-12});\node at(#2,{#3-6}){#4};\node at(#2,{#3-21}){$#5$};}
+\begin{scope}[xscale=\DSAVLDblDirection]
+ \node[tn](a)at(0,-12){$A$};\node[tn](b)at(-17,-31){$B$};\draw(a)--(b);
+ \node at(-10,-13){$\DSAVLDblBalance$};\node at(-28,-31){0};
+ \subtree{a}{20}{-27}{A\DSAVLDblOther}{H}
+ \subtree{b}{-29}{-50}{B\DSAVLDblChild}{H}
+ \subtree{b}{-4}{-50}{B\DSAVLDblOther}{H}
+\end{scope}
+\ifnum\DSAVLDblDirection=1 \node at(-4,-80){(a)};\fi
+\node at(-3,-96){\booksubfig{插入结点前}};
+\begin{scope}[shift={(92,0)},xscale=\DSAVLDblDirection]
+ \node[tn](a)at(0,0){$A$};\node[tn](b)at(-18,-20){$B$};\node[tn](c)at(0,-45){$C$};\draw(a)--(b)--(c);
+ \node at(-12,0){$\DSAVLDblHigh$};\node at(-31,-19){$\DSAVLDblBMid$};\node at({10*\DSAVLDblDirection},-45){1};
+ \subtree{a}{22}{-13}{A\DSAVLDblOther}{H}
+ \subtree{b}{-31}{-40}{B\DSAVLDblChild}{H}
+ \ifnum\DSAVLDblDirection=1
+  \subtree{c}{-12}{-64}{CL}{H}\subtree{c}{20}{-64}{CR}{H-1}
+ \else
+  \subtree{c}{-20}{-64}{CR}{H-1}\subtree{c}{12}{-64}{CL}{H}
+ \fi
+ \draw[->,double=black!15,double distance=1.6bp,line width=.38bp](-6,-20)to[out=85,in=105](12,-21);
+ \draw[->,double=black!15,double distance=1.6bp,line width=.38bp](-12,-40)to[out=95,in=85](-27,-38);
+\end{scope}
+\node at(90,-96){\booksubfig{插入结点导致不平衡}};
+\begin{scope}[shift={(188,0)}]
+ \node[tn](c)at(0,-7){$C$};
+ \node at(-11,-7){0};
+ \ifnum\DSAVLDblDirection=1
+  \node[tn](a)at(-19,-28){$B$};\node[tn](b)at(20,-28){$A$};
+  \subtree{a}{-33}{-49}{BL}{H}\subtree{b}{40}{-49}{AR}{H}
+ \else
+  \node[tn](a)at(-19,-28){$A$};\node[tn](b)at(20,-28){$B$};
+  \subtree{a}{-33}{-49}{AL}{H}\subtree{b}{40}{-49}{BR}{H}
+ \fi
+ \draw(c)--(a) (c)--(b);\node at(-30,-28){0};\node at(34,-28){$-1$};
+ \subtree{a}{-7}{-49}{CL}{H}\subtree{b}{16}{-49}{CR}{H-1}
+\end{scope}
+\node at(191,-96){\booksubfig{\DSAVLDblCaption}};
+\end{tikzpicture}

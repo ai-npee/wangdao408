@@ -1,0 +1,34 @@
+% Source page: pages-330; hash applied answer 07 continuation and chapter 7 wrap-up.
+\bookgrid{\booktargettop{tab:hash-square-probe-2024-applied-07}{
+{\wdsize{8.2}{10}\setlength{\tabcolsep}{5.5bp}\renewcommand\arraystretch{1.2}
+\begin{tabular}{|c*{11}{|c}|}
+\multicolumn{1}{c}{\makebox[48bp]{散列地址}}&\multicolumn{1}{c}{0}&\multicolumn{1}{c}{1}&\multicolumn{1}{c}{2}&\multicolumn{1}{c}{3}&\multicolumn{1}{c}{4}&\multicolumn{1}{c}{5}&\multicolumn{1}{c}{6}&\multicolumn{1}{c}{7}&\multicolumn{1}{c}{8}&\multicolumn{1}{c}{9}&\multicolumn{1}{c}{10}\\\hline
+关键字&11&&14&7&&20&9&&&3&18\\\hline
+\end{tabular}}}}
+\begin{booktext}
+\hangindent=36bp\hangafter=0\noindent 装填因子 $\alpha=7/11$。
+\end{booktext}
+\DSAnswerStep{$H(14)=9$，和关键字 3 比较，不命中；$H_1(14)=(9+1)\mathbin{\%}11=10$，和 18 比较，不命中；$H_2(14)=(9+4)\mathbin{\%}11=2$，和 14 比较，命中。因此，关键字比较序列是 3, 18, 14。}
+\DSAnswerStep{$H(8)=2$，和关键字 14 比较，不命中；$H_1(8)=(2+1)\mathbin{\%}11=3$，和 7 比较，不命中；$H_2(8)=(2+4)\mathbin{\%}11=6$，和 9 比较，不命中；$H_3(8)=(2+9)\mathbin{\%}11=0$，和 11 比较，不命中；$H_4(8)=(2+16)\mathbin{\%}11=7$，是空位置，确认查找失败。因此，确认查找失败时的散列地址是 7。}
+\end{dsanswersteps}
+\booksummarytitle{归纳总结}{sec:search-chapter-summary}
+\begin{booktext}
+本章的核心考点是平均查找长度（ASL），以度量各种查找算法的性能。查找算法依赖于特定的查找结构，而查找结构由相同数据类型的记录构成，因此其性能差异最终源于数据结构类型的不同。虽然各类查找算法的 ASL 都采用加权平均的形式，但其具体取值因结构而异。
+
+查找成功的平均查找长度 $\mathrm{ASL}_{\text{成功}}=\displaystyle\sum_{i=1}^{n}p_i c_i$。
+
+查找失败的平均查找长度 $\mathrm{ASL}_{\text{不成功}}=\displaystyle\sum_{j=0}^{n}q_j c_j$。
+
+设一个查找集合中已有 $n$ 个数据元素，每个元素的查找概率为 $p_i$，查找成功的比较次数为 $c_i$（$i=1,2,\cdots,n$）；不在此集合中的数据元素分布在由这 $n$ 个元素划分出的 $n+1$ 个失败区间内，每个区间的查找概率为 $q_j$，查找失败的比较次数为 $c_j$（$j=0,1,\cdots,n$）。因此，对某一特定查找算法的查找成功的 $\mathrm{ASL}_{\text{成功}}$与查找失败的 $\mathrm{ASL}_{\text{不成功}}$，通常是综合考虑还是分开考虑呢？
+
+若综合考虑，即 $\displaystyle\sum_{i=1}^{n}p_i+\sum_{j=0}^{n}q_j=1$，若所有元素查找概率相等，则有 $p_i=q_j=\dfrac{1}{2n+1}$；若分开考虑，即 $\displaystyle\sum_{i=1}^{n}p_i=1,\quad\sum_{j=0}^{n}q_j=1$，若所有元素查找概率相等，则有 $p_i=\dfrac1n$，$q_j=\dfrac{1}{n+1}$。
+
+虽然综合考虑更为全面，但在实际应用中大多是分开考虑的，通常分别计算 $\mathrm{ASL}_{\text{成功}}$或 $\mathrm{ASL}_{\text{不成功}}$。这是因为查找失败的概率分布往往未被明确给出，容易被忽略。但读者仍需注意：两种计算方式的结果不同，考试中务必仔细审题，按要求作答，以免失误。
+\end{booktext}
+\booksummarytitle{思维拓展}{sec:majority-element-extension}
+\begin{booktext}
+本章介绍了几种基本的查找算法，在实际中又会碰到怎样的查找问题呢？
+
+题目：数组中有一个数字出现的次数超过了数组长度的一半，请找出这个数字。读者也许会想到先进行排序，位于位置 $(n+1)/2$ 的数即要找的数，这样最小时间复杂度就为 $O(n\log_2 n)$；若进行散列查找，数字的范围又未知，则应如何将时间复杂度控制在 $O(n)$内呢？
+\end{booktext}
+\booknotice[提\quad 示]{出现的次数超过数组长度的一半，表明这个数字出现的次数比其他数字出现的次数的总和还多。所以我们可以考虑每次删除两个不同的数，则在剩下的数中，待查找数字出现的次数仍然超过总数的一半。通过不断重复这个过程，不断排除其他的数字，最终剩下的都为同一个数字，即要找的数字。}

@@ -1,0 +1,42 @@
+% Source pages: pages-255 tail and pages-256.
+\begin{booktext}
+\bookkai{2）文件系统在操作系统中的地位如何？}
+
+文件系统是操作系统的核心子系统之一，负责对存储设备上的文件和目录进行统一管理，提供创建、读取、写入、删除、组织及保护等基本操作。它向上为应用程序和用户提供简洁、一致的抽象接口，屏蔽底层存储细节；向下则与设备驱动协同，高效调度物理存储资源。作为连接用户逻辑视图与物理存储之间的关键桥梁，文件系统在操作系统中扮演着承上启下的核心角色。
+\end{booktext}
+\booksubsection{本节习题精选}\label{subsec:os-file-system-basics-practice}
+\osplainquestiongroup{单项选择题}
+\bookquestion{\bookkai{UNIX 操作系统中，输入/输出设备视为（\enspace）。}}\label{ex:os-file-system-basics-mcq-01}
+\bookchoices[mode=four]{\bookkai{普通文件}}{\bookkai{目录文件}}{\bookkai{索引文件}}{\bookkai{特殊文件}}
+\bookquestion{\bookkai{下列说法中，（\enspace）属于文件的逻辑结构的范畴。}}\label{ex:os-file-system-basics-mcq-02}
+\bookchoices[mode=four]{\bookkai{连续文件}}{\bookkai{系统文件}}{\bookkai{链接文件}}{\bookkai{流式文件}}
+\bookquestion{\bookkai{文件的逻辑结构是为了方便（\enspace）而设计的。}}\label{ex:os-file-system-basics-mcq-03}
+\bookchoices[mode=two]{\bookkai{存储介质特性}}{\bookkai{操作系统的管理方式}}{\bookkai{主存容量}}{\bookkai{用户}}
+\bookquestion{\bookkai{下列关于逻辑结构为索引文件的索引表的叙述中，（\enspace）是正确的。}}\label{ex:os-file-system-basics-mcq-04}
+\oslongchoice{A}{索引表中每条记录的索引项可以有多个}
+\oslongchoice{B}{对索引文件存取时，必须先查找索引表}
+\oslongchoice{C}{索引表中含有索引文件的数据及其物理地址}
+\oslongchoice{D}{建立索引的目的之一是减少存储空间}
+\bookquestion{\bookkai{有一个顺序文件含有 10000 条记录，平均查找的记录数为 5000 个，采用索引顺序文件结构，则最好情况下平均只需约查找（\enspace）次记录。}}\label{ex:os-file-system-basics-mcq-05}
+\bookchoices[mode=four]{1000}{10000}{100}{500}
+\booksubsection{答案与解析}\label{subsec:os-file-system-basics-solutions}
+\osplainquestiongroup{单项选择题}
+\oskeepanswer{D}
+\begin{booktext}
+UNIX 操作系统中，所有设备都被视为特殊的文件，因为 UNIX 操作系统控制和访问外部设备的方式和访问一个文件的方式是相同的。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+逻辑文件有两种：无结构文件（流式文件）和有结构式文件。连续文件和链接文件都属于文件的物理结构，而系统文件是按文件用途分类的。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+文件结构包括逻辑结构和物理结构。逻辑结构是用户组织数据的结构形式，数据组织形式来自需求，而物理结构是操作系统组织物理存储块的结构形式。
+
+因此说，逻辑文件的组织形式取决于用户，物理结构的选择取决于文件系统设计者针对硬件结构（如磁带介质很难实现链接结构和索引结构）所采取的策略（选项 A 和 B）。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+索引文件由逻辑文件和索引表组成，对索引文件存取时，必须先查找索引表。索引项只包含每条记录的长度和在逻辑文件中的起始位置。每条记录都有一个索引项，因此提高了存储代价。
+\end{booktext}
+% The final answer crosses to p257.

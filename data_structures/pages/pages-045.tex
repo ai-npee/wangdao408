@@ -1,0 +1,52 @@
+% Source page: pages-045.
+\DSLongQuestion{【2012 统考真题】假定采用带头结点的单链表保存单词，当两个单词有相同的后缀时，可共享相同的后缀存储空间，例如，\texttt{loading} 和 \texttt{being} 的存储映像如\bookxref{fig:question-shared-word-suffix}{下图}所示。}\label{q:linked-applied-18}
+\begin{bookmap}
+\leavevmode\booktarget{fig:question-shared-word-suffix}\input{figures/q-shared-word-suffix}
+\end{bookmap}
+\begin{dsquestionbody}
+设 \texttt{str1} 和 \texttt{str2} 分别指向两个单词所在单链表的头结点，链表结点结构为\DSInlineNode{data,next}，请设计一个时间上尽可能高效的算法，找出由 \texttt{str1} 和 \texttt{str2} 所指向两个链表共同后缀的起始位置（如\bookxref{fig:question-shared-word-suffix}{图}中字符 \texttt{i} 所在结点的位置 \texttt{p}）。要求：
+\end{dsquestionbody}
+\begin{dssubquestions}
+\item 给出算法的基本设计思想。
+\item 根据设计思想，采用 C 或 C++或 Java 语言描述算法，关键之处给出注释。
+\item 说明你所设计算法的时间复杂度。
+\end{dssubquestions}
+\DSLongQuestion{【2015 统考真题】用单链表保存 $m$ 个整数，结点的结构为\texttt{[data][link]}，且 $|\texttt{data}|\leqslant n$（$n$ 为正整数）。现要求设计一个时间上尽可能高效的算法，对于链表中 \texttt{data} 的绝对值相等的结点，仅保留第一次出现的结点而删除其余绝对值相等的结点。例如，若给定的单链表 \texttt{head} 如下：}\label{q:linked-applied-19}
+\begin{bookmap}
+\leavevmode\booktarget{fig:question-duplicates-before}\input{figures/q-list-duplicate-before}
+\end{bookmap}
+\begin{dsquestionbody}
+则删除结点后的 \texttt{head} 为
+\end{dsquestionbody}
+\begin{bookmap}
+\leavevmode\booktarget{fig:question-duplicates-after}\input{figures/q-list-duplicate-after}
+\end{bookmap}
+\begin{dsquestionbody}
+要求：
+\end{dsquestionbody}
+\begin{dssubquestions}
+\item 给出算法的基本设计思想。
+\item 使用 C 或 C++语言，给出单链表结点的数据类型定义。
+\item 根据设计思想，采用 C 或 C++语言描述算法，关键之处给出注释。
+\item 说明你所设计算法的时间复杂度和空间复杂度。
+\end{dssubquestions}
+\DSLongQuestion{【2019 统考真题】设线性表 $L=(a_1,a_2,a_3,\cdots,a_{n-2},a_{n-1},a_n)$ 采用带头结点的单链表保存，链表中的结点定义如下：}\label{q:linked-applied-20}
+\begin{bookcode}
+typedef struct node
+{   int data;
+    struct node*next;
+}NODE;
+\end{bookcode}
+\begin{dsquestionbody}
+请设计一个空间复杂度为 $O(1)$ 且时间上尽可能高效的算法，重新排列 $L$ 中的各结点，得到线性表 $L'=(a_1,a_n,a_2,a_{n-1},a_3,a_{n-2},\cdots)$。要求：
+\end{dsquestionbody}
+\begin{dssubquestions}
+\item 给出算法的基本设计思想。
+\item 根据设计思想，采用 C 或 C++语言描述算法，关键之处给出注释。
+\item 说明你所设计算法的时间复杂度。
+\end{dssubquestions}
+\booksubsection{答案与解析}\label{subsec:linked-list-answers}
+\bookgroup{单项选择题}
+\bookanswer{B}\label{a:linked-list-01}
+\begin{booktext}
+两种存储结构适用于不同的场合，不能简单地说谁好谁坏，说法 I 错误。链式存储用指针表%

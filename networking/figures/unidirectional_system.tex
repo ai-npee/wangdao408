@@ -1,0 +1,12 @@
+% Source page: pages-031
+\begin{tikzpicture}[x=1bp,y=-1bp,>=Stealth,line width=.7bp,
+ every node/.style={inner sep=1.2bp,font=\fontsize{7.8bp}{9bp}\selectfont}]
+\path[use as bounding box](0,0)rectangle(260,58);
+\foreach \x/\id/\w/\l in {16/src/33/信源,69/conv/33/变换器,124/ch/33/信道,182/inv/38/反变换器,244/sink/33/信宿}{
+ \node[draw,minimum height=18.5bp,minimum width=\w bp](\id)at(\x,9.25){\l};}
+\node[draw,minimum height=18.5bp,minimum width=33bp](noise)at(124,45){噪声源};
+\draw[->](src)--(conv);\draw[->](conv)--(ch);\draw[->](ch)--(inv);\draw[->](inv)--(sink);\draw[->](noise)--(ch);
+\draw[decorate,decoration={brace,amplitude=4bp,mirror}](8,20)--(76,20);
+\draw[decorate,decoration={brace,amplitude=4bp,mirror}](177,20)--(245,20);
+\node at(42,35){发送端};\node at(211,35){接收端};
+\end{tikzpicture}

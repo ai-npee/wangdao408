@@ -1,0 +1,21 @@
+\input{figures/heap-tree-vector-tools}
+\begin{tikzpicture}[dsheap,font=\wdsize{7.25}{9}]
+\begin{scope}
+ \DSHeapTree{87,45,78,32,17,65,53,09,63}
+ \node at(0,-86){(a)初始，尾部插入 63};
+\end{scope}
+\begin{scope}[xshift=92bp]
+ \DSHeapTree{87,45,78,32,17,65,53,09,63}
+ \draw[->]([xshift=2bp]n4.south)--([xshift=2bp,yshift=1bp]n9.north);
+ \node at(0,-86){(b)$63>32$，交换，32 下沉};
+\end{scope}
+\begin{scope}[xshift=184bp]
+ \DSHeapTree{87,45,78,63,17,65,53,09,32}
+ \draw[->]([xshift=-2bp,yshift=-1bp]n2.south west)--([xshift=-1bp,yshift=1bp]n4.north east);
+ \node at(0,-86){(c)$63>45$，交换，45 下沉};
+\end{scope}
+\begin{scope}[xshift=276bp]
+ \DSHeapTree{87,63,78,45,17,65,53,09,32}
+ \node at(0,-86){(d)调整完成};
+\end{scope}
+\end{tikzpicture}

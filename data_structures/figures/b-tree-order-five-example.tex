@@ -1,0 +1,23 @@
+% Source page: pages-305; 5-way tree and explicit external leaves.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.8}{9},>=stealth,every node/.style={inner sep=.4bp}]
+\tikzset{bx/.style={draw,rectangle,minimum height=12bp,line width=.67bp},nil/.style={draw,rectangle,minimum height=6.7bp,minimum width=4.7bp,line width=.48bp}}
+\def\bblock#1#2#3#4#5{\node[bx,minimum width=#4 bp](#1)at(#2,#3){#5};}
+\bblock{root}{110}{0}{20}{22}
+\bblock{l}{74}{-27}{29}{5\quad11}
+\bblock{r}{157}{-27}{29}{36\quad45}
+\bblock{a}{14}{-57}{27}{1\quad3}
+\bblock{b}{54}{-57}{41}{6\quad8\quad9}
+\bblock{c}{96}{-57}{28}{13\quad15}
+\bblock{d}{135}{-57}{28}{30\quad35}
+\bblock{e}{170}{-57}{28}{40\quad42}
+\bblock{f}{220}{-57}{60}{47\quad48\quad50\quad56}
+\draw[->](root.south west)--(l.north) (root.south east)--(r.north);
+\draw[->](l.south west)--(a.north) (l.south)--(b.north) (l.south east)--(c.north);
+\draw[->](r.south west)--(d.north) (r.south)--(e.north) (r.south east)--(f.north);
+\foreach \x in {1,14,27,34,46,61,74,82,95,110,121,135,148,156,170,183,190,206,221,235,250}{
+ \node[nil](empty)at(\x,-76){};
+ \draw[->](\x,-63)--(empty.north);}
+\draw[decorate,decoration={brace,amplitude=2.1bp}](255,6)--(255,-57);
+\node[anchor=west]at(261,-25){内部结点};
+\draw[->](269,-76)--(256,-76);\node[anchor=west]at(269,-76){外部结点};
+\end{tikzpicture}

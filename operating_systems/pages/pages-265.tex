@@ -1,0 +1,16 @@
+% Source page: pages-265.
+\booksubpoint{混合索引分配方式}
+\booktrack{混合索引分配的原理（2013）}
+\begin{booktext}
+为兼顾小、中、大乃至特大型文件的访问效率，需要\bookbold{根据文件大小动态选用最合适的分配策略}，在空间开销与访问性能之间取得最佳平衡，因此通常采用\bookkai{混合索引分配方式}。对于\bookbold{小文件}，为提升大量小文件的访问速度，可将其全部盘块地址直接存放在 inode（或 FCB）中，系统直接从中获取所有盘块地址，无须额外读取索引结构，即直接寻址。对于\bookbold{中型文件}，采用单级索引分配，inode 中存放一个索引块的地址，系统需要先读取该索引块，再从中获取文件的盘块地址，即一次间址。对于\bookbold{大型或特大型文件}，则分别采用两级和三级索引分配。UNIX 系统正是采用这种混合策略。在其索引节点中，共设有 13 个地址项，即 i.addr(0)～i.addr(12)，如\bookfigref{fig:os-unix-inode-address-index}所示。
+\end{booktext}
+\bookfigure{figures/os-04-15}{UNIX 系统的 inode 结构示意图}{fig:os-unix-inode-address-index}
+\booktrack{混合索引分配的相关计算（2010、2015、2018、2022）}
+\begin{booksteps}
+\item \bookkai{直接地址}。为了提升对小文件的检索速度，索引节点中设置了 10 个直接地址项，记为 i.addr(0)～i.addr(9)，每个项直接存放一个文件数据块的盘块号。假设每个盘块大小为 4KB，当文件不大于 40KB 时，则可直接从索引节点中读取该文件的全部盘块号。
+\item \bookkai{一次间接地址}。对于中、大型文件，仅靠直接地址显然无法满足需求。为此，索引节点中的地址项 i.addr(10)被设计为一次间接地址，用于实现\bookbold{一级索引分配}。一次间接地址指向一个专门的一次间址块（索引块），其中存放的是文件数据块的盘块号。一个索引块可容纳 1024 个盘块号，通过一次间接地址最多可寻址 \(1\mathrm K\times4\mathrm{KB}=4\mathrm{MB}\) 的数据。因此，同时使用直接地址和一次间址时，最大可表示的文件长度为 \(4\mathrm{MB}+40\mathrm{KB}\)。
+\end{booksteps}
+\booktrack{多级索引块的访问效率分析（2018、2022）}
+\begin{oscontinuedsteps}{3}
+\item \bookkai{多次间接地址}。当文件长度超过 \(4\mathrm{MB}+40\mathrm{KB}\) 时，还需要利用地址项 i.addr(11)作为二次间接地址，以实现\bookbold{两级索引分配}。二次间接地址指向文件的主索引块，该主索引块中的每一项又指向一个一次间址块，而每个一次间址块再指向 1024 个数据块。通过二次间接地址最多可寻址 \(1\mathrm K\times1\mathrm K\times4\mathrm{KB}=4\mathrm{GB}\) 的数据。因此，同时使用直接地址、一次间址和二次间址时，最大可表示的文件长度为 \(4\mathrm{GB}+4\mathrm{MB}+40\mathrm{KB}\)。同理，同时采用直接地址、一次间址、二次间址和三次间址时，最大可表示的文件长度为 \(4\mathrm{TB}+4\mathrm{GB}+4\mathrm{MB}+40\mathrm{KB}\)。
+\end{oscontinuedsteps}

@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.62bp,t/.style={font=\fontsize{7.45bp}{8.3bp}\selectfont,inner sep=0bp,align=center},>=Stealth]
+\draw(0,1.4)rectangle(44,82.5);
+\foreach \y in {15.8,35.2,49,68.9}{\draw(0,\y)--(44,\y);}
+\node[t]at(22,8.6){DCT 1}; \node[t]at(22,42.25){DCT 2}; \node[t]at(22,75.6){DCT \(n\)};
+\node[t]at(-6.5,41.5){设\\备\\控\\制\\表\\集\\合};
+\draw(111.5,0)rectangle(228,84.5);
+\foreach \i in {1,...,5}{\draw(111.5,{14.08*\i})--(228,{14.08*\i});}
+\foreach \y/\n in {7.04/设备类型type,21.13/{设备标识符：deviceid},35.2/{设备状态：等待/不等待 忙/闲},49.3/指向控制器表的指针,63.38/重复执行次数或时间,77.46/设备队列的队首指针}{
+ \node[t,anchor=west]at(119,\y){\n};
+}
+\draw[->,dashed](44,35.2)--(111.5,0); \draw[->,dashed](44,49)--(111.5,84.5);
+\end{tikzpicture}

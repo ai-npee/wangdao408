@@ -1,0 +1,58 @@
+% Source page: pages-088; leading code continuation is owned by pages-087.
+\bookanswer{【解答】}
+\begin{booktext}
+本题主要考查大家对队列和栈的特性与操作的理解。因为对队列的一系列操作不可能将其中的元素逆置，而栈可以将入栈的元素逆序提取出来，所以我们可以让队列中的元素逐个地出队，入栈；全部入栈后再逐个出栈，入队。
+
+算法的实现如下：
+\end{booktext}
+\begin{dsbalancedcode}
+void Inverser(Stack &S,Queue &Q){
+//本算法实现将队列中的元素逆置
+    while(!QueueEmpty(Q)){
+        x=DeQueue(Q);            //队列中全部元素依次出队
+        Push(S,x);               //元素依次入栈
+    }
+    while(!StackEmpty(S)){
+        Pop(S,x);                //栈中全部元素依次出栈
+        EnQueue(Q,x);            //再入队
+    }
+}
+\end{dsbalancedcode}
+\bookanswer{【解答】}
+\begin{booktext}
+利用两个栈 \texttt{S1} 和 \texttt{S2} 来模拟一个队列，当需要向队列中插入一个元素时，用 \texttt{S1} 来存放已输入的元素，即 \texttt{S1} 执行入栈操作。当需要出队时，则对 \texttt{S2} 执行出栈操作。因为从栈中取出元素的顺序是原顺序的逆序，所以必须先将 \texttt{S1} 中的所有元素全部出栈并入栈到 \texttt{S2} 中，再在 \texttt{S2} 中执行出栈操作，即可实现出队操作，而在执行此操作前必须判断 \texttt{S2} 是否为空，否则会导致顺序混乱。当栈 \texttt{S1} 和 \texttt{S2} 都为空时队列为空。
+
+总结如下：
+\end{booktext}
+\begin{booksteps}
+\item 对 \texttt{S2} 的出栈操作用作出队，若 \texttt{S2} 为空，则先将 \texttt{S1} 中的所有元素送入 \texttt{S2}。
+\item 对 \texttt{S1} 的入栈操作用作入队，若 \texttt{S1} 为满，则必须先保证 \texttt{S2} 为空，才能将 \texttt{S1} 中的元素全部插入 \texttt{S2} 中。
+\end{booksteps}
+\begin{booktext}
+入队算法：
+\end{booktext}
+\begin{dsbalancedcode}
+int EnQueue(Stack &S1,Stack &S2,ElemType e){
+    if(!StackOverflow(S1)){
+        Push(S1,e);
+        return 1;
+    }
+    if(StackOverflow(S1)&&!StackEmpty(S2)){
+        printf("队列为满");
+        return 0;
+    }
+    if(StackOverflow(S1)&&StackEmpty(S2)){
+        while(!StackEmpty(S1)){
+            Pop(S1,x);
+            Push(S2,x);
+        }
+    }
+    Push(S1,e);
+    return 1;
+}
+\end{dsbalancedcode}
+\begin{booktext}
+出队算法：
+\end{booktext}
+% One logical listing spans original printed pages 88–89.
+\bookcodefile{listings/two-stacks-dequeue.c}

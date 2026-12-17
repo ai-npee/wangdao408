@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,line join=round,every node/.style={font=\fontsize{7.5bp}{8.8bp}\selectfont,inner sep=1.1bp}]
+\fill[black!13](0,0)rectangle(86,50);
+\foreach \x in {0,11,...,55}{
+  \draw[fill=black!59,line width=.55bp](\x,50)--(\x+11,50)--(\x+44,0)--(\x+33,0)--cycle;
+}
+\foreach \x in {82,93,104,115,126,137,148,159,170,181}{
+  \draw[fill=black!28,line width=.55bp](\x,50)--(\x+11,50)--(\x+44,0)--(\x+33,0)--cycle;
+}
+\foreach \x in {44,55,66,77,88,99,110,127,138,149,160,171,182,193}{
+  \draw[->,line width=.7bp](\x,0)--(\x+40,50);
+}
+\draw[->,line width=.55bp](-15,50)--(247,50)node[right]{\(t\)};
+\draw[->,line width=.55bp](-15,0)--(247,0)node[right]{\(t\)};
+\node[anchor=east] at(-18,50){发送方};
+\node[anchor=east] at(-18,0){接收方};
+\draw[line width=.5bp](0,50)--(0,64.5) (84,50)--(84,64.5);
+\draw[<->,line width=.55bp](0,59)--(84,59)node[midway,fill=white]{\(T_{\mathrm D}+\mathrm{RTT}+T_{\mathrm A}\)};
+\draw[->,line width=.5bp](-18,59)--(0,59);
+\node[text=white,rotate=-55] at(18,31){分组};
+\draw[-{Triangle[length=5bp,width=3bp]},ultra thick](24,22)--(33,10);
+\node[text=white,rotate=49] at(66,32){ACK};
+\end{tikzpicture}%

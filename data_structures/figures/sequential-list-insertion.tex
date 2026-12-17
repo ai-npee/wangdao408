@@ -1,0 +1,37 @@
+% Vector drawing for the sample; array indices are stored values, not labels.
+\begin{tikzpicture}[x=0.375bp,y=-0.375bp,line width=.62bp,
+    every node/.style={font=\fontsize{8bp}{9bp}\selectfont,inner sep=0pt}]
+  \foreach \origin/\len in {0/8,489/7}{
+    \begin{scope}[shift={(\origin,0)}]
+      \foreach \row in {0,171}{
+        \node[anchor=east] at (-18,\row+21) {data};
+        \draw (0,\row) rectangle (42.25*\len,\row+42);
+        \foreach \j in {1,...,\len}{
+          \pgfmathtruncatemacro{\idx}{\j-1}
+          \node at (42.25*\j-21.125,\row-16) {\idx};
+          \draw (42.25*\j,\row) -- (42.25*\j,\row+42);
+        }
+      }
+      \foreach \n [count=\j from 0] in {25,34,57,16,48,09,63}
+        \node at (42.25*\j+21.125,21) {\n};
+    \end{scope}
+  }
+  \foreach \k in {3,...,7}
+    \draw[dash pattern=on 2.4bp off 1.6bp] (42.25*\k,45) -- (42.25*\k+42.25,171);
+  \foreach \k in {4,...,7}
+    \draw[dash pattern=on 2.4bp off 1.6bp] (489+42.25*\k,45) -- (489+42.25*\k-42.25,171);
+  \filldraw[fill=black!33] (126.75,171) rectangle (169,213);
+  \foreach \n [count=\j from 0] in {25,34,57,50,16,48,09,63}
+    \node at (42.25*\j+21.125,192) {\n};
+  \foreach \n [count=\j from 0] in {25,34,57,48,09,63}
+    \node at (489+42.25*\j+21.125,192) {\n};
+  \foreach \x/\n/\name in {0/50/插入,489/16/删除}{
+    \filldraw[fill=black!33] (\x+126.75,68) rectangle (\x+169,110);
+    \node at (\x+147.875,89){\n};
+    \node[anchor=east] at (\x+117,89){\name\n};
+  }
+  \draw[-latex] (147.875,69)--(147.875,42);
+  \draw[-latex] (636.875,39)--(636.875,68);
+  \node at (152,237){\booksubfig{插入新元素示例}};
+  \node at (605,237){\booksubfig{删除表中元素示例}};
+\end{tikzpicture}%

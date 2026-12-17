@@ -1,0 +1,36 @@
+% Source page: pages-228; starts with Q20 choices.
+\bookchoices[mode=four]{1E6FH}{2E6FH}{DE6FH}{EE6FH}
+\bookquestion{\bookkai{在决定页面大小时，选择较小的页面是为了减少（\enspace）。}}\label{ex:os-virtual-memory-mcq-21}
+\bookchoices[mode=four]{\bookkai{页表大小}}{\bookkai{缺页次数}}{\bookkai{I/O 开销}}{\bookkai{页内碎片}}
+\bookquestion{\bookkai{某虚拟存储器系统采用页式内存管理，使用 LRU 页面置换算法，考虑页面访问地址序列 1 8 1 7 8 2 7 2 1 8 3 8 2 1 3 1 7 1 3 7。假定内存容量为 4 个页面，开始时是空的，则页面失效次数是（\enspace）。}}\label{ex:os-virtual-memory-mcq-22}
+\bookchoices[mode=four]{4}{5}{6}{7}
+\bookquestion{\bookkai{LRU 页面置换算法软件实现开销高的直接原因是（\enspace）。}}\label{ex:os-virtual-memory-mcq-23}
+\bookchoices[mode=two]{\bookkai{需要硬件的特殊支持}}{\bookkai{需要特殊的中断处理程序}}{\bookkai{需要在页表中标明特殊的页类型}}{\bookkai{需维护访问历史并遍历查找}}
+\bookquestion{\bookkai{在虚拟存储器系统的页表项中，决定是否会发生页故障的是（\enspace）。}}\label{ex:os-virtual-memory-mcq-24}
+\bookchoices[mode=four]{\bookkai{有效位}}{\bookkai{修改位}}{\bookkai{页类型}}{\bookkai{保护码}}
+\bookquestion{\bookkai{在页面置换策略中，（\enspace）策略可能引起抖动。}}\label{ex:os-virtual-memory-mcq-25}
+\bookchoices[mode=four]{FIFO}{LRU}{\bookkai{没有一种}}{\bookkai{所有}}
+\bookquestion{\bookkai{虚拟存储管理系统的基础是程序的（\enspace）理论。}}\label{ex:os-virtual-memory-mcq-26}
+\bookchoices[mode=four]{\bookkai{动态性}}{\bookkai{虚拟性}}{\bookkai{局部性}}{\bookkai{全局性}}
+\bookquestion{\bookkai{请求分页存储管理的主要特点是（\enspace）。}}\label{ex:os-virtual-memory-mcq-27}
+\bookchoices[mode=two]{\bookkai{消除了内部碎片}}{\bookkai{扩充了内存}}{\bookkai{便于动态链接}}{\bookkai{便于信息共享}}
+\bookquestion{\bookkai{在请求分页存储管理的页表中增加了若干项信息，其中修改位和访问位供（\enspace）参考。}}\label{ex:os-virtual-memory-mcq-28}
+\bookchoices[mode=four]{\bookkai{分配页面}}{\bookkai{调入页面}}{\bookkai{置换算法}}{\bookkai{程序访问}}
+\bookquestion{\bookkai{下列关于驻留集和工作集的表述中，正确的是（\enspace）。}}\label{ex:os-virtual-memory-mcq-29}
+\begin{osromans}
+\item \bookkai{驻留集是进程已装入内存的页面的集合}
+\item \bookkai{工作集是某段时间间隔内，进程运行所需要访问页面的集合}
+\item \bookkai{工作集是驻留集的子集}
+\end{osromans}
+\bookchoices[mode=four]{I}{I、II}{II、III}{I、II、III}
+\bookquestion{\bookkai{在配置了 TLB 的页式虚拟存储管理的系统中，假设访问内存需要 \(1\,\mu\mathrm s\)，查询 TLB 需要 \(0.2\,\mu\mathrm s\)。已知 TLB 和内存的访问是串行的，请问在 TLB 命中率为 85\% 和 50\% 时，系统的平均访问时间分别是多少？（\enspace）}}\label{ex:os-virtual-memory-mcq-30}
+\bookchoices[mode=four]{\(1.5\,\mu\mathrm s, 1.8\,\mu\mathrm s\)}{\(1.35\,\mu\mathrm s, 1.7\,\mu\mathrm s\)}{\(1.6\,\mu\mathrm s, 1.7\,\mu\mathrm s\)}{\(1.35\,\mu\mathrm s, 1.8\,\mu\mathrm s\)}
+\bookquestion{\bookkai{下列选项中，（\enspace）不是页面换进换出效率的影响因素。}}\label{ex:os-virtual-memory-mcq-31}
+\bookchoices[mode=two]{\bookkai{页面置换算法}}{\bookkai{已修改页面写回磁盘的频率}}{\bookkai{磁盘数据读入内存的频率}}{\bookkai{CPU 与内存交换的速度}}
+\bookquestion{\bookkai{允许进程在所有页框中选择一个页面替换，而不管该页框是否已分配给其他进程的置换方法是（\enspace）。}}\label{ex:os-virtual-memory-mcq-32}
+\bookchoices[mode=four]{\bookkai{局部置换}}{\bookkai{全局置换}}{\bookkai{进程外置换}}{\bookkai{进程内置换}}
+\bookquestion{\bookkai{在页面置换算法中，存在 Belady 现象的算法是（\enspace）。}}\label{ex:os-virtual-memory-mcq-33}
+\bookchoices[mode=two]{\bookkai{最佳页面置换算法（OPT）}}{\bookkai{先进先出置换算法（FIFO）}}{\bookkai{最近最久未使用算法（LRU）}}{\bookkai{最近未使用算法（NRU）}}
+\bookquestion{\bookkai{页式虚拟存储管理的主要特点是（\enspace）。}}\label{ex:os-virtual-memory-mcq-34}
+\oslongchoice{A}{不要求将作业装入主存的连续区域}
+\oslongchoice{B}{不要求将作业同时全部装入主存的连续区域}

@@ -1,0 +1,17 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,
+ treen/.style={circle,draw,minimum size=14.4bp,inner sep=0pt,line width=.78bp}]
+\begin{scope}[shift={(0,10)}]\DSBinaryTreeSparse\end{scope}
+\foreach \dsN/\dsX/\dsY/\dsL/\dsR in {1/197/7/0/0,2/156/30/1/0,3/237/30/1/0,4/181/53/0/1,5/268/53/1/1,6/146/75/1/1}{
+ \draw({\dsX-20},{\dsY-7})rectangle({\dsX+20},{\dsY+7});
+ \draw({\dsX-11.5},{\dsY-7})--({\dsX-11.5},{\dsY+7})
+      ({\dsX+11.5},{\dsY-7})--({\dsX+11.5},{\dsY+7});
+ \node(dsD\dsN)at(\dsX,\dsY){\dsN};
+ \coordinate(dsL\dsN)at({\dsX-15.5},{\dsY+1});
+ \coordinate(dsR\dsN)at({\dsX+15.5},\dsY);
+ \coordinate(dsT\dsN)at(\dsX,{\dsY-7});
+ \ifnum\dsL=1\node at(dsL\dsN){\texttt{\string^}};\fi
+ \ifnum\dsR=1\node at(dsR\dsN){\texttt{\string^}};\fi
+}
+\draw[->](dsL1)--(dsT2);\draw[->](dsR1)--(dsT3);
+\draw[->](dsR2)--(dsT4);\draw[->](dsR3)--(dsT5);\draw[->](dsL4)--(dsT6);
+\end{tikzpicture}%

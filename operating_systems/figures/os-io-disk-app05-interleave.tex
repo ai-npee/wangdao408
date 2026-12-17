@@ -1,0 +1,5 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.67bp,t/.style={font=\fontsize{7.6bp}{8.5bp}\selectfont,inner sep=0bp}]
+\draw(0,0)circle(31bp);
+\foreach \a in {0,45,...,315}{\draw(0,0)--(\a:31);}
+\foreach \a/\n in {22.5/3,67.5/0,112.5/5,157.5/2,202.5/7,247.5/4,292.5/1,337.5/6}{\node[t]at(\a:22){\n};}
+\end{tikzpicture}

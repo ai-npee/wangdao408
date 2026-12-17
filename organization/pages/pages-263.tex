@@ -1,0 +1,48 @@
+\begin{booktext}
+数据旁路技术的主要思想是，不必等某条指令的执行结果送回到寄存器，再从寄存器中取出该结果，而是直接将执行结果送到其他指令所需的地方，这样可以使流水线不发生停顿。
+\end{booktext}
+\organswer{D}{ex:pipeline-q21}
+\begin{booktext}
+指令长度一致、按边界对齐存放、仅 Load/Store 指令访存，这些都是 RISC 的特征，它们使取指令、取操作数的操作简化且时间长度固定，能够有效地简化流水线的复杂度。
+\end{booktext}
+\organswer{C}{ex:pipeline-q22}
+\begin{booktext}
+采用 4 级流水执行 100 条指令，在执行过程中共使用 $4+(100-1)=103$ 个时钟周期，如\bookxref{fig:pipeline-2013-throughput-solution}{下图}所示。CPU 的主频是 1.03GHz，即每秒有 1.03G 个时钟周期。流水线的吞吐率为 $1.03\mathrm{G}\times100/103=1.0\times10^9$ 条指令/秒。
+\end{booktext}
+\bookgrid{\orgmaptarget{fig:pipeline-2013-throughput-solution}{\input{figures/pipeline-2013-throughput-solution}}}
+\organswer{D}{ex:pipeline-q23}
+\begin{booktext}
+把指令 Cache 与数据 Cache 分离后，取指和取数分别到不同的 Cache 中寻找，则指令流水线中取指部分和取数部分就可以很好地避免冲突，即减少了指令流水线的冲突。
+\end{booktext}
+\organswer{B}{ex:pipeline-q24}
+\begin{booktext}
+数据冒险即数据相关，指在一个程序中存在必须等前一条指令执行完才能执行后一条指令的情况，此时这两条指令即为数据相关。当多条指令重叠处理时就会发生冲突。首先这两条指令发生写后读相关，且两条指令在流水线中的执行情况（发生数据冒险）如\bookxref{tab:pipeline-2016-hazard-solution}{下表}所示。
+\end{booktext}
+\bookgrid{\orgmaptarget{tab:pipeline-2016-hazard-solution}{\wdsize{7.8}{9.6}
+\begin{tabular}{c|*{6}{c|}c}
+\toprule
+\raisebox{-5bp}[0bp][0bp]{指\quad 令}&\multicolumn{7}{c}{时\quad 钟}\\\cline{2-8}
+\makebox[48bp]{}&\bfseries1&\bfseries2&\bfseries3&\bfseries4&\bfseries5&\makebox[14bp]{\bfseries6}&\makebox[14bp]{\bfseries7}\\\midrule
+I2&取指&译码/读寄存器&运算&访存&写回&&\\\hline
+I3&&取指&译码/读寄存器&运算&访存&写回&\\\bottomrule
+\end{tabular}}}
+\begin{booktext}
+指令 I2 在时钟 5 时将结果写入寄存器 R5，但指令 I3 在时钟 3 时读 R5。本来指令 I2 应先写入 R5，指令 I3 后读 R5，结果变成指令 I3 先读 R5，指令 I2 后写入 R5，因此发生数据冲突。
+\end{booktext}
+\organswer{C}{ex:pipeline-q25}
+\begin{booktext}
+超标量是指在 CPU 中有一条以上的流水线，并且每个时钟周期内可以完成一条以上的指令，其实质是以空间换时间。说法 I 错误，它不影响流水线功能段的处理时间；说法 II、III 正确。
+\end{booktext}
+\organswer{A}{ex:pipeline-q26}
+\begin{booktext}
+数据在功能部件之间传送的路径称为数据通路，包括数据通路上流经的部件，如程序计数器、ALU、通用寄存器、状态寄存器、异常和中断处理逻辑等。数据通路由控制部件控制，控制部件根据每条指令功能的不同生成对数据通路的控制信号。因此，不包括控制部件。
+\end{booktext}
+\organswer{D}{ex:pipeline-q27}
+\begin{booktext}
+指令流水线中每个流水段的时间单位为一个时钟周期，题中指令流水线的指令需要用到 A～E 五个部件，所以每个流水段时间应取最大部件时间 80ps，此外还有流水段寄存器延时 20ps，因此 CPU 时钟周期至少是 100ps。
+\end{booktext}
+\organswer{C}{ex:pipeline-q28}
+\begin{booktext}
+画出这四条指令在流水线中执行的过程如\bookxref{fig:pipeline-2019-hazard-solution}{下图}所示。
+\end{booktext}
+

@@ -1,0 +1,28 @@
+% Source page: pages-293; four options for descending insertion.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.8}{9},every node/.style={inner sep=.45bp}]
+\input{figures/red-black-figure-tools}
+\begin{scope}[shift={(59,0)}]
+\node at(-67,2){A.};
+\node[rbblack](a)at(0,0){3};\node[rbblack](b)at(-20,-20){2};\node[rbblack](c)at(41,-20){5};
+\node[rbgray](d)at(-40,-40){1};\node[rbgray](e)at(21,-40){4};
+\draw(d)--(b)--(a)--(c)--(e);
+\end{scope}
+\begin{scope}[shift={(226,0)}]
+\node at(-65,2){B.};
+\node[rbblack](a)at(0,0){3};\node[rbblack](b)at(-20,-20){2};\node[rbblack](c)at(31,-20){4};
+\node[rbgray](d)at(-40,-40){1};\node[rbgray](e)at(52,-40){5};
+\draw(d)--(b)--(a)--(c)--(e);
+\end{scope}
+\begin{scope}[shift={(32,-78)}]
+\node at(-40,-2){C.};
+\node[rbblack](a)at(0,0){2};\node[rbblack](b)at(-20,-20){1};\node[rbblack](c)at(42,-20){4};
+\node[rbgray](d)at(24,-39){3};\node[rbgray](e)at(64,-39){5};
+\draw(b)--(a)--(c)--(d) (c)--(e);
+\end{scope}
+\begin{scope}[shift={(258,-78)}]
+\node at(-97,-2){D.};
+\node[rbblack](a)at(0,0){4};\node[rbblack](b)at(-40,-20){2};\node[rbblack](c)at(22,-20){5};
+\node[rbgray](d)at(-58,-39){1};\node[rbgray](e)at(-17,-39){3};
+\draw(d)--(b)--(a)--(c) (b)--(e);
+\end{scope}
+\end{tikzpicture}

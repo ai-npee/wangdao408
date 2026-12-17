@@ -1,0 +1,17 @@
+% Source page: pages-014. The printed diagram has no caption or ordinal.
+\begin{tikzpicture}[x=5.78bp,y=1bp,every node/.style={font=\fontsize{6.75bp}{8bp}\selectfont,inner sep=1.4bp}]
+ \draw[->,>=stealth,line width=.65bp] (0,0) -- (47.6,0);
+ \draw[->,>=stealth,line width=.65bp] (0,0) -- (0,72);
+ \foreach \x in {5,10,15,20,25,30,35,40}{\draw[gray!85!black,dashed,line width=.4bp] (\x,0)--(\x,68);}
+ \foreach \x in {0,5,...,45}{\node[anchor=north] at (\x,0){\x};}
+ \node[anchor=north] at (47,0){s};
+ \node[anchor=east] at (0,70){活动};
+ \node[anchor=east] at (0,59){程序A};
+ \node[anchor=east] at (0,30){程序B};
+ \foreach \from/\to/\y in {0/10/59,20/25/59,35/45/59,10/20/30,25/30/30}
+   {\draw[line width=.45bp] (\from,\y)--(\to,\y);\node[anchor=south] at ({(\from+\to)/2},\y){CPU};}
+ \foreach \from/\to/\y in {10/15/59,0/10/30}
+   {\draw[dash dot,line width=.45bp] (\from,\y)--(\to,\y);\node[anchor=south] at ({(\from+\to)/2},\y){甲};}
+ \foreach \from/\to/\y in {25/35/59,20/25/30,35/45/30}
+   {\draw[densely dotted,line width=.45bp] (\from,\y)--(\to,\y);\node[anchor=south] at ({(\from+\to)/2},\y){乙};}
+\end{tikzpicture}%

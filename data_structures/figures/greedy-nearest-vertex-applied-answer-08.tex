@@ -1,0 +1,6 @@
+% Source page: pages-257; square weighted counterexample.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.6}{9},every node/.style={inner sep=.8bp}]
+\tikzset{dv/.style={circle,draw,minimum size=14bp,inner sep=0bp,line width=.65bp}}
+\foreach \id/\x/\y in {A/0/43,B/53/43,C/53/0,D/0/0}{\node[dv](\id)at(\x,\y){$\id$};}
+\foreach \a/\b/\w/\side in {A/B/1/above,B/C/10/right,A/D/2/left,D/C/3/below}{\draw(\a)--node[\side]{\w}(\b);}
+\end{tikzpicture}

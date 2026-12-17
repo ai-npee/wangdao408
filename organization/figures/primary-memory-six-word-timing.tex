@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.46bp,every node/.style={inner sep=0pt,outer sep=0pt,font=\wdsize{7.4}{8.4}}]
+ \draw[-{Stealth[length=4.6bp,width=2.35bp]}](0,0)--(284,0);
+ \draw[-{Stealth[length=4.6bp,width=2.35bp]}](0,0)--(0,130);
+ \node[anchor=east]at(-3,126){字};\node[anchor=north]at(282,-2){$t$};\node[anchor=north]at(0,-2){$O$};
+ \foreach \n in {1,...,14}{\draw (0,8*\n)--(3,8*\n);\node[anchor=east]at(-4,8*\n){\n};}
+ \foreach \x/\lab in {52/T,104/2T,156/3T,208/4T}{\node[anchor=north]at(\x,-2){$\lab$};}
+ \draw[dashed](52,0)--(52,40) (104,0)--(104,56) (208,0)--(208,104);
+ \foreach \x/\n/\m in {0/1/1,13/2/2,26/3/3,39/4/4,52/5/1,65/6/2,104/7/1,117/8/2,130/9/3,143/10/4,156/11/1,169/12/2,208/13/1}{
+  \pgfmathsetmacro\h{8*(\n-1)}
+  \draw (\x,\h)rectangle(\x+52,\h+8);
+  \foreach \j in {1,2,3}{\draw[dashed](\x+13*\j,\h)--(\x+13*\j,\h+8);}
+  \node[anchor=west]at(\x+1,\h+4){$\mathrm{M}_{\m}$};
+ }
+\end{tikzpicture}%
+

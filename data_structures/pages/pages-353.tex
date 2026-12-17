@@ -1,0 +1,22 @@
+% Source page: pages-353; pop/sift example, two code boxes, and insertion lead-in.
+\booktrack{堆的删除操作及调整分析（2015、2024）}
+\begin{booktext}
+每次输出堆顶后，将堆底元素移至堆顶，此时堆的性质可能被破坏，需要\textbf{自上而下地进行筛选}：将新堆顶与其左右孩子中的较大者比较，若小于孩子结点，则交换；重复此过程，直至恢复堆性质。例如，当 09 移至堆顶后，先与左右孩子中的较大者 78 交换，交换后破坏了 $L(3)$ 子树的堆；继续对 $L(3)$ 子树向下筛选，将 09 与 65 交换，最终得到新堆，调整过程如\bookfigref{fig:max-heap-sift-after-pop} 所示。
+\end{booktext}
+\bookfigure{figures/max-heap-sift-after-pop}{输出堆顶后再将剩余元素调整成新堆}{fig:max-heap-sift-after-pop}
+\begin{booktext}
+建立大根堆的算法\bookxref{code:build-and-adjust-max-heap}{如下}：
+\end{booktext}
+\Needspace{36bp}\leavevmode\booktarget{code:build-and-adjust-max-heap}\par
+\bookcodefile{listings/build-and-adjust-max-heap.c}
+\begin{booktext}
+堆调整的时间复杂度与树高成正比，为 $O(h)$。构建含 $n$ 个元素的堆时，关键字的总比较次数不超过 $4n$，故建堆时间复杂度为 $O(n)$，即可以在线性时间内将无序数组建成堆。
+
+堆排序的完整算法\bookxref{code:heap-sort}{如下}：
+\end{booktext}
+\Needspace{36bp}\leavevmode\booktarget{code:heap-sort}\par
+\bookcodefile{listings/heap-sort.c}
+\booktrack{堆的插入操作及调整操作分析（2009、2011）}
+\begin{booktext}
+同时，堆也支持插入操作。插入时，先将新元素置于堆末端，然后\textbf{自下而上地}与其父结点比较：若违反堆性质，则交换，直至满足堆定义。\bookfigref{fig:max-heap-insert-63} 展示了大根堆的插入操作示例。
+\end{booktext}

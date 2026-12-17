@@ -1,0 +1,49 @@
+% Source page: pages-340; insertion-sort application answers end; exchange sorting opens.
+\begin{booktext}
+\noindent\hspace*{20.6bp}\booktargettop{tab:direct-insertion-applied-passes}{%
+\begin{tabular}{@{}l@{\hspace{12bp}}l@{\hspace{13bp}}l@{}}
+初始序列：&4, 5, 1, 2, 6, 3&\\
+第一趟：&4, 5, 1, 2, 6, 3&（将 5 插入 $\{4\}$）\\
+第二趟：&1, 4, 5, 2, 6, 3&（将 1 插入 $\{4,5\}$）\\
+第三趟：&1, 2, 4, 5, 6, 3&（将 2 插入 $\{1,4,5\}$）\\
+第四趟：&1, 2, 4, 5, 6, 3&（将 6 插入 $\{1,2,4,5\}$）\\
+第五趟：&1, 2, 3, 4, 5, 6&（将 3 插入 $\{1,2,4,5,6\}$）\\
+\end{tabular}}\par
+\end{booktext}
+\bookanswer{【解答】}
+\begin{booktext}
+\noindent\hspace*{20.6bp}\begin{tabular}{@{}l@{\hspace{25bp}}l@{}}
+原始序列：&50, 26, 38, 80, 70, 90, 8, 30, 40, 20\\
+第一趟（增量 5）：&50, 8, 30, 40, 20, 90, 26, 38, 80, 70\\
+第二趟（增量 3）：&26, 8, 30, 40, 20, 80, 50, 38, 90, 70\\
+第三趟（增量 1）：&8, 20, 26, 30, 38, 40, 50, 70, 80, 90\\
+\end{tabular}\par
+\end{booktext}
+\booksection{交换排序}\label{sec:exchange-sort}
+\begin{booktext}
+所谓交换，是指根据序列中两个元素关键字的比较结果，互换它们在序列中的位置。基于交换思想的排序算法有很多，本书主要介绍冒泡排序与快速排序。其中，冒泡排序实现简单，一般较少直接考查；而快速排序则因效率高、应用广，通常是考查的重点。
+\end{booktext}
+\booksubsection{冒泡排序}\label{subsec:bubble-sort}
+\begin{booktext}
+冒泡排序的基本思想是：从后往前（或从前往后）依次比较相邻元素的关键字，若为逆序（\texttt{A[i-1]>A[i]}），则交换它们的位置。每一趟排序都会将当前未排序部分中的最小（或最大）元素放到其最终位置——\textbf{最小元素如气泡上浮至水面}（或最大元素如石头下沉至水底）。具体而言，第一趟冒泡将最小元素移至序列首部（或最大元素移至尾部）；第二趟对剩余子序列重复此过程，已确定位置的元素不再参与比较。如此最多进行 $n-1$ 趟冒泡，即可完成整个排序。
+
+\bookfigref{fig:bubble-sort-example} 所示为冒泡排序的过程，第一趟冒泡时：$27<\overline{49}$，不交换；$13<27$，不交换；$76>13$，交换；$97>13$，交换；$65>13$，交换；$38>13$，交换；$49>13$，交换。通过第一趟冒泡后，元素 13 被移至第一个位置，及其最终位置；第二趟对后续子序列采用同样方法进行排序，如此重复，到第五趟结束后，未发生任何交换，说明序列已有序，算法提前终止。
+
+冒泡排序算法的代码\bookxref{code:bubble-sort}{如下}：
+\end{booktext}
+\leavevmode\booktarget{code:bubble-sort}\par
+\begin{bookannotatedcode}
+void BubbleSort(ElemType A[],int n){
+    for(int i=0;i<n-1;i++){
+        bool flag=false;               //表示本趟冒泡是否发生交换的标志
+        for(int j=n-1;j>i;j--)         //一趟冒泡过程
+            if(A[j-1]>A[j]){           //若为逆序
+                swap(A[j-1],A[j]);     //使用封装的 swap 函数¤DSCodeFootMark«»交换
+                flag=true;
+            }
+        if(flag==false)
+            return;                   //本趟遍历后没有发生交换，说明表已经有序
+    }
+}
+\end{bookannotatedcode}
+\DSCodeFootText{本章有多处要两两交换元素，为使代码更简洁，使用函数 \texttt{swap(int \&a, int \&b)}，其定义如下：\newline\texttt{int temp=a; a=b; b=temp;}}

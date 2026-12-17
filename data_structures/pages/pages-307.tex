@@ -1,0 +1,20 @@
+% Source page: pages-307; B-tree split example and deletion cases 1–2.
+\booksubfigref{fig:b-tree-node-split}{1}］，则已满。此时，插入 60 后，结点包含 3 个关键字［见\booksubfigref{fig:b-tree-node-split}{2}］，超过上限。分裂后，中间关键字 52 被提升至父结点，原结点与新结点各保留 1 个关键字［见\booksubfigref{fig:b-tree-node-split}{3}］。
+\end{booktext}
+\bookfigure{figures/b-tree-node-split}{结点的“分裂”示意}{fig:b-tree-node-split}
+\bookpoint{B 树的删除}
+\begin{booktext}
+B 树的删除比插入操作更复杂，因为删除后需保证每个结点的关键字数不少于\hfil\break 下限（$\lceil m/2\rceil-1$），否则需通过“借位”或“合并”来恢复平衡。
+\end{booktext}
+\booktrack{B 树的删除操作的实例（2012、2022）}
+\begin{booktext}
+当被删关键字 $k$ 不在终端结点中时，可以用 $k$ 的前驱（或后继）$k'$ 替代，即 $k$ 左侧子树中“最右下”的元素（或右侧子树中“最左下”的元素），然后在相应的结点中删除 $k'$。关键字 $k'$ 必定落在某个终端结点中，从而转化为删除终端结点中关键字的情形。例如，在\bookfigref{fig:b-tree-delete-internal-key} 的 4 阶 B 树中，删除关键字 80，用其前驱 78 替代，然后在终端结点中删除 78。
+\end{booktext}
+\bookfigure{figures/b-tree-delete-internal-key}{B 树中删除非终端结点关键字的取代}{fig:b-tree-delete-internal-key}
+\begin{booktext}
+因此只需讨论被删关键字在终端结点中的情形，有下列\textbf{三种情况}：
+\end{booktext}
+\begin{dsanswersteps}
+\DSAnswerStep{\textbf{直接删除关键字。}若被删关键字所在结点删除前的关键字个数 $\ge\lceil m/2\rceil$，则删除该关键字后仍满足 B 树定义，可以直接删除该关键字。}
+\DSAnswerStep{\textbf{兄弟够借。}若被删关键字所在结点删除前的关键字个数 $=\lceil m/2\rceil-1$，且与该结点相邻的右（或左）兄弟结点的关键字个数 $\ge\lceil m/2\rceil$，则需要调整该结点、右（或左）兄弟结点及其父结点（父子换位法），以达到新的平衡。例如，在\booksubfigref{fig:b-tree-delete-leaf-key-cases}{1}中删除 4 阶 B 树的关键字 65，右兄弟关键字个数 $\ge\lceil m/2\rceil=2$，将父结点中的关键字 71 下移到当前结点替代 65，再将右兄弟中的最小关键字 74 上移到父结点原 71 的位置。}
+\bookfigure{figures/b-tree-delete-leaf-key-cases}{4 阶 B 树中删除终端结点关键字的示意图}{fig:b-tree-delete-leaf-key-cases}

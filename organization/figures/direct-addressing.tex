@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.5bp,
+ every node/.style={inner sep=.5bp,outer sep=0pt,font=\wdsize{7.5}{8.2},align=center},
+ wire/.style={-{Stealth[length=3.9bp,width=2.05bp]}}, brace/.style={rounded corners=1.1bp}]
+ \draw(0,7.8)rectangle(73.8,19.8);
+ \fill(24.6,7.8)rectangle(49.2,19.8);
+ \node at(12.3,13.8){LDA};\node at(61.5,13.8){A};
+ \draw[brace](24.6,6.8)--(26,5.4)--(35.3,5.4)--(36.9,3.6)--(38.5,5.4)--(47.8,5.4)--(49.2,6.8);
+ \node[above]at(36.9,3.1){直接寻址特征};
+ \draw[brace](49.2,20.5)--(50.7,21.9)--(59.8,21.9)--(61.5,23.55)--(63.2,21.9)--(72.3,21.9)--(73.8,20.5);
+ \draw[wire](61.5,23.55)--(61.5,28)--(95.5,28);
+ \node[anchor=west]at(96.1,28){A};
+ \draw(107.5,7.6)rectangle(147.1,47.7);
+ \draw(107.5,20.9)--(147.1,20.9) (107.5,34.3)--(147.1,34.3);
+ \draw[brace](108,19.9)--(109.6,18.6)--(125.6,18.6)--(127.5,16.9)--(129.4,18.6)--(145.1,18.6)--(146.6,19.9);
+ \node at(127.3,27.6){操作数};
+ \draw(159,22.9)rectangle(181,34.25); \node at(170,28.6){ACC};
+ \draw[wire](127.5,16.9)--(127.5,0)--(170,0)--(170,22.9);
+ \node[above]at(149,0){主存};
+\end{tikzpicture}%
+

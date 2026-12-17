@@ -1,0 +1,30 @@
+% Source page: pages-215
+\NetProofPage
+\bookfigure{figures/router_functional_structure}{路由器体系结构}{fig:router-functional-structure}
+\begin{booktext}
+分组转发部分由三部分组成：\bookbold{交换结构、一组输入端口和一组输出端口}。
+
+\bookkai{交换结构}是路由器内部连接输入与输出端口的高速通路，负责根据转发表将输入端口的分组快速转发至合适的输出端口。交换结构本身就是一个“在路由器中的网络”。
+
+\bookbold{路由器的每个端口都包含物理层、数据链路层和网络层的处理模块}。输入端口在物理层接收比特流，在数据链路层提取帧并剥离帧头和帧尾后，将分组送入网络层的处理模块。若收到的分组为\bookbold{普通数据分组}，则根据目的 IP 地址查找转发表，经交换结构送至相应的输出端口。若为\bookbold{路由协议分组}（如 RIP、OSPF 报文），则交由路由选择处理机处理。
+
+路由器在端口处设有\bookbold{缓冲区}，用于暂存待处理或待发送的分组，并可进行差错检测。若分组到达速率超过处理能力，则缓冲区可能溢出，导致后续分组被丢弃。需要说明的是，路由器的物理端口通常兼具输入和输出功能，\bookfigref{fig:router-functional-structure}中将输入/输出端口分开绘制，仅为方便理解。
+\end{booktext}
+\booksubsection{路由表与分组转发}\label{subsec:routing-table-forwarding}
+\booktrack{路由聚合与路由表构造（2009、2013）}
+\begin{booktext}
+路由表是根据路由选择算法得出的，主要用于路由选择。根据历年统考真题可知，\bookbold{标准的路由表通常包含四个字段}：目的网络 IP 地址、子网掩码、下一跳 IP 地址、接口。在\bookfigref{fig:router-simple-topology}所示的网络拓扑中，R1 的路由表如\bookxref{tab:router-r1-forwarding}{表 4.7}所示，其中包含一条指向互联网的\bookbold{默认路由}。
+\end{booktext}
+\bookfigure{figures/router_simple_topology}{一个简单的网络拓扑}{fig:router-simple-topology}
+\booktrack{路由表分组转发匹配过程（2014）}
+\NetTable{R1 的路由表}{tab:router-r1-forwarding}{%
+\setlength\aboverulesep{0pt}\setlength\belowrulesep{0pt}\setlength\tabcolsep{4bp}
+\renewcommand\arraystretch{1.29}
+\begin{tabular}{c|c|c|c}
+\toprule
+\makebox[96bp]{\bookhei{目的网络 IP 地址}}&\makebox[71bp]{\bookhei{子网掩码}}&\makebox[83bp]{\bookhei{下一跳 IP 地址}}&\makebox[29bp]{\bookhei{接\quad 口}}\\\midrule
+202.114.1.0&255.255.255.0&直连&E1\\\midrule
+202.114.2.0&255.255.255.0&直连&L0\\\midrule
+202.114.3.0&255.255.255.0&202.114.2.2&L0\\\midrule
+0.0.0.0&0.0.0.0&202.114.2.2&L0\\\bottomrule
+\end{tabular}}

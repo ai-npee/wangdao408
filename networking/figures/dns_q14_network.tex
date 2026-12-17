@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.62bp,font=\wdsize{7.65}{9}]
+\input{figures/question_devices}
+\input{figures/ch4_exercise_devices}
+\tikzset{pics/webdnsserver/.style={code={
+\draw[fill=black!19](-7,0)--(-7,19)--(-1,23)--(9,19)--(9,1)--(0,-5)--cycle;
+\draw[fill=black!8](-7,19)--(0,14)--(9,19)--(-1,23)--cycle;
+\draw[fill=black!27](0,14)--(0,-5)--(9,1)--(9,19)--cycle;
+\draw(-5,14)--(-2,12) (-5,11)--(-2,9) (-5,5)--(-2,3);
+}}}
+\node[draw,line width=.95bp,cloud,cloud puffs=12,cloud puff arc=123,aspect=1.75,minimum width=159bp,minimum height=92bp,inner sep=0bp,fill=white]at(50,65){};
+\draw(-118,65)--(-118,47) (-72,65)--(-72,47) (-94,47)--(-94,25);
+\draw[fill=black!25](-130,38)--(-56,38) arc[start angle=-90,end angle=90,x radius=2.6,y radius=4.1]--(-130,46.2)--cycle;
+\draw[fill=black!20](-130,42.1)ellipse[x radius=2.4bp,y radius=4.1bp];
+\draw[fill=black!40](-62,70)--(-41,68)--(-47,64)--(-30,61)--(-53,63)--(-48,67)--cycle;
+\pic[scale=1.15]at(-118,63){webdnsserver};
+\pic[scale=1.15]at(-73,73){router};
+\pic[scale=1.04]at(-95,13){reviewpc};
+\foreach \x/\y in {-10/59,45/83,68/51,27/25}{\pic[scale=.84]at(\x,\y){webdnsserver};}
+\node[anchor=south,align=center]at(-118,87){本地域名\\服务器};
+\node[anchor=south]at(-73,85){路由器};
+\node at(-117,31){局域网};\node at(-71,15){H};
+\node at(5,86){Internet};
+\node[align=left,anchor=west]at(57,90){根域名\\服务器};
+\node[align=left,anchor=west]at(0,67){com顶级\\域名服务器};
+\node[align=left,anchor=west]at(78,59){abc.com\\域名服务器};
+\node[anchor=west]at(36,31){www.abc.com};
+\end{tikzpicture}

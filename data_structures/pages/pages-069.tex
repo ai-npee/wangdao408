@@ -1,0 +1,33 @@
+% Source page: pages-069; first row completes question 28 from p68.
+\bookchoices[mode=four]{3}{4}{5}{6}
+\DSLongQuestion{【2013 统考真题】一个栈的入栈序列为 $1,2,3,\cdots,n$，出栈序列是 $P_1,P_2,P_3,\cdots,P_n$。若 $P_2=3$，则 $P_3$ 可能取值的个数是（\quad）。}
+\bookchoices[mode=four]{$n-3$}{$n-2$}{$n-1$}{无法确定}
+\DSLongQuestion{【2020 统考真题】对空栈 S 进行 \texttt{Push} 和 \texttt{Pop} 操作，入栈序列为 $a,b,c,d,e$，经过 \texttt{Push}、\texttt{Push}、\texttt{Pop}、\texttt{Push}、\texttt{Pop}、\texttt{Push}、\texttt{Push}、\texttt{Pop} 操作后得到的出栈序列是（\quad）。}
+\bookchoices[mode=four]{$b,a,c$}{$b,a,e$}{$b,c,a$}{$b,c,e$}
+\DSLongQuestion{【2022 统考真题】给定有限符号集 \texttt{S}，\texttt{in} 和 \texttt{out} 均为 \texttt{S} 中所有元素的任意排列。对于初始为空的栈 \texttt{ST}，下列叙述中，正确的是（\quad）。}
+\bookchoices[mode=vertical]{若 \texttt{in} 是 \texttt{ST} 的入栈序列，则不能判断 \texttt{out} 是否为其可能的出栈序列}{若 \texttt{out} 是 \texttt{ST} 的出栈序列，则不能判断 \texttt{in} 是否为其可能的入栈序列}{若 \texttt{in} 是 \texttt{ST} 的入栈序列，\texttt{out} 是对应 \texttt{in} 的出栈序列，则 \texttt{in} 与 \texttt{out} 一定不同}{若 \texttt{in} 是 \texttt{ST} 的入栈序列，\texttt{out} 是对应 \texttt{in} 的出栈序列，则 \texttt{in} 与 \texttt{out} 可能互为倒序}
+\bookgroup{综合应用题}
+\DSLongQuestion{有 5 个元素，其入栈次序为 $A,B,C,D,E$，在各种可能的出栈次序中，第一个出栈元素为 $C$ 且第二个出栈元素为 $D$ 的出栈序列有哪几个？}
+\DSLongQuestion{若元素的入栈序列为 $A,B,C,D,E$，运用栈操作，能否得到出栈序列 $B,C,A,E,D$ 和 $D,B,A,C,E$？为什么？}
+\DSLongQuestion{栈的初态和终态均为空，以 I 和 O 分别表示入栈和出栈，则出入栈的操作序列可表示为由 I 和 O 组成的序列，可以操作的序列称为合法序列，否则称为非法序列。}
+\begin{dssubquestions}
+\item 下面所示的序列中哪些是合法的？
+\par\noindent\setcounter{wdoption}{0}\wdoptionbox{78bp}{IOIIOIOO}\wdoptionbox{78bp}{IOOIOIIO}\wdoptionbox{78bp}{IIIOIOIO}\wdoptionbox{78bp}{IIIOOIOO}
+\item 通过对 1）的分析，写出一个算法，判定所给的操作序列是否合法。若合法，返回 \texttt{true}，否则返回 \texttt{false}（假定被判定的操作序列已存入一维数组中）。
+\end{dssubquestions}
+\DSLongQuestion{设单链表的表头指针为 $L$，结点结构由 \texttt{data} 和 \texttt{next} 两个域构成，其中 \texttt{data} 域为字符型。设计算法判断该链表的全部 $n$ 个字符是否中心对称。例如，\texttt{xyx}、\texttt{xyyx} 都是中心对称的。}
+\DSLongQuestion{设有两个栈 \texttt{S1}、\texttt{S2} 都采用顺序栈方式，并共享一个存储区 \texttt{[0,…,maxsize-1]}，为了尽量利用空间，减少溢出的可能，可采用栈顶相向、迎面增长的存储方式。试设计 \texttt{S1}、\texttt{S2} 有关入栈和出栈的操作算法。}
+\booksubsection{答案与解析}\label{subsec:stack-answers}
+\bookgroup{单项选择题}
+\bookanswer{B}
+\begin{booktext}
+栈和队列的逻辑结构都是相同的，都属于线性结构，只是它们对数据的运算不同。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+首先栈是一种线性表，所以选项 B、D 错。按存储结构的不同可分为顺序栈和链栈，但不可以把栈局限在某种存储结构上，所以选项 A 错。栈和队列都是限制存取点的线性结构。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+基本操作是指该结构最核心、最基本的运算，其他较复杂的操作可通过基本操作实现。删除栈底元素不属于栈的基本运算，但它可以通过调用栈的基本运算求得。
+\end{booktext}

@@ -1,0 +1,47 @@
+% Source page: pages-025
+\NetProofPage
+\wdsize{10.2}{14.35}
+\bookquestion{\bookbold{【2009 统考真题】}在 OSI 参考模型中，自下而上第一个提供端到端服务的层是（\quad）。}
+\bookchoices[mode=four]{数据链路层}{传输层}{会话层}{应用层}
+\bookquestion{\bookbold{【2010 统考真题】}下列选项中不属于网络体系结构所描述的内容是（\quad）。}
+\bookchoices[mode=two]{网络的层次}{每层使用的协议}{协议的内部实现细节}{每层必须完成的功能}
+\bookquestion{\bookbold{【2013 统考真题】}在 OSI 参考模型中，功能需由应用层的相邻层实现的是（\quad）。}
+\bookchoices[mode=four]{对话管理}{数据格式转换}{路由选择}{可靠数据传输}
+\bookquestion{\bookbold{【2014 统考真题】}在 OSI 参考模型中，直接为会话层提供服务的是（\quad）。}
+\bookchoices[mode=four]{应用层}{表示层}{传输层}{网络层}
+\bookquestion{\bookbold{【2016 统考真题】}在 OSI 参考模型中，路由器、交换机（Switch）、集线器（Hub）实现的最高功能层分别是（\quad）。}
+\bookchoices[mode=four]{2、2、1}{2、2、2}{3、2、1}{3、2、2}
+\bookquestion{\bookbold{【2017 统考真题】}假设 OSI 参考模型的应用层欲发送 400B 的数据（无拆分），除物理层和应用层外，其他各层在封装 PDU 时均引入 20B 的额外开销，则应用层的数据传输效率约为（\quad）。}
+\bookchoices[mode=four]{80\%}{83\%}{87\%}{91\%}
+\bookquestion{\bookbold{【2019 统考真题】}OSI 参考模型的第 5 层（自下而上）完成的主要功能是（\quad）。}
+\bookchoices[mode=four]{差错控制}{路由选择}{会话管理}{数据表示转换}
+\noindent\begin{minipage}[t]{300bp}
+\vspace{0pt}\wdnormal
+\bookquestion{\bookbold{【2020 统考真题】}\bookxref{fig:q36-timing}{右图}描述的协议要素是（\quad）。}
+\noindent\hspace*{41bp}\NetRomanTriple{语法}{语义}{时序}\par
+\NetBookCompactChoices{仅 I}{仅 II}{仅 III}{I、II 和 III}
+\bookquestion{\bookbold{【2021 统考真题】}在 TCP/IP 模型中，由传输层相邻的下一层实现的主要功能是（\quad）。}
+\NetBookCompactChoices{对话管理}{路由选择}{端到端报文段传输}{节点到节点流量控制}
+\end{minipage}\hfill\begin{minipage}[t]{110bp}
+\vspace{0pt}\NetUnnumbered{figures/q36_timing}{fig:q36-timing}
+\end{minipage}\par
+\bookquestion{\bookbold{【2022 统考真题】}在 ISO/OSI 参考模型中，实现两个相邻节点间流量控制功能的是（\quad）。}
+\bookchoices[mode=four]{物理层}{数据链路层}{网络层}{传输层}
+\booksubsection{答案与解析}
+\NetSingleHeading
+\bookquestion{B}
+\begin{booktext}
+分层属于计算机网络体系结构的范畴，选项 A、C 和 D 均是网络模型分层的目的，而分层的目的不包括定义功能执行的具体方法。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+将用户数据分成一个个数据块传输，因为每块均需加入控制信息，所以实际上会使有效数据在 PDU 中所占的比例更小。其他各项均为其优点。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+协议是为对等层实体之间进行逻辑通信而定义的规则的集合。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+实体是指每层中实现该层功能的软件或硬件，可以是程序、模块、子程序或设备。
+\end{booktext}

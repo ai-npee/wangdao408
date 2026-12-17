@@ -1,0 +1,36 @@
+% Source page: pages-288; two shapes of insertion recoloring.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.4}{8.9},>=stealth,every node/.style={inner sep=.35bp}]
+\input{figures/red-black-figure-tools}
+\def\caseview#1#2#3{%
+ \begin{scope}[shift={(#1,#2)}]
+ \ifnum#3<2
+   \node[rbblack](c)at(0,0){$C$};\node[rbgray](d)at(34,-11){$D$};
+   \node at(-15,3){$z.p.p$};\node at(45,-11){$y$};
+   \tikzset{rbparent/.style={rbgray}}
+ \else
+   \node[rbgray](c)at(0,0){$C$};\node[rbblack](d)at(34,-11){$D$};
+   \node at(-21,3){新结点$z$};
+   \tikzset{rbparent/.style={rbblack}}
+ \fi
+ \draw(c)--++(0,15);
+ \rbbush{23}{-21}{t4}{4}\rbbush{44}{-21}{t5}{5}
+ \draw(c)--(d)--(t4) (d)--(t5);
+ \ifodd#3
+   \node[rbparent](b)at(-34,-11){$B$};\node[rbgray](a)at(-54,-23){$A$};
+   \rbbush{-65}{-33}{t1}{1}\rbbush{-43}{-33}{t2}{2}\rbbush{-23}{-21}{t3}{3}
+   \draw(c)--(b)--(a)--(t1) (a)--(t2) (b)--(t3);
+   \ifnum#3<2 \node at(-48,-11){$z.p$};\node at(-65,-23){$z$};\fi
+ \else
+   \node[rbparent](a)at(-34,-11){$A$};\node[rbgray](b)at(-15,-23){$B$};
+   \rbbush{-44}{-21}{t1}{1}\rbbush{-26}{-33}{t2}{2}\rbbush{-4}{-33}{t3}{3}
+   \draw(c)--(a)--(b)--(t2) (b)--(t3) (a)--(t1);
+   \ifnum#3<2 \node at(-48,-11){$z.p$};\node at(-4,-23){$z$};\fi
+ \fi
+ \end{scope}}
+\caseview{0}{0}{0}\caseview{178}{0}{2}
+\caseview{0}{-70}{1}\caseview{178}{-70}{3}
+\node at(-83,-12){(a)};\node at(-83,-83){(b)};
+\draw[dashed,->](67,-18)--(106,-18) (67,-88)--(106,-88);
+\node[rblegblack]at(252,-89){};\node[anchor=west]at(260,-89){黑结点};
+\node[rbleggray]at(252,-101){};\node[anchor=west]at(260,-101){红结点};
+\end{tikzpicture}

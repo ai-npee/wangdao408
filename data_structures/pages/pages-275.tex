@@ -1,0 +1,39 @@
+% Source page: pages-275; completes answer 18 and records solutions 19–25.
+过程的第一步是先找到 A 块，由于是顺序查找，找到 A 块只需一步，然后在 A 块中顺序查找，因此 A 块内各元素查找长度分别为 $2,3,4,\cdots,42$。对于 B 块，采用类似的方法，但查找到 B 块要比查找到 A 块多一步，因此 B 块内各元素查找长度为 $3,4,5,\cdots,43$。同理，C 块中各个元素查找长度为 $4,5,6,\cdots,44$。所以平均查找长度为 $(2+3+4+\cdots+42+\allowbreak 3+4+5+\cdots+43+\allowbreak 4+5+6+\cdots+44)/123=23$。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+为使查找效率最高，每个索引块的大小应是 $\sqrt{65025}=255$，为每个块建立索引，则索引表中索引项的个数为 255。若对索引项和索引块内部都采用折半查找，则查找效率最高，为 $\lceil\log_2(255+1)\rceil+\allowbreak\lceil\log_2(255+1)\rceil=16$。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+折半查找法在查找不成功时和给定值进行关键字的比较次数最多为树的高度，即 $\lfloor\log_2n\rfloor+1$ 或 $\lceil\log_2(n+1)\rceil$。在本题中，$n=16$，所以比较次数最多为 5。
+\end{booktext}
+\booknotice{在折半查找判定树中的方形结点是虚构的，它不计入比较的次数。}
+\bookanswer{A}
+\begin{booktext}
+画出\bookxref{fig:binary-search-routes-answer-21}{查找路径图}，因为折半查找判定树是一棵二叉排序树，看其是否满足二叉排序树的要求。
+\end{booktext}
+\begin{bookmap}
+\booktargettop{fig:binary-search-routes-answer-21}{\input{figures/binary-search-routes-answer-21}}
+\end{bookmap}
+\begin{booktext}
+显然，选项 A 的查找路径不满足。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+本题为送分题。
+
+该程序采用跳跃式的顺序查找法查找升序数组中的 \texttt{x}。显然，\texttt{x} 越靠前，比较次数越少。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+对于给定的一个有序查找表，其对应的折半查找判定树是确定且唯一的。在折半查找算法中，$\texttt{mid}=\lfloor\texttt{(low+high)/2}\rfloor$，因此若表中初始有 $2n+1$ 个元素，则 \texttt{mid} 分割后，左右子树各有 $n$ 个元素；若表中初始有 $2n$ 个元素，则 \texttt{mid} 分割后，左子树有 $n-1$ 个元素，右子树有 $n$ 个元素。即左子树的元素个数或者与右子树的元素个数相等，或者比右子树少一个。若令 $\texttt{mid}=\lceil\texttt{(low+high)/2}\rceil$，不难理解，左子树的元素个数或者与右子树的元素个数相等，或者比右子树多一个。对于\bookxref{fig:binary-search-decision-tree-2017-question}{选项 A}，树中每个左子树都与右子树的结点个数相等，或者多一个结点，符合向上取整的规则。对于选项 B、C、D，存在有的左子树比右子树多一个结点，有的左子树比右子树少一个结点，不符合折半查找的规则。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+用折半查找法查找给定值的比较次数最多不超过折半查找判定树的高度。折半查找判定树的树高 $h=\lceil\log_2(n+1)\rceil$，将 $n=600$ 代入，结果为 10。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+折半查找必须满足两个条件：\bookcircled{1}\enspace 数组（或顺序表），折半查找的上一次查找和本次查找可能相%

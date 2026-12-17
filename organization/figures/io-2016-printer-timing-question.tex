@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.6}{9.15},line width=.57bp,>=Stealth]
+\path[use as bounding box] (-30,-18) rectangle (242,50);
+\node[anchor=east,inner sep=1.6bp] at (-2,32.5){外设D};
+\node[anchor=east,inner sep=1.6bp] at (-2,8){CPU};
+\draw (3,0)--(64,0) (64,17)--(92,17) (92,0)--(137,0) (137,17)--(164,17) (164,0)--(210,0) (210,17)--(238,17) (238,0)--(244,0);
+\foreach \s/\e/\b/\en in {14/58/64/92,86/130/137/164,158/202/210/238}{
+ \draw (\s,33)--(\e,33);
+ \node[anchor=south,inner sep=1.6bp] at ({(\s+\e)/2},35){工作};
+ \node[anchor=west,inner sep=2.6bp] at (\e,36.6){\shortstack{完\\成}};
+ \draw[dashed] (\s,33)--(\s,0);
+ \draw[->,dashed] (\e,33)--(\e,0);
+ \draw[->,dashed] (\b,0)--(\b,17);
+ \draw[->,dashed] (\en,17)--(\en,0);
+ \node[anchor=north,inner sep=2bp] at ({\e-3},0){\shortstack{请\\求}};
+ \node[anchor=north,inner sep=2bp] at ({\b+2},0){\shortstack{响\\应}};
+}
+\node[anchor=north,inner sep=2bp] at (14,0){\shortstack{启\\动}};
+\foreach \x in {84,157}{\node[inner sep=0] at (\x,6){\shortstack{启\\动}};}
+\foreach \x in {93,164}{\node[anchor=north,inner sep=2bp] at (\x,0){\shortstack{返\\回}};}
+\end{tikzpicture}
+

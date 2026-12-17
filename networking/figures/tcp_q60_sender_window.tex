@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.55bp,font=\wdsize{7.65}{9},>=Stealth]
+\input{figures/ch4_exercise_devices}
+\pic[scale=1.24]at(0,108){reviewpc};
+\draw[fill=white](157,97)--(157,117)--(168,123)--(179,117)--(179,99)--(168,92)--cycle;
+\draw[fill=black!10](157,117)--(168,111.5)--(179,117)--(168,123)--cycle;
+\draw[fill=black!14](168,111.5)--(179,117)--(179,99)--(168,92)--cycle;
+\draw(158,113)--(166,109) (158,110)--(166,106) (158,103)--(165,100);
+\node at(0,130){甲};\node at(168,130){乙};
+\draw[->](0,91)--(0,0) (168,92)--(168,0);
+\draw[->](0,85)--node[pos=.53,sloped,above,inner sep=.7bp]{seq = 2001，1000B数据}(168,56);
+\draw[->](0,74)--node[pos=.58,sloped,above,inner sep=.7bp]{seq = 3001，1000B数据}(104,57);
+\draw[->](168,56)--node[pos=.55,sloped,above,inner sep=.75bp]{seq = 4001，ack\_seq = 3001，rcvwnd = 4000B}(0,18);
+\draw[->](0,18)--(29,11);
+\foreach \n/\y in {0/85,1/18}{\fill(0,\y)circle(1.45bp);\node[anchor=east,inner sep=3.4bp]at(0,\y){\(t_\n\)};}
+\node[anchor=east]at(-1,2){时间};
+\end{tikzpicture}

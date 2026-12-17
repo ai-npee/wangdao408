@@ -1,0 +1,26 @@
+\input{figures/heap-tree-vector-tools}
+\begin{tikzpicture}[dsheap]
+\begin{scope}[scale=.88]
+ \DSHeapTree{15,9,7,8,20,$-1$,7,4}
+ \DSHeapBox{-49}{-35}{-20}{-78}
+\end{scope}
+\DSHeapFlowArrow{44}{-4}{筛选结点8}{}
+\begin{scope}[xshift=100bp,scale=.88]
+ \DSHeapTree{15,9,7,4,20,$-1$,7,8}
+ \DSHeapBox{0}{-9}{41}{-54}
+\end{scope}
+\DSHeapFlowArrow{145}{-4}{筛选结点7}{}
+\begin{scope}[xshift=227bp,scale=.88]
+ \DSHeapTree{15,9,$-1$,4,20,7,7,8}
+ \DSHeapBox{-51}{-9}{-1}{-78}
+\end{scope}
+\DSHeapFlowArrow{-36}{-101}{筛选结点9}{}
+\begin{scope}[xshift=45bp,yshift=-96bp,scale=.88]
+ \DSHeapTree{15,4,$-1$,8,20,7,7,9}
+ \DSHeapBox{-49}{9}{40}{-78}
+\end{scope}
+\DSHeapFlowArrow{102}{-101}{筛选结点15}{}
+\begin{scope}[xshift=162bp,yshift=-96bp,scale=.88]
+ \DSHeapTree{$-1$,4,7,8,20,15,7,9}
+\end{scope}
+\end{tikzpicture}

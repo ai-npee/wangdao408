@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1.21bp,y=-1bp,line width=.55bp,t/.style={font=\fontsize{7.45bp}{8.45bp}\selectfont,inner sep=0bp},>=Stealth]
+\draw(0,0)--(195,0);
+\foreach \x/\lab in {0/0,12/12,35/35,45/45,68/68,105/103.1,110/114,170/170,180/182,195/195}{
+ \draw(\x,0)--(\x,-5);\node[t]at(\lab,-10.2){\x};
+}
+\node[t,anchor=east]at(-4,-2.7){SCAN};
+\draw(105,1.25)circle(1.55bp);
+\foreach \xa/\ya/\xb/\yb in {105/1.25/110/3.4,110/3.4/170/10.8,170/10.8/180/12.3,180/12.3/195/14.5,195/14.5/68/23,68/23/45/25,45/25/35/27,35/27/12/30}{
+ \draw[->,dashed,shorten <=1.1bp,shorten >=1.3bp](\xa,\ya)--(\xb,\yb);
+ \fill(\xb,\yb)circle(1.5bp);
+}
+\end{tikzpicture}

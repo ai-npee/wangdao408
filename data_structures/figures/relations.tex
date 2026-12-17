@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=.365bp,y=-.375bp,line width=.62bp,
+   every node/.style={font=\fontsize{7bp}{8bp}\selectfont,inner sep=0pt}]
+   \foreach \x/\y in {8/106,29/81,54/98,88/86,120/55,165/74,121/117,83/139,45/142}
+     \draw[fill=white,line width=.88bp] (\x,\y) circle[radius=2.75bp];
+   \draw (250,114)--(440,114);
+   \foreach \x in {250,288,326,364,402,440}
+     \draw[fill=white,line width=.88bp] (\x,114) circle[radius=2.75bp];
+   \draw (537,100)--(537,57)--(639,18)--(606,57)--(576,100)
+     (606,57)--(606,142) (606,57)--(635,100) (639,18)--(674,57)
+     (639,18)--(728,57)--(754,100) (728,57)--(709,100)--(685,142)
+     (709,100)--(730,142);
+   \foreach \x/\y in {537/100,537/57,639/18,606/57,576/100,606/100,606/142,635/100,674/57,728/57,754/100,709/100,685/142,730/142}
+     \draw[fill=white,line width=.88bp] (\x,\y) circle[radius=2.75bp];
+   \draw (800,21)--(822,81)--(890,138)--(1001,138)--(1030,8)--(901,45)--cycle
+      (822,81)--(901,45)--(1001,138)--(960,50)--(1030,8)
+      (901,45)--(890,138);
+   \foreach \x/\y in {800/21,822/81,901/45,890/138,1001/138,1030/8,960/50}
+     \draw[fill=white,line width=.88bp] (\x,\y) circle[radius=2.75bp];
+   \node at (79,168) {\booksubfig{集合}};
+   \node at (349,168) {\booksubfig{线性结构}};
+   \node at (630,168) {\booksubfig{树形结构}};
+   \node at (926,168) {\booksubfig{网状结构}};
+\end{tikzpicture}%

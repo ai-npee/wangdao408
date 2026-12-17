@@ -1,0 +1,23 @@
+% Source page: pages-004
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.68bp,>=Stealth,
+ every node/.style={inner sep=1.5bp,font=\fontsize{7.6bp}{9bp}\selectfont}]
+\path[use as bounding box](0,0)rectangle(257,92);
+\draw[<->](38,5)--(220,5)node[pos=.5,fill=white]{报文};
+\draw(38,16)rectangle(220,31);
+\draw(99,16)--(99,31) (159,16)--(159,31);
+\node[font=\fontsize{7.4bp}{8bp}\selectfont] at (68.5,24){101001110101100};
+\foreach \x in {103,108,...,155}{\fill (\x,24)circle[radius=.82bp];}
+\node[font=\fontsize{7.4bp}{8bp}\selectfont] at (189.5,24){001010011101000};
+\foreach \i/\shift/\arrowend in {0/0/-7,1/87/4,2/174/10}{
+\pgfmathsetmacro\base{38+60.5*\i}
+\pgfmathsetmacro\midA{\base+28}
+\pgfmathsetmacro\midB{\midA+\arrowend}
+\shade[top color=black,bottom color=black!15] (\base,31)--({\base+60.5},31)--({\shift+81.5},56)--({\shift+21.5},56)--cycle;
+\draw[dashed,black!55](\base,31)--({\shift+21.5},56) ({\base+60.5},31)--({\shift+81.5},56);
+\draw[white,line width=2bp,-{Stealth[length=4bp,width=4.5bp]}] (\midA,37)--(\midB,51);
+\draw (\shift,56)rectangle({\shift+81.5},72.5);
+\draw ({\shift+21.5},56)--({\shift+21.5},72.5);
+\node at ({\shift+10.75},64.25){首部};\node at ({\shift+51.5},64.25){数据};
+\draw[<->](\shift,82.75)--({\shift+81.5},82.75)node[pos=.5,fill=white]{分组};
+}
+\end{tikzpicture}

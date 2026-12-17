@@ -1,0 +1,51 @@
+% Printed body page 81; completes choices for question 7.
+\bookchoices[mode=vertical]{MAR 的位数等于地址总线的宽度，MDR 的位数等于数据总线的宽度}{MAR 的位数等于数据总线的宽度，MDR 的位数等于地址总线的宽度}{MAR 和 MDR 的位数都等于地址总线的宽度}{MAR 和 MDR 的位数都等于数据总线的宽度}
+\bookquestion{在多级存储系统中，“Cache--主存”结构的作用是解决（\quad）的问题。}\label{ex:memory-overview-q08}
+\bookchoices[mode=two]{主存容量不足}{主存与辅存速度不匹配}{辅存与 CPU 速度不匹配}{主存与 CPU 速度不匹配}
+\bookquestion{存储器分层体系结构中，存储器从速度最快到最慢的排列顺序是（\quad）。}\label{ex:memory-overview-q09}
+\bookchoices[mode=two]{寄存器--主存--Cache--辅存}{寄存器--主存--辅存--Cache}{寄存器--Cache--辅存--主存}{寄存器--Cache--主存--辅存}
+\bookquestion{下列关于多级存储系统的说法中，正确的有（\quad）。}\label{ex:memory-overview-q10}
+\begin{orgromanlist}
+\item 多级存储系统是为了降低存储成本
+\item 虚拟存储器中主存和辅存之间的数据调动对任何程序员是透明的
+\item CPU 只能与 Cache 直接交换信息，CPU 与主存交换信息也需要经过 Cache
+\end{orgromanlist}
+\bookchoices[mode=four]{仅 I}{仅 I 和 II}{I、II 和 III}{仅 II}
+\bookquestion{若某存储器存取周期为 250ns，每次读出 16 位，该存储器的数据传输速率是（\quad）。}\label{ex:memory-overview-q11}
+\bookchoices[mode=four]{$4\times10^6\mathrm{B/s}$}{16MB/s}{$8\times10^6\mathrm{B/s}$}{$8\times2^{20}\mathrm{B/s}$}
+\booksubsection{答案与解析}
+\orgquestiongroup{单项选择题}
+\setcounter{organswer}{0}
+\organswer{D}{ex:memory-overview-q01}
+\begin{booktext}
+磁盘属于直接存取存储器，其速度介于随机存储器和顺序存取存储器之间。
+\end{booktext}
+\organswer{C}{ex:memory-overview-q02}
+\begin{booktext}
+存取时间 $T_{\mathrm{a}}$ 是指从存储器读/写一次信息所需要的平均时间；存取周期 $T_{\mathrm{m}}$ 是指连续两次访问存储器之间所必需的最短时间间隔。对 $T_{\mathrm{m}}$ 一般有 $T_{\mathrm{m}}=T_{\mathrm{a}}+T_{\mathrm{r}}$，其中 $T_{\mathrm{r}}$ 为复原时间；对 SRAM 指存取信息的稳定时间，对 DRAM 指刷新的又一次存取时间。选项 D 指的是存取时间。
+\end{booktext}
+\organswer{C}{ex:memory-overview-q03}
+\begin{booktext}
+相联存储器按内容寻址，能并行比较所有存储单元的内容以匹配关键字，直接返回结果或位置，常用于 TLB 和 Cache 标记阵列等高速查找场景。
+\end{booktext}
+\organswer{A}{ex:memory-overview-q04}
+\begin{booktext}
+CPU 不能直接访问硬盘，需先将硬盘中的数据调入内存才能被 CPU 访问。
+\end{booktext}
+\organswer{B}{ex:memory-overview-q05}
+\begin{booktext}
+存储器有三个主要性能指标：存储速度、存储容量和单位成本。存储器采用分级方式是为了解决这三者之间的矛盾。
+\end{booktext}
+\organswer{D}{ex:memory-overview-q06}
+\begin{booktext}
+计算机的存储系统包括 CPU 内部寄存器、Cache、主存和外存。
+\end{booktext}
+\organswer{A}{ex:memory-overview-q07}
+\begin{booktext}
+MAR 用于存放内存地址，其位数需覆盖主存全部可寻址单元，故等于地址总线宽度；MDR 用于暂存读/写数据，其位数决定单次传输的数据量，故等于数据总线宽度。
+\end{booktext}
+\organswer{D}{ex:memory-overview-q08}
+\begin{booktext}
+Cache 中的内容只是主存内容的部分副本（拷贝），因此“Cache--主存”结构并未增加主存容量，目的是解决主存与 CPU 速度不匹配的问题。
+\end{booktext}
+

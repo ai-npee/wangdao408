@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{8}{10},line width=.6bp,
+ endpoint/.style={draw,line width=.76bp,fill=white,minimum width=35.5bp,minimum height=16.2bp,inner sep=0}]
+\path[use as bounding box] (-99,0) rectangle (99,167);
+\node[endpoint,minimum width=40bp,line width=1.12bp] (cpu) at (0,158){CPU};
+\node[endpoint,fill=black!20,minimum width=40bp,minimum height=41bp] (n) at (0,113){\shortstack{北桥芯片\\(MCH)}};
+\node[endpoint,fill=black!20,minimum width=40bp,minimum height=41bp] (s) at (0,52){\shortstack{南桥芯片\\(ICH)}};
+\node[endpoint] (gpu) at (-81,113){图形卡};
+\node[endpoint] (mem) at (81,113){内存};
+\node[endpoint] (usb) at (-81,52){USB设备};
+\node[endpoint] (disk) at (81,52){磁盘};
+\node[endpoint] (bios) at (-20,8.2){BIOS};
+\node[endpoint] (other) at (20,8.2){其他外设};
+\draw (cpu.south)--(n.north) node[midway,right,inner sep=2bp]{FSB总线};
+\draw (n.south)--(s.north) node[midway,right,inner sep=2bp]{桥间总线};
+\draw (gpu.east)--(n.west) node[midway,above,inner sep=2bp]{PCI总线};
+\draw (n.east)--(mem.west) node[midway,above,inner sep=2bp]{内存总线};
+\draw (usb.east)--(s.west) node[midway,above,inner sep=2bp]{USB总线};
+\draw (s.east)--(disk.west) node[midway,above,inner sep=2bp]{SATA总线};
+\draw (-17.3,31.5)--(-17.3,16.3) node[midway,left,inner sep=5.5bp]{ISA总线};
+\draw (17.3,31.5)--(17.3,16.3) node[midway,right,inner sep=5.5bp]{串行总线};
+\end{tikzpicture}
+

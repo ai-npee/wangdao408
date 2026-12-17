@@ -1,0 +1,53 @@
+% Source page: pages-052
+\begin{booktext}
+本题代码如下：
+\end{booktext}
+\begin{dsbalancedcode}
+LinkList Reverse_2(LinkList L){
+    LNode *pre,*p=L->next,*r=p->next;
+    p->next=NULL;                 //处理第一个结点
+    while(r!=NULL){               //r 为空，则说明 p 为最后一个结点
+        pre=p;                    //依次继续遍历
+        p=r;
+        r=r->next;
+        p->next=pre;              //指针反转
+    }
+    L->next=p;                    //处理最后一个结点
+    return L;
+}
+\end{dsbalancedcode}
+\begin{booktext}
+上述两个算法的时间复杂度为 $O(n)$，空间复杂度为 $O(1)$。
+\end{booktext}
+\bookanswer{【解答】}\label{a:linked-applied-04}
+\begin{booktext}
+因为链表是无序的，所以只能逐个结点进行检查，执行删除。
+
+本题代码如下：
+\end{booktext}
+\begin{dsbalancedcode}
+void RangeDelete(LinkList &L,int min,int max){
+    LNode *pr=L,*p=L->link;               //p 是检测指针，pr 是其前驱
+    while(p!=NULL)
+        if(p->data>min&&p->data<max){    //寻找到被删结点，删除
+            pr->link=p->link;
+            free(p);
+            p=pr->link;
+        }
+        else{                            //否则继续寻找被删结点
+            pr=p;
+            p=p->link;
+        }
+}
+\end{dsbalancedcode}
+\bookanswer{【解答】}\label{a:linked-applied-05}
+\begin{booktext}
+两个单链表有公共结点，即两个链表从某一结点开始，它们的 \texttt{next} 都指向同一结点。每个单链表结点只有一个 \texttt{next} 域，因此从第一个公共结点开始，之后的所有结点都是重合的，不可能再出现分叉。所以两个有公共结点而部分重合的单链表，拓扑形状看起来像 Y，而不可能像 X。
+
+本题极容易联想到“蛮”方法：在第一个链表上顺序遍历每个结点，每遍历一个结点，在第二个链表上顺序遍历所有结点，若找到两个相同的结点，则找到了它们的公共结点。显然，该算法的时间复杂度为 $O(\mathrm{len1}\cdot\mathrm{len2})$。
+
+接下来我们试着去寻找一个线性时间复杂度的算法。先把问题简化：如何判断两个单链表有没有公共结点？应注意到这样一个事实：若两个链表有一个公共结点，则该公共结点之后的所有结点都是重合的，即它们的最后一个结点必然是重合的。因此，我们判断两个链表是不是有重合的部分时，只需要分别遍历两个链表到最后一个结点。若两个尾结点是一样的，则说明它们有公共结点，否则两个链表没有公共结点。
+
+然而，在上面的思路中，顺序遍历两个链表到尾结点时，并不能保证在两个链表上同时到达尾结点。这是因为两个链表长度不一定一样。但假设一个链表比另一个长 $k$ 个结点，我们先在长的链表上遍历 $k$ 个结点，之后再同步遍历，此时我们就能保证同时到达最后一个结点。两个链表从第一个公共结点开始到链表的尾结点，这一部分是重合的，因此它们肯定也是同时到达第一个公共结点的。于是在遍历中，第一个相同的结点就是第一个公共的结点。
+
+根据这一思路中，我们先要分别遍历两个链表得到它们的长度，并求出两个长度之差。在长%

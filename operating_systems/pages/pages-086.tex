@@ -1,0 +1,44 @@
+% Source page: pages-086
+\item 计算平均周转时间。
+\end{osquestionsteps}
+\bookquestion{假设某计算机系统有 4 个进程，各进程的预计运行时间和到达就绪队列的时刻见\bookxref{tab:os-srtf-rr-exercise-arrivals}{下表}（相对时间，单位为“时间配额”）。试用可抢占式短进程优先调度算法和时间片轮转调度算法进行调度（时间配额为 2）。分别计算各个进程的调度次序及平均周转时间。}\label{ex:os-srtf-rr-process-comparison}
+\osanchoredgrid{tab:os-srtf-rr-exercise-arrivals}{%
+  \begin{tabular}{@{}C{45bp}|C{72bp}|C{51bp}@{}}\toprule
+  \bookhei{进程名}&\bookhei{到达就绪队列时刻}&\bookhei{预计运行时间}\\\hline
+  \(\mathrm{P}_1\)&0&8\\\hline
+  \(\mathrm{P}_2\)&1&4\\\hline
+  \(\mathrm{P}_3\)&2&9\\\hline
+  \(\mathrm{P}_4\)&3&5\\\bottomrule
+  \end{tabular}}
+\bookquestion{假设一个计算机系统具有如下性能特征：处理一次中断平均需要 500\(\mu\)s，一次进程调度平均需要花费 1ms，进程的切换平均需要花费 2ms。若该计算机系统的定时器每秒发出 120 次时钟中断，忽略其他 I/O 中断的影响，请问：}\label{ex:os-timer-scheduling-overhead}
+\begin{osquestionsteps}
+\item 操作系统将百分之几的 CPU 时间分配给时钟中断处理程序？
+\item 若系统采用时间片轮转调度算法，24 个时钟中断为一个时间片，操作系统每进行一次进程的切换，需要花费百分之几的 CPU 时间？
+\item 根据上述结果，说明为了提高 CPU 的使用效率，可以采用什么对策。
+\end{osquestionsteps}
+\bookquestion{设有 4 个作业 \(\mathrm{J}_1,\ \mathrm{J}_2,\ \mathrm{J}_3,\ \mathrm{J}_4\)，它们的到达时间和计算时间见\bookxref{tab:os-hrrn-four-arrivals}{下表}。若这 4 个作业在一台处理器上按单道方式运行，采用高响应比优先调度算法，试写出各作业的执行顺序、各作业的周转时间及平均周转时间。}\label{ex:os-hrrn-four-jobs}
+\osanchoredgrid{tab:os-hrrn-four-arrivals}{%
+  \begin{tabular}{@{}C{49bp}|C{57bp}|C{61bp}@{}}\toprule
+  \bookhei{作业号}&\bookhei{到达时间}&\bookhei{计算时间}\\\hline
+  \(\mathrm{J}_1\)&8:00&2h\\\hline
+  \(\mathrm{J}_2\)&8:30&40min\\\hline
+  \(\mathrm{J}_3\)&9:00&25min\\\hline
+  \(\mathrm{J}_4\)&9:30&30min\\\bottomrule
+  \end{tabular}}
+\bookquestion{在一个有两道作业的批处理系统中，有一作业序列，其到达时间及估计运行时间见\bookxref{tab:os-hrrn-two-job-buffer-arrivals}{下表}。系统作业采用最高响应比优先调度算法［\(\text{响应比}=\allowbreak(\text{等待时间}+\text{估计运行时间})/\allowbreak\text{估计运行时间}\)］。进程的调度采用短进程优先的抢占式调度算法。}\label{ex:os-hrrn-two-job-buffer}
+\osanchoredgrid{tab:os-hrrn-two-job-buffer-arrivals}{%
+  \begin{tabular}{@{}C{45bp}|C{45bp}|C{79bp}@{}}\toprule
+  \bookhei{作 业 号}&\bookhei{到达时间}&\bookhei{估计运行时间/min}\\\hline
+  \(\mathrm{J}_1\)&10:00&35\\\hline
+  \(\mathrm{J}_2\)&10:10&30\\\hline
+  \(\mathrm{J}_3\)&10:15&45\\\hline
+  \(\mathrm{J}_4\)&10:20&20\\\hline
+  \(\mathrm{J}_5\)&10:30&30\\\bottomrule
+  \end{tabular}}
+\begin{osquestionsteps}
+\item 列出各作业的执行时间，即列出每个作业运行的时间片段，如作业 \(i\) 的运行时间序列为 10:00—10:40，11:00—11:20，11:30—11:50 结束。
+\item 计算这批作业的平均周转时间。
+\end{osquestionsteps}
+\bookquestion{【2016 统考真题】某个进程调度程序采用基于优先数（priority）的调度策略，即选择优先数最小的进程运行，进程创建时由用户指定一个 nice 作为静态优先数。为了动态调整优先数，引入运行时间 cpuTime 和等待时间 waitTime，初值均为 0。进程处于运行态时，cpuTime 定时加 1，且 waitTime 置 0；进程处于就绪态时，cpuTime 置 0，waitTime 定时加 1。请回答下列问题：}\label{ex:os-nice-dynamic-priority-2016}
+\begin{osquestionsteps}
+\item 若调度程序只将 nice 的值作为进程的优先数，即 priority = nice，则可能出现饥饿现象。为什么？

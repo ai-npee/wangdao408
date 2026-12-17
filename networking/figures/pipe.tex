@@ -1,0 +1,10 @@
+% Source page: pages-008
+\begin{tikzpicture}[x=1bp,y=1bp,>=Stealth,line width=.6bp,
+ every node/.style={inner sep=1.5bp,font=\fontsize{7.4bp}{9bp}\selectfont}]
+\path[use as bounding box](0,-24)rectangle(214,24);
+\shade[top color=black!88,bottom color=black!80,middle color=white] (33,-16)--(206,-16)..controls(214,-16)and(214,16)..(206,16)--(33,16)--cycle;
+\draw (33,-16)--(206,-16)..controls(214,-16)and(214,16)..(206,16)--(33,16);
+\draw[fill=white] (33,0)ellipse[x radius=6.5,y radius=16];\node at(121,0){链路};
+\draw[<->](34,23)--(209,23)node[pos=.5,fill=white]{（传播）时延};
+\node[align=center] at(11,8){链路\\带宽};\draw[->](21,9)--(32,.2);
+\end{tikzpicture}

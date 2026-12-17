@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.56bp,font=\wdsize{7.8}{9.1},>=stealth]
+\filldraw[fill=black!21](0,34)--(56.4,14.4)--(56.4,-2.8)--(0,17)--cycle;
+\draw[-stealth](0,39.3)--(0,-17.3);
+\draw[-stealth](56.4,39.3)--(56.4,-17.3);
+\draw[dashed](-4.6,-3)--(56.4,-3);
+\draw[stealth-stealth](-2.3,34)--(-2.3,17);
+\draw[stealth-stealth](-2.3,17)--(-2.3,-3);
+\draw(-4.6,34)--(0,34) (-4.6,17)--(0,17);
+\node[inner sep=0bp,anchor=south]at(0,40.8){主机H};
+\node[inner sep=0bp,anchor=south]at(56.4,40.8){总部服务器};
+\node[inner sep=0bp]at(28.3,15.6){文件};
+\node[align=center,inner sep=.3bp,anchor=east]at(-7,26.1){传输时延\\160ms};
+\node[align=center,inner sep=.3bp,anchor=east]at(-7,6.5){传播时延\\240ms};
+\node[inner sep=.3bp,anchor=west]at(59,-14.3){时间\(t\)};
+\end{tikzpicture}

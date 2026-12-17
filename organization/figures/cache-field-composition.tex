@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.5bp,
+ every node/.style={inner sep=.55bp,outer sep=0pt,font=\wdsize{7.55}{8.2},align=center}]
+ \draw(0,0)rectangle(230,12.5);
+ \foreach\x in {34,66.5,115.5,149.3}{\draw(\x,0)--(\x,12.5);}
+ \node at(17,6.25){有效位}; \node at(50.25,6.25){脏位};
+ \node at(91,6.25){LRU位}; \node at(132.4,6.25){标记位}; \node at(189.7,6.25){Cache块数据};
+ \node[above]at(17,-2.5){1位}; \node[above]at(50.25,-2.5){1位}; \node[above]at(91,-2.5){$\log_2$（组内块数）};
+ \draw[-{Stealth[length=4bp,width=2.1bp]}](248.5,6.25)--(230,6.25);
+ \node[anchor=west]at(251.5,6.25){一行Cache\\的容量};
+ \foreach \y/\name/\tagx/\tagcenter in {23/直接映射/149.3/132.4,45.5/全相联映射/188.8/152.2,68/组相联映射/163.6/139.55}{
+  \draw(115.5,\y)rectangle(230,\y+12.5);
+  \draw(\tagx,\y)--(\tagx,\y+12.5);
+  \node[anchor=east]at(110,\y+6.25){\name};
+  \node at(\tagcenter,\y+6.25){标记位};
+  \node at(209.4,\y+6.25){块内地址};
+ }
+ \draw(188.8,23)--(188.8,35.5) (188.8,68)--(188.8,80.5);
+ \node at(169.05,29.25){Cache行号}; \node at(176.2,74.25){组号};
+ \draw[dashed](115.5,12.5)--(115.5,68) (149.3,12.5)--(149.3,23)
+              (149.3,35.5)--(188.8,45.5) (188.8,58)--(163.6,68);
+\end{tikzpicture}%
+

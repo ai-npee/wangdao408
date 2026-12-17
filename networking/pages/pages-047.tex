@@ -1,0 +1,25 @@
+% Source page: pages-047
+\NetProofPage
+\setcounter{footnote}{0}
+\booktrack{物理层设备对冲突域和广播域\bookfootnote{冲突域和广播域的介绍见本书\bookxref{sec:network-layer-equipment}{4.7 节}。}的影响（2010、2020）}
+\NetNote{集线器\underline{不能分割冲突域}，其所有端口都属于同一个冲突域。集线器在一个时钟周期内只能传输一组信息。当一台集线器连接的主机数量较多且多台主机频繁同时通信时，将导致大量冲突，使得集线器的工作效率很差。例如，一个带宽为 10Mb/s 的集线器上连接了 8 台计算机，当它们同时工作时，每台计算机平均可用的带宽仅为 10/8Mb/s \(=\) 1.25Mb/s。}
+\booksubsection{本节习题精选}
+\NetSingleHeading
+\bookquestion{下列关于物理层设备的叙述中，错误的是（\quad）。}
+\bookchoices[mode=vertical]{中继器仅作用于信号的电气部分}{利用中继器来扩大网络传输距离的原理是将衰减的信号进行放大}{集线器实质上相当于一个多端口的中继器}{物理层设备连接的几个网段仍是一个局域网}
+\bookquestion{为了使数字信号传输得更远，可采用的设备是（\quad）。}
+\bookchoices[mode=four]{中继器}{放大器}{网桥}{路由器}
+\bookquestion{以太网遵循 IEEE 802.3 标准，用粗缆组网时每段的长度不能大于 500m，超过 500m 时就要分段，段间相连利用的是（\quad）。}
+\bookchoices[mode=four]{网络适配器}{中继器}{调制解调器}{网关}
+\bookquestion{由集线器连接多台设备构成的网络在物理上和逻辑上的结构分别是（\quad）。}
+\bookchoices[mode=four]{总线形、环形}{网状、星形}{总线形、星形}{星形、总线形}
+\bookquestion{用集线器连接的工作站集合（\quad）。}
+\bookchoices[mode=vertical]{同属一个冲突域，也同属一个广播域}{不同属一个冲突域，但同属一个广播域}{不同属一个冲突域，也不同属一个广播域}{同属一个冲突域，但不同属一个广播域}
+\bookquestion{中继器可以用来连接（\quad）。}
+\bookchoices[mode=two]{不同类型的局域网}{广域网和局域网}{不同介质的局域网}{不同协议的局域网}
+\bookquestion{若有 5 台计算机连接到 10Mb/s 的集线器上，则每台计算机分得的平均带宽至多为（\quad）。}
+\bookchoices[mode=four]{2Mb/s}{5Mb/s}{10Mb/s}{50Mb/s}
+\bookquestion{当集线器的一个端口收到数据后，将其（\quad）。}
+\bookchoices[mode=two]{从所有端口广播出去}{从除输入端口外的所有端口广播出去}{根据目的地址从合适的端口转发出去}{随机选择一个端口转发出去}
+\bookquestion{下列关于中继器和集线器的说法中，不正确的是（\quad）。}
+\bookchoices[mode=vertical]{二者都工作在 OSI 参考模型的物理层}{二者都可以对信号进行放大和整形}{通过中继器或集线器互连的网段数量不受限制}{中继器通常只有 2 个端口，而集线器通常有 4 个或更多端口}

@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=10.5bp,y=1bp,thick,line cap=rect,every node/.style={inner sep=0pt,font=\fontsize{7.8bp}{9.5bp}\selectfont}]
+\node[anchor=east] at (-.75,1){初始序列：};
+\node[anchor=east] at (-1.4,-13){第一趟：};
+\node[anchor=east] at (-1.4,-40){第二趟：};
+\foreach \y/\numbers in {1/{8,3,9,11,2,1,4,7,5,10,6},-13/{1,3,7,5,2,6,4,9,11,10,8},-40/{1,2,6,4,3,7,5,8,11,10,9}}{
+ \foreach \v [count=\i from 0] in \numbers {
+  \node at (\i,\y){\v};
+  \ifnum\i<10\node at ({\i+.45},\y){,};\fi
+ }
+}
+\foreach \i/\j/\k/\y in {0/5/10/-20,1/6/6/-23,2/7/7/-26,3/8/8/-29,4/9/9/-32}{
+ \draw (\i,-18)--(\i,\y)--(\k,\y)--(\k,-18);
+ \ifnum\j<\k\draw (\j,\y)--(\j,-18);\fi
+}
+\foreach \i/\j/\k/\l/\y in {0/3/6/9/-47,1/4/7/10/-50,2/5/8/8/-53}{
+ \draw (\i,-45)--(\i,\y)--(\l,\y)--(\l,-45);
+ \draw (\j,-45)--(\j,\y);
+ \ifnum\k<\l\draw (\k,-45)--(\k,\y);\fi
+}
+\end{tikzpicture}

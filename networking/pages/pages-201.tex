@@ -1,0 +1,31 @@
+% Source page: pages-201
+\NetProofPage
+\par\noindent\hangindent=41bp\hangafter=1\hspace*{41bp}由路由器 R1 连接两个子网构成；自治系统 AS2 由路由器 R2、R3 互连并连接 3 个子网构成。各子网地址、R2 的接口名、R1 与 R3 的部分接口 IP 地址如\bookxref{fig:ch4-routing-app4-border}{下图}所示。\par
+\NetUnnumbered{figures/ch4_routing_app4_border}{fig:ch4-routing-app4-border}
+\wdrow{请回答下列问题：}
+\begin{NetPracticeSteps}
+\item 假设路由表结构如\bookxref{tab:ch4-routing-app4-layout}{下表}所示。利用路由聚合技术，给出 R2 的路由表，要求包括到达\bookxref{fig:ch4-routing-app4-border}{图中}所有子网的路由，且路由表中的路由项尽可能少。
+\NetRoutingTemplate{tab:ch4-routing-app4-layout}
+\item 若 R2 收到一个目的 IP 地址为 194.17.20.200 的 IP 分组，R2 会通过哪个接口转发该 IP 分组？
+\item R1 与 R2 之间利用哪个路由协议交换路由信息？该路由协议的报文被封装到哪个协议的分组中进行传输？
+\end{NetPracticeSteps}
+\bookquestion{【2014 统考真题】某网络中的路由器运行 OSPF 路由协议，\bookxref{tab:ch4-routing-app5-lsi}{下表}是路由器 R1 维护的主要链路状态信息（LSI），\bookxref{fig:ch4-routing-app5-lsi}{下图}是根据\bookxref{tab:ch4-routing-app5-lsi}{该表}及 R1 的接口名构造的网络拓扑。}
+\NetRoutingTable{\booktarget{tab:ch4-routing-app5-lsi}{}%
+\setlength\tabcolsep{3.1bp}
+\begin{tabular}{l|c|c|c|c|c|l}
+\toprule
+\multicolumn{2}{c|}{}&\textbf{R1 的 LSI}&\textbf{R2 的 LSI}&\textbf{R3 的 LSI}&\textbf{R4 的 LSI}&\makebox[87bp]{\textbf{备\qquad 注}}\\\midrule
+\multicolumn{2}{c|}{Router ID}&10.1.1.1&10.1.1.2&10.1.1.5&10.1.1.6&标识路由器的 IP 地址\\\midrule
+&ID&10.1.1.2&10.1.1.1&10.1.1.6&10.1.1.5&所连接路由器的 Router ID\\\cline{2-7}
+Link1&IP&10.1.1.1&10.1.1.2&10.1.1.5&10.1.1.6&Link1 的本地 IP 地址\\\cline{2-7}
+&Metric&3&3&6&6&Link1 的费用\\\midrule
+&ID&10.1.1.5&10.1.1.6&10.1.1.1&10.1.1.2&所连接路由器的 Router ID\\\cline{2-7}
+Link2&IP&10.1.1.9&10.1.1.13&10.1.1.10&10.1.1.14&Link2 的本地 IP 地址\\\cline{2-7}
+&Metric&2&4&2&4&Link2 的费用\\\midrule
+\raisebox{-4.8bp}[0pt][0pt]{Net1}&Prefix&192.1.1.0/24&192.1.6.0/24&192.1.5.0/24&192.1.7.0/24&直连网络 Net1 的网络前缀\\\cline{2-7}
+&Metric&1&1&1&1&到达直连网络 Net1 的费用\\\bottomrule
+\end{tabular}}
+\NetUnnumbered{figures/ch4_routing_app5_lsi}{fig:ch4-routing-app5-lsi}
+\wdrow{请回答下列问题：}
+\begin{NetPracticeSteps}
+\item \NetFitOriginalLine{假设路由表结构如\bookxref{tab:ch4-routing-app5-layout}{下表}所示，给出\bookxref{fig:ch4-routing-app5-lsi}{图中} R1 的路由表，要求包括到达\bookxref{fig:ch4-routing-app5-lsi}{图中}子网 192.1.x.x}\NetRoutingAppTail{}

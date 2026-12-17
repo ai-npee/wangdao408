@@ -1,0 +1,32 @@
+% Source page: pages-271; completes question 18, all choices through 26 and first applied prompt.
+\DSGraphChoices[four]{21}{23}{41}{62}
+\DSLongQuestion{为提高查找效率，对有 65025 个元素的有序顺序表建立索引顺序结构，在最好情况下查找到表中已有元素最多需要执行（\quad）次关键字比较。}
+\DSGraphChoices[four]{10}{14}{16}{21}
+\DSLongQuestion{\bookhei{【2010 统考真题】}已知一个长度为 16 的顺序表 $L$，其元素按关键字有序排列，若采用折半查找法查找一个 $L$ 中不存在的元素，则关键字的比较次数最多是（\quad）。}
+\DSGraphChoices[four]{4}{5}{6}{7}
+\DSLongQuestion{\bookhei{【2015 统考真题】}下列选项中，不能构成折半查找中关键字比较序列的是（\quad）。}
+\DSGraphChoices{$500,200,450,180$}{$500,450,200,180$}{$180,500,200,450$}{$180,200,500,450$}
+\DSLongQuestion{\bookhei{【2016 统考真题】}在有 $n$（$n>1000$）个元素的升序数组 \texttt{A} 中查找关键字 \texttt{x}。查找算法的伪代码如下所示。}
+\begin{dsbalancedcode}
+    k=0;
+    while(k<n 且 A[k]<x) k=k+3;
+    if(k<n 且 A[k]==x) 查找成功;
+    else if(k-1<n 且 A[k-1]==x) 查找成功;
+    else if(k-2<n 且 A[k-2]==x) 查找成功;
+    else 查找失败;
+\end{dsbalancedcode}
+\bookquestioncontinued{\bookkai{本算法与折半查找算法相比，有可能具有更少比较次数的情形是（\quad）。}}
+\DSGraphChoices{当 \texttt{x} 不在数组中}{当 \texttt{x} 接近数组开头处}{当 \texttt{x} 接近数组结尾处}{当 \texttt{x} 位于数组中间位置}
+\DSLongQuestion{\bookhei{【2017 统考真题】}下列二叉树中，可能成为折半查找判定树（不含外部结点）的是（\quad）。}
+\begin{bookmap}
+\booktargettop{fig:binary-search-decision-tree-2017-question}{\input{figures/binary-search-decision-tree-2017-question}}
+\end{bookmap}
+\DSLongQuestion{\bookhei{【2023 统考真题】}对含 600 个元素的有序顺序表进行折半查找，关键字间的比较次数最多是（\quad）。}
+\DSGraphChoices[four]{9}{10}{30}{300}
+\DSLongQuestion{\bookhei{【2024 统考真题】}下列数据结构中，不适合直接使用折半查找的是（\quad）。}
+\wdrow{\bookkai{I.\enspace 有序链表\quad II.\enspace 无序数组\quad III.\enspace 有序静态链表\quad IV.\enspace 无序静态链表}}
+\DSGraphChoices[four]{仅 I、III}{仅 II、IV}{仅 II、III、IV}{I、II、III、IV}
+\DSLongQuestion{\bookhei{【2025 统考真题】}已知查找表中有 400 个元素，查找每个元素的概率相同。采用分块查找法进行查找，且均匀分块。若采用顺序查找法确定元素所在的块，且块内也采用顺序查找法，为使查找效率最高，则每块包含的元素个数应为（\quad）。}
+\DSGraphChoices[four]{8}{10}{20}{25}
+\bookgroup{综合应用题}
+\DSLongQuestion{若对有 $n$ 个元素的有序顺序表和无序顺序表进行顺序查找，试就下列三种情况分别讨论两者在相等查找概率时的平均查找长度是否相同。}

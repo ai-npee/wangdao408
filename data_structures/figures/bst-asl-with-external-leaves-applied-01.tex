@@ -1,0 +1,10 @@
+% Source page: pages-301; tree and all 11 dashed failure leaves.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.8}{9},every node/.style={inner sep=.3bp}]
+\input{figures/tree-stage-outline-tools}
+\foreach \key/\x/\y in {50/0/0,38/-39/-23,70/40/-24,30/-61/-53,45/-20/-53,60/21/-53,75/59/-53,40/-36/-83,48/-6/-83,80/73/-83}{
+ \node[outline tree node](n\key)at(\x,\y){\key};}
+\foreach \a/\b in {50/38,50/70,38/30,38/45,45/40,45/48,70/60,70/75,75/80}{\draw(n\a)--(n\b);}
+\foreach \x/\y/\pa in {-69/-73/30,-55/-73/30,13/-73/60,27/-73/60,51/-73/75,-44/-104/40,-29/-104/40,-14/-104/48,1/-104/48,65/-104/80,79/-104/80}{
+ \node[draw,dashed,minimum width=11.2bp,minimum height=9.6bp](leaf)at(\x,\y){};
+ \draw[dashed](n\pa)--(leaf);}
+\end{tikzpicture}

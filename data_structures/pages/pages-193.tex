@@ -1,0 +1,24 @@
+% Source page: pages-193; opening three lines owned by the sole p192–193 listing; closes Chapter 5.
+\begin{booktext}
+将访问操作 \texttt{visit()} 放在\bookxref{lst:tree-traversal-recursion-template}{位置(1)、(2)或(3)}，分别对应先序遍历、中序遍历和后序遍历。但在具体题目中，需根据问题要求灵活调整和扩展该模板。
+
+例如，设二叉树采用二叉链表存储结构，请编写有关二叉树的递归算法。
+\end{booktext}
+\begin{booksteps}
+\item 统计二叉树中度为 1 的结点数。
+\item 统计二叉树中度为 2 的结点数。
+\item 统计二叉树中度为 0 的结点（叶结点）个数。
+\item 求二叉树的高度。
+\item 求二叉树的宽度（各层中结点数的最大值）。
+\item 删除二叉树中的所有叶结点。
+\item 计算指定结点 \texttt{*p} 所在的层次。
+\item 求二叉树中所有结点数据值的最大值。
+\item 交换二叉树中每个结点的左右孩子。
+\item 以先序次序输出二叉树中每个结点的数据值及其所在层次。
+\end{booksteps}
+\booksummarytitle{思维拓展}{sec:tree-path-sum-extension}
+\begin{dssidetext}[354bp]
+输入一个整数 \texttt{data} 和一棵二元树。从树的根结点开始往下访问一直到叶结点，所经过的所有结点形成一条路径。打印出路径及与 \texttt{data} 相等的所有路径。例如，输入整数 22 和\bookxref{fig:binary-tree-path-sum-extension}{右图}所示的二元树，则打印出两条路径 10, 12 和 10, 5, 7。
+\end{dssidetext}%
+\DSSideUnnumbered{61bp}{fig:binary-tree-path-sum-extension}{\input{figures/binary-tree-path-sum-extension}}
+\booknotice{使用数组或栈保存访问的路径，并记录当前路径上所有元素的和 \texttt{sum}。若当前结点为叶结点，且当前结点值与 \texttt{sum} 的和等于 \texttt{data}，则满足条件，打印当前路径。然后递归返回到父结点，注意在递归返回之前要先减去当前结点元素的值。使用先序遍历操作的递归算法模板可以简化程序。}

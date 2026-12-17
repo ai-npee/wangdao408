@@ -1,0 +1,38 @@
+% Source printed p271 tail and p272; question 22 crosses to p273.
+\bookquestion{\bookkai{在访问文件时，需要根据文件名对目录文件进行检索，其检索性能主要由（\enspace）决定。}}\label{ex:os-files-directory-mcq-06}
+\oslongchoice{I}{文件大小\quad\enspace II.\enspace 目录项数量\quad\enspace III.\enspace 目录项的大小\quad\enspace IV.\enspace 目录项在目录中的位置}
+\bookchoices[mode=two]{I、II 和 III}{II、III 和 IV}{I、III 和 IV}{I、II 和 IV}
+\bookquestion{\bookkai{在计算机中，不允许两个文件名重名主要指的是（\enspace）。}}\label{ex:os-files-directory-mcq-07}
+\bookchoices[mode=two]{\bookkai{不同磁盘的不同目录下}}{\bookkai{不同磁盘里的同名目录下}}{\bookkai{同一个磁盘的不同目录下}}{\bookkai{同一个磁盘的同一目录下}}
+\bookquestion{\bookkai{文件系统实现按名存取主要是靠（\enspace）实现的。}}\label{ex:os-files-directory-mcq-08}
+\bookchoices[mode=four]{\bookkai{查找位示图}}{\bookkai{查找文件目录}}{\bookkai{查找作业表}}{\bookkai{地址转换机构}}
+\bookquestion{\bookkai{在一个文件系统中，FCB 占 64B，盘块大小为 1KB，采用一级目录。假定文件目录中有 3200 个目录项，则查找一个文件平均需要（\enspace）次访问磁盘。}}\label{ex:os-files-directory-mcq-09}
+\bookchoices[mode=four]{50}{54}{100}{200}
+\bookquestion{\bookkai{在一个采用索引节点的文件系统中，目录项分为文件名和索引节点编号两部分，文件名和索引节点编号各占 8B，盘块大小为 1KB，采用一级目录，假定文件目录中有 3200 个目录项，则读入一个文件的索引节点平均需要（\enspace）次访问磁盘。}}\label{ex:os-files-directory-mcq-10}
+\bookchoices[mode=four]{25}{26}{51}{52}
+\bookquestion{\bookkai{下列关于目录检索的论述中，正确的是（\enspace）。}}\label{ex:os-files-directory-mcq-11}
+\oslongchoice{A}{散列法具有较快的检索速度，因此现代操作系统中都用它替代传统的顺序检索方法}
+\oslongchoice{B}{在利用顺序检索法时，对树形目录应采用文件的路径名，且应从根目录开始逐级检索}
+\oslongchoice{C}{在利用顺序检索法时，只要路径名的一个分量名未找到，就应停止查找}
+\oslongchoice{D}{利用顺序检索法查找完成后，即可得到文件的物理地址}
+\bookquestion{\bookkai{一个文件的相对路径名是从（\enspace）开始，逐步沿着各级子目录追溯，最后到指定文件的整个通路上所有子目录名组成的一个字符串。}}\label{ex:os-files-directory-mcq-12}
+\bookchoices[mode=four]{\bookkai{当前目录}}{\bookkai{根目录}}{\bookkai{多级目录}}{\bookkai{二级目录}}
+\bookquestion{\bookkai{文件系统采用多级目录结构的目的是（\enspace）。}}\label{ex:os-files-directory-mcq-13}
+\bookchoices[mode=four]{\bookkai{减少系统开销}}{\bookkai{节省存储空间}}{\bookkai{解决命名冲突}}{\bookkai{缩短传送时间}}
+\bookquestion{\bookkai{若文件系统中有两个文件重名，则不应采用（\enspace）。}}\label{ex:os-files-directory-mcq-14}
+\bookchoices[mode=four]{\bookkai{单级目录结构}}{\bookkai{两级目录结构}}{\bookkai{树形目录结构}}{\bookkai{多级目录结构}}
+\bookquestion{\bookkai{用磁带做文件存储介质时，文件只能组织成（\enspace）。}}\label{ex:os-files-directory-mcq-15}
+\bookchoices[mode=four]{\bookkai{顺序文件}}{\bookkai{链接文件}}{\bookkai{索引文件}}{\bookkai{目录文件}}
+\bookquestion{\bookkai{以下不适合随机存取的外存分配方式是（\enspace）。}}\label{ex:os-files-directory-mcq-16}
+\bookchoices[mode=four]{\bookkai{连续分配}}{\bookkai{链接分配}}{\bookkai{索引分配}}{\bookkai{以上都适合}}
+\bookquestion{\bookkai{在以下文件的物理结构中，不利于文件长度动态增长的是（\enspace）。}}\label{ex:os-files-directory-mcq-17}
+\bookchoices[mode=four]{\bookkai{连续结构}}{\bookkai{链接结构}}{\bookkai{索引结构}}{\bookkai{散列结构}}
+\bookquestion{\bookkai{若文件的物理结构采用连续分配，则 FCB 中有关文件的物理位置的信息应包括（\enspace）。}}\label{ex:os-files-directory-mcq-18}
+\oslongchoice{I}{首块地址\qquad\qquad II.\enspace 文件长度\qquad\qquad III.\enspace 索引表地址}
+\bookchoices[mode=four]{\bookkai{仅 I}}{I、II}{II、III}{I、III}
+\bookquestion{\bookkai{在磁盘上，最容易导致存储碎片发生的物理文件结构是（\enspace）。}}\label{ex:os-files-directory-mcq-19}
+\bookchoices[mode=four]{\bookkai{隐式链接}}{\bookkai{顺序存放}}{\bookkai{索引存放}}{\bookkai{显式链接}}
+\bookquestion{\bookkai{物理文件的组织方式是由（\enspace）确定的。}}\label{ex:os-files-directory-mcq-20}
+\bookchoices[mode=four]{\bookkai{应用程序}}{\bookkai{主存容量}}{\bookkai{外存容量}}{\bookkai{操作系统}}
+\bookquestion{\bookkai{文件系统为每个文件创建一张（\enspace），存放文件数据块的磁盘存放位置。}}\label{ex:os-files-directory-mcq-21}
+\bookchoices[mode=four]{\bookkai{打开文件表}}{\bookkai{位图}}{\bookkai{索引表}}{\bookkai{空闲盘块链表}}

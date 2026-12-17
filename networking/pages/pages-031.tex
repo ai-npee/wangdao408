@@ -1,0 +1,37 @@
+% Source page: pages-031
+数据的终点，它们通常都是计算机或其他数字终端装置。\bookkai{信道}是信号的传输介质，一条双向通信的线路包含一个发送信道和一个接收信道。信源发出信息后，需经发送变换器转换为适合在信道传输的信号；该信号经信道传至接收端后，由接收变换器还原为原始信息，再交付给信宿。\bookkai{噪声源}是信道上的噪声及分散在通信系统其他各处的噪声的集中表示。
+\end{booktext}
+\bookfigure{figures/unidirectional_system}{一个单向通信系统的模型}{fig:unidirectional-system}
+\begin{booktext}
+按传输信号形式的不同，信道分为传送模拟信号的\bookbold{模拟信道}和传送数字信号的\bookbold{数字信道}；按传输介质的不同，分为\bookbold{无线信道}和\bookbold{有线信道}。
+
+信道上传送的信号有\bookkai{基带信号}和\bookkai{宽带信号}之分。基带信号是由信源发出的未经过调制的原始电信号，当在信道中直接传送基带信号时，称为\bookkai{基带传输}；宽带信号是将基带信号调制到高频载波上形成的信号，然后其在信道上传输，这种方式称为\bookkai{宽带传输}。
+
+数据传输方式分为\bookbold{串行传输}和\bookbold{并行传输}。\bookkai{串行传输}是指逐比特地按序依次传输，\bookkai{并行传输}是指若干比特通过多个通信信道同时传输。串行传输适用于长距离通信，如计算机网络。并行传输适用于短距离通信，常用于计算机内部，如 CPU 与主存之间。
+
+从通信双方信息的交互方式看，可分为三种基本方式：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{单向通信}。只有一个方向的通信而没有反方向的交互，如无线电广播、电视广播等。
+\item \bookkai{半双工通信}。通信双方都可发送或接收信息，但任何一方都不能同时发送和接收。
+\item \bookkai{全双工通信}。通信双方可同时发送和接收信息。
+\end{booksteps}
+\begin{booktext}
+\bookbold{单向通信}只需一个信道；\bookbold{全双工通信}需要两个独立信道（每个方向一个）；而\bookbold{半双工通信}可在同一信道上分时双向传输，无须两个物理信道。
+\end{booktext}
+\bookpoint{速率、波特与带宽}
+\begin{booktext}
+\bookkai{速率}是指数据传输速率，表示单位时间内传输的数据量，常有两种描述形式。
+\end{booktext}
+\booktrack{比特率与波特率的关系（2011、2014、2022）}
+\begin{booksteps}
+\item \bookkai{码元传输速率}。也称波特率或调制速率，表示数字通信系统每秒传输的码元数，单位是波特（Baud）。码元既可以是多进制的，也可以是二进制的，\bookbold{码元速率与进制无关}。
+\item \bookkai{信息传输速率}。也称比特率，表示数字通信系统每秒传输的比特数，单位是 b/s。
+\end{booksteps}
+\NetNote{波特和比特是两个不同的概念，但波特率与比特率在数量上又有一定的关系。若一个码元携带 \(n\) 比特的信息量，则波特率 \(M\) Baud 对应的比特率为 \(M\times n\) b/s。}
+\begin{booktext}
+在模拟通信中，\bookkai{带宽}（也称频率带宽）表示信道所能传输信号的频率范围，即最高频率与最低频率之差，单位是赫兹（Hz）。而在数字通信或计算机网络中，带宽用来表示通信线路所能传输数据的能力，即\bookbold{最大数据传输速率}，此时带宽的单位不再是 Hz，而是 b/s。
+\end{booktext}
+\booksubsection{信道的极限容量}
+\begin{booktext}
+任何实际的信道都不是理想的，信号在信道上传输时会不可避免地产生失真。只要接收端\NetProofContinue%

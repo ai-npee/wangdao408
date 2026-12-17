@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=.99bp,y=.99bp,font=\wdsize{7.05}{8.35},line width=.56bp,>=Stealth]
+\input{figures/ch4_exercise_devices}
+\pic[scale=.99]at(44,158){reviewpc};
+\draw[fill=black!25](134,155)--(134,170)--(144,177)--(155,172)--(155,155)--(145,149)--cycle;
+\draw[fill=black!10](134,170)--(145,165)--(155,172)--(144,177)--cycle;
+\draw[fill=black!19](145,165)--(145,149)--(155,155)--(155,172)--cycle;
+\draw(136,166)--(141,164) (136,163)--(139,162);
+\node at(43,181){万维网客户}; \node at(145,181){万维网服务器};
+\draw[->](44,144)--(44,10);\draw[->](144,144)--(144,10);
+\draw[->](44,144)--(144,130);
+\draw[->](144,128)--(44,114);
+\draw[->](44,113)--(144,98);
+\draw[fill=black!20,draw=none](44,74)--(144,98)--(144,89)--(44,65)--cycle;
+\draw[->](44,65)--(144,51);
+\draw[fill=black!20,draw=none](44,28)--(144,51)--(144,42)--(44,19)--cycle;
+\foreach \y in {77,31}{
+\draw[fill=white](79,\y)--(82,\y+4.8)--(82,\y+2.5)--(105,\y+8)--(105.5,\y+5)--(82,\y-.5)--(82,\y-2.5)--cycle;}
+\node[align=center,anchor=east,inner sep=3bp]at(44,144){发起\\TCP(SYN)};
+\node[align=center,anchor=west,inner sep=2bp]at(144,129){响应\\SYN+ACK};
+\node[align=center,anchor=east,inner sep=3bp]at(44,113){ACK+HTTP\\请求};
+\node[anchor=west,inner sep=2bp]at(144,94){传输Web页面};
+\node[anchor=east,inner sep=2bp]at(44,69){请求图片元素};
+\node[anchor=west,inner sep=2bp]at(144,46){传输图片元素};
+\node at(44,4){时间};\node at(144,4){时间};
+\end{tikzpicture}
+

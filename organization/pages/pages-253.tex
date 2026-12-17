@@ -1,0 +1,36 @@
+指令在 WB 段写入的值可在同一个时钟周期被 sub 指令在 ID 段读取。此时，add 指令的 WB 段与 sub 指令的 ID 段可重叠执行，从而\bookbold{仅需延迟 2 个时钟周期}。
+\end{booktext}
+\orgcomponent{采用转发（旁路）技术}
+\begin{booktext}
+设置相关转发通路，使后续指令无须等待前一条指令将计算结果写回寄存器堆，而是将其在执行阶段生成的中间结果直接转发至 ALU 的输入端。如\booktabref{tab:pipeline-raw-forwarding} 所示，add 指令在 EX 段结束时已计算出 R1 的新值，并暂存于 EX/MEM 流水段寄存器中。当 sub 指令进入 EX 段时，其所需的 R1 值可直接从该流水段寄存器转发至 ALU，从而确保使用的是最新结果。
+\end{booktext}
+\def\orgpipewidth{6}\def\orgpipesrc{3}\def\orgpipefirst{add}\def\orgpipesecond{sub}
+\def\orgpipeupper{IF,ID,EX,MEM,WB}\def\orgpipelower{IF,ID,EX,MEM,WB}
+\orgbooktable{用转发技术来解决 RAW 冲突}{tab:pipeline-raw-forwarding}{\input{figures/pipeline-forwarding-table}}
+\begin{booktext}
+增加转发通路后，相邻的两条运算类指令之间，以及相隔一条无关指令的两个运算类指令之间的数据相关所引发的 RAW 冲突，均可通过转发有效消除。
+\end{booktext}
+\orgcomponent{load-use 数据冒险的处理}
+\begin{booktext}
+若 load 指令与其后紧邻的运算类指令存在数据相关，则无法通过转发技术解决，这种情况称为 \bookbold{load-use} 数据冒险。考虑以下两条指令：
+\end{booktext}
+\begin{bookannotatedcode}
+I1   load r2,12(r1)                  # M[(r1)+12]¤ensuremath«¤to»(r2)
+I2   add r4,r3,r2                    # (r3)+(r2)¤ensuremath«¤to»(r4)
+\end{bookannotatedcode}
+\begin{booktext}
+load 指令在 MEM 段结束时才从存储器读出数据，并暂存于 MEM/WB 流水段寄存器；而紧随其后的 add 指令在其 EX 段（与 load 指令的 MEM 段处于同一周期）就需要 R2 的值。由于此时 load 指令尚未完成访存，结果不可用，因此 add 指令只能读取 R2 的旧值。
+
+对于 load-use 数据冒险，最简单的做法是由编译器在 add 指令前插入一条 nop 指令。这样，add 指令的 EX 段就能通过转发机制，从 MEM/WB 流水段寄存器中获取 load 指令的最新结果，如\booktabref{tab:pipeline-load-use-forwarding} 所示。当然，最好的办法是在程序编译时进行优化，通过\bookbold{调整指令顺序}以避免 load-use 相关的发生。
+\end{booktext}
+\def\orgpipewidth{7}\def\orgpipesrc{4}\def\orgpipefirst{load}\def\orgpipesecond{add}
+\def\orgpipeupper{IF,ID,EX,MEM,WB}\def\orgpipelower{阻塞,IF,ID,EX,MEM,WB}
+\orgbooktable{用延迟加转发技术来解决 load-use 冲突}{tab:pipeline-load-use-forwarding}{\input{figures/pipeline-forwarding-table}}
+\bookpoint{控制冒险}
+\booktrack{分析指令之间的控制冒险（2014、2023）}
+\begin{booktext}
+指令通常按顺序执行，但在遇到转移、返回、中断或异常等事件时，程序计数器（PC）的值会被修改，导致流水线断流，这种现象称为\bookkai{控制冒险}（又称控制冲突）。
+
+对于由分支指令引起的冲突，最简单的处理方法是推迟后续指令的执行。通常将因流水线阻塞产生的延迟时钟周期数称为\bookkai{延迟损失时间片} $C$。在下列指令中，假设 R2 存放常数 N，R1 的初值为 1。bne 指令在 EX 段完成条件计算，但直到 MEM 段结束（第 5 个时钟周期末）才确定是否更新 PC，因此从分支指令进入流水线到转移决策完成，共产生 \bookbold{3 个时钟周期延迟}（记位 $C=3$）。
+\end{booktext}
+

@@ -1,0 +1,34 @@
+% Source page: pages-031
+拟机对用户而言都是一台完整的服务器，支持自定义操作系统与软件，且成本显著降低——这正是当前主流云服务器服务的基础。
+\end{booktext}
+\booksubsection{本节习题精选}\label{subsec:os-vm-practice}
+\osproblemgroup{单项选择题}
+\begin{osquestions}
+\bookquestion{用（\quad）设计的操作系统结构清晰且便于调试。}\label{ex:os-vm-debugging}
+\bookchoices[mode=four]{分层式架构}{模块化架构}{微内核架构}{宏内核架构}
+\bookquestion{下列关于分层式结构操作系统的说法中，（\quad）是错误的。}\label{ex:os-vm-layered-claim}
+\bookchoices[mode=vertical]{各层之间只能是单向依赖或单向调用}{容易实现在系统中增加或替换一层而不影响其他层}{具有非常灵活的依赖关系}{系统效率较低}
+\bookquestion{下列选项中，（\quad）不属于模块化操作系统的特点。}\label{ex:os-vm-modular-claim}
+\bookchoices[mode=vertical]{很多模块化的操作系统，可以支持动态加载新模块到内核，适应性强}{内核中的某个功能模块出错不会导致整个系统崩溃，可靠性高}{内核中的各个模块可以相互调用，无须通过消息传递进行通信，效率高}{各模块间相互依赖，相比于分层式操作系统，模块化操作系统更难调试和验证}
+\bookquestion{相对于微内核系统，（\quad）不属于大内核操作系统的缺点。}\label{ex:os-vm-monolithic-disadvantage}
+\bookchoices[mode=two]{占用内存空间大}{缺乏可扩展性而不方便移植}{内核切换太慢}{可靠性较低}
+\bookquestion{下列说法中，（\quad）不适合描述微内核操作系统。}\label{ex:os-vm-micro-description}
+\bookchoices[mode=two]{内核足够小}{功能分层设计}{基于 C/S 模式}{策略与机制分离}
+\bookquestion{对于以下五种服务，在采用微内核结构的操作系统中，（\quad）不宜放在微内核中。}\label{ex:os-vm-micro-function}
+\osromanreset
+\osromanrow{\makebox[120bp][l]{\osromanitem{进程间通信机制}}\makebox[84bp][l]{\osromanitem{低级 I/O}}\osromanitem{低级进程管理和调度}}
+\osromanrow{\makebox[120bp][l]{\osromanitem{中断和陷入处理}}\osromanitem{文件系统服务}}
+\bookchoices[mode=four]{I、II 和 III}{II 和 V}{仅 V}{IV 和 V}
+\bookquestion{相对于传统操作系统结构，采用微内核结构设计和实现操作系统有诸多好处，下列（\quad）是微内核结构的特点。}\label{ex:os-vm-micro-traits}
+\osromangridtwo{使系统更高效}{添加系统服务时不必修改内核}{微内核结构没有单一内核稳定}{使系统更可靠}
+\bookchoices[mode=four]{I、III、IV}{I、II、IV}{II、IV}{I、IV}
+\bookquestion{下列关于操作系统结构的说法中，正确的是（\quad）。}\label{ex:os-vm-architecture-claims}
+\begin{osromans}
+\item 当前广泛使用的 Windows 操作系统，采用的是分层式 OS 结构
+\item 模块化的 OS 结构设计的基本原则是，每一层都仅使用其底层所提供的功能和服务，这样就使系统的调试和验证都变得容易
+\item 因为微内核结构能有效支持多处理机运行，所以非常适合于分布式系统环境
+\item 采用微内核结构设计和实现操作系统具有诸多好处，如添加系统服务时不必修改内核，使系统更高效。
+\end{osromans}
+\bookchoices[mode=four]{I 和 II}{I 和 III}{III}{III 和 IV}
+\bookquestion{下列关于微内核操作系统的描述中，不正确的是（\quad）。}\label{ex:os-vm-micro-false}
+\oschoicehalfstart{可提高操作系统的可靠性}{可提高操作系统的执行效率}

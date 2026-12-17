@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.25}{8.65},line width=.61bp,>=Stealth]
+\path[use as bounding box] (-73,-13) rectangle (198,69);
+\node[inner sep=0,anchor=east] at (-7,50){外部设备};
+\node[inner sep=0,anchor=east] at (1,26.5){中断服务程序};
+\node[inner sep=0,anchor=east] at (-8,0){现行程序};
+\node[inner sep=0,anchor=east] at (-55,11.5){CPU};
+\draw[decorate,decoration={brace,amplitude=3.8bp,mirror}] (-45,26)--(-45,0);
+\draw (0,0)--(78,0) (78,27)--(99,27) (99,0)--(154,0) (154,27)--(175,27) (175,0)--(200,0);
+\draw (11,50)--(68,50) (87,50)--(144,50) (163,50)--(200,50);
+\foreach \x/\t in {39/工作,69/完成,113/工作,147/完成}{
+ \node[anchor=south,inner sep=1.8bp] at (\x,50){\t};
+}
+\draw[->,dashed] (11,0)--(11,50);
+\node[anchor=north,inner sep=1.8bp] at (11,0){启动};
+\foreach \x in {68,144}{
+ \draw[->,dashed] (\x,50)--(\x,0);
+ \node[inner sep=1.1bp,anchor=east] at (\x,27){\shortstack{中\\断\\请\\求}};
+}
+\foreach \x in {78,154}{
+ \draw[->,dashed] (\x,0)--(\x,27);
+ \node[anchor=north,inner sep=1.8bp] at (\x,0){响应};
+}
+\foreach \x in {99,175}{
+ \draw[->,dashed] (\x,27)--(\x,0);
+ \node[anchor=west,inner sep=2.6bp] at (\x,18){\shortstack{中\\断\\返\\回}};
+}
+\foreach \x in {87,163}{\draw[->,dashed] (\x,27)--(\x,50);}
+\end{tikzpicture}
+

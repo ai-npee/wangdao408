@@ -1,0 +1,45 @@
+% Source page: pages-097
+\osanchoredgrid{tab:os-rr-comparison-solution}{%
+  \setlength{\tabcolsep}{3bp}\begin{tabular}{@{}C{34bp}|C{70bp}|C{55bp}|C{155bp}|C{34bp}@{}}\toprule
+  \bookhei{进 程 名}&\bookhei{到达就绪队列时刻}&\bookhei{预计执行时间}&\bookhei{执行时间段}&\bookhei{周转时间}\\\hline
+  \(\mathrm{P}_1\)&0&8&\(0\mathord{\sim}2\)；\(6\mathord{\sim}8\)；\(14\mathord{\sim}16\)；\(20\mathord{\sim}22\)&22\\\hline
+  \(\mathrm{P}_2\)&1&4&\(2\mathord{\sim}4\)；\(10\mathord{\sim}12\)&11\\\hline
+  \(\mathrm{P}_3\)&2&9&\(4\mathord{\sim}6\)；\(12\mathord{\sim}14\)；\(18\mathord{\sim}20\)；\(23\mathord{\sim}25\)；\(25\mathord{\sim}26\)&24\\\hline
+  \(\mathrm{P}_4\)&3&5&\(8\mathord{\sim}10\)；\(16\mathord{\sim}18\)；\(22\mathord{\sim}23\)&20\\\bottomrule
+  \end{tabular}}
+平均周转时间 \(=[(22-0)+(12-1)+(26-2)+(23-3)]/4=19.25\)。
+\end{booksteps}
+\oskeepanswer{【解答】}
+\begin{booktext}
+在时间片轮转调度算法中，系统将所有就绪进程按到达时间的先后次序排成一个队列。进程调度程序总是选择队列中的第一个进程运行，且仅能运行一个时间片。在使用完一个时间片后，即使进程并未完成其运行，也必须将处理器交给下一个进程。时间片轮转调度算法是绝对可抢先的算法，由时钟中断来产生。
+
+时间片的长短对计算机系统的影响很大。若时间片大到让一个进程足以完成其全部工作，则这种算法就退化为先来先服务调度算法。若时间片很小，则处理器在进程之间的转换工作会过于频繁，处理器真正用于运行用户程序的时间将减少，系统开销将增大。时间片的大小应能使分时用户得到好的响应时间，同时也使系统具有较高的效率。
+
+由题目给定条件可知：
+\end{booktext}
+\begin{booksteps}
+\item 每秒产生 120 个时钟中断，每次中断的时间为 \(1/120\approx8.3\mathrm{ms}\)，其中中断处理耗时为 500\(\mu\)s，那么其开销为 \(500\mu\mathrm{s}/8.3\mathrm{ms}=6\%\)。
+\item 每次进程切换需要 1 次调度、1 次切换，所以需要耗时 \(1\mathrm{ms}+2\mathrm{ms}=3\mathrm{ms}\)，每 24 个时钟为一个时间片，\(24\times8.3\mathrm{ms}=200\mathrm{ms}\)。一次切换所占 CPU 的时间比 \(3\mathrm{ms}/200\mathrm{ms}=1.5\%\)。
+\item 为提高 CPU 的效率，一般情况下要尽量减少时钟中断的次数，如由每秒 120 次降低到 100 次，以延长中断的时间间隔。或将每个时间片的中断数量（时钟数）加大，如由 24 个中断加大到 36 个。也可优化中断处理程序，减少中断处理开销，如将每次 500\(\mu\)s 的时间降低到 400\(\mu\)s。若能这样，则时钟中断和进程切换的总开销占 CPU 的时间比为 \((36\times400\mu\mathrm{s}+\allowbreak1\mathrm{ms}+2\mathrm{ms})/(1/100\times36)\approx4.8\%\)。
+\end{booksteps}
+\oskeepanswer{【解答】}
+\begin{booktext}
+作业的响应比可表示为
+\osmetricdisplay{eq:os-hrrn-four-ratio}{\text{响应比}=\dfrac{\text{等待时间}+\text{要求服务时间}}{\text{要求服务时间}}}
+
+在时刻 8:00，系统中只有一个作业 \(\mathrm{J}_1\)，因此系统将它投入运行。在 \(\mathrm{J}_1\) 完成（10:00）时，\(\mathrm{J}_2,\ \mathrm{J}_3,\ \mathrm{J}_4\) 的响应比分别为 \((90+40)/40,\ (60+25)/25,\ (30+30)/30\)，即 3.25, 3.4, 2，因此应先将 \(\mathrm{J}_3\) 投入运行。在 \(\mathrm{J}_3\) 完成（10:25）时，\(\mathrm{J}_2,\ \mathrm{J}_4\) 的响应比分别为 \((115+40)/40,\ (55+30)/30\)，即 3.875, 2.83，因此应先将 \(\mathrm{J}_2\) 投入运行，待它运行完毕时（11:05），再将 \(\mathrm{J}_4\) 投入运行，\(\mathrm{J}_4\) 的结束时间为 11:35。
+
+可见作业的执行次序为 \(\mathrm{J}_1,\mathrm{J}_3,\mathrm{J}_2,\mathrm{J}_4\)，各作业的运行情况见\bookxref{tab:os-hrrn-four-job-solution}{下表}，它们的周转时间分别为 120min, 155min, 85min, 125min，平均周转时间为 121.25min。
+\end{booktext}
+\osanchoredgrid{tab:os-hrrn-four-job-solution}{%
+  \begin{tabular}{@{}*{5}{C{33bp}|}C{33bp}@{}}\toprule
+  \bookhei{作 业 号}&\bookhei{提交时间}&\bookhei{开始时间}&\bookhei{执行时间}&\bookhei{结束时间}&\bookhei{周转时间}\\\hline
+  1&8:00&8:00&2h&10:00&120min\\\hline
+  2&8:30&10:25&40min&11:05&155min\\\hline
+  3&9:00&10:00&25min&10:25&85min\\\hline
+  4&9:30&11:05&30min&11:35&125min\\\bottomrule
+  \end{tabular}}
+\oskeepanswer{【解答】}
+\begin{booktext}
+上述 5 个作业的运行情况如\bookxref{fig:os-hrrn-two-job-buffer-solution}{下图}所示。
+\end{booktext}

@@ -1,0 +1,19 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,tc/.style={circle,draw,minimum size=11.5bp,inner sep=0pt,line width=.76bp}]
+\foreach \a in {0,191}{
+ \begin{scope}[shift={(\a,0)}]
+ \foreach \k/\x/\y in {a/31/0,b/14/17,c/48/17,d/3/37,e/23/37,f/39/37}
+  \node[tc](n\k)at(\x,\y){};
+ \foreach \c/\p in {b/a,c/a,d/b,e/b,f/c}\draw(n\c)--(n\p);
+ \ifnum\a=0\node[tc](ng)at(60,37){};\draw(ng)--(nc);\fi
+ \draw[fill=white] (70,19)--(85,19)--(85,14)--(90,22)--(85,30)--(85,24)--(70,24)--cycle;
+ \foreach \k/\x/\y in {p/116/1,q/106/19,r/126/19,s/106/37,t/145/1,u/145/19}
+  \node[tc](n\k)at(\x,\y){};
+ \foreach \c/\p in {q/p,r/p,s/q,u/t}\draw(n\c)--(n\p);
+ \ifnum\a=0
+ \node[tc]at(166,1){};\node at(85,54){(a)\enspace 满二叉树转化为对应的森林};
+ \else
+ \node at(85,54){(b)\enspace 非满二叉树转化为对应的森林};
+ \fi
+ \end{scope}
+}
+\end{tikzpicture}%

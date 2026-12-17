@@ -1,0 +1,50 @@
+% Source page: pages-107
+\NetProofPage
+\begin{booktext}
+\NetFitOriginalLine{CSMA/CD 协议是一种用于解决共享介质上的冲突问题的方法，它在半双工通信中使用，而在}\newline
+\resizebox{\linewidth}{!}{全双工通信中无须用到 CSMA/CD 协议。因此站点可以进行半双工通信，不可以进行全双工通信。}
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+CSMA/CD 协议中定义的争用期是指信号在最远两个端点之间往返传输的时间。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+即使一个站在发送完帧之前没有检测到冲突，也不能肯定该站所发送的帧不会和其他站发送的帧发生冲突。因为存在这样的可能：当一个站发送完后，另一个站刚好开始发送，而两个站之间的往返传播时延大于帧的发送时间，使得第一个站无法及时检测到冲突。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+CSMA/CD 协议要求：发送帧的时间\(\ge\)争用期的时间（信号在最远两个端点之间往返传输的时间）。因此，当数据传输速率提高时，发送帧的时间就缩短，此时可通过增加最短帧长来增加发送帧的时间，或缩短电缆的长度来减少争用期的时间，以便仍然满足“发送帧的时间\(\ge\)争用期的时间”这个要求。掌握 CSMA/CD 协议最短帧长的原理是解决这类问题的关键。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+\NetFitOriginalLine{来回路程 \(=10000\times\mathrm{2m}\)，RTT \(=10000\times2\div(200\times10^6)=10^{-4}\mathrm{s}\)，最小帧长 \(=W\)RTT\(=\) 1000bit。}
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+以太网采用 CSMA/CD 协议技术，网络上的流量越大、负载越多时，发生冲突的概率也越大。当工作站发送的数据帧因冲突而传输失败时，将采用二进制指数退避算法后退一段时间再重新发送数据帧。二进制指数退避算法可以动态地适应发送站点的数量，后退时延的取值范围与重发次数 \(n\) 形成二进制指数关系。当网络负载小时，后退时延的取值范围也小；当网络负载大时，后退时延的取值范围也随着增大。二进制指数退避算法的优点是，它将后退时延的平均取值与负载的大小联系起来了。因此，二进制指数退避算法考虑了负载对冲突的影响。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+根据 IEEE 802.3 标准的规定，以太网采用二进制指数退避算法处理冲突问题。当检测到冲突而停止发送后，一个站必须等待一个随机时间段才能重新尝试发送。这一随机等待时间的目的是减少再次发生冲突的可能性。等待的时间长度按下列步骤计算：
+\end{booktext}
+\begin{booksteps}
+\item 取均匀分布在 0 至 \(2^{\min(k,10)}-1\) 之间的一个随机整数 \(r\)，\(k\) 是冲突发生的次数。
+\item 发送站等待 \(r\times2t\) 长度的时间后才能尝试重新发送，其中 \(t\) 为以太网的端到端延迟。
+\end{booksteps}
+\begin{booktext}
+从这个计算步骤可以看出，\(k\) 越大，帧重传时再次发生冲突的概率越低。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+与 10Mb/s 以太网相同，100Mb/s 以太网的争用期仍是 512bit 的发送时间，即 \(\mathrm{512bit}\div\mathrm{100Mb/s}=\)5.12\(\mu\)s。根据 CSMA/CD 协议的退避算法，第 \(k\) 次重传需要退避的时间为：从整数集合 \(\{0,1,\cdots,2^k-1\}\) 中随机取出一个数 \(r\)，退避时间就是 \(r\) 倍的争用期。当重传次数大于 10 时，\(k\) 不再增大，而是一直等于 10。本题中 \(k=2\)，问的是最大退避时间，所以取 \(r=3\)，最大退避时间为 15.36\(\mu\)s。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+一般来说，在第 \(i\)（\(i<10\)）次冲突后，站点会在 0 到 \(2^i-1\) 之间随机选择一个数 \(M\)，然后等待 \(M\) 倍的争用期再发送数据。达到 10 次冲突后，随机数的区间固定在最大值 1023 上，以后不再增加。若连续超过 16 次冲突，则丢弃相应的数据帧。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+\NetFitOriginalLine{CSMA/CD 协议要求：发送帧的时间\(\ge\)争用期的时间，当等号成立时，即最短帧长 \(=\) 数据传}\newline
+\resizebox{\dimexpr\linewidth-1bp\relax}{!}{输速率\(\times\)争用期。对于选项 A，最大距离变短会使争用期（最大距离的往返时间）变短，最短帧长}\NetLanAnswerContinue%
+\NetLanAnswerEnd

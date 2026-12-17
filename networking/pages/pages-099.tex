@@ -1,0 +1,34 @@
+% Source page: pages-099
+\NetProofPage
+\begin{enumerate}[nosep,label=\arabic*）,leftmargin=36bp,labelwidth=15.4bp,labelsep=0pt,align=left,start=2]
+\item 帧控制字段。其中较重要的是类型和子类型字段，用于区分帧的功能。802.11 帧分为三大类型，每种类型又分为若干子类型，如控制帧包括 RTS、CTS、ACK 等子类型。
+\end{enumerate}
+\booksubsection{VLAN 基本概念与基本原理}\label{subsec:vlan-principles}
+\begin{booktext}
+一个以太网构成一个广播域。当网络中包含的计算机数量过多时，往往会导致：
+\end{booktext}
+\begin{itemize}[nosep,leftmargin=34.6bp,labelwidth=14bp,labelsep=0pt,align=left,label={\protect\tikz[baseline=-.3bp]{\fill (0,0) circle[radius=1.8bp];}}]
+\item 网络中出现大量广播帧，尤其是频繁使用的 ARP 和 DHCP 报文（见\bookxref{ch:network-layer}{第 4 章}）。
+\item 同一单位的不同部门共享一个局域网，不利于信息保密与安全隔离。
+\end{itemize}
+\begin{booktext}
+通过\bookkai{虚拟局域网}（Virtual LAN，VLAN），可将一个大型局域网划分为若干与地理位置无关的逻辑上的 VLAN，\bookbold{每个 VLAN 构成一个独立且较小的广播域}。同一 VLAN 内的主机可以直接通信，而不同 VLAN 之间的主机则无法直接通信。
+
+目前主要有以下三种 VLAN 划分方式：
+\end{booktext}
+\begin{booksteps}
+\item \bookbold{基于端口}（接口）。将交换机的若干物理接口划归同一个逻辑组。该方法最简单、最常用。若主机更换了接入端口，则可能被划分到新的 VLAN（新子网）。
+\item \bookbold{基于 MAC 地址}。根据主机的 MAC 地址划分 VLAN。当主机从一个交换机移动到另一个交换机时，它仍属于原 VLAN。
+\item \bookbold{基于 IP 地址}。根据网络层地址或协议类型划分 VLAN。此类 VLAN 可跨越路由器进行扩展，将多个物理局域网中的主机纳入同一逻辑 VLAN。
+\end{booksteps}
+\begin{booktext}
+IEEE 802.1Q 标准定义了支持 VLAN 的以太网帧格式扩展。它在标准以太网帧的\bookbold{源地址字段与类型字段之间插入一个 4B 的} VLAN 标签，用于标识该帧所属的 VLAN。插入标签后的帧称为 802.1Q 帧，如\bookfigref{fig:vlan-tagged-frame} 所示。由于帧首部增加了 4B，为保持最小帧长 64B 不变，数据字段的最小长度由 46B 减少为 42B，最大长度仍为 1500B，因此最大帧长从 1518B 增至 1522B。
+\end{booktext}
+\bookfigure{figures/vlan_tagged_frame}{插入 VLAN 标签后变成了 802.1Q 帧}{fig:vlan-tagged-frame}
+\begin{booktext}
+VLAN 标签的前两个字节固定为 0x8100，表示这是一个 802.1Q 帧。后两个字节中，前 4 位保留未用，后 12 位为 \bookbold{VLAN 标识符}（VID），用于唯一标识该帧所属的 VLAN。12 位 VID \bookbold{最多可支持 4096 个 VLAN}。插入 VLAN 标签后，帧尾的 FCS 必须重新计算。
+
+如\bookfigref{fig:vlan-switch-trunk} 所示，交换机 1 连接 7 台计算机，被划分为两个 VLAN：VLAN-10 和 VLAN-20（10 和 20 即 VID 值，由管理员配置）。各主机并不知道自身的 VID（但交换机必须知道），主机与交换机之间交互的仍是\bookbold{标准以太网帧}。VLAN 的范围可跨越多个交换机，前提是这些交换机均支持 VLAN 功能。交换机 2 连接 5 台计算机，并与交换机 1 相连，其中 2 台属于 VLAN-10，3 台属于 VLAN-20。尽管这两个 VLAN 跨越了两台交换机，但各自仍保持为独立的广播域。
+
+连接两台交换机的链路称为\bookkai{汇聚链路}（Trunk Link），也称干线链路。
+\end{booktext}

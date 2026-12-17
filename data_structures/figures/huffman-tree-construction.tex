@@ -1,0 +1,23 @@
+\begin{tikzpicture}[ds tree panels]
+\DSTreePictureNodes{a/0/0/a,b/18/0/b,c/36/0/c,d/54/0/d}
+\foreach \x/\v in {0/7,18/5,36/2,54/4}\node at(\x,-12){\v};
+\node at(28,74){\booksubfig{}};\DSTreeOpenArrow[17]{60}{37}
+\begin{scope}[shift={(89,0)}]
+\DSTreePictureNodes{a/0/0/a,b/18/0/b,e/37/0/,c/27/23/c,d/46/23/d}
+\DSTreePictureEdges{c/e,d/e}
+\foreach \x/\v in {0/7,18/5,37/6}\node at(\x,-12){\v};
+\node at(24,74){\booksubfig{}};\DSTreeOpenArrow[17]{57}{37}
+\end{scope}
+\begin{scope}[shift={(168,0)}]
+\DSTreePictureNodes{a/0/0/a,e/23/0/,b/9/21/b,f/30/21/,c/21/45/c,d/40/45/d}
+\DSTreePictureEdges{b/e,f/e,c/f,d/f}
+\foreach \x/\v in {0/7,23/11}\node at(\x,-12){\v};
+\node at(21,74){\booksubfig{}};\DSTreeOpenArrow[17]{57}{37}
+\end{scope}
+\begin{scope}[shift={(254,0)}]
+\DSTreePictureNodes{a/17/0/,b/3/18/a,c/28/18/,d/14/40/b,e/39/40/,f/25/61/c,g/49/61/d}
+\DSTreePictureEdges{b/a,c/a,d/c,e/c,f/e,g/e}
+\node at(17,-12){18};
+\node at(36,74){\booksubfig{}};
+\end{scope}
+\end{tikzpicture}%

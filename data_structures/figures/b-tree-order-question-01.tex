@@ -1,0 +1,9 @@
+% Source page: pages-309; classify the displayed B-tree.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.65}{9}]
+\tikzset{bnode/.style={draw,rectangle,rounded corners=2bp,line width=.66bp,minimum height=11.5bp,inner sep=.45bp}}
+\node[bnode,minimum width=36bp](r)at(0,0){12\qquad25};
+\node[bnode,minimum width=36bp](a)at(-51,-25){05\qquad10};
+\node[bnode,minimum width=42bp](b)at(0,-25){15\quad19\quad22};
+\node[bnode,minimum width=36bp](c)at(51,-25){26\qquad28};
+\draw(r.south west)--(a.north) (r.south)--(b.north) (r.south east)--(c.north);
+\end{tikzpicture}

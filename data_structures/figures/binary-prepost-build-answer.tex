@@ -1,0 +1,28 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,
+treen/.style={circle,draw,minimum size=13.5bp,inner sep=0pt,line width=.78bp},
+ subtreen/.style={ellipse,draw,line width=.75bp,minimum height=13bp,inner xsep=3bp}]
+\node[treen](dsA)at(26,7){$a$};
+\node[subtreen,minimum width=31bp](dsAll)at(0,47){$e,b,d,c$};
+\draw(dsA)--(dsAll);
+\node at(0,65){(a)};
+\begin{scope}[shift={(57,0)}]
+ \node[treen](dsA)at(23,8){$a$};
+ \node[treen](dsE)at(10,27){$e$};
+ \node[subtreen,minimum width=31bp](dsRest)at(-3,48){$b,d,c$};
+ \draw(dsA)--(dsE)--(dsRest);
+ \node at(0,65){(b)};
+\end{scope}
+\begin{scope}[shift={(115,0)}]
+ \foreach \dsN/\dsX/\dsY in {a/24/8,e/11/28,b/-2/48}
+  \node[treen](ds\dsN)at(\dsX,\dsY){$\dsN$};
+ \node[subtreen,minimum width=22bp](dsRest)at(20,48){$d,c$};
+ \draw(dsa)--(dse)--(dsb)(dse)--(dsRest);
+ \node at(1,65){(c)};
+\end{scope}
+\begin{scope}[shift={(177,0)}]
+ \foreach \dsN/\dsX/\dsY in {a/21/8,e/10/25,b/-2/42,d/23/40,c/37/56}
+  \node[treen](ds\dsN)at(\dsX,\dsY){$\dsN$};
+ \draw(dsa)--(dse)--(dsb)(dse)--(dsd)--(dsc);
+ \node at(5,65){(d)};
+\end{scope}
+\end{tikzpicture}%

@@ -1,0 +1,39 @@
+% Source page: pages-212; answer 20 continuation and applied answers 01–05, with p213 owning continuation material.
+数为入度和出度之和。顶点 $b$ 的编号为 1，统计可知：入度为 1，出度为 1，度数为 2。顶点 $d$ 的编号为 3，统计可知：入度为 1，出度为 3，度数为 4。
+\end{booktext}
+\bookgroup{综合应用题}
+\bookanswer{【解答】}
+\begin{dssidetext}[307bp]
+带权有向图 $G$ 如\bookxref{fig:weighted-digraph-matrix-solution}{右图}所示。
+\end{dssidetext}%
+\DSSideUnnumbered{102bp}{fig:weighted-digraph-matrix-solution}{\resizebox{102bp}{!}{\input{figures/weighted-digraph-matrix-solution}}}
+\bookanswer{【解答】}
+\begin{booktext}
+其邻接矩阵存储\bookxref{eq:adjacency-list-to-matrix-answer}{如下}所示。
+\[
+\booktarget{eq:adjacency-list-to-matrix-answer}
+\begin{bmatrix}0&1&1&1&0\\1&0&1&1&1\\1&1&0&1&0\\1&1&1&0&1\\0&1&0&1&0\end{bmatrix}
+\]
+\end{booktext}
+\begin{dssidetext}[312bp]
+在邻接表中，每条边存储了 2 次，在没有特殊说明时，通常默认其为无向图（当然，无向图也可视为具有对边的有向图）。该邻接表对应的图 $G$ 如\bookxref{fig:adjacency-list-to-undirected-graph-answer}{右图}所示。
+\end{dssidetext}%
+\DSSideUnnumbered{101bp}{fig:adjacency-list-to-undirected-graph-answer}{\input{figures/adjacency-list-to-undirected-graph-answer}}
+\bookanswer{【解答】}
+\begin{booksteps}
+\item 对于邻接矩阵表示的无向图，边数等于矩阵中 1 的个数除以 2；对于邻接表表示的无向图，边数等于边结点的个数除以 2。
+
+对于邻接矩阵表示的有向图，边数等于矩阵中 1 的个数；对于邻接表表示的有向图，边数等于边结点的个数。
+\item 在邻接矩阵表示的无向图或有向图中，对于任意两个顶点 $i$ 和 $j$，邻接矩阵中\hfil\break \texttt{arcs[i][j]} 或 \texttt{arcs[j][i]} 为 1 表示有边相连，否则表示无边相连。在邻接表表示的无向图或有向图中，对于任意两个顶点 $i$ 和 $j$，若从顶点表结点 $i$ 出发找到编号为 $j$ 的边表结点或从顶点表结点 $j$ 出发找到编号为 $i$ 的边表结点，表示有边相连；否则为无边相连。
+\item 对于邻接矩阵表示的无向图，顶点 $i$ 的度等于第 $i$ 行中 1 的个数；对于邻接矩阵表示的有向图，顶点 $i$ 的出度等于第 $i$ 行中 1 的个数；入度等于第 $i$ 列中 1 的个数；度数等于它们的和。对于邻接表表示的无向图，顶点 $i$ 的度等于顶点表结点 $i$ 的单链表中边表结点的个数；对于邻接表表示的有向图，顶点 $i$ 的出度等于顶点表结点 $i$ 的单链表中边表结点的个数，顶点 $i$ 的入度等于邻接表中所有编号为 $i$ 的边表结点数；度数等于入度与出度之和。
+\end{booksteps}
+\bookanswer{【解答】}
+\begin{booktext}
+按各顶点的出度进行排序。$n$ 个顶点的有向图，其顶点的最大出度为 $n-1$，最小出度为 0。这样排序后，出度最大的顶点编号为 1，出度最小的顶点编号为 $n$。之后，进行调整，即只要存在弧 $\langle i,j\rangle$，就不管顶点 $j$ 的出度是否大于顶点 $i$ 的出度，都把 $i$ 编号在顶点 $j$ 的编号之前，因为只有 $i\leq j$，弧 $\langle i,j\rangle$ 对应的 1 才能出现在邻接矩阵的上三角。
+
+通过\bookxref{sec:graph-topological-sort}{后面小节}的学习，会发现采用拓扑排序并依次编号是一种更为简便的方法。
+\end{booktext}
+\bookanswer{【解答】}
+\begin{booktext}
+算法思想：设图的顶点分别存储在数组 \texttt{v[n]} 中。首先初始化邻接矩阵。遍历邻接表，在依次遍历顶点 \texttt{v[i]} 的边链表时，修改邻接矩阵的第 \texttt{i} 行的元素值。若链表边结点的值为 \texttt{j}，则置 \texttt{arcs[i][j]=1}。遍历完邻接表时，整个转换过程结束。此算法对于无向图、有向图均适用。
+\end{booktext}

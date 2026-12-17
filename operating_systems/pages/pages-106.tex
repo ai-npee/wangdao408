@@ -1,0 +1,35 @@
+% Source page: pages-106
+一进程的操作依赖于另一进程的执行结果，则必须确保前者在后者之后执行。例如，进程 \(\mathrm{P}_1\) 与 \(\mathrm{P}_2\) 并发执行，其中 \(\mathrm{P}_2\) 的语句 y 需要使用 \(\mathrm{P}_1\) 的语句 x 的执行结果，则必须保证语句 y 在语句 x 之后执行。为此，可引入一个\bookbold{同步信号量 S}，其初值设为 0（可理解为：初始时 \(\mathrm{P}_2\) 所需的某个资源尚未满足，而该资源只能由 \(\mathrm{P}_1\) 的执行结果提供）。其实现如下：
+\end{booktext}
+\begin{bookcode}
+semaphore S=0;                 //初始化信号量，初值为0
+P1(){
+    x;                         //执行语句 x
+    V(S);                      //通知 P2，x 已完成
+    ...
+}
+P2(){
+    ...
+    P(S);                      //等待 x 完成
+    y;                         //使用 x 的结果，执行语句 y
+    ...
+}
+\end{bookcode}
+\begin{booktext}
+该机制的行为取决于两个进程的执行顺序。
+\end{booktext}
+\begin{itemize}[nosep,label=\ensuremath{\bullet},leftmargin=31bp,labelwidth=10.4bp,labelsep=0pt,align=left]
+\item 若 \(\mathrm{P}_1\) 先执行 V(S)：信号量 S 由 0 增为 1。随后 \(\mathrm{P}_2\) 执行 P(S)时，由于 \(S=1\)，表示此时有可用资源，执行 \texttt{S-{}-}后 \(S=0\)，P 操作不会调用 block 原语，而是继续执行语句 y。
+\item 若 \(\mathrm{P}_2\) 先执行 P(S)，信号量 S 由 0 减为\(-1\)，表示当前无可用资源，因此 P 操作会调用 block 原语，将 \(\mathrm{P}_2\) 阻塞。当 \(\mathrm{P}_1\) 完成语句 x 并执行 V(S)后，S 由\(-1\) 增为 0，于是 V 操作会调用 wakeup 原语，唤醒等待队列中的 \(\mathrm{P}_2\)，使其得以继续执行语句 y。
+\end{itemize}
+\begin{booktext}
+PV 操作的用法总结：在同步问题中，若某个行为会提供某种资源，则应在该行为之后 V 这种资源；若某个行为需要使用这种资源，则应在该行为之前 P 这种资源。在互斥问题中，P、V 操作必须紧夹使用临界资源的那个行为，中间不得插入任何无关代码。
+\end{booktext}
+\bookpoint{利用信号量实现前驱关系}\label{point:os-semaphore-precedence}
+\booktrack{信号量实现前驱关系的应用题（2020、2022）}
+\begin{booktext}
+信号量还可用于描述程序段之间的\bookbold{前驱关系}。\bookfigref{fig:os-semaphore-precedence} 展示了一个前驱关系示例，其中 \(\mathrm S_1,\mathrm S_2,\ldots,\mathrm S_6\) 均为简单的程序段（仅含一条语句），箭头表示执行顺序的约束。
+\end{booktext}
+\begin{ospairfigure}{139bp}{figures/os-02-11}{前驱关系举例}{fig:os-semaphore-precedence}
+每对前驱关系都对应一个\bookbold{同步问题}：后继段必须等待前驱段完成。因此，可为每条前驱边设置一个\bookbold{同步信号量}，初值均为 0。其使用规则如下：前驱段执行完毕后，执行 V 操作，通知所有直接后继；后继段开始执行前，执行 P 操作，等待所有直接前驱完成。以\bookfigref{fig:os-semaphore-precedence} 中的依赖关系为例，需满足：\(\mathrm S_1\to\mathrm S_2,\mathrm S_1\to\mathrm S_3,\allowbreak\mathrm S_2\to\mathrm S_4,\mathrm S_2\to\mathrm S_5,\allowbreak\mathrm S_3\to\mathrm S_6,\mathrm S_4\to\mathrm S_6,\mathrm S_5\to\mathrm S_6\)，为此，分别定义同步信号量 a12, a13, a24, a25, a36, a46, a56，其中下标 \(ij\) 表示该信号量用于协调 \(\mathrm S_i\) 与 \(\mathrm S_j\) 的前驱关系。各程序段的实现如下：
+\end{ospairfigure}

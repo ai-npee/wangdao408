@@ -1,0 +1,44 @@
+% Source page: pages-039
+\wdsize{10}{13.85}\relax
+元中间的跳变作为时钟信号，不同的跳变方式作为数据信号，选项 A 错误、选项 B 正确。每个码元的中间都发生电平跳变，选项 D 错误。曼彻斯特编码最适合传输二进制数字信号，选项 C 错误。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+曼彻斯特编码用码元中间的电平跳变来表示每个比特，可方便收发双方根据跳变来同步时钟，而不需要额外的时钟信号，选项 B 正确。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+非归零编码是最简单的一种编码方式，它用低电平表示 0，用高电平表示 1，或者采用相反的表示方式。因为各个码元之间并没有间隔标志，所以不包含同步信息。曼彻斯特编码和差分曼彻斯特编码都将每个码元分成两个相等的时间间隔，码元的中间跳变也作为收发双方的同步信息，因此不需要额外的同步信息，实际应用较多，但它们所占的频带宽度是原始基带宽度的 2 倍。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+比特率 \(=\) 波特率 \(\times\log_2 n\)，若一个码元含有 \(k\) 比特的信息量，则表示该码元所需的不同离散值为 \(n=2^k\) 个。波特率数值上等于比特率/每符号所含的比特数，因此每码元所含比特数 \(=4000/1000=4\)，有效离散值的个数为 \(2^4=16\)。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+在曼彻斯特编码中，可用向下跳变表示 1，向上跳变表示 0，或者采用相反的表示。因此，该比特串可能是 0011 0110 或 1100 1001，因此选择选项 A。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+一个码元若取 \(2^n\) 个不同的离散值，则含有 \(n\) 比特的信息量。本题中，一个码元所含的信息量为 2 比特，因为数值上波特率 \(=\) 比特率/每符号所含的比特数，所以波特率为 \((64/2)\mathrm{k}=\mathrm{32kBaud}\)。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+无噪声的信号应该满足奈奎斯特定理，即最大数据传输速率 \(=2W\log_2 V\) 比特/秒。将题中的数据代入，得到答案是 48kb/s。注意题中给出的每秒采样 24kHz 是无意义的，因为超过了波特率的上限 \(2W=\mathrm{16kBaud}\)，所以选项 D 是错误答案。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+根据奈奎斯特定理，题中 \(W=\mathrm{4000Hz}\)，最大码元传输速率 \(=2W=\mathrm{8000Baud}\)，16 种不同的物理状态可以表示 \(\log_2 16=4\) 比特的数据，因此信道的最大传输速率 \(=8000\times 4=\mathrm{32kb/s}\)。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+根据香农定理，最大数据率 \(=W\log_2(1+S/N)=4000\times\log_2(1+127)=\mathrm{28000b/s}\)，容易误选 A。注意题中“二进制信号”的限制后，依据奈奎斯特定理，最大数据传输速率 \(=2H\log_2 V=2\times4000\times\log_2 2=\mathrm{8000b/s}\)，两个上限中取小者，因此答案为 B。
+\end{booktext}
+\NetNote{若给出了码元与比特数之间的关系，则需受两个公式的共同限制。关于香农定理和奈奎斯特定理的比较，请参考本章中的\bookxref{sec:ch2-summary}{疑难点}。}
+\bookquestion{C}
+\begin{booktext}
+信噪比 \(S/N\) 常用分贝（dB）表示，数值上等于 \(10\log_{10}(S/N)\)dB。依题意有\allowbreak \(30=\allowbreak 10\log_{10}(S/N)\)，解出 \(S/N=1000\)。根据香农定理，最大数据传输速率 \(=3000\log_2(1+S/N)\approx\mathrm{30kb/s}\)。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+\NetFitOriginalLine{带宽受限且有噪声的信道应使用香农定理。最高数据传输速率 \(=W\log_2(1+S/N)\)，其中，信道带}\vadjust{\penalty-10000}\hfil\break%

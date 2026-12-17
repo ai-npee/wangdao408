@@ -1,0 +1,9 @@
+% Source page: pages-044
+\begin{tikzpicture}[x=1bp,y=1bp,
+ every node/.style={font=\fontsize{7.5bp}{9bp}\selectfont,inner sep=1bp},
+ ipc box/.style={draw,line width=.75bp,minimum width=33bp,minimum height=18bp}]
+ \node[ipc box] (a) at (0,0){进程};
+ \node[ipc box] (b) at (66,0){进程};
+ \draw[->,>=stealth,line width=.6bp] ([yshift=4bp]a.east)--([yshift=4bp]b.west);
+ \draw[->,>=stealth,line width=.6bp] ([yshift=-4bp]b.west)--([yshift=-4bp]a.east);
+\end{tikzpicture}%

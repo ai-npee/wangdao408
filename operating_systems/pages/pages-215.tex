@@ -1,0 +1,36 @@
+% Source page: pages-215. The fixed/local policy paragraph continues on p216.
+\booktrack{分页系统的地址变换过程及分析（2009、2010、2014、2024）}
+\begin{booktext}
+请求分页系统的地址变换过程如下。
+\end{booktext}
+\begin{bookcircledsteps}
+\item 首先检索快表，若命中，则从相应表项中取出该页的\bookbold{物理块号}，并置\bookbold{访问位}为 1，以供置换算法换出页面时参考。对于写操作，还需置\bookbold{修改位}为 1。
+\item 若快表未命中，则需访问页表。若该页已在内存中（状态位 \(=1\)），则从相应表项中取出\bookbold{物理块号}，并将该页表项装入快表；若快表已满，则按置换算法淘汰一项。
+\item 若页面不在内存，则触发\bookbold{缺页中断}。操作系统接管后，将所需页面从外存调入内存（必要时先换出一页），并更新页表和快表。随后，重新执行地址变换以获取物理块号。
+\item 将获得的\bookbold{物理块号}与页内地址拼接，形成\bookbold{物理地址}，用于访存。
+\end{bookcircledsteps}
+\booksubsection{页框分配}\label{subsec:os-frame-allocation}
+\begin{booktext}
+在为进程分配内存时，主要涉及以下问题：\bookcircled{1} 为保证进程能正常运行，所需\bookbold{最小页框数}的确定；\bookcircled{2} 为每个进程分配页框时，所分配的页框是\bookbold{固定的还是可变的}；\bookcircled{3} 在为不同进程分配页框时，是采用\bookbold{平均分配}还是\bookbold{按进程大小比例分配}。本节将围绕这些问题展开讨论。
+\end{booktext}
+\bookpoint{最小页框数与驻留集}\label{point:os-minimum-frames-and-resident-set}
+\booksubpoint{最小页框数}
+\booktrack{最小物理块数的确定原则（2025）}
+\begin{booktext}
+\bookkai{最小页框数}（也称\bookkai{最小物理块数}）是指能保证进程正常运行所需的最少页框数量。若系统为进程分配的页框数少于此值，则进程将无法执行。进程应获得的最小页框数与计算机的硬件结构有关，具体\bookbold{取决于指令的格式、功能和寻址方式}。例如，对于采用单地址指令和直接寻址的简单机器，最小页框数为 2：一个用于存放指令，另一个用于存放数据。若支持间接寻址，则至少需要 3 个页框：分别用于存放指令、指针和数据。对于功能较强的机器，若一条指令及其两个操作数各自跨越两个页面，则在最坏情况下，该指令执行过程中可能涉及 6 个不同的页面。因此，应至少为每个进程分配 6 个页框，以确保这些页面能同时驻留内存，顺利完成指令执行。
+\end{booktext}
+\booksubpoint{驻留集大小}
+\begin{booktext}
+在页式虚拟存储系统中，进程启动时既不需要、也不可能将其所有页面装入内存。因此，操作系统必须决定为该进程分配多少页框——这一集合即称为该进程的\bookkai{驻留集}。\bookbold{驻留集大小}的选择需在\bookbold{系统并发度}与\bookbold{缺页开销}之间进行权衡，具体体现在以下两个方面：
+\end{booktext}
+\begin{booksteps}
+\item \bookbold{驻留集过小}，内存中可容纳的进程数量增多，有助于提高多道程序的并发度；但每个进程获得的页框过少，将导致缺页率显著升高，CPU 需耗费大量时间处理缺页中断。
+\item \bookbold{驻留集过大}，当分配给进程的页框数超过某一阈值后，继续增加页框对缺页率的改善趋于平缓，不仅浪费内存资源，还会因可用页框总量减少而降低系统的整体并发能力。
+\end{booksteps}
+\bookpoint{内存分配策略}\label{point:os-frame-allocation-policy}
+\begin{booktext}
+在请求分页系统中，可采取两种内存分配策略，即固定和可变分配策略。在进行置换时，也可采取两种策略，即全局和局部置换。于是可组合出以下三种适用的策略。
+\end{booktext}
+\booktrack{页面分配与置换策略的名称（2015）}
+\booksubpoint{固定分配局部置换}
+% The following printed paragraph is joined at the start of p216.

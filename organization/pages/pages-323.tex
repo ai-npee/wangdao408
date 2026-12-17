@@ -1,0 +1,44 @@
+定，不可动态改变；处理优先级由中断屏蔽字确定，可灵活改变。
+\end{booktext}
+\organswer{C}{ex:io-methods-q53}
+\begin{booktext}
+DMA 的传送过程：\bookcircled{1} 预处理：CPU 完成一些必要的准备工作，由 DMA 控制器向 CPU 发总线请求。\bookcircled{2} 数据传送：DMA 控制器接管总线后，在设备接口和主存之间进行数据传送，此阶段由 DMA 控制器控制。\bookcircled{3} 后处理：传送结束后，DMA 控制器向 CPU 发送中断信号，做结束处理。
+\end{booktext}
+\organswer{B}{ex:io-methods-q54}
+\begin{booktext}
+DMA（直接内存访问）适用于高速、大块数据传输的设备，因其可在不占用 CPU 的情况下直接与内存交换数据。网卡和固态硬盘均属于高带宽的块设备，适合采用 DMA 方式。而键盘和针式打印机是典型的低速字符设备，采用中断或程序查询方式通常更高效。
+\end{booktext}
+\organswer{A}{ex:io-methods-q55}
+\begin{booktext}
+外部中断由 CPU 外部事件触发。DMA 控制器完成数据传输后，会向 CPU 发出中断请求，这是由外部设备发起的硬件中断，属于典型的外部中断。而页故障（缺页异常）和执行断点指令均在指令执行过程中由 CPU 内部检测并触发，属于内部中断（异常）。总线事务（如一次读/写操作）的完成通常是 CPU 或主控设备主动发起并等待的结果，一般不会产生中断。
+\end{booktext}
+\bookgroup{综合应用题}
+\organswer{【解答】}{ex:io-methods-comprehensive-q01}
+\begin{booktext}
+没有。通常所说的 DMA 方式在主存和 I/O 设备之间建立一条“直接的数据通路”，使得数据在主存和 I/O 设备之间直接进行传送，其含义并不是在主存和 I/O 之间建立一条物理直接通路，而是主存和 I/O 设备通过 I/O 设备接口、系统总线及总线桥接部件等相连，建立一个信息可以相互通达的通路，这在逻辑上可视为直接相连的。其“直接”是相对于要通过 CPU 才能和主存相连这种方式而言的。
+\end{booktext}
+\organswer{【解答】}{ex:io-methods-comprehensive-q02}
+\begin{booktext}
+I/O 设备传送一个数据的时间为 $1\div(4\times10^4)\mathrm{s}=25\mu\mathrm{s}$，所以请求中断的周期为 $25\mu\mathrm{s}$，而相应中断处理程序的执行时间为 $40\mu\mathrm{s}$，大于请求中断的周期，会丢失数据（单位时间内 I/O 请求数量比中断处理的多，自然会丢失数据），所以不能采用中断方式。
+\end{booktext}
+\organswer{【解答】}{ex:io-methods-comprehensive-q03}
+\begin{booksteps}
+\item CPU 每秒对鼠标进行 30 次查询，所需的时钟周期数为 $100\times30=3000$。CPU 的时钟频率为 50MHz，即每秒 $50\times10^6$ 个时钟周期，因此对鼠标的查询占用 CPU 的时间比率为
+\[
+[3000\div(50\times10^6)]\times100\%=0.006\%
+\]
+可见，对鼠标的查询基本不影响 CPU 的性能。
+\item 对于硬盘，每 32 位（4B）被 CPU 查询一次，因此每秒查询次数为 $2\times2^{20}\mathrm{B}\div4\mathrm{B}=512\mathrm{K}$；则每秒查询的时钟周期数为
+\[
+100\times512\times1024=52.4\times10^6
+\]
+因此对硬盘的查询占用 CPU 的时间比率为
+\[
+[52.4\times10^6\div(50\times10^6)]\times100\%=105\%
+\]
+可见，即使 CPU 将全部时间都用于对硬盘的查询，也不能满足磁盘传输的要求，因此 CPU 一般不采用程序查询方式与磁盘交换信息。
+\end{booksteps}
+\organswer{【解答】}{ex:io-methods-comprehensive-q04}
+\begin{booksteps}
+\item 中断屏蔽字“1”表示不可被中断，“0”表示可被中断。根据\bookxref{tab:io-methods-comprehensive-irq-mask}{表中}“1”的个数的降序排列可知，4 个中断源的处理次序是 $3\to1\to4\to2$。
+\item 当 4 个中断源同时有中断请求时，硬件排队的优先次序是 $1\to2\to3\to4$，因此 CPU 先响应

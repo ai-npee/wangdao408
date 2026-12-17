@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.57bp,font=\wdsize{7.45}{9}]
+\input{figures/ch4_exercise_devices}
+\newcommand\lsicloud[4]{\node[cloud,cloud puffs=13,cloud puff arc=116,aspect=2.3,inner sep=0bp,minimum width=63bp,minimum height=21bp,fill=black!56]at(#1+.8,#2-2.3){};
+\node[cloud,cloud puffs=13,cloud puff arc=116,aspect=2.3,inner sep=0bp,minimum width=63bp,minimum height=21bp,fill=black!31](#3)at(#1,#2){#4};}
+\lsicloud{-139}{82}{a}{192.1.1.0/24}
+\lsicloud{139}{82}{b}{192.1.6.0/24}
+\lsicloud{-139}{9}{c}{192.1.5.0/24}
+\lsicloud{139}{9}{d}{192.1.7.0/24}
+\draw(a)--(b) (c)--(d) (-58,9)--(-58,82) (63,9)--(63,82);
+\pic[scale=.9]at(-58,84){reviewrouter={R1/30}};
+\pic[scale=.9]at(63,84){reviewrouter={R2/30}};
+\pic[scale=.9]at(-58,11){reviewrouter={R3/30}};
+\pic[scale=.9]at(63,11){reviewrouter={R4/30}};
+\foreach \x/\y/\lab in {-73/94/E0,-43/98/L0,-36/87/10.1.1.1,-52/67/L1,-33/57/10.1.1.9,-33/23/10.1.1.10,-30/4/10.1.1.5,37/87/10.1.1.2,80/68/10.1.1.13,80/23/10.1.1.14,38/3/10.1.1.6,-85/77/1,7/77/3,87/87/1,-63/42/2,57/46/4,-84/3/1,6/14/6,89/5/1}{\node[inner sep=0bp]at(\x,\y){\lab};}
+\end{tikzpicture}

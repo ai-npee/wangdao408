@@ -1,0 +1,42 @@
+% Source page: pages-232; shortest-path comparison, expression DAG and 6.4.4 opening.
+\begin{booktext}
+BFS 算法、Dijkstra 算法和 Floyd 算法求最短路径的总结如\bookxref{tab:shortest-path-algorithm-comparison}{表 6.4} 所示。
+\end{booktext}
+\DSTrackedTable{BFS 算法、Dijkstra 算法和 Floyd 算法求最短路径的总结}{tab:shortest-path-algorithm-comparison}{%
+\begin{tabular}{c|c|c|c}
+\noalign{\hrule height .8bp}
+\makebox[72bp]{} & \makebox[78bp]{\textbf{BFS 算法}} & \makebox[76bp]{\textbf{Dijkstra 算法}} & \makebox[104bp]{\textbf{Floyd 算法}}\\\hline
+用途&求单源最短路径&求单源最短路径&求各顶点之间的最短路径\\\hline
+无权图&适用&适用&适用\\\hline
+带权图&不适用&适用&适用\\\hline
+带负权值的图&不适用&不适用&适用\\\hline
+带负权回路的图&不适用&不适用&不适用\\\hline
+时间复杂度&$O(|V|^2)$或 $O(|V|+|E|)$&$O(|V|^2)$&$O(|V|^3)$\\
+\noalign{\hrule height .8bp}
+\end{tabular}}
+\booksubsection{有向无环图描述表达式}\label{subsec:graph-dag-expression}
+\begin{booktext}
+有向无环图（简称 DAG 图）是指一个不含任何有向环路的有向图。
+\booktrack{构建表达式的有向无环图（2019）}
+有向无环图是表示含有公共子表达式的代数表达式的有效工具。例如，表达式
+\[
+\booktarget{eq:dag-shared-expression}
+((a+b)*(b*(c+d))+(c+d)*e)*((c+d)*e)
+\]
+可用\bookxref{ch:trees}{上一章}介绍的二叉树表示，如\bookfigref{fig:expression-binary-tree} 所示。观察该表达式，可发现存在公共子表达式，如 $(c+d)$；该子表达式在多个位置被复用，如参与构成 $(c+d)*e$ 等。这些重复出现的子结构会被分别存储，造成空间浪费。若采用有向无环图，公共子表达式只需存储一次，并通过多个父结点的入边共享，从而显著节省存储空间。\bookfigref{fig:expression-directed-acyclic-graph} 展示了该表达式的有向无环图表示。
+\end{booktext}
+\begin{bookmap}
+\DSAlignedPairFigure{225bp}{figures/expression-binary-tree}{二叉树描述表达式}{fig:expression-binary-tree}\hspace{9bp}%
+\DSAlignedPairFigure{168bp}{figures/expression-directed-acyclic-graph}{有向无环图描述表达式}{fig:expression-directed-acyclic-graph}
+\end{bookmap}
+\begin{booktext}
+关于有向无环图描述表达式的具体示例，可参考本书配套视频中的相关讲解。
+\end{booktext}
+\booknotice{在表达式的有向无环图表示中，不会出现重复的操作数顶点。}
+\booksubsection{拓扑排序}\label{sec:graph-topological-sort}
+\begin{booktext}
+AOV 网：若用有向无环图表示一个工程，每个顶点代表一个活动，并用有向边 $\langle V_i,V_j\rangle$表示活动 $V_i$ 必须先于活动 $V_j$ 进行的关系，则称这种有向图为顶点表示活动的网络，简称 AOV 网。在此网络中，活动 $V_i$ 是活动 $V_j$ 的直接前驱，而 $V_j$ 则是 $V_i$ 的直接后继，这种关系具有传递性。此外，任何活动都不能成为自己的前驱或后继。
+
+在图论中，拓扑排序指的是由有向无环图的顶点构成的一个线性序列，该序列满足条件：
+\begin{booksteps}
+\item 每个顶点恰好出现一次。

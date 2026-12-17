@@ -1,0 +1,37 @@
+% Source page: pages-261. Ends in the advantages/disadvantages paragraph, joined on p262.
+\begin{bookbullets}
+\item \bookkai{改变目录}。用户可通过此操作切换当前工作目录，可指定绝对路径或相对路径；若未显式指定目标目录，系统通常默认返回用户的主目录，从而简化后续路径输入。
+\end{bookbullets}
+\osmarkedsubsection{目录实现}{subsec:os-directory-implementation}
+\begin{booktext}
+访问文件时，操作系统根据路径名定位相应的目录项，而目录项中包含用于查找文件磁盘块所需的关键信息。目录实现的核心目标是高效支持查找操作，因此主要有两种基本方法：
+\end{booktext}
+\bookpoint{线性列表}\label{point:os-linear-directory}
+\begin{booktext}
+最简单的目录实现方式是采用由文件名及其数据块指针组成的线性列表。创建新文件时，需要先遍历目录以确保无同名文件，然后新增目录项；删除文件时，则根据文件名查找并释放其占用的空间。为重用被删除的目录项，常见策略包括：标记为未使用、加入空闲链表，或将末尾项移至空位并缩短目录长度。若以链表组织目录项，还可进一步降低删除操作的时间开销。
+
+线性列表的优点是实现简单，但缺点是查找效率低——目录规模越大，扫描开销越高。
+\end{booktext}
+\bookpoint{哈希表}\label{point:os-hash-directory}
+\begin{booktext}
+另一种方法是采用哈希表：系统根据文件名计算其哈希值，并以此索引到哈希表中的某个元素，该元素通常存放一个指向实际目录项的指针。哈希表的优势在于查找、插入和删除操作均具有很高的性能，但需要妥善处理哈希冲突，即不同文件名映射到同一表元素的情况。
+
+由于目录查询依赖磁盘 I/O，频繁访问会带来较大开销。为此，系统通常将当前活跃的目录缓存到内存中。后续访问可直接在内存进行，从而大幅减少磁盘操作，提升系统响应速度。
+\end{booktext}
+\booksubsection{文件的物理结构}\label{subsec:os-file-physical-structure}
+\begin{booktext}
+前文指出，文件本质上是一种抽象数据类型，其研究涵盖逻辑结构、物理结构及相关操作。\bookkai{文件的物理结构}关注的是文件数据如何在磁盘上分布与组织。这一问题可从两个互补的视角加以理解：\bookcircled{1} \bookkai{文件分配方式}，解决如何为文件分配已使用的磁盘块，属于对\bookbold{非空闲块的管理}；\bookcircled{2} \bookkai{文件存储空间管理}，解决如何跟踪和分配空闲磁盘块，属于对\bookbold{空闲块的管理}（见\bookxref{sec:os-file-system}{4.3 节}）。
+\end{booktext}
+\booktrack{不同物理结构的特点和比较（2009、2011、2013、2020）}
+\begin{booktext}
+文件分配方式直接决定文件的物理结构，常用策略有三种：连续分配、链接分配和索引分配。需要特别注意\bookbold{将其与文件的逻辑结构区分开来}。可类比数据结构中“线性表”（逻辑结构）与“顺序表/链表”（物理实现）的关系：\bookkai{逻辑结构描述“是什么”，物理结构则说明“如何存”}。
+
+此外，如同内存被划分为固定大小的页，磁盘也被划分为若干磁盘块，其大小通常与内存页面一致。所有磁盘 I/O 操作均\bookbold{以块为单位}，在内存与磁盘之间进行数据交换。
+\end{booktext}
+\bookpoint{连续分配}\label{point:os-file-contiguous-allocation}
+\booktrack{连续分配的应用和分析（2011、2012、2014）}
+\begin{booktext}
+连续分配方法要求每个文件在磁盘上占有一组连续的块（见\bookfigref{fig:os-file-contiguous-allocation}）。由于磁盘地址本身具有线性顺序，这种布局使得进程访问文件时所需的寻道次数和寻道时间最小。
+
+采用连续分配时，逻辑文件中的记录依次存放在相邻的物理块中。文件的目录项需要记录该文件起始块的块号及其所占用的总块数。若文件长度为 \(n\) 块，且从块 \(b\) 开始存放，则该文件占据的块为 \(b,b+1,b+2,\ldots,b+n-1\)；要访问第 \(i\) 块，可直接计算并访问块 \(b+i-1\)。
+\end{booktext}

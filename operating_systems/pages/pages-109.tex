@@ -1,0 +1,50 @@
+% Source page: pages-109
+\begin{bookcode}
+semaphore plate=1,apple=0,orange=0;
+dad(){                                        //爸爸进程
+    while(1){
+        准备一个苹果
+        P(plate);                             //获取对盘子的独占使用权
+        把苹果放入盘子
+        V(apple);                             //通知女儿：苹果已放入盘中
+    }
+}
+mom(){                                        //母亲进程
+    while(1){
+        准备一个橘子
+        P(plate);                             //获取对盘子的独占使用权
+        把橘子放入盘子
+        V(orange);                            //通知儿子：橘子已放入盘中
+    }
+}
+son(){                                        //儿子进程
+    while(1){
+        P(orange);                            //等待盘中有橘子
+        从盘子中取出橘子
+        V(plate);                             //释放盘子，允许他人使用
+        吃掉橘子
+    }
+}
+daughter(){                                   //女儿进程
+    while(1){
+        P(apple);                             //等待盘中有苹果
+        从盘子中取出苹果
+        V(plate);                             //释放盘子，允许他人使用
+        吃掉苹果
+    }
+}
+\end{bookcode}
+\begin{ospairfigure}{150bp}{figures/os-02-12}{进程之间的关系}{fig:os-fruit-plate-processes}
+进程之间的关系如\bookfigref{fig:os-fruit-plate-processes} 所示。dad()和 daughter()、mom()和 son()必须成对执行。只有当女儿拿走苹果或儿子拿走橘子之后，才会执行 V(plate)操作，从而释放盘子供下一次使用。
+\end{ospairfigure}
+\bookpoint{读者-写者问题}\label{point:os-readers-writers}
+\begin{booktext}
+\noindent\hspace*{\parindent}\bookhei{问题描述：}
+
+系统中存在两组并发进程：读者和写者，它们共享一个文件。多个读者可以同时读取文件，不会导致数据不一致；但若任一写者与其他进程（无论是读者还是其他写者）同时访问文件，则可能破坏数据一致性。因此，需满足以下要求：\bookcircled{1} 允许多个读者同时执行读操作；\bookcircled{2} 任一时刻只允许一个写者执行写操作；\bookcircled{3} 写者在完成写操作前，不允许任何其他读者或写者访问文件；\bookcircled{4} 写者开始写操作前，必须等待所有已进入的读者和写者全部退出。
+
+\noindent\hspace*{\parindent}\bookhei{问题分析：}
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{关系分析}。读者与写者之间存在互斥关系；写者与写者之间也存在互斥关系；读者与读者之间无互斥关系，可并发读取。
+\item \bookkai{整理思路}。写者的实现较为直接：它与所有其他进程互斥，只需用一个互斥信号量控制%

@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.52bp,
+ every node/.style={inner sep=.4bp,outer sep=0pt,font=\wdsize{7.4}{8.1},align=center}]
+ \draw(40,17)rectangle(116,85);
+ \draw(73.5,17)--(73.5,85);
+ \foreach \y in {30.6,44.2,57.8,71.4}{\draw(40,\y)--(116,\y);}
+ \node[above]at(78,17){Cache}; \node at(56.7,23.8){标记}; \node at(94.75,23.8){数据};
+ \node[anchor=east]at(38,23.8){第0行}; \node[anchor=east]at(38,37.4){第1行};
+ \node[anchor=east]at(38,64.6){$\vdots$}; \node[anchor=east]at(38,78.2){第15行};
+ \node at(56.7,64.6){$\vdots$}; \node at(94.75,64.6){$\vdots$};
+ \draw(211,0)rectangle(257,100);
+ \foreach \y in {12.5,25,37.5,50,62.5,87.5}{\draw(211,\y)--(257,\y);}
+ \node[above]at(234,0){主存};
+ \node[anchor=west]at(259,6.25){第0块}; \node[anchor=west]at(259,18.75){第1块};
+ \node[anchor=west]at(268,38){$\vdots$}; \node at(234,43.75){$\vdots$};
+ \node[anchor=west]at(259,56.25){第15块};
+ \node at(234,75){$\vdots$}; \node[anchor=west]at(268,75){$\vdots$};
+ \node[anchor=west]at(259,93.75){第2047块};
+ \foreach \a in {23.8,37.4,78.2}{
+  \foreach \b in {6.25,18.75,56.25,93.75}{\draw(116,\a)--(211,\b);}
+ }
+ \draw[rounded corners=1.2bp](40,86.6)--(42.2,88.5)--(55.3,88.5)--(56.7,90.4)--(58.1,88.5)--(71.3,88.5)--(73.5,86.6);
+ \node[below]at(56.7,91.6){11位};
+ \draw(33.5,114.5)rectangle(133.5,128.5); \draw(94.5,114.5)--(94.5,128.5);
+ \node[anchor=east]at(30,121.5){主存地址};
+ \node at(64,121.5){标记}; \node at(114,121.5){块内地址};
+ \node[above]at(64,114.5){11位}; \node[above]at(114,114.5){9位};
+ \draw[rounded corners=1.4bp](33.5,130)--(36,132)--(62.4,132)--(64,134)--(65.6,132)--(92,132)--(94.5,130);
+ \node[below]at(64,136){主存块号};
+\end{tikzpicture}%
+

@@ -1,0 +1,7 @@
+% Coordinate helpers for editable numbered tree stages and outline arrows.
+\tikzset{outline tree node/.style={draw,circle,minimum size=14bp,inner sep=0bp,line width=.67bp}}
+\def\outlinedstage#1#2#3#4{\begin{scope}[shift={(#1,#2)}]
+ \foreach \key/\x/\y in {#3}{\node[outline tree node](n\key)at(\x,\y){\key};}
+ \foreach \a/\b in {#4}{\draw(n\a)--(n\b);}
+ \end{scope}}
+\def\outlinedarrow#1#2#3{\draw[line width=.55bp,shift={(#1,#2)}](0,-1.5)--(#3-4,-1.5)--(#3-4,-3.2)--(#3,0)--(#3-4,3.2)--(#3-4,1.5)--(0,1.5)--cycle;}

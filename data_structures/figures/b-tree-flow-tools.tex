@@ -1,0 +1,4 @@
+% Plain native rectangular B-tree nodes and conversion arrows.
+\tikzset{bnode/.style={draw,rectangle,line width=.7bp,minimum height=13bp,inner sep=.3bp}}
+\def\btnode#1#2#3#4#5{\node[bnode,minimum width=#4 bp](#1)at(#2,#3){#5};}
+\def\btarrow#1#2#3{\draw[line width=.55bp,shift={(#1,#2)}](0,-1.6)--(#3-5,-1.6)--(#3-5,-4.4)--(#3,0)--(#3-5,4.4)--(#3-5,1.6)--(0,1.6)--cycle;}

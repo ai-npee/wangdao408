@@ -1,0 +1,29 @@
+% Source page: pages-380; first braces are owned by p379's insertion listing; external-sort section opens.
+\DSAnswerStep{时间复杂度由 $m$ 和 $n$ 共同决定，从上面的算法不难看出，在最坏情况下元素的比较次数为 $O(mn)$，而元素移动的次数为 $O(mn)$，所以时间复杂度为 $O(mn)$。}
+\end{dsanswersteps}
+\begin{booktext}
+因为算法只用到了常数个辅助空间，所以空间复杂度为 $O(1)$。
+
+此外，本题也可采用归并排序，将 \texttt{A[1…m]} 和 \texttt{A[m+1…m+n]} 视为两个待归并的有序子序列，算法的时间复杂度为 $O(m+n)$，空间复杂度为 $O(m+n)$。
+\end{booktext}
+\bookanswer{【解答】}
+\begin{booktext}
+基本思想：以 $K_n$ 为枢轴进行一趟快速排序。将快速排序算法改为以最后一个元素为枢轴，先从前往后，再从后往前。算法的代码\bookxref{code:quicksort-last-pivot-placement}{如下}：
+\end{booktext}
+\Needspace{36bp}\leavevmode\booktarget{code:quicksort-last-pivot-placement}\par
+\bookcodefile{listings/quicksort-last-pivot-placement.c}
+\booksection{外部排序}\label{sec:external-sort}
+\begin{booktext}
+外部排序可能会考查相关概念、方法及排序过程。本节的主要内容包括：
+\end{booktext}
+\begin{bookcircledsteps}
+\item 外部排序是指对大文件进行排序，即待排序记录存储在外存中，且无法一次性全部装入内存，需在内存与外存之间多次交换数据，以完成整个文件的排序。
+\item 为减少多路平衡归并中外存读/写次数可采取的方法：增大归并路数和减少归并段数。
+\item 利用败者树可高效实现多路归并，从而增大归并路数。
+\item 利用置换-选择排序可生成更长的初始归并段，从而减少归并段个数。
+\item 由长度不等的归并段进行多路平衡归并时，需要构造最佳归并树。
+\end{bookcircledsteps}
+\booksubsection{外部排序的基本概念}\label{subsec:external-sort-basics}
+\begin{booktext}
+此前介绍的排序算法均假设所有数据可一次性载入内存（称为内部排序）。而在许多应用中，常需对大规模文件进行排序；由于记录数量庞大，无法将整个文件一次性装入内存。此时，待排序记录必须存储在外存中，排序时仅能将部分数据调入内存处理，并通过多次内外存之间的\textbf{数据交换}，逐步完成整体排序。这类依赖内外存协同操作的排序算法，称为外部排序。
+\end{booktext}

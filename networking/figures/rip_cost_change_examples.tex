@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.63bp,font=\wdsize{7.65}{9.0},>=stealth]
+\newcommand\ripcloud[3]{
+\begin{scope}[xshift=#1bp]
+ \node[cloud,cloud puffs=10,cloud puff arc=115,aspect=1.5,fill=white,draw=black,minimum width=38bp,minimum height=24bp,inner sep=0bp,line width=.76bp] at(0,4){网 \(N\)};
+ \draw[dotted,black!70,line width=.83bp](19,2.5)--(56.8,2.5);
+ \draw(78.2,2.5)--(101,2.5);
+ \foreach \x/\i in {68/1,112.5/2}{
+  \begin{scope}[shift={(\x,0)}]
+  \filldraw[fill=black,line width=.65bp](-11.5,1.6)--(-11.5,-2.8)arc(180:360:11.5 and 2.65)--(11.5,1.6)--cycle;
+  \filldraw[fill=black,line width=.65bp](0,1.7)ellipse(11.5 and 3);
+  \foreach \xx/\yy in {-6/1.87,6/1.87,-6/-1.87,6/-1.87}{\draw[-stealth,white,line width=.65bp](0,1.7)--++(\xx,\yy);}
+  \node[anchor=south,inner sep=0bp]at(0,10){R\i};
+  \end{scope}}
+ \node[anchor=south,inner sep=.4bp]at(38,6.1){#2};
+ \node[anchor=south,inner sep=.4bp]at(89.7,6.1){1};
+ \node[anchor=north,inner sep=0bp]at(54,-15.2){#3};
+ \end{scope}}
+\ripcloud{-138}{\(4\to1\)}{(a) 发现更短的路由}
+\ripcloud{36}{\(4\to16\)}{(b) 链路出现故障}
+\end{tikzpicture}

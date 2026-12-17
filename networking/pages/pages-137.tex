@@ -1,0 +1,26 @@
+% Source page: pages-137
+程的服务器来计算和分发流表给网络设备，SDN 远程控制器不在 OpenFlow 交换机中。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+TCP/IP 的网络层向上只提供简单灵活的、无连接的、尽最大努力交付的数据报服务。考察 IP 首部，若是面向连接的，则应有用于建立连接的字段，但是首部中没有；若提供可靠的服务，则至少应有序号和检验和两个字段，但是 IP 分组头中也没有（IP 首部中只有首部检验和）。通常，有连接、可靠的应用是由传输层的 TCP 实现的。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+在建立虚电路的阶段，分组才需要携带完整的目的地址，以进行路由器选择。之后，每个分组只需携带短的虚电路号即可，属于同一条虚电路的分组按照同一路由进行转发，分组到达终点的顺序与发送顺序相同，可以保证有序传输。虚电路只是一条逻辑上的连接，并不是一条物理上的连接，因此不需要为每条虚电路预分配带宽。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+SDN 对上层开发者提供的编程接口称为\bookkai{北向接口}，而南向接口则负责控制平面和数据平面间的通信，所以 SDN 控制器向数据平面的 SDN 交换机下发流表时使用南向接口。
+\end{booktext}
+\booksection{IPv4}\label{sec:ipv4}
+\booksubsection{IPv4 分组}\label{subsec:ipv4-datagrams}
+\begin{booktext}
+IPv4（版本 4）即现在普遍使用的网际协议（Internet Protocol，IP）。IP 定义数据传送的基本单元——IP 分组及其确切的数据格式。IP 也包括一套规则，指明分组如何处理、错误怎样控制。特别是 IP 还包含\bookbold{非可靠投递的思想}，以及与此关联的路由选择的思想。
+\end{booktext}
+\bookpoint{IPv4 分组的格式}
+\booktrack{IP 首部格式及字段含义（2011、2012）}
+\begin{booktext}
+一个 IP 分组（或称 IP 数据报）由首部和数据部分组成。首部前一部分的长度固定，共 20B，是所有 IP 分组必须具有的。在首部固定部分的后面是一些可选字段，用来提供错误检测及安全等机制，其长度可变，从 1B 到 40B 不等。IP 数据报的格式如\bookfigref{fig:ipv4-packet-format}所示。
+\end{booktext}
+\bookfigure{figures/ipv4_packet_format}{IP 数据报的格式}{fig:ipv4-packet-format}

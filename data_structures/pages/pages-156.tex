@@ -1,0 +1,41 @@
+% Source page: pages-156; opening text and sidebar continue printed p155.
+$E$ 的后继时仍然只能按常规方法来查找。
+\end{dssidetext}%
+\DSSideUnnumbered{103bp}{fig:binary-threaded-postorder-answer}{\input{figures/binary-threaded-postorder-answer}}
+\bookanswer{C}
+\begin{booktext}
+在二叉中序线索树中，某结点若有左孩子，则按照中序“左根右”的顺序，该结点的前驱结点为左子树中最右的一个结点（注意，并不一定是最右叶结点）。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+在二叉树的后序遍历中，叶结点 $X$ 的后继是其双亲，因此 $X$ 的右线索应指向该结点。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+非空二叉树的先序序列和后序序列相反，即“根左右”与“左右根”顺序相反，因此树只有根结点，或根结点只有左子树或右子树，其子树也有同样的性质，任意结点只有一个孩子，才能满足先序序列和后序序列正好相反。此时树形应为一个长链，树中仅有一个叶结点。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+非空二叉树的先序序列和中序序列相反，即“根左右”与“左根右”顺序相反，因此树只有根结点，或任意一个结点只有左孩子，此时树形应该是一棵向左倾斜的单支树，这棵单支树只有一个叶结点。但是，只有一个叶结点的二叉树不能保证任意一个结点无右孩子。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+分析遍历后的结点序列，可以看出根结点是在中间被访问的，而且右子树结点在左子树之前，则遍历的方法是 RNL。本题考查的遍历方法并不是二叉树遍历的 3 种基本遍历方法，对于考生而言，重要的是掌握遍历的思想。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+题中所给二叉树的后序序列为 \textit{dbca}。结点 $d$ 无前驱和左子树，左链域空，无右子树，右链域指向其后继结点 $b$；结点 $b$ 无左子树，左链域指向其前驱结点 $d$；结点 $c$ 无左子树，左链域指向其前驱结点 $b$，无右子树，右链域指向其后继结点 $a$。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+先序序列为 NLR，后序序列为 LRN，因为先序序列和后序序列刚好相反，所以不可能存在一个结点同时有左右孩子，即二叉树的高度为 4。1 为根结点，根结点只能有左孩子（或右孩子），因此在中序序列中，1 或在序列首或在序列尾，选项 A、B、C、D 皆满足要求。仅考虑以 1 的孩子结点 2 为根结点的子树，它也只能有左孩子（或右孩子），因此在中序序列中，2 或在序列首或在序列尾，选项 A、B、D 皆满足要求。
+
+【另解】画出各选项与题干信息所对应的二叉树\bookxref{fig:binary-chain-traversal-answer}{如下}，所以选项 A、B、D 均满足。
+\end{booktext}
+\begin{bookmap}
+\booktargettop{fig:binary-chain-traversal-answer}{\input{figures/binary-chain-traversal-answer}}
+\end{bookmap}
+\bookanswer{A}
+\begin{booktext}
+先序序列和后序序列不能唯一确定一棵二叉树，但可以确定二叉树中结点的祖先关系：当两个结点的先序序列为 \textit{XY} 与后序序列为 \textit{YX} 时，则 $X$ 为 $Y$ 的祖先。考虑先序序列 $a,e,b,d,c$、后序序列 $b,c,d,e,a$，可知 $a$ 为根结点，$e$ 为 $a$ 的孩子结点；此外，由 $a$ 的孩子结点的先序序列 $e,b,d,c$、后序序列 $b,c,d,e$，可知 $e$ 是 \textit{bcd} 的祖先，所以根结点的孩子结点只有 $e$。
+\end{booktext}

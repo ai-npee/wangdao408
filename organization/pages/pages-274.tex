@@ -1,0 +1,40 @@
+\bookchapter{总线}\label{ch:bus}
+\bookrole{考纲内容}
+\begin{booktext}
+总线的基本概念\par
+总线的组成及性能指标\par
+总线事务和定时
+\end{booktext}
+\bookrole{复习提示}
+\begin{booktext}
+本章的知识点较少，通常以选择题的形式出现，特别是总线的特点、猝发传输方式、性能指标、定时方式及常见的总线标准等。总线带宽的计算也可能结合其他章节出综合题。
+
+在学习本章时，建议读者思考以下问题：
+\end{booktext}
+\begin{booksteps}
+\item 引入总线结构有什么好处？
+\item 引入总线结构会导致什么问题？如何解决？
+\end{booksteps}
+\begin{booktext}
+建议读者在学习过程中尝试回答这些问题，\bookxref{sec:bus-summary}{本章末尾}将提供参考答案。
+\end{booktext}
+\booksection{总线概述}\label{sec:bus-overview}
+\begin{booktext}
+早期计算机中，各部件通过专用连线直接互连，称为分散连接。随着 I/O 设备种类和数量不断增加，这种连接方式在扩展性和灵活性方面面临挑战。为提升系统的可扩展性与连接灵活性，计算机体系结构逐步演进为采用总线连接方式，并进一步催生了各类标准化总线规范。
+
+总线是一组可供多个部件分时共享的公共信息传输线路。其核心特征是：
+\end{booktext}
+\begin{orgbullets}
+\item \bookbold{分时性：}任一时刻仅允许一个部件向总线发送信息，多个发送方需要分时使用总线。
+\item \bookbold{共享性：}多个部件可同时挂接在总线上，并能同时接收总线上传输的信息。
+\end{orgbullets}
+\booksubsection{总线的分类}\label{subsec:bus-classification}
+\booktrack{总线相关的概念与特点（2016、2017）}
+\begin{booksteps}
+\item \bookkai{内部总线}。内部总线指芯片内部的总线，也称片内总线，用于 CPU 芯片内部各寄存器之间以及寄存器与 ALU 之间的连接。
+\item \bookkai{系统总线}。指计算机系统内各功能部件（如 CPU、主存、I/O 接口）之间相互连接的总线。根据所传输信息的内容不同，系统总线可分为以下三类：
+\end{booksteps}
+\booktrack{数据总线上传输的内容（2011）}
+\begin{bookcircledsteps}
+\item \bookkai{数据总线}用于在各部件之间双向传输数据信息，包括指令、操作数、\bookbold{状态字}、\bookbold{中断类型号}等。其位数反映了 CPU 一次能并行传送的数据位数。
+\item \bookkai{地址总线}用于指定要访问的主存单元或 I/O 端口的地址。它是单向总线，其位数决定了系

@@ -1,0 +1,44 @@
+% Source page: pages-128
+\begin{dssidetext}[309bp]
+\bookanswer{A}
+要使得具有 $n$ 个结点、度为 4 的树的高度最大，就要使得每层的结点数尽可能少，类似\bookxref{fig:tree-degree-four-tallest}{右图}所示的树，除最后一层外，每层的结点数是 1，最终该树的高度为 $n-3$。树的度为 4 只能说明存在某结点正好（也最多）有 4 个孩子结点，选项 D 错误。
+\end{dssidetext}%
+\DSSideUnnumbered{109bp}{fig:tree-degree-four-tallest}{\DSTreeFourTail{69}{64}{32}{$n-4$}}
+\begin{dssidetext}[298bp]
+\bookanswer{A}
+要使得度为 4、高度为 $h$ 的树的总结点数最少，需要满足以下两个条件：
+\begin{bookcircledsteps}
+\item 至少有一个结点有 4 个分支。
+\item 每层的结点数尽可能少。
+\end{bookcircledsteps}
+情况类似\bookxref{fig:tree-degree-four-fewest}{右图}所示的树，结点数为 $h+3$。
+
+要使得度为 4、高度为 $h$ 的树的总结点数最多，应使每个非叶结点的度均为 4，即满树，总结点数最多为 $1+4+4^2+\cdots+4^{h-1}$。
+\end{dssidetext}%
+\DSSideUnnumbered{119bp}{fig:tree-degree-four-fewest}{\DSTreeFourTail{74}{89}{45}{高度为$h$}}
+\begin{booktext}
+对于上面的两题，应画出草图来求解，就能一目了然。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+要求满足条件的树，那么该树是一棵完全三叉树。在度为 3 的完全三叉树中，第 1 层有 1 个结点，第 2 层有 $3^1=3$ 个结点，第 3 层有 $3^2=9$ 个结点，第 4 层有 $3^3=27$ 个结点，因此结点数之和为 $1+3+9+27=40$，第 5 层的结点数 $=50-40=10$ 个，因此最小高度为 5。
+\end{booktext}
+\bookanswer{D}
+\begin{dssidetext}[288bp]
+总结点数 $n=n_0+n_1+n_2+n_3=6+n_1+1+2=n_1+9$，总度数 $=n-1=n_1+2n_2+3n_3=n_1+2+6=n_1+8$，根据题目条件无法得出 $n$ 的具体值，只能证明 $n$ 是一个大于或等于 9 的任意整数。画出满足题目条件的树，可以是\bookxref{fig:tree-degree-three-unknown}{右图}所示的一棵树，该树中无法确定 $n$ 的具体数量。
+\end{dssidetext}%
+\DSSideUnnumbered{126bp}{fig:tree-degree-three-unknown}{\input{figures/tree-degree-three-unknown}}
+\bookanswer{D}
+\begin{booktext}
+设叶结点数为 $N_0$，总结点数为 $N$，则 $N=N_1+2N_2+3N_3+\cdots+mN_m+1$，又因为 $N=N_0+N_1+N_2+N_3+\cdots+N_m$，所以 $N_0=N_2+2N_3+\cdots+(m-1)N_m+1=\displaystyle\sum_{i=2}^{m}(i-1)N_i+1$。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+设树中度为 $i$（$i=0,1,2,3,4$）的结点数分别为 $n_i$，树中结点总数为 $n$，则 $n=\text{分支数}+1$，而分支数又等于树中各结点的度之和，即 $n=1+n_1+2n_2+3n_3+4n_4=n_0+n_1+n_2+n_3+n_4$。依题意，$n_1+2n_2+3n_3+4n_4=10+2+30+80=122$，$n_1+n_2+n_3+n_4=10+1+10+20=41$，可得出 $n_0=82$，即树 $T$ 的叶结点的个数是 82。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+解法1：树有一个重要性质，即在 $n$ 个结点的树中有 $n-1$ 条边，“那么对于每棵树，其结点数比边数多1”。本题森林中的结点数比边数多10（$25-15=10$），显然共有10棵树。
+
+解法2：仔细分析后发现此题也考查图的性质：生成树和生成森林。对于图的生成树有一个重要的性质，即图中顶点数若为 $n$，则其生成树含有 $n-1$ 条边。对比解法1中树的性质，不难发现两种解法都用到了性质“树中结点数比边数多1”，后面的分析如解法1。
+\end{booktext}

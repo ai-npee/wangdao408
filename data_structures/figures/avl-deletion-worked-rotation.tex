@@ -1,0 +1,28 @@
+% Source page: pages-285; figure 7.16, 32 deleted in right/left rotation.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.7}{9},>=stealth,every node/.style={inner sep=.55bp}]
+\tikzset{tn/.style={draw,circle,minimum size=14.5bp,inner sep=0bp,line width=.68bp}}
+\begin{scope}
+ \foreach \id/\key/\x/\y/\factor in {a/44/0/0/-1,b/17/-30/-29/-1,c/78/32/-25/1,d/32/-13/-55/0,e/50/22/-55/0,f/88/55/-55/0,g/48/9/-81/0,h/62/38/-81/0}{
+ \node[tn](\id)at(\x,\y){\key};\node[anchor=west]at({\x+7.8},{\y+4.8}){$\factor$};}
+ \draw(a)--(b) (a)--(c)--(e)--(g) (c)--(f) (e)--(h);
+ \draw[dashed](b)--(d);
+ \node at(-12,0){$z$};\node at(19,-24){$y$};\node at(10,-55){$x$};
+ \node at(5,-101){\booksubfig{删除 32 前}};
+\end{scope}
+\draw[->](59,-26)--(94,-26);\node at(75,-20){右旋};
+\begin{scope}[shift={(134,2)}]
+ \foreach \id/\key/\x/\y/\factor in {a/44/0/0/-2,b/17/-20/-29/0,c/50/23/-29/-1,d/48/8/-55/0,e/78/43/-55/0,f/62/31/-82/0,g/88/60/-82/0}{
+ \node[tn](\id)at(\x,\y){\key};\node[anchor=west]at({\x+7.7},{\y+4.5}){$\factor$};}
+ \draw(a)--(b) (a)--(c)--(d) (c)--(e)--(f) (e)--(g);
+ \node at(-11,1){$z$};\node at(10,-29){$x$};\node at(31,-56){$y$};
+ \node at(12,-103){\booksubfig{右旋}};
+\end{scope}
+\draw[->](191,-26)--(225,-26);\node at(205,-20){左旋};
+\begin{scope}[shift={(280,3)}]
+ \foreach \id/\key/\x/\y/\factor in {a/50/0/0/0,b/44/-24/-24/0,c/78/31/-24/0,d/17/-43/-51/0,e/48/-9/-51/0,f/62/15/-51/0,g/88/51/-51/0}{
+ \node[tn](\id)at(\x,\y){\key};\node[anchor=west]at({\x+8},{\y+4.5}){$\factor$};}
+ \draw(a)--(b)--(d) (b)--(e) (a)--(c)--(f) (c)--(g);
+ \node at(-11,0){$x$};\node at(-36,-24){$z$};\node at(17,-24){$y$};
+ \node at(7,-104){\booksubfig{左旋}};
+\end{scope}
+\end{tikzpicture}

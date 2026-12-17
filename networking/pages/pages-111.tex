@@ -1,0 +1,33 @@
+% Source page: pages-111
+长 \(=\) 数据传输速率\(\times\)争用期时间。对于本题，数据传输速率为 100Mb/s，最短帧长为 128B，根据公式\NetCircled{2}可得争用期时间（往返时延）为 \(\mathrm{128B}\div\mathrm{100Mb/s}=10.24\times10^{-6}\mathrm{s}\)，所以单向传播时延为 5.12\(\mu\)s。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+100Base-T 是一种以速率 100Mb/s 工作的快速以太网标准，且使用 UTP（非屏蔽双绞线）铜质电缆。100Base-T：100 标识传输速率为 100Mb/s；Base 标识采用基带传输；T 表示传输介质为双绞线（包括 5 类 UTP 或 1 类 STP），为 F 时表示光纤。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+为了尽量避免冲突，IEEE 802.11 规定，所有站完成发送后，必须再等待一段很短的时间（继续监听）才能发送下一帧，该时间称为帧间间隔（IFS），有三种 IFS：DIFS、PIFS 和 SIFS。帧间间隔的长短取决于该站要发送的帧的类型。网络中的控制帧以及对所接收数据的确认帧都采用 SIFS 作为发送之前的等待时延。当站点要发送数据时，若载波监听到信道空闲，则需等待 DIFS 后发送 RTS 预约信道，\bookxref{fig:ch3-lan-q46-ifs}{图中} IFS1 对应 DIFS，时间最长，\bookxref{fig:ch3-lan-q46-ifs}{图中} IFS2、IFS3、IFS4 对应 SIFS。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+10Base-T 以太网采用 CSMA/CD 协议，CSMA/CD 协议采用截断二进制指数退避算法来确定冲突后重传的时机。从整数集合 \([0,1,\cdots,2^k-1]\)中随机取出一个数 \(r\)，参数 \(k=\min[\text{重传次数},10]\)，站点重传所需等待的时间 \(=r\times\)争用期，因此等待的最长时间为 \((2^4-1)\times\mathrm{51.2\mu s}\approx\)768\(\mu\)s。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+\NetFitOriginalLine{数据帧的长度为 1998B，链路带宽为 54Mb/s，因此数据帧的发送时延为 \(\mathrm{1998B}\div\mathrm{54Mb/s}=\)}\newline
+296\(\mu\)s。网络分配向量（NAV）指出了信道忙的持续时间，含义是“正在通信的两个站点以外的站点都不能在这段时间内发送数据”。CSMA/CA 协议中的 RTS 帧、CTS 帧和数据帧都携带占用信道的持续时间，当 A 站广播一个 RTS 帧时，将占用信道的持续时间（SIFS + CTS + SIFS + DATA + SIFS + ACK）写入 RTS 帧的首部；当 AP 收到 RTS 帧后，广播一个 CTS 帧，将占用信道的持续时间（SIFS + DATA + SIFS + ACK）写入 CTS 帧的首部；之后传送的数据帧的首部也携带本次通信所需的持续时间。其他站收到这些帧后，根据帧中的持续时间设置自己的 NAV 值，因此隐蔽站 B 收到 AP 发送的 CTS 帧时，设置自己的 NAV 值为 SIFS + DATA + SIFS + ACK \(=\) \(\mathrm{28\mu s}+\mathrm{296\mu s}+\mathrm{28\mu s}+\mathrm{2\mu s}=\)354\(\mu\)s。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+以太网采用二进制指数退避算法：在前 10 次冲突（第 \(1\text{～}10\) 次重传）中，第 \(i\) 次冲突后在 \([0,2^i-1]\)个争用期（51.2\(\mu\)s）内随机退避；在第 11 次冲突后，退避窗口上限固定为 1023。因此，第 11 次冲突后可能的最大退避时间为 \(1023\times\mathrm{51.2\mu s}=\)52.3776ms。
+\end{booktext}
+\bookgroup{综合应用题}
+\bookquestion{\bookbold{【解答】}}
+\begin{booktext}
+CSMA/CD 协议是一种动态的介质随机接入共享信道方式，而 TDM 是一种静态的信道划分方式，从对信道的利用率来说，CSMA/CD 协议用户共享信道，更灵活，信道利用率更高。
+
+TDM 不同，它为用户按时隙固定分配信道，当用户没有数据传送时，信道在用户时隙就浪费了；因为 CSMA/CD 协议让用户共享信道，所以当同时有多个用户要使用信道时，就会发生冲突，从而降低信道的利用率；而在 TDM 中，用户在分配的时隙中不与其他用户发生冲突。对局域网来说，连入信道的是相距较近的用户，通常信道带宽较大。当使用 TDM 方式时，用户在自己的时隙中没有发送的情况更多，不利于信道的充分利用。
+
+对于计算机通信来讲，突发式的数据更不利于使用 TDM 方式。
+\end{booktext}

@@ -1,0 +1,28 @@
+% Source page: pages-196; defined points 5–9; 10 continues p197.
+\bookpoint{路径、路径长度和回路}
+\begin{booktext}
+顶点 $v_p$ 到 $v_q$ 之间的一条\textbf{路径}是指顶点序列 $v_p,v_{i_1},v_{i_2},\ldots,v_{i_m},v_q$。路径所含边的数量称为\textbf{路径长度}。第一个顶点和最后一个顶点相同的路径称为\textbf{回路}或\textbf{环}。若一个图有 $n$ 个顶点，且有大于 $n-1$ 条边，则此图一定有环。
+\end{booktext}
+\bookpoint{简单路径、简单回路}
+\booktrack{路径、回路、简单路径、简单回路的定义（2011）}
+\begin{booktext}
+路径序列中顶点不重复出现的路径称为\textbf{简单路径}。除第一个顶点和最后一个顶点外，其余顶点不重复的回路称为\textbf{简单回路}。
+\end{booktext}
+\bookpoint{距离}
+\begin{booktext}
+从顶点 $u$ 到 $v$ 的最短路径的长度称为从 $u$ 到 $v$ 的\textbf{距离}。若不存在路径，则距离为无穷大。
+\end{booktext}
+\bookpoint{子图}
+\begin{booktext}
+设有两个图 $G=(V,E)$ 和 $G'=(V',E')$，若 $V'$ 是 $V$ 的子集，且 $E'$ 是 $E$ 的子集，则称 $G'$ 是 $G$ 的\textbf{子图}。若有满足 $V(G')=V(G)$ 的子图 $G'$，则称其为 $G$ 的\textbf{生成子图}。\bookfigref{fig:graph-directed-undirected-examples} 中 $G_3$ 为 $G_1$ 的子图。
+\end{booktext}
+\booknotice{并非 $V$ 和 $E$ 的任何子集都能构成 $G$ 的子图，因为这样的子集可能不是图，即 $E$ 的子集中的某些边关联的顶点可能不在这个 $V$ 的子集中。}
+\bookpoint{连通、连通图和连通分量}
+\booktrack{图的连通性与边和顶点的关系（2010、2022）}
+\begin{booktext}
+在无向图中，若从顶点 $v$ 到 $w$ 存在路径，则称 $v$ 和 $w$ 是\textbf{连通的}。若图 $G$ 中任意两个顶点都是连通的，则称图 $G$ 为\textbf{连通图}；否则为\textbf{非连通图}。无向图中的\textbf{极大连通子图}称为\textbf{连通分量}，在\booksubfigref{fig:graph-connected-components}{1}中，图 $G_4$ 的 3 个连通分量如\booksubfigref{fig:graph-connected-components}{2}所示。假设一个图有 $n$ 个顶点，若边数少于 $n-1$，则此图必然是非连通的。思考：在一个非连通图中，最多可能有多少条边？\DSCodeFootMark\DSCodeFootText{非连通情况下边最多的情况：由 $n-1$ 个顶点构成一个完全图，此时再加入一个顶点则变成非连通图。}
+\end{booktext}
+\bookfigure{figures/graph-connected-components}{无向图及其连通分量}{fig:graph-connected-components}
+\bookpoint{强连通图、强连通分量}
+\begin{booktext}
+在有向图中，如果一对顶点 $v$ 和 $w$，从 $v$ 到 $w$ 和从 $w$ 到 $v$ 之间都有路径，则称这两个顶点是\textbf{强连通的}。如果图中任意一对顶点都是强连通的，则称此图为\textbf{强连通图}。有向图中的\begingroup\bfseries 极大强%

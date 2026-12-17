@@ -1,0 +1,43 @@
+% Source printed p356; application 02 ends in p357.
+\oskeepanswer{C}
+\begin{booktext}
+最短寻道时间优先算法总是选择调度与当前磁头所在磁道距离最近的磁道。可以得出访问序列 184, 182, 187, 176, 199，从而求出移动距离之和是 \(0+2+5+11+23=41\)。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+采用 C-SCAN 算法进行磁盘调度，完成 200 号磁道的请求后，磁头向磁道号减小的方向移动，依次处理 160, 120, 110, 0 号磁道的请求；然后，磁头向磁道号增大的方向快速移动至 399 号磁道，在快速移动的过程中不处理任何请求；完成 399 号磁道的请求后，依次处理 300, 210 号磁道的请求，所以磁头移动的总距离是 \((200-0)+(399-0)+(399-210)=788\)。调度过程如\bookxref{fig:os-io-disk-answer34-cscan}{下图}所示。
+\end{booktext}
+\osproofexerciseimage{figures/os-io-disk-answer34-cscan}{fig:os-io-disk-answer34-cscan}
+\oskeepanswer{B}
+\begin{booktext}
+无论是温彻斯特硬盘（机械磁盘）还是固态硬盘，文件系统均以固定大小的逻辑盘块为单位组织和管理存储空间，因此\bookbold{确定盘块大小}是两者都必须提供的基础功能。相比之下，“划分扇区”是机械硬盘固件或硬件层面的操作，文件系统无须参与，固态硬盘无传统扇区结构；“降低寻道时间”仅针对存在磁头移动的机械硬盘，固态硬盘无机械部件，无寻道问题；“均衡磨损”则是固态硬盘为延长闪存寿命所特有的机制，机械硬盘无须考虑。
+\end{booktext}
+\bookgroup{综合应用题}
+\oskeepanswer{【解答】}
+\begin{booktext}
+该磁盘有 8 个盘面，一个柱面大小为 \(8\times8=64\) 个扇区，即 64 条逻辑记录。所有磁头是固定在一起的，因此在存放数据时，先存满扇区，后存满磁道，再存满柱面。
+
+编号为 3468 的逻辑记录对应的柱面号为 \(3468/64=54\)；\par\noindent 对应的磁道号为 \((3468\;\mathrm{MOD}\;64)\;\mathrm{DIV}\;8=1\)；对应的扇区号为 \((3468\;\mathrm{MOD}\;64)\;\mathrm{MOD}\;8=4\)。
+\end{booktext}
+\oskeepanswer{【解答】}
+\begin{booktext}
+磁盘转速为 27 毫秒/转，每个磁道存放 9 条记录，因此读出 1 条记录的时间为 \(27/9=\mathrm{3ms}\)。
+\end{booktext}
+\begin{booksteps}
+\item 读出并处理记录 A 需要 5ms，此时磁头已转到记录 B 的中间，因此为了读出记录 B，必须再转接近一圈（从记录 B 的中间到记录 B）。后续 8 条记录的读取及处理与此类似，但最后一条记录的读取与处理只需 5ms。于是，处理 9 条记录的总时间为
+\[
+8\times(27+3)+(3+2)=\mathrm{245ms}
+\]
+\bookbold{【另解】}注意，从开始读 A 到最后读完 I 一共转了 9 圈，即处理完前 8 条记录 \(+\) 读第 9 条记录的时间一共是 \(27\times9=\mathrm{243ms}\)，加上最后的 2ms 处理时间，共 \(243+2=\mathrm{245ms}\)。
+\item 由于每读出一条记录后需要 2ms 的处理时间，当读出并处理记录 A 时，不妨设记录 A 放在第 1 个盘块中，读/写头已移到第 2 个盘块的中间，为了能顺序读到记录 B，应将它放到第 3 个盘块中，即应将记录按\bookxref{tab:os-io-disk-answer02-interleave}{下表}顺序存放：
+\begin{center}
+\noindent\booktargettop{tab:os-io-disk-answer02-interleave}{\begin{tabular}{@{}C{27bp}|*{8}{C{25bp}|}C{25bp}@{}}\toprule
+盘块&1&2&3&4&5&6&7&8&9\\\hline
+记录&A&F&B&G&C&H&D&I&E\\\bottomrule
+\end{tabular}}
+\end{center}
+这样，处理一条记录并将磁头移到下一条记录的时间是
+\[
+3\text{（读出）}+2\text{（处理）}+1\text{（等待）}=\mathrm{6ms}
+\]
+\end{booksteps}

@@ -1,0 +1,46 @@
+% Source page: pages-172; options of question 05 continue printed p173.
+\begin{booksteps}
+\item 先序遍历森林。若森林为非空，则按如下规则遍历：
+\begin{bookbullets}
+\item 访问森林中第一棵树的根结点。
+\item 先序遍历第一棵树中根结点的子树森林。
+\item 先序遍历除去第一棵树后的剩余森林。
+\end{bookbullets}
+\item 中序遍历森林。若森林为非空，则按如下规则遍历：
+\begin{bookbullets}
+\item 中序遍历第一棵树中根结点的子树森林。
+\item 访问森林中第一棵树的根结点。
+\item 中序遍历除去第一棵树后的剩余森林。
+\end{bookbullets}
+\end{booksteps}
+\begin{booktext}
+\bookfigref{fig:forest-to-binary-correspondence} 的森林的先序遍历序列为 \textit{ABCDEFGHI}，中序遍历序列为 \textit{BCDAFEHIG}。
+\booktrack{森林与二叉树遍历方法的对应关系（2020）}
+当森林转换成二叉树时，第一棵树的子树森林会转换为左子树，剩余森林则转换为右子树。因此，森林的先序、中序遍历与其对应二叉树的先序、中序遍历相同。
+
+树和森林的遍历与二叉树的遍历关系见\booktabref{tab:tree-forest-traversal-correspondence}。
+\end{booktext}
+\booktable{树和森林的遍历与二叉树遍历的对应关系}{tab:tree-forest-traversal-correspondence}{\begin{tabular}{*{2}{>{\centering\arraybackslash}p{82bp}|}>{\centering\arraybackslash}p{82bp}}
+\toprule 树&森\qquad 林&二\enspace 叉\enspace 树\\\midrule
+先根遍历&先序遍历&先序遍历\\\hline
+后根遍历&中序遍历&中序遍历\\\bottomrule
+\end{tabular}}
+\booknotice{森林遍历方法的命名按照严蔚敏老师的教材。有些教材也将森林的中序遍历称为后序遍历，称中序遍历是相对其二叉树而言的，称后序遍历是因为根确实是在最后才被访问的。}
+\Needspace{79bp}
+\booksubsection{本节试题精选}\label{subsec:tree-forest-questions}
+\bookgroup{单项选择题}
+\DSLongQuestion{下列关于树的说法中，正确的是（\quad）。}
+\begin{dsromansteps}
+\item 对于有 $n$ 个结点的二叉树，其高度为 $\log_2 n$
+\item 完全二叉树中，若一个结点没有左孩子，则它必是叶结点
+\item 高度为 $h$（$h>0$）的完全二叉树对应的森林所含的树的个数一定是 $h$
+\item 一棵树中的叶子数一定等于与其对应的二叉树的叶子数
+\end{dsromansteps}
+\bookchoices[mode=four]{I 和 III}{IV}{I 和 II}{II}
+\DSLongQuestion{利用二叉链表存储森林时，根结点的右指针是（\quad）。}
+\bookchoices[mode=four]{\bookkai{指向最左兄弟}}{\bookkai{指向最右兄弟}}{\bookkai{一定为空}}{\bookkai{不一定为空}}
+\DSLongQuestion{设森林 $F$ 中有 3 棵树，第 1、2、3 棵树的结点数分别为 $M_1,M_2$ 和 $M_3$，与森林 $F$ 对应的二叉树根结点的右子树上的结点数是（\quad）。}
+\bookchoices[mode=four]{$M_1$}{$M_1+M_2$}{$M_3$}{$M_2+M_3$}
+\DSLongQuestion{设森林 $F$ 中有 4 棵树，第 1、2、3、4 棵树的结点数分别为 $a$、$b$、$c$ 和 $d$，与森林 $F$ 对应的二叉树的根结点的左子树上的结点数是（\quad）。}
+\bookchoices[mode=four]{$a$}{$b+c+d$}{$a-1$}{$a+b+c$}
+\DSLongQuestion{设森林 $F$ 对应的二叉树为 $B$，它有 $m$ 个结点，$B$ 的根为 $p$，$p$ 的右子树结点数为 $n$，森林 $F$ 中第一棵树的结点数是（\quad）。}

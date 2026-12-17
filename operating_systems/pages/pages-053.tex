@@ -1,0 +1,29 @@
+% Source page: pages-053
+\bookquestion{下列关于父进程和子进程的叙述中，正确的是（\quad）。}\label{ex:os-parent-child-claim}
+\bookchoices[mode=vertical]{为了标志父子关系，可让子进程和父进程拥有相同的 PID}{父进程和子进程是相互独立的，可以并发执行}{撤销子进程时，一定会同时撤销父进程}{父进程创建了子进程，要等父进程执行完后，子进程才能执行}
+\bookquestion{若一个进程实体由 PCB、共享正文段、数据堆段和数据栈段组成，请指出下列 C 语言程序中的内容及相关数据结构各位于哪一段中。}\label{ex:os-process-segment-matching}
+\osromanreset
+\osromanrow{\osromanwrapped{178bp}{全局赋值变量（\quad）}\osromanwrapped{201bp}{未赋值的局部变量（\quad）}}
+\osromanrow{\osromanwrapped{178bp}{函数调用实参传递值（\quad）}\osromanwrapped{201bp}{用 malloc() 要求动态分配的存储区（\quad）}}
+\osromanrow{\osromanwrapped{178bp}{常量值（如 1995、\texttt{\textquotedbl string\textquotedbl}）（\quad）}\osromanwrapped{201bp}{进程的优先级（\quad）}}
+\bookchoices[mode=four]{PCB}{正文段}{堆段}{栈段}
+\bookquestion{同一程序经过多次创建，运行在不同的数据集上，形成了（\quad）的进程。}\label{ex:os-process-instances}
+\bookchoices[mode=four]{不同}{相同}{同步}{互斥}
+\bookquestion{PCB 是进程存在的唯一标志，下列（\quad）不属于 PCB。}\label{ex:os-pcb-nonmember}
+\bookchoices[mode=four]{进程 ID}{CPU 状态}{堆栈指针}{全局变量}
+\bookquestion{一个计算机系统中，进程的最大数量主要受到（\quad）限制。}\label{ex:os-maximum-processes-limit}
+\bookchoices[mode=four]{内存大小}{用户数目}{打开的文件数}{外部设备数量}
+\bookquestion{进程创建完成后会进入一个序列，这个序列称为（\quad）。}\label{ex:os-created-process-queue}
+\bookchoices[mode=four]{阻塞队列}{挂起序列}{就绪队列}{运行队列}
+\bookquestion{进程自身决定（\quad）。}\label{ex:os-process-self-transition}
+\bookchoices[mode=two]{从运行态到阻塞态}{从运行态到就绪态}{从就绪态到运行态}{从阻塞态到就绪态}
+\bookquestion{下列关于原语操作的叙述中，错误的是（\quad）。}\label{ex:os-process-primitive-claim}
+\bookchoices[mode=vertical]{操作系统使用原语对进程进行管理和控制}{原语在执行过程中不允许被中断}{原语在内核态下执行，常驻内存}{原语被定义为“原子操作”，意思是其执行速度非常快}
+\bookquestion{下列进程间通信方式中，数据传输速度最快的是（\quad）。}\label{ex:os-fastest-ipc}
+\bookchoices[mode=four]{消息传递}{信号量}{共享内存}{管道}
+\bookquestion{信箱通信是一种（\quad）通信方式。}\label{ex:os-mailbox-communication}
+\bookchoices[mode=four]{直接通信}{间接通信}{低级通信}{信号量}
+\bookquestion{下列关于信号发送和处理的描述中，错误的是（\quad）。}\label{ex:os-signal-sending-claim}
+\bookchoices[mode=vertical]{一个进程可以给自己发送信号}{操作系统的内核可以给进程发送信号}{操作系统的内核对每种信号都有默认处理程序}{用户可以对每种信号自定义处理函数}
+\bookquestion{下列关于信号的处理的描述中，错误的是（\quad）。}\label{ex:os-signal-handling-claim}
+\bookchoices[mode=vertical]{当进程从内核态转换为用户态时，会检查是否有待处理的信号}{当进程从用户态转换为内核态时，也会检查是否有待处理的信号}{操作系统对某些信号的处理是可以忽略的}{操作系统允许进程通过系统调用，自定义某些信号的处理程序}

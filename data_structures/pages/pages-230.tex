@@ -1,0 +1,33 @@
+% Source page: pages-230; concludes Dijkstra and opens Floyd across the next source page.
+\DSTrackedTable{从 $v_1$ 到各终点的 dist 值和最短路径的求解过程}{tab:dijkstra-rounds}{%
+\setlength\tabcolsep{4bp}\begin{tabular}{c|c|c|c|c}
+\noalign{\hrule height .8bp}
+\makebox[45bp]{顶点}&\makebox[45bp]{第 1 轮}&\makebox[50bp]{第 2 轮}&\makebox[58bp]{第 3 轮}&\makebox[60bp]{第 4 轮}\\\hhline{-|-|-|-|-}
+2&\DSDijkstraCell{10\\$v_1\to v_2$}&\DSDijkstraCell{8\\$v_1\to v_5\to v_2$}&\cellcolor{black!17}\DSDijkstraCell{\textbf{8}\\$\boldsymbol{v_1\to v_5\to v_2}$}&\\\hhline{-|-|-|-|-}
+3&$\infty$&\DSDijkstraCell{14\\$v_1\to v_5\to v_3$}&\DSDijkstraCell{13\\$v_1\to v_5\to v_4\to v_3$}&\cellcolor{black!17}\DSDijkstraCell{\textbf{9}\\$\boldsymbol{v_1\to v_5\to v_2\to v_3}$}\\\hhline{-|-|-|-|-}
+4&$\infty$&\cellcolor{black!17}\DSDijkstraCell{\textbf{7}\\$\boldsymbol{v_1\to v_5\to v_4}$}&&\\\hhline{-|-|-|-|-}
+5&\cellcolor{black!17}\DSDijkstraCell{\textbf{5}\\$\boldsymbol{v_1\to v_5}$}&&&\\\hhline{-|-|-|-|-}
+集合 $S$&$\boldsymbol{\{1,5\}}$&$\boldsymbol{\{1,5,4\}}$&$\boldsymbol{\{1,5,4,2\}}$&$\boldsymbol{\{1,5,4,2,3\}}$\\
+\noalign{\hrule height .8bp}
+\end{tabular}}
+\begin{booktext}
+初始化：集合 $S$ 初始为 $\{v_1\}$，从 $v_1$ 可达 $v_2$ 和 $v_5$，不可达 $v_3$ 和 $v_4$，因此 dist[]数组的初始值为 dist[2] = 10，dist[3] = $\infty$，dist[4] = $\infty$，dist[5] = 5。
+
+第 1 轮：选出最小值 dist[5]，将 $v_5$ 加入集合 $S$，此时已确定 $v_1$ 到 $v_5$ 的最短路径。检查从 $v_5$ 出发的邻接边：$v_5$ 可达 $v_2$，$v_1\to v_5\to v_2$ 的长度为 8，小于当前 dist[2] = 10，更新 dist[2] = 8；$v_5$ 可达 $v_3$，$v_1\to v_5\to v_3$ 的长度为 14，更新 dist[3] = 14；$v_5$ 可达 $v_4$，$v_1\to v_5\to v_4$ 的长度为 7，更新 dist[4] = 7。
+
+第 2 轮：选出最小值 dist[4]，将 $v_4$ 加入集合 $S$。检查从 $v_4$ 出发的邻接边：$v_4$ 不可达 $v_2$，dist[2]不变；$v_4$ 可达 $v_3$，$v_1\to v_5\to v_4\to v_3$ 的长度为 13，小于当前 dist[3] = 14，更新 dist[3] = 13。
+
+第 3 轮：选出最小值 dist[2]，将 $v_2$ 加入集合 $S$。检查从 $v_2$ 出发的邻接边：$v_2$ 可达 $v_3$，$v_1\to v_5\to v_2\to v_3$ 的长度为 9，小于当前 dist[3] = 13，更新 dist[3] = 9。
+
+第 4 轮：选出唯一最小值 dist[3]，将 $v_3$ 加入集合 $S$，此时，所有顶点均已包含在集合 $S$ 中。
+
+使用邻接矩阵表示图，并采用线性扫描 dist[]查找最小值时，Dijkstra 算法的时间复杂度为 $O(|V|^2)$。若改用带权邻接表，虽然松弛操作的总代价可降至 $O(|E|)$，但由于查找最小 dist[]值仍需 $O(|V|)$时间，总时间复杂度仍为 $O(|V|^2)$。即使只需求解从源点到某一个特定顶点的最短路径，在最坏情况下仍需处理所有顶点，因此时间复杂度不变，仍为 $O(|V|^2)$。
+
+特别注意：Dijkstra 算法\textbf{不适用于存在负权边的图}。该算法基于贪心策略，一旦顶点被加入集合 $S$，便不再更新其最短路径。然而，若图中存在负权边，后续路径可能通过负权边“绕回”已确定的顶点，从而发现更短路径，而 Dijkstra 算法无法察觉这一变化，导致结果错误。例如，对于\bookfigref{fig:dijkstra-negative-weights} 所示的带权有向图，Dijkstra 算法可能无法得到正确的最短路径。
+\end{booktext}
+\bookfigure{figures/dijkstra-negative-weights}{边上带有负权值的有向带权图}{fig:dijkstra-negative-weights}
+\bookpoint{Floyd 算法求各顶点之间最短路径问题}\label{pt:floyd-shortest-paths}
+\begin{booktext}
+给定带权有向图，对任意两个不同顶点 $v_i\ne v_j$，求解从 $v_i$ 到 $v_j$ 的最短路径及其长度。
+
+Floyd 算法的\textbf{基本思想：}迭代生成一系列 $n$ 阶方阵 $A^{(-1)},A^{(0)},\cdots,A^{(k)},\cdots,A^{(n-1)}$，其中 $A^{(k)}[i][j]$ 表示从顶点 $v_i$ 到 $v_j$、仅允许使用编号不超过 $k$ 的顶点作为中间顶点时的最短路径长度。初始时（$k=-1$），若存在从 $v_i$ 到 $v_j$ 的直接边，则 $A^{(-1)}[i][j]$为该边的权值；否则设为 $\infty$。特别地，对所有 $i$，令 $A^{(-1)}[i][i]=0$。随后，依次考虑顶点 $k$（$k=0,1,\cdots,n-1$）作为中间顶点，若经由 $v_k$ 的路径%

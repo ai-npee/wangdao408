@@ -1,0 +1,6 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,
+treen/.style={circle,draw,minimum size=13.8bp,inner sep=0pt,line width=.78bp}]
+\foreach \dsN/\dsX/\dsY in {f/35/7,c/0/27,g/70/27,a/23/47,d/48/47,e/0/67,b/70/67}
+ \node[treen](ds\dsN)at(\dsX,\dsY){$\dsN$};
+\foreach \dsP/\dsC in {f/c,f/g,c/a,g/d,a/e,d/b}\draw(ds\dsP)--(ds\dsC);
+\end{tikzpicture}%

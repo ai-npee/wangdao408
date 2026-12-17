@@ -1,0 +1,13 @@
+% Source page: pages-121, comprehensive question 06.
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.69bp,>=stealth,
+  b/.style={draw,minimum width=33.9bp,minimum height=15.4bp,inner sep=2bp,font=\fontsize{8.1bp}{9.5bp}\selectfont}]
+\node[b,minimum width=40.3bp,minimum height=18.3bp] (printer) at (0,0){打印机};
+\node[b] (p1) at (76.4,0){\(\mathrm P_1\)};
+\node[b] (p2) at (76.4,20.3){\(\mathrm P_2\)};
+\node[b] (p3) at (76.4,39.2){\(\mathrm P_3\)};
+\node[draw,ellipse,minimum width=96.8bp,minimum height=19.1bp,inner sep=2bp,font=\fontsize{8.2bp}{9.5bp}\selectfont](device) at (181.5,16.9){非抢占式输入设备};
+\draw[->] (p1.west)--(printer.east);
+\draw[->] ([yshift=4bp]device.west)--(p1.east);
+\draw[->] (device.west)--(p2.east);
+\draw[->] ([yshift=-4bp]device.west)--(p3.east);
+\end{tikzpicture}%

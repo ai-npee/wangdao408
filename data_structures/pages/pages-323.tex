@@ -1,0 +1,39 @@
+% Source page: pages-323; hash choices 22–24 and applied 01–05 opening.
+\wdrow{\makebox[86bp][l]{I.\quad\bookkai{装填因子}}\makebox[89bp][l]{II.\quad\bookkai{散列函数}}\makebox[128bp][l]{III.\quad\bookkai{冲突解决策略}}}
+\DSGraphChoices[four]{仅 I、II}{仅 I、III}{仅 II、III}{I、II、III}
+\DSLongQuestion{\bookhei{【2023 统考真题】}现有长度为 5、初始为空的散列表 HT，散列函数 $H(k)=(k+4)\mathbin{\%}5$，用线性探查再散列法解决冲突。若将关键字序列 2022,12,25 依次插入 HT，然后删除关键字 25，则 HT 中查找失败的平均查找长度为（\quad）。}
+\bookchoices[mode=four]{1}{1.6}{1.8}{2.2}
+\DSLongQuestion{\bookhei{【2025 统考真题】}下列关于散列方法处理冲突的叙述中，正确的是（\quad）。}
+\DSGraphChoices[vertical]{只要散列表不满，线性探查再散列一定能找到一个空闲位置}{只要散列表不满，二次探查再散列一定能找到一个空闲位置}{线性探查再散列处理的冲突，一定是发生在同义词之间的冲突}{二次探查再散列处理的冲突，一定是发生在非同义词之间的冲突}
+\bookgroup{综合应用题}
+\DSLongQuestion{若要在散列表中删除一个记录，应如何操作？为什么？按照处理冲突的方法为开放地址法和拉链法分别说明。}
+\DSLongQuestion{假定把关键字 key 散列到有 $n$ 个表项（从 0 到 $n-1$ 编址）的散列表中。对于下面的每个函数 $H(\mathrm{key})$（key 为整数），这些函数能够当作散列函数吗？若能，它是一个好的散列函数吗？说明理由。设函数 $\mathrm{random}(n)$返回一个 0 到 $n-1$ 之间的随机整数（包括 0 与 $n-1$ 在内）。}
+\begin{dssubquestions}
+\item $H(\mathrm{key})=\mathrm{key}/n$。
+\item $H(\mathrm{key})=1$。
+\item $H(\mathrm{key})=(\mathrm{key}+\mathrm{random}(n))\mathbin{\%}n$。
+\item $H(\mathrm{key})=\mathrm{key}\mathbin{\%}p(n)$；其中 $p(n)$是不大于 $n$ 的最大素数。
+\end{dssubquestions}
+\DSLongQuestion{使用散列函数 $H(\mathrm{key})=\mathrm{key}\mathbin{\%}11$，把一个整数值转换成散列表下标，散列表的长度为 11，现在要把数据 $\{1,13,12,34,38,33,27,22\}$ 依次插入散列表。}
+\begin{dssubquestions}
+\item 使用线性探测法来构造散列表。
+\item 使用链地址法构造散列表。
+\end{dssubquestions}
+\begin{dsquestionbody}
+试针对这两种情况，分别确定查找成功所需的平均查找长度，及查找不成功所需的平均查找长度。
+\end{dsquestionbody}
+\DSLongQuestion{已知一组关键字为 $\{26,36,41,38,44,15,68,12,6,51,25\}$，用链地址法解决冲突，假设装填因子 $\alpha=0.73$，散列函数的形式为 $H(\mathrm{key})=\mathrm{key}\mathbin{\%}P$，$P$ 为不大于表长的最大素数，请回答以下问题：}
+\begin{dssubquestions}
+\item 构造出散列函数。
+\item 分别计算出等概率情况下查找成功和查找失败的平均查找长度（查找失败的计算中只将与关键字的比较次数计算在内即可）。
+\end{dssubquestions}
+\DSLongQuestion{设散列表为 HT[0\ldots12]，即表的大小为 $m=13$。现采用双散列法解决冲突，散列函数和再散列函数分别为：}
+\begin{dsquestionbody}
+$H_0(\mathrm{key})=\mathrm{key}\mathbin{\%}13$\qquad 注：\%是取模运算（$=\mathrm{mod}$）
+
+$H_i=(H_{i-1}+\mathrm{REV}(\mathrm{key}+1)\mathbin{\%}11+1)\mathbin{\%}13$；\quad $i=1,2,3,\cdots,m-1$
+
+其中，函数 $\mathrm{REV}(x)$表示颠倒十进制数 $x$ 的各位，如 $\mathrm{REV}(37)=73$、$\mathrm{REV}(7)=7$ 等。若插入的关键码序列为(2, 8, 31, 20, 19, 18, 53, 27)，请回答：
+\end{dsquestionbody}
+\begin{dssubquestions}
+\item 画出插入这 8 个关键码后的散列表。

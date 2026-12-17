@@ -1,0 +1,41 @@
+% Source printed p295.
+\bookpoint{文件系统在内存中的结构}
+\begin{booktext}
+为高效管理文件系统并提升性能，系统在内存中维护一组数据结构。这些信息在文件系统挂载时加载，在运行期间动态更新，并在卸载时释放。典型的内存结构包括：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{内存中的挂载表}（mount table），记录每个已挂载文件系统分区的有关信息，如设备标识、挂载点、文件系统类型及挂载选项等。
+\item \bookkai{内存中的目录项的缓存}，缓存最近访问过的目录内容，以减少对磁盘的重复读取，加快路径解析速度。
+\item \bookkai{系统级的打开文件表}，为每个当前打开的文件维护一个 FCB 的副本，包含文件状态、访问权限、读/写指针、打开计数等全局信息。
+\item \bookkai{进程级的打开文件表}，每个进程拥有独立的打开文件表，包含该进程所使用的文件描述符及指向系统级打开文件表中对应表项的指针，从而实现进程与全局资源的关联。
+\end{booksteps}
+\booksubsection{文件存储空间管理}\label{subsec:os-file-storage-management}
+\begin{booktext}
+如\bookxref{subsec:os-file-physical-structure}{4.2.6 节}所述，文件的物理结构包含两个方面：\bookbold{文件的分配方式}与\bookbold{文件存储空间管理}。后者专门负责记录磁盘中的哪些块是空闲的，并提供对这些块进行分配与回收的机制。由于系统以固定大小的物理块为单位进行数据交换，存储空间管理的核心任务是高效组织和管理空闲块。为此，系统需要维护描述空闲块状态的数据结构，而这正是本节要介绍的几种管理方法所要解决的问题。
+\end{booktext}
+\booktrack{磁盘空闲块管理的方法及特点（2019、2024）}
+\bookpoint{空闲表法}
+\begin{booktext}
+空闲表法属于连续分配方式，其思想源于内存的动态分区分配：为每个文件分配一块物理上连续的磁盘区域。系统为外存中的所有空闲区维护一张\bookkai{空闲表}，每个空闲区对应一个表项，包含\bookbold{序号}、\bookbold{起始盘块号}和\bookbold{空闲盘块数}等信息，并按起始盘块号递增顺序排列，如\booktabref{tab:os-file-free-block-table}所示。
+\end{booktext}
+\osmemorynumberedtable{tab:os-file-free-block-table}{空闲盘块表}{%
+\begin{tabular}{@{}C{47bp}|C{94bp}|C{63bp}@{}}\toprule
+序\qquad 号&第一个空闲盘块号&空闲盘块数\\\hline
+1&2&4\\\hline
+2&9&3\\\hline
+3&15&5\\\hline
+4&—&—\\\bottomrule
+\end{tabular}}
+\begin{booktext}
+\bookkai{盘块的分配：}\par
+空闲盘区的分配策略与内存动态分区分配一致，通常采用\bookbold{首次适应}（First Fit）、\bookbold{最佳适应}（Best Fit）等算法。当系统为新创建的文件分配空间时，会顺序扫描空闲表，查找第一个大小满足需求的空闲区；一旦找到，便将其分配给用户，并立即更新空闲表。
+
+\bookkai{盘块的回收：}\par
+回收用户释放的空间时，也借鉴内存回收机制：需要判断回收区是否与空闲表中相邻的前区或后区在物理上连续。若相邻，则将它们合并为一个更大的空闲区，以减少碎片。
+
+空闲表法的\bookbold{优点}：具有较高的分配效率，能够显著降低磁盘 I/O 次数。尤其对于小型文件（如占用 1～5 个盘块），连续分配不仅实现简单，还能充分发挥磁盘顺序读/写的性能优势。
+\end{booktext}
+\bookpoint{空闲链表法}
+\begin{booktext}
+空闲链表法将所有空闲盘区组织成一条链表，根据链表节点的不同，可分为以下两类：
+\end{booktext}

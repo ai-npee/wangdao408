@@ -1,0 +1,40 @@
+% Source page: pages-197
+\NetProofPage
+\NetRoutingChoice{动态路由算法需要实时获得网络的状态}
+\bookquestion{下列关于链路状态协议的描述中，错误的是（\quad）。}
+\setcounter{wdoption}{0}
+\wdrow{\wdoptionbox{185bp}{仅相邻路由器需要交换各自的路由表}\wdoptionbox{193bp}{全网路由器的拓扑数据库是一致的}}
+\wdrow{\wdoptionbox{185bp}{采用洪泛技术更新链路变化信息}\wdoptionbox{193bp}{具有快速收敛的优点}}
+\bookquestion{在链路状态算法中，每个路由器都得到网络的完整拓扑结构后，使用（\quad）算法来找出它到其他路由器的路径长度。}
+\bookchoices[mode=two]{Prim 最小生成树算法}{Dijkstra 最短路径算法}{Kruskal 最小生成树算法}{拓扑排序}
+\bookquestion{下列关于分层路由的描述中，错误的是（\quad）。}
+\setcounter{wdoption}{0}
+\NetRoutingChoice{采用分层路由后，路由器被划分成区域}
+\NetRoutingChoice{每个路由器不仅知道如何将分组路由到自己区域的目标地址，还知道如何路由到其他区域}
+\NetRoutingChoice{采用分层路由后，可以将不同的网络连接起来}
+\NetRoutingChoice{对于大型网络，可能需要多级的分层路由来管理}
+\bookquestion{以下关于自治系统的描述中，错误的是（\quad）。}
+\setcounter{wdoption}{0}
+\NetRoutingChoice{自治系统划分区域的好处是，将利用洪泛法交换链路状态信息的范围局限在每个区域内，而不是整个自治系统}
+\NetRoutingChoice{采用分层划分区域的方法使交换信息的种类增多，同时也使 OSPF 协议更加简单}
+\NetRoutingChoice{OSPF 协议将一个自治系统再划分为若干更小的范围，称为区域}
+\NetRoutingChoice{在一个区域内部的路由器只知道本区域的网络拓扑，而不知道其他区域的网络拓扑的情况}
+\bookquestion{在计算机网络中，路由选择协议的功能不包括（\quad）。}
+\bookchoices[mode=two]{交换网络状态或通路信息}{选择到达目的地的最佳路径}{更新路由表}{发现下一跳的物理地址}
+\bookquestion{用于域间路由的协议是（\quad）。}
+\bookchoices[mode=four]{RIP}{BGP}{OSPF}{ARP}
+\bookquestion{在 RIP 中，到某个网络的距离值为 16，其意义是（\quad）。}
+\bookchoices[mode=two]{该网络不可达}{存在循环路由}{该网络为直接连接网络}{到达该网络要经过 15 次转发}
+\bookquestion{在 RIP 中，假设路由器 X 和路由器 K 是两个相邻的路由器，X 向 K 说“我到目的网络 Y 的距离为 \(N\)”，则收到此信息的 K 就知道“若将到网络 Y 的下一个路由器选为 X，则我到网络 Y 的距离为（\quad）”。（假设 \(N\) 小于 15）}
+\bookchoices[mode=four]{\(N\)}{\(N-1\)}{1}{\(N+1\)}
+\bookquestion{以下关于 RIP 的描述中，错误的是（\quad）。}
+\setcounter{wdoption}{0}
+\NetRoutingChoice{RIP 是基于距离-向量路由选择算法的}
+\NetRoutingChoice{RIP 要求内部路由器将它关于整个 AS 的路由信息发布出去}
+\NetRoutingChoice{RIP 要求内部路由器向整个 AS 的路由器发布路由信息}
+\NetRoutingChoice{RIP 要求内部路由器按照一定的时间间隔发布路由信息}
+\bookquestion{在 RIP 中，当路由器收到相邻路由器发来的路由更新信息时，若发现有更优的路由，则（\,）。}
+\setcounter{wdoption}{0}
+\NetRoutingChoice{直接更新自己的路由表}
+\NetRoutingChoice{向相邻路由器发送确认信息后再更新自己的路由表}
+\NetRoutingChoice{向所有相邻路由器发送确认信息后再更新自己的路由表}

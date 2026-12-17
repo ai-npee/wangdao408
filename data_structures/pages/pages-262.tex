@@ -1,0 +1,46 @@
+% Source page: pages-262; final applied answer continuation and chapter 6 summary.
+则事件 2 在时刻 11 发生，事件 5 在时刻 $11+k$ 发生。要使工程不延期，需要满足 $11+w(k)\le12$，解得 $w(k)\le1$。因此，需压缩活动 $k$ 的持续时间（从 2 压缩到 1）。
+\end{dsflowanswerstep}
+\end{dsanswersteps}
+\booksummarytitle{归纳总结}{sec:graph-summary}
+\booksummarypoint{关于图的基本操作}
+\begin{booktext}
+本章中介绍的多数图算法均可适配邻接矩阵或邻接表存储结构，主要原因是在图的基本操作函数中保持了相同的参数和返回值，封装了内部实现细节。\hfil\break 例如，函数 \texttt{NextNeighbor(G,x,y)} 用于返回顶点 \texttt{x} 在邻接顶点 \texttt{y} 之后的下一个邻接顶点。
+\end{booktext}
+\begin{dsanswersteps}
+\DSAnswerStep{使用邻接矩阵作为存储结构}
+\begin{bookannotatedcode}
+int NextNeighbor(MGraph& G,int x,int y){
+    if(x!=-1&&y!=-1){
+        for(int col=y+1;col<G.vexnum;col++)
+            if(G.Edge[x][col]>0 && G.Edge[x][col]<maxWeight)
+                return col;       //maxWeight 代表 ¤DSInfinity«»
+    }
+    return -1;
+}
+\end{bookannotatedcode}
+\DSAnswerStep{使用邻接表作为存储结构}
+\begin{dsbalancedcode}
+int NextNeighbor(ALGraph& G,int x,int y){
+    if(x!=-1){                           //顶点 x 存在
+        ArcNode *p=G.vertices[x].first;  //对应边链表第一个边结点
+        while(p!=NULL && p->data!=y)     //寻找邻接顶点 y
+            p=p->next;
+        if(p!=NULL && p->next!=NULL)
+            return p->next->data;        //返回下一个邻接顶点
+    }
+    return -1;
+}
+\end{dsbalancedcode}
+\end{dsanswersteps}
+\booksummarypoint{关于图的遍历、连通性、生成树、关键路径的几个要点}
+\begin{booktext}
+\begin{booksteps}
+\item 在执行图的遍历时，由于图中可能存在回路，且任意顶点都可能与其他顶点相连，访问完某个顶点后可能沿某些边回到已访问过的顶点。因此，需设置辅助数组 \texttt{visited[]} 标记顶点是否已被访问，以避免重复访问。
+\item 深度优先搜索（DFS）采用回溯策略遍历图，通常通过递归实现。在递归访问某一邻接顶点前，必须先判断该顶点是否已被访问。此外，所有递归算法均可借助栈转换为非递归形式，DFS 也不例外，具体实现参见 \bookxref{q:graph-traversal-tree-test}{6.3.4 节综合应用题 03}。
+\item 广度优先搜索（BFS）是一种分层遍历过程，每向前推进一层可能访问一批顶点，不存在回退操作，因此它不是递归过程。
+\item 一个给定图的邻接矩阵表示是唯一的；但邻接表表示则依赖于边的输入顺序，若输入次序不同，生成的邻接表也可能不同。
+\item 最小生成树针对带权连通无向图，是从图中选出 $n-1$ 条边构成的连通无环子图，使得所有边的权值总和最小。
+\item 加速某一关键活动不一定能缩短整个工程的工期，因为 AOE 网中可能存在多条关键路径。只有那些出现在所有关键路径上的关键活动被加速时，才能有效缩短总工期。
+\end{booksteps}
+\end{booktext}

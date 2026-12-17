@@ -1,0 +1,13 @@
+% Source page: pages-248; DFS traversed edges, original additional arcs and dashed backtracking.
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,
+ every node/.style={draw,circle,minimum size=14bp,inner sep=0bp,line width=.65bp,font=\wdsize{7.6}{9.1}}]
+\foreach \id/\x/\y in {a/0/16,b/0/-15,c/45/30,g/45/0,h/45/-27,d/90/16,f/90/-13,e/130/0}{\node(\id)at(\x,\y){$\id$};}
+\foreach \a/\b in {a/c,b/h,c/d,d/e,d/g,g/f}{\draw[->,line width=1.55bp](\a)--(\b);}
+\foreach \a/\b in {a/g,b/g,h/f,f/e}{\draw[->](\a)--(\b);}
+\draw[->,densely dashed](c)to[bend right=39](a);
+\draw[->,densely dashed](d)to[bend right=34](c);
+\draw[->,densely dashed](e)to[bend right=50](d);
+\draw[->,densely dashed](g)to[out=95,in=181](d);
+\draw[->,densely dashed](f)to[out=181,in=270](g);
+\draw[->,densely dashed](h)to[out=175,in=270](b);
+\end{tikzpicture}

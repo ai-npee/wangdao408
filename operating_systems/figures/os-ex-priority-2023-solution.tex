@@ -1,0 +1,12 @@
+% Source page: pages-093, solution 53.
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.54bp,every node/.style={inner sep=.5bp,font=\fontsize{7.6bp}{9bp}\selectfont}]
+\draw[->,>=stealth] (0,0)--(171.5,0);
+\draw[->,>=stealth] (0,0)--(0,63.2);
+\node[anchor=east] at (-3.3,61){进程};
+\node at (168.6,-6.2){\(t\)};
+\foreach \y/\n in {17.2/1,31.3/2,45.3/3}{\node[anchor=east] at (-2.7,\y){\(\mathrm{P}_{\n}\)};}
+\foreach \x/\n in {0/0,23.7/20,39/30,59.6/43,95.9/75,141.5/115}{\node at (\x,-5.8){\n};}
+\draw[line width=.76bp] (0,17.2)--(23.7,17.2) (23.7,31.3)--(39,31.3) (39,45.3)--(59.6,45.3) (59.6,31.3)--(95.9,31.3) (95.9,17.2)--(141.5,17.2);
+\draw[dashed] (0,31.3)--(23.7,31.3) (0,45.3)--(39,45.3);
+\foreach \x/\y in {23.7/31.3,39/45.3,59.6/45.3,95.9/31.3,141.5/17.2}{\draw[dashed] (\x,0)--(\x,\y);}
+\end{tikzpicture}%

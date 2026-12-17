@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.49bp,
+ every node/.style={inner sep=.45bp,outer sep=0pt,font=\wdsize{7.45}{8.4},align=center}]
+ \draw(0,0)rectangle(148.5,102.7);
+ \foreach\y in {12.85,25.7,38.55,51.4,64.25,77.1,89.95}{\draw(0,\y)--(148.5,\y);}
+ \draw(74,0)--(74,51.4) (111.5,0)--(111.5,51.4);
+ \node[above]at(65.8,-13){通用寄存器};
+ \node[anchor=south west]at(0,-1){31}; \node[anchor=south east]at(71,-1){16}; \node[anchor=south west]at(76,-1){15};
+ \node[anchor=south east]at(108.5,-1){8};\node[anchor=south west]at(114,-1){7};
+ \node[anchor=south east]at(148.5,-1){0};
+ \foreach\y/\a/\b/\ax/\eax/\desc in {
+   6.425/AH/AL/AX/EAX/{累加器（Accumulator）},
+   19.275/BH/BL/BX/EBX/{基地址寄存器（Base Register）},
+   32.125/CH/CL/CX/ECX/{计数寄存器（Count Register）},
+   44.975/DH/DL/DX/EDX/{数据寄存器（Data Register）}
+ }{
+  \node at(92.75,\y){\a};\node at(130,\y){\b};
+  \node at(184.3,\y){\ax};\node at(203.2,\y){\eax};
+  \node[anchor=west]at(219.3,\y){\desc};
+ }
+ \node[above]at(184.3,-1){16bit};\node[above]at(203.2,-1){32bit}; \node[above]at(265,-1){说明};
+ \foreach\y/\r in {57.825/ESI,70.675/EDI,83.525/EBP,96.325/ESP}{\node at(73.1,\y){\r}; \node at(203.2,\y){\r};}
+ \node[anchor=west]at(219.3,63.925){变址寄存器（Index Register）};
+ \node[anchor=west]at(219.3,83.525){堆栈基指针（Base Pointer）};
+ \node[anchor=west]at(219.3,96.325){堆栈顶指针（Stack Pointer）};
+\end{tikzpicture}%
+

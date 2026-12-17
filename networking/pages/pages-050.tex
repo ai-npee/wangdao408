@@ -1,0 +1,35 @@
+% Source page: pages-050
+\bookchapter{数据链路层}\label{ch:data-link-layer}
+\bookrole{考纲内容}
+\begin{bookoutline}
+\item 数据链路层的功能
+\item 组帧
+\item 差错控制
+\bookdetail{检错编码；纠错编码}
+\item 流量控制与可靠传输机制
+\bookdetail{流量控制、可靠传输与滑动窗口机制；停止-等待协议；}
+\bookdetail{后退 \(N\) 帧协议（GBN）；选择重传协议（SR）}
+\item 介质访问控制
+\bookdetail{1.\quad 信道划分：频分复用、时分复用、波分复用、码分复用}
+\bookdetail{2.\quad 随机访问：ALOHA 协议；CSMA 协议；CSMA/CD 协议；CSMA/CA 协议}
+\bookdetail{3.\quad 轮询访问：令牌传递协议}
+\item 局域网
+\bookdetail{局域网的基本概念与体系结构；以太网与 IEEE 802.3；}
+\bookdetail{IEEE 802.11 无线局域网；VLAN 的基本概念与基本原理}
+\item 广域网
+\bookdetail{广域网的基本概念；点对点协议（PPP）}
+\item 数据链路层设备
+\bookdetail{以太网交换机及其工作原理}
+\end{bookoutline}
+\bookrole{复习提示}
+\begin{booktext}
+本章是历年考试中考查的重点。要求在了解数据链路层基本概念和功能的基础上，重点掌握滑动窗口机制、三种可靠传输协议、各种 MAC 协议，特别是 CSMA/CD 协议、CSMA/CA 协议和以太网帧格式，以及局域网的争用期和最小帧长的概念、二进制指数退避算法。此外，中继器、网卡、集线器、网桥和局域网交换机的原理及区别也要重点掌握。
+\end{booktext}
+\booksection{数据链路层的功能}\label{sec:data-link-functions}
+\begin{booktext}
+数据链路层的主要任务是让帧在一段链路或一个网络中传输。尽管数据链路层协议种类繁多，但它们都需解决三个基本问题：封装成帧、透明传输和差错检测。
+
+数据链路层使用的信道主要有两种：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{点对点信道}：一对一通信，通常通过一条专用物理链路连接两个节点。

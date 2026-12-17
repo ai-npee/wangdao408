@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.54bp,
+    every node/.style={font=\fontsize{6.9bp}{8bp}\selectfont,inner sep=0pt}]
+  \node at (17,4) {数组下标};
+  \node at (88,4) {顺序表};
+  \node at (175,4) {内存地址};
+  \draw (50,11) rectangle (123.5,107);
+  \foreach \y in {23,35,47,59,71,83,95} \draw (50,\y)--(123.5,\y);
+  \foreach \y/\v in {17/0,29/1,53/{\texttt{i-1}},77/{\texttt{n-1}},101/{\texttt{MaxSize-1}}} \node[anchor=west] at (10,\y) {\v};
+  \foreach \y/\v in {17/{a_1},29/{a_2},53/{a_i},77/{a_n}} \node at (87,\y) {$\v$};
+  \foreach \y in {41,65,89,101} \foreach \d in {-3.3,0,3.3}
+    \fill (87,\y+\d) circle[radius=.52bp];
+  \node[anchor=west] at (128,17) {\texttt{LOC(A)}};
+  \node[anchor=west] at (128,29) {\texttt{LOC(A)+sizeof(ElemType)}};
+  \node[anchor=west] at (128,53) {\texttt{LOC(A)+(i-1)}$\times$\texttt{sizeof(ElemType)}};
+  \node[anchor=west] at (128,77) {\texttt{LOC(A)+(n-1)}$\times$\texttt{sizeof(ElemType)}};
+  \node[anchor=west] at (128,101) {\texttt{LOC(A)+(MaxSize-1)}$\times$\texttt{sizeof(ElemType)}};
+\end{tikzpicture}%

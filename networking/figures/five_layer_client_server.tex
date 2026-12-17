@@ -1,0 +1,27 @@
+% Source page: pages-021
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.7bp,>=Stealth,
+ every node/.style={inner sep=1bp,font=\fontsize{7.4bp}{9bp}\selectfont}]
+\useasboundingbox(0,0)rectangle(211,117);
+\foreach \xa/\nm in {0/客户,163/服务器}{
+ \draw (\xa,0)rectangle +(48,87);
+ \node at({\xa+24},6){应用层};
+ \draw[fill=white]({\xa+24},22)ellipse[x radius=19.7,y radius=8.6];
+ \node at({\xa+24},22){\nm};
+ \foreach \y/\t in {32/传输层,46/网络层,60/数据链路层,74/物理层}{
+ \draw(\xa,\y)--({\xa+48},\y);\node at({\xa+24},{\y+6.5}){\t};}
+}
+\draw[dashed,->](44,18.5)--(168,18.5);
+\draw[dashed,<-](44,24.5)--(168,24.5);
+\node at(105,13){\NetCircled{1}客户发起连接建立请求};
+\node at(105,31){\NetCircled{2}服务器接受连接建立请求};
+\draw[double,double distance=.7bp] (64,41)rectangle(144,74);
+\node[align=center]at(104,57){以后就逐级使用下层\\提供的服务\\（使用TCP和IP）};
+\draw(24,87)--(24,102)--(80,102) (191,87)--(191,102)--(129,102);
+\path[draw,fill=white](80,102) .. controls (75,99) and (76,93) .. (82,92)
+ .. controls (80,87) and (89,86) .. (91,89) .. controls (94,83) and (101,84) .. (104,89)
+ .. controls (108,83) and (116,85) .. (117,89) .. controls (123,86) and (130,90) .. (128,94)
+ .. controls (136,94) and (138,102) .. (131,104) .. controls (133,110) and (123,113) .. (118,110)
+ .. controls (115,117) and (107,117) .. (104,113) .. controls (100,118) and (93,114) .. (92,111)
+ .. controls (83,113) and (78,108) .. (80,102) -- cycle;
+\node at(105,99){因特网};
+\end{tikzpicture}

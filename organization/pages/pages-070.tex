@@ -1,0 +1,60 @@
+% Printed body page 70, continues answer 28.
+\begin{booktext}
+因此 FR1 的内容为 1; 1000 0010; 0000 1000 0000 0000 0000 000。
+
+即 1100 0001 0000 0100 0000 0000 0000 0000 = C104 0000H。
+
+本题易误选选项 D，未考虑 IEEE 754 标准隐藏最高位 1 的情况，把偏置值认为是 128。
+\end{booktext}
+\organswer{D}{ex:float-q29}
+\begin{booktext}
+IEEE 754 单精度浮点数是尾数用采取隐藏位策略的原码表示，且阶码用移码（偏置值为 127）表示的浮点数。规格化短浮点数的真值为 $(-1)^S\times1.m\times2^{E-127}$，其中 $S$ 为符号位，阶码 $E$ 的取值为 1～254（8 位表示），尾数 $m$ 为 23 位，共 32 位；因此，float 型能表示的最大整数是 $1.111\ldots1\times2^{254-127}=2^{127}\times(2-2^{-23})=2^{128}-2^{104}$。
+\end{booktext}
+\begin{booktext}
+\bookbold{【另解】}IEEE 754 单精度浮点数格式如\bookxref{fig:float-max-alt-fields}{下图}所示。
+\end{booktext}
+\begin{bookmap}
+\orgmaptarget{fig:float-max-alt-fields}{\begin{tikzpicture}[x=1bp,y=-1bp,line width=.6bp,every node/.style={inner sep=0pt,font=\wdsize{7.7}{9}}]
+\draw(0,0) rectangle(342,15); \draw(110,0)--(110,15) (221,0)--(221,15);
+\node at(55,7.5){符号（1）};\node at(165.5,7.5){阶码（8）};\node at(281.5,7.5){尾数（23）};
+\end{tikzpicture}}
+\end{bookmap}
+\begin{booktext}
+表示最大正整数时：符号取 0；阶码取最大值 127；尾数部分隐藏了整数部分的“1”，23 位尾数全取 1 时尾数最大，为 $2-2^{-23}$，此时浮点数的大小为 $(2-2^{-23})\times2^{127}=2^{128}-2^{104}$。
+\end{booktext}
+\organswer{D}{ex:float-q30}
+\begin{booktext}
+尽管 record 大小为 7B（成员 a 有 4B，成员 b 有 1B，成员 c 有 2B），因为数据按边界对齐方式存储，所以 record 共占用 8B。record.a 的十六进制表示为 0x00000111，因为采用小端方式存放数据，所以地址 0xC008 中的内容应为低字节 0x11；record.b 只占 1B，后面的 1B 留空；record.c 占 2B，因此其地址为 0xC00E。各字节的存储分配如\bookxref{tab:struct-record-addresses}{下表}所示。
+\end{booktext}
+\bookgrid{%
+\orgmaptarget{tab:struct-record-addresses}{%
+\begin{tabular}{>{\centering\arraybackslash}m{37bp}|*{4}{>{\centering\arraybackslash}m{65bp}|}}
+\hline 地址&\textbf{0xC008}&\textbf{0xC009}&\textbf{0xC00A}&\textbf{0xC00B}\\\hline
+内容&record.a (0x11)&record.a (0x01)&record.a (0x00)&record.a (0x00)\\\hline\hline
+地址&\textbf{0xC00C}&\textbf{0xC00D}&\textbf{0xC00E}&\textbf{0xC00F}\\\hline
+内容&record.b&--&record.c&record.c\\\hline
+\end{tabular}}}
+\organswer{A}{ex:float-q31}
+\begin{booktext}
+IEEE 754 单精度浮点数格式为 C640 0000H，二进制格式为 1100 0110 0100 0000 0000 0000 0000 0000，转换为标准的格式为
+\end{booktext}
+\bookgrid{%
+\orgmaptarget{tab:float-q31-bitfields}{%
+\begin{tabular}{>{\centering\arraybackslash}m{19bp}|>{\centering\arraybackslash}m{82bp}|>{\centering\arraybackslash}m{137bp}}
+\hline 符号&阶码&尾数\\\hline
+1&1000 1100&100 0000 0000 0000 0000 0000\\\hline
+\end{tabular}}}
+\begin{booktext}
+符号为 1 表示负数；阶码为 $1000\ 1100-0111\ 1111=0000\ 1101=13$；尾数为 1.5（注意其有隐藏位，要加 1）。因此，浮点数的值为 $-1.5\times2^{13}$。
+\end{booktext}
+\organswer{A}{ex:float-q32}
+\begin{booktext}
+(f1)和(f2)对应的二进制分别是 $(110011001001\ldots)_2$ 和 $(101100001100\ldots)_2$，根据 IEEE 754 浮点数标准，可知(f1)的符号为 1，阶码为 10011001，尾数为 1.001，而(f2)的符号为 1，阶码为 01100001，尾数为 1.1，可知两数均为负数，符号相同，B、D 排除；(f1)的绝对值为 $1.001\times2^{26}$，(f2)的绝对值为 $1.1\times2^{-30}$，(f1)的绝对值比(f2)的绝对值大，而符号为负，真值大小相反，即(f1)的真值比(f2)的真值小，即 $\mathrm{x}<\mathrm{y}$。
+\end{booktext}
+\organswer{D}{ex:float-q33}
+\begin{booktext}
+对阶是较小的阶码向较大的阶码对齐，所以对阶后的阶码是当前那个较大的阶码而不会导致阶码溢出，说法 I 正确。右规和尾数舍入过程，阶码加 1 而可能上溢，说法 II 正确，同理说法 III 也正确。尾数溢出时可能仅产生误差，结果不一定溢出，说法 IV 正确。
+\end{booktext}
+\organswer{A}{ex:float-q34}
+\begin{booktext}
+大端方式：一个字中的高位字节存放在内存中这个字区域的低地址处。小端方式：一个字中

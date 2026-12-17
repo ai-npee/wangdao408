@@ -1,0 +1,24 @@
+% Source page: pages-179; applied answers 01–03 for 5.4.
+\bookgroup{综合应用题}
+\bookanswer{【解答】}
+\begin{dssidetext}[228bp]
+一棵树的先根遍历结果与其对应二叉树的先序遍历结果相同，树的后根遍历结果与其对应二叉树表示的中序遍历结果相同。二叉树的先序序列和中序序列能够唯一地确定这棵二叉树，因此，根据题目给出的条件，利用树的先根遍历序列和后根遍历序列能够唯一地确定这棵树。例如，对于\bookxref{fig:tree-root-traversal-reconstruction-applied}{右图}所示的树，对应二叉树的先序序列为 $1,2,3,4,5,6,8,7$，中序序列为 $3,4,8,6,7,5,2,1$。原树的先根遍历序列为 $1,2,3,4,5,6,8,7$，后根遍历序列为 $3,4,8,6,7,5,2,1$。
+\end{dssidetext}%
+\DSSideUnnumbered{187bp}{fig:tree-root-traversal-reconstruction-applied}{\input{figures/tree-root-traversal-reconstruction-applied}}
+\booknotice{树的先根遍历、后根遍历与对应二叉树的先序遍历、中序遍历对应。}
+\bookanswer{【解答】}
+\begin{booktext}
+根据树与二叉树“左孩子右兄弟”的转换规则，将森林转换为二叉树的过程如下：\bookcircled{1} 将每棵树的根结点也视为兄弟关系，在兄弟结点之间加一连线。\bookcircled{2} 对每个结点，只保留它与第一个子结点的连线，与其他子结点的连线全部抹掉。\bookcircled{3} 以树根为轴心，顺时针旋转 $45^\circ$。结果如\bookxref{fig:three-tree-forest-conversion-applied}{下图}所示。
+\end{booktext}
+\begin{bookmap}
+\booktargettop{fig:three-tree-forest-conversion-applied}{\input{figures/three-tree-forest-conversion-applied}}
+\end{bookmap}
+\bookanswer{【解答】}
+\begin{booktext}
+知道二叉树的先序和中序遍历后，可以唯一确定这棵树的结构。然后把二叉树转换到树和森林的方式是，若结点 $x$ 是双亲 $y$ 的左孩子，则把 $x$ 的右孩子、右孩子的右孩子……都与 $y$ 用连线连起来，最后去掉所有双亲到右孩子的连线。
+
+得到的二叉树及对应的森林如\bookxref{fig:binary-tree-to-four-trees-applied}{下图}所示。
+\end{booktext}
+\begin{bookmap}
+\booktargettop{fig:binary-tree-to-four-trees-applied}{\input{figures/binary-tree-to-four-trees-applied}}
+\end{bookmap}

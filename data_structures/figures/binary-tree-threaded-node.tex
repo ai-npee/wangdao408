@@ -1,0 +1,6 @@
+\begin{tikzpicture}[ds list diagram]
+\draw[line width=.75bp](0,0)rectangle(293,16);
+\foreach \dsX in {1,...,4}\draw({58.6*\dsX},0)--({58.6*\dsX},16);
+\foreach \dsLabel[count=\dsX from 0] in {lchild,ltag,data,rtag,rchild}
+ \node at({58.6*(\dsX+.5)},8){\texttt{\dsLabel}};
+\end{tikzpicture}%

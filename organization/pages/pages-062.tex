@@ -1,0 +1,26 @@
+% Printed body page 62.
+\bookchoices[mode=four]{$(+1.125)_{10}\times2^{10}$}{$(+1.125)_{10}\times2^{11}$}{$(+0.125)_{10}\times2^{11}$}{$(+0.125)_{10}\times2^{10}$}
+\bookquestion{已知 float 型采用 IEEE 754 单精度浮点数格式，若 x, y 为 float 型变量，且 $\mathrm{x}=-126,\mathrm{y}=15.75$，则执行语句 $\mathrm{z}=\mathrm{x}+\mathrm{y}$ 时，在浮点运算单元中进行对阶操作后的结果是（\quad）。}\label{ex:float-q13}
+\bookchoices[mode=vertical]{x 不变，y 为 010000101,0.001111110…0}{x 不变，y 为 010000110,0.001111110…0}{y 不变，x 为 110000101,0.001111110…0}{y 不变，x 为 110000110,0.001111110…0}
+\bookquestion{假设 $x$ 和 $y$ 均是 float 型变量，$x$ 的真值为 1，$y$ 的真值为 0.1。已知 0.1 的二进制表示为无限循环小数 0.00011[0011]…（重复因子为 0011），某计算机采用 IEEE 754 单精度格式及就近舍入方式，则计算 $x+y$ 的结果用十六进制机器数表示为（\quad）。}\label{ex:float-q14}
+\bookchoices[mode=four]{3F80 0000}{3F8C CCCD}{3F8C CCCC}{3F80 000C}
+\bookquestion{在 IEEE 754 标准浮点格式中，非规格化浮点数表示为（\quad）。}\label{ex:float-q15}
+\bookchoices[mode=vertical]{阶码为 0，尾数为任意非 0 的二进制数}{阶码为 255，尾数全为 0}{阶码为 255，尾数为任意非 0 的二进制数}{阶码为 0，尾数全为 0}
+\bookquestion{在 IEEE 754 单精度浮点数加减运算的对阶阶段，若需将某操作数的尾数右移以对齐阶码，则关于其隐含的前导“1”，以下说法正确的是（\quad）。}\label{ex:float-q16}
+\bookchoices[mode=vertical]{隐含的“1”始终保留在最高位，在右移过程中不会被移出}{隐含的“1”参与右移，但为保持规格化形式，移位后仍重置为 1}{对阶移位前，需先将隐含的“1”恢复到尾数高位，再整体右移}{非规格化数也包含隐含的“1”，因此同样需要恢复后再移位}
+\bookquestion{在 IEEE 754 单精度浮点数加减运算中，若两个操作数阶码之差的绝对值为 $\Delta E$，当其大于或等于（\quad）时，阶码较小的操作数对结果无影响，结果直接取阶码较大的操作数（假设采用就近舍入的方式）。}\label{ex:float-q17}
+\bookchoices[mode=four]{24}{25}{126}{128}
+\bookquestion{下列关于机器字长的叙述中，错误的是（\quad）。}\label{ex:float-q18}
+\bookchoices[mode=vertical]{机器字长是指 CPU 中定点运算数据通路的宽度}{机器字长通常与 CPU 通用寄存器的位数一致}{机器字长决定了定点数的表示范围和精度}{机器字长对计算机硬件造价没有影响}
+\bookquestion{计算机中的信息按边界对齐方式存储的含义是（\quad）。}\label{ex:float-q19}
+\bookchoices[mode=two]{信息的字节长度必须是整数}{信息单元的字节长度必须是整数}{信息单元的存储地址必须是整数}{信息单元的存储地址是其字节长度的整数倍}
+\bookquestion{假设已定义三个 int 型变量 x、y 和 z，$\mathrm{sizeof(int)}=4$，double 型采用 IEEE 754 双精度浮点数格式，变量 dx、dy 和 dz 的声明和初始化如下：}\label{ex:float-q20}
+\begin{bookcode}
+double dx = (double)x;
+double dy = (double)y;
+double dz = (double)z;
+\end{bookcode}
+\orgquestioncontinues{则下列关系表达式中永远为真的是（\quad）。}
+\begin{orgromanlist}
+\item $\mathrm{dx}+\mathrm{dy}==(\mathrm{double})(\mathrm{x}+\mathrm{y})$
+\item $(\mathrm{dx}+\mathrm{dy})+\mathrm{dz}==\mathrm{dx}+(\mathrm{dy}+\mathrm{dz})$

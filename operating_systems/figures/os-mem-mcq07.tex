@@ -1,0 +1,11 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.64bp,
+ t/.style={inner sep=0bp,font=\fontsize{7.7bp}{8.3bp}\selectfont}]
+\foreach \a/\b in {0/19,28.5/38,47.5/57,66.5/76}{\fill[black!12](0,\a)rectangle(49,\b);}
+\draw (0,0)rectangle(49,85.5);
+\foreach \i/\v in {0/0,2/100K,3/180K,4/190K,5/280K,6/330K,7/390K,8/410K,9/512K}{
+ \draw (0,{9.5*\i})--(49,{9.5*\i});
+ \node[t,anchor=east]at(-2,{9.5*\i}){\v};
+}
+\node[t]at(24.5,9.5){操作系统};
+\foreach \y in {33.25,52.25,71.25}{\node[t]at(24.5,\y){占用};}
+\end{tikzpicture}

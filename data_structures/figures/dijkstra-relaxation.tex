@@ -1,0 +1,7 @@
+% Source page: pages-229; example of relaxation.
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,font=\wdsize{7.7}{9.3},every node/.style={inner sep=1.3bp}]
+\tikzset{dv/.style={circle,draw,minimum size=14bp,inner sep=0bp,line width=.6bp}}
+\node[dv](a)at(8,0){0}; \node[dv](b)at(56,0){1}; \node[dv](c)at(104,0){2};
+\draw[->] (a)--node[above]{3}(b); \draw[->](b)--node[above]{1}(c);
+\draw[->](a)to[bend left=37]node[above]{7}(c);
+\end{tikzpicture}

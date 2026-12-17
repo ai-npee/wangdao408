@@ -1,0 +1,38 @@
+% Source page: pages-108
+\NetProofPage
+\begin{booktext}
+\noindent 变短。对于选项 B，数据传输速率提高，最短帧长变长。选项 C 对最短帧长没有影响。对于选项 D，在冲突域不变的情况下减少线路中的中继器数量会降低传播时延，争用期变短，最短帧长变短。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+限定站点到集线器（Hub）的最长距离为 100m，则两个站点之间的最长距离为 200m，最长冲突检测时间等于信号在两个最远站点之间的往返传输时间，即 \(2\times\mathrm{200m}\div\mathrm{200000km/s}=\)2\(\mu\)s。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+以太网常用的传输介质有 4 种：粗缆、细缆、双绞线和光纤。同轴电缆分为 50\(\Omega\) 基带电缆和 75\(\Omega\) 宽带电缆两类。基带电缆又分细同轴电缆和粗同轴电缆。
+
+10Base-5：粗缆以太网，数据率为 10Mb/s，每段电缆最大长度为 500m；使用特殊的收发器连接到电缆上，收发器完成载波监听和冲突检测的功能。
+
+10Base-2：细缆以太网，数据率为 10Mb/s，每段电缆最大长度为 185m；使用 BNC 连接器形成 T 形连接，无源部件。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+10Base-T 以太网、100Base-T 以太网、吉比特以太网都使用 CSMA/CD 协议，因此可以工作在半双工模式。10 吉比特以太网只工作在全双工方式，没有争用问题，也不使用 CSMA/CD 协议，使用光纤或双绞线作为传输介质。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+IEEE 802 为局域网制定的标准相当于 OSI 参考模型的数据链路层和物理层，其中的数据链路层又被进一步分为逻辑链路控制（LLC）和介质访问控制（MAC）两个子层。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+高速以太网的 MAC 帧格式与标准以太网的帧格式完全相同，以便升级和向后兼容。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+吉比特以太网的物理层有两个标准：IEEE 802.3z 和 IEEE 802.3ab，前者采用光纤通道，后者采用 4 对 UTP5 类线。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+无线局域网不能简单地使用 CSMA/CD 协议，特别是冲突检测部分，原因如下：第一，在无线局域网的适配器上，接收信号的强度往往远小于发送信号的强度，因此要实现冲突检测，硬件费用就会过大；第二，在无线局域网中，并非所有站点都能听见对方，即存在隐蔽站和暴露站问题（暴露站问题举例：在\bookxref{fig:ch3-lan-q26-exposed-stations}{下图}中，假设 B 站向 A 站发送数据，而 C 站又想和 D 站通信，但 C 站检测到信道忙，于是就不向 D 站发送数据，其实 B 站向 A 站发送数据并不影响 C 站向 D 站发送数据。在无线局域网中，在不发生干扰的情况下，允许同时有多个移动站进行通信，这一点与有线局域网有很大的差别）。而“所有站点都能听见对方”正是实现 CSMA/CD 协议的前提。选项 A 是 CSMA/CD 协议和 CSMA/CA 协议的特点，但不是无线局域网使用 CSMA/CA 协议的原因。
+\end{booktext}
+\NetUnnumbered{figures/ch3_lan_q26_exposed_stations}{fig:ch3-lan-q26-exposed-stations}

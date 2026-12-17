@@ -1,0 +1,10 @@
+% Source page: pages-037
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.62bp,>=Stealth,every node/.style={inner sep=1bp,font=\fontsize{7.5bp}{9bp}\selectfont}]
+\draw (0,0)--(85,0);
+\foreach \x/\n in {0/R2,85/R3}{
+ \draw[fill=white]({\x-12},5)--({\x-12},-5)arc(180:360:12 and 7)--({\x+12},5)--cycle;
+ \draw[fill=white](\x,5)ellipse[x radius=12,y radius=7];
+ \draw[<->,line width=.75bp]({\x-6},1.2)--({\x+6},8.8);\draw[<->,line width=.75bp]({\x+6},1.2)--({\x-6},8.8);
+ \node at(\x,-7){\n};
+}
+\end{tikzpicture}

@@ -1,0 +1,27 @@
+% Source printed p272 tail and p273; question 32 crosses to p274.
+\bookquestion{\bookkai{下列有关文件组织管理的描述中，错误的是（\enspace）。}}\label{ex:os-files-directory-mcq-22}
+\oslongchoice{A}{记录是对文件进行存取操作的单位，一个文件中各记录的长度可以不等}
+\oslongchoice{B}{采用链接分配的文件，它的物理块必须连续排列}
+\oslongchoice{C}{创建一个文件时，可以分配连续的区域，也可以分配不连续的物理块}
+\oslongchoice{D}{Hash 结构文件的优点是能够实现物理块的动态分配和回收}
+\bookquestion{\bookkai{逻辑文件存放到存储介质上时，采用的组织形式与（\enspace）有关。}}\label{ex:os-files-directory-mcq-23}
+\bookchoices[mode=two]{\bookkai{逻辑文件结构}}{\bookkai{存储介质特性}}{\bookkai{主存储器管理方式}}{\bookkai{设备分配方式}}
+\bookquestion{\bookkai{某 500 个盘块的文件的目录项已调入内存（若为索引分配，其索引块也在内存中）。若需要在文件中增加一块，下列分配方式中磁盘 I/O 次数最多的是（\enspace）。}}\label{ex:os-files-directory-mcq-24}
+\bookchoices[mode=four]{\bookkai{连续分配}}{\bookkai{隐式链接分配}}{\bookkai{显式链接分配}}{\bookkai{索引分配}}
+\bookquestion{\bookkai{设有一个记录文件，采用隐式链接分配方式，逻辑记录的固定长度为 100B，在磁盘上存储时采用记录成组分解技术。盘块长度为 512B。若该文件的目录项已经读入内存，则对第 22 个逻辑记录完成修改后，共启动了磁盘（\enspace）次。}}\label{ex:os-files-directory-mcq-25}
+\bookchoices[mode=four]{3}{4}{5}{6}
+\bookquestion{\bookkai{设某文件为链接文件，它由 5 个逻辑记录组成，每个逻辑记录的大小与磁盘块的大小相等，均为 512B，并依次存放在 50, 121, 75, 80, 63 号磁盘块上。若要存取文件的第 1569 逻辑字节处的信息，则应该访问（\enspace）号磁盘块。}}\label{ex:os-files-directory-mcq-26}
+\bookchoices[mode=four]{3}{80}{75}{63}
+\bookquestion{\bookkai{某文件共有 8 个记录 L1～L8，采用隐式链接分配，每个记录及链接指针占一个磁盘块，主存中的磁盘缓冲区的大小与磁盘块的大小相等。假设文件目录已读入内存。为了在 L5 和 L6 之间插入一个记录 Lx’（已在内存中），需要进行的磁盘操作有（\enspace）。}}\label{ex:os-files-directory-mcq-27}
+\bookchoices[mode=two]{\bookkai{4 次读盘和 2 次写盘}}{\bookkai{5 次读盘和 1 次写盘}}{\bookkai{5 次读盘和 2 次写盘}}{\bookkai{4 次读盘和 1 次写盘}}
+\bookquestion{\bookkai{某文件系统采用显示链接分配方式组织文件，磁盘块大小为 4KB，一个簇包含两个磁盘块，操作系统以簇为单位进行盘块分配。已知系统支持的最大文件长度为 512MB，若 FAT 的每个表项仅存放簇号，则 FAT 表占用的空间大约是（\enspace）。}}\label{ex:os-files-directory-mcq-28}
+\bookchoices[mode=four]{64KB}{128KB}{512KB}{1024KB}
+\bookquestion{\bookkai{某文件共有 3 个记录，每个记录占 1 个磁盘块，在 1 次读文件的操作中，为了读出最后 1 个记录，不得不读出其他 2 个记录。由此可知该文件所采用的物理结构是（\enspace）。}}\label{ex:os-files-directory-mcq-29}
+\bookchoices[mode=four]{\bookkai{连续分配}}{\bookkai{索引分配}}{\bookkai{链接分配}}{\bookkai{连续分配或链接分配}}
+\bookquestion{\bookkai{某文件存放在 100 个数据块中，假设管理文件所必需的文件控制块、索引块或索引信息都驻留在内存中。那么若（\enspace），则不需要做任何磁盘 I/O 操作。}}\label{ex:os-files-directory-mcq-30}
+\oslongchoice{A}{采用连续分配，将最后一个数据块搬到文件头部}
+\oslongchoice{B}{采用单级索引分配，将最后一个数据块插入文件头部}
+\oslongchoice{C}{采用隐式链接分配，将最后一个数据块插入文件头部}
+\oslongchoice{D}{采用隐式链接分配，将第一个数据块插入文件尾部}
+\bookquestion{\bookkai{某文件有 100 个盘块（数据块），假设管理文件所必需的文件控制块、所有索引块都已调入内存。若需要在文件的第 45 个盘块后插入数据，则物理结构采用（\enspace）时开销最大。}}\label{ex:os-files-directory-mcq-31}
+\bookchoices[mode=four]{\bookkai{连续分配}}{\bookkai{链接分配}}{\bookkai{一级索引分配}}{\bookkai{多级索引分配}}

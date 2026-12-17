@@ -1,0 +1,30 @@
+% Source page: pages-366; third radix pass and counting-sort listing continued on p367.
+\begin{booktext}
+第三趟分配用最高位子关键字 $\mathrm{K}^1$（百位）进行，将所有百位相等的记录分配到同一个队列，如\booksubfigref{fig:radix-third-pass-linked-queues}{1}所示，第三趟收集后的结果如\booksubfigref{fig:radix-third-pass-linked-queues}{2}所示，至此整个排序结束。
+\end{booktext}
+\bookfigure{figures/radix-third-pass-linked-queues}{第三趟链式基数排序操作}{fig:radix-third-pass-linked-queues}
+\begin{booktext}
+基数排序算法的性能分析如下。
+
+\textbf{空间效率：}一趟排序需要的辅助空间为 $r$（$r$ 个队列：$r$ 个队头指针和 $r$ 个队尾指针），但这些结构在后续各趟排序中可重复使用，因此空间复杂度为 $O(r)$。
+\end{booktext}
+\booktrack{元素的移动次数与序列初态无关的排序算法（2015）}
+\begin{booktext}
+\textbf{时间效率：}共需进行 $d$ 趟分配与收集。每趟分配需遍历 $n$ 个元素，所需时间为 $O(n)$；每趟收集需处理 $r$ 个队列，所需时间为 $O(r)$。总时间复杂度为 $O(d(n+r))$，它与序列的初始状态无关。
+
+\textbf{稳定性：}由于每趟分配按原序列顺序入队，收集按队列编号顺序出队，相同关键字的元素相对次序不会改变，因此基数排序是稳定的排序算法。
+
+\textbf{适用性：}基数排序适用于顺序存储和链式存储的线性表，链式结构尤其适合。
+\end{booktext}
+\DSSubsectionPrintedStar{计数排序}{subsec:counting-sort}
+\booktrack{（算法题）计数排序思想的应用（2013、2015、2018）}
+\begin{booktext}
+计数排序也是一种\textbf{不依赖于比较}的排序算法。其核心思想是：对每个待排序元素 $x$，统计小于 $x$ 的元素个数，从而确定 $x$ 在有序序列中的位置。例如，若有 8 个元素小于 $x$，则 $x$ 应排在第 9 位。当存在重复元素时，需对算法稍做调整，以保证排序的稳定性。
+\end{booktext}
+\booknotice{计数排序并不在统考大纲的范围内，但其排序思想在历年真题中多次涉及。}
+\begin{booktext}
+在计数排序的实现中，假设输入是一个数组 \texttt{A[n]}，序列长度为 \texttt{n}。算法还需两个辅助数组：\texttt{B[n]} 用于存放排序结果，\texttt{C[k]} 用于存储计数值。具体做法是：以 \texttt{A} 中的元素值作为 \texttt{C} 的下标（索引），而 \texttt{C[x]} 保存的是值为 \texttt{x} 的元素出现的次数。算法实现\bookxref{code:counting-sort}{如下}：
+\end{booktext}
+\booktrack{计数排序相关的思想和代码的分析（2021）}
+\Needspace{36bp}\leavevmode\booktarget{code:counting-sort}\par
+\bookcodefile{listings/counting-sort.c}

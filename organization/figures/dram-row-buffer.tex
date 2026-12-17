@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.53bp,
+ every node/.style={inner sep=0pt,outer sep=0pt,align=center,font=\wdsize{7.6}{8.6}},
+ smalltip/.style={-{Stealth[length=4bp,width=2.3bp]}}]
+ \draw[dashed] (32,0) rectangle (134,102);
+ \node[anchor=south west] at(30,-2){$16\times8$位};
+ \node[anchor=south] at(84,-2){DRAM};
+ \fill[black!18] (74,42) rectangle(92,55.5);
+ \draw (56,16) rectangle(128,70);
+ \foreach \x in {74,92,110}{\draw(\x,16)--(\x,70);}
+ \foreach \y in {29.5,43,56.5}{\draw(56,\y)--(128,\y);}
+ \node at(92,5){列}; \node at(42,43){行};
+ \foreach \idx in {0,...,3}{
+  \node at(65+18*\idx,11){\idx};\node at(51,22.75+13.5*\idx){\idx};}
+ \draw (56,79)rectangle(128,91);\foreach\x in {74,92,110}{\draw(\x,79)--(\x,91);}
+ \node at(84,97){$4\times8$位\quad 行缓冲器};
+ \draw[smalltip](0,27)--(32,27);
+ \draw[{Stealth[length=4bp,width=2.3bp]}-{Stealth[length=4bp,width=2.3bp]}](0,71)--(32,71);
+ \draw(9,24)--(11,30) (9,68)--(11,74);
+ \node[anchor=south]at(17,24){2位};\node[anchor=north]at(17,31){地址线};
+ \node[anchor=south]at(17,68){8位};\node[anchor=north]at(17,75){数据线};
+ \draw[smalltip](143,54)--(85,50); \node[anchor=west]at(145,55){存储元\\(2,1)};
+\end{tikzpicture}%
+

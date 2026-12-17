@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line cap=round, every node/.style={font=\fontsize{7.7bp}{8.4bp}\selectfont,inner sep=1.1bp}]
+\draw[line width=.75bp](0,0)rectangle(28,51) (125,0)rectangle(153,51);
+\foreach \y in {13,25.5,38}{\draw[line width=.5bp](-13,\y)--(0,\y) (153,\y)--(166,\y);}
+\draw[line width=.57bp](28,25.5)--(125,25.5);
+\node[above] at(76.5,27){1条链路，\(N\)个信道};
+\node[align=center] at(14,25.5){复\\用\\器};
+\node[align=center] at(139,25.5){分\\用\\器};
+\node[align=center,font=\fontsize{7.7bp}{12bp}\selectfont] at(-25,25.5){\(N\)\\个\\输\\入};
+\node[align=center,font=\fontsize{7.7bp}{12bp}\selectfont] at(178,25.5){\(N\)\\个\\输\\出};
+\end{tikzpicture}%

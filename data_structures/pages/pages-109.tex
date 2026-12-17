@@ -1,0 +1,27 @@
+% Source page: pages-109
+\bookchapter{串}\label{ch:strings}
+\bookrole{考纲内容}
+\begin{booktext}
+字符串模式匹配
+\end{booktext}
+\bookrole{知识框架}
+\begin{bookmap}
+\input{figures/strings-chapter-map}
+\end{bookmap}
+\bookrole{复习提示}
+\begin{booktext}
+本章为统考大纲第 6 章内容，根据读者建议单独成章。大纲仅要求掌握字符串模式匹配，重点是理解 KMP 算法的原理、\texttt{next} 数组和 \texttt{nextval} 数组的推导过程。手工计算 \texttt{next} 数组时，可先求出部分匹配值表再进行转换，也可直接依据递推公式求解。
+\end{booktext}
+\DSExtraSectionNote{串的定义和实现}{sec:string-definition-implementation}{本节不在统考大纲范围，仅供学习参考。}
+\begin{booktext}
+字符串简称串，计算机中非数值处理的对象基本上都是字符串数据。常见的信息检索系统（如搜索引擎）、文本编辑程序（如 Word）、问答系统、自然语言翻译系统等，均以字符串作为核心处理对象。本章将详细介绍字符串的存储结构及其相关操作。
+\end{booktext}
+\booksubsection{串的定义}\label{subsec:string-definition}
+\begin{booktext}
+串（string）是由零个或多个字符组成的有限序列，通常记为
+\[
+S=\text{'}a_1a_2\cdots a_n\text{'}\quad (n\geqslant0)
+\]
+其中，$S$ 是串名，单引号括起的字符序列是串的值；每个 $a_i$ 可以是字母、数字或其他字符；串中字符的个数 $n$ 称为串的长度。当 $n=0$ 时，该串称为空串（用 $\varnothing$ 表示）。
+
+串中任意多个连续字符组成的子序列称为该串的子串，而包含该子串的串称为主串。某个字符在串中的序号称为该字符在串中的位置；子串在主串中的位置以其\textbf{第1个}字符在主串中的位%

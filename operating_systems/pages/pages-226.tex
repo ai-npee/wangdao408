@@ -1,0 +1,36 @@
+% Source pages: pages-225 tail and pages-226.
+\begin{booktext}
+本节学习了 4 种页面置换算法，要将它们与处理机调度算法区分开。当然，二者存在内在联系：它们都属于\bookbold{资源调度机制}，核心思想是依据某种准则，决定将有限资源分配给哪个请求者。处理机调度的准则包括优先级、响应比、时间片等；而页面置换则聚焦于页面的使用历史，如是否被访问过、近期是否经常使用。事实上，操作系统中几乎每类资源都有相应的调度策略。读者若能以“调度”为线索串联各类算法，则有助于构建对操作系统整体架构的系统性理解。
+\end{booktext}
+\booksubsection{本节习题精选}\label{subsec:os-virtual-memory-practice}
+\bookgroup{单项选择题}
+\bookquestion{\bookkai{下列关于存储管理的叙述中，正确的是（\enspace）。}}\label{ex:os-virtual-memory-mcq-01}
+\oslongchoice{A}{存储保护的目的是限制内存的分配}
+\oslongchoice{B}{在内存为 \(M\)、有 \(N\) 个用户的分时系统中，每个用户占用 \(M/N\) 的内存空间}
+\oslongchoice{C}{在虚拟内存系统中，只要磁盘空间无限大，作业就能拥有任意大的编址空间}
+\oslongchoice{D}{实现虚拟内存管理必须有相应硬件的支持}
+\bookquestion{\bookkai{请求分页存储管理中，若把页面尺寸增大一倍而且可容纳的最大页数不变，则在程序顺序执行时缺页中断次数会（\enspace）。}}\label{ex:os-virtual-memory-mcq-02}
+\bookchoices[mode=two]{\bookkai{增加}}{\bookkai{减少}}{\bookkai{不变}}{\bookkai{可能增加也可能减少}}
+\bookquestion{\bookkai{进程在执行中发生了缺页中断，经操作系统处理后，应让其执行（\enspace）指令。}}\label{ex:os-virtual-memory-mcq-03}
+\bookchoices[mode=two]{\bookkai{被中断的前一条}}{\bookkai{被中断的那一条}}{\bookkai{被中断的后一条}}{\bookkai{启动时的第一条}}
+\bookquestion{\bookkai{虚拟存储技术是（\enspace）。}}\label{ex:os-virtual-memory-mcq-04}
+\bookchoices[mode=two]{\bookkai{补充内存物理空间的技术}}{\bookkai{补充内存逻辑空间的技术}}{\bookkai{补充外存空间的技术}}{\bookkai{扩充输入/输出缓冲区的技术}}
+\bookquestion{\bookkai{下列关于虚拟存储器的论述中，正确的是（\enspace）。}}\label{ex:os-virtual-memory-mcq-05}
+\oslongchoice{A}{作业在运行前，必须全部装入内存，且在运行过程中也一直驻留内存}
+\oslongchoice{B}{作业在运行前，不必全部装入内存，且在运行过程中也不必一直驻留内存}
+\oslongchoice{C}{作业在运行前，不必全部装入内存，但在运行过程中必须一直驻留内存}
+\oslongchoice{D}{作业在运行前，必须全部装入内存，但在运行过程中不必一直驻留内存}
+\bookquestion{\bookkai{以下不属于虚拟内存特征的是（\enspace）。}}\label{ex:os-virtual-memory-mcq-06}
+\bookchoices[mode=four]{\bookkai{一次性}}{\bookkai{多次性}}{\bookkai{对换性}}{\bookkai{虚拟性}}
+\bookquestion{\bookkai{为使虚存系统有效地发挥其预期的作用，所运行的程序应具有的特性是（\enspace）。}}\label{ex:os-virtual-memory-mcq-07}
+\oslongchoice{A}{该程序不应含有过多的 I/O 操作}
+\oslongchoice{B}{该程序的大小不应超过实际的内存容量}
+\oslongchoice{C}{该程序应具有较好的局部性}
+\oslongchoice{D}{该程序的指令相关性不应过多}
+\bookquestion{\bookkai{（\enspace）是请求分页存储管理方式和基本分页存储管理方式的区别。}}\label{ex:os-virtual-memory-mcq-08}
+\bookchoices[mode=two]{\bookkai{地址重定向}}{\bookkai{不必将作业全部装入内存}}{\bookkai{采用快表技术}}{\bookkai{不必将作业装入连续区域}}
+\bookquestion{\bookkai{通常所说的“存储保护”的基本含义是（\enspace）。}}\label{ex:os-virtual-memory-mcq-09}
+\bookchoices[mode=two]{\bookkai{防止存储器硬件受损}}{\bookkai{防止程序在内存丢失}}{\bookkai{防止程序间相互越界访问}}{\bookkai{防止程序源码被人偷窃}}
+\bookquestion{\bookkai{在页式虚拟存储管理中，程序的链接方式必然是（\enspace）。}}\label{ex:os-virtual-memory-mcq-10}
+\bookchoices[mode=two]{\bookkai{静态链接}}{\bookkai{装入时动态链接}}{\bookkai{运行时动态链接}}{\bookkai{不确定哪种链接方式}}
+% Q11 comes at the bottom of original p226 and is joined with its options on p227.

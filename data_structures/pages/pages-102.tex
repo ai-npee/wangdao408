@@ -1,0 +1,47 @@
+% Source page: pages-102
+\DSLeadingSideFigure{figures/matrix-regions}{$n$ 阶矩阵的划分}{fig:matrix-regions}%
+\begin{dsfollowingtext}\raggedright
+对于元素 $a_{i,j}$（$i\geqslant j$），其在数组 B 中的位置由其前方的元素个数决定
+
+第 1 行：1 个元素（$a_{1,1}$）。
+
+第 2 行：2 个元素（$a_{2,1},a_{2,2}$）。
+
+$\cdots\cdots$
+
+第 $i-1$ 行：$i-1$ 个元素（$a_{i-1,1},a_{i-1,2},\cdots,a_{i-1,i-1}$）。
+
+第 $i$ 行：$j-1$ 个元素（$a_{i,1},a_{i,2},\cdots,a_{i,j-1}$）。
+
+因此，元素 $a_{i,j}$ 在数组 B 中的下标
+\end{dsfollowingtext}
+\begin{booktext}
+\noindent $k=1+2+\cdots+(i-1)+j-1=i(i-1)/2+j-1$（数组下标从 0 开始）。元素下标之间的对应关系如下：
+\[
+\booktarget{eq:symmetric-matrix-index}k=\begin{cases}
+\dfrac{i(i-1)}2+j-1,&i\geqslant j\text{（下三角区和主对角线元素）}\\[3pt]
+\dfrac{j(j-1)}2+i-1,&i<j\text{（上三角区元素 }a_{i,j}=a_{j,i}\text{）}
+\end{cases}
+\]
+若数组下标从 1 开始，则可采用类似的推导方法，请读者自行思考。
+\end{booktext}
+\booknotice{二维数组 $\mathrm A[n][n]$ 与 $\mathrm A[0\ldots n-1][0\ldots n-1]$ 写法等价，表示下标从 0 开始。若写作 $\mathrm A[1\ldots n][1\ldots n]$，则表示下标从 1 开始。矩阵元素通常记为 $a_{i,j}$，其行号 $i$ 和列号 $j$ 通常从 1 开始。}
+\bookpoint{三角矩阵}
+\begin{booktext}
+在下三角矩阵［见\booksubfigref{fig:triangular-matrices}{1}］中，上三角区的所有元素均为同一常量。其存储思想与对称矩阵的类似，但是需要额外存储该常量一次。因此，可以将 $n$ 阶下三角矩阵 $\mathbf A$ 压缩存储在 $\mathrm B[n(n+1)/2+1]$ 中。
+
+对于元素 $a_{i,j}$（$i\geqslant j$），其在数组 B 中的下标为
+\[
+\booktarget{eq:lower-triangular-index}k=\begin{cases}
+\dfrac{i(i-1)}2+j-1,&i\geqslant j\text{（下三角区和主对角线元素）}\\[3pt]
+\dfrac{n(n+1)}2,&i<j\text{（上三角区元素）}
+\end{cases}
+\]
+下三角矩阵的压缩存储形式如\bookfigref{fig:lower-triangular-storage} 所示。
+\end{booktext}
+\bookfigure{figures/lower-triangular-storage}{下三角矩阵的压缩存储}{fig:lower-triangular-storage}
+\booktrack{上三角矩阵采用行优先存储的应用（2011）}
+\begin{booktext}
+在上三角矩阵［见\booksubfigref{fig:triangular-matrices}{2}］中，下三角区所有元素均为同一常量。只需存储主对角线、上三角区上元素及该常量一次，同样将其压缩存储在 $\mathrm B[n(n+1)/2+1]$ 中。
+\end{booktext}
+\bookfigure{figures/triangular-matrices}{三角矩阵}{fig:triangular-matrices}

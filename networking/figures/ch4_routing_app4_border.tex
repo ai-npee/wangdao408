@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.55bp,font=\wdsize{7.5}{9}]
+\input{figures/question_devices}
+\fill[black!15,rounded corners=6bp](-137,69)rectangle(136,110);
+\fill[black!15,rounded corners=6bp](-137,0)rectangle(136,62.3);
+\tikzset{routingaddress/.style={draw,ellipse,minimum width=65bp,minimum height=13.5bp,inner sep=0bp}}
+\node[routingaddress](a)at(-94,89){153.14.5.0/25};
+\node[routingaddress](b)at(90,89){153.14.5.128/25};
+\node[routingaddress](c)at(90,45.5){194.17.20.128/25};
+\node[routingaddress](d)at(-94,13.5){194.17.20.0/25};
+\node[routingaddress](e)at(90,13.5){194.17.21.0/24};
+\draw(a)--(b) (d)--(e) (-2,13.5)--(-2,89) (-2,45.5)--(c);
+\foreach \y in {89,45.5,13.5}{\pic[scale=1.03]at(-2,\y){router};}
+\foreach \x/\y/\lab in {-120/105/AS1,-120/32/AS2,-15/98/R1,17/78/153.14.3.2,-15/56/R2,3/57/S0,13/50/E0,3/37/S1,-15/22/R3,19/24/194.17.24.2}{\node[inner sep=.2bp]at(\x,\y){\lab};}
+\end{tikzpicture}

@@ -1,0 +1,7 @@
+% Source page: pages-232; expression tree before sharing common operands.
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,
+ every node/.style={draw,circle,minimum size=14bp,inner sep=0bp,line width=.6bp,font=\wdsize{7.7}{9.2}}]
+\foreach \id/\x/\y/\value in {r/112/104/*,l/70/87/+,q/154/87/*,ll/37/66/*,lr/103/66/*,ql/144/66/+,qr/165/66/e,b/19/44/+,c/55/44/*,d/93/44/+,e/114/44/e,f/135/44/c,g/154/44/d,h/9/23/a,i/28/23/b,j/46/23/b,k/65/23/+,m/84/23/c,n/103/23/d,o/55/1/c,p/75/1/d}{
+ \node(\id)at(\x,\y){$\value$};}
+\foreach \from/\to in {r/l,r/q,l/ll,l/lr,q/ql,q/qr,ll/b,ll/c,lr/d,lr/e,ql/f,ql/g,b/h,b/i,c/j,c/k,d/m,d/n,k/o,k/p}{\draw[->](\from)--(\to);}
+\end{tikzpicture}

@@ -1,0 +1,54 @@
+\begin{bookcode}
+int caller(){
+    int temp1=125;
+    int temp2=80;
+    int sum=add(temp1,temp2);
+    return sum;
+}
+\end{bookcode}
+\begin{booktext}
+经 GCC 编译后，caller 对应的汇编代码如下：
+\end{booktext}
+\begin{bookcode}
+caller:
+  push ebp                    #保存调用者 P 的 EBP
+  mov ebp,esp                 #建立新栈帧：EBP←当前栈顶
+  sub esp,24                  #为局部变量和参数区分配 24 字节空间
+  mov [ebp-12],125             #M[R[ebp]-12]←125，即 temp1=125
+  mov [ebp-8],80               #M[R[ebp]-8]←80，即 temp2=80
+  mov eax,dword ptr [ebp-8]    #R[eax]←M[R[ebp]-8]，加载 temp2
+  mov [esp+4],eax              #M[R[esp]+4]←R[eax]，
+                              #将 temp2 放入参数区高地址
+  mov eax,dword ptr [ebp-12]   #R[eax]←M[R[ebp]-12]，加载 temp1
+  mov [esp],eax                #M[R[esp]]←R[eax]，
+                              #将 temp1 放入参数区高地址
+  call add                     #调用 add，返回值保存于 eax
+  mov [ebp-4],eax              #M[R[ebp]-4]←R[eax]，将返回值存入 sum
+  mov eax,dword ptr [ebp-4]    #R[eax]←M[R[ebp]-4]，将 sum 作为返回值
+  leave                        #等价于 mov esp,ebp 和 pop ebp
+  ret                          #弹出返回地址并跳回
+\end{bookcode}
+\begin{booktext}
+假设 caller 被过程 P 调用。在执行完“sub esp, 24”后，caller 的栈帧已建立（见\bookfigref{fig:caller-add-stack}），ESP 指向新栈顶。GCC 为 caller 分配了 24 字节的空间。从代码可见：
+\end{booktext}
+\begin{orgbullets}
+\item caller 仅使用了 EAX（属于调用者保存寄存器），没有使用任何被调用者保存寄存器。因此其栈帧中除了通过“push ebp”保存调用者 P 的旧 EBP 外，无须保存其他寄存器。
+\item caller 的三个局部变量 temp1、temp2 和 sum 皆被分配在栈帧中，占 12 字节。
+\item 在 call 指令调用 add 之前，caller 依次将入口参数 temp2 和 temp1 的值（80 和 125）保存到栈中（左参数位于较低地址，右参数位于较高地址），占 8 字节。
+\item 执行 call 指令时再把返回地址压入栈中，占 4 字节。
+\end{orgbullets}
+\bookfigure{figures/caller-add-stack}{caller 和 add 的栈帧}{fig:caller-add-stack}
+\begin{booktext}
+包括最初压入栈中的旧 EBP 值（4 字节）在内，caller 栈帧实际使用的空间是 $4+12+8+4=28$ 字节。然而，由于 GCC 为了保证数据的严格对齐，规定每个函数的栈帧大小必须是 16 字节的倍数，最终分配的栈帧大小为 32 字节，这意味着有 4 字节（未使用）作为对齐填充。
+
+call 指令执行后，add 函数的返回值存放在 EAX 中。因此，call 指令后面的两条指令分别完成：指令“mov [ebp-4], eax”将 add 的结果存入变量 sum 的存储位置，该变量位于地址 R[ebp]$-4$；指令“mov eax, dword ptr [ebp-4]”再将 sum 的值加载到 EAX，作为 caller 的返回值。
+
+在执行 ret 指令之前，必须释放当前栈帧并恢复调用者（P）的基址指针。上述第 14 行 leave 指令正是用于完成这一任务，其功能等价于以下两条指令：
+\end{booktext}
+\begin{bookcode}
+mov esp, ebp      #将栈指针 ESP 设置为当前 EBP 的值，
+                  #即指向保存旧 EBP 的位置
+pop ebp           #从栈中弹出旧 EBP 值，恢复过程 P 的基址指针
+\end{bookcode}
+\begin{booktext}
+执行完这两条指令后，EBP 已恢复为过程 P 中的原始值，而 ESP 则指向栈顶的返回地址。此时，ret 指令便可从 ESP 所指位置取出该返回地址，并转移回过程 P 继续执行。当然，编译器

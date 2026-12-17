@@ -1,0 +1,22 @@
+% Source printed p344.
+\booksubpoint{扫描（SCAN）算法}
+\begin{booktext}
+SSTF 算法因磁头在局部区域来回移动而引发饥饿。为避免该问题，SCAN 算法规定：磁头仅在到达最外侧磁道后才转向内侧移动，到达最内侧磁道后才转向外侧移动。它在 SSTF 的基础上引入了磁头移动方向的约束，如\bookfigref{fig:os-disk-scan}所示。其行为类似于电梯运行，故也称\bookkai{电梯调度算法}。但 SCAN 算法对最近扫描过的区域不公平，因此在访问局部性方面不如 FCFS 算法和 SSTF 算法。
+\end{booktext}
+\bookfigure{figures/os-05-24}{SCAN 算法}{fig:os-disk-scan}
+\booktrack{SCAN 算法的应用（2009、2010、2015）}
+\begin{booktext}
+例如，假设磁盘请求队列为 55, 58, 39, 18, 90, 160, 150, 38, 184，磁头初始位于磁道 100。采用 SCAN 算法时，还需知道磁头移动方向。若磁头沿磁道号增大的方向移动，则访问顺序为 100, 150, 160, 184, 200, 90, 58, 55, 39, 38, 18，磁头的移动过程如\bookfigref{fig:os-disk-scan}所示。总移动距离为 \((50+10+24+16+110+32+3+16+1+20)=282\) 个磁道，平均寻道长度 \(=282/9=31.33\)。
+\end{booktext}
+\booksubpoint{循环扫描（Circular SCAN, C-SCAN）算法}
+\booktrack{C-SCAN 算法的应用（2024）}
+\begin{booktext}
+C-SCAN 算法在 SCAN 算法的基础上规定：磁头仅沿单一方向移动并提供服务，返回时快速移至起始端且不处理任何请求。由于 SCAN 算法倾向于优先服务靠近最内侧或最外侧磁道的请求，导致中间区域的响应延迟较大。C-SCAN 算法通过将回扫过程转化为非服务性的快速跳转，并以循环方式均匀地处理所有请求，从而有效缓解了这种不公平性，如\bookfigref{fig:os-disk-cscan}所示。
+\end{booktext}
+\bookfigure{figures/os-05-25}{C-SCAN 算法}{fig:os-disk-cscan}
+\begin{booktext}
+例如，假设磁盘请求队列为 55, 58, 39, 18, 90, 160, 150, 38, 184，磁头初始位于磁道 100。采用 C-SCAN 算法时，若磁头沿磁道号增大的方向移动，则访问顺序为 100, 150, 160, 184, 200, 0, 18, 38, 39, 55, 58, 90，磁头的移动过程如\bookfigref{fig:os-disk-cscan}所示。总移动距离为 \(50+10+24+16+200+18+20+1+16+3+32=390\) 个磁道，平均寻道长度 \(=390/9=43.33\)。
+
+采用 SCAN 算法和 C-SCAN 算法时，磁头总是严格地从磁盘一端移动到另一端。实际上，可进一步改进：\bookbold{磁头只需移动到当前方向上最远的请求位置即可返回}，无须抵达物理端点。这种改进后的 SCAN 算法和 C-SCAN 算法分别称为 \bookkai{LOOK 调度}（见\bookfigref{fig:os-disk-look}）和 \bookkai{C-LOOK 调度}（见\bookfigref{fig:os-disk-clook}），因其在朝某一方向移动前会“查看”（look）该方向是否存在待处理请求。
+\end{booktext}
+\bookfigure{figures/os-05-26}{LOOK 调度}{fig:os-disk-look}

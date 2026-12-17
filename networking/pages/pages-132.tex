@@ -1,0 +1,42 @@
+% Source page: pages-132
+\NetProofPage
+\begin{booktext}
+如此一来，网络构架又变为集中控制模式，而\bookbold{互联网本质上是分布式的}。SDN 并非要把整个互联网改造为如\bookfigref{fig:sdn-architecture}所示的集中控制模式，这显然不具有可行性。然而，在某些特定条件下，例如像一些大型数据中心互联的广域网，采用 SDN 架构能够显著提升网络的运行效率。
+\end{booktext}
+\booktrack{SDN 的南向接口（2022）}
+\begin{booktext}
+SDN 通过提供标准化的\bookbold{编程接口}，赋予网络高度的\bookbold{可编程性}，使开发者能够以软件方式灵活定义、动态调整并高效控制网络行为。SDN 架构主要包含\NetWavy{三类接口。}
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{北向接口}。面向上层应用提供标准化 API，支持开发者高效构建定制化网络应用，而无须关注底层转发设备的具体实现细节。
+\item \bookkai{南向接口}。实现控制器与转发设备之间的双向通信，通过 OpenFlow 等协议，控制器可统一管理异构硬件，并将上层应用逻辑动态下发至数据平面。
+\item \bookkai{东西向接口}。用于控制器集群内部通信，提升控制平面的可靠性和可拓展性。
+\end{booksteps}
+\begin{booktext}
+SDN 的\NetWavy{优势}：\NetCircled{1} \bookbold{集中控制与分布转发}，控制平面具备全局视图，便于统一优化；数据平面分布式高速转发，保障性能。\NetCircled{2} \bookbold{灵活可编程性}，通过标准化接口，开发者能以软件方式动态定义网络行为。\NetCircled{3} \bookbold{降低成本}，控制与转发分离使硬件设备简化（仅需基础转发能力），能有效降低成本。
+
+SDN 的\NetWavy{挑战}：\NetCircled{1} \bookbold{安全风险}，集中化的控制器易受攻击，一旦崩溃，就会影响整个网络。\NetCircled{2} \bookbold{性能瓶颈}，控制功能集中化后，随着网络规模的扩大，控制器可能成为网络性能的瓶颈。
+\end{booktext}
+\booksubsection{拥塞控制}\label{subsec:network-congestion-control}
+\begin{booktext}
+网络中出现过量分组，超过其处理能力时所引发的性能下降现象，称为\bookkai{拥塞}。判断网络是否进入拥塞状态，通常依据的是吞吐量与网络负载之间的关系：
+\end{booktext}
+\begin{itemize}[nosep,leftmargin=36bp,labelwidth=15.4bp,labelsep=0pt,align=left,label=\NetBullet]
+\item 若负载增大但吞吐量增长甚微，则表明网络可能已处于轻度拥塞状态。
+\item 若负载增大但吞吐量反而下降，则表明网络很可能已进入拥塞状态。
+\end{itemize}
+\begin{booktext}
+拥塞控制的核心在于及时感知拥塞并采取措施，避免因缓冲区溢出导致分组丢失。拥塞控制的目标是确保网络能有效承载当前流量，这是一个全局性过程，涉及所有主机、路由器及影响网络传输能力的各类因素。仅靠增加资源无法根本解决拥塞。
+
+需要特别\bookbold{区分拥塞控制与流量控制：}流量控制用于管理发送方与接收方之间的点对点通信，其核心是抑制发送方的发送速率，以确保接收方能够及时接收和处理数据。
+
+拥塞控制主要有\NetWavy{两种方法}：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{开环控制}。在系统设计时，预先考虑可能导致拥塞的因素，通过静态策略防止拥塞发生。一旦系统投入运行，控制机制就不再依赖实时反馈。典型手段包括：确定何时接收新流量、确定何时及丢弃哪些分组、确定何种调度策略等。其特点是不依赖当前网络状态。
+\item \bookkai{闭环控制}。通过监测网络运行状态，动态检测拥塞的发生位置与程度，然后反馈至控制节点，进而调整网络的运行以缓解拥塞。该方法基于反馈机制，是一种动态的方法。
+\end{booksteps}
+\booksubsection{本节习题精选}
+\NetSingleHeading
+\bookquestion{路由器连接的异构网络是指（\quad）。}
+\bookchoices[mode=vertical]{网络的拓扑结构不同}{网络中计算机操作系统不同}{数据链路层协议和物理层协议至少有一个不同}{数据链路层协议相同，物理层协议不同}

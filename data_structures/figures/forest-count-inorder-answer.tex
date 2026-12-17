@@ -1,0 +1,15 @@
+\booktargettop{fig:forest-count-inorder-split-answer}{%
+\begin{tikzpicture}[ds list diagram,y=-1bp,tc/.style={circle,draw,minimum size=14.3bp,inner sep=0pt,line width=.77bp}]
+\path(0,-6)rectangle(80,88);
+\node[tc](a)at(40,24){$A$};
+\node[ellipse,draw,minimum width=36bp,minimum height=15bp,inner sep=1.5bp](l)at(15,68){$B$、$D$};
+\node[ellipse,draw,minimum width=36bp,minimum height=15bp,inner sep=1.5bp](r)at(64,68){$E$、$C$、$F$};
+\draw(a)--(l) (a)--(r);\node at(40,84){(a)};
+\end{tikzpicture}}\hspace{9bp}%
+\booktargettop{fig:forest-count-inorder-result-answer}{%
+\begin{tikzpicture}[ds list diagram,y=-1bp,tc/.style={circle,draw,minimum size=14.3bp,inner sep=0pt,line width=.77bp}]
+\path(0,-6)rectangle(101,88);
+\foreach \k/\x/\y in {A/41/2,B/9/38,C/77/38,D/26/71,E/58/71,F/97/71}\node[tc](n\k)at(\x,\y){$\k$};
+\foreach \c/\p in {B/A,C/A,D/B,E/C,F/C}\draw(n\c)--(n\p);
+\node at(46,84){(b)};
+\end{tikzpicture}}%

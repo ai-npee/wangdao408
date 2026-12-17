@@ -1,0 +1,29 @@
+% Source page: pages-101
+\NetProofPage
+\bookquestion{一个长度为 40B 的 IP 数据报需要封装成 802.1Q 帧进行传输，则此 802.1Q 帧的数据载荷部分需要填充的字节数是（\quad）。}
+\bookchoices[mode=four]{2}{4}{6}{8}
+\bookquestion{在以太网中，若网卡发现某个帧的目的 MAC 地址不是自己的，则（\quad）。}
+\bookchoices[mode=vertical]{它将该帧递交给网络层，由网络层决定如何处理}{它将丢弃该帧，并向网络层报告错误消息}{它将丢弃该帧，不向网络层报告错误消息}{它将向发送主机发回一个 NAK 帧}
+\bookquestion{在 CSMA/CD 以太网中，站点（\quad）进行全双工通信，（\quad）进行半双工通信。}
+\bookchoices[mode=four]{可以，不可以}{可以，可以}{不可以，可以}{不可以，不可以}
+\bookquestion{在 CSMA/CD 协议的定义中，“争用期”指的是（\quad）。}
+\bookchoices[mode=vertical]{信号在最远两个端点之间往返传输的时间}{信号从线路一端传输到另一端的时间}{从发送开始到收到应答的时间}{从发送完毕到收到应答的时间}
+\bookquestion{在 CSMA/CD 协议中，若不对帧的长度加以限制，当一个站在发送完毕之前没有检测到冲突，则该站所发送的帧（\quad）和其他站发送的帧发生冲突。}
+\bookchoices[mode=four]{肯定不会}{可能会}{肯定会}{无法判断}
+\bookquestion{在以太网中，当数据传输速率提高时，帧的发送时间相应地缩短，这样可能会影响到冲突的检测。为了能有效地检测冲突，可以使用的解决方案有（\quad）。}
+\bookchoices[mode=two]{减少电缆介质的长度或减少最短帧长}{减少电缆介质的长度或增加最短帧长}{增加电缆介质的长度或减少最短帧长}{增加电缆介质的长度或增加最短帧长}
+\bookquestion{长度为 10km、数据传输速率为 10Mb/s 的 CSMA/CD 以太网，信号传播速率为 200m/\(\mu\)s。那么该网络的最小帧长为（\quad）。}
+\bookchoices[mode=four]{20bit}{200bit}{100bit}{1000bit}
+\bookquestion{以太网中若发生信道访问冲突，则按照二进制指数退避算法决定下一次重发的时间。使用二进制指数退避算法的理由是（\quad）。}
+\setcounter{wdoption}{0}
+\wdrow{\wdoptionbox{193bp}{这种算法简单}\wdoptionbox{186bp}{这种算法执行速度快}}
+\wdrow{\wdoptionbox{193bp}{这种算法考虑了网络负载对冲突的影响}\wdoptionbox{186bp}{这种算法与网络的规模大小无关}}
+\bookquestion{以太网中采用二进制指数退避算法处理冲突问题。下列数据帧重传时再次发生冲突的概率最低的是（\quad）。}
+\bookchoices[mode=two]{首次重传的帧}{发生两次冲突的帧}{发生三次重传的帧}{发生四次重传的帧}
+\bookquestion{某 100Mb/s 以太网使用 CSMA/CD 协议，该以太网中的某个站在发送帧时检测到冲突，并准备进行第二次重传，则所需等待的最大退避时间是（\quad）。}
+\bookchoices[mode=four]{5.12\(\mu\)s}{15.36\(\mu\)s}{25.6\(\mu\)s}{51.2\(\mu\)s}
+\bookquestion{在以太网的二进制指数退避算法中，在 11 次冲突之后，站点会在 0\(\text{～}\)（\quad）之间选择一个随机数。}
+\bookchoices[mode=four]{255}{511}{1023}{2047}
+\bookquestion{根据 CSMA/CD 协议的工作原理，需要提高最短帧长的是（\quad）。}
+\setcounter{wdoption}{0}
+\wdrow{\wdoptionbox{379bp}{网络传输速率不变，冲突域的最大距离变短}}

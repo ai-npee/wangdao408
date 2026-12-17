@@ -1,0 +1,26 @@
+% Source page: pages-314; 4-way B-tree construction by eight inserted keys.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.5}{8.85},>=stealth,every node/.style={inner sep=.45bp}]
+\input{figures/b-tree-flow-tools}\tikzset{bnode/.append style={rounded corners=2bp,minimum height=11.5bp}}
+\def\stagearrow#1#2#3#4{\draw[->](#1,#2)--(#1+#3,#2);\node at({#1+#3/2},{#2+6}){#4};}
+\stagearrow{0}{0}{36}{插入5, 6, 9}
+\btnode{a}{53}{0}{26}{5\enspace6\enspace9}
+\stagearrow{68}{0}{36}{插入13}
+\btnode{b}{123}{0}{34}{5\enspace6\enspace9\enspace13}
+\stagearrow{142}{0}{36}{分裂}
+\btnode{r}{205}{22}{15}{6}\btnode{l}{189}{0}{16}{5}\btnode{m}{221}{0}{20}{9\enspace13}
+\draw(r.south)--(l.north) (r.south)--(m.north);
+\stagearrow{234}{0}{36}{插入8, 2}
+\btnode{r}{298}{22}{15}{6}\btnode{l}{282}{0}{19}{2\enspace5}\btnode{m}{315}{0}{28}{8\enspace9\enspace13}
+\draw(r.south)--(l.north) (r.south)--(m.north);
+\begin{scope}[shift={(0,-45)}]
+\stagearrow{0}{0}{36}{插入12}
+\btnode{r}{65}{22}{15}{6}\btnode{l}{49}{0}{19}{2\enspace5}\btnode{m}{87}{0}{37}{8\enspace9\enspace12\enspace13}
+\draw(r.south)--(l.north) (r.south)--(m.north);
+\stagearrow{108}{0}{36}{分裂}
+\btnode{r}{180}{22}{19}{6\enspace9}\btnode{l}{156}{0}{19}{2\enspace5}\btnode{m}{180}{0}{13}{8}\btnode{n}{208}{0}{25}{12\enspace13}
+\draw(r.south west)--(l.north) (r.south)--(m.north) (r.south east)--(n.north);
+\stagearrow{223}{0}{36}{插入15}
+\btnode{r}{296}{22}{19}{6\enspace9}\btnode{l}{272}{0}{19}{2\enspace5}\btnode{m}{296}{0}{13}{8}\btnode{n}{328}{0}{32}{12\enspace13\enspace15}
+\draw(r.south west)--(l.north) (r.south)--(m.north) (r.south east)--(n.north);
+\end{scope}
+\end{tikzpicture}

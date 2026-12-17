@@ -1,0 +1,48 @@
+% Source page: pages-281; three genuine before/after BST cases, including successor rewiring.
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,font=\wdsize{7.4}{9},every node/.style={inner sep=.7bp}]
+\tikzset{tn/.style={draw,circle,minimum size=13.5bp,inner sep=0bp,line width=.62bp}}
+\foreach \row/\desc in {1/{右子树空，用左孩子填补},2/{左子树空，用右孩子填补},3/{左、右子树均不空，\\在右子树上找中序第\\一个孩子填补}}{
+ \begin{scope}[shift={(0,{-(\row-1)*91})}]
+ \foreach \off/\side in {0/0,192/1}{
+  \begin{scope}[shift={(\off,0)}]
+   \node[tn](r)at(36,0){53};\node[tn](a)at(11,-18){17};
+   \node[tn](b)at(-3,-39){09};
+   \ifnum\row=1 \ifnum\side=1
+     \node[tn](c)at(22,-39){23};
+   \else\node[tn](c)at(22,-39){45};\node[tn](d)at(10,-62){23};\draw(c)--(d);\fi
+   \else\node[tn](c)at(22,-39){45};\node[tn](d)at(10,-62){23};\draw(c)--(d);\fi
+   \draw(r)--(a)--(b) (a)--(c);
+   \ifcase\row\or
+     \node[tn](e)at(62,-18){78};\node[tn](f)at(49,-39){65};\node[tn](g)at(74,-39){87};
+     \draw(r)--(e)--(f) (e)--(g);
+     \ifnum\side=0\node(ann)at(40,-19){删除45};\draw[->](ann.south west)--(c.north east);\fi
+   \or
+     \ifnum\side=0
+       \node[tn](e)at(62,-18){78};\node[tn](g)at(74,-39){94};\node[tn](h)at(62,-63){88};
+       \draw(r)--(e)--(g)--(h);
+       \node(ann)at(81,0){删除78};\draw[->](ann.south)--(e.north east);
+     \else
+       \node[tn](e)at(62,-18){94};\node[tn](h)at(49,-39){88};\draw(r)--(e)--(h);
+     \fi
+   \or
+     \node[tn](f)at(49,-39){65};\node[tn](g)at(74,-39){94};
+     \ifnum\side=0
+       \node[tn](e)at(62,-18){78};\node[tn](h)at(61,-62){81};\node[tn](i)at(74,-84){88};\draw(g)--(h)--(i);
+       \draw[dashed,->](h)--(e);\draw[dashed,->](g)to[bend left=35](i);
+       \node(ann)at(81,-4){删除78};\draw[->](ann.south)--(e.north east);
+     \else
+       \node[tn](e)at(62,-18){81};\node[tn](h)at(66,-62){88};\draw(g)--(h);
+     \fi
+     \draw(r)--(e)--(f) (e)--(g);
+   \fi
+  \end{scope}}
+  \ifnum\row=3
+    \node[align=left]at(133,-36){\desc};\node at(132,-64){转换为删除81};
+    \def\yy{-53}
+  \else
+    \node at(133,-22){\desc};\def\yy{-32}
+  \fi
+  \draw[line width=.55bp](115,\yy)--(142,\yy)--(142,{\yy+2.5})--(151,{\yy-1})--(142,{\yy-4.5})--(142,{\yy-2})--(115,{\yy-2})--cycle;
+  \node at(128,{-69-\ifnum\row=3 18\else 0\fi}){\booksubfig{}};
+ \end{scope}}
+\end{tikzpicture}

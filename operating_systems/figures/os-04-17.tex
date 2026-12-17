@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.7bp,>=Stealth,t/.style={font=\fontsize{7.7bp}{9bp}\selectfont,inner sep=0bp}]
+\foreach \osdirtop/\osdirname in {0/A,70/B}{
+ \draw(0,\osdirtop) rectangle(66,{\osdirtop+50});
+ \draw(41,\osdirtop)--(41,{\osdirtop+50});
+ \foreach \h in {10,20,30}{\draw(0,{\osdirtop+\h})--(66,{\osdirtop+\h});}
+ \node[t]at(33,{\osdirtop-6}){\osdirname 用户文件目录};
+ \node[t]at(20.5,{\osdirtop+25}){Test r};
+ \fill(61,{\osdirtop+25})circle(1.3bp);
+ \draw[->](61,{\osdirtop+25})--(106,31);
+}
+\draw(106,31)rectangle(161,80);
+\node[t]at(133.5,25){索引节点};
+\node[t]at(133.5,48){count = 2}; \node[t]at(133.5,57){文件物理地址};
+\draw (197.4,54.9)circle(8bp);
+\draw[->](161,60)--(189.6,56.2);
+\node[t,anchor=west]at(208.5,54.9){Test};
+\end{tikzpicture}

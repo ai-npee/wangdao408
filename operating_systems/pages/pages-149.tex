@@ -1,0 +1,60 @@
+% Source page: pages-149
+\bookgrid{%
+\begin{tabular}{|p{148bp}|p{148bp}|}\hline
+\multicolumn{2}{|l|}{Semaphore S = 0； //实现进程 P1 与 P2 的同步}\\[3bp] \hline
+\hspace*{20bp}P1 & \hspace*{20bp}P2 \\
+\hspace*{28bp}... & \hspace*{28bp}... \\
+\hspace*{28bp}C1; & \hspace*{28bp}wait(S); \\
+\hspace*{28bp}signal(S); & \hspace*{28bp}C2; \\
+\hspace*{28bp}... & \hspace*{28bp}... \\\hline
+\end{tabular}}
+\begin{oscontinuedsteps}{3}
+\item 缓冲区 B 初始非空，因此仅需一个互斥信号量 mutex 来保证 \(\mathrm P_1\) 和 \(\mathrm P_2\) 互斥访问 B 即可。进程 \(\mathrm P_1\) 和 \(\mathrm P_2\) 的互斥伪代码如下。
+\end{oscontinuedsteps}
+\bookgrid{%
+\begin{tabular}{|p{148bp}|p{148bp}|}\hline
+\multicolumn{2}{|l|}{Semaphore mutex = 1； //实现 P1 与 P2 互斥执行 C3}\\[3bp] \hline
+\hspace*{20bp}P1 & \hspace*{20bp}P2 \\
+\hspace*{28bp}... & \hspace*{28bp}... \\
+\hspace*{28bp}wait(mutex); & \hspace*{28bp}wait(mutex); \\
+\hspace*{28bp}C3; & \hspace*{28bp}C3; \\
+\hspace*{28bp}signal(mutex); & \hspace*{28bp}signal(mutex); \\
+\hspace*{28bp}... & \hspace*{28bp}... \\\hline
+\end{tabular}}
+\oskeepanswer{【解答】}
+\begin{booktext}
+本题需协调甲、乙、丙三人的协作过程，并管理共享资源。水桶仅由丙使用，无竞争；铁锹由甲（挖树坑）和乙（填土）共用，需互斥访问，设置一个互斥信号量 \bookbold{mutex}。本题有三组同步关系：\bookcircled{1} 未被使用的树坑数量必须小于 3，甲才可挖新坑；\bookcircled{2} 乙必须在有树坑时才能放树苗并填土；\bookcircled{3} 丙必须在有已填土的树苗时才能浇水。为此，还需定义三个同步信号量：\bookbold{position} 表示还可挖的树坑配额（允许新增的未使用树坑数量），初值为 3；\bookbold{pit} 表示当前已挖好但尚未被使用的树坑数量，初值为 0；\bookbold{tree} 表示已完成填土、等待浇水的树苗数量，初值为 0。
+
+三人操作流程如下：甲先执行 wait(position)申请一个树坑配额，成功后获取铁锹挖坑，释放铁锹后执行 signal(pit)，通知乙有新树坑可用；乙先执行 wait(pit)等待树坑，放树苗后立即执行 signal(position)释放一个树坑配额（因可用树坑减少 1 个），随后在 mutex 保护下使用铁锹填土，完成后执行 signal(tree)通知丙；丙执行 wait(tree)等待可浇水的树苗，然后浇水。
+\end{booktext}
+\bookgrid{%
+\renewcommand\arraystretch{1.05}
+\begin{tabular}{|>{\columncolor{wdcodebg}}p{63bp}|>{\columncolor{wdcodebg}}p{70bp}|>{\columncolor{wdcodebg}}p{42bp}|}\hline
+\multicolumn{3}{|>{\columncolor{wdcodebg}}l|}{Semaphore\quad position = 3;\quad //可挖树坑的数量}\\
+\multicolumn{3}{|>{\columncolor{wdcodebg}}l|}{Semaphore\quad pit = 0;\qquad //树坑的数量}\\
+\multicolumn{3}{|>{\columncolor{wdcodebg}}l|}{Semaphore\quad tree = 0;\quad //待浇水的树苗数}\\
+\multicolumn{3}{|>{\columncolor{wdcodebg}}l|}{Semaphore\quad mutex = 1;\quad //实现铁锹的互斥使用}\\\hline
+甲: & 乙: & 丙: \\
+for(;;) & for(;;) & for(;;) \\
+\{ & \{ & \{ \\
+\hspace*{8bp}wait(position); & \hspace*{8bp}wait(pit); & \hspace*{8bp}wait(tree); \\
+\hspace*{8bp}wait(mutex); & \hspace*{8bp}放树苗; & \hspace*{8bp}浇水; \\
+\hspace*{8bp}挖树坑; & \hspace*{8bp}signal(position); & \hspace*{8bp}... \\
+\hspace*{8bp}signal(mutex); & \hspace*{8bp}wait(mutex); & \} \\
+\hspace*{8bp}signal(pit); & \hspace*{8bp}填土; & \\
+\hspace*{8bp}... & \hspace*{8bp}signal(mutex); & \\
+\} & \hspace*{8bp}signal(tree); & \\
+ & \hspace*{8bp}... & \\
+ & \} & \\\hline
+\end{tabular}}
+\booksection{死锁}\label{sec:os-deadlocks}
+\begin{booktext}
+在学习本节时，请读者思考以下问题：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{为什么会产生死锁？产生死锁有什么条件？}
+\item \bookkai{有什么办法可以解决死锁问题？}
+\end{booksteps}
+\begin{booktext}
+学完本节，读者应了解死锁的由来、产生条件及基本解决方法，区分避免死锁和预防死锁。
+\end{booktext}

@@ -1,0 +1,31 @@
+% Source page: pages-213
+\NetProofPage
+\begin{booktext}
+\bookbold{注意两点：}转交地址仅用于移动站、归属代理和外地代理之间的通信，应用程序不会使用该地址。外地代理向被访网络中的移动站发送 IP 分组时，直接通过其 MAC 地址进行链路层交付。
+
+在\bookfigref{fig:mobile-ip-communication}中，当通信者 B 希望与移动站 A 通信时，B 无须知晓 A 的当前位置，只需将 A 的永久地址作为发送的 IP 分组的目的地址即可。移动 IP 的基本通信流程如下：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{本地通信}。移动站 A 位于其归属网络时，按传统的 TCP/IP 方式直接通信。
+\item \bookkai{漫游与注册}。当移动站 A 漫游到被访网络时，先向该网络中的外地代理登记，并获得一个临时的\bookbold{转交地址}。随后外地代理将该转交地址注册至 A 的归属代理，完成位置更新。
+\item \bookkai{移动站接收数据}（B\(\rightarrow\)A）。归属代理截获所有发往移动站 A 的 IP 分组后，\bookbold{构建一条通往转交地址的 IP 隧道}，将原始分组封装在新的 IP 包中，并通过该隧道转发至外地代理。外地代理收到后，解封装并还原出原始分组，并直接交付给 A。
+\item \bookkai{移动站发送数据}（A\(\rightarrow\)B）。移动站 A 在被访网络向外发送 IP 分组时，仍使用其永久地址作为源地址。此时，可直接\bookbold{通过被访网络的外地代理转发}，而无须通过归属代理。
+\item \bookkai{移动与返回}。移动站 A 再次漫游至另一被访网络时，新外地代理会将其新的转交地址注册给 A 的归属代理。无论 A 如何移动，所有发往 A 的 IP 分组均由归属代理统一截获并转发。A 返回归属网络后，向归属代理注销转交地址，恢复本地直连通信。
+\end{booksteps}
+\begin{booktext}
+为支持移动 IP 机制，网络层需增加一些新功能：\NetCircled{1} 移动站到外地代理的\bookbold{登记协议}；\NetCircled{2} 外地代理到归属代理的\bookbold{注册协议}；\NetCircled{3} 归属代理的\bookbold{隧道封装协议}；\NetCircled{4} 外地代理的\bookbold{隧道拆封协议}。
+\end{booktext}
+\booksubsection{本节习题精选}
+\NetSingleHeading
+\bookquestion{以下关于移动 IP 工作原理的描述中，错误的是（\quad）。}
+\bookchoices[mode=vertical]{移动 IP 的基本工作过程可以分为代理发现、注册、分组路由与注销 4 个阶段}{节点在使用移动 IP 进行通信时，归属代理和外部代理之间需要建立一条隧道}{移动节点到达新的网络后，通过注册过程把自己新的可达信息通知外部代理}{移动 IP 的分组路由可以分为单播、广播与多播}
+\bookquestion{移动 IP 为移动主机设置了两个 IP 地址：归属地址和转交地址，（\quad）。}
+\bookchoices[mode=two]{这两个地址都是固定的}{这两个地址随主机的移动而动态改变}{归属地址固定，转交地址动态改变}{归属地址动态改变，转交地址固定}
+\bookquestion{一台主机的 IP 地址为 160.80.40.20/16，当它移动到另一个不属于 160.80/16 子网的网络时，它将（\quad）。（能否通过被访网络的路由器直接发送/接收数据报）}
+\bookchoices[mode=vertical]{可以直接接收和直接发送数据报，没有任何影响}{既不可以直接接收数据报，又不可以直接发送数据报}{不可以直接发送数据报，但可以直接接收数据报}{可以直接发送数据报，但不可以直接接收数据报}
+\booksubsection{答案与解析}
+\NetSingleHeading
+\bookquestion{C}
+\begin{booktext}
+选项 C 向归属代理通知移动节点的新可达信息（转交地址）。这样，归属代理就可将发往移动节点的分组通过隧道转到转交地址（外部代理），再由外部代理交付给移动节点。
+\end{booktext}

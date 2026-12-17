@@ -1,0 +1,10 @@
+% Source page: pages-310; order-three tree supplied in the 2012 question.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.65}{9}]
+\input{figures/b-tree-flow-tools}\tikzset{bnode/.append style={rounded corners=2bp,minimum height=11.5bp}}
+\btnode{r}{0}{0}{29}{45}\btnode{a}{-40}{-24}{36}{17\enspace35}\btnode{b}{45}{-24}{36}{55\enspace65}
+\btnode{c}{-69}{-48}{17}{10}\btnode{d}{-40}{-48}{17}{21}\btnode{e}{-11}{-48}{17}{37}
+\btnode{f}{15}{-48}{17}{47}\btnode{g}{46}{-48}{36}{60\enspace62}\btnode{h}{77}{-48}{17}{78}
+\draw(r.south)--(a.north) (r.south)--(b.north);
+\draw(a.south west)--(c.north) (a.south)--(d.north) (a.south east)--(e.north);
+\draw(b.south west)--(f.north) (b.south)--(g.north) (b.south east)--(h.north);
+\end{tikzpicture}

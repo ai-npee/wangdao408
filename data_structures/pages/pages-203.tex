@@ -1,0 +1,21 @@
+% Source page: pages-203; adjacency matrix list concludes; adjacency list definitions and diagrams.
+\item 对于有向图，邻接矩阵第 $i$ 行非零元素（或非 $\infty$ 元素）的数量是顶点 $i$ 的出度 $\mathrm{OD}(v_i)$；第 $i$ 列非零元素（或非 $\infty$ 元素）的数量则是顶点 $i$ 的入度 $\mathrm{ID}(v_i)$。
+\item 使用邻接矩阵存储图时，很容易判断任意两个顶点之间是否有边相连，但要确定图中有多少条边，通常需要遍历整个矩阵，时间代价较大。
+\item \textbf{稠密图}（边数较多的图）更适合采用邻接矩阵存储。
+\booktrack{计算 A2 并说明 An[i][j] 的含义（2015）}
+\item 设图 $G$ 的邻接矩阵为 $\boldsymbol A$，$\boldsymbol A^n$ 的元素 $\boldsymbol A^n[i][j]$ 代表从顶点 $i$ 到顶点 $j$ 长度为 $n$ 的路径数量。这一结论了解即可，具体证明可参考离散数学教材。
+\end{bookcircledsteps}
+\booksubsection{邻接表法}\label{subsec:graph-adjacency-list}
+\begin{booktext}
+当图为稀疏图时，使用邻接矩阵法显然会浪费大量存储空间。而邻接表法结合了顺序存储与链式存储的优点，能显著减少这种不必要的空间开销。
+
+所谓\textbf{邻接表}，是指对图 $G$ 中的每个顶点 $v_i$ 建立一个单链表。第 $i$ 个单链表中的结点表示依附于顶点 $v_i$ 的边（对于有向图，这些边是以 $v_i$ 为尾的弧），该链表称为顶点 $v_i$ 的\textbf{边表}（有向图中也称\textbf{出边表}）。边表的头指针与顶点的数据信息采用顺序存储，称为\textbf{顶点表}。因此，邻接表中包含两类结点：顶点表结点和边表结点，如\bookfigref{fig:adjacency-list-record-layouts} 所示。
+\end{booktext}
+\bookfigure{figures/adjacency-list-record-layouts}{顶点表和边表结点结构}{fig:adjacency-list-record-layouts}
+\begin{booktext}
+顶点表结点由两个域组成：顶点域（\texttt{data}）存储顶点 $v_i$ 的相关信息，边表头指针域（\texttt{firstarc}）指向其第一条邻接边的边表结点。边表结点至少包含两个域：邻接点域（\texttt{adjvex}）存储与该顶点邻接的另一顶点编号，指针域（\texttt{nextarc}）指向下一条边的边表结点。
+\booktrack{图的邻接表存储的应用（2014）}
+无向图和有向图的邻接表表示分别如\bookfigref{fig:adjacency-list-undirected} 和\bookfigref{fig:adjacency-list-directed} 所示。
+\end{booktext}
+\bookfigure{figures/adjacency-list-undirected}{无向图的邻接表表示}{fig:adjacency-list-undirected}
+\bookfigure{figures/adjacency-list-directed}{有向图的邻接表表示}{fig:adjacency-list-directed}

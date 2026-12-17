@@ -1,0 +1,35 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,line join=round,every node/.style={font=\fontsize{7.3bp}{8.2bp}\selectfont,inner sep=.9bp}]
+\foreach \y/\row in {88/{站1},67/{站2},44/{站 \(N-1\)},22/{站 \(N\)},4/帧到达}{
+  \draw[->,line width=.53bp](0,\y)--(198,\y)node[right]{\(t\)};
+  \node[anchor=east] at(-2,\y+3){\row};
+}
+\foreach \a/\b/\y/\j/\f in {10/30/88/1/black!13,34/54/67/2/white,50/70/44/3/white,82/102/22/4/black!13,120/140/67/5/white,134/154/88/6/white,160/180/44/7/black!13}{
+  \draw[fill=\f,line width=.55bp](\a,\y)rectangle(\b,\y+9.5);
+  \node at({(\a+\b)/2},\y+4.4){\j};
+}
+\foreach \a/\b/\y in {50/54/67,50/54/44,134/140/67,134/140/88}{
+  \begin{scope}
+  \clip(\a,\y)rectangle(\b,\y+9.5);
+  \foreach \k in {-9,-6,...,9}{\draw[line width=.47bp](\a+\k,\y)--++(9.5,9.5);}
+  \end{scope}
+  \draw[line width=.4bp](\a,\y)rectangle(\b,\y+9.5);
+}
+\draw[dashed,line width=.43bp](50,44)--(50,76.5) (54,44)--(54,76.5) (134,67)--(134,97.5) (140,67)--(140,97.5);
+\foreach \x/\i in {10/1,34/2,50/3,82/4,120/5,134/6,160/7}{
+  \draw[->,line width=.5bp](\x,16)--(\x,4);
+  \node[fill=white] at(\x,17){\i};
+}
+\node at(20,103){发送成功};
+\node at(92,36){发送成功};
+\node at(170,57.5){发送成功};
+\foreach \xs/\xe/\y in {55/118/72,71/158/49,141/178/72,155/189/93}{
+  \draw[-{Triangle[open,length=9bp,width=4.5bp]},line width=.55bp](\xs,\y)--(\xe,\y);
+  \node[above] at({(\xs+\xe)/2},\y+1.5){冲突重发};
+}
+\draw[<->,line width=.45bp](10,83)--(30,83)node[midway,below]{\(T_0\)};
+\draw[<->,line width=.45bp](30,-16)--(50,-16)node[midway,below]{\(T_0\)};
+\draw[<->,line width=.45bp](50,-16)--(70,-16)node[midway,below]{\(T_0\)};
+\draw[<->,line width=.45bp](62,-2)--(82,-2)node[midway,below]{\(T_0\)};
+\draw[<->,line width=.45bp](82,-2)--(102,-2)node[midway,below]{\(T_0\)};
+\draw[line width=.4bp](10,88)--(10,81) (30,88)--(30,81) (30,-10)--(30,-19) (50,2)--(50,-19) (70,-10)--(70,-19) (62,2)--(62,-4) (82,2)--(82,-4) (102,2)--(102,-4);
+\end{tikzpicture}%

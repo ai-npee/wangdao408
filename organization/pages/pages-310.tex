@@ -1,0 +1,23 @@
+\noindent\hspace*{41bp}\orgcandidate{具有 DMA 接口的设备}\par
+\bookchoices[mode=four]{仅 I}{仅 III}{I、III}{II、III}
+\bookquestion{在具有中断向量表的计算机中，中断向量地址是（\quad）。}\label{ex:io-methods-q06}
+\bookchoices[mode=two]{子程序入口地址}{中断服务程序的入口地址}{中断服务程序入口地址的地址}{中断程序断点}
+\bookquestion{中断响应是在（\quad）。}\label{ex:io-methods-q07}
+\bookchoices[mode=two]{一条指令执行开始}{一条指令执行中间}{一条指令执行之末}{一条指令执行的任何时刻}
+\bookquestion{在下列情况下，可能不发生中断请求的是（\quad）。}\label{ex:io-methods-q08}
+\bookchoices[mode=two]{DMA 操作结束}{一条指令执行完毕}{机器出现故障}{执行“软中断”指令}
+\bookquestion{某计算机有 4 级中断，优先级从高到低为 $1\to2\to3\to4$。若将优先级顺序修改，改后 1 级中断的屏蔽字为 1101，2 级中断的屏蔽字为 0100，3 级中断的屏蔽字为 1111，4 级中断的屏蔽字为 0101，则修改后的优先顺序从高到低为（\quad）。}\label{ex:io-methods-q09}
+\bookchoices[mode=four]{$1\to2\to3\to4$}{$3\to1\to4\to2$}{$1\to3\to4\to2$}{$2\to1\to3\to4$}
+\bookquestion{下列不属于程序控制指令的是（\quad）。}\label{ex:io-methods-q10}
+\bookchoices[mode=two]{无条件转移指令}{有条件转移指令}{中断隐指令}{循环指令}
+\bookquestion{在中断响应周期中，CPU 主要完成的工作是（\quad）。}\label{ex:io-methods-q11}
+\bookchoices[mode=vertical]{关中断，保存断点，发中断响应信号并形成向量地址}{开中断，保存断点，发中断响应信号并形成向量地址}{关中断，执行中断服务程序}{开中断，执行中断服务程序}
+\bookquestion{下列关于中断 I/O 方式的叙述中，错误的是（\quad）。}\label{ex:io-methods-q12}
+\bookchoices[mode=vertical]{CPU 对外部中断的响应不可能发生在一条指令的执行过程中}{在中断 I/O 方式下，外设接口中的寄存器和 CPU 中的寄存器直接交换数据}{中断请求的是 CPU 时间，要求 CPU 执行程序来处理发生的相关事件}{只要有中断请求发生，一条指令执行结束后 CPU 就进入中断响应周期}
+\bookquestion{当 CPU 响应中断时，进入“中断响应周期”，采用硬件方法保存并更新程序计数器（PC）内容，而不是由软件完成的，主要是为了（\quad）。}\label{ex:io-methods-q13}
+\bookchoices[mode=vertical]{能进入中断处理程序，并能正确返回源程序}{节省主存空间}{提高处理机速度}{易于编制中断处理程序}
+\bookquestion{在 I/O 接口中设置中断触发器保存外设发出的中断请求，是因为（\quad）。}\label{ex:io-methods-q14}
+\bookchoices[mode=vertical]{中断不需要立即处理}{中断设备的处理速度比 CPU 快}{CPU 无法对发生的中断请求立即进行处理}{可能有多个中断同时发生}
+\bookquestion{在中断响应周期中，由（\quad）将允许中断触发器置 0。}\label{ex:io-methods-q15}
+\bookchoices[mode=four]{关中断指令}{中断隐指令}{开中断指令}{中断服务程序}
+

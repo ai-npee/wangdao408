@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.6bp,t/.style={font=\fontsize{7.45bp}{8.55bp}\selectfont,inner sep=0bp,align=center},>=Stealth]
+\draw(0,0)rectangle(43,78) (64,0)rectangle(107,78);
+\node[t]at(21.5,-5.7){CPU}; \node[t]at(86,-5.7){内存};
+\draw[dash dot](128.7,0)rectangle(257.4,78);
+\node[t]at(156,-5.7){主机—控制器接口}; \node[t]at(224,-5.7){控制器—块设备接口};
+\foreach \y/\n in {10.5/DR,26.1/MAR,41.8/DC,57.4/CR}{
+ \draw(139.3,\y)rectangle(166.4,{\y+10});
+ \node[t]at(152.85,{\y+5}){\n};
+}
+\draw(181.9,10.5)rectangle(209,67.8);
+\node[t]at(195.5,39.2){I/O\\控制\\逻辑};
+\draw(219.2,10.5)rectangle(246.3,31) (219.2,47.3)rectangle(246.3,67.8);
+\node[t]at(233,38.5){\(\vdots\)};
+\draw(91.6,15.4)rectangle(102.2,41.7);
+\draw[<->](83.5,15.4)--(83.5,41.7); \draw(80.7,15.4)--(91.6,15.4) (80.7,41.7)--(91.6,41.7);
+\node[t]at(73.5,28.5){count};
+\draw[->](139.3,26.1)--(102.2,15.4);
+\draw[->](139.3,42)--(86.4,28.5);
+\draw(21.5,78)--(21.5,94.5)--(193,94.5)--(193,78) (85.5,78)--(85.5,94.5);
+\draw[->](42.6,88.7)--(63.4,88.7);
+\node[t]at(50.5,84.3){命令}; \node[t]at(116,84.3){系统总线}; \node[t]at(220,84.3){DMA控制器};
+\end{tikzpicture}

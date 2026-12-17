@@ -1,0 +1,61 @@
+% Source page: pages-113
+\bookpoint{KMP 算法的原理}
+\begin{booktext}
+要理解模式串的结构，首先需明确几个概念：\textbf{前缀、后缀和部分匹配值}。前缀是指除最后一个字符外，字符串的所有头部子串；后缀是指除第一个字符外，字符串的所有尾部子串；部分匹配值则是指字符串的前缀和后缀的\textbf{最长相等前后缀长度}。下面以 \texttt{'ababa'} 为例进行说明：
+\begin{bookbullets}
+\item \texttt{'a'}的前缀和后缀均为空集，最长相等前后缀长度为 0。
+\item \texttt{'ab'}的前缀为\texttt{\{a\}}，后缀为\texttt{\{b\}}，\texttt{\{a\}}$\cap$\texttt{\{b\}}$=\varnothing$，最长相等前后缀长度为 0。
+\item \texttt{'aba'}的前缀\texttt{\{a,ab\}}$\cap$后缀\texttt{\{a,ba\}=\{a\}}，最长相等前后缀长度为 1。
+\item \texttt{'abab'}的前缀\texttt{\{a,ab,aba\}}$\cap$后缀\texttt{\{b,ab,bab\}=\{ab\}}，最长相等前后缀长度为 2。
+\item \texttt{'ababa'}的前缀\texttt{\{a,ab,aba,abab\}}$\cap$后缀\texttt{\{a,ba,aba,baba\}=\{a,aba\}}，交集有两个，最长相等前后缀长度为 3。
+\end{bookbullets}
+因此，模式串\texttt{'ababa'}的部分匹配值为 00123。
+
+那么，这个部分匹配值有何作用？
+
+回到最初的问题，主串为\texttt{'ababcabcacbab'}，模式串为\texttt{'abcac'}。
+
+利用上述方法容易求得模式串\texttt{'abcac'}的部分匹配值为 \texttt{00010}，将部分匹配值组织成数组的形式，即构成部分匹配值表（Partial Match Table，PM 表）。
+\end{booktext}
+\bookgrid{\booktargettop{tab:kmp-pm-example}{\begin{tabular}{c|c|c|c|c|c}
+\toprule 编号&1&2&3&4&5\\\hline
+S&\texttt{a}&\texttt{b}&\texttt{c}&\texttt{a}&\texttt{c}\\\hline
+PM&0&0&0&1&0\\\bottomrule
+\end{tabular}}}
+\begin{booktext}
+下面利用 \bookxref{tab:kmp-pm-example}{PM 表}进行字符串匹配：
+\end{booktext}
+\begin{bookmap}
+\DSKMPMatchStage{1}{3}{a,b,c}
+\end{bookmap}
+\begin{booktext}
+第一趟匹配：
+
+在第 3 位发生失配（$\texttt c\ne\texttt a$），此前已匹配 2 个字符\texttt{'ab'}。\bookxref{tab:kmp-pm-example}{查表}可知，最后一个匹配字符 \texttt{b} 对应的部分匹配值为 0，按照\bookxref{eq:kmp-pm-shift}{下面的公式}计算模式串需要右滑的位数：
+\end{booktext}
+\begin{bookmap}
+\booktarget{eq:kmp-pm-shift}\wdsize{10.2}{15.2}\bookkai{右滑位数 = 已匹配字符数 $-$ 对应的部分匹配值}
+\end{bookmap}
+\begin{booktext}
+由于 $2-0=2$，将模式串向右滑动 2 位，进行第二趟匹配。
+\end{booktext}
+\begin{bookmap}
+\DSKMPMatchStage{3}{7}{a,b,c,a,c}
+\end{bookmap}
+\begin{booktext}
+第二趟匹配：
+
+在第 5 位发生失配（$\texttt c\ne\texttt b$），此前已匹配 4 个字符\texttt{'abca'}。\bookxref{tab:kmp-pm-example}{查表}可知，最后一个匹配字符 \texttt{a} 对应的部分匹配值为 1，$4-1=3$，将模式串向右滑动 3 位，进行第三趟匹配。
+\end{booktext}
+\begin{bookmap}
+\DSKMPMatchStage{6}{0}{a,b,c,a,c}
+\end{bookmap}
+\begin{booktext}
+第三趟匹配：
+
+模式串全部字符匹配成功。
+
+可见，部分匹配值的核心价值在于\textbf{指导模式串在失配后的最优右移距离}。整个过程中，\textbf{主串指针始终未回溯}，这使得 KMP 算法的时间复杂度稳定为 $O(n+m)$。
+
+某趟匹配失败时：若已匹配序列中不存在相等的前后缀（PM 值为 0），则滑动位数最大，直接将模式串首字符对齐到主串当前失配位置；若存在最长相等前后缀（可理解为首尾重合），则将模式串向右滑动至与主串中该相等后缀对齐的位置，从而跳过已知相等的部分，避免重复比较。两种情形下，\textbf{模式串右滑位数均为“已匹配字符数 $-$ 对应的部分匹配值”}。
+\end{booktext}

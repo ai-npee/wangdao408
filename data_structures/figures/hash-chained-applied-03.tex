@@ -1,0 +1,19 @@
+% Source page: pages-328; separate chains for the eleven-address example.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.8}{9},>=stealth,every node/.style={inner sep=.45bp}]
+\draw(0,5)rectangle(23,-106);
+\foreach \i in {0,...,10}{
+ \draw(0,{-5-10.1*\i})--(23,{-5-10.1*\i});\node[anchor=east]at(-2,{-10.1*\i}){\i};}
+\foreach \i in {3,4,6,7,8,9,10}{\node at(11.5,{-10.1*\i}){$\wedge$};}
+\def\chainrow#1#2#3{\begin{scope}[shift={(0,{-#1})}]
+ \draw[->](17,0)--(38,0);
+ \foreach \entry[count=\j from 1] in {#3}{
+ \pgfmathsetmacro{\dx}{38+54*(\j-1)}
+ \draw(\dx,-5.2)rectangle({\dx+37},5.2) ({\dx+24},-5.2)--({\dx+24},5.2);
+ \node[anchor=west]at({\dx+1.5},0){\entry};
+ \ifnum\j=#2 \node at({\dx+30},0){$\wedge$};\else\draw[->]({\dx+34},0)--({\dx+54},0);\fi}
+ \end{scope}}
+\chainrow{0}{2}{33,22}
+\chainrow{12.7}{3}{1,12,34}
+\chainrow{24}{1}{13}
+\chainrow{52}{2}{38,27}
+\end{tikzpicture}

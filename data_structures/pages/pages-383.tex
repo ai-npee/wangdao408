@@ -1,0 +1,48 @@
+% Source page: pages-383; replacement selection text and Table 8.2.
+\begin{booktext}
+值得注意的是，归并路数 $k$ 并非越大越好。增大 $k$ 需要增加输入缓冲区的数量。若总内存容量固定，则每个缓冲区的容量将相应减小，导致\textbf{每趟归并中外存读/写的次数增加}。当 $k$ 过大时，尽管归并趟数减少，但总体 I/O 次数反而可能增加，从而抵消性能增益。
+\end{booktext}
+\booksubsection{置换-选择排序（生成初始归并段）}\label{subsec:replacement-selection-sort}
+\begin{booktext}
+由\bookxref{subsec:external-sort-methods}{8.7.2 节}可知，减少初始归并段个数 $r$ 同样可减少归并趟数 $S$。若待排序记录总数为 $n$，每个归并段的平均长度为 $\ell$，则归并段个数 $r=\lceil n/\ell\rceil$。采用普通内部排序方法生成的初始归并段长度通常固定（除最后一段外），其长度受限于内存工作区的大小。因此，有必要探索新方法以生成更长的初始归并段，从而减少 $r$，这就是本节要介绍的置换-选择算法。
+\end{booktext}
+\booktrack{置换-选择排序生成初始归并段的实例（2023）}
+\begin{booktext}
+设初始待排文件为 FI，归并段输出文件为 FO，内存工作区为 WA，其中 WA 可容纳 $w$ 个记录，初始时 FO 与 WA 均为空。置换-选择算法的执行步骤\bookxref{step:replacement-selection-read-workspace}{如下}：
+\end{booktext}
+\begin{booksteps}
+\item \booktarget{step:replacement-selection-read-workspace}从 FI 读入 $w$ 个记录至工作区 WA。
+\item \booktarget{step:replacement-selection-initial-minimax}从 WA 中选出当前关键字最小的记录，记为 MINIMAX 记录。
+\item \booktarget{step:replacement-selection-output-minimax}将该 MINIMAX 记录写入 FO。
+\item 若 FI 非空，则从 FI 读入下一个记录至 WA。
+\item \booktarget{step:replacement-selection-next-minimax}从 WA 中所有关键字不小于当前 MINIMAX 关键字的记录中，选出关键字最小者，作为新的 MINIMAX 记录。
+\item \booktarget{step:replacement-selection-run}重复步骤\bookxref{step:replacement-selection-output-minimax}{3）}～\bookxref{step:replacement-selection-next-minimax}{5）}，直至 WA 中不存在关键字不小于当前 MINIMAX 的记录为止，此时完成一个初始归并段的输出。
+\item 重复步骤\bookxref{step:replacement-selection-initial-minimax}{2）}～\bookxref{step:replacement-selection-run}{6）}，直至 FI 与 WA 均为空，从而生成全部初始归并段。
+\end{booksteps}
+\begin{booktext}
+通过该方法，初始归并段长度不再受限于内存大小 $w$，而取决于输入数据的分布。理想情况下（如输入基本有序），可\textbf{生成长度远超 $w$ 的归并段}，显著减少归并段总数。
+
+设待排文件 FI $=\{17,21,05,44,10,12,56,32,29\}$，WA 容量为 3，排序过程如\booktabref{tab:replacement-selection-sort-workspace} 所示。
+\end{booktext}
+\DSTrackedTable{置换-选择排序过程示例}{tab:replacement-selection-sort-workspace}{%
+\setlength{\tabcolsep}{6bp}\setlength{\fboxsep}{.55bp}\renewcommand{\arraystretch}{1.18}%
+\begin{tabular}{r|c|l}\noalign{\hrule height .9pt}
+\multicolumn{1}{c|}{\textbf{输出文件 FO}}&\fbox{\textbf{工作区 WA}}&\multicolumn{1}{c}{\textbf{输入文件 FI}}\\\hline
+\multicolumn{1}{c|}{—}&—&17, 21, 05, 44, 10, 12, 56, 32, 29\\\hline
+\multicolumn{1}{c|}{—}&17 21 \fbox{\textbf{05}}&44, 10, 12, 56, 32, 29\\\hline
+05&\fbox{\textbf{17}} 21 44&10, 12, 56, 32, 29\\\hline
+05 17&10 \fbox{\textbf{21}} 44&12, 56, 32, 29\\\hline
+05 17 21&10 12 \fbox{\textbf{44}}&56, 32, 29\\\hline
+05 17 21 44&10 12 \fbox{\textbf{56}}&32, 29\\\hline
+05 17 21 44 56&10 12 32&29\\\hline
+05 17 21 44 56 \#&\fbox{\textbf{10}} 12 32&29\\\hline
+10&29 \fbox{\textbf{12}} 32&\multicolumn{1}{c}{—}\\\hline
+10 12&\fbox{\textbf{29}}\qquad 32&\multicolumn{1}{c}{—}\\\hline
+10 12 29&\fbox{\textbf{32}}&\multicolumn{1}{c}{—}\\\hline
+10 12 29 32&—&\multicolumn{1}{c}{—}\\\hline
+10 12 29 32 \#&—&\multicolumn{1}{c}{—}\\
+\noalign{\hrule height .9pt}
+\end{tabular}}
+\begin{booktext}
+上述算法，在 WA 中选择 MINIMAX 记录的过程需利用败者树来实现。
+\end{booktext}

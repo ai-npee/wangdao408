@@ -1,0 +1,11 @@
+% Source page: pages-013
+\begin{tikzpicture}[x=1bp,y=1bp,>=Stealth,line width=.62bp,every node/.style={font=\fontsize{7.6bp}{9bp}\selectfont,inner sep=1.3bp}]
+\draw[->](0,0)--(174,0)node[right]{\(t\)};
+\draw[->](0,0)--(0,52);
+\node[anchor=east]at(-4,6){分组1};\node[anchor=east]at(-4,19){分组2};
+\foreach \x/\w/\y/\n in {0/23.5/0/8ms,23.5/28.5/0/10ms,52/23/0/8ms,23.5/23/12.5/8ms,52/28.5/12.5/10ms,80.5/23/12.5/8ms}{
+ \draw (\x,\y)rectangle+ (\w,12.5);\node at({\x+\w/2},{\y+6.25}){\n};
+}
+\node[anchor=west]at(29,43){在缓冲区排队等待处理的时间};
+\draw[->](58,38)--(49,24.5);
+\end{tikzpicture}

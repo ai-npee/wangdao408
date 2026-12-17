@@ -1,0 +1,19 @@
+\begin{tikzpicture}[ds list diagram,y=1bp,
+ treen/.style={circle,draw,minimum size=18bp,inner sep=0pt,line width=.85bp},
+ every node/.append style={font=\fontsize{7.1bp}{9bp}\selectfont}]
+\newcommand\dsBranchLeft{%
+ \draw[line width=.85bp](-6,-6)--(-18,-20);
+ \draw[line width=.85bp](-18,-20)..controls(-33,-11)and(-45,-24)..(-44,-35)..controls(-42,-51)and(-28,-51)..(-24,-39)..controls(-20,-30)and(-30,-28)..(-18,-20);}
+\newcommand\dsBranchRight{\begin{scope}[xscale=-1]\dsBranchLeft\end{scope}}
+\draw[line width=.85bp](0,-15)circle(5.7bp);
+\draw[line width=.85bp](-6.5,-24)--(5.5,-6.5);
+\node[treen]at(56,-15){};
+\begin{scope}[shift={(135,16)}]\node[treen]at(0,0){};\dsBranchLeft\end{scope}
+\begin{scope}[shift={(201,13)}]\node[treen]at(0,0){};\dsBranchLeft\dsBranchRight\end{scope}
+\begin{scope}[shift={(266,16)}]\node[treen]at(0,0){};\dsBranchRight\end{scope}
+\node at(0,-45){\booksubfig{空二叉树}};
+\node at(56,-45){\booksubfig{只有根结点}};
+\node at(117,-45){\booksubfig{只有左子树}};
+\node at(201,-45){\booksubfig{左右子树都有}};
+\node at(286,-45){\booksubfig{只有右子树}};
+\end{tikzpicture}%

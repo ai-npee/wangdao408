@@ -1,0 +1,33 @@
+% Source p349 tail and printed p350; Q33 completed in p351.
+\bookquestion{\bookkai{假定磁带的记录密度为 400 字符/英寸（\(\mathrm{1in}=\mathrm{0.0254m}\)），每条逻辑记录为 80 字符，块间隙（每条逻辑记录之间的间隙）为 0.4 英寸，现有 3000 个逻辑记录需要存储，存储这些记录需要长度为（\enspace）的磁带，磁带利用率是（\enspace）。}}\label{ex:os-io-disk-mcq-23}
+\bookchoices[mode=two]{\bookkai{1500 英寸，33.3\%}}{\bookkai{1500 英寸，43.5\%}}{\bookkai{1800 英寸，33.3\%}}{\bookkai{1800 英寸，43.5\%}}
+\bookquestion{\bookkai{下列关于固态硬盘（SSD）的说法中，错误的是（\enspace）。}}\label{ex:os-io-disk-mcq-24}
+\bookchoices[mode=two]{\bookkai{基于闪存的存储技术}}{\bookkai{随机读/写性能明显高于磁盘}}{\bookkai{随机写比较慢}}{\bookkai{不易磨损}}
+\bookquestion{\bookkai{下列关于固态硬盘的说法中，正确的是（\enspace）。}}\label{ex:os-io-disk-mcq-25}
+\oslongchoice{A}{固态硬盘的写速度比较慢，性能甚至弱于常规硬盘}
+\oslongchoice{B}{相比常规硬盘，固态硬盘优势主要体现在连续存取的速度}
+\oslongchoice{C}{静态磨损均衡算法通常比动态磨损均衡算法的表现更优秀}
+\oslongchoice{D}{写入时，静态磨损均衡算法每次选择使用长期存放数据而很少擦写的存储块}
+\bookquestion{\bookkai{下列关于固态硬盘的说法中，错误的是（\enspace）。}}\label{ex:os-io-disk-mcq-26}
+\oslongchoice{A}{常规硬盘需要采用磁盘调度算法，而固态硬盘不需要}
+\oslongchoice{B}{固态硬盘需要进行磨损均衡，而常规硬盘不需要}
+\oslongchoice{C}{反复写同一个块会减少固态硬盘的寿命}
+\oslongchoice{D}{磨损均衡机制的目的是加快固态硬盘读/写速度}
+\bookquestion{\bookkai{【2009 统考真题】假设磁头当前位于第 105 道，正在向磁道序号增加的方向移动。现有一个磁道访问请求序列为 35, 45, 12, 68, 110, 180, 170, 195，采用 SCAN 调度（电梯调度）算法得到的磁道访问序列是（\enspace）。}}\label{ex:os-io-disk-mcq-27}
+\bookchoices[mode=two]{110, 170, 180, 195, 68, 45, 35, 12}{110, 68, 45, 35, 12, 170, 180, 195}{110, 170, 180, 195, 12, 35, 45, 68}{12, 35, 45, 68, 110, 170, 180, 195}
+\bookquestion{\bookkai{【2012 统考真题】下列选项中，不能改善磁盘设备 I/O 性能的是（\enspace）。}}\label{ex:os-io-disk-mcq-28}
+\bookchoices[mode=two]{\bookkai{重排 I/O 请求次序}}{\bookkai{在一个磁盘上设置多个分区}}{\bookkai{预读和滞后写}}{\bookkai{优化文件物理块的分布}}
+\bookquestion{\bookkai{【2015 统考真题】某硬盘有 200 个磁道（最外侧磁道号为 0），磁道访问请求序列为 130, 42, 180, 15, 199，当前磁头位于第 58 号磁道并从外侧向内侧移动。按照 SCAN 调度方法处理完上述请求后，磁头移过的磁道数是（\enspace）。}}\label{ex:os-io-disk-mcq-29}
+\bookchoices[mode=four]{208}{287}{325}{382}
+\bookquestion{\bookkai{【2017 统考真题】下列选项中，磁盘逻辑格式化程序所做的工作是（\enspace）。}}\label{ex:os-io-disk-mcq-30}
+\oslongchoice{I}{对磁盘进行分区}
+\oslongchoice{II}{建立文件系统的根目录}
+\oslongchoice{III}{确定磁盘扇区校验码所占位数}
+\oslongchoice{IV}{对保存空闲磁盘块信息的数据结构进行初始化}
+\bookchoices[mode=four]{\bookkai{仅 II}}{\bookkai{仅 II、IV}}{\bookkai{仅 III、IV}}{\bookkai{仅 I、II、IV}}
+\bookquestion{\bookkai{【2018 统考真题】下列优化方法中，可以提高文件访问速度的是（\enspace）。}}\label{ex:os-io-disk-mcq-31}
+\oslongchoice{I}{提前读\hspace{156bp}II.\enspace 为文件分配连续的簇}
+\oslongchoice{III}{延迟写\hspace{156bp}IV.\enspace 采用磁盘高速缓存}
+\bookchoices[mode=four]{\bookkai{仅 I、II}}{\bookkai{仅 II、III}}{\bookkai{仅 I、III、IV}}{I、II、III、IV}
+\bookquestion{\bookkai{【2018 统考真题】系统总是访问磁盘的某个磁道而不响应对其他磁道的访问请求，这种现象称为磁头臂黏着。下列磁盘调度算法中，不会导致磁头臂黏着的是（\enspace）。}}\label{ex:os-io-disk-mcq-32}
+\bookchoices[mode=two]{\bookkai{先来先服务（FCFS）}}{\bookkai{最短寻道时间优先（SSTF）}}{\bookkai{扫描算法（SCAN）}}{\bookkai{循环扫描算法（C-SCAN）}}

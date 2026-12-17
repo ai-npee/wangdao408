@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.61bp,t/.style={font=\fontsize{8bp}{9bp}\selectfont,inner sep=0bp}]
+\draw (0,0)rectangle(162,62.4);
+\foreach \x in {26,88,122.4}{\draw (\x,0)--(\x,62.4);}
+\foreach \y in {15.6,31.2,46.8}{\draw (0,\y)--(162,\y);}
+\foreach \a/\b/\c/\d/\e/\i in {段号/段长/内存起始地址/权限/状态/0,0/100/6000/只读/在内存/1,1/200/—/读写/不在内存/2,2/300/4000/读写/在内存/3}{
+ \node[t]at(-12,{7.8+15.6*\i}){\a};
+ \node[t]at(13,{7.8+15.6*\i}){\b};
+ \node[t]at(57,{7.8+15.6*\i}){\c};
+ \node[t]at(105.2,{7.8+15.6*\i}){\d};
+ \node[t]at(142.2,{7.8+15.6*\i}){\e};
+}
+\end{tikzpicture}

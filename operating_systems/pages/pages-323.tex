@@ -1,0 +1,40 @@
+% Source p322 tail and printed p323.
+\begin{booktext}
+系统需维护两个指针：in 和 out。其中，in 指向下一个待写入的空缓冲区，out 指向下一个待读取的满缓冲区。输入进程和计算进程在运行过程中分别推进 in 和 out 指针，沿链接方向循环移动。采用循环缓冲技术，可以实现输入进程与计算进程的并行执行。由于两者的处理速度可能不一致，在运行过程中可能出现以下两种同步情形。
+\end{booktext}
+\begin{booksteps}
+\item in 追赶上 out（称为系统受计算限制）。表明输入进程的写入速度快于计算进程的处理速度，导致所有缓冲区均被填满，无空缓冲区可供继续写入。此时，输入进程必须阻塞，直至计算进程从某个缓冲区中取走数据，释放出一个空缓冲区，并唤醒输入进程。
+\item out 追赶上 in（称为系统受 I/O 限制）。表明计算进程的处理速度快于输入进程的供给速度，导致所有缓冲区均为空，无数据可供继续处理。此时，计算进程必须阻塞，直至输入进程向某个缓冲区写入数据，使其变为满缓冲区，并唤醒计算进程。
+\end{booksteps}
+\booksubpoint{缓冲池}
+\begin{booktext}
+相比于单个缓冲区（仅是一块内存区域），缓冲池是一种包含管理数据结构和操作函数的软件机制，用于统一管理多个缓冲区，并支持多进程共享使用。
+
+缓冲池由系统统一管理的供多个进程共享的一组缓冲区构成。根据使用状态，这些缓冲区被组织为以下队列：\bookcircled{1} \bookkai{空缓冲队列}，由空缓冲区链接而成；\bookcircled{2} \bookkai{输入队列}，由装满输入数据的缓冲区链接而成；\bookcircled{3} \bookkai{输出队列}，由装满输出数据的缓冲区链接而成。
+\end{booktext}
+\begin{osiofigurepair}{226bp}{figures/os-05-11}{缓冲池的 4 种工作方式}{fig:os-io-buffer-pool-flow}
+在操作过程中，缓冲区可动态扮演以下四种角色（见\bookfigref{fig:os-io-buffer-pool-flow}）：\bookcircled{1} \bookkai{收容输入缓冲区}（hin），用于暂存输入数据；\bookcircled{2} \bookkai{提取输入缓冲区}（sin），用于读取输入数据；\bookcircled{3} \bookkai{收容输出缓冲区}（hout），用于暂存输出数据；\bookcircled{4} \bookkai{提取输出缓冲区}（sout），用于读取输出数据。
+\end{osiofigurepair}
+\begin{booktext}
+缓冲池中的缓冲区按以下 4 种方式工作。
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{收容输入}。输入进程需要输入数据时，从空缓冲队列队首摘取一个空缓冲区，作为收容输入缓冲区，将输入数据写入其中，装满后将其挂到输入队列队尾。
+\item \bookkai{提取输入}。计算进程需要输入数据时，从输入队列队首摘取一个缓冲区，作为提取输入缓冲区，从中读取数据，读取完毕后将其挂到空缓冲队列队尾。
+\item \bookkai{收容输出}。计算进程需要输出数据时，从空缓冲队列队首摘取一个空缓冲区，作为收容输出缓冲区，将输出数据写入其中，装满后将其挂到输出队列队尾。
+\item \bookkai{提取输出}。输出进程需要输出数据时，从输出队列队首摘取一个缓冲区，作为提取输出缓冲区，从中读取数据，读取完毕后将其挂到空缓冲队列队尾。
+\end{booksteps}
+\begin{booktext}
+对于循环缓冲和缓冲池，本节仅介绍其工作机制，不涉及时间性能的定量分析。而对于单缓冲和双缓冲，只要依据前述模型进行分析，即可求解任意场景下处理每块数据所需的时间。
+\end{booktext}
+\bookpoint{高速缓存与缓冲区的对比}
+\begin{booktext}
+在 I/O 系统中，高速缓存（Cache）是一种利用高速存储介质保存慢速设备数据副本的机制，其访问速度远高于直接访问慢速设备。高速缓存与缓冲区的对比如\booktabref{tab:os-io-cache-buffer-comparison}所示。
+\end{booktext}
+\osmemorynumberedtable{tab:os-io-cache-buffer-comparison}{高速缓存和缓冲区的对比}{%
+\begin{tabular}{@{}C{24bp}|C{25bp}|J{153bp}|J{188bp}@{}}\toprule
+\multicolumn{2}{c|}{}&\centering 高速缓存&\centering\arraybackslash 缓\enspace 冲\enspace 区\\\hline
+\multicolumn{2}{c|}{相\enspace 同\enspace 点}&\multicolumn{2}{c}{均位于高速设备和低速设备之间，用于缓解二者之间的速度差异}\\\hline
+\multirow{2}{*}{区别}&存放\newline 数据&已存在于慢速设备上的\bookbold{数据副本}；缓存中的数据可长期驻留，直至被替换&存放\bookbold{正在传输过程中的数据}；这些数据源自发送方（高速或低速设备），传输完成后通常立即释放\\\cline{2-4}
+&目的&提高\bookbold{重复访问}的效率：若所需数据已存在于缓存中，则可避免访问低速设备&提高\bookbold{数据传输}的效率与并行性：通过暂存数据，协调速度差异、降低中断频率、匹配数据粒度等\\\bottomrule
+\end{tabular}}

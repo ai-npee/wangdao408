@@ -1,0 +1,60 @@
+% Printed body page 111; continues the hit-rate definition.
+中次数为 $N_{\mathrm c}$，访问主存的次数为 $N_{\mathrm m}$（未命中次数），则\bookbold{命中率 $H$} 定义为
+\[
+H=N_{\mathrm c}/(N_{\mathrm c}+N_{\mathrm m})
+\]
+\bookbold{命中时}：CPU 直接从 Cache 读取数据，耗时为\bookbold{命中时间 $T_{\mathrm c}$}（访问 Cache 的时间）。
+
+\bookbold{未命中时}：需先从主存读取包含目标数据的一个主存块送入 Cache，再将所需数据送至 CPU，\bookbold{总耗时为 $T_{\mathrm m}+T_{\mathrm c}$}。其中 $T_{\mathrm m}$ 称为缺失损失，即从主存调入一个块所需的时间。
+
+因此，Cache--主存系统的\bookbold{平均访问时间 $T_{\mathrm a}$} 为
+\[
+T_{\mathrm a}=HT_{\mathrm c}+(1-H)(T_{\mathrm m}+T_{\mathrm c})=T_{\mathrm c}+(1-H)T_{\mathrm m}
+\]
+\end{booktext}
+\booktrack{Cache 缺失率对主存带宽的影响（2012）}
+\begin{orgexample}{ex:cache-hit-nine-five}
+假设 Cache 的速度是主存的 5 倍，且 Cache 的命中率为 95\%，则采用 Cache 后，存储器性能提升多少（假设系统先访问 Cache，未命中时才访问主存）？
+\end{orgexample}\nobreak
+\begin{booktext}
+\bookkai{解：}设 Cache 的存取时间为 $t$，则主存的存取时间为 $5t$。系统的平均访问时间 $T$ 为
+\[
+\begin{aligned}
+T&=\text{命中时的访问时间}\times\text{命中率}+\text{缺失时的访问时间}\times\text{缺失率}\\
+ &=0.95\times t+0.05\times(t+5t)=1.25t
+\end{aligned}
+\]
+或等价地
+\[
+T=\text{命中时的访问时间}+\text{缺失时的访存开销}\times\text{缺失率}=t+0.05\times5t=1.25t
+\]
+可见，采用 Cache 后，存储器性能提升至原来的 $5t/1.25t=4$ 倍。
+
+根据 Cache 的读、写流程可知，实现 Cache 时需解决以下\bookbold{关键问题}：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{数据查找}。如何快速判断所需数据是否在 Cache 中。
+\item \bookkai{地址映射}。主存块如何存放在 Cache 中，以及如何将主存地址转换为 Cache 地址。
+\item \bookkai{替换策略}。当 Cache 已满时，采用何种策略选择被替换的 Cache 行。
+\item \bookkai{写入策略}。如何在保证主存与 Cache 数据一致性的前提下，尽可能提升写操作效率。
+\end{booksteps}
+\Needspace{4\baselineskip}
+\booksubsection{Cache 和主存的映射方式}\label{subsec:cache-mappings}
+\begin{booktext}
+由于 Cache 行数远少于主存块数，Cache 只能存放主存中部分块的副本。为识别每个 Cache 行对应哪个主存块，需要为每行设置一个\bookkai{标记位}，\bookbold{记录其主存块编号}。同时设置一位\bookkai{有效位}，用于\bookbold{指示该行数据是否有效}。系统启动或复位时，所有 Cache 行均无效；仅当主存块被装入某 Cache 行后，其有效位才置为 1。
+
+\bookkai{地址映射}是指将主存地址空间按一定规则映射到 Cache 地址空间，即决定主存块如何装入 Cache。常见的映射方式有三种，包括\bookbold{直接映射、组相联映射}和\bookbold{全相联映射}。
+\end{booktext}
+\bookpoint{直接映射}
+\begin{booktext}
+主存中的每一块只能装入 Cache 中的\bookbold{唯一指定位置}。若该位置已有内容，则发生\bookbold{块冲突}，原块将被无条件替换（\bookbold{无须替换算法}）。直接映射实现简单，但灵活性差，即使 Cache 中其他行空闲，也不能用于存放该主存块，因此\bookbold{块冲突概率最高，空间利用率最低}。
+\end{booktext}
+\booktrack{直接映射的地址结构及映射关系的分析（2010、2011、2015）}
+\begin{booktext}
+直接映射关系可表示为
+\[
+\text{Cache 行号}=\text{主存块号}\ \bmod\ \text{Cache 总行数}
+\]
+设 Cache 共有 $2^c$ 行，主存共有 $2^m$ 块。则主存的第 0 块、第 $2^c$ 块、第 $2^{c+1}$ 块$\cdots\cdots$均映射到 Cache 的第 0 行；主存的第 1 块、第 $2^c+1$ 块、第 $2^{c+1}+1$ 块$\cdots\cdots$均映射到 Cache 的第 1 行，以此类推。
+\end{booktext}
+

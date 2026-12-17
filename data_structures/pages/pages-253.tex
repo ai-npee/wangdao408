@@ -1,0 +1,48 @@
+% Source page: pages-253; final multiple-choice explanations and start of the applied solutions.
+\bookanswer{B}
+\begin{booktext}
+关键路径是指权值之和最大而非边数最多的路径，选项 A 错误。选项 B 是关键路径的概念。无论是存在一条还是存在多条关键路径，增加任意一个关键活动的时间都会延长工程的工期，因为关键路径始终是权值之和最大的那条路径，选项 C 错误。仅有一条关键路径时，减少关键活动的时间会缩短工程的工期；存在多条关键路径时，缩短一条关键活动的时间不一定会缩短工程的工期，缩短了路径长度的那条关键路径不一定还是关键路径，选项 D 错误。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+求拓扑序列的过程：从图中选择无入边的顶点，输出该顶点并删除该顶点的所有出边，重复上述过程，直至全部顶点都已输出，这样求得的拓扑序列为 \textit{ABCDEF}。每次输出一个顶点并删除该顶点的所有出边后，都发现有且仅有一个顶点无入边，因此该拓扑序列唯一。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+在执行 Dijkstra 算法时，首先初始化 dist[]，若顶点 1 到顶点 $i$（$i=2,3,4,5$）有边，就初始化为边的权值；若无边，就初始化为 $\infty$；初始化顶点集 $S$ 只含顶点 1。Dijkstra 算法每次选择一个到顶点 1 距离最近的顶点 $j$ 加入顶点集 $S$，并判断由顶点 1 绕行顶点 $j$ 后到任意一个顶点 $k$ 是否距离更短，若距离更短（dist[$j$] + arcs[$j$][$k$] < dist[$k$]），则将 dist[$x$]更新为 dist[$j$] + arcs[$j$][$k$]；重复该过程，直至所有顶点都加入顶点集 $S$。数组 dist 的变化过程如\bookxref{fig:dijkstra-dist-updates-answer-44}{下图}所示，可知将第二个顶点 5 加入顶点集 $S$ 后，数组 dist 更新为 21, 3, 14, 6。
+\end{booktext}
+\begin{bookmap}
+\booktargettop{fig:dijkstra-dist-updates-answer-44}{\input{figures/dijkstra-dist-updates-answer-44}}
+\end{bookmap}
+\bookanswer{B}
+\begin{booktext}
+在 AOE 网中，活动的时间余量 = 结束顶点的最迟开始时间 – 开始顶点的最早开始时间 – 该活动的持续时间。根据关键路径算法得到\bookxref{tab:aoe-slack-answer-45}{下表}：
+\end{booktext}
+\bookgrid{\booktargettop{tab:aoe-slack-answer-45}{%
+\begin{tabular}{c|*{5}{c|}c}
+\noalign{\hrule height .8bp}
+\makebox[83bp]{顶点编号}&\makebox[27bp]{1}&\makebox[27bp]{2}&\makebox[27bp]{3}&\makebox[27bp]{4}&\makebox[27bp]{5}&\makebox[27bp]{6}\\\hline
+最早开始时间 $v_e(i)$&0&2&5&8&9&12\\\hline
+最迟开始时间 $v_l(i)$&0&4&5&8&11&12\\
+\noalign{\hrule height .8bp}
+\end{tabular}}}
+\begin{booktext}
+$c$ 的时间余量 $=v_l(3)-v_e(2)-1=5-2-1=2$，$g$ 的时间余量 $=v_l(6)-v_e(3)-1=12-5-1=6$，$h$ 的时间余量 $=v_l(5)-v_e(4)-1=11-8-1=2$，$j$ 的时间余量 $=v_l(6)-v_e(5)-1=12-9-1=2$。
+\end{booktext}
+\bookanswer{B}
+\begin{dssidetext}[249bp]
+Prim 算法和 Kruskal 算法用于求解最小生成树，最小生成树中某顶点到其余各顶点的路径不一定具有最短路径的性质。例如，在\bookxref{fig:bfs-shortest-path-vs-mst-answer-46}{右图}求得的最小生成树中，$a$ 到 $c$ 的路径长度为 2，但原图中 $a$ 到 $c$ 的最短路径长度为 1。
+\end{dssidetext}%
+\DSSideUnnumbered{166bp}{fig:bfs-shortest-path-vs-mst-answer-46}{\input{figures/bfs-shortest-path-vs-mst-answer-46}}
+\begin{booktext}
+图的广度优先搜索算法总按距离由近到远来遍历图中的每个顶点，因此可用来求解非带权图（或各边权值均相同）的单源最短路径问题。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+若一个有向图构成环，则每个顶点的入度均不为 0。有向无环图一定存在拓扑序列，但当存在多个入度为 0 的顶点时，其拓扑序列不唯一。在无向图中，若每个顶点的度都大于或等于 2，说明从任意点出发，总能“一直走下去”（因为每到一个点，至少还有另一条边可走），由于顶点有限，走着走着必定会重复访问某个顶点，从而形成回路，选项 C 正确。BFS 算法仅适用于求解无权图（或所有边权相等）的单源最短路径，不适用于带权图（边权不等）。
+\end{booktext}
+\bookgroup{综合应用题}
+\bookanswer{\bookhei{【解答】}}
+\begin{booktext}
+这种方法是正确的。
+\end{booktext}

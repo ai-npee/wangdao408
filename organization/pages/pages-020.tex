@@ -1,0 +1,41 @@
+% Source page: pages-020
+\bookchapter{数据的表示和运算}\label{ch:data-representation}
+\bookrole{考纲内容}
+\begin{bookoutline}
+\item 数制与编码
+\bookdetail{进位计数制及其相互转换；定点数的编码表示}
+\item 运算方法和运算电路
+\bookdetail{基本运算部件：加法器；算术逻辑单元（ALU）}
+\bookdetail{加减运算：补码加减运算器；标志位的生成}
+\bookdetail{乘除运算：乘除运算的基本原理；乘法电路和除法电路的基本结构}
+\item 整数的表示和运算
+\bookdetail{无符号整数的表示和运算；有符号整数的表示和运算}
+\item 浮点数的表示和运算
+\bookdetail{浮点数的表示：IEEE 754 标准；浮点数的加减运算}
+\end{bookoutline}
+\bookrole{复习提示}
+\begin{booktext}
+本章内容较为繁杂，由于计算机采用二进制表示数据，其表示与运算机制不同于日常使用的十进制，理解起来有一定的难度。纵观历年统考真题，C 语言中 unsigned、short、int、long、float、double 等基本数据类型的表示范围、运算规则、溢出判断，以及类型转换，IEEE 754 浮点数的表示、特点与加减运算，均为考查重点，需要牢固掌握。
+
+在学习本章时，建议读者思考以下问题：
+\end{booktext}
+\begin{booksteps}
+\item 在计算机中，为什么要采用二进制来表示数据？
+\item 计算机在字长足够的情况下能够精确地表示每个数吗？若不能，请举例说明。
+\item 字长相同的情况下，浮点数和定点数的表示范围与精度有什么区别？
+\item 用移码表示浮点数的阶码有什么好处？
+\end{booksteps}
+\begin{booktext}
+建议读者在学习过程中尝试回答这些问题，本章末尾将提供参考答案。
+\end{booktext}
+\booksection{数制与编码}\label{sec:number-systems}
+\booksubsection{进位计数制及其相互转换}
+\booktrack{采用二进制编码的原因（2018）}
+\begin{booktext}
+在计算机系统内部，\bookbold{所有信息均采用二进制进行编码}，主要原因如下。
+\end{booktext}
+\begin{booksteps}
+\item 二进制只有两个状态，只需使用具有两种稳定物理状态的器件即可表示每一位，硬件实现成本较低。例如，可用高电平和低电平分别表示 1 和 0。
+\item 二进制的 1 和 0 恰好对应逻辑值“真”与“假”，为计算机实现逻辑运算和程序中的条件判断提供了直接支持。
+\item 二进制的运算规则极为简单，可通过基本的逻辑门电路高效实现各类算术与逻辑操作。
+\end{booksteps}

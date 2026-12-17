@@ -1,0 +1,50 @@
+% Source page: pages-012
+\begin{orgbullets}
+\item \bookbold{IPS}（Instructions Per Second），即每秒执行多少条指令，IPS $=$ 主频/平均 CPI。
+\end{orgbullets}
+\orgcomponent{\bookbold{CPU} 执行时间，运行一个程序所花费的时间}
+\booktrack{CPU 执行时间的相关计算（2012、2013、2014、2017、2022、2023）}
+\begin{booktext}
+\[
+\text{CPU 执行时间}=\text{CPU 时钟周期数}/\text{主频}=(\text{指令条数}\times\mathrm{CPI})\div\text{主频}
+\]
+上式表明，\bookbold{CPU} 性能（以执行时间衡量）\bookbold{取决于三个要素：指令条数、CPI 和主频}，三者之间\bookbold{存在制约关系}。例如，采用更复杂的指令集（如 CISC）可能会减少程序所需的指令条数，但往往会导致 CPU 控制逻辑更复杂，从而延长时钟周期，限制主频的提升；反之，精简指令集（如 RISC）虽然可能会增加程序所需的指令条数，但有助于缩短时钟周期、提高主频。
+\end{booktext}
+\begin{orgexample}{ex:frequency-and-cpi}
+假定计算机 M1 和 M2 具有相同的指令集体系结构，M1 的主频为 2GHz，程序 P 在 M1 上的运行时间为 10s。M2 采用新技术可使主频大幅提升，但其平均 CPI 也增加到 M1 的 1.5 倍。则 M2 的主频至少需提升到多少，才能使程序 P 在 M2 上的运行时间缩短为 6s？
+\orgsolution
+程序 P 在 M1 上的时钟周期数 $=$ 指令条数$\times$平均 CPI $=$ CPU 执行时间$\times$主频 $=10\mathrm{s}\times2\mathrm{GHz}=2\times10^{10}$。
+
+M2 的平均 CPI 为 M1 的 1.5 倍，因此程序 P 在 M2 上的时钟周期数 $=1.5\times2\times10^{10}=3\times10^{10}$。
+
+要使程序 P 在 M2 上的运行时间缩短至 6s，则 M2 所需的主频至少为
+\[
+\text{程序 P 在 M2 上的时钟周期数}\div\text{CPU 执行时间}=3\times10^{10}\div6\mathrm{s}=5\mathrm{GHz}
+\]
+由此可见，M2 的主频是 M1 的 2.5 倍，但其实际性能仅提升至 M1 的 1.67 倍。
+\end{orgexample}
+\orgcomponent{\bookbold{MIPS}（Million Instructions Per Second），每秒执行多少百万条指令}
+\booktrack{MIPS 相关的计算（2012、2013）}
+\begin{booktext}
+\[
+\mathrm{MIPS}=\text{指令条数}\div(\text{CPU 执行时间}\times10^6)=\text{主频}\div(\mathrm{CPI}\times10^6)\text{。}
+\]
+\bookbold{MIPS 用于不同机器间的性能比较存在明显缺陷}：不同机器的指令集架构各异，指令的功能强度往往不等。例如，M1 中一条指令完成的操作在 M2 上可能需要多条指令实现；同时，各机器的 CPI 与时钟周期也不同，导致同一条指令的实际执行时间差异显著。
+\end{booktext}
+\orgcomponent{\bookbold{FLOPS}（Floating-point Operations Per Second），每秒执行的浮点运算次数}
+\booktrack{浮点运算指标的概念（2011、2021）}
+\begin{orgbullets}
+\item MFLOPS（Million FLOPS）：百万（$10^6$）次浮点运算/秒。
+\item GFLOPS（Giga FLOPS）：十亿（$10^9$）次浮点运算/秒。
+\item TFLOPS（Tera FLOPS）：万亿（$10^{12}$）次浮点运算/秒。
+\item PFLOPS（Peta FLOPS）：千万亿（$10^{15}$）次浮点运算/秒。
+\item EFLOPS（Exa FLOPS）：百亿亿（$10^{18}$）次浮点运算/秒。
+\item ZFLOPS（Zetta FLOPS）：十万亿亿（$10^{21}$）次浮点运算/秒。
+\end{orgbullets}
+\booknotice[注\quad 意]{在描述存储容量、文件大小等时，K、M、G、T 通常基于 2 的幂次（如 $1\mathrm{Kb}=2^{10}\mathrm{b}$）；而在描述速率、频率等时，k、M、G、T 通常基于 10 的幂次（如 $1\mathrm{kb/s}=10^3\mathrm{b/s}$）。习惯上，前者用大写 K，后者用小写 k，但其他前缀（M、G 等）均为大写，具体含义需结合上下文判断。}
+\bookpoint{基准程序}
+\begin{booktext}
+\bookkai{基准程序}（Benchmarks）是一组专门用于性能评测的典型程序，旨在模拟真实应用场景下的负载，从而较为准确地反映系统在实际使用中的运行效率。通过在不同机器上运行相同的基准程序，并比较其执行时间，可以客观地评估和对比各系统的性能。
+
+基准程序测评的局限性：其性能常依赖于某些关键代码片段。硬件或编译器开发者可能对此进行\bookbold{针对性优化}，使这些片段执行极快，却无法代表系统处理一般负载的能力，导致评测结果失真。因此，应结合具体应用领域选择合适的基准程序，并辅以多种评测手段综合判断。
+\end{booktext}

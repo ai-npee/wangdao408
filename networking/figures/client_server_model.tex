@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.62bp,font=\wdsize{7.2}{9},>=Stealth]
+\input{figures/question_devices}
+\input{figures/ch4_exercise_devices}
+\pic[scale=1.15]at(-58,86){reviewpc};\pic[scale=1.13]at(-48,50){laptop};
+\pic[scale=1.13]at(-23,24){reviewpc};\pic[scale=1.1]at(26,12){laptop};
+\pic[scale=1.17]at(75,24){reviewpc};
+\begin{scope}[shift={(19,86)}]
+\draw[fill=black!12](-10,-12)--(-10,8)--(2,15)--(11,10)--(11,-8)--(0,-16)--cycle;
+\draw[fill=black!6](-10,8)--(0,2)--(11,10)--(2,15)--cycle;
+\draw[fill=black!21](0,2)--(0,-16)--(11,-8)--(11,10)--cycle;
+\foreach \y in {-4,-7,-10}{\draw(-9,\y+4)--(-2,\y);}
+\end{scope}
+\foreach \ax/\ay/\bx/\by in {-40/86/5/86,-34/62/4/75,-9/40/12/67,28/30/23/67,62/38/30/71}{
+\draw[Stealth-Stealth,black!59,double=white,double distance=.85bp](\ax,\ay)--(\bx,\by);}
+\foreach \x/\y/\lab in {-76/87/客户,-67/39/客户,-10/14/客户,43/4/客户,81/9/客户,43/81/服务器}{\node[inner sep=0bp]at(\x,\y){\lab};}
+\end{tikzpicture}

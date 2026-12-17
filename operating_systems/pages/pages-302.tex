@@ -1,0 +1,47 @@
+% Source p301 tail and printed p302.
+\bookquestion{\bookkai{一计算机系统利用位示图来管理磁盘文件空间。假定该磁盘组共有 100 个柱面，每个柱面有 20 个磁道，每个磁道分成 8 个盘块（扇区），每个盘块 1KB，位示图如\bookxref{tab:os-file-system-app01-bitmap}{下图}所示。}}\label{ex:os-file-system-app-01}
+\osproofexerciseimage{figures/os-file-system-app01-bitmap}{tab:os-file-system-app01-bitmap}
+\begin{osquestionsteps}
+\item 试给出位示图中位置 \((i,j)\) 与对应盘块所在的物理位置（柱面号，磁头号，扇区号）之间的计算公式。假定柱面号、磁头号、扇区号都从 0 开始编号。
+\item 试说明分配和回收一个盘块的过程。
+\end{osquestionsteps}
+\bookquestion{\bookkai{假定一个盘组共有 100 个柱面，每个柱面上有 16 个磁道，每个磁道分成 4 个扇区。}}\label{ex:os-file-system-app-02}
+\begin{osquestionsteps}
+\item 整个磁盘空间共有多少个存储块？（每个扇区对应一个存储块）
+\item 若用字长 32 位的单元来构造位示图，共需要多少个字？
+\item 位示图中第 18 个字的第 16 位对应的块号是多少？（字号和位号都从 1 开始）
+\end{osquestionsteps}
+\booksubsection{答案与解析}\label{subsec:os-file-system-solutions}
+\bookgroup{单项选择题}
+\oskeepanswer{B}
+\begin{booktext}
+从系统角度看，文件系统负责对文件的存储空间进行组织、分配，负责文件的存储并对文件进行保护、检索。从用户角度看，文件系统根据一定的格式将文件存放到存储器中适当的地方，当用户需要使用文件时，系统根据用户所给的文件名能够从存储器中找到所需要的文件。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+逻辑文件系统的功能包括对文件按名存取，进行文件目录组织管理，将文件名转换为文件描述符或文件句柄，进行存储保护，因此 4 个说法均正确。
+\end{booktext}
+\oskeepanswer{A}
+\begin{booktext}
+一个文件系统的容量不一定等于承载该文件系统的磁盘容量。一个磁盘可分为多个分区，每个分区可以有不同的文件系统，单个文件的大小不仅受磁盘剩余容量大小的限制，还受 FCB 和 FAT 表等结构的限制。利用磁盘阵列技术，一个文件系统可将数据存放到多个磁盘上。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+UNIX 采用树形目录结构，文件信息存放在索引节点中。超级块是用来描述文件系统的。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+文件存储空间管理即文件空闲空间管理。文件管理要解决的重要问题是，如何为创建文件分配存储空间，即如何找到空闲盘块，并对其管理。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+文件区占磁盘空间的大部分，因为通常的文件都较长时间地驻留在外存上，对它们的访问频率是较低的，所以对文件区管理的主要目标是提高存储空间的利用率。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+位示图方法是空闲块管理方法，用于管理磁盘空间。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+成组链接法将所有空闲盘块分成若干组，每组的第一个盘块记录下一组的空闲盘块总数和空闲盘块号。第一组的空闲盘块总数和空闲盘块号存放在内存的专用栈中，称为空闲盘块号栈。
+\end{booktext}

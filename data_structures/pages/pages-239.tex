@@ -1,0 +1,35 @@
+% Source page: pages-239; continues choice 17 and records 18–25.
+v_7\}$，$E=\{\langle v_1,v_2\rangle,\allowbreak \langle v_1,v_3\rangle,\allowbreak \langle v_1,v_4\rangle,\allowbreak \langle v_2,v_5\rangle,\allowbreak \langle v_3,v_5\rangle,\allowbreak \langle v_3,v_6\rangle,\allowbreak \langle v_5,v_7\rangle,\allowbreak \langle v_6,v_7\rangle,\allowbreak \langle v_4,v_6\rangle\}$，$G$ 的拓扑序列是（\quad）。
+\end{dsflowquestion}
+\DSGraphChoices{$\{v_1,v_3,v_4,v_6,v_2,v_5,v_7\}$}{$\{v_1,v_3,v_2,v_6,v_4,v_5,v_7\}$}{$\{v_1,v_3,v_4,v_5,v_2,v_6,v_7\}$}{$\{v_1,v_2,v_5,v_3,v_4,v_6,v_7\}$}
+\DSLongQuestion{下列哪种图的邻接矩阵是对称矩阵？（\quad）}
+\DSGraphChoices[four]{有向网}{无向图}{AOV 网}{AOE 网}
+\DSLongQuestion{若一个有向图具有有序的拓扑排序序列，则它的邻接矩阵必定为（\quad）。}
+\DSGraphChoices[four]{对称}{稀疏}{三角}{一般}
+\DSLongQuestion{用 DFS 算法遍历一个无环有向图，并在 DFS 算法退栈返回时输出相应的顶点，则输出的顶点序列是（\quad）。}
+\DSGraphChoices[four]{逆拓扑有序}{拓扑有序}{无序的}{无法确定}
+\DSLongQuestion{下列关于图的说法中，正确的是（\quad）。}
+\begin{dsromansteps}
+\item 有向图中顶点 $V$ 的度等于其邻接矩阵中第 $V$ 行中 1 的个数
+\item 无向图的邻接矩阵一定是对称矩阵，有向图的邻接矩阵一定是非对称矩阵
+\item 在带权图 $G$ 的最小生成树 $G_1$ 中，某条边的权值可能会超过未选边的权值
+\item 若有向无环图的拓扑序列唯一，则可以唯一确定该图
+\end{dsromansteps}
+\DSGraphChoices[four]{I、II 和 III}{III 和 IV}{III}{IV}
+\DSLongQuestion{\bookxref{fig:critical-path-length-question}{下图}所示的 AOE 网中，关键路径长度为（\quad）。}
+\DSGraphChoices[four]{16}{17}{18}{19}
+\begin{bookmap}
+\booktargettop{fig:critical-path-length-question}{\input{figures/critical-path-length-question}}
+\end{bookmap}
+\DSLongQuestion{若某带权图为 $G=(V,E)$，其中 $V=\{v_1,v_2,v_3,v_4,v_5,v_6,v_7,v_8,v_9,v_{10}\}$，$E=\{\langle v_1,v_2\rangle5,\allowbreak \langle v_1,v_3\rangle6,\allowbreak \langle v_2,v_5\rangle3,\allowbreak \langle v_3,v_5\rangle6,\allowbreak \langle v_3,v_4\rangle3,\allowbreak \langle v_4,v_5\rangle3,\allowbreak \langle v_4,v_7\rangle1,\allowbreak \langle v_4,v_8\rangle4,\allowbreak \langle v_5,v_6\rangle4,\allowbreak \langle v_5,v_7\rangle2,\allowbreak \langle v_6,v_{10}\rangle4,\allowbreak \langle v_7,v_9\rangle5,\allowbreak \langle v_8,v_9\rangle2,\allowbreak \langle v_9,v_{10}\rangle2\}$（注：边括号外的数据表示边上的权值），则 $G$ 的关键路径的长度为（\quad）。}
+\DSGraphChoices[four]{19}{20}{21}{22}
+\DSLongQuestion{下面关于求关键路径的说法中，不正确的是（\quad）。}
+\begingroup\kaishu
+\DSWrapChoices{求关键路径是以拓扑排序为基础的}{一个事件的最早发生时间与以该事件为始的弧的活动的最早开始时间相同}{一个事件的最迟发生时间是以该事件为尾的弧的活动的最迟开始时间与该活动的持续时间的差}{任何一个活动的持续时间的改变可能会影响关键路径的改变}
+\endgroup{}
+\DSLongQuestion{下列关于 AOE 网的关键路径的说法中，正确的是（\quad）。}
+\begin{dsromansteps}
+\item 改变网上某一关键路径上的任意一个关键活动后，必将产生不同的关键路径
+\item 关键路径上活动的时间延长多少，整个工期也就随之延长多少
+\item 缩短关键路径上任意一个关键活动的持续时间可缩短关键路径长度
+\item 缩短所有关键路径上共有的任意一个关键活动的持续时间可缩短关键路径长度

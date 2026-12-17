@@ -1,0 +1,35 @@
+% Source page: pages-176. The video QR and promotional labels are excluded by the approved method.
+\bookchapter{内存管理}\label{ch:os-memory}
+\bookrole{考纲内容}
+\begin{bookoutline}
+\item 内存管理基础
+\bookdetail{内存管理概念：逻辑地址与物理地址空间，地址变换，内存共享，内存保\\\hspace*{70bp}护，内存分配与回收}
+\bookdetail{连续分配管理方式；页式管理；段式管理；段页式管理}
+\item 虚拟内存管理
+\bookdetail{虚拟内存基本概念；请求页式管理；页框分配与回收；页置换算法}
+\bookdetail{内存映射文件（Memory-Mapped Files）；虚拟存储器性能的影响因素及改进方式}
+\end{bookoutline}
+\bookrole{复习提示}
+\begin{booktext}
+内存管理和进程管理是操作系统的核心内容，需要重点复习。本章围绕分页机制展开：通过分页管理方式在物理内存大小的基础上提高内存的利用率，再进一步引入请求分页管理方式，实现虚拟内存，使内存脱离物理大小的限制，从而提高处理器的利用率。
+\end{booktext}
+\booksection{内存管理概念}\label{sec:os-memory-fundamentals}
+\begin{booktext}
+在学习本节时，请读者思考以下问题：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{为什么要进行内存管理？}
+\item \bookkai{多级页表解决了什么问题？又会带来什么问题？}
+\end{booksteps}
+\begin{booktext}
+在学习经典的内存管理方法之前，也建议读者先尝试独立思考，提出自己的内存管理设想，并在后续学习中与经典方案进行比较。本节内容循序渐进，后一种方法通常旨在克服前一种方法的不足。希望读者勤于思考，深入比较各类方法的异同，并着重掌握页式管理。
+\end{booktext}
+\booksubsection{内存管理的基本原理和要求}\label{subsec:os-memory-principles}
+\begin{booktext}
+内存管理是操作系统中最核心、也最复杂的机制之一。尽管现代计算机的主存容量持续增长，但仍无法同时容纳所有用户进程及其所需的程序与数据。因此，操作系统必须对有限的物理内存进行合理划分，并实施高效的动态分配策略。所谓\bookkai{内存管理}（Memory Management），正是指操作系统对内存空间的组织、分配、回收以及地址映射等一系列操作。
+
+在多道程序环境下，有效的内存管理尤为重要。它不仅提升了内存的利用率，简化了用户对存储资源的使用，还能在逻辑上扩展内存空间。具体而言，内存管理的主要功能包括：
+\end{booktext}
+\begin{itemize}[nosep,label=\ensuremath{\bullet},leftmargin=31bp,labelwidth=10.4bp,labelsep=0pt,align=left]
+\item \bookkai{内存空间的分配与回收}。操作系统需实时跟踪内存使用状态，记录空闲区域，为新创建的进程分配所需空间，并在进程终止后及时回收其所占用的内存。
+\end{itemize}

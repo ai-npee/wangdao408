@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.55}{9.4},line width=.67bp,>={Stealth[length=4.4bp,width=3.3bp]},arrow/.style={->}]
+\path[use as bounding box] (-14,-16) rectangle (347,60);
+\draw (19,0) rectangle (33,52);
+\node[align=center,inner sep=0] at (26,26){三\\八\\译\\码\\器};
+\foreach \y/\v in {39/1,26/2,13/3}{\draw[arrow] (0,\y)--(19,\y); \node[anchor=east,inner sep=.6bp] at (-1.2,\y){A\v};}
+\foreach \y/\v in {47/1,37/2,27/3,5/8}{\draw[arrow] (33,\y)--(51,\y); \node[anchor=west,inner sep=.5bp] at (53,\y){Y\v};}
+\node at (41,16){\(\vdots\)};
+\node at (23,-10){(a) 译码器};
+\draw (171,1.5)--(171,44)--(183.4,38.3)--(183.4,7.3)--cycle;
+\node[rotate=90] at (177,22.7){MUX};
+\draw[arrow] (148,36)--(171,36);
+\draw[arrow] (148,10)--(171,10);
+\draw[arrow] (183.4,24)--(206,24);
+\draw[densely dashed,arrow] (178,57)--(178,41.2);
+\node[anchor=east,inner sep=.5bp] at (145.6,36){A};
+\node[anchor=east,inner sep=.5bp] at (145.6,10){B};
+\node[anchor=west,inner sep=.6bp] at (207.5,24){Y};
+\node[anchor=east,inner sep=.5bp] at (175.5,57){Select};
+\node at (177,-10){(b) 多路选择器};
+\draw (295,10.5)--(295,34.5)--(315,22.5)--cycle;
+\draw (275,22.5)--(295,22.5);
+\draw[arrow] (315,22.5)--(334,22.5);
+\draw[densely dashed,arrow] (305,48)--(305,28.4);
+\node[anchor=east,inner sep=.6bp] at (273,22.5){in};
+\node[anchor=west,inner sep=.6bp] at (335.5,22.5){out};
+\node at (305,51){EN};
+\node at (305,-10){(c) 三态门};
+\end{tikzpicture}

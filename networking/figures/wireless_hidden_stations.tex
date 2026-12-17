@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,line join=round,every node/.style={font=\fontsize{7.5bp}{8.4bp}\selectfont,inner sep=1.05bp}]
+\input{figures/wifi_icons.tex}
+\draw[dashed,line width=.55bp](-28,0)circle[radius=37.4bp];
+\draw[dashed,line width=.55bp](28,0)circle[radius=37.4bp];
+\begin{scope}[shift={(-29,2)},scale=.9]\NetWiLaptop\NetWiRadio\end{scope}
+\begin{scope}[shift={(30,2)},scale=.9]\NetWiLaptop\NetWiRadio\end{scope}
+\begin{scope}[shift={(0,4)},scale=.45]\NetWiAccessPoint\NetWiRadio\end{scope}
+\node at(-27,-10){A};
+\node at(0,-9){AP};
+\node at(31,-9){B};
+\node at(-30,-25){A的作用范围};
+\node at(29,-25){B的作用范围};
+\end{tikzpicture}%

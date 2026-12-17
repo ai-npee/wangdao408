@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.66bp,t/.style={inner sep=0bp,font=\fontsize{7.75bp}{8.7bp}\selectfont}]
+\draw(0,0)rectangle(215,15.4);
+\foreach \i in {1,2,3,4}{\draw({43*\i},0)--({43*\i},15.4);}
+\foreach \x/\k in {21.5/1,64.5/2,107.5/3,193.5/n}{
+ \node[t]at(\x,7.7){\(\mathrm{FCB}_{\k}\)};
+ \draw (\x,15.4)--(\x,36.3);
+ \draw (\x,44.55)ellipse(15.4bp and 8.25bp);
+ \node[t]at(\x,44.55){文件\(\k\)};
+}
+\node[t]at(150.5,7.7){\(\cdots\)};
+\node[t]at(150.5,44.55){\(\cdots\)};
+\end{tikzpicture}

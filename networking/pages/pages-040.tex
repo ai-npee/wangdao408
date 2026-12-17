@@ -1,0 +1,47 @@
+% Source page: pages-040
+\wdsize{10}{13.35}\relax
+宽 \(W=3.9-3.5=\mathrm{0.4MHz}\)，信号功率 \(S=\mathrm{0.14W}\)，噪声功率 \(N=\mathrm{0.02W}\)，代入得 1.2Mb/s。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+每个信号有 \(8\times2=16\) 种变化，每个码元携带 \(\log_2 16=4\) 比特信息，则信息传输速率为 \(1200\times4=\mathrm{4800b/s}\)。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+由题意知采样率为 8Hz。有 16 种变化状态的信号可携带 4 比特的数据，因此最大数据传输速率为 \(8\times4=\mathrm{32b/s}\)。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+本题给出了信道带宽、信噪比和编码方式，需要综合奈氏准则与香农定理的限制。在原始条件下：香农定理的极限速率为 \(10\times\log_2 1001\approx\mathrm{100Mb/s}\)（注意，这里的信噪比应使用无单位记法），奈氏准则的极限速率为 \(2\times10\times\log_2 32=\mathrm{100Mb/s}\)。带宽和信噪比提升后：香农定理的极限速率为 \(20\times\log_2 10001\approx\mathrm{260Mb/s}\)，奈氏准则的极限速率为 \(2\times20\times\log_2 32=\mathrm{200Mb/s}\)。由于实际速率受限于二者中的较小值，故提升后的极限速率为 200Mb/s，约为原来的 2 倍。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+采用 4 个相位，每个相位有 4 种幅度的 QAM 调制，共有 16 种信号状态，每个码元可携带 \(\log_2 16=4\) 比特信息。根据奈奎斯特定理，最大传输速率为 \(2W\times\log_2 V=2\times\mathrm{3k}\times4=\mathrm{24kb/s}\)。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+波特率（\(B\)）与数据传输速率（\(C\)）的关系为 \(C=B\times\log_2 V\)，其中 \(V\) 为码元可取的离散值个数。采用 4 种相位调制，即 \(V=4\)，每个码元携带 \(\log_2 V=\log_2 4=2\) 比特信息。因此，波特率 \(=\) 数据传输速率/每个码元所含的比特数 \(=2400/2=1200\) 波特。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+10Base-T 以太网采用曼彻斯特编码：每个码元中间有一次跳变，从低到高表示 0，从高到低表示 1（或采用相反的约定，但需保持一致）。图示波形对应的比特串可为 0011 0110 或 1100 1001。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+由香农定理可知，信道极限数据传输速率受信噪比和频率带宽限制；调制速率（波特率）也直接影响数据速率。而信号传播速率仅决定传播时延，与传输速率无关，不影响信道数据传输速率。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+编码 1 为典型的 NRZ 编码：高电平表示 1，低电平表示 0，无跳变。编码 2 在每个比特周期中间均有跳变，高-低表示 1，低-高表示 0，符合曼彻斯特编码特征。差分曼彻斯特编码在比特周期起始处有跳变表示 0，无跳变表示 1，与图不符。因此，编码 1 和编码 2 分别为 NRZ 编码和曼彻斯特编码。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+采用分贝（dB）记法时，信噪比 \(=10\log_{10}(S/N)=30\)，解得 \(S/N=1000\)。由香农定理可知，理论极限速率 \(=W\times\log_2(1+S/N)=\mathrm{8k}\times\log_2(1+1000)\)。由于 \(2^{10}=1024\approx1001\)，故 \(\log_2(1001)\approx10\)，理论速率 \(\approx8\times10=\mathrm{80kb/s}\)。实际速率为理论值的 50\%，即 \(80\times50\%=\mathrm{40kb/s}\)。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+设信号状态数为 \(V\)。无噪声信道的极限速率（奈奎斯特定理）为 \(2W\log_2 V\)；有噪声信道的极限速率（香农定理）为 \(W\log_2(1+S/N)\)。已知信噪比为 30dB，可得 \(S/N=1000\)，要求：\(2W\log_2 V\ge W\log_2(1001)\approx W\times10\)，化简得 \(\log_2 V\ge5\)，求得 \(V\ge32\)。因此，信号状态数至少为 32。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+差分曼彻斯特编码规则：\bookbold{每个比特周期起始处有电平跳变表示 0，无电平跳变表示 1}。第 1\NetProofContinue%

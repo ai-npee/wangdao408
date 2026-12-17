@@ -1,0 +1,22 @@
+% Source page: pages-008
+\begin{tikzpicture}[x=1bp,y=-1bp,>=Stealth,line width=.53bp,
+ every node/.style={inner sep=1.2bp,font=\fontsize{7.5bp}{9bp}\selectfont}]
+\path[use as bounding box](0,0)rectangle(262,101);
+\draw(50,8)--(50,100)(129,8)--(129,100);
+\node at(50,2){发送端};\node at(129,2){接收端};
+\filldraw[fill=black!52](50,15)--(129,40)--(129,63)--(50,38)--cycle;
+\node[white,rotate=-18]at(91,40){数据};
+\filldraw[fill=black!47](129,65)--(50,92)--(50,93)--(129,66)--cycle;
+\node[rotate=18]at(93,91){确认};
+\draw[densely dotted](0,15)--(50,15) (14,38)--(50,38) (30,63)--(129,63)
+ (30,65)--(129,65) (0,92)--(50,92);
+\foreach \xa/\a/\b/\z/\txt in {39/15/38/26/{t_1},39/38/63/51/{t_2},39/65/92/79/{t_4}}{
+ \draw[<->](\xa,\a)--(\xa,\b);\node[anchor=east]at({\xa-1},\z){\(\txt\)};}
+\draw[<->](23,38)--(23,92);\node[align=center]at(11,65){往返\\时延\\RTT};
+\draw[<-](130,63)--(139,53);\node at(142,52){\(t_3\)};
+\draw[<-](130,66)--(138,73);\node[align=left,anchor=west]at(141,85){忽略确认分组\\的发送时延};
+\draw[densely dotted](177,14)rectangle(260,63);
+\node[align=left,anchor=north west]at(179,18){\(t_1\)：数据分组的发送时延\\
+\(t_2,t_4\)：单向传播时延\\\(t_3\)：接收端的处理时延};
+\node at(219,55){\(\mathrm{RTT}=t_2+t_3+t_4\)};
+\end{tikzpicture}

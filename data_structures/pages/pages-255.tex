@@ -1,0 +1,28 @@
+% Source page: pages-255; applied answer 02 illustration, answer 03 and answer 04 opening.
+\begin{bookmap}
+\booktargettop{fig:kruskal-applied-answer-02}{\input{figures/kruskal-applied-answer-02}}
+\end{bookmap}
+\bookanswer{\bookhei{【解答】}}
+\begin{booktext}
+根据 Dijkstra 算法，求从顶点 1 到其余各顶点的最短路径如\bookxref{tab:dijkstra-ordered-applied-answer-03}{下表}所示。
+\end{booktext}
+\bookgrid{\booktargettop{tab:dijkstra-ordered-applied-answer-03}{%
+\setlength\tabcolsep{3bp}%
+\begin{tabular}{c|c|c|c|c|c}
+\noalign{\hrule height .8bp}
+\multirow{2}{*}{顶点}&\multicolumn{5}{c}{从顶点 1 到各终点的 \textbf{dist} 值}\\\cline{2-6}
+ &\makebox[55bp]{\textbf{第 1 轮}}&\makebox[55bp]{\textbf{第 2 轮}}&\makebox[55bp]{\textbf{第 3 轮}}&\makebox[55bp]{\textbf{第 4 轮}}&\makebox[55bp]{}\\\hhline{-|-|-|-|-|-}
+2&\cellcolor{black!17}\DSDijkstraCell{\textbf{7}\\$\boldsymbol{v_1,v_2}$}&&&&\\\hhline{-|-|-|-|-|-}
+3&\DSDijkstraCell{11\\$v_1,v_3$}&\cellcolor{black!17}\DSDijkstraCell{\textbf{11}\\$\boldsymbol{v_1,v_3}$}&&&\\\hhline{-|-|-|-|-|-}
+4&$\infty$&\DSDijkstraCell{16\\$v_1,v_2,v_4$}&\cellcolor{black!17}\DSDijkstraCell{\textbf{16}\\$\boldsymbol{v_1,v_2,v_4}$}&&\\\hhline{-|-|-|-|-|-}
+5&$\infty$&$\infty$&\DSDijkstraCell{18\\$v_1,v_3,v_5$}&\cellcolor{black!17}\DSDijkstraCell{\textbf{18}\\$\boldsymbol{v_1,v_3,v_5}$}&\\\hhline{-|-|-|-|-|-}
+6&$\infty$&$\infty$&\DSDijkstraCell{19\\$v_1,v_3,v_6$}&\DSDijkstraCell{19\\$v_1,v_3,v_6$}&\cellcolor{black!17}\DSDijkstraCell{\textbf{19}\\$\boldsymbol{v_1,v_3,v_6}$}\\\hhline{-|-|-|-|-|-}
+集合 $S$&$\boldsymbol{\{1,2\}}$&$\boldsymbol{\{1,2,3\}}$&$\boldsymbol{\{1,2,3,4\}}$&$\boldsymbol{\{1,2,3,4,5\}}$&$\boldsymbol{\{1,2,3,4,5,6\}}$\\
+\noalign{\hrule height .8bp}
+\end{tabular}}}
+\bookanswer{\bookhei{【解答】}}
+\begin{dsanswersteps}
+\DSAnswerStep{该图的邻接表表示如\bookxref{fig:aoe-adjacency-applied-answer-04}{下图}所示。}
+\begin{bookmap}
+\booktargettop{fig:aoe-adjacency-applied-answer-04}{\input{figures/aoe-adjacency-applied-answer-04}}
+\end{bookmap}

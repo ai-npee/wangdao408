@@ -1,0 +1,48 @@
+\def\orgfactpush{\booktarget{line:factorial-c02-push}}
+\def\orgfactjle{\booktarget{line:factorial-c02-jle}}
+\def\orgfactcall{\booktarget{line:factorial-c02-call}}
+\def\orgfactimul{\booktarget{line:factorial-c02-imul}}
+\def\orgfactjmp{\booktarget{line:factorial-c02-jmp}}
+\def\orgfactret{\booktarget{line:factorial-c02-ret}}
+\begin{bookannotatedcode}
+int  f1(int n){
+  ¤orgfactpush«»1     00401000    55              push  ebp
+     …          …               …
+     if(n>1)
+  11    00401018    83 7D 08 01     cmp  dword ptr [ebp+8],1
+  ¤orgfactjle«»12    0040101C    7E 17           jle  f1+35h (00401035)
+     return n*f1(n-1);
+  13    0040101E    8B 45 08        mov  eax, dword ptr [ebp+8]
+  14    00401021    83 E8 01        sub  eax, 1
+  15    00401024    50              push  eax
+  ¤orgfactcall«»16    00401025    E8 D6 FF FF FF  call f1 ( 00401000)
+     …          …               …
+  ¤orgfactimul«»19    00401030    0F AF C1        imul  eax, ecx
+  ¤orgfactjmp«»20    00401033    EB 05           jmp  f1+3Ah (0040103a)
+     else return 1;
+  21    00401035    B8 01 00 00 00  mov  eax,1
+}
+     …          …               …
+  26    00401040    3B EC           cmp  ebp, esp
+     …          …               …
+  ¤orgfactret«»30    0040104A    C3              ret
+\end{bookannotatedcode}
+\orgquestioncontinues{其中，机器级代码行包括行号、虚拟地址、机器指令和汇编指令，计算机 M 按字节编址，int 型数据占 32 位。请回答下列问题：}
+\begin{booksteps}
+\item 计算 $f(10)$ 需要调用函数 f1 多少次？执行哪条指令会递归调用 f1？
+\item 上述代码中，哪条指令是条件转移指令？哪几条指令一定会使程序转移执行？
+\item 根据\bookxref{line:factorial-c02-call}{第 16 行的 call 指令}，第 17 行指令的虚拟地址应是多少？已知\bookxref{line:factorial-c02-call}{第 16 行的 call 指令}采用相对寻址方式，该指令中的偏移量应是多少（给出计算过程）？已知\bookxref{line:factorial-c02-call}{第 16 行的 call 指令}的后 4 字节为偏移量，M 是采用大端方式还是采用小端方式？
+\item $f(13)=6227020800$，但 f1(13)的返回值为 1932053504，为什么两者不相等？要使 f1(13) 能返回正确的结果，应如何修改 f1 的源程序？
+\item \bookxref{line:factorial-c02-imul}{第 19 行的 imul 指令}（有符号整数乘）的功能是 R[eax]$\leftarrow$R[eax]$\times$R[ecx]，当乘法器输出的高、低 32 位乘积之间满足什么条件时，溢出标志 $\mathrm{OF}=1$？要使 CPU 在发生溢出时转异常处理，编译器应在 imul 指令后加一条什么指令？
+\end{booksteps}
+\bookquestion{【2019 统考真题】对于\bookxref{ex:machine-code-comprehensive-q02}{题 02}，若计算机 M 的主存地址为 32 位，采用分页存储管理方式，页大小为 4KB，则\bookxref{line:factorial-c02-push}{第 1 行的 push 指令}和\bookxref{line:factorial-c02-ret}{第 30 行的 ret 指令}是否在同一页中（说明理由）？若指令 Cache 有 64 行，采用 4 路组相联映射方式，主存块大小为 64B，则 32 位主存地址中，哪几位表示块内地址？哪几位表示 Cache 组号？哪几位表示标记（tag）信息？读取\bookxref{line:factorial-c02-call}{第 16 行的 call 指令}时，只可能在指令 Cache 的哪一组中命中（说明理由）？}\label{ex:machine-code-comprehensive-q03}
+\bookquestion{【2023 统考真题】已知计算机 M 的字长为 32 位，按字节编址，采用请求调页策略的虚拟存储管理方式，虚拟地址为 32 位，页大小为 4KB。某 C 语言程序段在计算机 M 上的部分机器级代码如下，数组 a 的定义为“int a[24][64];”，每个机器级代码行中依次包含指令序号、虚拟地址、机器指令和汇编指令。}\label{ex:machine-code-comprehensive-q04}
+\begin{center}\wdsize{8.25}{11}
+\begin{tabular}{r@{\quad}l@{\quad}l@{\quad}l}
+\rowcolor{wdcodebg}&\multicolumn{3}{l}{for ( i = 0; i $<$ 24; i++ )}\\
+1&00401072&C7 45 F8 00 00 00 00&mov [ebp-8], 0\\
+\booktarget{line:array-c04-jmp}2&\textbf{00401079}&\textbf{EB 09}&\textbf{jmp 00401084h}\\
+3&0040107B&8B 55 F8&mov eax, [ebp-8]\\
+&\ldots\ldots&\ldots\ldots&\ldots\ldots\\
+\booktarget{line:array-c04-jge}7&\textbf{00401088}&\textbf{7D 32}&\textbf{jge 004010bch}\\
+\rowcolor{wdcodebg}%

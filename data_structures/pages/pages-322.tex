@@ -1,0 +1,32 @@
+% Source page: pages-322; hash choices 11–22 (last options continue).
+\DSLongQuestion{一组记录的关键字为 $\{19,14,23,1,68,20,84,27,55,11,10,79\}$，用链地址法构造散列表，散列函数为 $H(\mathrm{key})=\mathrm{key}\bmod13$，散列地址为 1 的链中有（\quad）个记录。}
+\bookchoices[mode=four]{1}{2}{3}{4}
+\DSLongQuestion{在采用链地址法处理冲突所构成的散列表上查找某一关键字，则在查找成功的情况下，所探测的这些位置上的关键字值（\quad）；若采用线性探测法，则（\quad）。}
+\DSGraphChoices[two]{一定都是同义词}{不一定都是同义词}{都相同}{一定都不是同义词}
+\DSLongQuestion{若采用链地址法构造散列表，散列函数为 $H(\mathrm{key})=\mathrm{key}\bmod17$，则需（\bookcircled{1}）个链表。这些链的链首指针构成一个指针数组，数组的下标范围为（\bookcircled{2}）。}
+\setcounter{wdoption}{0}
+\wdrow{\makebox[13bp][l]{\bookcircled{1}}\wdoptionbox{91bp}{17}\wdoptionbox{91bp}{13}\wdoptionbox{91bp}{16}\wdoptionbox{91bp}{\bookkai{任意}}}
+\setcounter{wdoption}{0}
+\wdrow{\makebox[13bp][l]{\bookcircled{2}}\wdoptionbox{91bp}{$0\sim17$}\wdoptionbox{91bp}{$1\sim17$}\wdoptionbox{91bp}{$0\sim16$}\wdoptionbox{91bp}{$1\sim16$}}
+\DSLongQuestion{设散列表长 $m=14$，散列函数为 $H(\mathrm{key})=\mathrm{key}\mathbin{\%}11$，表中仅有 4 个结点 $H(15)=4$，$H(38)=5$，$H(61)=6$，$H(84)=7$，若采用线性探测法处理冲突，则关键字为 49 的结点地址是（\quad）。}
+\bookchoices[mode=four]{8}{3}{5}{9}
+\DSLongQuestion{现有长度为 17、初始为空的散列表 HT，散列函数 $H(\mathrm{key})=\mathrm{key}\mathbin{\%}17$，用线性探查法解决冲突。将关键字序列 26, 25, 72, 38, 8, 18, 59 依次插入 HT 后，查找 59 需探查（\quad）次。}
+\bookchoices[mode=four]{2}{3}{4}{5}
+\DSLongQuestion{现有长度为 17、初始为空的散列表 HT，散列函数 $H(\mathrm{key})=\mathrm{key}\mathbin{\%}17$，用平方探测法解决冲突：$H_i(\mathrm{key})=(H(\mathrm{key})\pm i^2)\mathbin{\%}17$。将关键字序列 6, 22, 7, 26, 9, 23 依次插入 HT 后，则关键字 23 存放在散列表中的位置是（\quad）。}
+\bookchoices[mode=four]{0}{2}{6}{15}
+\DSLongQuestion{将 10 个元素散列到 100000 个单元的散列表中，则（\quad）产生冲突。}
+\DSGraphChoices[four]{一定会}{一定不会}{仍可能会}{不确定}
+\DSLongQuestion{\bookhei{【2011 统考真题】}为提高散列表的查找效率，可以采取的正确措施是（\quad）。}
+\begin{dsromansteps}
+\item 增大装填（载）因子
+\item 设计冲突（碰撞）少的散列函数
+\item 处理冲突（碰撞）时避免产生聚集（堆积）现象
+\end{dsromansteps}
+\DSGraphChoices[four]{仅 I}{仅 II}{仅 I、II}{仅 II、III}
+\DSLongQuestion{\bookhei{【2014 统考真题】}用哈希（散列）方法处理冲突（碰撞）时可能出现堆积（聚集）现象，下列选项中，会受堆积现象直接影响的是（\quad）。}
+\DSGraphChoices[two]{存储效率}{散列函数}{装填（装载）因子}{平均查找长度}
+\DSLongQuestion{\bookhei{【2018 统考真题】}现有长度为 7、初始为空的散列表 HT，散列函数 $H(k)=k\mathbin{\%}7$，用线性探测再散列法解决冲突。将关键字 22, 43, 15 依次插入 HT 后，查找成功的平均查找长度是（\quad）。}
+\bookchoices[mode=four]{1.5}{1.6}{2}{3}
+\DSLongQuestion{\bookhei{【2019 统考真题】}现有长度为 11 且初始为空的散列表 HT，散列函数是 $H(\mathrm{key})=\mathrm{key}\mathbin{\%}7$，采用线性探查（线性探测再散列）法解决冲突。将关键字序列 87, 40, 30, 6, 11, 22, 98, 20 依次插入 HT 后，HT 查找失败的平均查找长度是（\quad）。}
+\bookchoices[mode=four]{4}{5.25}{6}{6.29}
+\DSLongQuestion{\bookhei{【2022 统考真题】}下列因素中，影响散列（哈希）方法平均查找长度的是（\quad）。}

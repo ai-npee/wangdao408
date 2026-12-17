@@ -1,0 +1,53 @@
+% Source page: pages-254; proof by cycle-removal and applied answer 02.
+\begin{booktext}
+经过“破圈法”之后，最终没有回路，因此一定可以构造出一棵生成树。下面证明这棵生成树是最小生成树。记“破圈法”生成的树为 $T$，假设 $T$ 不是最小生成树，则必然存在最小生成树 $T_0$，使得它与 $T$ 的公共边尽可能多，则将 $T_0$ 与 $T$ 取并集，得到一个图，此图中必然存在回路，“破圈法”的定义就是从回路中去除权最大的边，因此此时生成的 $T$ 的权必然是最小的，这与原假设矛盾，从而 $T$ 是最小生成树。\bookxref{fig:cycle-deletion-mst-applied-answer}{下图}说明了“破圈法”的过程：
+\end{booktext}
+\begin{bookmap}
+\booktargettop{fig:cycle-deletion-mst-applied-answer}{\input{figures/cycle-deletion-mst-applied-answer}}
+\end{bookmap}
+\bookanswer{\bookhei{【解答】}}
+\begin{dsanswersteps}
+\DSAnswerStep{该图的邻接矩阵为}
+\[
+\booktarget{eq:graph-applications-adjacency-applied-answer}
+\boldsymbol A=
+\begin{array}{r@{\;}c}
+ & \begin{array}{*{7}{c}}\makebox[12bp]{1}&\makebox[12bp]{2}&\makebox[12bp]{3}&\makebox[12bp]{4}&\makebox[12bp]{5}&\makebox[12bp]{6}&\makebox[12bp]{7}\end{array}\\[-1bp]
+ \begin{array}{r}1\\2\\3\\4\\5\\6\\7\end{array}
+ & \left[\begin{array}{*{7}{c}}
+ \makebox[12bp]{0}&\makebox[12bp]{3}&\makebox[12bp]{3}&\makebox[12bp]{6}&\makebox[12bp]{$\infty$}&\makebox[12bp]{$\infty$}&\makebox[12bp]{$\infty$}\\
+ \infty&0&4&\infty&5&\infty&\infty\\
+ \infty&\infty&0&\infty&4&\infty&\infty\\
+ \infty&\infty&\infty&0&\infty&5&\infty\\
+ \infty&\infty&\infty&\infty&0&\infty&3\\
+ \infty&\infty&3&\infty&\infty&0&7\\
+ \infty&\infty&\infty&\infty&\infty&\infty&0
+ \end{array}\right]
+\end{array}
+\]
+\begin{booktext}
+\noindent\hspace*{36bp}得到的深度优先遍历序列为 $1,2,3,5,7,4,6$。
+\end{booktext}
+\DSAnswerStep{解题思路：当某个顶点只有出弧而没有入弧时，其他顶点无法到达这个顶点，不可能与其他顶点和边构成强连通分量（这个单独的顶点构成一个强连通分量）。}
+\begin{dsgraphcircledsteps}
+\item 顶点 1 无入弧构成第一个强连通分量。删除顶点 1 及所有以之为尾的弧。
+\item 顶点 2 无入弧构成一个强连通分量。删除顶点 2 及所有以之为尾的弧。
+\item ……
+\end{dsgraphcircledsteps}
+\begin{booktext}
+\noindent\hspace*{36bp}以此类推，最后得到每个顶点都是一个强连通分量，所以强连通分量数目为 7。
+\end{booktext}
+\DSAnswerStep{该图的两个拓扑序列如下：}
+\begin{dsgraphcircledsteps}
+\item $1,2,4,6,3,5,7$
+\item $1,4,2,6,3,5,7$
+\end{dsgraphcircledsteps}
+\DSAnswerStep{若视该图为无向图：}
+\begin{booktext}
+\noindent\hspace*{36bp}用 Prim 算法生成最小生成树的过程如下：
+
+\noindent\hspace*{36bp}$1\text{–}2$，$1\text{–}3$，$3\text{–}6$，$3\text{–}5$，$5\text{–}7$，$6\text{–}4$（图略）。
+
+\noindent\hspace*{36bp}用 Kruskal 算法生成最小生成树的过程如\bookxref{fig:kruskal-applied-answer-02}{下图}所示。
+\end{booktext}
+\end{dsanswersteps}

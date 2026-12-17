@@ -1,0 +1,23 @@
+% Source page: pages-230
+\NetProofPage
+\noindent\begin{minipage}[t]{252bp}\bookfigure{figures/udp_header_fields}{UDP 数据报格式}{fig:udp-header-fields}\end{minipage}\hfill
+\begin{minipage}[t]{156bp}\bookfigure{figures/udp_port_demultiplexing}{UDP 基于端口的分用}{fig:udp-port-demultiplexing}\end{minipage}\par
+\begin{booktext}
+若接收方 UDP 发现收到的报文中的目的端口号不正确（不存在对应于端口号的应用进程），则丢弃该报文，并由 ICMP 发送\bookbold{“端口不可达”}差错报文给发送方。
+\end{booktext}
+\booksubsection{UDP 检验}\label{subsec:udp-checksum}
+\booktrack{UDP 检验的原理（2025）}
+\begin{booktext}
+在计算检验和时，要在 UDP 数据报之前增加 \bookbold{12B} 的伪首部，伪首部并不是 UDP 的真正首部。只是在计算检验和时，临时添加在 UDP 数据报的前面，得到一个临时的 UDP 数据报。检验和就是\bookbold{按照这个临时的 UDP 数据报来计算的}。伪首部既不向下传递给网络层，也不向上递交给应用层，而只是为了\bookbold{计算检验和}。\bookfigref{fig:udp-checksum-pseudo-header}给出了 UDP 数据报的首部和伪首部。
+\end{booktext}
+\bookfigure{figures/udp_checksum_pseudo_header}{UDP 数据报的首部和伪首部}{fig:udp-checksum-pseudo-header}
+\begin{booktext}
+UDP 检验和的计算方法与 IP 首部检验和基本类似。不同之处在于：IP 检验和只检验 IP 数据报的首部，而 UDP 检验和把\bookbold{首部和数据部分一起检验}。
+
+\bookbold{UDP 计算检验和的过程：在发送方}，首先将检验和字段置为全 0，然后将伪首部与 UDP 数据报视为一连串 16 位字。若 UDP 数据部分的长度为奇数个字节，则在计算时末尾补一个全 0B（该填充字节仅在计算检验和时临时添加，不影响实际发送的数据内容）。随后，按\bookbold{二进制反码规则}对所有 16 位字求和，并将结果的反码填入检验和字段后发送。\bookbold{在接收方}，将收到的 UDP 数据报与伪首部重新组合（同样在必要时补全字节），再按二进制反码求和。若无差错，则结果应为全 1（16 位全为 1）；否则说明有差错，接收方应丢弃该 UDP 数据报。
+\end{booktext}
+\booktrack{UDP 检验和的计算（2024）}
+\begin{booktext}
+\bookbold{二进制反码求和的运算规则}：\NetCircled{1} 从低位到高位逐列进行计算，\(0+0=0\)，\(0+1=1\)，\(1+1=0\) 并产生进位 1；\NetCircled{2} 若最高位相加后产生进位，则需将该进位加到结果的最低位，该过程称为回卷。以下通过一个简单示例说明，假设有以下 3 个 16 位字：
+\end{booktext}
+{\centering 01100110 01100000\par 01010101 01010101\par 10001111 00001100\par}

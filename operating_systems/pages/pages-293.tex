@@ -1,0 +1,28 @@
+% Source printed p293.
+\begin{booksteps}\setcounter{enumi}{1}
+\item FAT 的簇号为 2 个字节，即 16 比特，因此在 FAT 表中最多允许 \(2^{16}\)（65536）个表项，一个 FAT 文件最多包含 \(2^{16}\)（65536）个簇。FAT 的最大长度为 \(2^{16}\times\mathrm{2B}=\mathrm{128KB}\)。文件的最大长度是 \(2^{16}\times\mathrm{4KB}=\mathrm{256MB}\)。
+\item 在 FAT 的每个表项中存放下一个簇号。file1 的簇号 106 存放在 FAT 的 100 号表项中，簇号 108 存放在 FAT 的 106 号表项中。
+\item 先在 dir 目录文件里找到 dir1 的簇号，然后读取 48 号簇，得到 dir1 目录文件，接着找到 file1 的第一个簇号，据此在 FAT 里查找 file1 的第 5000 个字节所在的簇号，最后访问磁盘中的该簇。因此，需要访问目录文件 dir1 所在的 48 号簇，及文件 file1 的 106 号簇。
+\end{booksteps}
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item 簇大小为 4KB，每个地址项长度为 4B，因此每簇有 \(\mathrm{4KB}/\mathrm{4B}=1024\) 个地址项。最大文件的物理块数可达 \(8+1\times1024+1\times1024^2+1\times1024^3\)，每个物理块（簇）大小为 4KB，因此最大文件长度为 \((8+1\times1024+1\times1024^2+1\times1024^3)\times\mathrm{4KB}=\mathrm{32KB}+\mathrm{4MB}+\mathrm{4GB}+\mathrm{4TB}\)。
+\item 文件索引节点总个数为 \(\mathrm{1M}\times\mathrm{4KB}/\mathrm{64B}=\mathrm{64M}\)，5600B 的文件占 2 个簇，512M 个簇可存放的文件总个数为 \(\mathrm{512M}/2=\mathrm{256M}\)。可表示的文件总个数受限于文件索引节点总个数，因此能存储 64M 个大小为 5600B 的图像文件
+\item 文件 F1 的大小为 \(\mathrm{6KB}<\mathrm{4KB}\times8=\mathrm{32KB}\)，因此获取文件 F1 的最后一个簇的簇号只需要访问索引节点的直接地址项。文件 F2 大小为 40KB，\(\mathrm{4KB}\times8<\mathrm{40KB}<\mathrm{4KB}\times8+\mathrm{4KB}\times1024\)，因此获取 F2 的最后一个簇的簇号还需要读一级索引表。综上，需要的时间不相同。
+\end{booksteps}
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item 在该文件系统中，目录项由文件名和索引节点号构成。由\bookxref{fig:os-files-directory-app15-tree}{图(a)}可知，stu 目录下有两个文件，分别是 course 和 doc。由\bookxref{tab:os-files-directory-app15-inodes}{图(b)}可知，这两个文件分别对应索引节点号 2 和 10。因此，目录文件 stu 中两个目录项的内容是
+\end{booksteps}
+\begin{center}
+\noindent\booktargettop{tab:os-files-directory-answer15-stu}{\begin{tabular}{|C{62bp}|C{72bp}|}\hline
+文\enspace 件\enspace 名&索引节点号\\\hline
+course&2\\\hline
+doc&10\\\hline
+\end{tabular}}
+\end{center}
+\begin{booksteps}\setcounter{enumi}{1}
+\item 由\bookxref{tab:os-files-directory-app15-inodes}{图(b)}可知，文件 doc 和文件 course1 对应的索引节点号都是 10，说明 doc 和 course1 两个目录项共享同一个索引节点，本质上对应同一个文件。而文件 course1 存储在 30 号磁盘块，因此文件 doc 占用的磁盘块的块号 \(x\) 为 30。
+\item 需要读 2 个磁盘块。先读 course1 的索引节点所在的磁盘块，再读 course1 的内容所在的磁盘块。目录文件 course 的内容已在内存中，即 course1、course2 对应的目录项已在内存中，根据 course1 对应的目录项可以知道其索引节点号，即可读入 course1 的索引节点所在的磁盘块；根据 course1 的索引节点可知该文件存储在 30 号磁盘块，因此可再读入 course1 的内容所在的磁盘块。
+\item 存取 course2 需要使用索引节点的一级和二级间接地址项。6MB 大小的文件需要占用 \(\mathrm{6MB}/\mathrm{4KB}=1536\) 个磁盘块。直接地址项可以记录 10 个磁盘块号，一级间接地址块可以记录 \(\mathrm{4KB}/\mathrm{4B}=1024\) 个磁盘块号，二级间接地址块可以记录 \(1024\times1024\) 个磁盘块号，而 \(10+1024<1536<10+1024+1024\times1024\)。因此，6MB 大小的文件，需要使用一级间接地址项和二级间接地址项（拓展：若文件的总大小超出 \(10+1024+1024\times1024\) 块，则还需要使用三级间接地址项）。
+\end{booksteps}

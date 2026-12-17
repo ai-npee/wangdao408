@@ -1,0 +1,10 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{wdbook-viewport}[2026/12/17 candidate Raise figure destinations to graphic top]
+\@ifpackageloaded{wdbook-links}{}{\PackageError{wdbook-viewport}{Load wdbook-links first}{This is an optional dependent add-on.}}
+\newsavebox\wdview@box
+\newcommand\wdview@capture{\let\wdview@originalraised\Hy@raisedlink\let\wdview@pendinganchor\@empty\def\Hy@raisedlink##1{\def\wdview@pendinganchor{##1}}}
+\newcommand\wdview@restore{\let\Hy@raisedlink\wdview@originalraised\let\wdview@href\@currentHref}
+\newcommand\wdview@boxwithanchor[1]{\setbox\wdview@box=\hbox{#1\unskip}\penalty\@M\raisebox{\dimexpr\ht\wdview@box+2bp\relax}[0pt][0pt]{\let\@currentHref\wdview@href\wdview@pendinganchor}\box\wdview@box}
+\renewcommand\bookfigure[3]{\par\addvspace{4bp}\begingroup\centering\setcounter{wdsubfig}{0}\noindent\wdview@capture\refstepcounter{figure}\wdview@restore\label{#3}\wdview@boxwithanchor{\input{#1}}\par\nobreak\vspace{2bp}{\wdsize{9}{12}图\,\thefigure\quad #2\par}\endgroup\addvspace{3bp}}
+\newcommand\booktargettop[2]{\leavevmode\begingroup\wdview@capture\booktarget{#1}\wdview@restore\wdview@boxwithanchor{#2}\endgroup}
+\endinput

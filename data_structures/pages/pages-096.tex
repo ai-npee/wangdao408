@@ -1,0 +1,39 @@
+% Source page: pages-096; opening choices complete question 15.
+\bookchoices[mode=two]{\texttt{main()}$\to$\texttt{S(1)}$\to$\texttt{S(0)}}{\texttt{S(0)}$\to$\texttt{S(1)}$\to$\texttt{main()}}{\texttt{main()}$\to$\texttt{S(0)}$\to$\texttt{S(1)}}{\texttt{S(1)}$\to$\texttt{S(0)}$\to$\texttt{main()}}
+\DSLongQuestion{【2016 统考真题】设有如\bookxref{fig:railway-sorting-sidings}{下图}所示的火车车轨，入口和出口之间有 $n$ 条轨道，列车的行进方向均为从左至右，列车可驶入任意一条轨道。现有编号为 $1\sim9$ 的 9 列列车，驶入的次序依次是 $8,4,2,5,3,9,1,6,7$。若期望驶出的次序依次为 $1\sim9$，则 $n$ 至少是（\quad）。}
+\begin{bookmap}
+\booktargettop{fig:railway-sorting-sidings}{\input{figures/railway-sorting-sidings}}
+\end{bookmap}
+\bookchoices[mode=four]{2}{3}{4}{5}
+\bookquestion{【2017 统考真题】下列关于栈的叙述中，错误的是（\quad）。}
+\begin{dsromansteps}
+\item 采用非递归方式重写递归程序时必须使用栈
+\item 函数调用时，系统要用栈保存必要的信息
+\item 只要确定了入栈次序，即可确定出栈次序
+\item 栈是一种受限的线性表，允许在其两端进行操作
+\end{dsromansteps}
+\bookchoices[mode=four]{仅 I}{仅 I、II、III}{仅 I、III、IV}{仅 II、III、IV}
+\DSLongQuestion{【2018 统考真题】若栈 \texttt{S1} 中保存整数，栈 \texttt{S2} 中保存运算符，函数 \texttt{F()} 依次执行下述各步操作：}
+\begin{dssubquestions}
+\item 从 \texttt{S1} 中依次弹出两个操作数 \texttt{a} 和 \texttt{b}。
+\item 从 \texttt{S2} 中弹出一个运算符 \texttt{op}。
+\item 执行相应的运算 \texttt{b op a}。
+\item 将运算结果压入 \texttt{S1} 中。
+\end{dssubquestions}
+\begin{dsquestionbody}
+假定 \texttt{S1} 中的操作数依次是 $5,8,3,2$（2 在栈顶），\texttt{S2} 中的运算符依次是 \texttt{*}、\texttt{-}、\texttt{+}（\texttt{+}在栈顶）。调用 3 次 \texttt{F()} 后，\texttt{S1} 栈顶保存的值是（\quad）。
+\end{dsquestionbody}
+\bookchoices[mode=four]{$-15$}{15}{$-20$}{20}
+\bookquestion{【2024 统考真题】与表达式 $x+y*(z-u)/v$ 等价的后缀表达式是（\quad）。}
+\bookchoices[mode=four]{$xyzu-*v/+$}{$xyzu-v/*+$}{$+x/*y-zuv$}{$+x*y/-zuv$}
+\DSLongQuestion{【2025 统考真题】已知算法 A 用于检查字符串中各类括号是否匹配，A 执行过程中使用初始为空的栈保存遇到的括号。若栈的容量是 3，则下列选项中，A 不能处理的是（\quad）。}
+\bookchoices[mode=two]{{\wdsize{9.3}{13}\texttt{(a+[b+(c+d)/e]+f)+g-h}}}{{\wdsize{9.3}{13}\texttt{[a*((b+c)/(d-e)+f/g)-h]}}}{{\wdsize{9.3}{13}\texttt{[a*(b-(c-d)*e/(f+g))-h]}}}{{\wdsize{9.3}{13}\texttt{[a-(b+[c*(d+e)-f]+g+h)]}}}
+\bookgroup{综合应用题}
+\DSLongQuestion{假设一个算术表达式中包含圆括号、方括号和花括号 3 种类型的括号，编写一个算法来判别表达式中的括号是否配对，以字符“\texttt{\textbackslash0}”作为算术表达式的结束符。}
+\Needspace{72bp}
+\booksubsection{答案与解析}\label{subsec:stack-queue-applications-answers}
+\bookgroup{单项选择题}
+\bookanswer{D}
+\begin{booktext}
+缓冲区是用队列实现的，选项 A、B、C 都是栈的典型应用。
+\end{booktext}

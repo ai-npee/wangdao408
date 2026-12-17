@@ -1,0 +1,28 @@
+% Source page: pages-283; minimal unbalanced subtree, concrete insertion of 51 and repaired subtree.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.8}{9.1},every node/.style={inner sep=.6bp}]
+\tikzset{tn/.style={draw,circle,minimum size=14bp,inner sep=0bp,line width=.65bp}}
+\foreach \off/\round in {0/1,127/2,262/3}{
+ \begin{scope}[shift={(\off,0)}]
+  \node[tn](r)at(0,0){27};\node[tn](l)at(-15,-32){16};
+  \node at(-1,-15){\ifnum\round=2 $-2$\else $-1$\fi};\node at(-15,-45){0};
+  \draw(r)--(l);
+  \ifnum\round<3
+   \node[tn](a)at(17,-32){75};\node[tn](b)at(3,-59){38};\draw(r)--(a)--(b);
+   \ifnum\round=1
+    \node at(17,-45){1};\node at(3,-72){0};
+    \node[align=center]at(6,-91){插入27、16、75、38\\之后的二叉排序树};
+   \else
+    \node at(17,-45){2};\node at(3,-72){$-1$};
+    \node[tn](c)at(17,-88){51};\draw(b)--(c);\node at(17,-101){0};
+    \draw[dashed](-10,-23)rectangle(32,-108);
+   \fi
+  \else
+   \node[tn](c)at(22,-32){51};\node[tn](b)at(8,-63){38};\node[tn](a)at(37,-63){75};
+   \draw(r)--(c)--(b) (c)--(a);
+   \node at(22,-45){0};\node at(8,-76){0};\node at(37,-76){0};
+   \draw[dashed](-3,-22)rectangle(47,-80);
+  \fi
+ \end{scope}}
+\foreach \s in {44,174}{\draw[line width=.45bp](\s,-25)--({\s+41},-25)--({\s+41},-22)--({\s+47},-27)--({\s+41},-32)--({\s+41},-29)--(\s,-29)--cycle;}
+\node at(66,-19){插入51};\node at(196,-18){对最小不平衡树};\node at(196,-37){执行LR旋转};
+\end{tikzpicture}

@@ -1,0 +1,23 @@
+% Source page: pages-042
+% Five process states, with the six directed transitions of the printed graph.
+\begin{tikzpicture}[x=0.375bp,y=-0.375bp,
+  every node/.style={inner sep=0pt,outer sep=0pt,font=\fontsize{7.5bp}{8.5bp}\selectfont},
+  every path/.style={line cap=round,line join=round}]
+  \foreach \xx/\yy/\txt in {75/37/创建,267/37/就绪,529/37/运行,727/37/终止,396/120/阻塞}{
+      \draw[line width=.88bp] (\xx,\yy) ellipse [x radius=74.5,y radius=29];
+      \node at (\xx,\yy) {\txt};
+  }
+  \tikzset{osedge/.style={->,>=stealth,line width=.61bp}}
+  \draw[osedge] (149.5,37) -- (192.5,37);
+  \node at (171,16) {创建};
+  \draw[osedge] (333.6,24) -- (462.4,24);
+  \node at (396,9.5) {进程调度};
+  \draw[osedge] (465.4,52) -- (330.6,52);
+  \node at (396,38.5) {时间片到};
+  \draw[osedge] (603.5,37) -- (652.5,37);
+  \node at (627,16) {退出};
+  \draw[osedge] (476.8,57.7) -- (447.7,99.1);
+  \node at (506.5,90) {I/O请求};
+  \draw[osedge] (343.6,99.4) -- (310.2,60.6);
+  \node at (285.5,90) {I/O完成};
+\end{tikzpicture}%

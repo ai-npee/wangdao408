@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.5}{9.2},line width=.63bp,>={Stealth[length=4.2bp,width=3.25bp]},reg/.style={draw,inner sep=0,minimum height=12.5bp,line width=.68bp},flow/.style={->}]
+\path[use as bounding box] (-1,-1) rectangle (190,118);
+\draw[dashed,line width=.54bp] (0,0) rectangle (167,83.4);
+\draw[line width=.71bp] (112,89.2) rectangle (152.5,99.2);
+\draw (127,89.2)--(127,99.2);
+\node at (119.5,94.2){OP};\node[anchor=west,inner sep=1.2bp] at (152.5,94.2){IR};
+\node at (130.5,112.3){来自主存};
+\draw[flow] (131,108.3)--(131,99.2);
+\node[reg,minimum width=57.1bp,minimum height=20.7bp] (address) at (129.2,68.3){微地址形成部件};
+\node[reg,minimum width=37.5bp] (upc) at (132.1,33.8){\(\mu\)PC};
+\node[reg,minimum width=53.5bp,minimum height=20.3bp] (cm) at (55.7,24.9){控制存储器};
+\draw[line width=.69bp] (20.7,52.3) rectangle (90.4,64.3);
+\draw (62,52.3)--(62,64.3);
+\node at (41,58.3){\(\cdots\)};
+\node at (76.6,58.3){下地址};
+\node[anchor=east,inner sep=1.9bp] at (20.7,57.6){\(\mu\)IR};
+\foreach \x in {26.7,33.2,39.8,54}{\draw[flow] (\x,64.3)--(\x,92.1);}
+\node at (41,96.7){微命令};
+\node at (47.5,73.5){\(\cdots\)};
+\draw[flow] (56.5,35.05)--(56.5,52.3);
+\draw[flow] (71,64.3)--(71,69.5)--(address.west);
+\draw[flow] (120.1,89.2)--(120.1,78.65);
+\draw[flow] (173.5,72.5)--(157.75,72.5);
+\draw[flow] (173.5,64)--(157.75,64);
+\node[anchor=west,inner sep=1.2bp] at (173.5,72.5){标志};
+\node[anchor=west,inner sep=1.2bp] at (173.5,64){CLK};
+\draw[flow] (131.4,57.95)--(131.4,40.05);
+\draw[flow] (131.5,27.55)--(131.5,5.3)--(53.8,5.3)--(53.8,14.75);
+\end{tikzpicture}

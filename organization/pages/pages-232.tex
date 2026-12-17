@@ -1,0 +1,34 @@
+\bookfigure{figures/microinstruction-direct-encoding}{直接编码方式}{fig:microinstruction-direct-encoding}
+\begin{booktext}
+该方式的优点是结构简单、直观，微命令可并行发出，执行速度快；缺点是微指令字长过长，若有 $n$ 个微命令，则操作控制字段需要 $n$ 位，导致控制存储器容量急剧膨胀。
+\end{booktext}
+\orgcomponent{字段直接编码方式}
+\booktrack{字段直接控制的编码方式（2012）}
+\begin{booktext}
+如\bookfigref{fig:microinstruction-direct-field-encoding} 所示，字段直接编码将操作控制字段划分为若干互斥段。\bookbold{互斥性微命令被归入同一字段，相容性微命令则分配到不同字段。}每个字段独立编码，经译码后在其所属的互斥微命令集中激活一个微命令。各字段之间相互独立，编码含义互不影响。
+\end{booktext}
+\bookfigure{figures/microinstruction-direct-field-encoding}{字段直接编码方式}{fig:microinstruction-direct-field-encoding}
+\begin{booktext}
+微命令字段分段需遵循以下原则：
+\end{booktext}
+\begin{bookcircledsteps}
+\item 互斥性微命令应分配在同一字段，而相容性微命令应分布在不同字段。
+\item 每个字段的位数不宜过多，以避免译码电路过于复杂或引入较大延迟。
+\item 每个字段通常还需预留一个编码表示“本字段无操作”。例如，当字段长度为 3 位时，最多只能表示 7 个互斥的微命令，通常用 000 表示无操作。
+\end{bookcircledsteps}
+\begin{booktext}
+该方式显著缩短了微指令字长，但因需要译码，执行速度略低于直接编码。
+\end{booktext}
+\orgcomponent{字段间接编码方式}
+\begin{booktext}
+字段间接编码进一步压缩微指令长度。其基本思想是：\bookbold{某个微命令字段的实际含义，由另一个字段的编码共同决定。}例如，字段 A 的编码 001 本身无固定意义，只有结合字段 B 的值（如 $\mathrm{B}=0$ 表示 ALU 操作，$\mathrm{B}=1$ 表示存储器操作），才能确定 001 究竟代表加法还是写内存。
+
+这种方法可以进一步缩短微指令字长，减少控制存储器的容量需求。然而，由于译码线路更为复杂，时间开销较大，因此仅适用于特定场合。
+
+现举例说明。假设有两类互斥操作：ALU 操作（加、减、与、或，共 4 种）和存储器操作（读、写、取指、间址，共 4 种）。在这 8 个微命令中，ALU 操作彼此互斥，存储器操作彼此互斥，但 ALU 与存储器操作相容（可同时发生，如“加法 $+$ 写内存”）。直接编码需 8 位，每位对应一个微命令；字段直接编码将其分为两个字段，每个字段 3 位（含无操作状态），共需 6 位；而字段间接编码仅用一个 3 位的操作字段，再加一个 1 位的类型字段指示其类别（例如，操作字段 $=$ 001、类型字段 $=0$ 表示 ALU 加法，操作字段 $=$ 001、类型字段 $=1$ 表示主存读），总共仅需 4 位。
+\end{booktext}
+\bookpoint{微指令的地址形成方式}
+\begin{booktext}
+为保证微指令流的连续执行，每条微指令必须指明下一条微指令的地址。该地址通常在当前微指令从控制存储器中取出后立即生成，可通过以下两种基本方式形成：
+\end{booktext}
+

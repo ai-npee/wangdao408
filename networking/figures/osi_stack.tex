@@ -1,0 +1,31 @@
+% Source page: pages-018
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.65bp,>=Stealth,every node/.style={inner sep=1.35bp,font=\fontsize{7.5bp}{9bp}\selectfont}]
+\path[use as bounding box](0,0)rectangle(399,149);
+\foreach \xa in {0,348}{
+ \draw(\xa,0)rectangle +(50,129);
+ \foreach \i/\txt in {0/应用层,1/表示层,2/会话层,3/传输层,4/网络层,5/数据链路层,6/物理层}{
+ \pgfmathsetmacro\y{18.4*\i}
+ \ifnum\i>0 \draw(\xa,\y)--({\xa+50},\y);\fi
+ \node at({\xa+25},{\y+9.2}){\txt};}
+ \node at({\xa+25},145){端系统(主机)};
+}
+\foreach \xa in {82,167,256}{
+ \draw(\xa,73.6)rectangle +(54,55.2);
+ \foreach \i/\txt in {4/网络层,5/数据链路层,6/物理层}{
+ \pgfmathsetmacro\y{18.4*\i}
+ \ifnum\i>4 \draw(\xa,\y)--({\xa+54},\y);\fi
+ \node at({\xa+27},{\y+9.2}){\txt};}
+ \node at({\xa+27},145){中继系统};
+}
+\foreach \i/\t in {0/应用层协议,1/表示层协议,2/会话层协议,3/传输层协议}{
+ \pgfmathsetmacro\y{9.2+18.4*\i}
+ \draw[densely dashed,<->](50,\y)--(348,\y);\node at(184,{\y-7}){\t};
+}
+\foreach \i in {4,5,6}{
+ \pgfmathsetmacro\y{9.2+18.4*\i}
+ \foreach \a/\b in {50/82,136/167,221/256,310/348}{\draw[densely dashed,<->](\a,\y)--(\b,\y);}
+}
+\draw[densely dashed,line width=.4bp](68,70)rectangle(331,134);
+\draw(25,129)--(25,138)--(98,138)--(98,129) (121,129)--(121,138)--(180,138)--(180,129)
+ (207,129)--(207,138)--(271,138)--(271,129) (300,129)--(300,138)--(360,138)--(360,129);
+\end{tikzpicture}

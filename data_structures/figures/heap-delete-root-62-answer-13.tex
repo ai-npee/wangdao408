@@ -1,0 +1,16 @@
+\input{figures/heap-tree-vector-tools}
+\begin{tikzpicture}[dsheap]
+\begin{scope}[xscale=1.35,yscale=.82]
+ \DSHeapTree{22,34,53,12,8,46}
+ \draw[dashed](-33,10)rectangle(26,-31);
+ \draw[->]([xshift=2bp,yshift=2bp]n1.east)--([xshift=-1bp,yshift=3bp]n3.north west);
+\end{scope}
+\begin{scope}[xshift=127bp,xscale=1.35,yscale=.82]
+ \DSHeapTree{53,34,22,12,8,46}
+ \draw[dashed](1,-9)rectangle(26,-55);
+ \draw[->]([xshift=-2bp]n3.south west)--([xshift=0bp,yshift=2.5bp]n6.north);
+\end{scope}
+\begin{scope}[xshift=255bp,xscale=1.35,yscale=.82]
+ \DSHeapTree{53,34,46,12,8,22}
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,5 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,treen/.style={circle,draw,minimum size=14.4bp,inner sep=0pt,line width=.77bp}]
+\foreach \c/\x/\y in {A/17/9,B/2/29,C/32/29,D/81/3,E/81/24,F/81/45,G/177/3,H/144/22,I/177/22,J/210/22,K/129/40,L/158/40,M/194/40,N/210/40,O/226/40,P/194/58}
+ \node[treen](n\c)at(\x,\y){$\c$};
+\foreach \c/\p in {B/A,C/A,E/D,F/E,H/G,I/G,J/G,K/H,L/H,M/J,N/J,O/J,P/M}\draw(n\c)--(n\p);
+\end{tikzpicture}%

@@ -1,0 +1,40 @@
+% Source p316 tail and printed p317; answer 06 completed on p318.
+\bookquestion{\bookkai{【2012 统考真题】操作系统的 I/O 子系统通常由 4 个层次组成，每层明确定义了与邻近层次的接口，其合理的层次组织排列顺序是（\enspace）。}}\label{ex:os-io-overview-mcq-25}
+\oslongchoice{A}{用户级 I/O 软件、设备无关软件、设备驱动程序、中断处理程序}
+\oslongchoice{B}{用户级 I/O 软件、设备无关软件、中断处理程序、设备驱动程序}
+\oslongchoice{C}{用户级 I/O 软件、设备驱动程序、设备无关软件、中断处理程序}
+\oslongchoice{D}{用户级 I/O 软件、中断处理程序、设备无关软件、设备驱动程序}
+\bookquestion{\bookkai{【2017 统考真题】系统将数据从磁盘读到内存的过程包括以下操作：}}\label{ex:os-io-overview-mcq-26}
+\begin{bookcircledsteps}
+\item \bookkai{DMA 控制器发出中断请求}
+\item \bookkai{初始化 DMA 控制器并启动磁盘}
+\item \bookkai{从磁盘传输一块数据到内存缓冲区}
+\item \bookkai{执行“DMA 结束”中断服务程序}
+\end{bookcircledsteps}
+\begin{booktext}\bookkai{正确的执行顺序是（\enspace）。}\end{booktext}
+\bookchoices[mode=two]{\bookcircled{3}\(\to\)\bookcircled{1}\(\to\)\bookcircled{2}\(\to\)\bookcircled{4}}{\bookcircled{2}\(\to\)\bookcircled{3}\(\to\)\bookcircled{1}\(\to\)\bookcircled{4}}{\bookcircled{2}\(\to\)\bookcircled{1}\(\to\)\bookcircled{3}\(\to\)\bookcircled{4}}{\bookcircled{1}\(\to\)\bookcircled{2}\(\to\)\bookcircled{4}\(\to\)\bookcircled{3}}
+\bookgroup{综合应用题}
+\bookquestion{\bookkai{在某计算机系统中，时钟中断处理程序每次执行时间为 2ms（包括进程切换开销），若时钟中断频率为 60Hz，则 CPU 用于时钟中断处理的时间比率为多少？}}\label{ex:os-io-overview-app-01}
+\bookquestion{\bookkai{考虑 56kb/s 调制解调器的性能，驱动程序输出一个字符后就阻塞，当一个字符打印完毕后，产生一个中断通知阻塞的驱动程序，输出下一个字符，然后阻塞。若发消息、输出一个字符和阻塞的时间总和为 0.1ms，则由于处理调制解调器而占用的 CPU 时间比率是多少？假设每个字符有一个开始位和一个结束位，共占 10 位。}}\label{ex:os-io-overview-app-02}
+\booksubsection{答案与解析}\label{subsec:os-io-overview-solutions}
+\bookgroup{单项选择题}
+\oskeepanswer{B}
+\begin{booktext}
+可寻址是块设备的基本特征，选项 A 错误。若共享设备不是可寻址的和可随机访问的，则不能保证数据的完整性和一致性，也不能提高设备的利用率，选项 B 正确。共享设备是指一段时间内允许多个进程同时访问的设备，选项 C 错误。分配共享设备是不会引起进程死锁的，选项 D 错误。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+虚拟设备是指采用虚拟技术将一台独占设备转换为若干逻辑设备。引入虚拟设备是为了克服独占设备速度慢、利用率低的特点。这种设备并不是物理地变成共享设备，一般的独享设备也不能转换为共享设备，只是用户在使用它们时“感觉”是共享设备，是逻辑的概念。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+DMA 方式主要用于块设备，磁盘是典型的块设备。这道题也要求读者了解什么是 I/O 控制方式，选项 A、B、C 显然都不是 I/O 控制方式。
+\end{booktext}
+\oskeepanswer{A}
+\begin{booktext}
+中断寄存器位于主机内；不存在 I/O 地址寄存器；编程空间一般是由体系结构和操作系统共同决定的。控制寄存器和状态寄存器分别用于接收上层发来的命令并存放设备状态信号，是设备控制器与上层的接口；至于控制命令，它虽然是由 CPU 发出的，用来控制设备控制器，但控制命令是由设备控制器提供的，每种设备控制器都对应一组相应的控制命令。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+接口用来传输信号，I/O 逻辑即设备控制器，用来实现对设备的控制。
+\end{booktext}

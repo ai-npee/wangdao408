@@ -1,0 +1,19 @@
+% Printed body page 46, continues subsection exercises.
+\begin{bookmap}
+\def\orgmultiplymode{2}\orgmaptarget{fig:exercise-booth}{\input{figures/multiply-datapath}}
+\end{bookmap}
+\bookchoices[mode=vertical]{32 位无符号整数的乘法电路和该图没有区别}{在执行过程中，ALU 要么做加法，要么做减法，不可能执行空操作}{图中的乘积寄存器 $P$ 和乘数寄存器 $Y$ 所执行的右移是算术右移}{计算完成后，若乘积寄存器 $P$ 中的值不全为 0，则发生溢出}
+\bookquestion{某计算机采用\bookxref{fig:exercise-divider}{下图}所示的补码除法器执行 32 位补码整数除法运算，当除数寄存器 $Y$ 与余数/商寄存器 $Q$ 的初始值为（\quad）时，除法执行时间最短（$Y$、$Q$ 均为补码表示）。}\label{ex:circuits-q24}
+\begin{bookmap}
+\orgmaptarget{fig:exercise-divider}{\input{figures/division-datapath}}
+\end{bookmap}
+\bookchoices[mode=two]{$Y=\mathrm{FFFF\ FFFF}$, $Q=\mathrm{8000\ 0000}$}{$Y=\mathrm{8000\ 0000}$, $Q=\mathrm{FFFF\ FFFF}$}{$Y=\mathrm{FFFF\ FFFF}$, $Q=\mathrm{FFFF\ FFFF}$}{$Y=\mathrm{8000\ 0000}$, $Q=\mathrm{8000\ 0000}$}
+\bookquestion{【2009 统考真题】一个 C 语言程序在一台 32 位机器上运行。程序中定义了三个变量 x, y, z，其中 x 和 z 为 int 型，y 为 short 型。当 $\mathrm{x}=127,\,\mathrm{y}=-9$ 时，执行赋值语句 $\mathrm{z}=\mathrm{x}+\mathrm{y}$ 后，x, y, z 的值分别是（\quad）。}\label{ex:circuits-q25}
+\bookchoices[mode=vertical]{x = 0000007FH，y = FFF9H，z = 00000076H}{x = 0000007FH，y = FFF9H，z = FFFF0076H}{x = 0000007FH，y = FFF7H，z = FFFF0076H}{x = 0000007FH，y = FFF7H，z = 00000076H}
+\bookquestion{【2010 统考真题】假定有四个整数用 8 位补码分别表示：$r_1=\mathrm{FEH},\,r_2=\mathrm{F2H},\,r_3=\mathrm{90H},\,r_4=\mathrm{F8H}$，若将运算结果存放在一个 8 位寄存器中，则下列运算会发生溢出的是（\quad）。}\label{ex:circuits-q26}
+\bookchoices[mode=four]{$r_1\times r_2$}{$r_2\times r_3$}{$r_1\times r_4$}{$r_2\times r_4$}
+\bookquestion{【2013 统考真题】某字长为 8 位的计算机中，已知整型变量 $x$、$y$ 的机器数分别为 $[x]_{\text{补}}=1\ 1110100$，$[y]_{\text{补}}=1\ 0110000$。若整型变量 $z=2x+y/2$，则 $z$ 的机器数为（\quad）。}\label{ex:circuits-q27}
+\bookchoices[mode=four]{1 1000000}{0 0100100}{1 0101010}{溢出}
+\bookquestion{【2014 统考真题】若 $x=103$，$y=-25$，则下列表达式采用 8 位定点补码运算实现时，会发生溢出的是（\quad）。}\label{ex:circuits-q28}
+\bookchoices[mode=four]{$x+y$}{$-x+y$}{$x-y$}{$-x-y$}
+\bookquestion{【2018 统考真题】假定有符号整数采用补码表示，若 int 型变量 x 和 y 的机器数分别是 FFFF FFDFH 和 0000 0041H，则 x、y 的值及 $\mathrm{x}-\mathrm{y}$ 的机器数分别是（\quad）。}\label{ex:circuits-q29}

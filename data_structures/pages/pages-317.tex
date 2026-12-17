@@ -1,0 +1,26 @@
+% Source page: pages-317; B-tree applied answer 02 final two steps, answer 03, and Hash opening.
+\DSAnswerStep{删除 60：删除 60 后，其所在的结点元素为空，从而导致借用右兄弟结点的元素，调整后的 B 树如\bookxref{fig:b-tree-modification-applied-02-delete-60}{下图}所示。}
+\begin{bookmap}\def\DSBTStage{4}\booktargettop{fig:b-tree-modification-applied-02-delete-60}{\input{figures/b-tree-modification-applied-02}}\end{bookmap}
+\begin{dssidetext}[289bp]
+\DSAnswerStep{删除 80：删除 80 后，导致 80 所在结点的父结点与其右兄弟结点合并，这时父结点元素个数为 0，再次对父结点进行调整。将 50 与 40 合并成一个新结点，则 90, 100 所在结点为这个结点的子结点。从而构造的 B 树如\bookxref{fig:b-tree-modification-applied-02-delete-80}{下图}所示。注意，这次调整的过程实际上包含多次调整过程，希望读者对照考点讲解中的删除过程仔细思考。}
+\end{dssidetext}\def\DSBTStage{5}\DSSideUnnumbered{123bp}{fig:b-tree-modification-applied-02-delete-80}{\input{figures/b-tree-modification-applied-02}}
+\end{dsanswersteps}
+\booknotice{B 树中结点的插入、删除操作（特别是插入、删除后的结点分裂与合并）是本节的重点，也是难点，请读者务必熟练掌握。}
+\bookanswer{\bookhei{【解答】}}
+\begin{booktext}
+根据 B 树的概念，一个索引结点应适应操作系统一次读/写的物理记录大小，其大小应取不超过但最接近一个磁盘页块的大小。假设 B 树为 $m$ 阶，一个 B 树结点最多存放 $m-1$ 个关键字（5B）和对应的记录地址（5B）、$m$ 个子树指针（5B）和 1 个指示结点中的实际关键字个数的整数（2B），则有
+\[(2\times(m-1)+m)\times5+2\le4000\]
+计算结果为 $m\le267$。
+
+一个索引结点最多可以存放 $m-1=266$ 个索引项，最少可以存放 $\lceil m/2\rceil-1=133$ 个索引项。全部有 $n=20000000$ 个记录，每个记录占用空间 200B，每个页块可以存放 $4000/200=20$ 个记录，则全部记录分布在 $20000000/20=1000000$ 个页块中，最多需要占用 $1000000/133=7519$ 个磁盘页块作为 B 树索引，最少需要占用 $1000000/266=3760$ 个磁盘页块作为 B 树索引（注意 B 树与 B+树的不同，B 树所有对数据记录的索引项分布在各个层次的结点中，B+树所有对数据记录的索引项都在叶结点中）。
+\end{booktext}
+\booksection{散列（Hash）表}\label{sec:hash-tables}
+\booksubsection{散列表的基本概念}\label{subsec:hash-tables-definition}
+\begin{booktext}
+在前面介绍的线性表和树表查找中，查找记录需要进行一系列关键字比较。由于记录在表中的位置与其关键字之间不存在映射关系，因此这些结构的查找效率取决于关键字比较的次数。
+
+{\kaishu 散列函数}（也称哈希函数）是一种将关键字映射到其对应存储地址的函数，记为
+\[\mathrm{Hash}(\mathrm{key})=\mathrm{Addr}\qquad\text{或}\qquad H(\mathrm{key})=\mathrm{Addr}\]
+其中，地址可以是数组下标、索引或内存地址等。
+
+散列函数可能会将两个或两个以上不同的关键字映射到同一地址，这种现象称为{\kaishu 冲突}，这些发生冲突的不同关键字称为{\kaishu 同义词}。一方面，良好的散列函数应尽可能减少冲突的发生；另一方%

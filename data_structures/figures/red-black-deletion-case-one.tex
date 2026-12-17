@@ -1,0 +1,13 @@
+% Source page: pages-289; deletion case 1.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.5}{9},>=stealth,every node/.style={inner sep=.3bp}]
+\input{figures/red-black-figure-tools}\input{figures/red-black-deletion-rotation-tools}
+\def\rbdeletestylee{rbblack}
+\rbdeleteinit{rbblack}{rbblack}{rbgray}
+\draw[dashed,->](82,-11)--(119,-11);\node at(101,-3){情况1};
+\begin{scope}[shift={(201,0)}]
+\rbdeleteleft{rbblack}{rbgray}{rbdouble}{rbblack}{rbblack}
+\node at(-77,-26){$x$};\node at(-34,-29){新结点$w$};
+\end{scope}
+\node[rblegblack]at(280,5){};\node[anchor=west]at(288,5){黑结点};
+\node[rbleggray]at(280,-11){};\node[anchor=west]at(288,-11){红结点};
+\end{tikzpicture}

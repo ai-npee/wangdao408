@@ -1,0 +1,28 @@
+\input{figures/external-merge-tree-weight-tools}
+\begin{tikzpicture}[dsmergeweight]
+\def\treenodes#1{
+ \foreach \x/\name/\v in {0/a/0,18/b/2,36/c/3}
+  {{\DSMergeWeightedLeaf{\name}{\x}{-57}{\v}}}
+ \node[mergeleaf,dashed]at(a){0};
+ \ifnum#1=1\relax
+  \foreach \x/\name/\v in {54/d/4,72/e/5,90/f/6,108/g/7}
+   {{\DSMergeWeightedLeaf{\name}{\x}{-57}{\v}}}
+ \else
+  \ifnum#1=2\relax
+   \foreach \x/\name/\v in {42/d/4,60/e/5,78/f/6,96/g/7}
+    {{\DSMergeWeightedLeaf{\name}{\x}{-38}{\v}}}
+  \else
+   \foreach \x/\name/\v in {42/d/4,60/e/5}{\DSMergeWeightedLeaf{\name}{\x}{-38}{\v}}
+   \foreach \x/\name/\v in {62/f/6,80/g/7}{\DSMergeWeightedLeaf{\name}{\x}{-19}{\v}}
+  \fi
+ \fi
+ \DSMergeWeightedParent{p}{18}{-38}{5}{a}{b}{c}
+ \ifnum#1>1\relax\DSMergeWeightedParent{q}{42}{-19}{14}{p}{d}{e}\fi
+ \ifnum#1>2\relax\DSMergeWeightedParent{r}{61}{0}{27}{q}{f}{g}\fi}
+% Trees in this example grow from the internal node down to its children.
+\def\DSMergeWeightedParent#1#2#3#4#5#6#7{\node[mergeparent](#1)at(#2,#3){#4};\draw(#1.south)--(#5)(#1.south)--(#6)(#1.south)--(#7);}
+\treenodes{1}
+\begin{scope}[xshift=145bp]\treenodes{2}\end{scope}
+\begin{scope}[xshift=288bp]\treenodes{3}\end{scope}
+\foreach \x in {126,262}{\draw[shift={(\x,-37)}](-9,-2)--(4,-2)--(4,-5.4)--(10,0)--(4,5.4)--(4,2)--(-9,2)--cycle;}
+\end{tikzpicture}

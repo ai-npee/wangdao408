@@ -1,0 +1,25 @@
+% Source page: pages-090
+\NetProofPage
+\bookfigure{figures/carrier_sense_propagation_delay}{传播时延对载波监听的影响}{fig:carrier-sense-propagation-delay}
+\begin{booktext}
+从\bookfigref{fig:carrier-sense-propagation-delay} 可见，A 站在开始发送后\bookbold{最多经过 \(2\tau\)}（端到端往返传播时延）即可确认是否发生冲突（当 \(\delta\to0\) 时）。因此，将以太网的端到端往返传播时延 \(2\tau\) 称为\bookkai{争用期}（也称\bookkai{冲突窗口}）。每个站点在发送数据后的一小段时间内，存在冲突的可能；\bookbold{只有在争用期结束仍未检测到冲突，才能确定本次发送成功}。
+\end{booktext}
+\booktrack{CSMA/CD 协议中最短帧长的原理与计算（2009、2016、2019、2022）}
+\begin{booktext}
+现在考虑一种情况：某站发送一个很短的帧，在发送完成前未检测到冲突。但该帧在传播途中与其他帧发生冲突，导致目的站收到错误帧（并丢弃），而发送站却不知情，也不会重传。为避免此类问题，以太网规定了\bookkai{最短帧长}，即\bookbold{争用期内可发送的数据量}。若在争用期内检测到冲突，发送将中止，此时已发送的数据长度必小于最短帧长；因此，\bookbold{任何长度小于最短帧长的帧均为因冲突而异常中止的无效帧，应被丢弃}。最短帧长的计算公式为
+\[
+ \text{最短帧长}=2\times\text{最大单向传播时延}\times\text{数据传输速率}
+\]
+例如，以太网规定\bookbold{争用期为 51.2\(\mu\)s}。对于 10Mb/s 的以太网，争用期内可发送 512bit（64B）。这意味着：若某站点在\bookbold{发送前 64B 未发生冲突，则后续数据也不会冲突}（表示已成功抢占信道）；反之，\bookbold{若发生冲突，必定发生在前 64B 内}。由于检测到冲突后立即停止发送，实际发出的数据量必然小于 64B。因此，以太网规定\bookbold{最短帧长为 64B}。若实际要发送的帧小于 64B（如仅 40B），则需在数据字段后添加若干整数字节的填充字段，确保整个 MAC 帧长度不小于 64B。
+\end{booktext}
+\booktrack{CSMA/CD 协议中的退避算法机制（2023）}
+\begin{booktext}
+一旦发生冲突，若站点立即重传，极易再次冲突。CSMA/CD 采用\bookkai{截断二进制指数退避算法}来确定重传时机：冲突站点在停止发送后，推迟一个随机时间再重试。算法要点如下：
+\end{booktext}
+\begin{booksteps}
+\item 确定基本退避时间为一个\bookbold{争用期}（端到端往返传播时延 \(2\tau\)）。
+\item 从整数集合 \([0,1,\cdots,(2^k-1)]\)中随机选取一个数 \(r\)，推迟时间为 \bookbold{\(r\) 倍争用期}，即 \(2r\tau\)。其中 \(k=\min[\text{重传次数},10]\)，即重传次数\(\le10\) 时，\(k\) 等于重传次数；超过 10 次后，\(k\) 不再增大，恒为 10。
+\item \bookbold{若重传达 16 次仍失败，则判定网络过于拥塞}，放弃该帧并向高层报告错误。
+\end{booksteps}
+\begin{booktext}
+例如，首次冲突后（第 1 次重传），\(k=1\)，随机数 \(r\) 从集合 \(\{0,1\}\)中选取，推迟时间为 0 或 \(2\tau\)；若再次冲突（第 2 次重传），\(k=2\)，\(r\) 从集合 \(\{0,1,2,3\}\)中选取，推迟时间为 0, \(2\tau\), \(4\tau\)或 \(6\tau\)，以此类推。该机制使重传平均等待时间随冲突次数增加而动态增长（称为动态退避），有效降低\vadjust{\penalty-10000}\hfil\break%

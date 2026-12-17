@@ -1,0 +1,47 @@
+% Source page: pages-125
+\Needspace{230bp}
+\bookquestion{\bookkai{【2017 统考真题】某进程中有 3 个并发执行的线程 thread1, thread2 和 thread3，其伪代码\bookxref{ex:os-sync-complex-2017-code}{如下所示}。}}\label{ex:os-sync-app-22}
+\bookgrid{%
+\begin{tabular}{|p{104bp}|p{65bp}|p{64bp}|}\hline
+\booktarget{ex:os-sync-complex-2017-code}// \bookbold{复数的结构类型定义} & thread1 & thread3 \\[4bp]
+typedef struct & \{ & \{ \\[4bp]
+\{ & \hspace*{7bp}cnum w; & \hspace*{7bp}cnum w; \\[4bp]
+\hspace*{7bp}float a; & \hspace*{7bp}w = add (x, y); & \hspace*{7bp}w.a = 1; \\[4bp]
+\hspace*{7bp}float b; & \hspace*{7bp}... & \hspace*{7bp}w.b = 1; \\[4bp]
+\}\enspace cnum; & \} & \hspace*{7bp}z = add (z, w); \\[4bp]
+cnum x, y, z; // \bookbold{全局变量} & & \hspace*{7bp}y = add (y, w); \\[4bp]
+ & thread2 & \hspace*{7bp}... \\[4bp]
+// \bookbold{计算两个复数之和} & \{ & \} \\[4bp]
+cnum add (cnum p, cnum q) & \hspace*{7bp}cnum w; & \\[4bp]
+\{ & \hspace*{7bp}w = add (y, z); & \\[4bp]
+\hspace*{7bp}cnum s; & \hspace*{7bp}... & \\[4bp]
+\hspace*{7bp}s.a = p.a+q.a; & \} & \\[4bp]
+\hspace*{7bp}s.b = p.b+q.b; & & \\[4bp]
+\hspace*{7bp}return s; & & \\[4bp]
+\} & & \\\hline
+\end{tabular}}
+\begin{booktext}\leftskip=41bp\noindent\bookkai{请添加必要的信号量和 P, V [ 或 wait(), signal() ] 操作，要求确保线程互斥访问临界资源，并且最大限度地并发执行。}\end{booktext}
+\bookquestion{\bookkai{【2019 统考真题】有 \(n\)（\(n\geq3\)）名哲学家围坐在一张圆桌边，每名哲学家交替地就餐和思考。在圆桌中心有 \(m\)（\(m\geq1\)）个碗，每两名哲学家之间有一根筷子。每名哲学家必须取到一个碗和两侧的筷子后，才能就餐，进餐完毕，将碗和筷子放回原位，并继续思考。为使尽可能多的哲学家同时就餐，且防止出现死锁现象，请使用信号量的 P, V 操作[ wait(), signal()操作 ] 描述上述过程中的互斥与同步，并说明所用信号量及初值的含义。}}\label{ex:os-sync-app-23}
+\bookquestion{\bookkai{【2020 统考真题】现有 5 个操作 A、B、C、D 和 E，操作 C 必须在 A 和 B 完成后执行，操作 E 必须在 C 和 D 完成后执行，请使用信号量的 wait()、signal()操作（P、V 操作）描述上述操作之间的同步关系，并说明所用信号量及其初值。}}\label{ex:os-sync-app-24}
+\Needspace{211bp}
+\bookquestion{\bookkai{【2021 统考真题】\bookxref{tab:os-sync-interrupt-semaphores-2021}{下表}给出了整型信号量 S 的 wait()和 signal()操作的功能描述，以及采用开/关中断指令实现信号量操作互斥的两种方法。}}\label{ex:os-sync-app-25}
+\bookgrid{%
+\renewcommand\arraystretch{1.24}
+\begin{tabular}{|p{96bp}|p{96bp}|p{132bp}|}\hline
+\booktarget{tab:os-sync-interrupt-semaphores-2021}\centering 功能描述 & \centering 方法 1 & \centering\arraybackslash 方法 2 \\ \hline
+\texttt{Semaphore S;} & \texttt{Semaphore S;} & \texttt{Semaphore S;} \\
+\texttt{wait(S)\{} & \texttt{wait(S)\{} & \texttt{wait(S)\{} \\
+\hspace*{7bp}\texttt{while(S<=0);} & \hspace*{7bp}关中断; & \hspace*{7bp}关中断; \\
+\hspace*{7bp}\texttt{S=S-1;} & \hspace*{7bp}\texttt{while(S<=0);} & \hspace*{7bp}\texttt{while(S<=0)\{} \\
+\texttt{\}} & \hspace*{7bp}\texttt{S=S-1;} & \hspace*{14bp}开中断; \\
+ & \hspace*{7bp}开中断; & \hspace*{14bp}关中断; \\
+ & \texttt{\}} & \hspace*{7bp}\texttt{\}} \\
+ & & \hspace*{7bp}\texttt{S=S-1;} \\
+ & & \hspace*{7bp}开中断; \\
+ & & \texttt{\}} \\
+\texttt{signal(S)\{} & \texttt{signal(S)\{} & \texttt{signal(S)\{} \\
+\hspace*{7bp}\texttt{S=S+1;} & \hspace*{7bp}关中断; & \hspace*{7bp}关中断; \\
+\texttt{\}} & \hspace*{7bp}\texttt{S=S+1;} & \hspace*{7bp}\texttt{S=S+1;} \\
+ & \hspace*{7bp}开中断; & \hspace*{7bp}开中断; \\
+ & \texttt{\}} & \texttt{\}} \\\hline
+\end{tabular}}

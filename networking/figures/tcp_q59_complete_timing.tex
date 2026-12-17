@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.56bp,font=\wdsize{7.5}{9},>=stealth]
+\draw[line width=.83bp](0,1)--(0,84) (139,1)--(139,84);
+\node at(0,92){H};\node at(139,92){服务器};
+\draw[->](0,82)--(139,77);
+\draw[->](139,77)--(0,69);
+\draw[->](0,69)--(139,61);
+\draw[->](139,61)--(0,51);
+\draw[->](0,51)--(139,46);
+\draw[->](139,46)--(0,35);
+\draw[->](0,35)--(139,27);
+\draw[->](139,27)--(0,17);
+\draw[->](139,24.5)--(0,19.5);
+\draw[->](0,17)--(139,12);
+\draw(139,27)--(152,27) (139,24.5)--(152,24.5) (139,12)--(152,12) (0,4)--(23,4);
+\draw[decorate,decoration={brace,mirror,amplitude=2.8bp}](-3,82)--(-3,69);
+\draw[decorate,decoration={brace,mirror,amplitude=2.8bp}](-3,17)--(-3,4);
+\foreach \y/\lab in {76/建立TCP连接,66/{ACK + 发送1000B},50/发送2000B,35/FIN,18/ACK,9/2MSL}{\node[anchor=east,inner sep=.55bp]at(-12,\y){\lab};}
+\node[anchor=west]at(153,25.5){ACK + FIN};
+\node[anchor=west]at(153,12){CLOSE};
+\node[anchor=west]at(23,4){CLOSE};
+\end{tikzpicture}

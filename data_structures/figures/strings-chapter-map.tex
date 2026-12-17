@@ -1,0 +1,22 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,
+ ds branche/.style={decorate,decoration={brace,amplitude=4bp,mirror}},
+ every node/.style={font=\fontsize{7.6bp}{9bp}\selectfont,inner sep=0pt,anchor=west}]
+\node at(0,39){串};
+\draw[ds branche](17,-1)--(17,78);
+\node at(27,0){基本概念：主串、子串、串长};
+\node at(27,26){存储结构};
+\draw[ds branche](67,11)--(67,42);
+\node at(73,13){定长顺序存储};
+\node at(73,27){堆分配存储};
+\node at(73,40){块链存储};
+
+\node at(27,77){模式匹配算法};
+\draw[ds branche](81,54)--(81,111);
+\node at(86,54){暴力匹配法};
+\node at(86,80){KMP 算法};
+\node at(86,109){KMP 算法的进一步改进——\texttt{nextval} 数组};
+\draw[ds branche](125,64)--(125,96);
+\node at(130,66){部分匹配值表};
+\node at(130,80){\texttt{next} 数组};
+\node at(130,93){\texttt{next} 函数的推理过程};
+\end{tikzpicture}%

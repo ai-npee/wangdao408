@@ -1,0 +1,5 @@
+\begin{tikzpicture}[ds list diagram]
+\draw[line width=.7bp](0,-7)rectangle(211,7);
+\foreach \i in {1,2,3,4}\draw({42.2*\i},-7)--({42.2*\i},7);
+\foreach \v[count=\i from 0] in {ivex,ilink,jvex,jlink,info}\node at({42.2*\i+21.1},0){\texttt{\v}};
+\end{tikzpicture}%

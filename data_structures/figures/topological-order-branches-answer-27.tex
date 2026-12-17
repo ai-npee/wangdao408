@@ -1,0 +1,38 @@
+% Source page: pages-249; graph elimination branch tree for all three topological orders.
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,font=\wdsize{7.7}{9.3},every node/.style={inner sep=1bp}]
+\tikzset{dv/.style={circle,draw,minimum size=14bp,inner sep=0bp,line width=.65bp},stage/.style={-{Latex[open,length=6bp,width=5bp]},line width=.7bp}}
+\begin{scope}[shift={(0,128)}]
+ \foreach \id/\x/\y in {a/0/0,b/23/-14,c/51/-14,d/74/3,e/22/14}{\node[dv](\id)at(\x,\y){$\id$};}
+ \foreach \a/\b in {a/e,a/b,a/c,e/d,b/c,c/d}{\draw[->](\a)--(\b);}
+\end{scope}
+\draw[stage](102,124)--node[above]{输出$a$}(134,124);
+\begin{scope}[shift={(159,128)}]
+ \foreach \id/\x/\y in {b/0/-14,c/27/-14,d/53/3,e/0/14}{\node[dv](\id)at(\x,\y){$\id$};}
+ \foreach \a/\b in {e/d,b/c,c/d}{\draw[->](\a)--(\b);}
+\end{scope}
+\draw[stage](123,106)--node[above left]{输出$e$}(78,88);
+\draw[stage](174,101)--node[right]{输出$b$}(174,90);
+\begin{scope}[shift={(12,63)}]
+ \foreach \id/\x/\y in {b/0/0,c/29/0,d/53/18}{\node[dv](\id)at(\x,\y){$\id$};}
+ \foreach \a/\b in {b/c,c/d}{\draw[->](\a)--(\b);}
+\end{scope}
+\begin{scope}[shift={(147,61)}]
+ \foreach \id/\x/\y in {e/0/27,c/26/0,d/51/17}{\node[dv](\id)at(\x,\y){$\id$};}
+ \foreach \a/\b in {e/d,c/d}{\draw[->](\a)--(\b);}
+\end{scope}
+\draw[stage](51,59)--node[right]{输出$b$}(51,48);
+\draw[stage](163,58)--node[above left]{输出$e$}(150,43);
+\draw[stage](195,62)--node[above right]{输出$c$}(208,47);
+\begin{scope}[shift={(40,20)}]
+ \node[dv](c)at(0,0){$c$};\node[dv](d)at(24,17){$d$};\draw[->](c)--(d);
+\end{scope}
+\begin{scope}[shift={(121,17)}]
+ \node[dv](c)at(0,0){$c$};\node[dv](d)at(24,17){$d$};\draw[->](c)--(d);
+\end{scope}
+\begin{scope}[shift={(213,42)}]
+ \node[dv](e)at(0,0){$e$};\node[dv](d)at(28,-16){$d$};\draw[->](e)--(d);
+\end{scope}
+\foreach \x/\start/\first/\result in {64/27/c/aebcd,145/23/c/abecd,241/17/e/abced}{
+ \draw[stage](\x,\start)--node[right]{输出$\first$}(\x,3);
+ \node[dv]at(\x,-7){$d$}; \node[anchor=north]at(\x,-18){输出$d$, 得到\textit{\result}};}
+\end{tikzpicture}

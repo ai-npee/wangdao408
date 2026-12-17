@@ -1,0 +1,27 @@
+% Source page: pages-075
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.56bp,
+      osedge/.style={->,>=stealth},every node/.style={inner sep=.65bp,font=\fontsize{7.7bp}{9bp}\selectfont,align=center}]
+\def\osrowjobs#1{%
+  \draw (45,#1)--(110,#1) (45,#1+17.7)--(110,#1+17.7);
+  \foreach \x in {49.5,62,96.2}{\draw[line width=.73bp] (\x,#1+5.2) rectangle (\x+7,#1+11.4);}
+  \node at (82.3,#1+8) {\(\cdots\)};
+  \node[draw,line width=.76bp,minimum height=16.3bp,minimum width=44.5bp] (work) at (168.5,#1+8) {使用CPU};
+  \draw[osedge] (103.2,#1+8)--(work.west);
+  \draw[osedge] (work.east)--(226,#1+8);
+  \node[anchor=west] at (228.5,#1+8){完成};}
+\osrowjobs{0}
+\osrowjobs{38.5}
+\osrowjobs{103}
+\node at (16,10.1){第1级队列\\（FIFO）};
+\node at (16,48.5){第2级队列\\（FIFO）};
+\node at (16,111.3){第\(n\)级队列\\（时间片轮转）};
+\node at (83.7,77){\(\vdots\)};
+\foreach \y in {20.3,58.5,126.5}{\node at (125.5,\y){被剥夺};}
+\draw[osedge] (168.5,16.15)--(168.5,26);
+\draw[osedge] (168.5,26)--(38.5,26)--(38.5,47.1)--(46.8,47.1);
+\draw[osedge] (168.5,54.65)--(168.5,64);
+\draw (168.5,64)--(83.2,64);
+\draw[osedge] (83.2,92.5)--(39,92.5)--(39,110.6)--(47.8,110.6);
+\draw[osedge] (168.5,119.15)--(168.5,131.8);
+\draw[osedge] (168.5,131.8)--(39,131.8)--(39,115.7)--(47.8,115.7);
+\end{tikzpicture}%

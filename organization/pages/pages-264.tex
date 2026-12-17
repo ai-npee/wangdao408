@@ -1,0 +1,40 @@
+\bookgrid{\orgmaptarget{fig:pipeline-2019-hazard-solution}{%
+\wdsize{7.55}{9.4}\setlength\tabcolsep{1.7bp}
+\begin{tabular}{c|*{13}{c|}c}
+\toprule
+\makebox[50bp]{指\quad 令}&\makebox[18bp]{1}&\makebox[32bp]{2}&\makebox[32bp]{3}&\makebox[18bp]{4}&\makebox[18bp]{5}&\makebox[18bp]{6}&\makebox[32bp]{7}&\makebox[18bp]{8}&\makebox[18bp]{9}&\makebox[18bp]{10}&\makebox[32bp]{11}&\makebox[18bp]{12}&\makebox[18bp]{13}&\makebox[18bp]{14}\\\midrule
+add s2, s1, s0&取指&译码/取数&执行&访存&写回&&&&&&&&&\\\hline
+load s3, 0(t2)&&取指&译码/取数&执行&访存&写回&&&&&&&&\\\hline
+add s2, s2, s3&&&取指&&&&译码/取数&执行&访存&写回&&&&\\\hline
+store s2, 0(t2)&&&&&&&取指&&&&译码/取数&执行&访存&写回\\\bottomrule
+\end{tabular}}}
+\begin{booktext}
+数据冒险即数据相关，指在程序中存在必须等前一条指令执行完才能执行后一条指令的情况，此时这两条指令即为数据相关。其中 I1 和 I3、I2 和 I3、I3 和 I4 均发生了写后读相关，因此必须等相关的前一条指令执行完才能执行后一条指令。只有 I2 和 I4 不存在数据冒险。
+\end{booktext}
+\organswer{B}{ex:pipeline-q29}
+\begin{booktext}
+CPI 表示执行指令所需的时钟周期数。对于一个程序或一台机器来说，其 CPI 是指执行该程序或机器指令集中的所有指令所需的平均时钟周期数。对于单周期 CPU，令指令周期 $=$ 时钟周期，$\mathrm{CPI}=1$，说法 I 正确。对于多周期 CPU，CPU 的执行过程分成几个阶段，每个阶段用一个时钟完成，每种指令所用的时钟数可以不同，$\mathrm{CPI}>1$，说法 II 错误。对于基本流水线 CPU，让每个时钟周期流出一条指令，$\mathrm{CPI}=1$，说法 III 正确。超标量流水线 CPU 在每个时钟周期内并发执行多条独立的指令，每个时钟周期流出多条指令，$\mathrm{CPI}<1$，说法 IV 错误。
+\end{booktext}
+\organswer{C}{ex:pipeline-q30}
+\begin{booktext}
+I2 和 I1 之间存在数据冒险，I1 在 WB 段才将新值写回寄存器 R[s2]，但 I2 的 EX 段就要读 R[s2]以计算访存的有效地址，I1 在 EX 段结束时就已生成 R[s2]的新值，被存放在 EX/MEM 流水段寄存器中，采用转发技术后，可直接从该寄存器中取出数据送到 ALU 的输入端，这样 I2 执行时 ALU 用的是 R[s2]的新值，解决了 I2 和 I1 之间的数据冒险。I3 和 I2 之间存在数据冒险，属于 load-use 数据冒险，用转发技术无法解决 I3 和 I2 的数据相关问题，原因在于 I2 的功能是从内存中取数，只有在 MEM 段结束时才能从主存中得到 R[s3]的新值，但 I3 的 EX 段就要用到 R[s3]，因此无法用转发技术解决，I3 仍需阻塞一个时钟周期，等到 I2 的 MEM 段结束后，从 I2 的 MEM/WB 流水段寄存器中取到 R[s3]的新值。I4 和 I3 之间存在控制冒险，beq 指令在 EX 段设置条件码，在 MEM 段控制是否将转移地址送到 PC，这之后才能开始根据 PC 内容取指令，因此 I4 需要进行硬件阻塞。综上所述，I3 和 I4 的执行需要被阻塞，指令执行过程\bookxref{tab:pipeline-2023-hazard-solution}{如下}。
+\end{booktext}
+\bookgrid{\orgmaptarget{tab:pipeline-2023-hazard-solution}{\wdsize{7.8}{9.6}
+\begin{tabular}{c|*{11}{c|}c}
+\toprule
+I1&IF&ID&EX&MEM&WB&&&&&&&\\\hline
+I2&&IF&ID&EX&MEM&WB&&&&&&\\\hline
+I3&&&IF&ID&阻塞&EX&MEM&WB&&&&\\\hline
+I4/I5&&&&阻塞&阻塞&阻塞&阻塞&IF&ID&EX&MEM&WB\\\bottomrule
+\end{tabular}}}
+\organswer{C}{ex:pipeline-q31}
+\begin{booktext}
+对于 load-use 数据冒险，即后一条指令 y 需要使用前一条访存指令 x 从主存中取出的数据，由于指令 y 中所需的数据在指令 x 的访存阶段（MEM）结束时才可使用，即使有转发电路，指令 y 在执行阶段也无法获得所需的数据，只能通过插入 nop 指令或调整指令顺序解决。
+\end{booktext}
+\organswer{B}{ex:pipeline-q32}
+\begin{booktext}
+CPI（每条指令平均时钟周期数）受多种因素影响。发生 Cache 缺失时，CPU 可能需要等待从主存读取数据，这会插入多个空闲周期，从而显著提高程序的平均 CPI。因此 CPI 与 Cache 缺失率密切相关。选项 A、C 和 D 均正确。
+\end{booktext}
+\organswer{A}{ex:pipeline-q33}
+\begin{booktext}
+程序计数器（PC）是专用寄存器，用于存放下一条指令的地址，不属于通用寄存器组，后者

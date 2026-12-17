@@ -1,0 +1,51 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.57bp,
+ every node/.style={inner sep=0pt,outer sep=0pt,align=center,font=\wdsize{7.7}{9}},
+ sig/.style={-{Stealth[length=4.5bp,width=2.7bp]}}]
+ \ifnum\orgmemorymode=1
+  \def\orgdecoderx{166}
+  \def\orglowerleft{99}
+  \def\orglefttitle{体号}\def\orgrighttitle{体内地址}
+ \else
+  \def\orgdecoderx{64}
+  \def\orglowerleft{42}
+  \def\orglefttitle{体内地址}\def\orgrighttitle{体号}
+ \fi
+ \node at(8,2){地址};
+ \foreach \x/\i in {20/0,75/1,135/2,191/3}{
+  \draw(\x,9)rectangle(\x+23,60);
+  \foreach \y in {15.5,22,35,41.5,54}{\draw(\x,\y)--(\x+23,\y);}
+  \node[anchor=south]at(\x+11.5,6){$\mathrm{M}_{\i}$};
+  \node at(\x+11.5,28){$\vdots$};\node at(\x+11.5,47.5){$\vdots$};
+  \ifnum\orgmemorymode=1
+    \ifcase\i\def\orgstart{0}\def\orgnext{1}\def\orgend{n-1}\or
+    \def\orgstart{n}\def\orgnext{n+1}\def\orgend{2n-1}\or
+    \def\orgstart{2n}\def\orgnext{2n+1}\def\orgend{3n-1}\or
+    \def\orgstart{3n}\def\orgnext{3n+1}\def\orgend{4n-1}\fi
+  \else
+    \edef\orgstart{\i}\edef\orgnext{\number\numexpr\i+4\relax}
+    \edef\orgend{4n-\number\numexpr4-\i\relax}
+  \fi
+  \node[anchor=east]at(\x-3,12.4){$\orgstart$};
+  \node[anchor=east]at(\x-3,19.1){$\orgnext$};
+  \node[anchor=east]at(\x-3,56.3){$\orgend$};
+  \draw[sig](\x-20,69)--(\x-20,37.5)--(\x,37.5);
+ }
+ \draw(0,69)--(171,69);
+ \foreach \x in {55,115}{\fill(\x,69) circle(1.2bp);}
+ \draw[sig](\orgdecoderx,84)--(\orgdecoderx,69);
+ \draw(\orgdecoderx-22,84)rectangle(\orgdecoderx+22,97);
+ \node at(\orgdecoderx,90.5){地址译码};
+ \draw[sig](\orgdecoderx,108)--(\orgdecoderx,97);
+ \draw(\orglowerleft,108)rectangle(\orglowerleft+88,121);
+ \draw(\orglowerleft+44,108)--(\orglowerleft+44,121);
+ \node at(\orglowerleft+22,114.5){\orglefttitle};
+ \node at(\orglowerleft+66,114.5){\orgrighttitle};
+ \ifnum\orgmemorymode=1
+ \foreach \x/\first/\mid in {31.5/107/80,86.5/114/75,146.5/121/75,202.5/131/80}
+   {\draw[sig,dashed](\first,108)--(\first,\mid)--(\x,\mid)--(\x,60);}
+ \else
+ \foreach \x/\first/\mid in {31.5/94/80,86.5/101/75,146.5/108/75,202.5/115/80}
+   {\draw[sig,dashed](\first,108)--(\first,\mid)--(\x,\mid)--(\x,60);}
+ \fi
+\end{tikzpicture}%
+

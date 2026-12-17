@@ -1,0 +1,18 @@
+% Source page: pages-020
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.62bp,>=Stealth,every node/.style={inner sep=1bp,font=\fontsize{7.4bp}{9bp}\selectfont}]
+\path[use as bounding box](0,0)rectangle(222,127);
+\foreach \y/\t in {10/应用层,42/传输层,78/网际层,116/网络接口层}{
+ \node[anchor=east]at(39,\y){\t};
+}
+\foreach \l in {26,61,95}{\draw[dashed](0,\l)--(222,\l);}
+\foreach \x/\y/\t in {59/9/HTTP,111/9/SMTP,148/9/DNS,199/9/RTP,84/41/TCP,176/41/UDP,131/77/IP}{
+ \node[draw,minimum height=14bp,minimum width=27bp](n\t)at(\x,\y){\t};
+}
+\node at(85,9){\(\cdots\)};\node at(175,9){\(\cdots\)};
+\foreach \x/\i in {66/1,125/2,191/3}{
+ \node[draw,minimum height=14bp,minimum width=43bp](if\i)at(\x,116){网络接口\i};
+}
+\foreach \t/\p in {HTTP/TCP,SMTP/TCP,DNS/UDP,RTP/UDP,TCP/IP,UDP/IP}{
+ \draw[<->](n\t)--(n\p);}
+\foreach \i in {1,2,3}{\draw[<->](nIP)--(if\i);}
+\end{tikzpicture}

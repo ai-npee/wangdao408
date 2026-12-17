@@ -1,0 +1,34 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.2}{8.7},every node/.style={inner sep=.7bp},line width=.55bp,
+ losernode/.style={circle,draw,line width=.83bp,fill=white,minimum size=14.5bp,inner sep=0bp},
+ leaf/.style={draw,rectangle,minimum size=12bp,inner sep=.4bp}]
+\def\run#1#2#3{\draw({#1-6},{#2+4})--({#1-6},{#2+9})--({#1+6},{#2+9})--({#1+6},{#2-20});
+ \draw({#1-6},{#2+4})--({#1-6},{#2-20});
+ \foreach \v[count=\i from 0] in {#3}{\node at(#1,{#2-8.5*\i}){\v};}}
+\foreach \x/\champ/\root/\l/\ll/\b/\c in {0/3/1/0/4/6/a,163/1/0/4/3/15/b}{
+ \begin{scope}[xshift=\x bp]
+ \node[losernode](champ) at(0,0){\champ};
+ \node[losernode](root) at(0,-23){\root};
+ \node[losernode](l) at(-34,-42){\l};
+ \node[losernode](r) at(34,-42){2};
+ \node[losernode](ll) at(-55,-66){\ll};
+ \node[leaf](b0)at(-13,-66){10};
+ \node[leaf](b1)at(13,-66){9};
+ \node[leaf](b2)at(55,-66){20};
+ \node[leaf](b3)at(-74,-91){\b};
+ \node[leaf](b4)at(-36,-91){12};
+ \draw(champ)--(root)--(l)--(ll)--(b3)(ll)--(b4)(l)--(b0)(root)--(r)--(b1)(r)--(b2);
+ \node[anchor=south east]at(-4,5){ls[0]};
+ \node[anchor=south east]at(-4,-18){ls[1]};
+ \node[anchor=south]at(-34,-34){ls[2]};
+ \node[anchor=south]at(34,-34){ls[3]};
+ \node[anchor=south]at(-55,-57){ls[4]};
+ \ifnum\x=0\relax\node[anchor=west]at(8,0){冠军};\fi
+ \foreach \n/\xx/\yy in {0/-11/-57,1/10/-57,2/58/-57,3/-78/-83,4/-34/-83}
+   \node[anchor=south]at(\xx,\yy){b\n};
+ \run{-1}{-93}{10,15,16}\run{30}{-93}{9,18,20}\run{61}{-93}{20,22,40}
+ \ifnum\x=0\relax\run{-62}{-114}{6,15,25}\else\run{-62}{-114}{{},15,25}\fi
+ \run{-31}{-114}{12,37,48}
+ \node at(0,-144){(\c)};
+ \end{scope}
+}
+\end{tikzpicture}

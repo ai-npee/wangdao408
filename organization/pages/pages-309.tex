@@ -1,0 +1,38 @@
+\bookpoint{DMA 方式和中断方式的区别}
+\booktrack{DMA 与中断方式的对比（2013、2023）}
+\begin{booktext}
+DMA 方式和中断方式的主要区别如下：
+\end{booktext}
+\begin{bookcircledsteps}
+\item 中断方式涉及程序切换，需保存和恢复 CPU 现场；而 DMA 方式不中断现行程序，无须保存现场，除预处理和后处理外，完全不占用 CPU 资源。
+\item 中断请求只能在每条指令执行结束后被响应；而 DMA 请求可在当前总线周期结束后立即获得响应，无须等待指令完成。
+\item 中断方式的数据传送依赖 CPU 执行指令完成；DMA 方式则由专用硬件直接在主存与外设间传送数据，传输速率高，适用于高速外设的成组数据传输。
+\item 当 CPU 和 DMA 控制器同时访问主存时，DMA 请求的优先级通常更高。
+\item 中断方式具备处理异常事件的能力，而 DMA 方式仅用于大批量数据的高效传输。
+\item 从数据传送来看，中断方式由软件控制传送，DMA 方式由硬件直接完成。
+\end{bookcircledsteps}
+\booksubsection{本节习题精选}\label{subsec:io-methods-exercises}
+\bookgroup{单项选择题}
+\bookquestion{设置中断排队判优逻辑的目的是（\quad）。}\label{ex:io-methods-q01}
+\bookchoices[mode=vertical]{产生中断源编码}{使同时提出的请求中的优先级别最高者得到及时响应}{使 CPU 能方便地转入中断服务子程序}{提高中断响应速度}
+\bookquestion{下列关于中断的说法中，错误的是（\quad）。}\label{ex:io-methods-q02}
+\bookchoices[mode=vertical]{中断服务程序一般是操作系统模块}{中断向量方法可提高中断源的识别速度}{中断向量地址是中断服务程序的入口地址}{重叠处理中断的现象称为中断嵌套}
+\bookquestion{下列关于程序中断方式和 DMA 方式的叙述中，错误的是（\quad）。}\label{ex:io-methods-q03}
+\begin{orgromanlist}
+\item DMA 的优先级比程序中断的优先级要高
+\item 程序中断方式需要保存现场，DMA 方式在传输过程中不需要保存现场
+\item 程序中断方式的中断请求是为了报告 CPU 数据的传输结束，而 DMA 方式的中断请求完全是为了传送数据
+\end{orgromanlist}
+\bookchoices[mode=four]{仅 II}{II、III}{仅 III}{I、III}
+\bookquestion{下列关于程序中断方式和 DMA 方式的说法中，错误的是（\quad）。}\label{ex:io-methods-q04}
+\begin{orgromanlist}
+\item 程序中断过程是由硬件和中断服务程序共同完成的
+\item 在每条指令的执行过程中，每个总线周期要检查一次有无中断请求
+\item 检测有无 DMA 请求，一般安排在一条指令执行过程的末尾
+\item 中断服务程序的最后指令是无条件转移指令
+\item 中断响应判优是根据中断屏蔽字来确定中断的优先级
+\end{orgromanlist}
+\bookchoices[mode=four]{I、III、IV}{II、III、IV、V}{II、IV、V}{II、III、IV}
+\bookquestion{能产生 DMA 请求的总线部件是（\quad）。}\label{ex:io-methods-q05}
+\noindent\hspace*{41bp}\setcounter{orgcandidate}{0}\orgcandidate{高速外设}\quad\orgcandidate{需要与主机批量交换数据的外设}\par
+

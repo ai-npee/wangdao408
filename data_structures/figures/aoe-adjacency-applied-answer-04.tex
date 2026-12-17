@@ -1,0 +1,23 @@
+% Source page: pages-255; adjacency list nodes with indexed vertices, weights and pointer fields.
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,font=\wdsize{7.7}{9.2},every node/.style={inner sep=0bp}]
+\foreach \i/\words in {1/{2/2,3/5,5/5},2/{3/2,4/3},3/{5/1,6/3},4/{6/2},5/{7/6},6/{7/3,8/4},7/{9/4},8/{9/2},9/{}}{
+ \begin{scope}[shift={(0,{-18*(\i-1)})}]
+ \draw(0,-6)rectangle(31,6) (15.5,-6)--(15.5,6);
+ \node at(7.75,0){$V_{\i}$};
+ \ifnum\i=9 \node at(23.25,0){\char94};\else
+  \draw[->](20,0)--(43,0);
+  \foreach \neighbor/\weight[count=\n] in \words{
+   \begin{scope}[shift={({43+62*(\n-1)},0)}]
+   \draw(0,-6)rectangle(46.5,6) (15.5,-6)--(15.5,6) (31,-6)--(31,6);
+   \node at(7.75,0){\neighbor};\node at(23.25,0){\weight};
+   \ifnum\n=1\relax
+    \ifnum\i<4 \draw[->](38,0)--(62,0);\else\ifnum\i=6 \draw[->](38,0)--(62,0);\else\node at(38.75,0){\char94};\fi\fi
+   \else
+    \ifnum\i=1\relax\ifnum\n=2 \draw[->](38,0)--(62,0);\else\node at(38.75,0){\char94};\fi\else\node at(38.75,0){\char94};\fi
+   \fi
+   \end{scope}
+  }
+ \fi
+ \end{scope}
+}
+\end{tikzpicture}

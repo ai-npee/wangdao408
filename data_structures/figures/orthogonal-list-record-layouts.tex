@@ -1,0 +1,8 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp]
+\draw[line width=.78bp](0,-8)rectangle(185,8) (42,-8)--(42,8) (84,-8)--(84,8) (117,-8)--(117,8) (150,-8)--(150,8);
+\foreach \x/\v in {21/tailvex,63/headvex,100.5/hlink,133.5/tlink,167.5/(info)}\node at(\x,0){\texttt{\v}};
+\node at(92.5,-15){弧结点};
+\draw[line width=.78bp](196,-8)rectangle(312,8) (224,-8)--(224,8) (266,-8)--(266,8);
+\foreach \x/\v in {210/data,245/firstin,289/firstout}\node at(\x,0){\texttt{\v}};
+\node at(254,-15){顶点结点};
+\end{tikzpicture}%

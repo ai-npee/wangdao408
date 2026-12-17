@@ -1,0 +1,40 @@
+% Source page: pages-122; opening circled steps continue printed p121.
+\item \texttt{j=4} 时 \texttt{k=next[j-1]=next[3]=2}，观察 \texttt{S[j-1](S[3])} 与 \texttt{S[k](S[2])} 是否相等，\texttt{S[3]=b, S[2]=a, S[3]!=S[2]}。
+\begin{bookmap}
+\booktargettop{fig:kmp-answer-construction-j4}{\DSKMPAnswerCompare{1}{3}{2}}
+\end{bookmap}
+{\emergencystretch=2em 此时 \texttt{k=next[k]=1}，观察 \texttt{S[3]} 与 \texttt{S[k](S[1])} 是否相等，\texttt{S[3]=b,}\allowbreak\ \texttt{S[1]=a,}\allowbreak\ \texttt{S[3]!=S[1]}。\texttt{k=next[k]=0}。因为 \texttt{k=0}，所以 \texttt{next[j]=1}。\par}
+\begin{bookmap}
+\booktargettop{fig:kmp-answer-construction-zero}{\DSKMPAnswerCompare{2}{3}{0}}
+\end{bookmap}
+\item \texttt{j=5} 时 \texttt{k=next[j-1]=next[4]=1}，观察 \texttt{S[j-1](S[4])} 与 \texttt{S[k](S[1])} 是否相等，\texttt{S[4]=a, S[1]=a, S[4]=S[1]}，所以 \texttt{next[j]=k+1=2}。
+\begin{bookmap}
+\booktargettop{fig:kmp-answer-construction-j5}{\DSKMPAnswerCompare{3}{4}{1}}
+\end{bookmap}
+\item \texttt{j=6} 时 \texttt{k=next[j-1]=next[5]=2}，观察 \texttt{S[j-1](S[5])} 与 \texttt{S[k](S[2])} 是否相等，\texttt{S[5]=a, S[2]=a, S[5]=S[2]}，所以 \texttt{next[j]=k+1=3}。
+\begin{bookmap}
+\booktargettop{fig:kmp-answer-construction-j6}{\DSKMPAnswerCompare{3}{5}{2}}
+\end{bookmap}
+\end{bookcircledsteps}
+最后的结果为
+\bookgrid{\booktargettop{tab:kmp-answer-construction-result}{\begin{tabular}{c|*{5}{>{\centering\arraybackslash}p{23bp}|}>{\centering\arraybackslash}p{23bp}}
+\toprule 编号&1&2&3&4&5&6\\\hline
+\texttt{S}&a&a&b&a&a&c\\\hline
+\texttt{next}&0&1&2&1&2&3\\\bottomrule
+\end{tabular}}}
+也可以通过求部分匹配值表的方法来求 \texttt{next} 数组。
+\item 利用 KMP 算法的匹配过程\bookxref{fig:kmp-answer-long-match-one}{如下}。
+
+第一趟：从主串和模式串的第 1 个字符开始比较，失配时 \texttt{i=6, j=6}。
+\begin{bookmap}
+\booktargettop{fig:kmp-answer-long-match-one}{\DSKMPAnswerMatched{0}{1}{6}}
+\end{bookmap}
+第二趟：\texttt{next[6]=3}，主串当前位置和模式串的第 3 个字符继续比较，失配时 \texttt{i=9, j=6}。
+\begin{bookmap}
+\booktargettop{fig:kmp-answer-long-match-two}{\DSKMPAnswerMatched{3}{6}{9}}
+\end{bookmap}
+第三趟：\texttt{next[6]=3}，主串当前位置和模式串的第 3 个字符继续比较，匹配成功。
+\begin{bookmap}
+\booktargettop{fig:kmp-answer-long-match-three}{\DSKMPAnswerMatched{6}{9}{0}}
+\end{bookmap}
+\end{booksteps}

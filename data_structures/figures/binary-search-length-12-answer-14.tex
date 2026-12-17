@@ -1,0 +1,8 @@
+% Source page: pages-274; indexed tree 0–11 with its thirteen explicit unsuccessful leaves.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.9}{9.3},every node/.style={inner sep=0bp}]
+\tikzset{found/.style={circle,draw,minimum size=14bp,line width=.65bp},
+ fail/.style={rectangle,draw,minimum width=8bp,minimum height=11bp,line width=.65bp}}
+\foreach \id/\x/\y in {5/91/0,2/43/-19,8/158/-19,0/15/-40,3/69/-40,6/126/-40,10/188/-40,1/27/-63,4/81/-63,7/138/-63,9/175/-63,11/202/-63}{\node[found](v\id)at(\x,\y){\id};}
+\foreach \id/\x/\y in {a/0/-64,b/20/-85,c/34/-85,d/54/-64,e/74/-85,f/88/-85,g/111/-64,h/131/-85,i/145/-85,j/168/-85,k/182/-85,l/195/-85,m/209/-85}{\node[fail](\id)at(\x,\y){};}
+\foreach \a/\b in {v5/v2,v5/v8,v2/v0,v2/v3,v8/v6,v8/v10,v0/a,v0/v1,v1/b,v1/c,v3/d,v3/v4,v4/e,v4/f,v6/g,v6/v7,v7/h,v7/i,v10/v9,v10/v11,v9/j,v9/k,v11/l,v11/m}{\draw(\a)--(\b);}
+\end{tikzpicture}

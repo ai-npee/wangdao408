@@ -1,0 +1,43 @@
+% Source page: pages-036
+\begin{orgexample}{ex:complement-add-subtract}
+设字长为 8 位（含 1 位符号位），$A=15,\ B=24$，求 $[A+B]_{\text{补}}$ 和 $[A-B]_{\text{补}}$。
+\orgsolution
+$A=+0001111,\ B=+0011000$；求得 $[A]_{\text{补}}=00001111$，$[B]_{\text{补}}=00011000$，$[-B]_{\text{补}}=11101000$。则：
+
+$[A+B]_{\text{补}}=[A]_{\text{补}}+[B]_{\text{补}}=00001111+00011000=00100111$，符号位为 0，真值为 $+39$。
+
+$[A-B]_{\text{补}}=[A]_{\text{补}}+[-B]_{\text{补}}=00001111+11101000=11110111$，符号位为 1，真值为 $-9$。
+\end{orgexample}
+\bookpoint{溢出判别方法}
+\booktrack{补码运算的溢出判断（2010、2011、2014、2018、2021、2025）}
+\begin{booktext}
+补码加减运算仅在\bookbold{同号相加}或\bookbold{异号相减}时可能发生溢出。例如，两个正数相加结果为负，或一个负数减去一个正数结果为正。常用的溢出判别方法有以下三种。
+\end{booktext}
+\orgcomponent{采用一位符号位}
+\begin{booktext}
+减法运算在机器中是用加法器实现的，因此加法和减法均可统一视为两个补码数相加。溢出仅发生在参与运算的两个数符号相同，而结果符号与之不同的情况下。设参与运算的两个操作数的符号位分别为 $A_{\mathrm{s}}$ 和 $B_{\mathrm{s}}$，运算结果的符号为 $S_{\mathrm{s}}$，则溢出逻辑表达式为
+\[
+V=A_{\mathrm{s}}B_{\mathrm{s}}\overline{S_{\mathrm{s}}}+\overline{A_{\mathrm{s}}}\,\overline{B_{\mathrm{s}}}S_{\mathrm{s}}
+\]
+\end{booktext}
+\orgcomponent{采用一位符号位并结合进位情况}
+\begin{booktext}
+设符号位（最高位）产生的进位为 $C_n$，最高数值位（次高位）产生的进位为 $C_{n-1}$。若 $C_n$ 与 $C_{n-1}$ 不同，则表示溢出。溢出逻辑表达式为
+\[
+V=C_n\oplus C_{n-1}
+\]
+\end{booktext}
+\orgcomponent{采用双符号位}
+\begin{booktext}
+使用两个符号位 $S_{\mathrm{s1}}S_{\mathrm{s2}}$（$S_{\mathrm{s1}}$ 为高位符号位），若两个符号位不同，则表示溢出。$S_{\mathrm{s1}}S_{\mathrm{s2}}$ 的各种情况如下：\bookcircled{1} $S_{\mathrm{s1}}S_{\mathrm{s2}}=00$：表示结果为正数，无溢出。\bookcircled{2} $S_{\mathrm{s1}}S_{\mathrm{s2}}=01$：表示结果正溢出。\bookcircled{3} $S_{\mathrm{s1}}S_{\mathrm{s2}}=10$：表示结果负溢出。\bookcircled{4} $S_{\mathrm{s1}}S_{\mathrm{s2}}=11$：表示结果为负数，无溢出。溢出逻辑表达式为
+\[
+V=S_{\mathrm{s1}}\oplus S_{\mathrm{s2}},
+\]
+在上述三种方法中，若 $V=0$，则表示无溢出；若 $V=1$，则表示有溢出。
+\end{booktext}
+\bookpoint{加减运算电路}
+\booktrack{补码加法器的实现原理（2011）}
+\begin{booktext}
+在计算机中，无论是无符号数还是有符号数的加减运算，均采用同一套硬件电路实现，即“\bookbold{一套电路，两种语义}”。\bookfigref{fig:add-subtract} 所示为一个加减运算部件，其输入端包括两个 $n$ 位操作数 $X$ 和 $Y$，以及一个控制信号 Sub。其中，$Y$ 分成两路：一路直接接入二选一多路选择器（MUX），另一路经 $n$ 位反相器后接入同一选择器。控制信号 Sub 不仅决定选择哪一路数据进入加法器，还在执行减法时作为最低位的进位输入。输出端包括 $n$ 位运算结果 $F$ 以及各类标志位。
+\end{booktext}
+\bookfigure{figures/add-subtract}{加减运算部件}{fig:add-subtract}

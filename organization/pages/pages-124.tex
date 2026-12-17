@@ -1,0 +1,39 @@
+中的比例为 $6\%\times85\%=5.1\%$。全局命中率 $=\text{L1 命中率}+\text{L2 命中比例}=94\%+5.1\%=99.1\%$。
+\end{booktext}
+\organswer{A}{ex:cache-q12}
+\begin{booktext}
+当 $K=1$ 时，每组仅含 1 块，主存块只能映射到唯一 Cache 位置，属于直接映射，选项 A 正确，选项 B 错误。当 $K=M$ 时所有块组成一组，即全相联映射，选项 C 错误。若 Cache 共 $M$ 块、每组 $K$ 块，则组数为 $M/K$，应称为 $K$ 路组相联，而非“$M/K$ 路”，故选项 D 错误。
+\end{booktext}
+\organswer{C}{ex:cache-q13}
+\begin{booktext}
+LRU 算法根据程序访问局部性原理选择近期使用得最少的存储块作为替换的块。
+\end{booktext}
+\organswer{D}{ex:cache-q14}
+\begin{booktext}
+Cache 采用随机替换算法和全写法，因此无须脏位和替换算法控制位，每行仅需标记字段和 1 位有效位。Cache 共 64 块，直接映射下每块对应一组，故有 64 个标记项。主存容量是 Cache 容量的 4096 倍，即 $2^{12}$ 倍，说明主存地址比 Cache 地址多 12 位，这 12 位即为标记字段长度。因此每个标记项含 12 位标记 $+$ 1 位有效位 $=$ 13 位，标记阵列总大小为 $64\times13\text{bit}$。
+\end{booktext}
+\organswer{C}{ex:cache-q15}
+\begin{booktext}
+块大小为 16B，所以块内地址字段为 4 位；Cache 容量为 128KB，采用 8 路组相联，共有 $128\text{KB}\div(16\text{B}\times8)=1024$ 组，组号字段为 10 位；剩下的为标记字段。1234567H 转换为二进制数 0001 0010 0011 0100 0101 0110 0111，标记字段对应高 14 位，即 048DH。
+\end{booktext}
+\organswer{A}{ex:cache-q16}
+\begin{booktext}
+先写出主存地址的二进制形式，然后分析 Cache 块内地址、Cache 字块地址和主存字块标记。主存地址的二进制数 0011 0101 0011 0000 0001，根据直接映射的地址结构，字块内地址为低 5 位（每个字块 32B，$2^5=32$，因此为 5 位），主存字块标记为高 6 位（$1\text{MB}/16\text{KB}=64$，$2^6=64$，因此为 6 位），其余 01 0011 000 即为 Cache 字块地址，转换为十进制数 152。
+\end{booktext}
+\organswer{C}{ex:cache-q17}
+\begin{booktext}
+当 CPU 访存时，先要到 Cache 中查看该主存地址是否在 Cache 中，所以发送的是主存物理地址。只有在虚拟存储器中，CPU 发出的才是虚拟地址，这里并未指出是虚拟存储系统。磁盘地址是外存地址，外存中的程序由操作系统调入主存中，然后在主存中执行，因此 CPU 不可能直接访问磁盘。
+\end{booktext}
+\organswer{C}{ex:cache-q18}
+\begin{booktext}
+对于逻辑地址，因为 $8=2^3$ 页，所以表示页号的地址有 3 位，又因为每页有 $1024=2^{10}\text{B}$，所以页内地址有 10 位，因此逻辑地址共 13 位。
+
+对于物理地址，块内地址和页内地址一样有 10 位，内存至少有 $32=2^5$ 个物理块，所以表示块号的地址至少有 5 位，因此物理地址至少有 15 位。
+\end{booktext}
+\organswer{B}{ex:cache-q19}
+\begin{booktext}
+组相联映射的主存地址结构为：标记 $+$ Cache 组号 $+$ 块内地址。Cache 块大小增加一倍，则字块内地址的位数增加 1 位。Cache 组数 $=(\text{Cache 总容量}/\text{Cache 块大小})/n$，所以 Cache 组数减少一半；Cache 组号 $=$ 主存块号 MOD Cache 组数，所以 Cache 组号也减少 1 位。主存总容量不变，则主存地址总长度不变，字块内地址和 Cache 组号一个增 1 位，一个减 1 位，因此标记字段的位数不变。
+\end{booktext}
+\organswer{B}{ex:cache-q20}
+\begin{booktext}
+块大小为 $16\text{B}=2^4\text{B}$，所以块内地址占 4 位。若采用直接映射方式，Cache 共 16 行，主存地址的第 5～8 位为 Cache 行号，Cache 行号 $=\text{主存块号}\%\text{Cache 总行数}=(\text{主存地址}/16)\%16$，选项 B 的地址 48 和 308 的 Cache 行号均为 3，产生冲突。若采用 2 路组相联映射方式，共有 $16/2=

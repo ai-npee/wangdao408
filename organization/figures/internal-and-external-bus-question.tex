@@ -1,0 +1,88 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.25}{9.0},line width=.59bp,>={Stealth[length=4bp,width=3.15bp]},flow/.style={->},reg/.style={draw,inner sep=0,minimum width=18.5bp,minimum height=9.5bp},ctrl/.style={->}]
+\path[use as bounding box] (-34,-1) rectangle (292,237);
+\draw (70,208) rectangle (267,236);
+\node at (168.5,230.6){存储器(M)};
+\foreach \x/\t in {98.5/MemR,149/MemW,195/Data,233.5/Addr}{
+\node at (\x,214){\t}; \draw[flow] (\x,194.5)--(\x,208);}
+\foreach \y/\t in {192/CB,176/DB,160/AB}{
+\draw (0,\y)--(5.9,\y+5.8)--(5.9,\y+2)--(284.5,\y+2)--(284.5,\y+5.8)--(290.3,\y)--(284.5,\y-5.8)--(284.5,\y-2)--(5.9,\y-2)--(5.9,\y-5.8)--cycle;
+\node at (273.3,\y+5){\t};}
+\draw[flow] (195,190)--(195,178);
+\draw (228.5,190)--(228.5,178) (228.5,174)--(228.5,162);
+\node[reg,minimum width=26.2bp] (mar) at (46.7,136){MAR};
+\node[reg,minimum width=26.3bp] (mdr) at (159,136.3){MDR};
+\draw[flow] (45.5,140.75)--(45.5,158);
+\draw[ctrl] (75.5,136)--(mar.east);
+\node[anchor=west,inner sep=0] at (76.3,136){MARin};
+\draw[flow] (45.5,114.1)--(45.5,131.25);
+\draw[flow] (149.6,114.1)--(149.6,131.55);
+\draw[flow] (168.5,174)--(168.5,141.05);
+\draw[flow] (149.6,141.05)--(149.6,158);
+\draw[flow] (149.6,162)--(149.6,174);
+\draw[fill=white] (146.3,145.8)--(152.9,145.8)--(149.6,151.8)--cycle;
+\draw (146.3,148.3)--(140.5,148.3);
+\node[anchor=east,inner sep=0] at (141,148.1){MDRoutE};
+\draw[ctrl] (133.3,132.8)--(mdr.west);
+\node[anchor=east,inner sep=0] at (132.4,132){MDRin};
+\draw[ctrl] (183.6,131.4)--(mdr.east);
+\node[anchor=west,inner sep=.22bp] at (184.3,131.8){MDRinE};
+\draw[flow] (168.5,131.55)--(168.5,114.1);
+\draw[fill=white] (165.1,126.9)--(171.9,126.9)--(168.5,120.9)--cycle;
+\draw (170.4,124)--(177.5,124);
+\node[anchor=west,inner sep=.4bp] at (177.5,124){MDRout};
+\filldraw[fill=black!27] (0,112)--(5.9,117.8)--(5.9,114)--(284.5,114)--(284.5,117.8)--(290.3,112)--(284.5,106.2)--(284.5,110)--(5.9,110)--(5.9,106.2)--cycle;
+\node[reg] (r0) at (68.8,88.6){R0};
+\node[reg] (r1) at (61.9,56.1){R1};
+\node[reg] (a) at (158.85,93.3){A};
+\node[reg] (ac) at (164.3,45.7){AC};
+\node[reg] (pc) at (237.7,78.3){PC};
+\node[reg] (ir) at (243.4,41.2){IR};
+\draw[flow] (93.4,110)--(93.4,88.6)--(r0.east);
+\draw[flow] (93.4,88.6)--(93.4,56.1)--(r1.east);
+\draw[flow] (65,93.35)--(65,107.3)--(37.8,107.3)--(37.8,110);
+\draw[flow] (61.9,60.85)--(61.9,76.1)--(37.8,76.1)--(37.8,110);
+\foreach \x/\y/\tx/\txt in {65/100/75.6/R0out,61.9/68.2/73/R1out,243.4/93.5/254.5/PCout}{
+\draw[fill=white] (\x-3.3,\y-3)--(\x+3.3,\y-3)--(\x,\y+3)--cycle;
+\draw (\x+1.6,\y-.7)--(\tx,\y-.7);
+\node[anchor=west,inner sep=0] at (\tx,\y-.7){\txt};}
+\draw[ctrl] (52.9,88.6)--(r0.west);
+\node[anchor=east,inner sep=0] at (51.9,88.6){R0in};
+\draw[ctrl] (43.2,56.1)--(r1.west);
+\node[anchor=east,inner sep=0] at (42.7,56.1){R1in};
+\draw[flow] (159.2,110)--(159.2,98.05);
+\draw[ctrl] (143,93.3)--(a.west);
+\node[anchor=east,inner sep=0] at (141.7,93.3){Ain};
+\draw (148.9,74.5)--(160.8,74.5)--(165.2,68.9)--(169.7,74.5)--(181.4,74.5)--(174,61.2)--(156.5,61.2)--cycle;
+\node at (165.1,65.2){ALU};
+\draw[flow] (156.4,88.55)--(156.4,74.5);
+\draw[flow] (176.1,110)--(176.1,74.5);
+\draw (145,64.9)--(154.3,64.9);
+\node[anchor=east,inner sep=.5bp] at (144.6,64.9){ADD};
+\draw[flow] (165.2,61.2)--(165.2,50.45);
+\draw[ctrl] (146.6,45.7)--(ac.west);
+\node[anchor=east,inner sep=0] at (145.8,45.7){ACin};
+\draw[flow] (164.3,40.95)--(164.3,17.5)--(121.5,17.5)--(121.5,110);
+\draw[fill=white] (161,35.5)--(167.7,35.5)--(164.3,30)--cycle;
+\draw (162.6,32.7)--(154,32.7);
+\node[anchor=east,inner sep=0] at (153.8,32.7){ACout};
+\draw[flow] (231.5,110)--(231.5,83.05);
+\draw[flow] (243.4,83.05)--(243.4,110);
+\draw[ctrl] (260.5,78.3)--(pc.east);
+\node[anchor=west,inner sep=.4bp] at (260.8,78.3){PCin};
+\draw[ctrl] (234.6,62)--(234.6,73.55);
+\node at (236.8,59.5){PC+1};
+\draw[flow] (215.3,110)--(215.3,41.2)--(ir.west);
+\draw[ctrl] (264.4,41.2)--(ir.east);
+\node[anchor=west,inner sep=.4bp] at (264.8,41.2){IRin};
+\draw[flow] (243.4,36.45)--(243.4,22.5);
+\node at (235.6,17){至指令译码部件};
+\draw (-33.5,-.7) rectangle (84.5,37.6);
+\node at (21,28.1){控制信号图例};
+\draw (-25.8,16.7)--(-22.7,22.7)--(-19.5,16.7)--cycle;
+\draw (-20.9,19.3)--(-11,19.3);
+\draw[flow] (-7.4,10.6)--(-25.5,10.6);
+\node[anchor=west,inner sep=0] at (-9.5,19){Xout};
+\node[anchor=west,inner sep=0] at (-6.2,10.5){Xin};
+\node[anchor=west,inner sep=0] at (11.8,19){三态门及其控制信号};
+\node[anchor=west,inner sep=0] at (11.8,10.5){寄存器输入控制信号};
+\end{tikzpicture}

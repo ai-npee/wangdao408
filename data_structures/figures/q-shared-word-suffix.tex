@@ -1,0 +1,15 @@
+\begin{tikzpicture}[ds list diagram,scale=.60]
+\DSListNode{0}{34}{head}{dot}
+\DSListNode{0}{-36}{head}{dot}
+\foreach \x/\y/\a in {67/34/l,133/34/o,199/34/a,265/34/d,67/-36/b,133/-36/e,345/-2/i,415/-2/n}{\DSListNode{\x}{\y}{\texttt{\a}}{dot}}
+\DSListNode{485}{-2}{\texttt{g}}{end}
+\foreach \x/\y/\z in {36/34/67,103/34/133,169/34/199,235/34/265,36/-36/67,103/-36/133,381/-2/415,451/-2/485}{\draw[->](\x,\y)--(\z,\y);}
+\draw[->](301,34)--(351,34)--(351,5);
+\draw[->](169,-36)--(351,-36)--(351,-9);
+\node[anchor=east] at(0,68){\texttt{str1}};
+\node[anchor=east] at(0,-4){\texttt{str2}};
+\node[anchor=west] at(385,-38){\texttt{p}};
+\draw[->](-1,64)--(13,41);
+\draw[->](-1,-8)--(13,-29);
+\draw[->](385,-34)--(368,-9);
+\end{tikzpicture}%

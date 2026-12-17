@@ -1,0 +1,48 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.45}{9.0},line width=.59bp,>={Stealth[length=4.0bp,width=3.2bp]},flow/.style={->},ctl/.style={->,densely dashed},reg/.style={draw,inner sep=0,minimum width=32bp,minimum height=13bp,line width=.68bp}]
+\path[use as bounding box] (-20,-1) rectangle (147,253);
+\draw (105,233.5)--(117,239.4)--(129,233.5)--(123,233.5)--(123,11.7)--(129,11.7)--(117,5.9)--(105,11.7)--(111,11.7)--(111,233.5)--cycle;
+\node[align=center,inner sep=0] at (134.5,205.4){CPU\\内\\部\\总\\线};
+\node[align=center,inner sep=0] at (117,118){总\\线};
+\node[reg] (clock) at (-2,229.7){时钟};
+\node[reg,minimum height=15.6bp] (cu) at (44.5,229.7){CU};
+\node[reg] (ir) at (44.5,205.3){IR};
+\node[reg] (pc) at (44.5,178.7){PC};
+\node[reg] (mar) at (44.5,154.9){MAR};
+\node[reg] (mdr) at (44.5,128.7){MDR};
+\node[reg] (acc) at (44.5,100.9){ACC};
+\node[reg] (y) at (44.5,76.1){Y};
+\node[reg,minimum height=18.5bp] (alu) at (44.5,47.2){ALU};
+\node[reg] (z) at (44.5,17.5){Z};
+\node at (44.5,254){控制信号};
+\draw[ctl] (33,237.5)--(33,249.7);
+\draw[ctl] (56.2,237.5)--(56.2,249.7);
+\node at (44.5,242.1){\(\cdots\)};
+\draw[flow] (ir.north)--(cu.south);
+\draw[flow] (16.5,178.7)--(pc.west);
+\node at (10.7,178.7){$+1$};
+\draw[flow] (mar.west)--(12.1,154.9);
+\node[anchor=east,inner sep=0] at (14.4,161.3){地址线};
+\draw[<->] (mdr.west)--(8.5,128.7);
+\node[anchor=east,inner sep=0] at (14.4,135.4){数据线};
+\draw[flow] (43.4,69.6)--(43.4,56.45);
+\draw[flow] (44.5,37.95)--(z.north);
+\node[anchor=east,inner sep=0] at (9.2,47.5){控制信号};
+\draw[ctl] (14,54.8)--(28.5,54.8);
+\draw[ctl] (14,40.3)--(28.5,40.3);
+\node at (16.5,47.55){\(\vdots\)};
+\draw[flow] (111,205.3)--(ir.east);
+\draw[flow] (111,190.6)--(44.5,190.6)--(pc.north);
+\draw[flow] (44.5,172.2)--(44.5,170.25)--(111,170.25);
+\draw[flow] (111,154.9)--(mar.east);
+\draw[flow] (111,139.4)--(44.5,139.4)--(mdr.north);
+\draw[flow] (44.5,122.2)--(44.5,118.6)--(111,118.6);
+\draw[flow] (111,112)--(44.5,112)--(acc.north);
+\draw[flow] (44.5,94.4)--(44.5,91.2)--(111,91.2);
+\draw[flow] (111,75.8)--(y.east);
+\draw[flow] (111,61.3)--(56.5,61.3)--(56.5,56.45);
+\draw[flow] (z.east)--(111,17.5);
+\foreach \yy/\signal in {205.3/IRin,190.6/PCin,170.25/PCout,154.9/MARin,139.4/MDRin,118.6/MDRout,112/ACCin,91.2/ACCout,75.8/Yin,61.3/ALUin,17.5/Zout}{
+ \draw[fill=white] (77.2,\yy) circle(2.25bp);
+ \draw[flow] (77.2,\yy+9.9)--(77.2,\yy+2.25);
+ \node at (92.6,\yy+4.6){\signal};}
+\end{tikzpicture}

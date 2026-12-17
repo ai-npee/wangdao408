@@ -1,0 +1,12 @@
+% Source page: pages-260; two exact minimum-cost cable network alternatives.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.8}{9},every node/.style={inner sep=1bp}]
+\tikzset{dv/.style={ellipse,draw,minimum width=22bp,minimum height=12bp,inner sep=0bp,line width=.65bp}}
+\foreach \offset/\case in {0/1,144/2}{
+ \begin{scope}[shift={(\offset,0)}]
+  \foreach \id/\x/\y in {XA/0/70,BJ/40/70,TL/80/70,WH/0/35,JN/80/35,CS/0/0,QD/40/0,NJ/80/0}{\node[dv](\id)at(\x,\y){\id};}
+  \foreach \a/\b/\w/\side in {XA/BJ/2/above,XA/WH/2/left,TL/JN/2/right,CS/QD/3/below,QD/NJ/2/below,QD/JN/2/above left}{\draw(\a)--node[\side]{\w}(\b);}
+  \ifnum\case=1 \draw(WH)--node[above right]{3}(QD);\else\draw(BJ)--node[above]{3}(TL);\fi
+  \node at(40,-15){方案\case};
+ \end{scope}
+}
+\end{tikzpicture}

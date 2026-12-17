@@ -1,0 +1,44 @@
+\item \bookkai{指令寄存器}（IR），存放从主存读出的当前机器指令。
+\item \bookkai{微指令寄存器}（\(\mu\)IR 或 CMDR），存放从控制存储器读出的当前微指令。
+\end{bookcircledsteps}
+\bookpoint{微程序控制器的组成和工作过程}
+\orgcomponent{微程序控制器的基本组成}
+\begin{booktext}
+\bookfigref{fig:microprogrammed-controller-structure} 展示了微程序控制器的基本结构，其主要由以下部件构成：
+\end{booktext}
+\noindent\begin{minipage}[t]{.50\linewidth}\vspace{0bp}\raggedright
+\begin{bookcircledsteps}
+\item \bookkai{微地址形成部件}，根据机器指令的操作码生成对应微程序的入口地址，并依据当前微指令的顺序控制字段及状态条件，产生后续微地址，确保微指令有序执行。
+\item \bookkai{微指令地址寄存器}，接收微地址形成部件提供的微地址，作为 CM 的读地址。
+\item \bookkai{控制存储器}，微程序控制器的核心部件，用于存放所有机器指令对应的微程序。
+\item \bookkai{微指令寄存器}，暂存从 CM 中读出的微指令，并将其操作控制字段和顺序控制字段分别送至执行单元和微地址形成部件。
+\end{bookcircledsteps}
+\end{minipage}\hfill\begin{minipage}[t]{.485\linewidth}\vspace{0bp}
+\bookfigure{figures/microprogrammed-controller-structure}{微程序控制器的基本结构}{fig:microprogrammed-controller-structure}
+\end{minipage}\par
+\orgcomponent{微程序控制器的工作过程}
+\begin{booktext}
+微程序控制器的工作过程是指计算机在微程序控制下执行机器指令的流程，具体如下：
+\end{booktext}
+\begin{bookcircledsteps}
+\item \leavevmode\booktarget{ex:microprogram-fetch-step}\bookbold{执行取指令公共操作。}系统启动或每条指令执行完毕后，将取指微程序的入口地址（通常为 CM 的 0 号单元）送入 \(\mu\)PC。随后，从 CM 中读取首条取指微指令并送入 \(\mu\)IR。完成取指微程序后，从主存中取出的机器指令即被存入指令寄存器（IR）中。
+\item \bookbold{生成当前指令的微程序入口地址：}根据 IR 中机器指令的操作码，通过微地址形成部件产生对应微程序的起始微地址，并送入 \(\mu\)PC。
+\item \bookbold{顺序执行微程序：}从 CM 逐条读取微指令，送入 \(\mu\)IR 并执行，直至该微程序执行完毕。
+\item \bookbold{返回循环：}当前机器指令对应的微程序执行结束后，控制器自动转移回取指微程序的入口（\bookxref{ex:microprogram-fetch-step}{步骤\bookcircled{1}}），重新开始处理下一条机器指令。
+\end{bookcircledsteps}
+\begin{booktext}
+整个流程不断循环，直至整个程序执行完毕。
+\end{booktext}
+\orgcomponent{微程序和机器指令}
+\begin{booktext}
+一般而言，\bookbold{一条机器指令对应一个微程序}。由于所有指令的取指操作相同，可将取指操作的微命令统一编写为一个\bookbold{公共的取指微程序}，专门负责从主存读取指令并送入 IR。此外，还可以为间址、中断处理等公共操作分别编写独立的微程序。因此，控制存储器中存储的\bookbold{微程序总数 $=$ 机器指令条数+公共微程序数}（如取指、间址、中断等）。
+\end{booktext}
+\bookpoint{微指令的编码方式}
+\begin{booktext}
+微指令的编码方式也称微指令的控制方式，是指对微指令\bookbold{操作控制字段}进行组织和表示的方法，其目标是在保证执行速度的前提下，尽可能缩短微指令字长，从而节省控制存储空间。
+\end{booktext}
+\orgcomponent{直接编码（直接控制）方式}
+\begin{booktext}
+如\bookfigref{fig:microinstruction-direct-encoding} 所示，直接编码方式无须译码。微指令的操作控制字段中，\bookbold{每一位直接对应一个微命令}。设计微指令时，若需发出某个微命令，只需将对应位设为 1，否则设为 0。每个微命令独立控制数据通路中的一个微操作。
+\end{booktext}
+

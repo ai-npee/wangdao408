@@ -1,0 +1,50 @@
+% Source page: pages-179. Static and dynamic relocation, paired original panels.
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.66bp,>=stealth,
+ txt/.style={inner sep=0bp,font=\fontsize{7.3bp}{8.4bp}\selectfont},
+ box/.style={draw,inner sep=0bp,minimum width=24bp,minimum height=10.4bp,font=\fontsize{7.3bp}{8.4bp}\selectfont}]
+\draw[line width=.8bp] (11.8,46) rectangle (52,103.9) (102.5,46) rectangle (148.7,103.9);
+\foreach \yy/\a/\b/\c/\d in {52/0/100/{LOAD\enspace 1,6}/{LOAD\enspace 1,106},
+61.6/2/102/{Add\enspace 1,8}/{Add\enspace 1,108},
+71.3/4/104/{Store\enspace 1,10}/{Store\enspace 1,110},
+81/6/106/A/A,90.7/8/108/B/B,100/10/110/{}/{}}{
+ \node[txt,anchor=east]at(7.2,\yy){\a};
+ \node[txt,anchor=west]at(87.4,\yy){\b};
+ \node[txt,anchor=west]at(15.2,\yy){\c};
+ \node[txt,anchor=west]at(105.8,\yy){\d};
+ \draw[->,dashed,line width=.53bp](52,\yy)--(86,\yy);
+}
+\node[txt]at(32.7,110){地址空间};
+\node[txt]at(125.5,110){存储空间};
+\node[txt]at(70,124.3){\booksubfig{静态重定位}};
+\draw[line width=.78bp](174,17.0)rectangle(219.7,103.9);
+\foreach \yy in {38,55,69.5,85} {\draw (174,\yy)--(219.7,\yy);}
+\node[txt,anchor=east]at(172.1,17){0};
+\node[txt,anchor=east]at(172.1,38){100};
+\node[txt,anchor=east]at(172.1,69.5){500};
+\node[txt]at(196.8,27.6){\(\vdots\)};
+\node[txt]at(196.8,46.5){LOAD\enspace 1,500};
+\node[txt]at(196.8,63){\(\vdots\)};
+\node[txt]at(196.8,77){12345};
+\node[txt]at(196.8,93.7){\(\vdots\)};
+\node[txt]at(196.8,110){地址空间};
+\node[box](addr)at(248.6,53.5){500};
+\node[txt]at(248.6,43){有效地址};
+\node[box](base)at(281.3,27.8){1000};
+\node[txt]at(281.3,17){重定位寄存器};
+\node[draw,circle,line width=.68bp,minimum size=8.1bp,inner sep=0bp,font=\fontsize{6.8bp}{7.8bp}\selectfont](add)at(281.3,53.5){+};
+\draw[->](219.7,45.8)--(addr.west);
+\draw[->,dashed](addr.east)--(add.west);
+\draw[->,dashed](base.south)--(add.north);
+\draw[->,dashed](add.south)--(281.3,64.9)--(315,64.9);
+\draw[line width=.78bp](334.2,0.8)rectangle(381.4,83.8);
+\foreach \yy in {14.2,28.7,55.3,69.6}{\draw (334.2,\yy)--(381.4,\yy);}
+\node[txt,anchor=east]at(332.3,21.5){1100};
+\node[txt,anchor=east]at(332.3,64.0){1500};
+\node[txt]at(357.8,7.4){\(\vdots\)};
+\node[txt]at(357.8,21.6){LOAD\enspace 1,500};
+\node[txt]at(357.8,42.2){\(\vdots\)};
+\node[txt]at(357.8,62.5){12345};
+\node[txt]at(357.8,76.8){\(\vdots\)};
+\node[txt]at(357.8,90.2){存储空间};
+\node[txt]at(265,124.3){\booksubfig{动态重定位}};
+\end{tikzpicture}%

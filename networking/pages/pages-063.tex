@@ -1,0 +1,30 @@
+% Source page: pages-063
+\NetProofPage
+\bookfigure{figures/receive_window_sliding}{接收窗口的工作原理}{fig:receive-window-sliding}
+\booktrack{滑动窗口协议的窗口机制（2019、2025）}
+\begin{enumerate}[nosep,leftmargin=36bp,labelwidth=15.4bp,labelsep=0pt,align=left,label=\arabic*）,start=2]
+\item 从滑动窗口的角度看，停止-等待协议与后面将要介绍的后退 \(N\) 帧协议和选择重传协议的主要区别在于\bookbold{发送窗口和接收窗口的大小}：
+
+停止-等待协议：发送窗口 \(W_{\mathrm T}=1\)，接收窗口 \(W_{\mathrm R}=1\)。
+
+后退 \(N\) 帧协议：发送窗口 \(W_{\mathrm T}>1\)，接收窗口 \(W_{\mathrm R}=1\)。
+
+选择重传协议：发送窗口 \(W_{\mathrm T}>1\)，接收窗口 \(W_{\mathrm R}>1\)。
+
+若采用 \(n\)（\(n\ge2\)）比特对帧编号，则后两种滑动窗口协议还需满足 \(W_{\mathrm T}+W_{\mathrm R}\le2^n\)。
+\item 当接收窗口大小为 1 时，只有收到该帧后才允许接收下一帧，因此可保证帧的\bookbold{有序接收}。
+\item 在数据链路层的滑动窗口协议中，窗口大小在传输过程中是\bookbold{固定的}（与传输层不同）。
+\end{enumerate}
+\booksubsection{可靠传输机制}\label{subsec:reliable-transfer-mechanisms}
+\begin{booktext}
+可靠传输是指发送方发出的数据能够被接收方正确且完整地接收，为实现这一目标，通常采用\bookkai{确认}（ACK）和\bookkai{超时重传}两种机制。
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{确认}：接收方每成功接收到一个数据帧，就向发送方返回一个确认帧，表明该数据帧已被正确接收。
+\item \bookkai{超时重传}：发送方在发送一个数据帧后启动一个计时器，若在规定时间内未收到对应的确认帧，则认为该帧可能丢失或出错，从而\bookbold{自动重传该帧}，直至成功收到确认为止。
+\end{booksteps}
+\begin{booktext}
+结合这两种机制的可靠传输协议称为\bookkai{自动重传请求}（Automatic Repeat reQuest，ARQ），它意味着：重传由发送方自主触发，无须接收方显式请求重传。在 ARQ 协议中，\bookbold{数据帧和确认帧都必须编号}，以便发送方和接收方能够准确识别确认帧对应的是哪个数据帧，以及判断哪些帧尚未被确认，从而决定是否需要重传。ARQ 协议主要包括三种类型：停止-等待（Stop-and-Wait）协议、后退 \(N\) 帧（Go-Back-\(N\)）协议和选择重传（Selective Repeat）协议。这三种协议的基本原理不仅适用于数据链路层，也可应用于更高层的可靠传输设计。
+
+在实际网络中，是否在数据链路层提供可靠传输服务取决于链路特性：有线网络的误码率较低，为降低开销，一般不要求数据链路层提供可靠传输服务；即使出现少量误码，也可由上层（如传输层）通过端到端机制处理。无线网络的链路易受干扰，误码率较高，因此要求数据链路层必须向上层提供可靠传输服务，以避免大量错误帧传递至上层，提升整体效率。
+\end{booktext}

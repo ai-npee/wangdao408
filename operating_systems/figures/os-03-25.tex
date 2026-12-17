@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.59bp,t/.style={inner sep=0bp,font=\fontsize{7.25bp}{8bp}\selectfont}]
+\def\leftW{36.5}\def\stepW{23.6}\def\rowH{12}
+\node[t]at({\leftW/2},{-\rowH/2}){访问顺序};
+\foreach \p[count=\j from 0] in {7,0,1,2,0,3,0,4,2,3,0,3,2,1,3,2}{
+ \node[t]at({\leftW+\stepW*(\j+.5)},{-\rowH/2}){\p};
+ \fill[black!11] ({\leftW+\stepW*\j},0)rectangle({\leftW+\stepW*(\j+.5)},{4*\rowH});
+ \draw ({\leftW+\stepW*\j},0)--({\leftW+\stepW*\j},{5*\rowH});
+ \draw ({\leftW+\stepW*(\j+.5)},0)--({\leftW+\stepW*(\j+.5)},{4*\rowH});
+}
+\draw (0,0)rectangle({\leftW+16*\stepW},{5*\rowH});
+\foreach \r in {1,...,5}{\draw(0,{\r*\rowH})--({\leftW+16*\stepW},{\r*\rowH});}
+\foreach \r/\bits in {
+ 1/{7/1,7/1,7/1,7/1,7/1,3/1,3/1,3/1,3/1,3/1,3/1,3/1,3/1,3/0,3/1,3/0},
+ 2/{ / ,0/1,0/1,0/1,0/1,0/0,0/1,0/0,0/0,0/0,0/1,0/1,0/1,0/0,0/0,2/1},
+ 3/{ / , / ,1/1,1/1,1/1,1/0,1/0,4/1,4/1,4/1,4/1,4/1,4/1,4/0,4/0,4/0},
+ 4/{ / , / , / ,2/1,2/1,2/0,2/0,2/0,2/1,2/1,2/1,2/1,2/1,1/1,1/1,1/1}}{
+ \node[t]at({\leftW/2},{(\r-.5)*\rowH}){帧 \r};
+ \foreach \pg/\refbit[count=\j from 1] in \bits {
+ \pgfmathtruncatemacro{\highlight}{(\r==1 && (\j==1 || \j==6 || \j==10 || \j==12 || \j==15)) || (\r==2 && (\j==2 || \j==5 || \j==7 || \j==11 || \j==16)) || (\r==3 && (\j==3 || \j==8)) || (\r==4 && (\j==4 || \j==9 || \j==13 || \j==14))}
+ \ifnum\highlight=1 \def\markstyle{\bfseries}\else\def\markstyle{}\fi
+ \node[t]at({\leftW+\stepW*(\j-.75)},{(\r-.5)*\rowH}){\markstyle\pg};
+ \node[t]at({\leftW+\stepW*(\j-.25)},{(\r-.5)*\rowH}){\markstyle\refbit};
+ }}
+\node[t]at({\leftW/2},{4.5*\rowH}){缺页否};
+\foreach \j in {1,2,3,4,6,8,14,16}{\node[t]at({\leftW+\stepW*(\j-.5)},{4.5*\rowH}){\(\surd\)};}
+\end{tikzpicture}

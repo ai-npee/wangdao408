@@ -1,0 +1,28 @@
+% Source page: pages-006
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.55bp,
+ every node/.style={inner sep=0pt,font=\fontsize{7.3bp}{9bp}\selectfont},
+ pics/host/.style={code={
+ \filldraw[fill=black!18](-2.7,-2)rectangle +(5.1,5.2);
+ \filldraw[fill=black!31](2.4,-2)--(3.8,-.6)--(3.8,4.6)--(2.4,3.2)--cycle;
+ \filldraw[fill=black!10](-2.7,3.2)--(-1.3,4.6)--(3.8,4.6)--(2.4,3.2)--cycle;
+ \fill[white](-1.9,-.7)rectangle(1.6,2.5);
+ \filldraw[fill=black!30](-3,-3.7)rectangle(3,-2);
+ }}]
+\path[use as bounding box](0,-30)rectangle(342,33);
+\draw(2,6)--(79,6) (2,4)--(2,8) (79,4)--(79,8);
+\foreach \x/\y in {9/-2,23/13,33/-2,47/13,57/-2,72/13}{
+ \draw(\x,6)--(\x,\y);\pic at(\x,\y){host};}
+\filldraw[fill=black!18](126,-3)rectangle(139,4);
+\draw(132,0)--(117,14)(132,4)--(132,20)(138,0)--(149,12)(139,0)--(150,-5)(132,-3)--(132,-14)(126,0)--(113,-4);
+\foreach \P in {(111,-5),(113,15),(132,21),(149,14),(150,-5),(132,-15)}{\pic at \P {host};}
+\draw(216,5)ellipse[x radius=19,y radius=13];
+\foreach \t in {36,90,137,175,239,286,343}{
+ \draw({216+19*cos(\t)},{5+13*sin(\t)})--({216+28*cos(\t)},{5+22*sin(\t)});
+ \pic at({216+29*cos(\t)},{5+22*sin(\t)}){host};}
+\coordinate(a)at(285,16);\coordinate(b)at(309,22);\coordinate(c)at(334,10);
+\coordinate(d)at(332,-14);\coordinate(e)at(280,-7);\coordinate(f)at(306,-3);
+\draw(a)--(b)--(c)--(d)--(e)--cycle (e)--(b)--(f)--(d)--(b);
+\foreach \P in {(a),(b),(c),(d),(e),(f)}{\pic at \P {host};}
+\node at(40,-27){\booksubfig{总线形}};\node at(132,-27){\booksubfig{星形}};
+\node at(216,-27){\booksubfig{环形}};\node at(307,-27){\booksubfig{网状}};
+\end{tikzpicture}

@@ -1,0 +1,21 @@
+% Geometry shared by original paired figures 2.14 and 2.15.
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.65bp,>=stealth,
+ proc/.style={circle,draw,line width=.83bp,minimum size=17.3bp,inner sep=0pt,font=\fontsize{7.4bp}{8.5bp}\selectfont}]
+\node[proc](p0)at(44,0){\(\mathrm P_0\)};
+\node[proc](p1)at(84,12){\(\mathrm P_1\)};
+\node[proc](p2)at(92,54){\(\mathrm P_2\)};
+\node[proc](pi)at(37,78){\(\mathrm P_i\)};
+\node[proc](pn)at(0,28.7){\(\mathrm P_n\)};
+\draw[->](p0.east) .. controls (63,.5) and (73.3,4.4) .. (p1.north west);
+\draw[->](p1.south east) .. controls (97,27) and (99,36) .. (p2.north east);
+\draw[->](p2.south west) .. controls (76,73) and (58,81) .. (pi.east);
+\draw[->](pi.west) .. controls (10,72) and (-3,56) .. (pn.south);
+\draw[->](pn.north east) .. controls (15,10.7) and (25,2.6) .. coordinate[pos=.47](gap)(p0.west);
+\ifnum\OSDeadlockAlternate=1
+  \node[proc](pk)at(-17,3){\(\mathrm P_K\)};
+  \draw[->](pn.west) .. controls (-12,26) and (-16,18) .. (pk.south);
+  \begin{scope}[shift={(gap)}, rotate=-40]
+   \draw[line width=.38bp] (-.9,-2.3)--(-.9,2.3) (.8,-2.3)--(.8,2.3);
+  \end{scope}
+\fi
+\end{tikzpicture}%

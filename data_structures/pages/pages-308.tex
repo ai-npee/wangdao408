@@ -1,0 +1,35 @@
+% Source page: pages-308; B-tree underflow merge and B+ tree comparison.
+\DSAnswerStep{\textbf{兄弟不够借。}若被删关键字所在结点删除前的关键字个数为 $\lceil m/2\rceil-1$，且其左右兄弟结点的关键字个数也均为 $\lceil m/2\rceil-1$，则删除该关键字后，需将该结点、其中一个兄弟结点以及父结点中分隔它们的关键字\textbf{合并为一个新结点}。例如，在\booksubfigref{fig:b-tree-delete-leaf-key-cases}{2}中删除 4 阶 B 树的关键字 5，该结点与其右兄弟的关键字个数均为 $\lceil m/2\rceil-1=1$，因此在删除 5 后，将父结点中的关键字 60 与左右两个子结点（分别为空和含 65）合并为一个新结点。}
+\end{dsanswersteps}
+\booktrack{非空 B 树的查找、插入、删除操作的特点（2023）}
+\begin{booktext}
+在合并过程中，父结点中的关键字个数会减 1。若其父结点是根结点且关键字个数减少至 0（根结点关键字个数为 1 时，有 2 棵子树），则直接将根结点删除，合并后的新结点成为根；若父结点不是根结点，且关键字个数减少到 $\lceil m/2\rceil-2$，则需对其执行借位或合并操作，并可能向上递归，直至整棵树重新满足 B 树性质。
+\end{booktext}
+\booksubsection{B+树的基本概念}\label{subsec:b-plus-tree}
+\booktrack{B+树的应用场合（2017）}
+\begin{booktext}
+B+树是为满足数据库系统高效检索需求而设计的一种 B 树变体。
+
+一棵 $m$ 阶 B+树应满足下列条件。
+\end{booktext}
+\begin{dsanswersteps}
+\DSAnswerStep{每个分支结点最多有 $m$ 棵子树。}
+\DSAnswerStep{非叶根结点至少有 2 棵子树；其余每个分支结点至少有 $\lceil m/2\rceil$ 棵子树。}
+\DSAnswerStep{每个分支结点的关键字个数等于其子树个数。}
+\DSAnswerStep{所有关键字及其对应的记录指针均存储在叶结点中；叶结点内的关键字按升序排列，且相邻叶结点通过指针按关键字顺序链接，从而支持高效的顺序查找。}
+\DSAnswerStep{所有分支结点（可视为索引的索引）仅包含用于引导查找的关键字（通常为其对应子结点中关键字的最大值）以及指向各子结点的指针。}
+\end{dsanswersteps}
+\booktrack{B 树和 B+树的差异的分析（2016）}
+\begin{booktext}
+$m$ 阶 B+树与 $m$ 阶 B 树的\textbf{主要差异}如下。
+\end{booktext}
+\begin{dsanswersteps}
+\DSAnswerStep{\textbf{子树数量关系不同：}在 B+树中，具有 $n$ 个关键字的结点恰好含有 $n$ 棵子树，即每个关键字对应一棵子树；而在 B 树中，具有 $n$ 个关键字的结点含有 $n+1$ 棵子树。}
+\DSAnswerStep{\textbf{关键字数量范围不同：}在 B+树中，每个非根内部结点的关键字个数 $n$ 满足 $\lceil m/2\rceil\le n\le m$（非叶根结点满足 $2\le n\le m$）；而在 B 树中，每个非根内部结点的关键字个数 $n$ 满足 $\lceil m/2\rceil-1\le n\le m-1$（根结点满足 $1\le n\le m-1$）。}
+\DSAnswerStep{\textbf{关键字存储位置不同：}在 B+树中，所有关键字均存储在叶结点中，非叶结点中的关键字是其对应子树中关键字的副本（通常为最大值），因此会重复出现在叶结点中；而在 B 树中，关键字仅出现一次，终端结点与其他结点的关键字互不重复。}
+\DSAnswerStep{\textbf{结点功能不同：}在 B+树中，叶结点包含完整的数据信息，所有非叶结点仅起索引作用，其索引项只包含对应子树的最大关键字和指向该子树的指针。由于非叶结点结构更紧凑，一个磁盘块可容纳更多关键字，从而可减少磁盘 I/O 次数，提升查询效率。}
+\DSAnswerStep{\textbf{支持顺序查找：}B+树通常设置一个头指针，指向关键字最小的叶结点，并将所有叶结点通过指针按关键字顺序链接成一个线性链表，便于范围查询和顺序遍历。}
+\end{dsanswersteps}
+\begin{booktext}
+\bookfigref{fig:b-plus-tree-linked-leaves} 所示为一棵 4 阶 B+树。可以看出，分支结点中的关键字是其子树中最大关键字的副本。通常在 B+树中有\textbf{两个头指针}：一个指向根结点，另一个指向关键字最小的叶结点。因此，B+树支持\textbf{两种查找方式}：一种是从最小关键字开始的顺序查找，另一种是从根结点开始的多路查找。
+\end{booktext}

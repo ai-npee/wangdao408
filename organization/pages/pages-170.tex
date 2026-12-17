@@ -1,0 +1,40 @@
+\bookgroup{综合应用题}
+\organswer{【解答】}{ex:addressing-comprehensive-q01}
+\begin{booktext}
+取指令后，$\mathrm{PC}=1235\text{H}$（注意，不是 1236H，因主存按字编址）。
+\end{booktext}
+\begin{bookcircledsteps}
+\item $\mathrm X=00$，$\mathrm D=20\text{H}$，有效地址 $\mathrm{EA}=20\text{H}$。
+\item $\mathrm X=10$，$\mathrm D=44\text{H}$，有效地址 $\mathrm{EA}=1122\text{H}+44\text{H}=1166\text{H}$。
+\item $\mathrm X=11$，$\mathrm D=22\text{H}$，有效地址 $\mathrm{EA}=1235\text{H}+22\text{H}=1257\text{H}$。
+\item $\mathrm X=01$，$\mathrm D=21\text{H}$，有效地址 $\mathrm{EA}=0037\text{H}+21\text{H}=0058\text{H}$。
+\item $\mathrm X=11$，$\mathrm D=23\text{H}$，有效地址 $\mathrm{EA}=1235\text{H}+23\text{H}=1258\text{H}$。
+\end{bookcircledsteps}
+\organswer{【解答】}{ex:addressing-comprehensive-q02}
+\begin{booksteps}
+\item 因为 PC 的增量是 2，且每条指令占 2 字节，所以编址单位是字节。
+\item 根据“大于”条件判断表达式，可以看出该 bgt 指令实现的是有符号整数比较。因为无符号数比较时，其判断表达式中没有溢出标志 OF。继续分析该逻辑表达式，bgt 指令的含义是当两数相减的结果大于 0 时，执行转移操作。因此，要满足 bgt 指令的条件，必须保证如下两个条件：一是结果不为 0，即零标志位 ZF 为 0；二是结果的符号位与溢出标志位 OF 相同，即 $\mathrm{SF}\oplus\mathrm{OF}$ 为 0（两数相减结果大于 0，有两种情况：第一种情况是结果没有溢出，此时 OF 位和 SF 位都为 0；第二种情况是结果发生了溢出，此时 OF 和 SF 位都为 1）。综上所述，逻辑表达式可表示为 $\mathrm{ZF}+(\mathrm{SF}\oplus\mathrm{OF})=0$。
+\item 偏移地址 Imm8 为补码表示，说明转移目标地址可能在 bgt 指令之后。计算转移目标地址时，偏移量为 $\mathrm{Imm8}\times2$，说明 Imm8 不是相对地址，而是相对指令数。Imm8 的范围为 $-128$～127，所以转移目标地址的范围是 $\mathrm{PC}+2+(-128\times2)$～$\mathrm{PC}+2+127\times2$，也即转移目标地址的范围是相对于 bgt 指令的前 127 条指令到后 128 条指令之间。
+\end{booksteps}
+\organswer{【解答】}{ex:addressing-comprehensive-q03}
+\begin{booksteps}
+\item 操作码占 4 位，则该指令系统最多可有 $2^4=16$ 条指令。操作数占 6 位，其中寻址方式占 3 位、寄存器编号占 3 位，因此该机最多有 $2^3=8$ 个通用寄存器。主存地址空间大小为 128KB，按字节编址，字长为 16 位，共有 $128\text{KB}/2\text{B}=2^{16}$ 个存储单元，因此 MAR 至少为 16 位；本题已说明了存储字长为 16 位，因此 MDR 至少为 16 位。
+\item 寄存器字长为 16 位，PC 可以表示的地址范围为 $0$～$2^{16}-1$，Rn 可表示的相对偏移量为 $-2^{15}$～$2^{15}-1$，而主存地址空间为 $2^{16}$，因此转移指令的目标地址范围为 0000H～FFFFH（$0$～$2^{16}-1$）。
+\item 汇编语句“add (R4), (R5)+”对应的机器码为
+\end{booksteps}
+\bookgrid{\orgmaptarget{tab:addressing-comprehensive-q03-answer}{\begin{tabular}{c|c|c|c|c|c}\toprule
+字\quad 段&\makebox[39bp]{OP}&\makebox[67bp]{Ms}&\makebox[39bp]{Rs}&\makebox[67bp]{Md}&\makebox[39bp]{Rd}\\\midrule
+内\quad 容&0010&001&100&010&101\\\hline
+说\quad 明&add&寄存器间接&R4&寄存器间接、自增&R5\\\bottomrule
+\end{tabular}}}
+\begin{booktext}
+将对应的机器码写成十六进制数形式为 $0010\ 0011\ 0001\ 0101\text{B}=2315\text{H}$。
+
+该指令的功能是将 R4 的内容所指的存储单元的数据与 R5 的内容所指的存储单元的数据相加，并将结果送入 R5 的内容所指的存储单元中。$(\mathrm{R4})=1234\text{H}$，$(1234\text{H})=5678\text{H}$；$(\mathrm{R5})=5678\text{H}$，$(5678\text{H})=1234\text{H}$；执行加法操作 $5678\text{H}+1234\text{H}=68\text{ACH}$。之后 R5 自增。
+
+该指令执行后，R5 和存储单元 5678H 的内容会改变，R5 的内容从 5678H 变为 5679H，存储单元 5678H 中的内容变为该指令的计算结果 68ACH。
+\end{booktext}
+\organswer{【解答】}{ex:addressing-comprehensive-q04}
+\begin{booksteps}
+\item 因为指令长度为 16 位，且下一条指令地址为 $(\mathrm{PC})+2$，因此编址单位是字节。
+

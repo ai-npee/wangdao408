@@ -1,0 +1,15 @@
+% Source pages: pages-263 tail and pages-264.
+\begin{booktext}
+索引分配的\bookbold{优点}：\bookcircled{1} 支持高效的直接访问，要访问文件的第 \(i\) 块，只需读取索引块中第 \(i\) 项，即可直接获得对应的盘块号；\bookcircled{2} 不会产生外部碎片，因为文件的盘块可离散分配。\bookbold{缺点}：引入了额外的存储开销，每个文件必须配备一个索引块。当文件较小时，如仅占用几个盘块，仍需要为其分配一个完整的索引块，导致索引块的利用率极低；当文件较大时，若所需盘块号超出单个索引块容量，虽可借助链式指针将多个索引块链接起来，但这种方法效率低下。
+\end{booktext}
+\bookfigure{figures/os-04-13}{索引分配}{fig:os-file-indexed-allocation}
+\booksubpoint{多级索引分配方式}
+\begin{booktext}
+显然，当文件过大而索引块较多时，可为这些索引块再建立一级索引，称为\bookkai{主索引}。主索引表中依次存放各二级索引块的盘块号，从而形成\bookkai{二级索引分配方式}。其\bookbold{设计思想与内存管理中的多级页表高度相似}（见\bookfigref{fig:os-file-two-level-index}）。访问数据时，系统先通过主索引定位对应的二级索引块，再通过该二级索引块找到目标数据块。若文件非常大，还可进一步扩展为三级、四级的索引分配结构。
+\end{booktext}
+\bookfigure{figures/os-04-14}{二级索引分配}{fig:os-file-two-level-index}
+\begin{booktext}
+例如，假设盘块大小为 4KB，每个盘块号占 4B，则一个索引块可容纳 1024 个盘块号。采用两级索引时，可支持的最大文件为 \(1024\times1024\times4\mathrm{KB}=4\mathrm{GB}\)。
+
+多级索引的\bookbold{优点}：显著提升大型文件的可扩展性与查找效率。\bookbold{缺点}：当访问一个盘块时，所需的磁盘 I/O 次数随索引级数增加而增多。若文件系统仅采用多级索引作为组织方式，则即使对于大量小文件，访问单个盘块仍需要多次磁盘 I/O，导致整体 I/O 性能难以达到理想水平。
+\end{booktext}

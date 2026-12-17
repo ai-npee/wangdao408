@@ -1,0 +1,28 @@
+% Source page: pages-043. First table is the uncaptioned exhibit for question 33.
+\bookgrid{\leavevmode\booktarget{tab:linked-list-addresses-question}\begin{tabular}{c|c|c|}
+\multicolumn{1}{c}{地址}&\multicolumn{1}{c}{元素}&\multicolumn{1}{c}{链接地址}\\ \cline{2-3}
+\texttt{1000H} & \texttt{a} & \texttt{1010H} \\ \cline{2-3}
+\texttt{1004H} & \texttt{b} & \texttt{100CH} \\ \cline{2-3}
+\texttt{1008H} & \texttt{c} & \texttt{1000H} \\ \cline{2-3}
+\texttt{100CH} & \texttt{d} & \texttt{NULL}  \\ \cline{2-3}
+\texttt{1010H} & \texttt{e} & \texttt{1004H} \\ \cline{2-3}
+\texttt{1014H} & & \\ \cline{2-3}
+\end{tabular}}
+\begin{dsquestionbody}
+现将 \texttt{f} 存放于 \texttt{1014H} 处并插入单链表，若 \texttt{f} 在逻辑上位于 \texttt{a} 和 \texttt{e} 之间，则 \texttt{a}、\texttt{e}、\texttt{f} 的“链接地址”依次是（\quad）。
+\end{dsquestionbody}
+\bookchoices[mode=two]{\texttt{1010H}、\texttt{1014H}、\texttt{1004H}}{\texttt{1010H}、\texttt{1004H}、\texttt{1014H}}{\texttt{1014H}、\texttt{1010H}、\texttt{1004H}}{\texttt{1014H}、\texttt{1004H}、\texttt{1010H}}
+\DSLongQuestion{【2021 统考真题】已知头指针 \texttt{h} 指向一个带头结点的非空循环单链表，结点结构为\DSInlineNode{data,next}，其中 \texttt{next} 是指向直接后继结点的指针，\texttt{p} 是尾指针，\texttt{q} 是临时指针。现要删除该链表的第一个元素，正确的语句序列是（\quad）。}\label{q:linked-list-34}
+\bookchoices[mode=vertical]{\texttt{h->next=h->next->next;q=h->next;free(q);}}{\texttt{q=h->next;h->next=h->next->next;free(q);}}{\texttt{q=h->next;h->next=q->next;if(p!=q) p=h;free(q);}}{\texttt{q=h->next;h->next=q->next;if(p==q) p=h;free(q);}}
+\DSLongQuestion{【2023 统考真题】现有非空双链表 \texttt{L}，其结点结构为\DSInlineNode{prev,data,next}，\texttt{prev} 是指向直接前驱结点的指针，\texttt{next} 是指向直接后继结点的指针。若要在 \texttt{L} 中指针 \texttt{p} 所指向的结点（非尾结点）之后插入指针 \texttt{s} 指向的新结点，则在执行语句序列“\texttt{s->next=p->next;} \texttt{p->next=s;}”后，下列语句序列中还需要执行的是（\quad）。}\label{q:linked-list-35}
+\bookchoices[mode=vertical]{\texttt{s->next->prev=p; s->prev=p;}}{\texttt{p->next->prev=s; s->prev=p;}}{\texttt{s->prev=s->next->prev; s->next->prev=s;}}{\texttt{p->next->prev=s->prev; s->next->prev=p;}}
+\DSLongQuestion{【2024 统考真题】已知带头结点的非空单链表 \texttt{L} 的头指针为 \texttt{h}，结点结构为\DSInlineNode{data,next}，其中 \texttt{next} 是指向直接后继结点的指针。现有指针 \texttt{p} 和 \texttt{q}，若 \texttt{p} 指向 \texttt{L} 中非首且非尾的任意一个结点，则执行语句序列“\texttt{q=p->next;} \texttt{p->next=q->next;} \texttt{q->next=}\allowbreak\texttt{h->next;} \texttt{h->next=q;}”的结果是（\quad）。}\label{q:linked-list-36}
+\bookchoices[mode=two]{\bookkai{在 \texttt{p} 所指结点后插入 \texttt{q} 所指结点}}{\bookkai{在 \texttt{q} 所指结点后插入 \texttt{p} 所指结点}}{\bookkai{将 \texttt{p} 所指结点移至 \texttt{L} 的头结点之后}}{\bookkai{将 \texttt{q} 所指结点移动到 \texttt{L} 的头结点之后}}
+\bookgroup{综合应用题}
+\DSLongQuestion{在带头结点的单链表 \texttt{L} 中，删除所有值为 \texttt{x} 的结点，并释放其空间，假设值为 \texttt{x} 的结点不唯一，试编写算法以实现上述操作。}\label{q:linked-applied-01}
+\DSLongQuestion{试编写在带头结点的单链表 \texttt{L} 中删除一个最小值结点的高效算法（假设该结点唯一）。}\label{q:linked-applied-02}
+\DSLongQuestion{试编写算法将带头结点的单链表就地逆置，所谓“就地”是指辅助空间复杂度为 $O(1)$。}\label{q:linked-applied-03}
+\DSLongQuestion{设在一个带表头结点的单链表中，所有结点的元素值无序，试编写一个函数，删除表中所有处于给定的两个值（作为函数参数给出）之间的元素（若存在）。}\label{q:linked-applied-04}
+\DSLongQuestion{给定两个单链表，试分析找出两个链表的公共结点的思想（不用写代码）。}\label{q:linked-applied-05}
+\DSLongQuestion{设 $C=\{a_1,b_1,a_2,b_2,\cdots,a_n,b_n\}$ 为线性表，采用带头结点的单链表存放，设计一个就地算法，将其拆分为两个线性表，使得 $A=\{a_1,a_2,\cdots,a_n\}$，$B=\{b_n,\cdots,b_2,b_1\}$。}\label{q:linked-applied-06}
+\DSLongQuestion{在一个递增有序的单链表中，存在重复的元素。设计算法删除重复的元素，例如 $(7,10,$}\label{q:linked-applied-07}

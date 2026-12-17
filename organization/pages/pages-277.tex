@@ -1,0 +1,24 @@
+\bookbold{分时竞争总线使用权}，导致频繁的传输冲突，效率低下，难以满足高速外设的数据吞吐需求。
+\end{booktext}
+\bookfigure{figures/single-system-bus}{单总线结构示意图}{fig:single-system-bus}
+\begin{booktext}
+为缓解 CPU 与主存之间的通信压力，后续引入了双总线结构，增设一条专用的\bookbold{存储总线}，使 CPU 与主存的数据交换独立于 I/O 通路。尽管主存访问效率有所提升，但 I/O 设备若需要与主存交换数据，仍要通过 CPU 中转，形成了新的性能瓶颈。
+
+进一步改进的三总线结构增加了 DMA（直接内存访问）总线，允许高速 I/O 设备通过 DMA 控制器直接与主存通信，无须 CPU 干预。这一设计显著提升了 I/O 的吞吐能力。然而，传统总线固有的\bookbold{共享式、广播式}特性，仍然限制了系统的并发性和可扩展性。
+\end{booktext}
+\bookpoint{传统分层总线：南北桥结构}
+\begin{booktext}
+为突破早期共享总线的性能瓶颈，主流 PC 系统逐步转向分层次的多总线结构，典型代表是 Intel 在 Pentium 4 及早期 Core 系列处理器平台上广泛采用的南北桥结构，如\bookfigref{fig:north-south-bridge} 所示。
+\end{booktext}
+\bookfigure{figures/north-south-bridge}{南北桥结构示意图}{fig:north-south-bridge}
+\begin{booktext}
+该结构将系统划分为两个功能区域：
+\end{booktext}
+\begin{booksteps}
+\item 北桥芯片（Memory Controller Hub，MCH）作为高速枢纽，连接 CPU、主存和显卡，负责高带宽数据传输。
+\item 南桥芯片（I/O Controller Hub，ICH）是一个 I/O 控制器集线器，负责管理 USB、SATA、以太网等低速 I/O 接口，并提供扩展槽支持。
+\end{booksteps}
+\begin{booktext}
+在这一结构中，CPU 与北桥之间的互连通道称为\bookkai{前端总线}（Front Side Bus，FSB），也称系统总线。CPU 通过 FSB 连接至北桥，再经由北桥分别与主存（通过存储器总线）和显卡通信。而各类 I/O 设备（如 USB 设备、网卡、磁盘等）则通过各自的设备控制器接入南桥，北桥与南桥之间通过专用的桥间总线互连，最终形成从 I/O 到 CPU 和主存的完整数据通路。
+
+尽管该结构实现了存储通路与 I/O 通路的物理分离，但所有数据（包括内存访问、显卡通信

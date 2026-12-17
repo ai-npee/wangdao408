@@ -1,0 +1,55 @@
+% Source page: pages-047
+\bookanswer{D}\label{a:linked-list-12}
+\begin{booktext}
+线性表有顺序存储和链式存储两种存储结构。若采用链式存储结构，则删除元素 $a_{50}$ 不需要移动元素；若采用顺序存储结构，则需要依次移动 50 个元素。
+\end{booktext}
+\bookanswer{B}\label{a:linked-list-13}
+\begin{booktext}
+当采用头插法建立单链表时，数组后面的元素插入到单链表 $L$ 的最前端，所以 $L$ 中的元素次序与数组 $a$ 的元素次序相反。
+\end{booktext}
+\bookanswer{C}\label{a:linked-list-14}
+\begin{booktext}
+选项 A 显然错误。选项 B 中第一个元素和最后一个元素不满足题设要求。双链表能很方便地访问前驱和后继，故删除和插入数据较为方便，选项 C 正确。选项 D 未考虑顺序存储的情况。
+\end{booktext}
+\bookanswer{D}\label{a:linked-list-15}
+\begin{booktext}
+为了在 \texttt{p} 之前插入结点 \texttt{q}，可以将 \texttt{p} 的前一个结点的 \texttt{next} 域指向 \texttt{q}，将 \texttt{q} 的 \texttt{next} 域指向 \texttt{p}，将 \texttt{q} 的 \texttt{prior} 域指向 \texttt{p} 的前一个结点，将 \texttt{p} 的 \texttt{prior} 域指向 \texttt{q}。仅选项 D 满足条件。
+\end{booktext}
+\bookanswer{A}\label{a:linked-list-16}
+\begin{booktext}
+与上一题的分析基本类似，只不过这里是删除一个结点，注意将 \texttt{p} 的前、后两结点链接起来。关键是要保证在结点指针的修改过程中不断链！
+
+注意，请读者仔细对比上述两题，弄清双链表的插入和删除方法。
+\end{booktext}
+\bookanswer{A}\label{a:linked-list-17}
+\begin{booktext}
+结点 $A$ 和 $B$ 分别由指针 \texttt{p} 和 \texttt{q} 指示，但结点 $C$ 仅能由 \texttt{p->next} 间接指示，因此在改变 \texttt{p->next} 之前，必须先将 \texttt{q->next} 指向结点 $C$，即\bookcircled{1}要在\bookcircled{3}前面，且\bookcircled{4}要在\bookcircled{3}前面（因为若先执行\bookcircled{3}，则\bookcircled{4}相当于 \texttt{q->prior} 指向其自身，显然矛盾）。故只能选择选项 A。
+\end{booktext}
+\bookanswer{C}\label{a:linked-list-18}
+\begin{booktext}
+当在双链表的两个结点（分别用第一个、第二个结点表示）之间插入一个新结点时，需要修改四个指针域，分别是：新结点的前驱指针域，指向第一个结点；新结点的后继指针域，指向第二个结点；第一个结点的后继指针域，指向新结点；第二个结点的前驱指针域，指向新结点。
+\end{booktext}
+\bookanswer{B}\label{a:linked-list-19}
+\begin{booktext}
+设单链表递增有序，首先要在单链表中找到第一个大于 \texttt{x} 的结点的直接前驱 \texttt{p}，在 \texttt{p} 之后插入该结点。查找的时间复杂度为 $O(n)$，插入的时间复杂度为 $O(1)$，总时间复杂度为 $O(n)$。
+\end{booktext}
+\bookanswer{D}\label{a:linked-list-20}
+\begin{booktext}
+在插入和删除操作上，单链表和双链表都不用移动元素，都很方便，但双链表修改指针的操作更为复杂，选项 A 错误。双链表中可以快速访问任意一个结点的前驱和后继结点，选项 D 正确。
+\end{booktext}
+\bookanswer{C}\label{a:linked-list-21}
+\begin{booktext}
+带头结点的循环单链表 \texttt{L} 为空表时，满足 \texttt{L->next==L}，即头结点的指针域与 \texttt{L} 的值相等，而不是头结点的指针域与 \texttt{L} 的地址相等。注意，带头结点的循环单链表中不存在空指针。
+\end{booktext}
+\bookanswer{D}\label{a:linked-list-22}
+\begin{booktext}
+循环双链表 \texttt{L} 判空的条件是头结点（头指针）的 \texttt{prior} 和 \texttt{next} 域都指向它自身。
+\end{booktext}
+\bookanswer{A}\label{a:linked-list-23}
+\begin{booktext}
+在链表的末尾插入和删除一个结点时，需要修改其相邻结点的指针域。而寻找尾结点及尾结点的前驱结点时，只有带头结点的循环双链表所需要的时间最少。
+\end{booktext}
+\bookanswer{C}\label{a:linked-list-24}
+\begin{booktext}
+对于选项 A，删除尾结点\texttt{*p} 时，需要找到\texttt{*p} 的前一个结点，时间复杂度为 $O(n)$。对于选项 B，删除首结点\texttt{*p} 时，需要找到\texttt{*p} 结点，这里没有直接给出头结点指针，而是通过尾结点的 \texttt{prior} 指针找到\texttt{*p} 结点的时间复杂度为 $O(n)$。对于选项 D，删除尾结点\texttt{*p} 时，需要找到\texttt{*p} 的前一个结点，时间复杂度为 $O(n)$。对于 C，执行这四种算法的时间复杂度均为 $O(1)$。
+\end{booktext}

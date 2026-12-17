@@ -1,0 +1,20 @@
+% Source page: pages-309; 4-way B+ tree, linked leaves and record pointers.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.75}{9},>=stealth,every node/.style={inner sep=.35bp}]
+\input{figures/b-tree-flow-tools}
+\btnode{root}{116}{0}{51}{60\qquad85}
+\btnode{l}{62}{-25}{51}{10\quad20\quad50\quad60}
+\btnode{r}{164}{-25}{30}{77\quad85}
+\foreach \i/\x/\k/\v in {0/0/8/10,1/38/16/20,2/78/40/50,3/118/55/60,4/158/69/77,5/198/80/85}{
+ \btnode{leaf\i}{\x}{-52}{30}{\k\quad\v}
+ \foreach \dx in {-8,8}{
+  \node[draw,rounded corners=5.5bp,minimum height=19.5bp,minimum width=12bp,align=center,line width=.63bp,font=\wdsize{7.2}{8}](rec)at({\x+\dx},-77){记\\录};
+  \draw[->]({\x+\dx},-58.5)--(rec.north);
+ }
+}
+\draw[->](root.south west)--(l.north) (root.south east)--(r.north);
+\draw[->](l.south west)--(leaf0.north) (53,-31.5)--(leaf1.north)
+ (70,-31.5)--(leaf2.north) (l.south east)--(leaf3.north);
+\draw[->](158,-31.5)--(leaf4.north) (r.south east)--(leaf5.north);
+\draw[->](-30,-52)--(leaf0.west);
+\foreach \a/\b in {0/1,1/2,2/3,3/4,4/5}{\draw[->](leaf\a.east)--(leaf\b.west);}
+\end{tikzpicture}

@@ -1,0 +1,7 @@
+% Source page: pages-232; directed graph reuses both repeated subexpressions.
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,
+ every node/.style={draw,circle,minimum size=14bp,inner sep=0bp,line width=.6bp,font=\wdsize{7.7}{9.2}}]
+\foreach \id/\x/\y/\value in {r/63/102/*,s/54/78/+,t/31/57/*,u/77/57/*,v/20/34/+,w/42/34/*,x/66/34/+,y/89/34/e,a/9/11/a,b/31/11/b,c/55/11/c,d/78/11/d}{
+ \node(\id)at(\x,\y){$\value$};}
+\foreach \from/\to in {r/s,r/u,s/t,s/u,t/v,t/w,u/x,u/y,v/a,v/b,w/b,w/x,x/c,x/d}{\draw[->](\from)--(\to);}
+\end{tikzpicture}

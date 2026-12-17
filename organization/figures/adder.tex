@@ -1,0 +1,59 @@
+% Original logic redrawn in TikZ. Electrical junctions are shown with filled dots.
+\begin{tikzpicture}[x=.375bp,y=-.375bp,line width=.5bp,
+  every node/.style={inner sep=0pt,outer sep=0pt,font=\fontsize{6.85bp}{7.9bp}\selectfont},
+  terminal/.style={-{Stealth[length=5.6bp,width=2.2bp]}}]
+  % Input conductors and fan-out in the gate-level view.
+  \draw (598,844) -- (598,663);
+  \draw (668,844) -- (668,760);
+  \draw (701,844) -- (701,760);
+  \draw (668,795) -| (420,769);
+  \draw (701,807) -| (390,769);
+  \draw (598,734) -| (496,666);
+  \draw (685,716) |- (631,696) -- (631,663);
+  \draw (631,696) -| (526,666);
+  \draw (406,733) -- (406,599);
+  \draw (511,630) |- (437,609) -- (437,599);
+  \foreach \x/\y in {598/734,631/696,668/795,701/807}
+    \fill (\x,\y) circle[radius=1.1bp];
+  % Two vertical AND gates.
+  \foreach \x/\y in {406/769,511/666} {
+    \begin{scope}[shift={(\x,\y)}]
+      \draw (-22,0) -- (-22,-28) .. controls (-9,-39) and (9,-39) .. (22,-28) -- (22,0) -- cycle;
+      \node at (0,-15) {与门};
+    \end{scope}
+  }
+  % OR gate and two exclusive OR gates.
+  \draw (401,601) -- (401,558) .. controls (415,550) and (430,550) .. (444,558)
+     -- (444,601) .. controls (430,594) and (414,594) .. cycle;
+  \node at (422.5,575) {或门};
+  \foreach \x/\y in {615/669,685/766} {
+    \begin{scope}[shift={(\x,\y)}]
+      \draw (-28,0) .. controls (-29,-70) and (29,-70) .. (28,0)
+                   .. controls (14,-11) and (-14,-11) .. cycle;
+      \draw (-27,11) .. controls (-12,-.8) and (12,-.8) .. (27,11);
+      \node at (0,-25) {异或};
+    \end{scope}
+  }
+  \draw[terminal] (422.5,552) -- (422.5,528);
+  \draw[terminal] (615,617) -- (615,593);
+  \node at (422,516) {$C_i$};
+  \node at (615,581) {$S_i$};
+  \node at (601,856) {$C_{i-1}$};
+  \node at (668,856) {$A_i$};
+  \node at (701,856) {$B_i$};
+  % The equivalent block symbol.
+  \draw (886,766) rectangle (965,815);
+  \node at (925.5,790) {FA};
+  \draw[terminal] (901,849) -- (901,815);
+  \draw[terminal] (954,849) -- (954,815);
+  \draw[terminal] (923,766) -- (923,726);
+  \draw[terminal] (886,790) -- (836,790);
+  \draw[terminal] (1006,790) -- (966,790);
+  \node at (901,862) {$A_i$};
+  \node at (954,862) {$B_i$};
+  \node at (923,714) {$S_i$};
+  \node at (823,790) {$C_i$};
+  \node at (1030,790) {$C_{i-1}$};
+  \node at (545,887) {\booksubfig{一位全加器的逻辑结构}};
+  \node at (922,887) {\booksubfig{逻辑符号}};
+\end{tikzpicture}%

@@ -1,0 +1,36 @@
+% Source page: pages-067
+\NetProofPage
+\bookfigure{figures/arq_pipeline_utilization}{连续 ARQ 协议的流水线传输可提高信道利用率}{fig:arq-pipeline-utilization}
+\booktrack{GBN 协议的信道利用率分析（2012、2015、2017）}
+\begin{booktext}
+设连续 ARQ 协议的发送窗口大小为 \(N\)（最多可连续发送 \(N\) 个分组），分为两种情况：
+\end{booktext}
+\begin{booksteps}
+\item \bookbold{若 \(NT_{\mathrm D}<T_{\mathrm D}+\mathrm{RTT}+T_{\mathrm A}\)}：即在一个发送周期内可发送完 \(N\) 个分组，此时，信道无法被完全占满，信道利用率为
+\[
+ U=\frac{NT_{\mathrm D}}{T_{\mathrm D}+\mathrm{RTT}+T_{\mathrm A}}
+\]
+\item \bookbold{若 \(NT_{\mathrm D}\ge T_{\mathrm D}+\mathrm{RTT}+T_{\mathrm A}\)}：即在一个发送周期内发不完（或刚好发完）\(N\) 个分组，只要无差错发生，发送方可持续不间断地发送，信道被完全利用，此时信道利用率 \(U=1\)。
+\end{booksteps}
+\begin{booktext}
+在相同帧序号比特数下，GBN 的发送窗口大于停止-等待协议，因此理想条件下信道利用率更高。但是，当信道误码率较高时，其实际信道利用率甚至可能低于停止-等待协议。
+\end{booktext}
+\booktrack{滑动窗口协议的数据传输速率分析（2009、2010、2014）}
+\begin{booktext}
+此外，“信道平均（实际）数据传输速率\(=\)信道利用率\(\times\)信道带宽（最大数据传输速率）”，或“信道平均（实际）数据传输速率\(=\)发送周期内发送的数据量/发送周期”。
+
+本节习题包含大量关于信道利用率与传输速率的习题，建议读者结合练习深入掌握。
+\end{booktext}
+\booksubsection{本节习题精选}
+\bookgroup{单项选择题}
+\bookquestion{下列关于停止-等待协议的描述中，正确的是（\quad）。}
+\bookchoices[mode=two]{发送窗口和接收窗口的尺寸都为 1}{最大的信道利用率有可能达到 100\%}{适合于往返时间比较长的信道}{接收方可以不按序接收}
+\bookquestion{下列情况中，会使停止-等待协议的效率变得很低的是（\quad）。}
+\bookchoices[mode=vertical]{当源主机和目的主机之间的距离很近而且数据传输速率很高时}{当源主机和目的主机之间的距离很远而且数据传输速率很高时}{当源主机和目的主机之间的距离很近而且数据传输速率很低时}{当源主机和目的主机之间的距离很远而且数据传输速率很低时}
+\bookquestion{在简单的停止-等待协议中，当帧出现丢失时，发送方会永远等待下去，解决这种死锁现象的办法是（\quad）。}
+\bookchoices[mode=four]{差错检验}{帧序号}{NAK 机制}{超时机制}
+\bookquestion{在停止-等待协议中，为了让接收方能判断所收到的数据帧是否重复，采用（\quad）的方法。}
+\bookchoices[mode=four]{帧编号}{检错码}{重传计时器}{NAK 帧}
+\bookquestion{一个信道的数据传输速率为 4kb/s，单向传播时延为 30ms，若使停止-等待协议的信道最大利用率达到 80\%，则要求的数据帧长至少为（\quad）。}
+\bookchoices[mode=four]{160 比特}{320 比特}{560 比特}{960 比特}
+\NetOpenQuestion 主机甲采用停止-等待协议向主机乙发送数据，数据传输速率是 6kb/s，单向传播时延是\vadjust{\penalty-10000}\hfil\break%

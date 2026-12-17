@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.64bp,font=\wdsize{7.7}{9.2}]
+\draw(-82,0)--(7.4,0) (17.5,.5)--(17.5,20.1)--(86,20.1) (17.5,.5)--(17.5,-16.7)--(86,-16.7);
+\newcommand\aggrouter[1]{
+\begin{scope}[shift={(#1,0)}]
+\filldraw[fill=black!13,line width=.95bp](-11,-1)arc(180:360:11 and 7)--(11,7.5)--(-11,7.5)--cycle;
+\draw[fill=black!5,line width=.95bp](0,7.5)ellipse(11 and 6);
+\foreach \x/\y in {-6/3,6/3,-6/-3,6/-3}{\draw[-stealth,line width=.95bp](0,7.5)--++(\x,\y);}
+\end{scope}}
+\aggrouter{-82}\aggrouter{10}
+\node[anchor=south,inner sep=0bp]at(-72,16){R1};
+\node[anchor=south,inner sep=0bp]at(.5,13.2){R2};
+\node[anchor=south west,inner sep=.4bp]at(27,21.3){网络1:206.1.0.0/17};
+\node[anchor=south west,inner sep=.4bp]at(27,-15.4){网络2:206.1.128.0/17};
+\end{tikzpicture}

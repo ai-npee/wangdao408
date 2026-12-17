@@ -1,0 +1,31 @@
+% Source figure 2.5 with a common carry lookahead block.
+\begin{tikzpicture}[x=.4bp,y=-.4bp,line width=.6bp,
+  every node/.style={inner sep=0pt,outer sep=0pt,font=\fontsize{7.6bp}{8.5bp}\selectfont},
+  signal/.style={-{Stealth[length=5bp,width=2.5bp]}}]
+\draw(83,0) rectangle(543,42);
+\node at (313,21){4位CLA部件};
+\foreach \x/\i in {120/4,251/3,383/2,504/1}{
+ \draw (\x-29,110) rectangle(\x+29,152);
+ \node at(\x,132){FA};
+ \draw[signal](\x-18,110)--(\x-18,76);
+ \node[anchor=east]at(\x-23,95){$S_{\i}$};
+ \draw[signal](\x-3,110)--(\x-3,42);
+ \draw[signal](\x+12,110)--(\x+12,42);
+ \node[anchor=east]at(\x-7,63){$G_{\i}$};
+ \node[anchor=west]at(\x+20,65){$P_{\i}$};
+ \draw[signal](\x-10,185)--(\x-10,152);
+ \draw[signal](\x+10,185)--(\x+10,152);
+ \node at(\x-12,198){$A_{\i}$};
+ \node at(\x+12,198){$B_{\i}$};
+}
+\draw[signal](83,21)--(51,21)--(51,131)--(22,131); \node at(10,131){$C_4$};
+\foreach \x/\i in {120/3,251/2,383/1}{
+  \draw[signal](\x+57,42)--(\x+57,131)--(\x+29,131);
+  \node[anchor=west]at(\x+62,133){$C_{\i}$};
+}
+\draw[signal](592,131)--(533,131);
+\draw[signal](561,131)--(561,21)--(543,21);
+\fill(561,131)circle[radius=1.3bp];
+\node[anchor=west]at(600,133){$C_0$};
+\node at(320,226){4位全先行进位加法器};
+\end{tikzpicture}%

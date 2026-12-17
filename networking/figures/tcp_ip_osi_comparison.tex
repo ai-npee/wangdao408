@@ -1,0 +1,17 @@
+% Source page: pages-021
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.76bp,>=Stealth,
+ every node/.style={inner sep=1bp,font=\fontsize{8bp}{9bp}\selectfont}]
+\path[use as bounding box](0,-12)rectangle(279,103);
+\draw(9,0)rectangle(80,102) (95,0)rectangle(166,102);
+\node at(45,-7){ISO/OSI}; \node at(130,-7){TCP/IP};
+\foreach \i/\n/\lab in {0/7/应用层,1/6/表示层,2/5/会话层,3/4/传输层,4/3/网络层,5/2/数据链路层,6/1/物理层}{
+ \pgfmathsetmacro\y{14.5714*\i}
+ \ifnum\i>0\draw(9,\y)--(80,\y);\fi
+ \node at(3,{\y+7.3}){\n};\node at(45,{\y+7.3}){\lab};
+}
+\draw(95,43.7)--(166,43.7) (95,58.3)--(166,58.3) (95,72.9)--(166,72.9);
+\node at(131,22){应用层};\node at(131,51){传输层};\node at(131,66){网际层};\node at(131,88){网络接口层};
+\draw(166,72.9)--(177,64)--(281,64)--(281,102)--(166,102) (177,64)--(177,102);
+\draw(179,85)rectangle(275,99);
+\node at(229,73){网络接口};\node at(229,92){物理网络};\draw[->](229,77)--(229,84);
+\end{tikzpicture}

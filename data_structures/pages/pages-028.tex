@@ -1,0 +1,45 @@
+% Source page: pages-028. Median search listing is owned by pages-027.
+\DSAnswerStep{算法的时间复杂度为 $O(\log_2 n)$，空间复杂度为 $O(1)$。}
+\end{dsanswersteps}
+\begin{booktext}
+【另解】对两个长度为 $n$ 的升序序列 $A$ 和 $B$ 中的元素按从小到大的顺序依次访问，这里访问的含义只是比较序列中两个元素的大小，并不实现两个序列的合并，因此空间复杂度为 $O(1)$。按照上述规则访问第 $n$ 个元素时，这个元素为两个序列 $A$ 和 $B$ 的中位数。
+\end{booktext}
+\bookanswer{【解答】}\label{a:sequential-applied-12}
+\begin{dsanswersteps}
+\DSAnswerStep{算法的基本设计思想：算法的策略是从前向后扫描数组元素，标记出一个可能成为主元素的元素 \texttt{Num}。然后重新计数，确认 \texttt{Num} 是否是主元素。}
+\begin{booktext}
+算法可分为以下两步：
+\begin{bookcircledsteps}
+\item 选取候选的主元素。依次扫描所给数组中的每个整数，将第一个遇到的整数 \texttt{Num} 保存到 \texttt{c} 中，记录 \texttt{Num} 的出现次数为 1；若遇到的下一个整数仍等于 \texttt{Num}，则计数加 1，否则计数减 1；当计数减到 0 时，将遇到的下一个整数保存到 \texttt{c} 中，计数重新记为 1，开始新一轮计数，即从当前位置开始重复上述过程，直到扫描完全部数组元素。
+\item 判断 \texttt{c} 中元素是否是真正的主元素。再次扫描该数组，统计 \texttt{c} 中元素出现的次数，若大于 $n/2$，则为主元素；否则，序列中不存在主元素。
+\end{bookcircledsteps}
+\end{booktext}
+\DSAnswerStep{算法实现如下：}
+\begin{bookcode}
+int Majority(int A[],int n){
+    int i,c,count=1;           //c 用来保存候选主元素，count 用来计数
+    c=A[0];                    //设置 A[0] 为候选主元素
+    for(i=1;i<n;i++)            //查找候选主元素
+        if(A[i]==c)
+            count++;           //对 A 中的候选主元素计数
+        else
+            if(count>0)        //处理不是候选主元素的情况
+                count--;
+            else{              //更换候选主元素，重新计数
+                c=A[i];
+                count=1;
+            }
+    if(count>0)
+        for(i=count=0;i<n;i++) //统计候选主元素的实际出现次数
+            if(A[i]==c)
+                count++;
+    if(count>n/2) return c;    //确认候选主元素
+    else return -1;           //不存在主元素
+}
+\end{bookcode}
+\DSAnswerStep{实现的程序的时间复杂度为 $O(n)$，空间复杂度为 $O(1)$。}
+\end{dsanswersteps}
+\booknotice[说\quad 明]{本题若采用先排好序再统计的方法［时间复杂度为 $O(n\log_2 n)$］，则只要解答正确，最高就可拿 11 分。即便是写出 $O(n^2)$ 的算法，最高也能拿 10 分，因此，对于统考算法题，花费大量时间去思考最优解法是得不偿失的。本算法的方法非常典型，需要牢固掌握。}
+\bookanswer{【解答】}\label{a:sequential-applied-13}
+\begin{dsanswersteps}
+\DSAnswerStep{算法的基本设计思想：}

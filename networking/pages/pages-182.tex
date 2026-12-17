@@ -1,0 +1,40 @@
+% Source page: pages-182
+\NetProofPage
+\begin{booksteps}
+\setcounter{enumi}{2}
+\item \bookkai{灵活的首部格式}。IPv6 定义了许多可选的扩展首部，不仅可提供比 IPv4 更多的功能，还能提高路由器的处理效率，这是因为路由器通常不对扩展首部进行处理。
+\item \bookkai{改进的选项}。IPv6 首部长度是固定的，其选项放在有效载荷中，可根据需要灵活配置。而 IPv4 预先定义好了一套标准的选项，其选项放在首部的可变部分。
+\item \bookkai{允许协议继续扩充}。IPv6 允许不断扩充功能，而 IPv4 的功能是固定不变的。
+\item \bookkai{支持即插即用}（自动配置 IPv6 地址）。因此通常不需要使用 DHCP，简化了网络管理。
+\item \bookkai{支持资源的预分配}。IPv6 支持实时音频/视频等要求保证一定带宽和时延的应用。
+\item \bookbold{IPv6 只有源主机才能分片}，只支持端到端的分片，不允许中间路由器进行分片。
+\item IPv6 首部长度是固定的 40B，而 IPv4 的首部长度是可变的（必须是 4B 的整数倍）。
+\item \bookkai{增大了安全性}。身份鉴别和保密功能由 IPv6 的扩展首部提供。
+\end{booksteps}
+\begin{booktext}
+虽然 IPv6 与 IPv4 不兼容，但它与所有其他互联网协议（如 TCP、UDP、ICMP、IGMP 和 DNS 等）总体上是兼容的，仅在少数地方做了必要的修改，主要是为了处理更长的地址。
+\end{booktext}
+\booksubsection{IPv6 数据报的基本首部}\label{subsec:ipv6-basic-header}
+\begin{booktext}
+IPv6 数据报由两部分组成：\bookkai{基本首部}和\bookkai{有效载荷}（也称\bookkai{净负荷}）。有效载荷由零个或多个扩展首部（扩展首部不属于基本首部）及其后面的数据部分构成，如\bookfigref{fig:ipv6-datagram-overview}所示。
+\end{booktext}
+\bookfigure{figures/ipv6_datagram_overview}{具有多个可选扩展首部的 IPv6 数据报的一般形式}{fig:ipv6-datagram-overview}
+\begin{booktext}
+与 IPv4 相比，IPv6 对首部中的某些字段进行了如下调整：
+\end{booktext}
+\begin{itemize}[nosep,leftmargin=36bp,labelwidth=15.4bp,labelsep=0pt,align=left,label=\NetBullet]
+\item 取消了\bookbold{首部长度}字段，因为基本首部长度固定为 40B。
+\item 取消了\bookbold{服务类型}字段，其功能由优先级和流标号字段实现。
+\item 取消了\bookbold{总长度}字段，改用有效载荷长度字段。
+\item 取消了\bookbold{标识、标志和片偏移}字段，相关功能已移至分片扩展首部。
+\item 把 \bookbold{TTL} 字段更名为\bookbold{跳数限制}字段，作用不变，但名称更贴合实际含义。
+\item 取消了\bookbold{协议}字段，改用下一个首部字段。
+\item 取消了\bookbold{首部检验和}字段，因传输层已提供差错检测，此举可加快路由器处理速度。
+\item 取消了\bookbold{选项}字段，其功能由灵活的扩展首部实现。
+\end{itemize}
+\begin{booktext}
+尽管取消了 IPv4 首部中多项冗余功能，使 IPv6 基本首部的字段数减少至仅 8 个，但由于地址长度从 32 位扩展到 128 位，其基本首部长度反而增至 \bookbold{40B}。
+
+IPv6 数据报的基本首部格式如\bookfigref{fig:ipv6-basic-header}所示。
+\end{booktext}
+\bookfigure{figures/ipv6_basic_header}{IPv6 数据报的基本首部的格式}{fig:ipv6-basic-header}

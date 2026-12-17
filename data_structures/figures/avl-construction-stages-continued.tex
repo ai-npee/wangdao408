@@ -1,0 +1,24 @@
+% Source page: pages-285; actual figure 7.15 continuation, panels g–j.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.8}{9.1},every node/.style={inner sep=.6bp}]
+\tikzset{tn/.style={draw,circle,minimum size=14bp,inner sep=0bp,line width=.65bp}}
+\begin{scope}
+ \node[tn](a)at(0,0){7};\node[tn](b)at(-15,-24){3};\node[tn](c)at(15,-24){15};
+ \node[tn](d)at(0,-48){10};\node[tn](e)at(-15,-72){9};
+ \draw(a)--(b) (a)--(c)--(d)--(e);\node at(-6,-90){(g) 插入9};
+\end{scope}
+\begin{scope}[shift={(78,0)}]
+ \node[tn](a)at(0,0){7};\node[tn](b)at(-15,-24){3};\node[tn](c)at(15,-24){10};
+ \node[tn](d)at(0,-48){9};\node[tn](e)at(30,-48){15};
+ \draw(a)--(b) (a)--(c)--(d) (c)--(e);\node at(2,-90){(h) LL旋转};
+\end{scope}
+\begin{scope}[shift={(160,0)}]
+ \node[tn](a)at(0,0){7};\node[tn](b)at(-15,-24){3};\node[tn](c)at(15,-24){10};
+ \node[tn](d)at(0,-48){9};\node[tn](e)at(30,-48){15};\node[tn](f)at(-15,-72){8};
+ \draw(a)--(b) (a)--(c)--(d)--(f) (c)--(e);\node at(4,-90){(i) 插入8};
+\end{scope}
+\begin{scope}[shift={(256,0)}]
+ \node[tn](a)at(0,0){9};\node[tn](b)at(-15,-24){7};\node[tn](c)at(15,-24){10};
+ \node[tn](d)at(-30,-48){3};\node[tn](e)at(0,-48){8};\node[tn](f)at(30,-48){15};
+ \draw(d)--(b)--(a)--(c)--(f) (b)--(e);\node at(0,-90){(j) RL旋转};
+\end{scope}
+\end{tikzpicture}

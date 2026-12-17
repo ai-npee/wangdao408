@@ -1,0 +1,50 @@
+% Source page: pages-129
+的循环等待现象。例如，线程 1 先对互斥锁 A 加锁，然后尝试对互斥锁 B 加锁；同时，线程 2 先对 B 加锁，然后尝试对 A 加锁，两个线程都在等待对方释放资源，从而无法继续推进。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+P 操作和 V 操作都属于原语操作，不可被中断。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+互斥信号量 mutex 初值为 1，表示临界区初始可用。当 \(\text{mutex}=0\) 时，说明一个进程已执行 P 操作并进入临界区，且因信号量非负，无其他进程在等待；只有当 \(\text{mutex}=-1\) 时，才表示一个进程在临界区内，另一个在等待。因此，\(\text{mutex}=0\) 对应有且仅有一个进程进入临界区。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+当有一个进程进入临界区且有另一个进程等待进入临界区时，\(\text{mutex}=-1\)。当 mutex 小于 0 时，其绝对值等于等待进入临界区的进程数。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+由题意可知，系统原来存在等待进入临界区的进程，mutex 小于或等于\(-1\)，因此在执行 V(mutex)操作后，mutex 的值小于或等于 0。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+这里的临界区是指访问临界资源 A 的那段代码（临界区的定义）。那么 5 个并发进程共有 5 个操作共享变量 A 的代码段。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+管程由局限于管程的共享变量说明、对管程内的数据结构进行操作的一组过程及对局限于管程的数据设置初始值的语句组成。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+管程的 signal 操作与信号量机制中的 V 操作不同，信号量机制中的 V 操作一定会改变信号量的值 \(S=S+1\)。而管程中的 signal 操作是针对某个条件变量的，若不存在因该条件而阻塞的进程，则 signal 不会产生任何影响。
+\end{booktext}
+\oskeepanswer{A}
+\begin{booktext}
+参见\bookxref{point:os-record-semaphore}{记录型信号量的介绍}。此处极易出关于 S.value 的概念题，总结如下：\bookcircled{1} \(\text{S.value}>0\)，表示某类可用资源的数量。每次 P 操作，意味着请求分配一个单位的资源。\bookcircled{2} \(\text{S.value}\leq0\)，表示某类资源已无可用，且存在因请求该资源而被阻塞的进程，S.value 的绝对值表示等待进程数量。
+
+一定要看清题目中的陈述是执行 P 操作前还是执行 P 操作后。
+\end{booktext}
+\oskeepanswer{\bookcircled{1}C\quad\bookcircled{2}B}
+\begin{booktext}
+\bookcircled{1} 系统中有 \(n\) 个进程，只要这些进程不都处于阻塞态，则至少有一个进程正在处理器上运行（处理器至少有一个），因此就绪队列中的进程个数最多有 \(n-1\) 个。选项 B 容易被错选，以为出现了处理器为空、就绪队列全满的情况，实际调度无此状态。
+
+\bookcircled{2} 本题易错选 C，阻塞队列有 \(n-1\) 个进程是可能发生的，但不是最多的情况。不少读者会忽略死锁的情况，死锁就是 \(n\) 个进程都被阻塞，因此阻塞队列最多可以有 \(n\) 个进程。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+对 \(S\) 进行了 28 次 P 操作和 18 次 V 操作，即 \(S-28+18=0\)，得信号量的初值为 10；然后，对信号量 \(S\) 进行了 15 次 P 操作和 2 次 V 操作，即 \(S-15+2=10-15+2=-3\)，\(S\) 信号量的负值的绝对值表示等待队列中的进程数。所以有 3 个进程等待在信号量 \(S\) 的队列中。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+本题的关键是，输出语句 A2, B2 中读取的 x 的值不同，由于 A1, B1 执行有先后问题，使得在%

@@ -1,0 +1,33 @@
+\item STORE 指令需要将寄存器 Rt 的内容写入存储器，因此将寄存器堆的第二读端口 busB（对应寄存器 Rt）连接到数据存储器的输入端 DataIn。
+\item 数据存储器的输出端接入 busW 处的多路选择器，用于 LOAD 指令的结果写回。
+\item 控制信号 MemWr 作为数据存储器的写使能信号（控制数据存储器的读/写操作）。
+\item LOAD/STORE 指令计算访存地址时，需要对 16 位立即数 imm16 进行符号扩展，并通过 ALU 执行不判溢出的加法（addu），此时控制信号 ALUctr 被配置为对应的操作码。
+\end{orgbullets}
+\end{booksteps}
+\bookpoint{完整的单周期数据通路结构图}
+\begin{booktext}
+综合前述各功能模块，可构建如\bookfigref{fig:complete-single-cycle-datapath} 所示的完整单周期数据通路。\bookxref{fig:complete-single-cycle-datapath}{图}中所有加下划线的信号均为控制信号，以虚线表示。
+\end{booktext}
+\bookfigure{figures/complete-single-cycle-datapath}{完整的单周期数据通路}{fig:complete-single-cycle-datapath}
+\begin{booktext}
+其中，取指令部件在\bookfigref{fig:instruction-fetch-unit} 的基础上，还需要接收三类关键外部控制信号：
+\end{booktext}
+\begin{orgbullets}
+\item 控制信号 Branch 在执行分支指令时置 1。
+\item 控制信号 Jump 在执行无条件转移指令时置 1。
+\item 标志位 Zero 用于判断分支条件是否成立，该信号由 ALU 输出。例如，执行 beq 指令（相等转移）时，ALU 执行减法操作，若结果为 0，则 Zero 置 1，表示满足转移条件。
+\end{orgbullets}
+\begin{booktext}
+基于以上分析，单周期处理器具有以下重要特点：
+\end{booktext}
+\begin{booksteps}
+\item \bookbold{存储器分离设计：}指令存储器与数据存储器相互独立，使得取指令与数据访存操作可并行进行，避免冲突，确保在一个时钟周期内同时完成指令读取与数据读/写。
+\item \bookbold{无指令寄存器（IR）：}指令从存储器取出后，其各字段（如 rs、rt、rd、imm）直接用于生成控制信号或地址输入，指令解析与执行在同一个时钟周期内同步完成。
+\item \bookbold{时钟周期由最慢指令决定：}时钟周期必须满足执行时间最长的指令（如访存指令），导致简单指令（如 R 型加法）的执行效率受限。
+\item \bookbold{数据通路资源专用：}由于所有操作需要在一个周期内并发完成，关键功能单元（如用于 PC 更新和地址计算的加法器）需要配置多个独立的实例，硬件无法复用，开销较大。
+\item \bookbold{控制信号单周期有效：}所有控制信号（如 RegWr、MemWr 等）在一个时钟周期内保持有效，指令“取指、执行、写回”的完整流程在单个时钟脉冲内完成，无流水线分段。
+\end{booksteps}
+{\renewcommand{\thesubsection}{\thesection.\number\numexpr\value{subsection}-1\relax}\booksubsection{本节习题精选}\label{subsec:datapath-exercises}}
+\bookgroup{单项选择题}
+\bookquestion{下列不属于 CPU 数据通路结构的是（\quad）。}\label{ex:datapath-q01}
+

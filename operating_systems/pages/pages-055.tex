@@ -1,0 +1,30 @@
+% Source page: pages-055
+\oschoicehalfnext{高级语言程序设计中的全局变量}{消息传递系统}
+\bookquestion{以下可能导致一个进程从运行态变为就绪态的事件是（\quad）。}\label{ex:os-running-to-ready-event}
+\bookchoices[mode=two]{一次 I/O 操作结束}{运行进程需做 I/O 操作}{运行进程结束}{出现了比现在进程优先级更高的进程}
+\bookquestion{（\quad）必会引起进程切换。}\label{ex:os-required-process-switch}
+\bookchoices[mode=two]{一个进程创建后，进入就绪态}{一个进程从运行态变为就绪态}{一个进程从阻塞态变为就绪态}{以上答案都不对}
+\bookquestion{进程处于（\quad）时，它处于非阻塞态。}\label{ex:os-waiting-nonblocked}
+\bookchoices[mode=two]{等待从键盘输入数据}{等待协作进程的一个信号}{等待操作系统分配 CPU 时间}{等待网络数据进入内存}
+\bookquestion{一个进程被唤醒，意味着（\quad）。}\label{ex:os-process-awakening-meaning}
+\bookchoices[mode=two]{该进程可以重新竞争 CPU}{优先级变大}{PCB 移动到就绪队列之首}{进程变为运行态}
+\bookquestion{进程创建时，不需要做的是（\quad）。}\label{ex:os-process-creation-exception}
+\bookchoices[mode=two]{填写一个该进程的进程表项}{分配该进程适当的内存}{将该进程插入就绪队列}{为该进程分配 CPU}
+\bookquestion{下面关于用户级线程和内核级线程的描述中，错误的是（\quad）。}\label{ex:os-user-kernel-level-claim}
+\setcounter{wdoption}{0}
+\oschoicewrapped{采用轮转调度算法，进程中设置内核级线程和用户级线程的效果完全不同}
+\oschoicewrapped{跨进程的用户级线程调度也不需要内核参与，控制简单}
+\oschoicewrapped{用户级线程可以在任何操作系统中运行}
+\oschoicewrapped{若系统中只有用户级线程，则 CPU 的调度对象是进程}
+\bookquestion{在内核级线程相对于用户级线程的优点的如下描述中，错误的是（\quad）}\label{ex:os-kernel-thread-relative-advantage}
+\bookchoices[mode=vertical]{同一进程内的线程切换，系统开销小}{当内核级线程阻塞时，同一进程中的其他内核级线程仍可被调度}{内核级线程的程序实体可以在内核态运行}{对多处理器系统，核心可以同时调度同一进程的多个线程并行运行}
+\bookquestion{下列关于用户级线程相对于内核级线程的优点的描述中，错误的是（\quad）}\label{ex:os-user-thread-relative-advantage}
+\bookchoices[mode=vertical]{一个线程阻塞不影响另一个线程的运行}{线程的调度不需要内核直接参与，控制简单}{线程切换代价小}{允许每个进程定制自己的调度算法，线程管理比较灵活}
+\bookquestion{下列关于用户级线程的优点的描述中，不正确的是（\quad）。}\label{ex:os-user-level-advantage-exception}
+\bookchoices[mode=vertical]{线程切换不需要切换到内核态}{支持不同的应用程序采用不同的调度算法}{在不同操作系统上不经修改就可直接运行}{同一个进程内的多个线程可以同时调度到多个处理器上执行}
+\bookquestion{下列选项中，可能导致用户级线程切换的事件是（\quad）。}\label{ex:os-user-thread-switch-event}
+\bookchoices[mode=four]{系统调用}{I/O 请求}{异常处理}{线程同步}
+\bookquestion{下列关于用户级线程的描述中，错误的是（\quad）。}\label{ex:os-user-thread-incorrect}
+\setcounter{wdoption}{0}
+\oschoicewrapped{用户级线程由线程库进行管理}
+\oschoicewrapped{用户级线程只有在创建和调度时需要内核的干预}

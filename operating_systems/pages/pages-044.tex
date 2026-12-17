@@ -1,0 +1,36 @@
+% Source page: pages-044
+\bookpoint{共享存储}\label{point:os-ipc-shared-memory}
+\begin{booktext}
+进程的地址空间通常是相互隔离的，一个进程不能直接访问另一个进程的内存。因此，若要实现高效的数据交换，操作系统提供了\bookkai{共享存储}机制：通过特殊的系统调用，创建一段独立的内存区域，并将其\bookbold{映射到多个进程的虚拟地址空间}中，使这些进程都能直接读/写该区域。在共享存储方式中，参与通信的进程通过对这一共享区域进行读/写来交换信息，如\bookxref{fig:os-ipc-shared-memory}{图 2.3} 所示。由于多个进程可能并发访问同一块内存，\bookbold{必须由用户程序引入同步互斥机制}（如信号量的 P、V 操作），以避免数据竞争或不一致。需要注意的是，操作系统仅负责分配共享内存区并完成地址映射，并\bookbold{不会自动提供同步保护}；具体的读/写逻辑与同步控制，均需由用户程序自行设计和实现。
+
+通俗地理解，可以想象甲和乙之间放着一个公共的大布袋：甲把要传递的物品放进布袋，乙再从里面取出。但乙不能直接伸手去拿甲手里的东西，甲也不能直接取走乙的东西，所有交换都必须通过这个公共区域完成。
+\end{booktext}
+\bookpoint{消息传递}\label{point:os-ipc-message-passing}
+\begin{booktext}
+当进程之间没有共享内存，或出于安全等考虑不便使用共享存储时，可采用操作系统提供的\bookkai{消息传递}机制进行通信。在消息传递系统中，进程间的数据交换以格式化的消息（Message）为单位，通过操作系统提供的发送原语和接收原语进行。这种方式将通信的底层细节封装在内核中，\bookbold{对用户透明}，从而简化了应用程序的设计。消息传递是目前应用最广泛的进程间通信机制，在微内核操作系统中，微内核与服务器之间的交互正是基于消息传递。此外，该机制很好地支持多处理器系统、分布式系统和计算机网络，因此也成为这些环境中的主流通信方式。
+
+消息传递可分为两种基本模式：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{直接通信方式}。发送进程通过发送原语将消息发送给指定的接收进程；内核负责将消息从发送方复制到接收方的内核缓冲队列中；接收进程通过接收原语接收消息，如\bookxref{fig:os-ipc-messages}{图 2.4} 所示。
+\end{booksteps}
+\noindent\begin{minipage}[b]{0.595\linewidth}
+\bookfigure{figures/os-02-03}{共享存储}{fig:os-ipc-shared-memory}
+\end{minipage}\begin{minipage}[b]{0.405\linewidth}
+\bookfigure{figures/os-02-04}{消息传递}{fig:os-ipc-messages}
+\end{minipage}\par
+\begin{oscontinuedsteps}{2}
+\item \bookkai{间接通信方式}。通信双方不直接指定对方，而是通过一个中间实体（通常称为\bookkai{信箱}）进行消息交换。发送进程将消息投递到信箱，接收进程从信箱中取出消息。
+\end{oscontinuedsteps}
+\begin{booktext}
+通俗地理解，甲要向乙传递信息，便写好一封信交给邮差。在直接通信中，邮差将信件直接交到乙本人手中；在间接通信中，乙家门口设有一个邮箱，邮差只需将信投入该邮箱，乙随后自行取阅。无论哪种方式，消息的投递均由邮差（操作系统内核）完成消息的可靠投递。
+\end{booktext}
+\bookpoint{管道通信}\label{point:os-ipc-pipe}
+\booktrack{管道通信的特点（2014）}
+\begin{wrapfigure}[5]{r}{165bp}
+\bookfigure{figures/os-02-05}{管道通信}{fig:os-ipc-pipes}
+\end{wrapfigure}
+\begin{booktext}
+管道通信是一种基于先进先出原则的进程间通信机制，常用于具有亲缘关系的进程（如父子进程）之间，以\bookbold{生产者-消费者模式}进行数据交换（见\bookxref{fig:os-ipc-pipes}{图 2.5}）。从编程接口上看，\bookkai{管道}（Pipe）表现为一种特殊的共享文件，支持标准的 read() 和 write() 操作；但从实现上看，它并非存储在磁盘上的文件，而是由操作系统内核维护的一块\bookbold{固定大小的内存缓冲区}。
+
+为确保通信的正确性，管道机制必须提供三方面的协调能力：\oscircledreset\osinlineitem{} \bookbold{互斥}，指任一时刻只允许一个进程对管道进%

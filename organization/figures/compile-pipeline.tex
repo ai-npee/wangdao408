@@ -1,0 +1,21 @@
+% Figure 1.5, editable flow chart.
+\begin{tikzpicture}[x=.4bp,y=-.4bp,line width=.65bp,
+every node/.style={inner sep=0pt,outer sep=0pt,font=\fontsize{7.35bp}{8.6bp}\selectfont,align=center},
+arrow/.style={-{Stealth[length=5bp,width=2.6bp]}}]
+\foreach \x/\t in {112/{预处理器\\(cpp)},320/{编译器\\(cc1)},527/{汇编器\\(as)},734/{链接器\\(ld)}}{
+\draw[rounded corners=3bp] (\x,0) rectangle (\x+96,88);
+\node at (\x+48,43) {\t};
+}
+\foreach \a/\b/\t/\d in {
+0/112/hello.c/{源程序\\（文本）},
+208/320/hello.i/{修改了的\\源程序\\（文本）},
+416/527/hello.s/{汇编语言\\源程序\\（文本）},
+623/734/hello.o/{可重定位\\目标代码文件\\（二进制）},
+830/944/hello/{可执行\\目标文件\\（二进制）}}{
+\draw[arrow] (\a,44)--(\b,44);
+\node[anchor=south] at ({(\a+\b)/2},38){\t};
+\node[anchor=north] at ({(\a+\b)/2},49){\d};
+}
+\draw[arrow] (675,-1)--(675,15)--(734,15);
+\node[anchor=south] at (675,-6){printf.o};
+\end{tikzpicture}%

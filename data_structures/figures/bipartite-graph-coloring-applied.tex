@@ -1,0 +1,7 @@
+\begin{tikzpicture}[ds tree panels,dstree/.append style={minimum size=14bp}]
+\foreach \v/\x/\y/\f in {a/1/8/black!94,b/0/35/black!15,c/25/59/black!94,d/37/31/black!15,e/44/4/black!94,f/79/24/black!94,g/71/54/black!15}
+ \node[dstree,fill=\f](d\v)at(\x,\y){};
+\DSTreePictureEdges{a/b,a/d,b/c,c/d,c/g,d/e,d/f,f/g}
+\node[dstree,fill=black!15,minimum size=9bp]at(109,0){};\node[anchor=west]at(113,0){蓝色};
+\node[dstree,fill=black!94,minimum size=9bp]at(109,15){};\node[anchor=west]at(113,15){红色};
+\end{tikzpicture}%

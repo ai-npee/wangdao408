@@ -1,0 +1,11 @@
+% Unnumbered answer diagram, visual reconstruction of the C-language build path.
+\begin{tikzpicture}[x=.4bp,y=-.4bp,line width=.55bp,
+every node/.style={inner sep=0pt,outer sep=0pt,font=\fontsize{8bp}{9bp}\selectfont,anchor=west},
+arrow/.style={-{Stealth[length=5bp,width=2.5bp]}}]
+\node at(0,0){源程序（.c）}; \node at(217,0){汇编语言源程序};
+\node at(492,0){可重定位目标文件}; \node at(802,0){可执行文件};
+\draw[arrow](112,0)--(214,0);\draw[arrow](375,0)--(489,0);\draw[arrow](684,0)--(799,0);
+\node[anchor=south,font=\fontsize{6.2bp}{7bp}\selectfont]at(163,-2){C编译器};
+\node[anchor=south,font=\fontsize{6.2bp}{7bp}\selectfont]at(432,-2){汇编程序};
+\node[anchor=south,font=\fontsize{6.2bp}{7bp}\selectfont]at(742,-2){链接程序};
+\end{tikzpicture}%

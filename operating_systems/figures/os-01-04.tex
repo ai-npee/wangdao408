@@ -1,0 +1,21 @@
+% Source page: pages-019
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={font=\fontsize{7.2bp}{8.8bp}\selectfont,inner sep=2bp},
+ step box/.style={draw,line width=.75bp,minimum height=13bp,minimum width=50bp}]
+ \fill[wdgray] (0,45) rectangle (226,83);
+ \draw[dashed,line width=.55bp] (0,0) rectangle (226,38);
+ \draw[dashed,line width=.55bp] (0,45) rectangle (226,83);
+ \draw[dash dot,line width=.27bp] (-9,41.5)--(265,41.5);
+ \node[anchor=west] at (3,8) {用户程序};
+ \node[anchor=west] at (3,53) {内核};
+ \node[align=center] at (250,18) {用户态\\（模式位$=1$）};
+ \node[align=center] at (250,64) {内核态\\（模式位$=0$）};
+ \node[step box] (app) at (39,21) {执行用户程序};
+ \node[step box] (trap) at (101,21) {调用系统调用};
+ \node[step box] (return) at (188,21) {从系统调用返回};
+ \node[step box] (kernel) at (145,70) {执行系统调用};
+ \draw[->,>=stealth,line width=.65bp] (app.east)--(trap.west);
+ \draw[->,>=stealth,line width=.65bp] (101,27.5)--(137,63.5);
+ \draw[->,>=stealth,line width=.65bp] (161,63.5)--(195,27.5);
+ \node[anchor=east,align=right] at (120,56) {陷入\\模式位$=0$};
+ \node[anchor=west,align=left] at (178,56) {返回\\模式位$=1$};
+\end{tikzpicture}%

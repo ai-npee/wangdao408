@@ -1,0 +1,10 @@
+\begin{tikzpicture}[ds list diagram]
+\node[anchor=east]at(-13,-28){$\mathbf M=\begin{bmatrix}4&0&0&0\\0&0&6&0\\0&9&0&0\\0&23&0&0\end{bmatrix}$};
+\node[anchor=west]at(-7,-23){对应的三元组};
+\draw(50,0) rectangle(161,-57.5) (87,0)--(87,-57.5) (124,0)--(124,-57.5);
+\foreach \r [count=\i from 0] in {i/j/a_{i,j},0/0/4,1/2/6,2/1/9,3/1/23}{
+ \pgfmathsetmacro\yy{-11.5*\i}
+ \ifnum\i>0 \draw(50,\yy)--(161,\yy);\fi
+ \expandafter\DSTripletRow\r\relax{\yy}
+}
+\end{tikzpicture}%

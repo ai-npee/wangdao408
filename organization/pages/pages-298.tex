@@ -1,0 +1,47 @@
+格式和其他通用指令相比有所不同。
+\end{booktext}
+\organswer{D}{ex:io-interfaces-q07}
+\begin{booktext}
+在统一编址的情况下，访存指令也可访问 I/O 设备，选项 A、B、C 错误。在独立编址的方式下，访问 I/O 地址空间必须通过专门的 I/O 指令，选项 D 正确。
+\end{booktext}
+\organswer{C}{ex:io-interfaces-q08}
+\begin{booktext}
+统一编址方式把 I/O 端口当作存储器的单元进行地址分配，CPU 不需要设置专门的 I/O 指令（输入/输出类指令），用统一的访存指令就可以访问 I/O 端口。
+\end{booktext}
+\organswer{D}{ex:io-interfaces-q09}
+\begin{booktext}
+在统一编址方式下，指令靠地址码区分内存和 I/O 设备，若随意在地址的任何地方编址，则会给编程造成极大的混乱，选项 D 错误。选项 A、B、C 的做法都是可取的。
+\end{booktext}
+\organswer{B}{ex:io-interfaces-q10}
+\begin{booktext}
+磁盘驱动器向盘片磁道记录数据时采用串行方式写入。
+\end{booktext}
+\organswer{D}{ex:io-interfaces-q11}
+\begin{booktext}
+打印机的中断控制过程通常是：CPU 先将需要打印的字符送到打印控制接口（也称打印适配器）中，打印控制接口再将字符转换为点阵信息，然后通过电缆传送到打印机，以控制打印针头在何处进行打印。同时，打印控制接口需要将“初始化”“选通”“自动走纸”等打印控制信息通过电缆传送到打印机，并通过电缆把打印机的“联机”“忙”“缺纸”等状态信号取到打印控制接口，以供 CPU 读取。中断请求信号是打印控制接口通过中断控制器发送给 CPU 的，因此不在打印控制接口和打印机之间进行交换，选项 D 错误。
+\end{booktext}
+\organswer{B}{ex:io-interfaces-q12}
+\begin{booktext}
+CPU 和主存通过 I/O 总线和 I/O 接口连接，I/O 接口通过通信总线和外设相连。
+\end{booktext}
+\organswer{A}{ex:io-interfaces-q13}
+\begin{booktext}
+I/O 接口中主机侧通过 I/O 总线与主机相连，设备侧通过通信总线（电缆）与外设相连。显然，I/O 总线中的数据线宽度和连接设备的电缆中的数据线宽度不一定相同。
+\end{booktext}
+\organswer{D}{ex:io-interfaces-q14}
+\begin{booktext}
+I/O 总线分为三类：数据线、控制线和地址线。数据缓冲寄存器和命令/状态寄存器的内容都是通过数据线来传送的；地址线用以传送与 CPU 交换数据的端口地址；而控制线用于给 I/O 端口发送读/写信号，仅用于对端口进行读/写控制。中断类型号用于指出中断向量的地址，CPU 响应某一外部中断后，就从数据总线上获取该中断源的中断类型号，然后据此计算对应中断向量在中断向量表（存放在内存中）的位置。因此说法 I、II 和 III 均正确。
+\end{booktext}
+\organswer{D}{ex:io-interfaces-q15}
+\begin{booktext}
+采用统一编址时，CPU 访存和访问 I/O 端口用的是一样的指令，所以访存指令可访问 I/O 端口，选项 D 错误。其他三个选项均为正确陈述。
+\end{booktext}
+\organswer{D}{ex:io-interfaces-q16}
+\begin{booktext}
+I/O 端口是指 I/O 接口中用于缓冲信息的寄存器，由于主机和 I/O 设备的工作方式和工作速度有很大差异，I/O 端口应运而生。在执行一条指令时，CPU 使用地址总线选择所请求的 I/O 端口，使用数据总线在 CPU 寄存器和端口之间传输数据。
+\end{booktext}
+\organswer{A}{ex:io-interfaces-q17}
+\begin{booktext}
+I/O 接口即 I/O 控制器，其功能是接收主机发送的 I/O 控制信号，并实现主机和外部设备之间的信息交换。磁盘驱动器是由磁头、磁盘和读/写电路等组成的，也就是我们平常所说的磁盘本身，选项 A 错误。选项 B、C 和 D 均为 I/O 控制器。
+\end{booktext}
+

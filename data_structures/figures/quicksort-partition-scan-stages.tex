@@ -1,0 +1,10 @@
+% Shared drawing primitives for the four individual scan stages shown on original p342.
+\newcommand\DSQuickScanStage[3]{%
+\begin{tikzpicture}[x=25.2bp,y=1bp,font=\wdsize{7.8}{9},>=stealth,every node/.style={inner sep=.4bp}]
+\foreach \v[count=\i from 0] in {#1} {\node at(\i,0){\v};}
+\foreach \x/\ptr in {#2}{
+ \draw[->](\x,-21)--(\x,-7.5);
+ \node at({\x+\if i\ptr -.14\else .15\fi},-20){\texttt{\ptr}};
+}
+#3
+\end{tikzpicture}}

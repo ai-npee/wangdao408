@@ -1,0 +1,14 @@
+\begin{tikzpicture}[ds tree panels,dstree/.append style={minimum size=13bp}]
+\DSTreePictureNodes{a/0/30/a,b/27/0/b,c/40/30/c,d/14/54/d,e/74/0/e,f/56/54/f,g/80/30/g}
+\draw[->](da)to[bend left=27]node[pos=.46,left]{15}(db);
+\draw[->](da)--node[fill=white,inner sep=.4bp]{2}(dc);
+\draw[->](da)--node[fill=white,inner sep=.4bp]{12}(dd);
+\draw[->](db)--node[fill=white,inner sep=.4bp]{6}(de);
+\draw[->](dc)--node[fill=white,inner sep=.4bp]{8}(de);
+\draw[->](dc)--node[fill=white,inner sep=.4bp]{4}(df);
+\draw[->](de)--node[fill=white,inner sep=.4bp]{9}(dg);
+\draw[->](df)--node[fill=white,inner sep=.4bp]{5}(dd);
+\draw[->](df)--node[fill=white,inner sep=.4bp]{10}(dg);
+\draw[->](dd.south).. controls(16,67) and (105,75)..node[pos=.45,below]{3}(dg.east);
+\draw[->](dg.east).. controls(110,20) and (83,-23)..node[pos=.48,above]{4}(db.north);
+\end{tikzpicture}%

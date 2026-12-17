@@ -1,0 +1,37 @@
+\begin{booktext}
+指令中的地址码字段所包含的地址称为\bookkai{形式地址}（A），它不代表操作数的真实地址；真实地址需通过寻址方式由形式地址计算得出，称为\bookkai{有效地址}（EA）。
+\end{booktext}
+\begin{orgbullets}
+\item 若为立即寻址，则形式地址的位数决定了操作数的取值范围。
+\item 若为直接寻址，则形式地址的位数决定了可寻址的存储空间大小。
+\item 若为寄存器寻址，则形式地址的位数决定了通用寄存器的最大数量。
+\item 若为寄存器间接寻址，则寄存器的位数决定了可寻址空间大小。
+\end{orgbullets}
+\booknotice{$(\text{A})$ 表示地址 A 处所存放的内容，A 可以是寄存器编号或内存地址。}
+\booksubsection{常见的数据寻址方式}\label{subsec:data-addressing-modes}
+\bookpoint{隐含寻址}
+\begin{booktext}
+隐含寻址是指指令中不显式给出操作数地址，而将操作数地址隐含在特定寄存器中。例如，在累加器型结构中，单地址指令仅显式指定一个操作数地址，另一个操作数默认来自累加器（ACC），运算结果也通常存回 ACC，如\bookfigref{fig:implicit-addressing}所示。
+\end{booktext}
+\bookfigure{figures/implicit-addressing}{隐含寻址}{fig:implicit-addressing}
+\begin{booktext}
+优点是可有效缩短指令字长；缺点是依赖存储隐含操作数的硬件（如 ACC）。
+\end{booktext}
+\bookpoint{立即（数）寻址}
+\booktrack{立即寻址的概念（2023）}
+\begin{booktext}
+在立即寻址中，指令的形式地址字段并不表示操作数的地址，而是直接存放操作数本身，称为\bookkai{立即数}，通常以补码形式表示。如\bookfigref{fig:immediate-addressing}所示，\#表示立即寻址特征，A 即为立即数。
+
+优点是操作数已包含在指令中，执行阶段无须访问存储器，\bookbold{指令执行速度最快}；缺点是立即数的大小受限于形式地址字段的位数，寻址范围非常有限。
+\end{booktext}
+\bookpoint{直接寻址}
+\booktrack{地址位数与直接寻址范围的关系（2010、2021）}
+\begin{booktext}
+直接寻址是指指令中的形式地址 A 就是操作数的真实地址 EA，即 $\mathrm{EA}=\mathrm{A}$，如\bookfigref{fig:direct-addressing}所示。
+\end{booktext}
+\par\addvspace{3bp}\noindent
+\begin{minipage}[b]{.49\linewidth}\bookfigure{figures/immediate-addressing}{立即寻址示意图}{fig:immediate-addressing}\end{minipage}\hfill
+\begin{minipage}[b]{.49\linewidth}\bookfigure{figures/direct-addressing}{直接寻址示意图}{fig:direct-addressing}\end{minipage}
+\par\addvspace{4bp}
+\begin{booktext}
+优点是\bookbold{实现简单}，无须额外计算操作数地址，执行阶段只需访存一次；缺点是形式地址 A 的

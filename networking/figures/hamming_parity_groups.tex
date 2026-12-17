@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={font=\fontsize{7.5bp}{9bp}\selectfont,inner sep=1.15bp}]
+\foreach \x/\h/\p/\g in {232/4/3/3,281/2/2/2,330/1/1/1}{
+  \draw[line width=.7bp](\x-16,0)rectangle(\x+16,65);
+  \node at(\x,58){\(H_\h(P_\p)\)};
+  \node at(\x,-6.5){第 \g\ 组};
+}
+\node[anchor=west] at(0,45){\(D_1\) 位于 \(H_3\)，由 \(H_2H_1(P_2P_1)\)检验：};
+\node[anchor=west] at(0,32){\(D_2\) 位于 \(H_5\)，由 \(H_4H_1(P_3P_1)\)检验：};
+\node[anchor=west] at(0,19){\(D_3\) 位于 \(H_6\)，由 \(H_4H_2(P_3P_2)\)检验：};
+\node[anchor=west] at(0,6){\(D_4\) 位于 \(H_7\)，由 \(H_4H_2H_1(P_3P_2P_1)\)检验：};
+\foreach \y/\n in {45/{3(011)},32/{5(101)},19/{6(110)},6/{7(111)}}{
+\node[anchor=west] at(152,\y){因为 \(\n={}\)};
+}
+\foreach \y in {32,19,6}{\node at(232,\y){4};}
+\foreach \y in {45,19,6}{\node at(281,\y){2};}
+\foreach \y in {45,6}{\node at(257,\y){\(+\)};}
+\foreach \y in {45,32,6}{\node at(330,\y){1};}
+\foreach \y in {32,19,6}{\node at(306,\y){\(+\)};}
+\end{tikzpicture}%

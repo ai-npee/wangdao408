@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.4}{8.75},line width=.61bp,>=Stealth]
+\input{figures/ch4_exercise_devices}
+\draw[gray!90!black](0,24)--(191,24);
+\pic[scale=.68]at(0,20){reviewpc};
+\pic[scale=1.12]at(104,24){reviewrouter={}/0};
+\node at(27,28.8){10.2.128.100};\node at(73,28.8){10.2.128.1};\node at(104,41){R};
+\node at(144,28.8){101.12.123.15};
+\node[cloud,cloud puffs=8,cloud puff arc=116,draw=black!75,fill=black!12,minimum width=42bp,minimum height=31bp,inner sep=0pt]at(197,24){Internet};
+\draw[->](171,39)--(171,24);
+\node at(172,46){MTU=1500B};
+\node at(104,-6){\wdsize{9}{12}图 1\quad 网络拓扑};
+\end{tikzpicture}
+

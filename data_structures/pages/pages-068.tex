@@ -1,0 +1,31 @@
+% Source page: pages-068; first row completes question 13 from p67.
+\bookchoices[mode=four]{4}{5}{6}{7}
+\DSLongQuestion{设 $a,b,c,d,e,f$ 以所给的次序入栈，若在入栈操作时，允许出栈操作，则下面不会出现的出栈序列为（\quad）。}
+\bookchoices[mode=four]{$fedcba$}{$bcafed$}{$dcefba$}{$cabdef$}
+\bookquestion{4 个元素依次入栈的次序为 $abcd$，则以 $cd$ 开头的出栈序列的个数为（\quad）。}\label{q:stack-15}
+\bookchoices[mode=four]{1}{2}{3}{4}
+\DSLongQuestion{用 \texttt{S} 表示入栈操作，用 \texttt{X} 表示出栈操作，若元素的入栈顺序是 1234，为了得到 1342 的出栈顺序，相应的 \texttt{S} 和 \texttt{X} 的操作序列为（\quad）。}
+\bookchoices[mode=four]{\texttt{SXSXSSXX}}{\texttt{SSSXXSXX}}{\texttt{SXSSXXSX}}{\texttt{SXSSXSXX}}
+\bookquestion{若栈的输入序列是 $1,2,3,\cdots,n$，输出序列的第一个元素是 $n$，则第 $i$ 个输出元素是（\quad）。}
+\bookchoices[mode=four]{不确定}{$n-i$}{$n-i-1$}{$n-i+1$}
+\bookquestion{若栈的输入序列是 $1,2,3,\cdots,n$，输出序列的第一个元素是 $i$，则第 $j$ 个输出元素是（\quad）。}
+\bookchoices[mode=four]{$i-j-1$}{$i-j$}{$j-i+1$}{不确定}
+\bookquestion{某栈的输入序列为 $a,b,c,d$，下面的 4 个序列中，不可能为其输出序列的是（\quad）。}
+\bookchoices[mode=four]{$a,b,c,d$}{$c,b,d,a$}{$d,c,a,b$}{$a,c,b,d$}
+\bookquestion{若栈的输入序列是 $P_1,P_2,\cdots,P_n$，输出序列是 $1,2,3,\cdots,n$，若 $P_3=1$，则 $P_1$ 的值（\quad）。}
+\bookchoices[mode=four]{可能是 2}{一定是 2}{不可能是 2}{不可能是 3}
+\bookquestion{若栈的输入序列是 $P_1,P_2,\cdots,P_n$，输出序列是 $1,2,3,\cdots,n$，若 $P_3=3$，则 $P_1$ 的值（\quad）。}
+\bookchoices[mode=four]{可能是 2}{不可能是 1}{一定是 1}{一定是 2}
+\bookquestion{已知栈的入栈序列是 $1,2,3,4$，其出栈序列为 $P_1,P_2,P_3,P_4$，则 $P_2,P_4$ 不可能是（\quad）。}
+\bookchoices[mode=four]{$2,4$}{$2,1$}{$4,3$}{$3,4$}
+\DSLongQuestion{设栈的初始状态为空，当字符序列“\texttt{n1\_}”作为栈的输入时，输出长度为 3，且可用作 C 语言标识符的序列有（\quad）个。}
+\bookchoices[mode=four]{4}{5}{3}{6}
+\bookquestion{采用共享栈的好处是（\quad）。}
+\bookchoices[mode=vertical]{减少存取时间，降低发生上溢的可能}{节省存储空间，降低发生上溢的可能}{减少存取时间，降低发生下溢的可能}{节省存储空间，降低发生下溢的可能}
+\DSLongQuestion{设有一个顺序共享栈 \texttt{Share[0:n-1]}，其中第一个栈顶指针 \texttt{top1} 的初值为 \texttt{-1}，第二个栈顶指针 \texttt{top2} 的初值为 \texttt{n}，则判断共享栈满的条件是（\quad）。}
+\bookchoices[mode=two]{\texttt{top2-top1==1}}{\texttt{top1-top2==1}}{\texttt{top1==top2}}{都不对}
+\DSLongQuestion{【2009 统考真题】设栈 S 和队列 Q 的初始状态均为空，元素 $abcdefg$ 依次入栈 S。若每个元素出栈后立即进入队列 Q，且 7 个元素出队的顺序是 $bdcfeag$，则栈 S 的容量至少是（\quad）。}
+\bookchoices[mode=four]{1}{2}{3}{4}
+\DSLongQuestion{【2010 统考真题】若元素 $a,b,c,d,e,f$ 依次入栈，允许入栈、出栈操作交替进行，但不允许连续 3 次进行出栈操作，不可能得到的出栈序列是（\quad）。}
+\bookchoices[mode=four]{$dcebfa$}{$cbdaef$}{$bcaefd$}{$afedcb$}
+\DSLongQuestion{【2011 统考真题】元素 $a,b,c,d,e$ 依次进入初始为空的栈中，若元素入栈后可停留、可出栈，直到所有元素都出栈，则在所有可能的出栈序列中，以元素 $d$ 开头的序列个数是（\quad）。}

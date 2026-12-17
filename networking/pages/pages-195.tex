@@ -1,0 +1,20 @@
+% Source page: pages-195
+\NetProofPage
+\bookfigure{figures/bgp_routing_preference}{本地偏好值较高的路由优先}{fig:bgp-routing-preference}
+\begin{booktext}
+若在几条 BGP 路由中找不出本地偏好值最高的路由，则采用下面的方法。
+\end{booktext}
+\NetParenPoint{选择 AS 跳数最少（AS-PATH 最短）的路由}
+\begin{booktext}
+假设到达目的 AS 的多条 BGP 路由的本地偏好值都相同，则 BGP 选择 AS 跳数最少的路由。以\bookfigref{fig:bgp-minimum-as-hops}为例，从 AS1 到 AS5 共有两条 BGP 路由，根据该原则，应选择仅通过 1 个 AS 的 BGP 路由，即 AS1\(\rightarrow\)AS4\(\rightarrow\)AS5。然而，由于 AS4 是个很大的 AS，分组在 AS4 中反而要经过更多次的转发，可能要花费更长的时间。可见，AS 跳数最少的路由未必是最好的。
+\end{booktext}
+\bookfigure{figures/bgp_minimum_as_hops}{根据经过 AS 跳数的多少选择 BGP 路由}{fig:bgp-minimum-as-hops}
+\NetParenPoint{使用热土豆路由选择算法}
+\begin{booktext}
+假设按前两种方法都无法确定最好的路由。以\bookfigref{fig:bgp-hot-potato}为例，从 AS1 到 AS3 共有两条 BGP 路由，假设这两条路由的本地偏好都相同，所经过的 AS 个数也相同。此时，AS1 中的每个路由器执行\bookbold{热土豆路由选择算法}（比喻成烫手的热土豆），使分组\bookbold{经过最少的转发次数离开}本 AS。这时要使用\bookbold{内部网关协议}（如 RIP 或 OSPF），对于不同的路由器，得出的选择结果是不同的。对于 R1，要使分组尽快离开 AS1，应选择 R4 作为下一跳，因此应选择\bookxref{fig:bgp-hot-potato-route2}{\underline{BGP 路由 2}}，最终的转发路径为 R1\(\rightarrow\)R4\(\rightarrow\)\bookxref{fig:bgp-hot-potato-route2}{\underline{BGP 路由 2}}。同理，对于 R2，要使分组尽快离开 AS1，应选择 R3 作为其下一跳，因此应选择\bookxref{fig:bgp-hot-potato-route1}{\underline{BGP 路由 1}}，最终的转发路径为 R2\(\rightarrow\)R3\(\rightarrow\)\bookxref{fig:bgp-hot-potato-route1}{\underline{BGP 路由 1}}。
+\end{booktext}
+\bookfigure{figures/bgp_hot_potato}{热土豆路由选择算法的举例}{fig:bgp-hot-potato}
+\NetParenPoint{选择 BGP 标识符数值最小的路由}
+\begin{booktext}
+在 BGP 报文的首部有一个称为 BGP 标识符的字段，该字段是运行 BGP 路由器的唯一标识符。当以上三种方法都无法找出最好的 BGP 路由时，可使用 BGP 标识符来选择路由。
+\end{booktext}

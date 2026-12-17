@@ -1,0 +1,36 @@
+% Source page: pages-185; opening Find code belongs to the sole p184–185 listing.
+\begin{booktext}
+采用按大小合并与路径压缩两种优化后，并查集的操作效率得到极大提升，使得集合树的深度不超过 $O(\alpha(n))$，其中 $\alpha(n)$ 是一个增长极其缓慢的函数，对于常见的正整数 $n$，通常 $\alpha(n)\leq4$。
+
+关于并查集的实际应用示例，请参见本书配套视频。
+\end{booktext}
+\Needspace{85bp}
+\booksubsection{本节试题精选}\label{subsec:huffman-union-find-questions}
+\bookgroup{单项选择题}
+\DSLongQuestion{在有 $n$ 个叶结点的哈夫曼树中，非叶结点的总数是（\quad）。}
+\bookchoices[mode=four]{$n-1$}{$n$}{$2n-1$}{$2n$}
+\DSLongQuestion{给定整数集合 $\{3,5,6,9,12\}$，与之对应的哈夫曼树是（\quad）。}
+\begin{bookmap}
+\booktargettop{fig:huffman-four-candidate-trees-question}{\input{figures/huffman-four-candidate-trees-question}}
+\end{bookmap}
+\DSLongQuestion{下列编码中，（\quad）不是前缀码。}
+\bookchoices[mode=two]{$\{00,01,10,11\}$}{$\{0,1,00,11\}$}{$\{0,10,110,111\}$}{$\{10,110,1110,1111\}$}
+\DSLongQuestion{设哈夫曼编码的长度不超过 4，若已对两个字符编码为 1 和 01，则还最多可对（\quad）个字符编码。}
+\bookchoices[mode=four]{2}{3}{4}{5}
+\DSLongQuestion{一棵哈夫曼树共有 215 个结点，对其进行哈夫曼编码，共能得到（\quad）个不同的码字。}
+\bookchoices[mode=four]{107}{108}{214}{215}
+\DSLongQuestion{设某哈夫曼树有 5 个叶结点，则该哈夫曼树的高度最高可以是（\quad）。}
+\bookchoices[mode=four]{3}{4}{5}{6}
+\DSLongQuestion{以下对于哈夫曼树的说法中，错误的是（\quad）}
+\DSWrapChoices
+ {\bookkai{用一组权值构造出的哈夫曼树可能不唯一，但带权路径长度唯一}}
+ {\bookkai{哈夫曼树具有最小的带权路径长度}}
+ {\bookkai{哈夫曼树中没有度为 1 的结点}}
+ {\bookkai{哈夫曼树中除了度为 1 的结点，还有度为 2 的结点和叶结点}}
+\DSLongQuestion{下列关于哈夫曼树的说法中，错误的是（\quad）。}
+\begin{dsromansteps}
+\item 哈夫曼树的总结点数不能是偶数
+\item 哈夫曼树中度为 1 的结点数等于度为 2 和 0 的结点数之差
+\item 哈夫曼树的带权路径长度等于其所有分支结点的权值之和
+\end{dsromansteps}
+\bookchoices[mode=four]{\bookkai{仅 III}}{\bookkai{I 和 II}}{\bookkai{仅 II}}{\bookkai{I、II 和 III}}

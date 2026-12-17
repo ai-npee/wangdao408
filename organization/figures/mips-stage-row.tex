@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.8}{9.3},line width=.68bp]
+\pgfmathtruncatemacro{\n}{\orgstagecolumns}
+\path[use as bounding box] (-51,0) rectangle ({\n*43},31);
+\draw (0,0) rectangle ({\n*43},13.3);
+\foreach \i in {0,...,\n}{
+  \draw[dashed,line width=.44bp] (\i*43,13.3)--++(0,17.3);
+  \ifnum\i>0
+   \draw (\i*43,0)--++(0,13.3);
+   \node[inner sep=0] at ({(\i-.5)*43},21.7){\i};
+  \fi
+}
+\node[anchor=east,inner sep=0] at (-21,22){时钟周期};
+\foreach \stage [count=\i from 0] in \orgstagelist{
+  \node[inner sep=0] at ({(\i+.5)*43},6.65){\stage};
+}
+\end{tikzpicture}
+

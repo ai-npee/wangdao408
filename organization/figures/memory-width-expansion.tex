@@ -1,0 +1,31 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.53bp,
+ every node/.style={inner sep=0pt,outer sep=0pt,align=center,font=\wdsize{7.6}{8.7}},
+ sig/.style={-{Stealth[length=4.5bp,width=2.4bp]}}]
+ \draw (0,12)rectangle(34,121);\node at(17,65){中央\\处理器};
+ \draw (34,44)--(72,44)--(72,37)--(148,0);
+ \draw[sig](72,37)--(134,37);
+ \draw[sig](34,51.3)--(72,51.3)--(72,58)--(134,58);
+ \node[anchor=west]at(38,39){地址总线};
+ \node[anchor=west]at(74,40){$\mathrm{A}_0$};
+ \node[anchor=west]at(74,47){M};
+ \node[anchor=west]at(74,54){$\mathrm{A}_{12}$};
+ \node[anchor=west]at(38,84){数据总线};
+ \draw(34,90)--(72,90)--(72,76)--(278,76);
+ \draw(34,97)--(72,97)--(72,111)--(278,111);
+ \foreach \i in {1,...,6}{\draw(80,76+5*\i)--(278,76+5*\i);}
+ \node[anchor=west]at(73,71){$\mathrm D_0$};
+ \node[anchor=west]at(73,116){$\mathrm D_7$};
+ \foreach \n in {8,7,...,1}{
+  \pgfmathsetmacro\x{134+15.5*(\n-1)}
+  \pgfmathsetmacro\y{35.5-5.1*(\n-1)}
+  \pgfmathsetmacro\d{76+5*(8-\n)}
+  \draw(\x+25,\y+25)--(\x+25,\d);
+  \ifnum\n>1\pgfmathsetmacro\ax{72+(37-\y)*2.05}\draw(\ax,\y+1.1)--(\x,\y+1.1);\fi
+  \fill[white](\x,\y)rectangle(\x+32,\y+25);
+  \draw(\x,\y)rectangle(\x+32,\y+25);
+  \node at(\x+28.5,\y+4.5){\n};
+  \node at(\x+24.7,\y+20){I/O};
+  \ifnum\n=1\node at(\x+15,\y+12){$8\mathrm{K}\times1$位};\fi
+ }
+\end{tikzpicture}%
+

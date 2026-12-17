@@ -1,0 +1,35 @@
+\bookpoint{DMA 控制器的组成}
+\begin{booktext}
+在 DMA 方式中，对数据传送过程进行控制的硬件称为 DMA 控制器（DMA 接口）。当 I/O 设备需要进行数据传送时，通过 DMA 控制器向 CPU 提出 DMA 请求，CPU 响应后即让出系统总线，由 DMA 控制器接管总线并执行数据传送。其主要功能如下：
+\end{booktext}
+\begin{booksteps}
+\item 接收外设发出的 DMA 请求，并向 CPU 发出总线请求信号。
+\item 在 CPU 发出总线响应信号后，DMA 控制器接管总线控制权，进入 DMA 操作周期。
+\item 确定数据传送的主存起始地址及长度，并自动更新主存地址计数器和传送长度计数器。
+\item 指定数据在主存与外设间的传送方向，发出读/写等控制信号，完成数据传送。
+\item 在 DMA 操作结束后，向 CPU 报告传送完成。
+\end{booksteps}
+\begin{booktext}
+\bookfigref{fig:simple-dma-controller} 给出了一个简单的 DMA 控制器。
+\end{booktext}
+\bookfigure{figures/simple-dma-controller}{一个简单的 DMA 控制器}{fig:simple-dma-controller}
+\begin{orgbullets}
+\item \bookkai{主存地址计数器}：存放待传送数据的主存地址。传送前，保存整批数据的起始地址；每传送一个字，其内容自动加 1，直至该批数据传送完毕。
+\item \bookkai{传送长度计数器}：记录待传送数据的总长度。传送前，存入整批数据的总字数；每传送一个字，计数值减 1，当计数器为 0 时，表示传送结束。
+\item \bookkai{数据缓冲寄存器}：暂存每次传送的数据。通常，DMA 控制器与主存之间以字为单位传送，而与外设之间可能以字节或字为单位。
+\item \bookkai{DMA 请求触发器}：当 I/O 设备准备好数据时，发出 DMA 请求信号，使其置位。
+\item \bookkai{控制/状态逻辑}：用于设定传送方向、更新传送参数，并协调 DMA 请求与 CPU 响应信号。
+\item \bookkai{中断机构}：当一批数据传送完毕后，触发中断并向 CPU 发出中断请求。
+\end{orgbullets}
+\begin{booktext}
+在 DMA 传送过程中，DMA 控制器接管系统总线；传送结束后，将总线控制权交还给 CPU，由 CPU 继续执行后续操作。因此，DMA 控制器必须具备控制系统总线的能力。
+\end{booktext}
+\bookpoint{DMA 的传送方式}
+\begin{booktext}
+主存与 I/O 设备之间交换信息时不经过 CPU。然而，当 I/O 设备和 CPU 同时访问主存时，可能发生冲突。为高效利用主存，DMA 与 CPU 通常采用以下三种方式共享主存。
+\end{booktext}
+\orgcomponent{停止 CPU 访存}
+\begin{booktext}
+当 I/O 设备发出 DMA 请求时，DMA 控制器向 CPU 发送停止信号，使 CPU 放弃总线控制权并暂停访存，直至 DMA 完成整块数据的传送（见\bookfigref{fig:dma-stop-cpu}）。数据传送结束后，DMA 控制器通知 CPU 恢复主存访问，并交还总线控制权。
+\end{booktext}
+

@@ -1,0 +1,7 @@
+% Source page: pages-320; 16 slots, including the four originally empty cells.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.85}{9},every node/.style={inner sep=.4bp}]
+\draw[line width=.6bp](0,0)rectangle(352,14);
+\foreach \i in {0,...,15}{\node at({22*\i+11},20){\i};}
+\foreach \i in {1,...,15}{\draw({22*\i},0)--({22*\i},14);}
+\foreach \value[count=\i from 1] in {14,01,68,27,55,19,20,84,79,23,11,10}{\node at({22*\i+11},7){\value};}
+\end{tikzpicture}

@@ -1,0 +1,29 @@
+% Printed body page 86; continues the previous description.
+储器共有 4 个模块 $\mathrm{M}_0$～$\mathrm{M}_3$，每个模块有 $n$ 个单元，各模块的地址范围如\bookxref{fig:multimodule-addressing}{图}所示。
+\end{booktext}
+\def\orgmemorymode{1}
+\bookfigure{figures/multimodule-addressing}{连续编址的多体并行存储器}{fig:multimodule-addressing}
+\begin{booktext}
+在连续编址方式下，低位的体内地址总是被送到由高位体号确定的模块内进行译码。访问一个连续主存块时，总是先在一个模块内访问，直到该模块访问完后才转到下一个模块访问。由于 CPU 按顺序访问存储模块，各模块不能并行访问，因此无法提高存储器的吞吐率。
+\end{booktext}
+\booknotice{模块内的地址是连续的，存取方式仍是串行存取，因此这种存储器本质上仍属于顺序存储器。}
+\bookpoint{交叉编址（低位交叉）方式}
+\booktrack{交叉存储器中数据的存放方式（2017）}
+\begin{booktext}
+\bookbold{低位地址用作模块号（体号），高位地址作为模块内地址}。假设有 $m$ 个模块，每个模块含 $k$ 个存储单元，则模块编号由地址对 $m$ 取模决定，即\bookbold{模块号 $=$ 单元地址\%$m$}。如\bookfigref{fig:interleaved-addressing} 所示，单元 $0,m,\cdots,(k-1)m$ 位于模块 $\mathrm{M}_0$；单元 $1,m+1,\cdots,(k-1)m+1$ 位于模块 $\mathrm{M}_1$；以此类推。
+\end{booktext}
+\def\orgmemorymode{2}
+\bookfigure{figures/multimodule-addressing}{交叉编址的多体并行存储器}{fig:interleaved-addressing}
+\begin{booktext}
+在交叉编址方式下，由于连续地址的数据被依次分布到不同模块中，程序或数据块在物理上是“\bookbold{交叉存放}”的，采用此方式的多模块存储器被称为交叉存储器。通过多个结构完全相同的存储模块并行工作，这种设计能够在访问连续地址时显著提高存储器的吞吐率。
+
+交叉存储器可以采用\bookbold{轮流启动}或\bookbold{同时启动}两种方式。
+\end{booktext}
+\orgcomponent{轮流启动方式}
+\begin{booktext}
+若每个模块一次读/写的位数正好等于数据总线位数，模块的存取周期为 $T$，总线周期为 $r$，则为实现轮流启动方式，存储器交叉模块数应满足：
+\[
+m=T/r
+\]
+\end{booktext}
+

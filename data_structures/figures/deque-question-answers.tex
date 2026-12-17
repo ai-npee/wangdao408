@@ -1,0 +1,10 @@
+\begin{tikzpicture}[ds list diagram]
+\foreach \shiftx/\seq/\option in {0/{5 4 3 1 2}/A,133/{5 3 1 2 4}/B,266/{4 2 1 3 5}/C}{
+ \begin{scope}[shift={(\shiftx,0)}]
+  \draw(0,7.75)--(43,7.75) (0,-7.75)--(43,-7.75);
+  \draw[->](-24,6.5)--(-4,6.5) (-4,-6)--(-24,-6) (65,0)--(50,0);
+  \node at(21.5,0){\seq};
+  \node[anchor=north]at(22,-11.5){\option};
+ \end{scope}
+}
+\end{tikzpicture}%

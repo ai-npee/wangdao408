@@ -1,0 +1,32 @@
+% Source page: pages-002
+\bookpoint{数据对象}
+\begin{booktext}
+数据对象是具有相同性质的数据元素的集合，是数据的一个子集。例如，整数数据对象可表示为集合 $N=\{0,\pm1,\pm2,\cdots\}$。
+\end{booktext}
+\bookpoint{数据类型}
+\begin{booktext}
+数据类型是一个值的集合以及定义在该集合上的一组操作的总称。
+\begin{booksteps}
+\item 原子类型：其值不可再分的数据类型。
+\item 结构类型：其值可进一步分解为若干成分（分量）的数据类型。
+\item 抽象数据类型（ADT）：一个数学模型以及定义在该模型上的一组操作。它通常是对数据的某种抽象，规定了数据的取值范围、结构形式以及可执行的操作集合。
+\end{booksteps}
+\end{booktext}
+\bookpoint{数据结构}
+\begin{booktext}
+数据结构是相互之间存在一种或多种特定关系的数据元素的集合。在任何问题中，数据元素都不是孤立存在的，它们之间存在某种关系，这种关系称为结构（Structure）。数据结构包括三方面的内容：\textbf{逻辑结构、存储结构}和\textbf{数据的运算}。
+
+数据的逻辑结构与存储结构密不可分：\textbf{算法的设计}取决于所采用的逻辑结构，而\textbf{算法的实现}则依赖于所选择的存储结构\bookfootnote{读者应通过后续章节的学习，逐步理解设计与实现的概念与区别。}。
+\end{booktext}
+\booksubsection{数据结构三要素}\label{subsec:three-aspects}
+\bookpoint{数据的逻辑结构}
+\begin{booktext}
+逻辑结构是指数据元素之间的逻辑关系，即从逻辑角度对数据的描述方式。它与数据在计算机中的存储方式无关，是独立于具体系统的。数据的逻辑结构可分为线性结构和非线性结构。例如，线性表是典型的线性结构；集合、树和图则是典型的非线性结构，如\bookfigref{fig:logical-types} 所示。
+\end{booktext}
+\bookfigure{figures/logicaltypes}{数据的逻辑结构分类}{fig:logical-types}
+\begin{booktext}
+\begin{booksteps}
+\item 集合：结构中的数据元素之间除“同属一个集合”外，别无其他关系［见\booksubfigref{fig:basic-structure-relations}{1}］。
+\bookfigure{figures/relations}{四类基本结构关系示例图}{fig:basic-structure-relations}
+\item 线性结构：结构中的数据元素之间仅存在一对一的关系［见\booksubfigref{fig:basic-structure-relations}{2}］。
+\item 树形结构：结构中的数据元素之间存在一对多的关系［见\booksubfigref{fig:basic-structure-relations}{3}］。

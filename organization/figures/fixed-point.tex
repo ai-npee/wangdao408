@@ -1,0 +1,17 @@
+% Diagram corresponding to one of the two original fixed-point conventions.
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.65bp,inner sep=0pt,font=\wdsize{8}{9},>=Stealth]
+\fill[black!18](0,0)rectangle(15,14);
+\draw(0,0)rectangle(119,14);
+\foreach \x in {15,29,43,57,91,105} \draw(\x,0)--(\x,14);
+\foreach \x/\tag in {7.5/{x_0},22/{x_1},36/{x_2},50/{x_3},74/{\cdots},98/{x_{n-1}},112/{x_n}}{
+\node at(\x,7){$\tag$};}
+\draw[decorate,decoration={brace,mirror,amplitude=3bp}](15,15)--(119,15);
+\node at(68,32){数值部分};
+\ifnum\orgfixedmode=1
+ \draw[->](-9,23)--(5,15);\node at(-15,32){符号位};
+ \draw[->](17,25)--(15,15);\node at(20,32){小数点};
+\else
+ \draw[->](7,24)--(7,15);\node at(7,32){符号位};
+ \draw[->](125,24)--(119,15);\node at(124,32){小数点};
+\fi
+\end{tikzpicture}%

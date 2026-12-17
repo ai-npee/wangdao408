@@ -1,0 +1,23 @@
+% Source page: pages-035
+\NetProofPage
+\setcounter{footnote}{0}
+\NetNote{与 PSK 不同，DPSK（差分相移键控）是一种相对调相方式，它通过检测当前码元与前一个码元的载波相位差来传输数字信息。例如，用相位是否发生变化分别表示 1 和 0。}
+\booktrack{QAM 调制阶数与码元比特数的关系（2009、2023）}
+\item \bookkai{正交幅度调制}（Quadrature Amplitude Modulation，QAM）。在载波频率相同的前提下，通过\bookbold{同时调制振幅和相位}，形成复合信号，从而在有限带宽内实现更高的数据传输速率。
+\end{booksteps}
+\begin{booktext}
+QAM 基于正交载波，通常使用两路载波，分别对应正弦波和余弦波。两路载波的频率相同，但相位相差 \(90^\circ\)，因此可在同一频带上独立传输而不会相互干扰。以 QAM-16\bookfootnote{各种参考资料中的常见写法为 16-QAM，即数字在前，但统考真题中的写法是 QAM-16。} 为例，常用如\booksubfigref{fig:qam-constellation}{1}所示的星座图表示：每路载波均有 4 种不同的振幅，其中横轴表示余弦波的幅度，纵轴表示正弦波的幅度。两路信号组合后可形成 16 种不同的信号状态，每个状态对应星座图上的一个点，并且代表一个 4 位二进制数。接收端收到信号后，通过判断该信号最接近哪个星座点，即可恢复出原始数据。若将每路载波的振幅调制成 8 种，则可组合成 64 种不同的信号状态（QAM-64），每个状态对应一个 6 位二进制数，如\booksubfigref{fig:qam-constellation}{2}所示。
+\end{booktext}
+\bookfigure{figures/qam_constellation}{QAM-16 和 QAM-64 的星座图}{fig:qam-constellation}
+\begin{booktext}
+假设波特率为 \(B\)，采用 \(m\) 个相位，每个相位有 \(n\) 种振幅，则该 QAM 的数据传输速率 \(R\) 为
+\[R=B\log_2(m\times n)\qquad\text{（单位为 b/s）}\]
+\end{booktext}
+\bookpoint{模拟数据直接传输为模拟信号}
+\begin{booktext}
+在某些场景下，模拟数据直接以模拟信号形式传输，无须数字化。例如，传统电话系统中，语音信号通过双绞线直接传送到本地交换机。此外，若需通过高频信道（如无线电波）传输，则可采用调幅（AM）、调频（FM）或调相（PM）等模拟调制技术，将信号加载到高频载波上。
+\end{booktext}
+\booksubsection{本节习题精选}
+\bookgroup{单项选择题}
+\bookquestion{下列关于通信基础的基本概念的说法中，正确的是（\quad）。}
+\bookchoices[mode=vertical]{信道与通信电路类似，一条可通信的电路往往包含一个信道}{调制是指把模拟数据转换为数字信号的过程}{信息传输速率是指通信信道上每秒传输的码元数}{在数值上，波特率等于比特率与每符号所含的比特数的比值}

@@ -1,0 +1,31 @@
+\begin{booksteps}
+\setcounter{enumi}{1}
+\item CPU 执行用户程序时，A、C 和 D 同时发出中断请求。根据响应优先级，先响应 A。进入 A 的服务程序前，系统保存现场，加载 A 的屏蔽字 1111，并开中断。由于所有中断均被屏蔽，A 的服务程序独占 CPU 直至完成，随后返回用户程序。重回用户程序后，C 和 D 尚未处理，根据响应优先级，先响应 C。但在执行 C 的服务程序前，系统加载其屏蔽字 0110，即允许 D 打断 C，于是 CPU 响应 D。D 的处理过程中未出现更高处理优先级的中断请求，D 顺利完成后返回被中断的 C 继续执行。在 C 的处理过程中，B 发出中断请求，但由于 C 的屏蔽字为 0110，B 被屏蔽，该请求不予响应。C 处理完后返回用户程序。最后，CPU 响应 B，B 处理完后，再次返回用户程序。整个执行轨迹如\bookfigref{fig:interrupt-priority-trace} 所示。
+\end{booksteps}
+\bookfigure{figures/interrupt-priority-trace}{CPU 执行程序的轨迹}{fig:interrupt-priority-trace}
+\begin{booktext}
+从宏观上看，程序中断方式克服了程序查询方式中 CPU 的忙等待现象，显著提高了 CPU 利用率。但从微观操作分析，CPU 在处理中断时仍需暂停原程序的运行。尤其当高速设备频繁、成批地与主存交换数据时，会不断打断 CPU 现行程序以执行中断服务程序，造成较大开销。
+\end{booktext}
+\booksubsection{DMA 方式}\label{subsec:io-dma}
+\begin{booktext}
+DMA 方式是一种完全由硬件控制的数据传输方法，它具有程序中断方式的优点，即在数据准备阶段，CPU 与外设可并行工作。DMA 在外设与内存之间建立了一条\bookbold{直接的数据通路}，使得信息传送无须经过 CPU，从而显著降低 CPU 在数据传输过程中的负担。正因如此，该方式被称为\bookkai{直接存储器存取}，并避免了保存与恢复 CPU 现场等复杂操作。
+\end{booktext}
+\booktrack{DMA 方式的使用场景（2025）}
+\begin{booktext}
+DMA 特别适用于磁盘、显卡、声卡、网卡等高速设备的大批量数据传输，但其硬件实现开销较高。在 DMA 方式中，中断的作用仅限于处理故障和正常传输完成的通知。
+\end{booktext}
+\booktrack{DMA 方式中的数据传输通路（2024）}
+\bookpoint{DMA 方式的特点}
+\begin{booktext}
+DMA 机制在主存与 DMA 控制器之间建立了一条直接的数据通路。由于数据传输不经过 CPU，因此无须中断现行程序，从而实现 I/O 操作与 CPU 计算的并行执行。
+
+DMA 方式的主要特性包括：
+\end{booktext}
+\begin{booksteps}
+\item 打破主存与 CPU 的固定关联，主存既可被 CPU 访问，又可被外设直接访问。
+\item 在块数据传输过程中，主存地址的生成与传送字数的计数均由硬件电路自动完成。
+\item 主存中需设置专用缓冲区，以支持高效的数据交换。
+\item 支持高速数据传输，且 CPU 与外设可并行工作，显著提升系统效率。
+\item 传输开始前需由软件进行预处理，结束后则通过中断机制完成后处理。
+\end{booksteps}
+

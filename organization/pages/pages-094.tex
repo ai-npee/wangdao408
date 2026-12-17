@@ -1,0 +1,40 @@
+% Printed body page 94; continues answer 23.
+\begin{booktext}
+注：本题若作为计算题来考虑，从第一个字的读/写请求发出，到第 4 个字读/写结束，共需要 350ns，但这里考查的是整体工作性能，可从以下角度理解：
+\end{booktext}
+\begin{booksteps}
+\item 连续取 $m$ 个字耗时 $t_1=T+(m-1)r$，平均每个字的存取时间是 $t_1/m$，实际工作时 $m$ 非常大，因此 $t_1/m$ 也就非常接近 $r$，可认为存储器在每个总线周期 $r$ 都能给 CPU 提供一个字。
+\item 流水线充分流动起来后，每个总线周期后都能完成一个字的读/写，所以本题中每 4 个总线周期（200ns）都能完成 4 个字的读/写。
+\end{booksteps}
+\organswer{C}{ex:primary-memory-q24}
+\begin{booksteps}
+\item 在每轮读取存储器的前 6 个 $T/4$ 时间（共 $3T/2$）内，依次进入各个存储体。下一轮读取存储器时，最近访问的 $\mathrm M_1$ 还在占用中（才过 $T/2$ 的时间），因此必须再等待 $T/2$ 的时间才能开始新的读取（$\mathrm M_1$ 连续完成两次读取，也即总共 $2T$ 的时间才可进入下一轮）。
+\booknotice{进入下一轮不需要第 6 个字读取结束，第 5 个字读取结束时 $\mathrm M_1$ 就已空出，即可马上进入下一轮。}
+
+最后一轮读取结束的时间是本轮第 6 个字读取结束，共 $(6-1)\times(T/4)+T=2.25T$。
+
+情况 1）的总时间为 $(80-1)\times2T+2.25T=160.25T$。
+\begin{bookmap}
+\orgmaptarget{fig:primary-memory-six-word-timing}{\input{figures/primary-memory-six-word-timing}}
+\end{bookmap}
+\item 每轮读取 8 个存储字刚好经过 $2T$ 的时间，每轮结束后，最近访问的 $\mathrm M_1$ 刚好经过了时间 $T$，此时可以立即开始下一轮的读取。
+
+最后一轮读取结束的时间是本轮第 8 个字读取结束，共 $(8-1)\times(T/4)+T=2.75T$。
+
+情况 2）的总时间为 $(60-1)\times2T+2.75T=120.75T$。
+
+因此情况 1）和 2）所花费的总时间比为 $4:3$。
+\end{booksteps}
+\organswer{D}{ex:primary-memory-q25}
+\begin{booktext}
+$64\mathrm{K}\times8$ 位$/16\mathrm{K}\times8$ 位 $=4$，可知芯片数为 4。芯片各单元采用交叉编址，所以每个芯片的片选信号由最低两位地址确定，高 14 位为片内地址。4 个芯片内各存储单元的最低两位地址分别为 00、01、10、11，即最小地址分别为 0000H、0001H、0002H、0003H。地址 BFFFH 最低两位为 11，因此该存储单元所在芯片的最小地址为 0003H。
+\end{booktext}
+\organswer{A}{ex:primary-memory-q26}
+\begin{booktext}
+单体多字存储器主要解决访存速度的问题，并没有解决主存容量太小的问题。在单体多字存储器中，每个存储单元存储多个字，当指令和数据连续存放，且没有过多的转移指令时，单体多字存储器能有效地提高主存的读/写速度。
+\end{booktext}
+\organswer{B}{ex:primary-memory-q27}
+\begin{booktext}
+多模块存储器各模块有独立的读/写电路，可以实现并行操作，所以多模块存储器能进行高速的读/写操作。采用低位交叉编址的多模块存储器各单元地址不连续。
+\end{booktext}
+

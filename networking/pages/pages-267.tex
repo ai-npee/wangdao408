@@ -1,0 +1,36 @@
+% Source page: pages-267
+\bookchapter{应\quad 用\quad 层}\label{ch:application-layer}
+\bookrole{考纲内容}
+\begin{bookoutline}
+\item 网络应用模型
+\bookdetail{客户/服务器模型；P2P 模型}
+\item 域名系统（DNS）
+\bookdetail{层次域名空间；域名服务器；域名解析过程}
+\item 文件传输协议（FTP）
+\bookdetail{FTP 的工作原理；控制连接与数据连接}
+\item 电子邮件（E-mail）
+\bookdetail{电子邮件系统的组成结构；电子邮件格式与 MIME；SMTP 与 POP3}
+\item 万维网（WWW）
+\bookdetail{WWW 的概念与组成结构；HTTP}
+\end{bookoutline}
+\bookrole{复习提示}
+\begin{booktext}
+本章内容既可按选择题的形式考查，又可结合其他章节的内容出综合题。因此，牢固掌握本章的几个典型应用层协议是关键。我们生活中的很多网络应用都是建立在这些协议的基础上的，因此在学习时要注意联系实际，提高学习的兴趣，才会获得更好的学习效果。
+\end{booktext}
+\booksection{网络应用模型}\label{sec:network-application-models}
+\begin{booktext}
+网络应用模型是计算机网络中用于描述应用程序之间通信方式和结构的框架，主要包括客户/服务器模型（C/S）和对等模型（P2P）两种。
+\end{booktext}
+\booksubsection{客户/服务器模型}\label{subsec:client-server-model}
+\booktrack{C/S 模型和 P2P 模型的特点（2019）}
+\begin{booktext}
+在客户/服务器（Client/Server，C/S）模型中，存在一个始终处于开启状态的主机，称为\bookkai{服务器}，它负责响应来自多个称为\bookkai{客户}的主机的服务请求，如\bookfigref{fig:client-server-model}所示。其工作流程如下：
+\end{booktext}
+\begin{booksteps}
+\item 服务器持续处于接收请求的状态。
+\item 客户主动发起服务请求，并等待接收处理结果。
+\item 服务器收到请求后，解析并处理该请求，将结果返回给客户。
+\end{booksteps}
+\begin{booktext}
+服务器上运行着专门提供某种服务的程序，能够同时处理多个来自远程或本地客户程序的请求。客户程序必须事先知道服务器程序的地址；而服务器程序启动后便一直不断运行着，被动等待并接收来自各地客户程序的请求。因此，服务器程序无须知道客户程序的地址。
+\end{booktext}

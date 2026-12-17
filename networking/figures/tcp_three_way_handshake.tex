@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.58bp,font=\wdsize{7.15}{8.5},>=stealth]
+\input{figures/question_devices}
+\pic[scale=.7]at(-84,147){pc};\pic[scale=.7]at(84,147){pc};
+\foreach \x/\y/\lab in {-84/163/客户,84/163/服务器,-72/151/A,72/151/B,-84/131/CLOSED,84/131/CLOSED,-84/96/{SYN-\\SENT},84/108/LISTEN,84/67/{SYN-\\RCVD},-84/34/{ESTAB-\\LISHED},84/19/{ESTAB-\\LISHED}}{\node[align=center,inner sep=0bp]at(\x,\y){\lab};}
+\draw(-101,122)rectangle(-67,140) (-101,67)rectangle(-67,120) (-101,1)rectangle(-67,65)
+(67,122)rectangle(101,140) (67,95)rectangle(101,120) (67,40)rectangle(101,93) (67,1)rectangle(101,38);
+\draw[->](-92,151)--(-135,151)--(-135,121)--(-101,121);\node at(-120,126){主动打开};
+\draw[->](92,151)--(137,151)--(137,121)--(101,121);\node at(122,126){被动打开};
+\draw[->](-67,121)--node[midway,above,sloped,inner sep=1.05bp]{SYN=1, seq=\(x\)}(67,95);
+\draw[->](67,93)--node[midway,above,sloped,inner sep=1.05bp]{SYN=1, ACK=1, seq=\(y\), ack=\(x+1\)}(-67,68);
+\draw[->](-67,66)--node[midway,above,sloped,inner sep=1.05bp]{ACK=1, seq=\(x+1\), ack=\(y+1\)}(67,40);
+\draw(-37,24)--(-28,28)--(-28,26.5)--(28,26.5)--(28,28)--(37,24)--(28,20)--(28,21.5)--(-28,21.5)--(-28,20)--cycle;
+\node[fill=white,draw,inner sep=2.5bp]at(0,24){数据传送};
+\end{tikzpicture}

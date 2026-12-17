@@ -1,0 +1,57 @@
+% Source page: pages-050
+除，并让 \texttt{p} 移向下一个结点，否则让 \texttt{pre}、\texttt{p} 指针同步后移一个结点。
+
+本题代码如下：
+\end{booktext}
+\begin{bookcode}
+void Del_X_1(Linklist &L,ElemType x){
+    LNode *p=L->next,*pre=L,*q;//置 p 和 pre 的初始值
+    while(p!=NULL){
+        if(p->data==x){
+            q=p;                     //q 指向被删结点
+            p=p->next;
+            pre->next=p;             //将*q 结点从链表中断开
+            free(q);                 //释放*q 结点的空间
+        }
+        else{                       //否则，pre 和 p 同步后移
+            pre=p;
+            p=p->next;
+        }//else
+    }//while
+}
+\end{bookcode}
+\begin{booktext}
+本算法是在无序单链表中删除满足某种条件的所有结点，这里的条件是结点的值为 \texttt{x}。实际上，这个条件是可以任意指定的，只要修改 \texttt{if} 条件即可。比如，我们要求删除值介于 \texttt{mink} 和 \texttt{maxk} 之间的所有结点，只需将 \texttt{if} 语句修改为 \texttt{if(p->data>mink\&\&}\allowbreak\texttt{p->data<maxk)}。
+
+解法 2：采用尾插法建立单链表。用 \texttt{p} 指针扫描 \texttt{L} 的所有结点，当其值不为 \texttt{x} 时，将其链接到 \texttt{L} 之后，否则将其释放。
+
+本题代码如下：
+\end{booktext}
+\begin{bookcode}
+void Del_X_2(Linklist &L,ElemType x){
+    LNode *p=L->next,*r=L,*q;   //r 指向尾结点，其初值为头结点
+    while(p!=NULL){
+        if(p->data!=x){        //*p 结点值不为 x 时将其链接到 L 尾部
+            r->next=p;
+            r=p;
+            p=p->next;         //继续扫描
+        }
+        else{                  //*p 结点值为 x 时将其释放
+            q=p;
+            p=p->next;         //继续扫描
+            free(q);           //释放空间
+        }
+    }//while
+    r->next=NULL;              //插入结束后置尾结点指针为 NULL
+}
+\end{bookcode}
+\begin{booktext}
+上述两个算法扫描一遍链表，时间复杂度为 $O(n)$，空间复杂度为 $O(1)$。
+\end{booktext}
+\bookanswer{【解答】}\label{a:linked-applied-02}
+\begin{booktext}
+算法思想：用 \texttt{p} 从头至尾扫描单链表，\texttt{pre} 指向\texttt{*p} 结点的前驱，用 \texttt{minp} 保存值最小的结点指针（初值为 \texttt{p}），\texttt{minpre} 指向\texttt{*minp} 结点的前驱（初值为 \texttt{pre}）。一边扫描，一边比较，若 \texttt{p->data} 小于 \texttt{minp->data}，则将 \texttt{p}、\texttt{pre} 分别赋值给 \texttt{minp}、\texttt{minpre}，如\bookxref{fig:answer-list-minimum}{下图}所示。当 \texttt{p} 扫描完毕时，\texttt{minp} 指向最小值结点，\texttt{minpre} 指向最小值结点的前驱结点，再将 \texttt{minp} 所指结点删除即可。
+\end{booktext}
+\begin{bookmap}
+\leavevmode\booktarget{fig:answer-list-minimum}\input{figures/answer-list-minimum}
+\end{bookmap}

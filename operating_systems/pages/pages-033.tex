@@ -1,0 +1,39 @@
+% Source page: pages-033
+\oschoicehalfnext{硬盘分区表}{文件系统的索引节点表}
+\bookquestion{【2023 统考真题】与宏内核操作系统相比，下列特征中，微内核操作系统具有的是（\quad）。}\label{ex:os-vm-2023}
+\osromanreset
+\osromanrow{\makebox[78bp][l]{\osromanitem{较好的性能}}\makebox[91bp][l]{\osromanitem{较高的可靠性}}\makebox[94bp][l]{\osromanitem{较高的安全性}}\osromanitem{较强的可扩展性}}
+\bookchoices[mode=four]{仅 II、IV}{仅 I、II、III}{仅 I、III、IV}{仅 II、III、IV}
+\bookquestion{【2025 统考真题】下列关于虚拟化技术的叙述中，错误的是（\quad）。}\label{ex:os-vm-2025}
+\bookchoices[mode=vertical]{操作系统可以运行在虚拟机上}{虚拟化技术支持在一台计算机上构建多个虚拟机}{虚拟机监控程序（VMM）与操作系统的特权级相同}{虚拟化技术支持在一台计算机上模拟不同的指令集体系结构}
+\end{osquestions}
+\booksubsection{答案与解析}\label{subsec:os-vm-answers}
+\osproblemgroup{单项选择题}
+\begin{osanswers}
+\osanswer{A}\label{ans:os-vm-debugging}
+\begin{booktext}
+分层式结构简化了系统的设计和实现，每层只能调用紧邻它的低层的功能和服务，便于系统的调试和验证，若在调试某层时发现错误，则错误应在这层上，这是因为其低层都已调试好。
+\end{booktext}
+\osanswer{C}\label{ans:os-vm-layered-claim}
+\begin{booktext}
+单向依赖是分层式 OS 的特点。分层式 OS 中增加或替换一个层中的模块或整层时，只要不改变相应层间的接口，就不会影响其他层，因而易于扩充和维护。层次定义好后，相当于各层之间的依赖关系也就固定了，因此往往显得不够灵活，选项 C 错误。每执行一个功能，通常都要自上而下地穿越多层，增加了额外的开销，导致系统效率降低。
+\end{booktext}
+\osanswer{B}\label{ans:os-vm-modular-claim}
+\begin{booktext}
+模块化操作系统的各功能模块都在内核中，并且模块之间相互调用、相互依赖，任何一个模块出错，都可能导致整个内核崩溃。选项 B 的设置属于“移花接木”，正确的说法应该是：在微内核操作系统中，内核外的某个功能模块出错不会导致整个系统崩溃，可靠性高。
+\end{booktext}
+\osanswer{C}\label{ans:os-vm-monolithic-disadvantage}
+\begin{booktext}
+微内核和宏内核作为两种对立的结构，它们的优缺点也是对立的。微内核 OS 的主要缺点是性能问题，因为需要频繁地在内核态和用户态之间进行切换，因而切换开销偏大。
+\end{booktext}
+\osanswer{B}\label{ans:os-vm-micro-description}
+\begin{booktext}
+功能分层设计是分层式 OS 的特点。通常可以从四个方面来描述微内核 OS：\oscircledreset\osinlineitem{} 内核足够小；\osinlineitem{} 基于客户/服务器模式；\osinlineitem{} 应用“机制与策略分离”原理；\osinlineitem{} 采用面向对象技术。
+\end{booktext}
+\osanswer{C}\label{ans:os-vm-micro-function}
+\begin{booktext}
+进程（线程）之间的通信功能是微内核最频繁使用的功能，因此几乎所有微内核 OS 都将其放入微内核。低级 I/O 和硬件紧密相关，因此应放入微内核。低级进程管理和调度属于调度功能的机制部分，应将它放入微内核。微内核 OS 将与硬件紧密相关的一小部分放入微内核处理，此时微内核的主要功能是捕获所发生的中断和陷入事件，并进行中断响应处理，识别中断或陷入的事件后，再发送给相关的服务器处理，所以中断和陷入处理也应放入微内核。而文件系统服务是放在微内核外的文件服务器中实现的，所以仅选项 V 不宜放在微内核中。
+\end{booktext}
+\osanswer{C}\label{ans:os-vm-micro-traits}
+\begin{booktext}
+微内核结构需要频繁地在内核态和用户态之间进行切换，操作系统的执行开销相对偏大，那些移出内核的操作系统代码根据分层的原则被划分成若干服务程序，它们的执行相互独立，交互则都借助微内核进行通信，影响了系统的效率，因此说法 I 不是优势。因为内核的服务变少，且一般来%

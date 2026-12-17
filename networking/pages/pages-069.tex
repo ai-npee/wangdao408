@@ -1,0 +1,28 @@
+% Source page: pages-069
+\NetProofPage
+\wdrow{\wdoptionbox{379bp}{节点 A、B 之间只能采用 SR 协议}}
+\wdrow{\wdoptionbox{379bp}{节点 A、B 之间可以采用 GBN 协议或 SR 协议}}
+\bookquestion{流量控制是实现发送方和接收方速度一致的机制，实现这种机制所采取的措施是（\quad）。}
+\setcounter{wdoption}{0}
+\wdrow{\wdoptionbox{179bp}{增大接收方接收速度}\wdoptionbox{200bp}{减小发送方发送速度}}
+\vspace{10bp}
+\wdrow{\wdoptionbox{179bp}{接收方向发送方反馈信息}\wdoptionbox{200bp}{增加双方的缓冲区}}
+\bookquestion{假设两台主机之间采用后退 \(N\) 帧协议传输数据，数据传输速率为 16kb/s，单向传播时延为 250ms，数据帧的长度是 128B，确认帧的长度也是 128B，为使信道利用率达到最高，则帧序号的比特数至少为（\quad）。}
+\bookchoices[mode=four]{2}{3}{4}{5}
+\bookquestion{在下列滑动窗口机制中，理论上可以达到 100\%信道利用率的是（\quad）。}
+\wdrow{\NetRomanTriple{停止-等待协议}{后退 \(N\) 帧协议}{选择重传协议}}
+\bookchoices[mode=four]{I}{II}{III}{II 和 III}
+\bookquestion{数据链路层采用选择重传协议进行流量控制，发送方在收到 \(0\text{～}3\) 号帧的确认后，又收到了 5 号帧的确认，发送窗口内还有其他帧未发送，且未发生超时，则发送方将（\quad）。}
+\bookchoices[mode=two]{重传 4 号帧}{重传 5 号帧}{接收该确认帧并继续发送剩下的帧}{停止发送并等待超时}
+\bookquestion{\bookbold{【2009 统考真题】}数据链路层采用了后退 \(N\) 帧（GBN）协议，发送方已经发送了编号为 \(0\text{～}7\) 的帧。当计时器超时的时候，若发送方只收到 0、2、3 号帧的确认，则发送方需要重发的帧数是（\quad）。}
+\bookchoices[mode=four]{2}{3}{4}{5}
+\bookquestion{\bookbold{【2011 统考真题】}数据链路层采用选择重传协议（SR）传输数据，发送方已发送 \(0\text{～}3\) 号数据帧，现已收到 1 号帧的确认，而 0、2 号帧依次超时，则此时需要重传的帧数是（\quad）。}
+\bookchoices[mode=four]{1}{2}{3}{4}
+\bookquestion{\bookbold{【2012 统考真题】}两台主机之间的数据链路层采用后退 \(N\) 帧协议（GBN）传输数据，数据传输速率为 16kb/s，单向传播时延为 270ms，数据帧长范围是 \(128\text{～}512\)B，接收方总是以与数据帧等长的帧进行确认。为使信道利用率达到最高，帧序号的比特数至少为（\quad）。}
+\bookchoices[mode=four]{5}{4}{3}{2}
+\bookquestion{\bookbold{【2014 统考真题】}主机甲与主机乙之间使用后退 \(N\) 帧协议（GBN）传输数据，主机甲的发送窗口尺寸为 1000，数据帧长为 1000B，信道带宽为 100Mb/s，主机乙每收到一个数据帧，就立即利用一个短帧（忽略其传输延迟）进行确认，若主机甲和主机乙之间的单向传播时延是 50ms，则主机甲可以达到的最大平均数据传输速率约为（\quad）。}
+\bookchoices[mode=four]{10Mb/s}{20Mb/s}{80Mb/s}{100Mb/s}
+\bookquestion{\bookbold{【2015 统考真题】}主机甲通过 128kb/s 卫星链路，采用滑动窗口协议向主机乙发送数据，链路单向传播时延为 250ms，帧长为 1000B。不考虑确认帧的开销，为使链路利用率不小于 80\%，帧序号的比特数至少是（\quad）。}
+\bookchoices[mode=four]{3}{4}{7}{8}
+\bookquestion{\bookbold{【2018 统考真题】}主机甲采用停止-等待协议向主机乙发送数据，数据传输速率是 3kb/s，单向传播时延是 200ms，忽略确认帧的传输时延。当信道利用率等于 40\% 时，数据帧的长度为（\quad）。}
+\bookchoices[mode=four]{240 比特}{400 比特}{480 比特}{800 比特}

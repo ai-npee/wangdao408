@@ -1,0 +1,13 @@
+\begin{tikzpicture}[ds list diagram]
+\DSDListNode{0}{0}{head}
+\foreach \x/\i in {75/1,150/2,225/3} {\DSDListNode{\x}{0}{$a_\i$}}
+\node at (10,0){\texttt{\char94}};
+\node at (275,0){\texttt{\char94}};
+\node at(-33,0){\texttt{L}};
+\draw[->](-28,0)--(0,0);
+\foreach \x in {0,75,150}{
+ \fill(\x+50,0) circle[radius=1.45bp];
+ \draw[->](\x+50,0)--(\x+75,0);
+ \draw[->](\x+87,0)--(\x+87,-17)--(\x+30,-17)--(\x+30,-7);
+}
+\end{tikzpicture}%

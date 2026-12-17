@@ -1,0 +1,41 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,line cap=round,every node/.style={font=\fontsize{7.3bp}{8.3bp}\selectfont,inner sep=1.3bp}]
+\input{figures/wifi_icons.tex}
+\begin{scope}[shift={(23,106)}]\NetWiLaptop\NetWiRadio\end{scope}
+\begin{scope}[shift={(122,106)},scale=.8]\NetWiAccessPoint\end{scope}
+\begin{scope}[shift={(224,106)}]\NetWiLaptop\NetWiRadio\end{scope}
+\draw[->,line width=.52bp](36,110)--(106,110);
+\draw[->,line width=.52bp](106,105)--(36,105);
+\draw[->,dashed,line width=.52bp](140,108)--(213,108);
+\node at(9,108){A};
+\node at(117,123){AP};
+\node[anchor=west] at(235,110){B（隐蔽站）};
+\draw[->,line width=.61bp](0,65)--(312,65)node[below left]{\(t\)};
+\draw[->,line width=.52bp](4,65)--(4,76);
+\node[anchor=east] at(-1,70){A};
+\node[anchor=east] at(-1,55){AP};
+\foreach \a/\b/\tag in {35/50/RTS,105/195/DATA}{
+ \draw[line width=.55bp](\a,65)rectangle(\b,77);
+ \node at({(\a+\b)/2},71){\tag};
+}
+\foreach \a/\b/\tag in {70/84/CTS,216/233/ACK}{
+ \draw[line width=.55bp](\a,54)rectangle(\b,65);
+ \node at({(\a+\b)/2},59.5){\tag};
+}
+\foreach \a/\b/\tag in {4/35/DIFS,50/70/SIFS,84/105/SIFS,195/216/SIFS,233/262/DIFS}{
+ \draw[<->,line width=.52bp](\a,68.4)--(\b,68.4);
+ \node[above] at({(\a+\b)/2},68.8){\tag};
+}
+\draw[line width=.55bp](262,65)rectangle(287,75);
+\foreach \x in {264,266,...,286}{\draw[line width=.36bp](\x,65)--(\x,75);}
+\node at(274.5,80){CW};
+\draw[->,line width=.55bp](262,54)--(262,65);
+\node at(262,47.5){开始争用};
+\foreach \a/\b/\prefix/\nav in {50/29/收到RTS帧的站/A在RTS帧中填写的时间,84/17/收到CTS帧的站/AP在CTS帧中填写的时间,105/5/收到DATA帧的站/A在DATA帧中填写的时间}{
+ \draw[dashed,line width=.43bp](\a,64)--(\a,\b+11);
+ \draw[line width=.53bp](\a,\b)rectangle(233,\b+11.5);
+ \node[anchor=east] at(\a-4,\b+5.5){\prefix};
+ \node at({(\a+233)/2},\b+5.5){NAV：\nav};
+}
+\draw[dashed,line width=.48bp](233,54)--(233,40.6);
+\draw[->,line width=.61bp](0,29)--(312,29)node[below left]{\(t\)};
+\end{tikzpicture}%

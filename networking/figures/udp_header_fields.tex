@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.51bp,font=\wdsize{7.45}{9},>=stealth]
+\draw(0,25)--(0,45)--(0,90)--(191,90)--(191,45)--(191,24)--(193.8,24)--(189,17)--(191,17)--(191,0)--(0,0)--(0,18)--(-2.9,18)--(2.8,26)--(0,26);
+\draw(0,45)--(191,45) (0,68)--(191,68) (99,45)--(99,90);
+\draw(191,90)--(206,90) (191,43)--(206,43);
+\draw[<->](200.3,90)--(200.3,43);
+\node[fill=white,inner sep=1bp]at(200.3,66){8B};
+\ifdefined\NetUdpQuizHeader\else
+\draw[decorate,decoration={brace,amplitude=2.4bp,mirror}](-3.7,90)--(-3.7,45);
+\node[align=center,inner sep=0bp]at(-15,67){首\\部};
+\fi
+\foreach \x/\y/\lab in {0/96/0,92/96/15,106/96/16,189/96/31,52/79/16位源端口号,147/79/16位目的端口号,52/56/16位UDP长度,147/56/16位UDP检验和,99/23/数据（如果有）}{\node[inner sep=0bp]at(\x,\y){\lab};}
+\end{tikzpicture}

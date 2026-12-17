@@ -1,0 +1,12 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.62bp,font=\wdsize{7.65}{9}]
+\input{figures/ch4_exercise_devices}
+\draw(-90,16)--(86,16);
+\node[cloud,cloud puffs=11,cloud puff arc=116,aspect=2.05,fill=blue!15!gray!38,inner sep=.7bp,minimum width=44bp,minimum height=19bp]at(-110,16){Internet};
+\pic[scale=.98]at(-55,16){reviewrouter={R1/1}};
+\pic[scale=.98]at(40,16){reviewrouter={R2/1}};
+\pic[scale=1.02]at(104,14.3){reviewtower};
+\node[anchor=west,inner sep=0bp]at(-43,21.2){195.123.0.34/30};
+\node[anchor=west,inner sep=0bp]at(53.4,21.2){192.168.0.1};
+\node[anchor=south,inner sep=0bp]at(40,29){NAT};
+\node[align=center,anchor=north,inner sep=0bp]at(103,5){H\\192.168.0.3};
+\end{tikzpicture}

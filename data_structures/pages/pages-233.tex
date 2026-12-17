@@ -1,0 +1,26 @@
+% Source page: pages-233; topological sorting steps, worked stages and routine beginning.
+\item 若存在从顶点 $A$ 到 $B$ 的路径，则在排序后的序列中，$B$ 必须排在 $A$ 之后。
+\end{booksteps}
+每个 AOV 网都有一个或多个拓扑排序序列。
+\booktrack{拓扑排序和回路的关系（2011）}
+下面介绍一种常用的拓扑排序方法步骤：
+\begin{dsgraphcircledsteps}
+\item\booktarget{step:topological-pick} 从 AOV 网中选择一个\DSGraphWave{没有前驱}（入度为 0）的顶点并输出之。图中可能存在多个入度为 0 的顶点，随机选择一个输出，因此拓扑序列可能不唯一。
+\item\booktarget{step:topological-remove} 从网中删除该顶点和所有以它为起点的有向边。
+\item 重复步骤\bookxref{step:topological-pick}{\bookcircled{1}}和\bookxref{step:topological-remove}{\bookcircled{2}}，直到当前 AOV 网为空或无法找到新的入度为 0 的顶点为止。\mbox{\DSGraphWave{后一种}}\allowbreak\mbox{\DSGraphWave{情况表明}}\allowbreak\mbox{\DSGraphWave{有向图中}}\allowbreak\mbox{\DSGraphWave{必然存在环}}。
+\end{dsgraphcircledsteps}
+\booktrack{拓扑排序的实例（2010、2014、2018、2021）}
+\bookfigref{fig:topological-sort-worked-stages} 展示了拓扑排序的过程示例，每轮选择一个入度为 0 的顶点输出，然后删除该顶点和所有以它为起点的有向边，最终得到拓扑排序结果 $\{1,2,4,3,5\}$。
+\end{booktext}
+\bookfigure{figures/topological-sort-worked-stages-table}{有向无环图的拓扑排序过程}{fig:topological-sort-worked-stages}
+\begin{bookmap}
+\booktargettop{fig:topological-sort-worked-stages-continued}{\input{figures/topological-sort-worked-stages-graphs}}\par
+{\wdsize{9}{12}\bookfigref{fig:topological-sort-worked-stages}\quad 有向无环图的拓扑排序过程（续）\par}
+\end{bookmap}
+\booktrack{（算法题）拓扑排序的实现（2024）}
+\begin{booktext}
+基于邻接表存储结构的拓扑排序算法的实现如下：
+\end{booktext}
+\vspace{-1bp}
+\bookcodefile{listings/topological-sort-adjacency-list.c}
+% The listing at this position contains the one true continuation from source page 234.

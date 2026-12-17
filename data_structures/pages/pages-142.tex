@@ -1,0 +1,40 @@
+% Source page: pages-142; last example paragraph continues printed p143.
+\begin{booktext}
+\textbf{层次遍历需要借助一个队列}，其\textbf{基本思想}如下：首先将根结点入队，随后不断出队并访问队头结点，同时将其存在的左右孩子依次加入队尾，直至队列为空。
+
+二叉树的层次遍历算法如下：
+\end{booktext}
+\begin{dsbalancedcode}
+void LevelOrder(BiTree T){
+    InitQueue(Q);                   //初始化辅助队列
+    BiTree p;
+    EnQueue(Q,T);                   //将根结点入队
+    while(!IsEmpty(Q)){             //队列不空则循环
+        DeQueue(Q, p);              //队头结点出队
+        visit(p);                   //访问出队结点
+        if(p->lchild!=NULL)
+            EnQueue(Q,p->lchild);   //若左孩子不空，则左孩子入队
+        if(p->rchild!=NULL)
+            EnQueue(Q,p->rchild);   //若右孩子不空，则右孩子入队
+    }
+}
+\end{dsbalancedcode}
+\begin{booktext}
+读者可将上述层次遍历算法作为一个模板，熟练掌握其执行过程，并达到熟练手写的程度。
+\end{booktext}
+\booknotice{\underline{遍历是二叉树各类操作的基础}。例如，对于一棵给定二叉树，求结点的双亲、查找孩子结点、计算树的深度、统计叶结点数、判断两棵二叉树是否相同等操作，本质上都是在某种遍历过程中完成的。因此，必须深入理解并灵活运用各种遍历方法，以解决实际问题。}
+\bookpoint{由遍历序列构造二叉树}
+\booktrack{先序序列对应的不同二叉树的分析（2015）}
+\begin{booktext}
+对于一棵给定的二叉树，其先序序列、中序序列、后序序列和层序序列都是唯一确定的。然而，仅凭这四种遍历序列中的任意一种，却无法唯一确定这棵二叉树。但\textbf{若已知中序序列，并辅以其他三种遍历序列中的任意一种}，则可以唯一地重构出该二叉树。
+\end{booktext}
+\DSOpStart
+\DSOperation{由先序序列和中序序列构造二叉树}
+\booktrack{先序序列和中序序列相同时确定的二叉树（2017）}
+\booktrack{由先序序列和中序序列构造一棵二叉树（2020、2021）}
+\begin{booktext}
+在先序序列中，第一个结点必定是整棵二叉树的根结点；而在中序遍历中，根结点将中序序列划分为两个子序列：左侧子序列为左子树的中序序列，右侧子序列为右子树的中序序列。由于左右子树的结点数在先序和中序序列中一致，因此可据此从先序序列中分离出左右子树各自的先序子序列，如\bookfigref{fig:binary-tree-build-pre-in} 所示。通过递归地对左右子树重复上述过程，即可唯一地确定整棵二叉树。
+\end{booktext}
+\bookfigure{figures/binary-tree-build-pre-in}{由先序序列和中序序列构造二叉树}{fig:binary-tree-build-pre-in}
+\begin{booktext}
+例如，求先序序列（\textit{ABCDEFGHI}）和中序序列（\textit{BCAEDGHFI}）所确定的二叉树。首先，由先序序列可知 $A$ 为根结点。在中序序列中，$A$ 左侧的 \textit{BC} 构成左子树的中序序列，右侧的 \textit{EDGHFI}%

@@ -1,0 +1,13 @@
+\begin{tikzpicture}[ds list diagram]
+\fill[black!9](0,0)rectangle(88,11.5) (124,0)rectangle(180,11.5);
+\draw (0,0) rectangle(180,11.5) (88,0)--(88,11.5) (124,0)--(124,11.5);
+\draw[fill=white] (69,5)--(81,5)--(81,3.5)--(87,6)--(81,8.5)--(81,7)--(69,7)--cycle;
+\draw[fill=white] (143,5)--(131,5)--(131,3.5)--(125,6)--(131,8.5)--(131,7)--(143,7)--cycle;
+\node[anchor=east]at(-2,5.75){栈数组};
+\node[anchor=south west]at(-2,12.4){0};
+\node[anchor=south east]at(194,12.4){\texttt{MaxSize-1}};
+\foreach \x/\desc in {0/0号栈栈底,88/0号栈栈顶,124/1号栈栈顶,180/1号栈栈底}{
+ \draw[->](\x,-12)--(\x,-.35);
+ \node[anchor=north] at(\x,-13){\desc};
+}
+\end{tikzpicture}%

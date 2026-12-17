@@ -1,0 +1,21 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,
+ ds graph branch/.style={decorate,decoration={brace,amplitude=3.6bp,mirror}},
+ every node/.style={font=\fontsize{7.6bp}{9bp}\selectfont,inner sep=0pt,anchor=west}]
+\node at(0,44){图};
+\draw[ds graph branch](16,0)--(16,87);
+\node at(25,0){图的定义};
+\node at(25,20){图结构的存储};
+\draw[ds graph branch](77,11)--(77,30);
+\node at(87,12){邻接矩阵法、邻接表法};
+\node at(87,27){邻接多重表、十字链表};
+\node at(25,49){图的遍历};
+\draw[ds graph branch](66,41)--(66,58);
+\node at(76,42){深度优先遍历};
+\node at(76,56){广度优先遍历};
+\node at(25,87){图的相关应用};
+\draw[ds graph branch](81,67)--(81,107);
+\node at(89,67){最小生成树：Prim 算法、Kruskal 算法};
+\node at(89,80){最短路径：Dijkstra 算法、Floyd 算法};
+\node at(89,93){拓扑排序：AOV 网};
+\node at(89,106){关键路径：AOE 网};
+\end{tikzpicture}%

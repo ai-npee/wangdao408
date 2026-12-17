@@ -1,0 +1,40 @@
+\begin{booksteps}
+\item 主存地址中 Cache 组号字段和块内地址字段分别占几位？虚拟地址中哪些位可作为 Cache 索引？
+\item d[100] 的虚拟地址为多少？d[100] 所在主存块对应的 Cache 组号是多少？
+\item 假定执行 for 语句时对应代码已在 Cache 中，变量 i 和 x 已装入寄存器，数组 d 已调入主存但不在 Cache 中，则 d[0] 在其所在主存块内的偏移量是多少（用十六进制数表示）？在 for 语句的执行过程中，访问数组 d 的 Cache 缺失率和数组元素的平均访问时间分别是多少（Cache 缺失率的计算结果要求用百分比表示，保留两位小数）？
+\item 数组 d 分布在几个页中？若执行 for 语句时对应代码已在主存中，但数组 d 还未调入主存，则在执行 for 语句的过程中，访问数组 d 所引起的缺页次数是多少？
+\end{booksteps}
+\booksubsection{答案与解析}
+\bookgroup{单项选择题}
+\organswer{C}{ex:virtual-memory-q01}
+\begin{booktext}
+虚拟存储系统利用的是局部性原理，程序应当具有较好的局部性，选项 C 正确。而含有输入、输出操作产生中断，与虚拟存储器无关，选项 A 错误。大小较小但可以多个程序并发执行，也可以发挥虚拟存储器的作用，选项 B 错误。顺序执行的指令应当占较大比重为宜，这样可增强程序的局部性，选项 D 错误。
+\end{booktext}
+\organswer{A}{ex:virtual-memory-q02}
+\begin{booktext}
+局部性原理的含义是在一个程序的执行过程中，其大部分情况下是顺序执行的，某条指令或数据使用后，在最近一段时间内有较大的可能再次被访问（时间局部性）；某条指令或数据使用后，其邻近的指令或数据可能在近期被使用（空间局部性）。在虚拟存储管理系统中，程序只能访问主存获得指令和数据，选项 A 正确。选项 B、C、D 均是局部性原理的一个方面而已。
+\end{booktext}
+\organswer{D}{ex:virtual-memory-q03}
+\begin{booktext}
+页式虚拟存储方式对程序分页，采用页进行交互；段页式则先按照逻辑分段，然后分页，以页为单位和主存交互，选项 D 正确。
+\end{booktext}
+\organswer{A}{ex:virtual-memory-q04}
+\begin{booktext}
+虚拟存储器需要通过对操作系统实现地址映射，因此对操作系统的设计者即系统程序员是不透明的。而应用程序员写的程序所使用的是逻辑地址（虚地址），因此对其是透明的。
+\end{booktext}
+\organswer{D}{ex:virtual-memory-q05}
+\begin{booktext}
+虚拟存储器中，地址映射由操作系统来完成，但需要一部分硬件基础的支持，如快表、地址映射系统等。
+\end{booktext}
+\organswer{B}{ex:virtual-memory-q06}
+\begin{booktext}
+引入虚拟存储器的目的是解决内存容量不够大的问题。
+\end{booktext}
+\organswer{B}{ex:virtual-memory-q07}
+\begin{booktext}
+虚拟存储管理的目的是让程序员可以在一个比主存地址空间大得多的虚拟地址空间中编程，显然逻辑地址空间比主存空间大，因此逻辑地址的位数比物理地址的位数多，选项 B 错误。在执行程序时，由 CPU 中的 MMU 进行逻辑地址到物理地址的转换。在转换过程中，MMU 需要查找对应的页表项，根据页表项中的装入（有效）位是否为 1 来确定是否发生缺页。
+\end{booktext}
+\organswer{D}{ex:virtual-memory-q08}
+\begin{booktext}
+选项 A、B 和 C 都正确。页表中的每个表项反映的是对应虚拟页面的位置和使用等信息，通常只能由操作系统和硬件进行访问，虚拟存储管理机制对用户进程来说是透明的，选项 D 错误。
+\end{booktext}

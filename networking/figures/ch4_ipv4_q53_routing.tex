@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.62bp,font=\wdsize{7.5}{9}]
+\newcommand\pngcloud[4]{
+ \node[cloud,cloud puffs=11,cloud puff arc=116,aspect=4.3,fill=white,draw=black!75,inner sep=1bp,minimum width=#4,minimum height=16.5bp]at(#1,#2){#3};}
+\newcommand\pngrouter[2]{
+\begin{scope}[shift={(#1,#2)}]
+\draw[fill=black!13,draw=black!24](-15.6,-4.2)arc(180:360:15.6 and 3.1)--(15.6,.3)--(-15.6,.3)--cycle;
+\draw[fill=black!10,draw=black!25](0,.3)ellipse(15.6 and 3.7);
+\foreach \x/\y in {-9/2,9/2,-9/-2,9/-2}{\draw[-stealth,white,line width=.60bp](0,.3)--++(\x,\y);}
+\end{scope}}
+\draw(0,-1)--(0,65) (-80,0)--(84,0);
+\pngrouter{0}{66}
+\pngrouter{0}{0}
+\pngcloud{0}{32.5}{192.168.1.0/24}{68bp}
+\pngcloud{-101.8}{0}{192.168.2.0/25}{68bp}
+\pngcloud{91.5}{0}{192.168.2.128/25}{68bp}
+\node[inner sep=0bp,anchor=east]at(-19,66.5){R1};
+\node[inner sep=0bp,anchor=east]at(-19,5.8){R2};
+\node[inner sep=0bp,anchor=west]at(8.8,56){192.168.1.1};
+\node[inner sep=0bp,anchor=west]at(8.8,10.3){192.168.1.2};
+\node[inner sep=0bp,anchor=east]at(-24,-5.9){192.168.2.1};
+\node[inner sep=0bp,anchor=west]at(16.5,-5.9){192.168.2.130};
+\end{tikzpicture}

@@ -1,0 +1,14 @@
+% Source page: pages-352; max-heap Fig. 8.5 and six phases of Fig. 8.6.
+\bookfigure{figures/max-heap-tree-and-array}{一个大根堆示意图}{fig:max-heap-tree-and-array}
+\begin{booktext}
+最新统考大纲新增了“堆的应用”考点，\textbf{堆的主要应用}包括堆排序、Top-K 问题和优先队列（见\bookxref{q:heap-priority-queue-application}{本节综合题 7}），Top-K 问题和优先队列均利用了堆的结构特性，本节主要介绍堆排序。
+
+堆排序的基本思路是：首先将待排序列 \texttt{L[1…n]}\textbf{构建成初始堆}（以大顶堆为例），此时堆顶即为最大值。随后，交换堆顶元素与堆底元素，使最大值归位；接着将剩余 $n-1$ 个元素\textbf{重新调整为堆}，再取出新的堆顶。重复此过程，直至堆中仅剩一个元素。因此，堆排序需解决两个问题：\bookcircled{1} 如何将无序序列构造成初始堆？\bookcircled{2} 输出堆顶后，如何高效调整剩余元素为新堆？
+\end{booktext}
+\booktrack{初始建堆的操作（2018、2021）}
+\begin{booktext}
+堆排序的关键在于\textbf{初始堆的构建}。建堆的基本策略是：按\textbf{自底向上的顺序}（从最后一个分支结点到根结点），依次对每个分支结点执行\textbf{自上而下的筛选操作}：若其不满足堆的性质，则调整其对应的子树。对于含 $n$ 个结点的完全二叉树，最后一个分支结点的编号为 $\lfloor n/2\rfloor$。因此，建堆过程从 $i=\lfloor n/2\rfloor$ 开始，依次向前处理至 $i=1$。具体而言：对每个结点 $i$，若其关键字小于左右子结点中的较大者（大根堆情形），则将其与该较大的子结点交换；交换后可能破坏下层子树的堆性质，因此需要继续沿该路径向下调整，直至当前子树重新满足堆的定义。通过依次对各分支结点执行上述的向下调整操作，最终可将整个无序序列构建成一个完整的堆。
+
+如\bookfigref{fig:bottom-up-max-heap-build} 所示，初始时调整 $L(4)$ 子树，$09<32$，交换后满足堆定义；接着调整 $L(3)$ 子树，$78<$ 左右孩子中的较大者 87，交换后满足堆定义；再调整 $L(2)$ 子树，$17<$ 左右孩子中的较大者 45，交换后满足堆定义；继续调整根结点 $L(1)$，$53<$ 左右孩子中的较大者 87，交换后破坏了 $L(3)$ 子树的堆，于是对 $L(3)$ 重新调整，$53<$ 左右孩子中的较大者 78，交换后，该完全二叉树满足堆定义。
+\end{booktext}
+\bookfigure{figures/bottom-up-max-heap-build}{自下往上逐步调整为大根堆}{fig:bottom-up-max-heap-build}

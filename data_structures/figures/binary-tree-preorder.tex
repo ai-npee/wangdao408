@@ -1,0 +1,13 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,
+ treen/.style={circle,draw,minimum size=14.2bp,inner sep=0pt,line width=.78bp}]
+\foreach \dsN/\dsX/\dsY in {1/33/7,2/0/24,3/57/27,4/22/49,5/73/51,6/5/73}
+ \node[treen](ds\dsN)at(\dsX,\dsY){\dsN};
+\foreach \dsP/\dsC in {1/2,1/3,2/4,3/5,4/6}\draw(ds\dsP)--(ds\dsC);
+\draw[->,dashed](ds1.west)to[bend right=44](ds2.north east);
+\draw[->,dashed](ds2.south)to[bend right=52](ds4.west);
+\draw[->,dashed](ds4.south west)to[bend right=53](ds6.north west);
+\draw[->,dashed](ds6.east)to[bend right=0](ds3.south west);
+\draw[->,dashed](ds3.south west)to[bend right=39](ds5.west);
+\node[anchor=west]at(44,4){开始};
+\node[anchor=west]at(85,51){结束};
+\end{tikzpicture}%

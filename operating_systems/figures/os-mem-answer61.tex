@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.72bp,t/.style={inner sep=0bp,font=\fontsize{7.8bp}{9bp}\selectfont},osMemCaption/.style={t,align=center}]
+\foreach \i/\desc/\amt in {0/初始/,1/分配/15MB,2/分配/30MB,3/释放/15MB,4/分配/8MB,5/分配/6MB}{
+ \begin{scope}[xshift={43*\i bp}]
+ \ifnum\i=0 \node[t]at(16,53){55MB};\else
+ \ifnum\i<3 \fill[black!13](0,0)rectangle(32,32);\fi
+ \ifnum\i>1 \fill[black!13](0,32)rectangle(32,79);\fi
+ \ifnum\i>3 \fill[black!13](0,79)rectangle(32,96);\fi
+ \ifnum\i=5 \fill[black!13](0,0)rectangle(32,14.8);\fi
+ \draw (0,32)--(32,32);
+ \ifnum\i<5 \node[t]at(16,16){15MB};\else
+  \draw (0,14.8)--(32,14.8);
+  \node[t]at(16,7.4){6MB};\node[t]at(16,23.4){9MB};
+ \fi
+ \ifnum\i=1 \node[t]at(16,69){40MB};\else
+  \draw (0,79)--(32,79); \node[t]at(16,55.5){30MB};
+  \ifnum\i<4 \node[t]at(16,92.5){10MB};\else
+   \draw (0,96)--(32,96);
+   \node[t]at(16,87.5){8MB}; \node[t]at(16,101.25){2MB};
+  \fi
+ \fi
+ \fi
+ \draw (0,0)rectangle(32,106.5);
+ \node[osMemCaption,anchor=north]at(16,109.2){\desc\\\amt};
+ \end{scope}
+}
+\end{tikzpicture}

@@ -1,0 +1,25 @@
+% Source page: pages-246
+\NetProofPage
+\begin{booktext}
+在\bookbold{流量控制}中，发送方发送数据的量由接收方通过接收窗口（rwnd）决定；而在\bookbold{拥塞控制}中，发送方则根据网络反馈自主调整拥塞窗口（cwnd）。接收方的缓存空间总是有限的。因此，发送方实际的发送窗口大小由流量控制和拥塞控制共同决定。当题目中同时出现接收窗口（rwnd）和拥塞窗口（cwnd）时，发送窗口的上限值应取两者中的较小者，即 \(\min[\mathrm{rwnd},\mathrm{cwnd}]\)。
+\end{booktext}
+\bookfigure{figures/tcp_congestion_flowchart}{TCP 拥塞控制的流程图}{fig:tcp-congestion-flowchart}
+\booksubsection{本节习题精选}
+\bookgroup{单项选择题}
+\bookquestion{下列关于传输层协议的面向连接服务的描述中，错误的是（\quad）。}
+\bookchoices[mode=vertical]{面向连接的服务需要经历 3 个阶段：连接建立、数据传输及连接释放}{当链路不发生错误时，面向连接的服务可以保证数据到达的顺序是正确的}{面向连接的服务有很高的效率和时间性能}{面向连接的服务提供了一个可靠的数据流}
+\bookquestion{TCP 规定 HTTP（\quad）进程的端口号为 80。}
+\bookchoices[mode=four]{客户}{解析}{服务器}{主机}
+\bookquestion{下列关于 TCP 的端口的叙述中，错误的是（\quad）。}
+\bookchoices[mode=two]{客户端使用的端口号是动态规定的}{端口号长度为 16 位}{端口号用于在通信中识别进程}{局域网内的计算机不能使用相同端口号}
+\bookquestion{下列几种描述中，（\quad）不是 TCP 服务的特点。}
+\bookchoices[mode=four]{字节流}{全双工}{可靠}{支持广播}
+\bookquestion{下列几种描述中，（\quad）不是 TCP 的特性。}
+\bookchoices[mode=two]{比 UDP 开销大}{强制重传错误分组}{在 TCP 首部中有目标主机 IP 地址}{把消息分成段并在目标主机中进行重组}
+\bookquestion{下列几种字段中，包含在 TCP 首部中而不包含在 UDP 首部中的是（\quad）。}
+\bookchoices[mode=two]{目的端口号}{序号}{检验和}{目的 IP 地址}
+\bookquestion{下列关于 TCP 报头格式的描述中，错误的是（\quad）。}
+\setcounter{wdoption}{0}
+\NetRoutingChoice{报头长度为 20～60B，其中固定部分为 20B}
+\NetRoutingChoice{端口号字段依次表示源端口号与目的端口号}
+\NetRoutingChoice{报头长度总是 4 的倍数个字节}

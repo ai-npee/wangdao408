@@ -1,0 +1,42 @@
+% Printed body page 85, begins with the referenced SRAM/DRAM comparison.
+\booktable{SRAM 和 DRAM 各自的特点}{tab:sram-dram-compare}{%
+\begin{tabular}{>{\centering\arraybackslash}m{90bp}|*{2}{>{\centering\arraybackslash}m{108bp}|}}
+\hline 特\quad 点&\multicolumn{2}{c}{类\quad 型}\\\cline{2-3}
+&\textbf{SRAM}&\textbf{DRAM}\\\hline
+存储信息&触发器&电容\\\hline
+破坏性读出&非&是\\\hline
+需要刷新&不需要&需要\\\hline
+送行列地址&同时送&分两次送（复用）\\\hline
+运行速度&快&慢\\\hline
+集成度&低&高\\\hline
+存储成本&高&低\\\hline
+主要用途&高速缓存&主机内存\\\hline
+\end{tabular}}
+\booksubsection{非易失性存储器}\label{subsec:nonvolatile-memory}
+\bookpoint{只读存储器（ROM）的特点}
+\booktrack{RAM 和 ROM 的区别（2010）}
+\begin{booktext}
+RAM 与 ROM 均支持随机访问，但 ROM 属于\bookbold{非易失性存储器}，具有两个显著优点：\bookcircled{1} 结构简单，位密度高于 SRAM 等可读/写存储器；\bookcircled{2} 断电后数据不丢失，可靠性高。
+
+根据制造工艺和可编程性，ROM 可分为掩模式 ROM（MROM）、一次可编程 ROM（PROM）和可擦除可编程 ROM（EPROM）等类型；MROM 由厂商固化，用户不可更改；PROM 允许用户进行一次性编程；EPROM 虽支持多次编程，但每次擦除需紫外线照射整片芯片，且擦写次数有限、写入速度慢，难以满足主存对高速随机读/写的需求，因此无法替代 RAM。
+\end{booktext}
+\bookpoint{Flash 存储器}
+\booktrack{Flash 存储器的特点（2012）}
+\begin{booktext}
+计算机中许多固定信息需长期保存在非易失性存储器中，如系统启动所需的 BIOS（Basic Input/Output System）。早期 BIOS 固化在 MROM 或 EPROM 中，无法更新；现代主板普遍采用 Flash 存储器存储 BIOS，用户可通过厂商提供的工具直接在系统中擦除并重写。
+
+Flash 存储器（又称闪存）是一种在 EPROM 基础上发展而来的非易失性存储器，兼具 ROM 与 RAM 的部分优点：断电后信息可长期保存；支持电擦除与在线重写，无须紫外线照射等特殊设备；其读取速度接近 RAM，但写入速度显著较慢，读/写性能不对称。
+\end{booktext}
+\bookpoint{固态硬盘（Solid State Drive，SSD）}
+\begin{booktext}
+固态硬盘是基于 Flash 存储器构建的存储设备，由控制单元和存储单元（Flash 存储器芯片阵列）组成。它继承了 Flash 存储器的重要特性：非易失性、无机械部件、读取速度快。相比传统硬盘，SSD 具有读/写速度快、功耗低、抗震性强等优势，缺点是价格较高，且写入寿命受限于 Flash 存储器的擦写次数。
+\end{booktext}
+\booksubsection{多模块存储器}\label{subsec:multimodule-memory}
+\begin{booktext}
+多模块存储器是一种空间并行技术，通过多个结构完全相同的存储模块并行工作来提高存储器的吞吐率。由于 CPU 的速度远高于存储器，若能在一个存取周期内连续获取多条指令或多个数据字，便可更充分利用 CPU 资源，提升系统性能。多体交叉存储器正是基于这一思想设计的。
+
+根据模块间地址分配方式的不同，多模块存储器可分为\bookbold{连续编址}和\bookbold{交叉编址}两种结构。
+\end{booktext}
+\bookpoint{连续编址方式}
+\begin{booktext}
+高位地址为模块号（或体号），低位地址为模块内地址（或体内地址）。如\bookfigref{fig:multimodule-addressing} 所示，存

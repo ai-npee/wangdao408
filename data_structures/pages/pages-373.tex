@@ -1,0 +1,35 @@
+% Source page: pages-373; counting exercise closes, comparison/application section starts.
+\DSAnswerStep{由代码 \texttt{for(i=0;i<n-1;i++)} 和 \texttt{for(j=i+1;j<n;j++)} 可知，在循环过程中，每个元素都与它后面的所有元素比较一次（所有元素都两两比较一次），比较次数之和为 $(n-1)+(n-2)+\cdots+1$，所以总比较次数为 $n(n-1)/2$。}
+\DSAnswerStep{不是。需要将程序中的 \texttt{if} 语句修改\bookxref{code:stable-cmp-count-sort-change}{如下}：}
+\Needspace{31bp}\leavevmode\booktarget{code:stable-cmp-count-sort-change}\par
+\begin{bookcode}
+if(a[i]<=a[j]) count[j]++;
+else count[i]++;
+\end{bookcode}
+\end{dsanswersteps}
+\begin{booktext}
+若不加等号，两个相等的元素比较时，前面元素的 \texttt{count} 值会加 1，则导致原序列中靠前的元素在排序后的序列中处于靠后的位置。
+\end{booktext}
+\booksection{各种内部排序算法的比较及应用}\label{sec:internal-sort-comparison-and-application}
+\booksubsection{内部排序算法的比较}\label{subsec:internal-sort-comparison}
+\begin{booktext}
+前面讨论的排序算法很多，各种排序算法的对比是考研常考的内容。通常从五个方面进行对比：时间复杂度、空间复杂度、稳定性、适用性和过程特征。
+\end{booktext}
+\booktrack{各种排序算法的特点和对比（2009、2010、2017、2020、2022、2025）}
+\begin{booktext}
+\textbf{从时间复杂度看：}简单选择排序、直接插入排序和冒泡排序在平均情况下的时间复杂度均为 $O(n^2)$，且实现较为简单。其中，直接插入排序和冒泡排序在最好情况下可达 $O(n)$，而简单选择排序的时间复杂度与序列初始状态无关。希尔排序作为插入排序的改进，对较大规模的数据通常具有较高效率，但目前未知其精确的渐近时间。堆排序利用堆这种数据结构，可在 $O(n)$ 时间内完成建堆，整个排序过程的时间复杂度为 $O(n\log_2 n)$。快速排序基于分治思想，最坏情况下的时间复杂度为 $O(n^2)$，但平均性能可达 $O(n\log_2 n)$，在实际应用中快速排序通常表现优异。归并排序同样基于分治思想，其分割过程与初始序列无关，因此最好、最坏和平均时间复杂度均为 $O(n\log_2 n)$。
+
+\textbf{从空间复杂度看：}简单选择排序、插入排序、冒泡排序、希尔排序和堆排序仅需常数级辅助空间，空间复杂度为 $O(1)$。快速排序需要递归工作栈，平均空间复杂度为 $O(\log_2 n)$，最坏情况下可能达到 $O(n)$。2 路归并排序在合并操作中需要额外的辅助数组用于元素复制，空间复杂度为 $O(n)$。虽有方法可减少辅助空间，但通常会导致算法复杂度显著增加，甚至影响时间效率。
+\end{booktext}
+\booktrack{各种排序算法的稳定性及分析（2021、2023）}
+\begin{booktext}
+\textbf{从稳定性看：}插入排序、冒泡排序、归并排序和基数排序是稳定的排序算法，而简单选择排序、快速排序、希尔排序和堆排序都是不稳定的。在平均时间复杂度为 $O(n\log_2 n)$ 的排序算法中，只有归并排序是稳定的。判断排序算法是否稳定，关键在于分析其操作是否会改变相等元素的相对次序；对于不稳定的算法，通常可通过构造一个反例加以验证。
+\end{booktext}
+\booktrack{各种排序算法的适用性（2017）}
+\begin{booktext}
+\textbf{从适用性看：}折半插入排序、希尔排序、快速排序和堆排序适用于顺序存储。直接插入排序、冒泡排序、简单选择排序、归并排序和基数排序既适用于顺序存储，也适用于链式存储。
+\end{booktext}
+\booktrack{各种排序算法的过程特征（2012）}
+\begin{booktext}
+\textbf{从过程特征看：}不同排序算法在一趟或几趟处理后的中间结果通常是不同的。考研题目常给出初始序列和部分排序后的结果，要求判断所用的排序方法。这就要求考生熟练掌握各类算法的过程特征。如冒泡排序、简单选择排序和堆排序在每趟处理后都能确定当前最大（或最小）元素的最终位置，而快速排序在一趟划分后，至少能确定一个元素（枢轴）的最终位置等。
+\end{booktext}

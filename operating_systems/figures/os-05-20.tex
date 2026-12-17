@@ -1,0 +1,31 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.68bp,t/.style={font=\fontsize{7.25bp}{8.5bp}\selectfont,inner sep=0bp},>=Stealth]
+\foreach \y in {105,60,30}{
+ \draw[fill=black!20](42,\y)ellipse(53.5bp and 12bp);
+ \draw[fill=white](42,\y)ellipse(23bp and 6.7bp);
+ \draw[fill=black!13](42,\y)ellipse(16bp and 4bp);
+ \foreach \a in {0,15,...,345}{\draw({42+16*cos(\a)},{\y+4*sin(\a)})--({42+23*cos(\a)},{\y+6.7*sin(\a)});}
+}
+\foreach \x in {19,65}{\draw[dashed](\x,30)--(\x,105);}
+\foreach \top/\bot in {2/30,42/60,72/105,117/130}{
+ \draw[fill=black!35](40.2,\top)rectangle(43.8,\bot);
+ \draw[fill=white](42,\top)ellipse(1.8bp and .6bp);
+ \draw(40.2,\bot)arc[start angle=180,end angle=360,x radius=1.8bp,y radius=.6bp];
+}
+\foreach \y in {30,60,105}{
+ \path[fill=black!26,draw](63,\y)--(67,{\y-4.1})--(116,{\y+5})--(116,{\y+10})--(63,{\y+1.3})--cycle;
+ \path[fill=white,draw](72,{\y+7.7})--(116,{\y+14.6})--(116,{\y+16.2})--(66,{\y+10})--cycle;
+ \path[fill=black!80,draw](64,{\y-1.5})--(68,{\y-3.9})--(76,{\y-2.8})--(72,{\y+.1})--cycle;
+}
+\path[fill=black!16,draw](111,15.3)--(120,12.5)--(129.2,15.1)--(129.2,132.6)--(120,135.5)--(111,132.8)--cycle;
+\draw(111,15.3)--(120,18.3)--(129.2,15.1) (120,18.3)--(120,135.5);
+\draw[->](51,125)..controls(63,133)and(45,138)..(34,133);
+\node[t]at(43,141){旋转};
+\node[t,anchor=west]at(58,7){转轴}; \draw[->](55.8,7)--(44,7);
+\node[t]at(4,6){磁道}; \draw[->](5,10)--(21,26);
+\node[t]at(-7,44.5){扇区}; \draw[->](-1,45)--(24,57);
+\node[t]at(-1,83){柱面}; \draw[->](6,83)--(19,83);
+\node[t]at(-1,124){盘面}; \draw[->](-2,118.8)--(11,111);
+\node[t,align=center]at(89.5,85.2){读/写\\磁头}; \draw[->](80,84.7)--(72,101.5);
+\node[t]at(78,134){磁头臂}; \draw[->](77,129)--(91,119.5);
+\node[t,anchor=west]at(136,34){机械臂杆}; \draw[->](136.2,34)--(123,34);
+\end{tikzpicture}

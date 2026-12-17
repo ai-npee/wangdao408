@@ -1,0 +1,41 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.56bp,font=\wdsize{7.8}{9},line cap=round,>=stealth]
+\newcommand\dgpc[2]{
+\begin{scope}[shift={(#1,69)}]
+\filldraw[fill=black!22](-12,8)--(-8,11)--(14,11)--(10,8)--cycle;
+\filldraw[fill=black!38](-12,-6)rectangle(10,8);
+\filldraw[fill=black!43](10,-6)--(14,-3)--(14,11)--(10,8)--cycle;
+\shade[shading=axis,left color=black!12,right color=black!56](-9.9,-3.9)rectangle(7.5,5.8);
+\draw(-9.9,-3.9)rectangle(7.5,5.8);
+\filldraw[fill=black!29](-16,-16)rectangle(15,-8);
+\filldraw[fill=black!44](15,-16)--(20,-12)--(20,-5)--(15,-8)--cycle;
+\filldraw[fill=black!25](-16,-8)--(-12,-5)--(20,-5)--(15,-8)--cycle;
+\draw[black!75](-11,-10)--(-3.5,-10) (-11,-13)--(-3.5,-13) (1.8,-10)--(12,-10) (1.8,-13)--(12,-13);
+\node[inner sep=0bp,anchor=north]at(1,-18){主机#2};
+\end{scope}}
+\dgpc{-151}{A}\dgpc{147}{B}
+\draw(-132,59)--(-77,59)--(-31,112.5)--(34,112.5)--(79,59)--(131,59)
+ (-77,59)--(-31,5.5)--(34,5.5)--(79,59)
+ (-77,59)--(79,59)
+ (-31,112.5)--(34,5.5)
+ (-31,5.5)--(34,112.5);
+\foreach \x/\y/\n in {-77/59/A,-31/112.5/C,1/59/D,34/112.5/E,79/59/B,-31/5.5/F,34/5.5/G}{
+ \node[draw,fill=black!12,line width=.75bp,minimum width=22bp,minimum height=13bp,inner sep=.7bp]at(\x,\y){节点\n};}
+\foreach \x/\y/\n in {-122/67/2,-109/67/1,-77/82/1,-4/121/1,67/101/1,97/67/1,110/67/2,-45/67/2,22/43/2,68/21/2}{
+ \node[draw,fill=white,line width=.53bp,minimum width=10.4bp,minimum height=10.4bp,inner sep=.5bp]at(\x,\y){P\textsubscript{\n}};}
+\draw[-stealth](-101,67)--(-91,67);
+\draw[-stealth](-71,89)--(-60,101);
+\draw[-stealth](2,121)--(13,121);
+\draw[-stealth](72,91)--(79,80);
+\draw[-stealth](-38,67)--(-27,67);
+\draw[-stealth](25,37)--(33,25);
+\draw[-stealth](74,31)--(81,42);
+\draw[-stealth](117,67)--(129,67);
+\draw[dashed,-stealth](-62,109)to[out=162,in=80](-90,76);
+\draw[dashed,-stealth](19,126)to[out=140,in=25](-18,125);
+\draw[dashed,-stealth](90,80)to[out=80,in=-10](61,113);
+\draw[dashed,-stealth](-17,70)to[out=145,in=20](-62,69);
+\draw[dashed,-stealth](41,31)to[out=94,in=-19](20,53);
+\draw[dashed,-stealth](89,39)to[out=-90,in=27](64,9);
+\node[inner sep=0bp]at(-92,101){ACK};\node[inner sep=0bp]at(2,137){ACK};\node[inner sep=0bp]at(91,106){ACK};
+\node[inner sep=0bp]at(-38,80){ACK};\node[inner sep=0bp]at(49,45){ACK};\node[inner sep=0bp]at(94,23){ACK};
+\end{tikzpicture}

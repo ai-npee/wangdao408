@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.2}{8.45},line width=.56bp,>=Stealth]
+\input{figures/ch4_exercise_devices}
+\tikzset{pics/oldmailserver/.style={code={
+\draw[fill=black!20](-9,-4)--(-9,12)--(1,19)--(10,15)--(10,-3)--(0,-8)--cycle;
+\draw[fill=black!8](-9,12)--(0,7)--(10,15)--(1,19)--cycle;
+\draw[fill=black!26](0,7)--(0,-8)--(10,-3)--(10,15)--cycle;
+\draw(-7,8)--(-3,6) (-7,6)--(-3,4) (-6,-1)--(-3,-2.5);
+}}}
+\pic[scale=1.01]at(0,0){reviewpc}; \pic[scale=1.01]at(199,0){reviewpc};
+\pic at(66,0){oldmailserver}; \pic at(130,0){oldmailserver};
+\foreach \x/\lab in {0/用户1,199/用户2}{
+\node[anchor=south,inner sep=.6bp]at(\x,19){\lab};}
+\foreach \x/\lab in {66/{用户1的\\邮件服务器},130/{用户2的\\邮件服务器}}{
+\node[anchor=south,align=center,inner sep=.6bp]at(\x,19){\lab};}
+\foreach \a/\b/\i in {13/54/1,78/118/2,142/186/3}{
+\draw[->](\a,4)--(\b,4)node[midway,fill=white,inner sep=1.3bp]{\NetCircled{\i}};}
+\end{tikzpicture}
+

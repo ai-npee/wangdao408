@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.5}{9.4},line width=.52bp,>={Stealth[length=4.6bp,width=3.6bp]}]
+\path[use as bounding box] (-1,-2) rectangle (405,56);
+\draw (0,19)--(0,50) (176,19)--(176,50) (0,36)--(176,36) (88,36)--(88,50);
+\node at (44,43.2){取指阶段};\node at (132,43.2){执行阶段};
+\draw[<-] (0,26)--(71,26);
+\draw[->] (105,26)--(176,26);
+\node at (88,26){指令周期};
+\node at (88,4.5){(a) 指令周期的简单划分};
+\draw (206,19)--(206,50) (403,19)--(403,50) (206,36)--(403,36);
+\foreach \x in {245.4,284.8,324.2,363.6}{\draw (\x,36)--(\x,50);}
+\node at (225.7,43.2){取指};
+\node[align=center,inner sep=0] at (265.1,46){译码/\\读寄存器};
+\node[align=center,inner sep=0] at (304.5,46){执行/\\计算地址};
+\node at (343.9,43.2){访存};
+\node at (383.3,43.2){写回};
+\draw[<-] (206,26)--(289,26);
+\draw[->] (320,26)--(403,26);
+\node at (304.5,26){指令周期};
+\node at (304.5,4.5){(b) 指令周期的一种典型划分};
+\end{tikzpicture}

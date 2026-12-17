@@ -1,0 +1,59 @@
+% Source page: pages-144
+\oskeepanswer{【解答】}
+\begin{booktext}
+这是典型的生产者和消费者问题，只对典型问题加了一个条件，只需在标准模型上新加一个信号量，即可完成指定要求。
+
+设置 4 个变量 mutex1, mutex2, empty 和 full，mutex1 用于控制一个消费者进程在一个周期（10 次）内对缓冲区的访问，初值为 1；mutex2 用于控制进程单次互斥地访问缓冲区，初值为 1；empty 代表缓冲区的空位数，初值为 1000；full 代表缓冲区的产品数，初值为 0。伪代码如下：
+\end{booktext}
+\begin{bookcode}
+semaphore empty=1000;    //空缓冲区数
+semaphore full=0;        //非空缓冲区数
+semaphore mutex1=1;      //用于实现生产者之间的互斥
+semaphore mutex2=1;      //用于实现消费者之间的互斥
+int in=0;
+int out=0;
+\end{bookcode}
+\begin{booktext}
+生产者进程
+\end{booktext}
+\begin{bookcode}
+while(TRUE){
+    produce;
+    P(empty);
+    P(mutex1);
+    put an item into buf[in];
+    in=(in+1) mod n;
+    V(mutex1);
+    V(full);
+}
+\end{bookcode}
+\begin{booktext}
+消费者进程
+\end{booktext}
+\begin{bookcode}
+while(TRUE){
+    P(mutex2);
+    for(int i=0;i<10;i++){
+        P(full);
+        get an item from buf[out];
+        out=(out+1) mod n;
+        V(empty);
+    }
+    V(mutex2);
+    Consume;
+}
+\end{bookcode}
+\oskeepanswer{【解答】}
+\begin{booktext}
+本题是一个典型的生产者-消费者问题。A 和 B 既是生产者，又是消费者。首先分析题中的互斥关系，信箱 A 和信箱 B 作为生产者-消费者问题中的缓冲区，需要互斥访问，因此设置两个信号量 mutex\_A 和 mutex\_B。然后分析 A 和 B 的同步关系，A 有两个动作，分别是从信箱 A 中取出邮件和将新邮件放入信箱 B，因此设置信号量 Full\_A 和 Empty\_B，用来保证信箱 A 中有邮件可以取，信箱 B 中有空间可以放。B 的分析同理。因此本题的所有信号量设置如下：
+\end{booktext}
+\begin{bookcode}
+semaphore Full_A = x;        // Full_A 表示 A 的信箱中的邮件数量
+semaphore Empty_A = M-x;     // Empty_A 表示 A 的信箱中还可存放的邮件数量
+semaphore Full_B = y;        // Full_B 表示 B 的信箱中的邮件数量
+semaphore Empty_B = N-y;     // Empty_B 表示 B 的信箱中还可存放的邮件数量
+semaphore mutex_A = 1;       // mutex_A 用于 A 的信箱互斥
+semaphore mutex_B = 1;       // mutex_B 用于 B 的信箱互斥
+\end{bookcode}
+\begin{booktext}
+互斥信号量的 PV 操作直接放置在对信箱操作的前后。在 A 取邮件之前需执行 P(Full\_A)来检查信箱 A 中是否有邮件可取，取出邮件之后需执行 V(Empty\_A)，表示新增了一个邮件大小的空间；在 A 将邮件放入邮箱 B 之前需执行 P(Empty\_B)来检查信箱 B 中是否有空间可以放，放完邮%

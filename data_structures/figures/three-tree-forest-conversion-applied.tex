@@ -1,0 +1,21 @@
+\begin{tikzpicture}[ds tree panels,dstree/.append style={minimum size=11.8bp}]
+\foreach \dsShift in {0,76}{
+ \begin{scope}[shift={(0,\dsShift)}]
+ \DSTreePictureNodes{a/12/0/A,b/0/17/B,c/23/17/C,d/45/0/D,e/45/17/E,f/45/34/F,g/99/0/G,h/73/17/H,i/99/17/I,j/125/17/J,k/62/34/K,l/85/34/L,m/107/34/M,n/125/34/N,o/145/34/O,p/107/52/P}
+ \DSTreePictureEdges{b/a,e/d,f/e,h/g,k/h,m/j,p/m}
+ \ifnum\dsShift=0
+ \DSTreePictureEdges{c/a,i/g,j/g,l/h,n/j,o/j}
+ \draw[dashed](da)--(dd)--(dg)(db)--(dc)(dh)--(di)--(dj)(dk)--(dl)(dm)--(dn)--(do);
+ \foreach \x/\y in {24/6,103/9,115/4,84/24,130/25,140/21}\node at(\x,\y){$\times$};
+ \else
+ \DSTreePictureEdges{a/d,d/g,b/c,h/i,i/j,k/l,m/n,n/o}
+ \fi
+ \end{scope}
+}
+\draw[fill=white](63,55)--(77,55)--(77,61)--(90,61)--(70,66)--(50,61)--(63,61)--cycle;
+\DSTreeOpenArrow[19]{163}{100}
+\begin{scope}[shift={(183,-1)}]
+\DSTreePictureNodes{a/22/0/A,b/0/14/B,c/12/29/C,d/48/14/D,e/34/30/E,f/22/46/F,g/67/29/G,h/53/46/H,i/72/62/I,j/86/79/J,k/41/62/K,l/54/78/L,m/72/95/M,n/86/111/N,o/98/126/O,p/58/111/P}
+\DSTreePictureEdges{b/a,c/b,d/a,e/d,f/e,g/d,h/g,i/h,j/i,k/h,l/k,m/j,n/m,o/n,p/m}
+\end{scope}
+\end{tikzpicture}%

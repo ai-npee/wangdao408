@@ -1,0 +1,57 @@
+% Source page: pages-075
+\begin{booktext}
+算法先将“链表的前一半”元素（字符）入栈。当 \texttt{n} 为偶数时，前一半和后一半的个数相同；当 \texttt{n} 为奇数时，链表中心结点字符不必比较，移动链表指针到下一字符开始比较。比较过程中遇到不相等时，立即退出 \texttt{while} 循环，不再进行比较。
+
+本题也可以先将单链表中的元素全部入栈，然后扫描单链表 \texttt{L} 并比较，直到比较到单链表 \texttt{L} 尾为止，但算法需要两次扫描单链表 \texttt{L}，效率不及上述算法高。
+\end{booktext}
+\bookanswer{【解答】}
+\begin{booktext}
+两个栈共享向量空间，将两个栈的栈底设在向量两端，初始时，\texttt{S1} 栈顶指针为\texttt{-1}，\texttt{S2} 栈顶指针为 \texttt{maxsize}。两个栈顶指针相邻时为栈满。两个栈顶相向、迎面增长，栈顶指针指向栈顶元素。
+
+本题代码如下：
+\end{booktext}
+\begin{dsbalancedcode}
+#define maxsize 100         //两个栈共享顺序存储空间所能达到的最多元素数，
+                            //初始化为 100
+#define elemtp int          //假设元素类型为整型
+typedef struct{
+    elemtp stack[maxsize];  //栈空间
+    int top[2];             //top 为两个栈顶指针
+}stk;
+stk s;                      //s 是如上定义的结构类型变量，为全局变量
+\end{dsbalancedcode}
+\begin{booktext}
+本题的关键在于，两个栈入栈和出栈时的栈顶指针的计算。\texttt{S1} 栈是通常意义下的栈；而 \texttt{S2} 栈入栈操作时，其栈顶指针左移（减 1），出栈时，栈顶指针右移（加 1）。
+
+此外，对于所有栈的操作，都要注意“入栈判满、出栈判空”的检查。
+\end{booktext}
+\DSOpStart
+\DSOperation{入栈操作}
+\begin{booktext}
+代码如下：
+\end{booktext}
+\begin{dsbalancedcode}
+int Push(int i, elemtp x){
+//入栈操作。i 为栈号，i=0 表示左边的 S1 栈，i=1 表示右边的 S2 栈，x 是入栈元素
+//入栈成功返回 1，否则返回 0
+    if(i<0||i>1){
+        printf("栈号输入不对");
+        exit(0);
+    }
+    if(s.top[1]-s.top[0]==1){
+        printf("栈已满\n");
+        return 0;
+    }
+    switch(i){
+        case 0: s.stack[++s.top[0]]=x; return 1; break;
+        case 1: s.stack[--s.top[1]]=x; return 1;
+    }
+}
+\end{dsbalancedcode}
+\DSOperation{出栈操作}
+\begin{booktext}
+代码如下：
+\end{booktext}
+% One native listing owns the complete function spanning original printed pages 75–76.
+\par\vspace{2bp}
+{\clubpenalty=10000\widowpenalty=10000\bookcodefile{listings/shared-stack-pop.c}}

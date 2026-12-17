@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.1}{8.4},line width=.64bp]
+\foreach \x/\colA/\colB/\colC/\row/\body/\panel in {0/方法/URL/版本/请求行/通常不用/{(a) 请求报文},184/版本/状态码/短语/状态行/有些响应报文不用/{(b) 响应报文}}{
+\begin{scope}[xshift=\x bp]
+\draw(0,88)rectangle(141,76) (36,88)--(36,76) (40,88)--(40,76) (71,88)--(71,76) (75,88)--(75,76) (115,88)--(115,76);
+\draw(0,76)rectangle(93,40) (0,64)--(93,64) (0,52)--(93,52);
+\foreach \y in {76,52}{
+\draw(46,\y)--++(0,-12) (50,\y)--++(0,-12) (53,\y)--++(0,-12) (67,\y)--++(0,-12);
+\node at(23,\y-6){首部字段名}; \node at(48,\y-6){:};
+\node at(60,\y-6){值}; \node at(80,\y-6){CRLF};}
+\node at(48,58){\(\vdots\)};
+\draw(0,40)rectangle(27.5,28);
+\draw(0,28)rectangle(148,0);
+\node at(18,82){\colA};\node at(55.5,82){\colB};\node at(96,82){\colC};
+\node at(128,82){CRLF};\node[anchor=west,inner sep=3bp]at(141,82){\row};
+\node at(13.75,34){CRLF};
+\node[align=center]at(74,14){实体主体\\（\body）};
+\node at(68,-7){\panel};
+\draw[decorate,decoration={brace,amplitude=2.2bp},line width=.4bp](94,75)--(94,40)
+ node[midway,right=4bp,inner sep=1bp]{首部行};
+\node at(57,102){空格};\node at(117,102){回车换行};
+\draw[line width=.43bp](38,88)--(49,97) (73,88)--(64,97) (127,88)--(121,97);
+\end{scope}}
+\end{tikzpicture}
+

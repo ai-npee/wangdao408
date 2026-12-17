@@ -1,0 +1,22 @@
+% Source page: pages-249
+\NetProofPage
+\bookchoices[mode=four]{1667}{2666}{2667}{2668}
+\bookquestion{一个 TCP 连接的数据传输阶段，若发送端的发送窗口值由 2000 变为 3000，则意味着发送端可以（\quad）。}
+\bookchoices[mode=vertical]{在收到一个确认之前可以发送 3000 个 TCP 报文段}{在收到一个确认之前可以发送 1000B}{在收到一个确认之前可以发送 3000B}{在收到一个确认之前可以发送 2000 个 TCP 报文段}
+\bookquestion{甲和乙建立了 TCP 连接，甲向乙发送了 3 个连续的 TCP 段，分别包含 200B、300B、400B 的有效载荷，第 3 个段的序号为 1000。若乙仅正确接收到第 1 个和第 3 个段，则乙发送给甲的确认序号是（\quad）。}
+\bookchoices[mode=four]{500}{600}{700}{800}
+\bookquestion{在一个 TCP 连接中，MSS 为 1KB，当拥塞窗口为 34KB 时发生了超时事件。若在接下来的 4RTT 内报文段传输都是成功的，则当这些报文段均得到确认后，拥塞窗口的大小是（\quad）。}
+\bookchoices[mode=four]{8KB}{9KB}{16KB}{17KB}
+\bookquestion{若甲向乙发起了一条 TCP 连接，最大段长为 1KB，乙每收到一个数据段都会发出一个接收窗口为 10KB 的确认段，若甲在 \(t\) 时刻发生超时，此时拥塞窗口为 16KB。则从 \(t\) 时刻起，在不再发生超时的情况下，经过 10RTT 后，甲的发送窗口的大小为（\quad）。}
+\bookchoices[mode=four]{10KB}{12KB}{14KB}{15KB}
+\bookquestion{设 TCP 的拥塞窗口的慢开始门限值初始为 8（单位为报文段），当拥塞窗口上升到 12 时发生超时，TCP 开始慢开始和拥塞避免，则第 13 次传输时拥塞窗口的大小为（\quad）。}
+\bookchoices[mode=four]{4}{6}{7}{8}
+\bookquestion{甲和乙刚建立 TCP 连接，并约定最大段长为 2KB，假设乙总是及时清空缓存，保证接收窗口始终为 20KB，ssthresh 为 16KB，若双向传输时间为 10ms，发送时延忽略不计，且没有发生拥塞的情况，则经过（\quad），甲的发送窗口第一次达到 20KB。}
+\bookchoices[mode=four]{40ms}{50ms}{60ms}{70ms}
+\bookquestion{假设一个 TCP 连接的传输过程在慢开始阶段，在 \(t\)RTT 时刻到\((t+1)\)RTT 时刻之间发送了 \(k\) 个数据段，假设仍然保持在慢开始阶段，预期在\((t+1)\)RTT 时刻到\((t+2)\)RTT 时刻之间将发送（\quad）个数据段（假设接收方有足够的缓存）。}
+\bookchoices[mode=four]{\(k\)}{\(k+1\)}{\(2^k\)}{\(2k\)}
+\bookquestion{下列关于 TCP 的拥塞控制机制的描述中，错误的是（\quad）。}
+\bookchoices[mode=vertical]{TCP 刚建立连接进入慢开始阶段}{慢开始阶段拥塞窗口指数级增加}{超时发生时，新门限值（慢开始和拥塞避免阶段的分界点）等于旧门限值的一半}{拥塞避免阶段拥塞窗口线性增加}
+\bookquestion{在一个 TCP 连接中，MSS 为 1KB，当拥塞窗口为 34KB 时收到了 3 个冗余 ACK 报文。若在接下来的 4RTT 内报文段传输都是成功的，则当这些报文段均得到确认后，拥塞窗口的大小是（\quad）。}
+\bookchoices[mode=four]{8KB}{16KB}{20KB}{21KB}
+\bookquestion{A 和 B 建立 TCP 连接，MSS 为 1KB。某时，慢开始门限值为 2KB，A 的拥塞窗口为 4KB，在接下来的 1RTT 内，A 向 B 发送了 4KB 的数据（TCP 的数据部分），并}

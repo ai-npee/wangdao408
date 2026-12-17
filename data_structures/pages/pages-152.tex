@@ -1,0 +1,55 @@
+% Source page: pages-152; applied question 16 continues at top, single-choice answer 03 continues p153.
+\item 根据设计思想，采用 C 或 C++ 语言描述算法，关键之处给出注释。
+\end{dssubquestions}
+\DSLongQuestion{【2022 统考真题】已知非空二叉树 $T$ 的结点值均为正整数，采用顺序存储方式保存，数据结构定义如下：}
+\begin{dsbalancedcode}
+typedef struct {                     //MAX_SIZE 为已定义常量
+    int SqBiTNode[MAX_SIZE];         //保存二叉树结点值的数组
+    int ElemNum;                     //实际占用的数组元素个数
+} SqBiTree;
+\end{dsbalancedcode}
+\begin{dsquestionbody}
+$T$ 中不存在的结点在数组 \texttt{SqBiTNode} 中用 $-1$ 表示。例如，对于\bookxref{fig:binary-bst-question-comparison}{下图}所示的两棵非空二叉树 $T_1$ 和 $T_2$，
+\end{dsquestionbody}
+\begin{bookmap}
+\booktargettop{fig:binary-bst-question-comparison}{\input{figures/binary-bst-question-comparison}}
+\end{bookmap}
+\begin{dsquestionbody}
+$T_1$ 的存储结果\bookxref{tab:binary-bst-question-array-one}{如下}：
+\end{dsquestionbody}
+\begin{bookmap}
+\booktargettop{tab:binary-bst-question-array-one}{\DSBinaryBSTArray{T1}{40,25,60,$-1$,30,$-1$,80,$-1$,$-1$,27,{},{}}}
+\end{bookmap}
+\begin{dsquestionbody}
+$T_2$ 的存储结果\bookxref{tab:binary-bst-question-array-two}{如下}：
+\end{dsquestionbody}
+\begin{bookmap}
+\booktargettop{tab:binary-bst-question-array-two}{\DSBinaryBSTArray{T2}{40,50,60,$-1$,30,$-1$,$-1$,$-1$,$-1$,$-1$,35,{}}}
+\end{bookmap}
+\begin{dsquestionbody}
+请设计一个尽可能高效的算法，判定一棵采用这种方式存储的二叉树是否为二叉搜索树，若是，则返回 \texttt{true}，否则，返回 \texttt{false}。要求：
+\end{dsquestionbody}
+\begin{dssubquestions}
+\item 给出算法的基本设计思想。
+\item 根据设计思想，采用 C 或 C++ 语言描述算法，关键之处给出注释。
+\end{dssubquestions}
+\Needspace{80bp}
+\booksubsection{答案与解析}\label{subsec:binary-tree-traversal-answers}
+\bookgroup{单项选择题}
+\bookanswer{C}
+\begin{booktext}
+二叉树中序遍历的最后一个结点一定是从根开始沿右孩子指针链走到底的结点，设用 $p$ 指示。若结点 $p$ 不是叶结点（其左子树非空），则先序遍历的最后一个结点在它的左子树中，选项 A、B 错误；若结点 $p$ 是叶结点，则先序与中序遍历的最后一个结点就是它，选项 C 正确。若中序遍历的最后一个结点 $p$ 不是叶结点，它还有一个左孩子 $q$，结点 $q$ 是叶结点，那么结点 $q$ 是先序遍历的最后一个结点，但不是中序遍历的最后一个结点，选项 D 错误。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+三种遍历方式中，都先遍历左子树，再遍历右子树，因此 $b$ 一定在 $c$ 的前面访问。
+\end{booktext}
+\bookanswer{C}
+\begin{dssidetext}[255bp]
+中序遍历时，先访问左子树，再访问根结点，后访问右子树。$n$ 在 $m$ 前的 3 种可能性如\bookxref{fig:binary-traversal-inorder-relations}{右图}所示，从中看出 $n$ 总是在 $m$ 的左方。
+
+【另解】设 $n$ 和 $m$ 的最近公共祖先 $p$，则有以下可能：
+\end{dssidetext}%
+\DSSideUnnumbered{161bp}{fig:binary-traversal-inorder-relations}{\input{figures/binary-traversal-inorder-relations}}
+\begin{booktext}
+情形 1，$m$ 和 $n$ 分别在 $p$ 的左右（右左）分支上；情形 2，$m$ 或 $n$ 为 $p$ 结点，另一结点在 $p$%

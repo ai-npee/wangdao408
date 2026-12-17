@@ -1,0 +1,43 @@
+主要用于扩展可用存储容量，使程序员看到的地址空间和单位价格接近辅存，而访问速度接近主存。
+
+\bookbold{Cache 与主存之间的信息调度由硬件自动完成}，对程序员透明；而主存与辅存之间的信息调度通过虚拟存储技术实现，该技术\bookbold{结合软件与硬件}。程序员使用远大于物理内存的\bookbold{虚拟地址空间}编程；程序运行时，由硬件和操作系统协同完成虚拟地址到物理地址的转换。
+\end{booktext}
+\orgreviewquestion{影响 Cache 性能的因素有哪些？}
+\begin{booktext}
+Cache 系统的访存效率主要由\bookbold{命中率}决定，而命中率受多种因素影响：
+\end{booktext}
+\begin{bookcircledsteps}
+\item \bookbold{映射方式}：全相联映射命中率最高，直接映射最低，组相联介于两者之间。
+\item \bookbold{Cache 容量}：容量越大，可缓存的数据越多，命中率通常越高。
+\item 块大小（Cache 行大小）：块过小难以利用空间局部性，过大则可能降低有效容量并增加缺失损失，因此需取适中值。
+\end{bookcircledsteps}
+\begin{booktext}
+此外，\bookbold{Cache 级数}（单级或多级）、\bookbold{指令/数据 Cache 是否分离}、以及\bookbold{主存--总线--Cache--CPU 的架构}等，也会显著影响 Cache 的总体性能。
+\end{booktext}
+\orgreviewquestion{虚拟存储系统的页面是设置得大一些好还是设置得小一些好？}
+\begin{booktext}
+页面大小应适中，过大或过小均会带来问题。\bookbold{页面过小}：页表项数量剧增，导致页表庞大；同时难以有效利用空间局部性，降低命中率。\bookbold{页面过大}：虽可减小页表规模，但会增加\bookbold{页内碎片}，浪费内存空间，且页面调入/调出时传输开销更大，延长缺页处理时间。因此，实际系统通常选择 4KB～几 MB 的页面大小，在页表开销、局部性利用与 I/O 效率之间取得平衡。
+\end{booktext}
+\booksection{常见问题和易混淆知识点}\label{sec:memory-faq}
+\orgfaq{Cache 行的大小和命中率之间有什么关系？}{ex:faq-cache-line-size}
+\begin{booktext}
+当 Cache 行较大时，能更好利用空间局部性，将更多的相邻数据一次调入 Cache，从而提高命中率。但行长不宜过大，主要原因有两个：
+\end{booktext}
+\begin{bookcircledsteps}
+\item 行长过大会增加\bookbold{缺失损失}，即未命中时需从主存读取更多数据，传输时间更长。
+\item 在 Cache 总容量固定的情况下，行长增大会导致行数减少，降低地址映射的灵活性，反而可能降低命中率。
+\end{bookcircledsteps}
+\begin{booktext}
+反之，行长过小虽使缺失代价较小，但难以有效利用空间局部性，命中率通常偏低。
+\end{booktext}
+\orgfaq{发生取指令 Cache 缺失的处理过程是什么？}{ex:faq-instruction-cache-miss}
+\begin{booktext}
+当发生取指令 Cache 缺失时，系统按以下步骤处理：
+\end{booktext}
+\begin{booksteps}
+\item 保持程序计数器不变，确保缺失处理完成后能重新获取同一条指令。
+\item 根据 PC 指向的地址，从主存读取该指令。
+\item 将该指令所在主存块调入 Cache，并更新对应 Cache 行的有效位和标记位。
+\item 重新从 Cache 中取指并继续执行。
+\end{booksteps}
+

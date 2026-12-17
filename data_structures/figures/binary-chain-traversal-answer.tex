@@ -1,0 +1,12 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,
+treen/.style={circle,draw,minimum size=13.8bp,inner sep=0pt,line width=.78bp}]
+\foreach \dsOrigin/\dsName/\dsXb/\dsXc/\dsXd in {0/A/13/25/36,87/B/-12/0/11,175/D/-12/-22/-34}{
+ \begin{scope}[shift={(\dsOrigin,0)}]
+ \node[treen](a)at(0,7){1};
+ \node[treen](b)at(\dsXb,23){2};
+ \node[treen](c)at(\dsXc,42){3};
+ \node[treen](d)at(\dsXd,61){4};
+ \draw(a)--(b)--(c)--(d);
+ \node at(-11,37){\dsName};
+ \end{scope}}
+\end{tikzpicture}%

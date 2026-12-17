@@ -1,0 +1,8 @@
+% Source page: pages-246; weighted counterexample in choice solution 04.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.6}{9},every node/.style={inner sep=1bp}]
+\tikzset{dv/.style={circle,draw,minimum size=14bp,inner sep=0bp,line width=.65bp}}
+\node[dv](a)at(0,0){$A$}; \node[dv](b)at(56,12){$B$};
+\node[dv](c)at(54,-12){$C$}; \node[dv](d)at(113,0){$D$};
+\draw(a)--node[above]{1}(b); \draw(b)--node[left]{2}(c);
+\draw(b)--node[above]{2}(d); \draw(c)--node[above]{2}(d);
+\end{tikzpicture}

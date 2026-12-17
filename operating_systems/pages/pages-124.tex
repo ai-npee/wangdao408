@@ -1,0 +1,54 @@
+% Source pages: pages-123 to pages-124 (one code listing).
+\begin{bookannotatedcode}
+¤osverbatimtarget«ex:os-sync-bank-2011-code»coBegin
+{
+    process  顾客 i
+    {
+        从取号机获取一个号码;
+        等待叫号;
+        获取服务;
+    }
+    process  营业员
+    {
+        While(TRUE)
+        {
+            叫号;
+            为客户服务;
+        }
+    }
+}coEnd
+\end{bookannotatedcode}
+\begin{booktext}\leftskip=41bp\noindent\bookkai{请添加必要的信号量和 P, V [ 或 wait(), signal() ] 操作，实现上述过程中的互斥与同步。要求写出完整的过程，说明信号量的含义并赋初值。}\end{booktext}
+\bookquestion{\bookkai{【2013 统考真题】某博物馆最多可容纳 500 人同时参观，有一个出入口，该出入口一次仅允许一人通过。参观者的活动描述\bookxref{ex:os-sync-museum-2013-code}{如下}：}}\label{ex:os-sync-app-19}
+\begin{bookannotatedcode}
+¤osverbatimtarget«ex:os-sync-museum-2013-code»coBegin
+    参观者进程 i:
+    {
+        ...
+        进门;
+        ...
+        参观;
+        ...
+        出门;
+        ...
+    }
+coEnd
+\end{bookannotatedcode}
+\begin{booktext}\leftskip=41bp\noindent\bookkai{请添加必要的信号量和 P, V [ 或 wait(), signal() ] 操作，以实现上述过程中的互斥与同步。要求写出完整的过程，说明信号量的含义并赋初值。}\end{booktext}
+\bookquestion{\bookkai{【2014 统考真题】系统中有多个生产者进程和多个消费者进程，共享一个能存放 1000 件产品的环形缓冲区（初始为空）。缓冲区未满时，生产者进程可以放入其生产的一件产品，否则等待；缓冲区未空时，消费者进程可以从缓冲区取走一件产品，否则等待。要求一个消费者进程从缓冲区连续取出 10 件产品后，其他消费者进程才可以取产品。请使用信号量 P, V（wait(), signal()）操作实现进程间的互斥与同步，要求写出完整的过程，并说明所用信号量的含义和初值。}}\label{ex:os-sync-app-20}
+\bookquestion{\bookkai{【2015 统考真题】有 A, B 两人通过信箱进行辩论，每个人都从自己的信箱中取得对方的问题。将答案和向对方提出的新问题组成一个邮件放入对方的邮箱中。假设 A 的信箱最多放 \(M\) 个邮件，B 的信箱最多放 \(N\) 个邮件。初始时 A 的信箱中有 \(x\) 个邮件（\(0<x<M\)），B 的信箱中有 \(y\) 个邮件（\(0<y<N\)）。辩论者每取出一个邮件，邮件数减 1。A 和 B 两人的操作过程描述\bookxref{ex:os-sync-mailbox-2015-code}{如下}：}}\label{ex:os-sync-app-21}
+\bookgrid{%
+\begin{tabular}{@{}l@{}}
+\booktarget{ex:os-sync-mailbox-2015-code}CoBegin \\
+\begin{tabular}{|>{\hspace*{18bp}}p{143bp}|>{\hspace*{18bp}}p{143bp}|}\hline
+A\{ & B\{ \\[3bp]
+while(TRUE)\{ & while(TRUE)\{ \\[3bp]
+从 A 的信箱中取出一个邮件; & 从 B 的信箱中取出一个邮件; \\[3bp]
+回答问题并提出一个新问题; & 回答问题并提出一个新问题; \\[3bp]
+将新邮件放入 B 的信箱; & 将新邮件放入 A 的信箱; \\[3bp]
+\} & \} \\[3bp]
+\} & \} \\\hline
+\end{tabular}\\[3bp]
+CoEnd
+\end{tabular}}
+\begin{booktext}\leftskip=41bp\noindent\bookkai{当信箱不为空时，辩论者才能从信箱中取邮件，否则等待。当信箱不满时，辩论者才能将新邮件放入信箱，否则等待。请添加必要的信号量和 P, V [ 或 wait(), signal() ] 操作，以实现上述过程的同步。要求写出完整的过程，并说明信号量的含义和初值。}\end{booktext}

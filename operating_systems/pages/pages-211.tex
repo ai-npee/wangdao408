@@ -1,0 +1,25 @@
+% Source page: pages-211. Closing chapter subsection 3.1.
+\noindent 对于比较复杂的情况，如多级页表，若页表划分为 \(N\) 级，则需要访问内存 \(N+1\) 次。若系统中有快表，则在快表命中时，只需要访问内存 1 次。
+\item 按 1）中的访问过程分析，有效存取时间为
+\[(0.2+1)\times85\%+(0.2+1+1)\times(1-85\%)=1.35\,\mu\mathrm s\]
+\item 同理可计算得
+\[(0.2+1)\times50\%+(0.2+1+1)\times(1-50\%)=1.7\,\mu\mathrm s\]
+\noindent 从结果可以看出，快表的命中率对访存时间影响非常大。当命中率从 85\% 降低到 50\% 时，有效存取时间增加 \(0.35\,\mu\mathrm s\)。因此在页式存储系统中，应尽可能地提高快表的命中率，从而提高系统效率。
+\end{booksteps}
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item \bookxref{fig:os-memory-practice-bitmap}{位示图}是利用二进制的一位来表示磁盘中一个盘块的使用情况，其值为“0”时表示对应盘块空闲，为“1”时表示已分配，地址空间分页，每页为 1KB，则对应的盘块大小也为 1KB，主存总容量为 256KB，可分成 256 个盘块，长 5.2KB 的作业需要占用 6 页空间，假设页号与物理块号都从 0 开始，则根据位示图可得到如下\bookxref{tab:os-memory-solution-bitmap}{页表}内容：
+\osmemorypracticegrid{tab:os-memory-solution-bitmap}{@{}C{95bp}|C{95bp}@{}}{页\enspace 号&块\enspace 号\\\hline
+0&21\\\hline 1&27\\\hline 2&28\\\hline 3&29\\\hline 4&34\\\hline 5&35}
+\item 页式存储管理中有内存碎片的存在，会存在内部碎片。为该作业分配内存后，会产生内存碎片，因为此作业大小为 5.2KB，占 6 页，前 5 页满，最后一页只占 0.2KB 的空间，因此内存碎片的大小为 \(1\mathrm{KB}-0.2\mathrm{KB}=0.8\mathrm{KB}\)。
+\item 64MB 内存，一页大小为 4KB，共可分成 \(64\mathrm K\times1\mathrm K/4\mathrm K=2^{14}\) 个物理盘块，在位示图中每个盘块占 1 位，共占 \(2^{14}\) 位空间，因为 \(1\mathrm B=8\) 位，所以此位示图共占 2KB 空间的内存。
+\end{booksteps}
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item 因为主存按字节编址，页内偏移量是 12 位，所以页大小为 \(2^{12}\mathrm B=4\mathrm{KB}\)。\par
+\noindent 页表项数为 \(2^{32}/4\mathrm K=2^{20}\)，因此该一级页表最大为 \(2^{20}\times4\mathrm B=4\mathrm{MB}\)。
+\item 页目录号可表示为\texttt{(((unsigned int)(LA))>>22) \& 0x3FF}。这里采用的方法是逻辑右移 22 位，再和 3FF（10 个 1）进行逻辑与运算，得到 10 位的页目录号。这种方法虽然效率较高，但比较难想到，采用 \(\mathrm{LA}/2^{22}\) 的写法来取高 10 位的页目录号也是可以的。\par
+\noindent 页表索引可表示为\texttt{(((unsigned int)(LA))>>12) \& 0x3FF}。这里也可采用 \((\mathrm{LA}/2^{12})\%2^{10}\) 的方法来获取中间 10 位的页表索引号。
+\item 代码页面 1 的逻辑地址为 0000 8000H，表明其位于第 8 个页处，对应页表中的第 8 个页表项，所以第 8 个页表项的物理地址 \(=\) 页表始址 \(+8\times\) 页表项的字节数 \(=\) 0020 0000H \(+8\times4=\) 0020 0020H。由此可得如\bookxref{fig:os-memory-solution-paging-2013}{下图}所示的答案。
+\end{booksteps}
+\osproofexerciseimage{figures/os-mem-answer-app11}{fig:os-memory-solution-paging-2013}

@@ -1,0 +1,53 @@
+% Source page: pages-060
+链表的尾结点都是重合的，所以它们肯定同时到达第一个公共结点。
+\end{booktext}
+\begin{dsanswersteps}
+\DSAnswerStep{算法的基本设计思想：}
+\begin{bookcircledsteps}
+\item 分别求出 \texttt{str1} 和 \texttt{str2} 所指的两个链表的长度 $m$ 和 $n$。
+\item 将两个链表以表尾对齐：令指针 \texttt{p}、\texttt{q} 分别指向 \texttt{str1} 和 \texttt{str2} 的头结点，若 $m\geqslant n$，则指针 \texttt{p} 先走，使 \texttt{p} 指向链表中的第 $m-n+1$ 个结点；若 $m<n$，则使 \texttt{q} 指向链表中的第 $n-m+1$ 个结点，即使指针 \texttt{p} 和 \texttt{q} 所指的结点到表尾的长度相等。
+\item 反复将指针 \texttt{p} 和 \texttt{q} 同步向后移动，并判断它们是否指向同一结点。当 \texttt{p}、\texttt{q} 指向同一结点，则该点即所求的共同后缀的起始地址。
+\end{bookcircledsteps}
+\DSAnswerStep{本题代码如下：}
+\begin{dsannotatedcode}
+typedef struct Node{
+    char data;
+    struct Node *next;
+}SNode;
+/*求链表长度的函数*/
+int listlen(SNode *head){
+    int len=0;
+    while(head->next!=NULL){
+        len++;
+        head=head->next;
+    }
+    return len;
+}
+/*找出共同后缀的起始地址*/
+SNode* find_list(SNode *str1,SNode *str2){
+    int m,n;
+    SNode *p,*q;
+    m=listlen(str1);       //求 str1 的长度，¤DSComplexityM«»
+    n=listlen(str2);       //求 str2 的长度，¤DSComplexityLinear«»
+    for(p=str1;m>n;m--)    //若 m>n，使 p 指向链表中的第 m-n+1 个结点
+        p=p->next;
+    for(q=str2;m<n;n--)    //若 m<n，使 q 指向链表中的第 n-m+1 个结点
+        q=q->next;
+    while(p->next!=NULL&&p->next!=q->next){ //查找共同后缀的起始地址
+        p=p->next;         //两个指针同步向后移动
+        q=q->next;
+    }
+    return p->next;       //返回共同后缀的起始地址
+}
+\end{dsannotatedcode}
+\DSAnswerStep{时间复杂度为 $O(\mathrm{len1}+\mathrm{len2})$ 或 $O(\max(\mathrm{len1},\mathrm{len2}))$，其中 len1、len2 分别为两个链表的长度。}
+\end{dsanswersteps}
+\bookanswer{【解答】}\label{a:linked-applied-19}
+\begin{dsanswersteps}
+\DSAnswerStep{算法的基本设计思想：}
+\begin{bookbullets}
+\item 算法的核心思想是用空间换时间。使用辅助数组记录链表中已出现的数值，从而只需对链表进行一趟扫描。
+\item 因为 $|\texttt{data}|\leqslant n$，故辅助数组 \texttt{q} 的大小为 $n+1$，各元素的初值均为 0。依次扫描链表中的各结点，同时检查 \texttt{q[|data|]}的值，若为 0 则保留该结点，并令 \texttt{q[|data|]=1;} 否则将该结点从链表中删除。
+\end{bookbullets}
+\DSAnswerStep{使用 C 语言描述的单链表结点的数据类型定义：}
+\bookcodefile{listings/linked-absolute-dedup-type.c}

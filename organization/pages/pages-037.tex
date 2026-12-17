@@ -1,0 +1,50 @@
+% Source page: pages-037
+\orgcomponent{加法运算的工作原理}
+\begin{booktext}
+无论是无符号数还是补码表示的有符号数，其加法均通过同一加法器电路完成。当执行加法操作时（Sub$=0$），电路实现过程如下。
+
+\bookbold{输入}：$X$ 直接接入加法器的一端；$Y$ 接入 MUX。
+
+\bookbold{控制信号}：Sub$=0$，同时作为加法器的最低位进位输入 $C_{\mathrm{in}}=0$。
+
+\bookbold{运算}：MUX 在 Sub$=0$ 时选择 $Y$ 直接通过，加法器执行 $X+Y+C_{\mathrm{in}}$（$X+Y$），输出 $n$ 位结果 $F$ 和进位输出 $C_{\mathrm{out}}$，并生成状态标志位。
+
+\bookbold{语义解释}：
+\end{booktext}
+\begin{booksteps}
+\item 若 $X$、$Y$ 被视为无符号数，则结果 $F=(X+Y)\bmod 2^n$。当 $X+Y\ge2^n$ 时，产生进位 $C_{\mathrm{out}}=1$，表示发生无符号溢出；此时，标志 $\mathrm{CF}=C_{\mathrm{out}}$ 反映进位状态。
+\item 若 $X$、$Y$ 被视为有符号数（$[X]_{\text{补}}$、$[Y]_{\text{补}}$），则结果 $F=[X+Y]_{\text{补}}$。此时，若两个操作数同号而结果异号（如正$+$正$\to$负），则表示有符号溢出，由溢出标志 OF 指示。
+\end{booksteps}
+\orgcomponent{减法运算的工作原理}
+\begin{booktext}
+无论是无符号数还是补码表示的有符号数，其减法也通过同一加法器电路实现。当执行减法操作时（Sub$=1$），电路实现过程如下：
+
+\bookbold{输入}：$X$ 直接接入加法器的一端；$Y$ 接入 MUX。
+
+\bookbold{控制信号}：Sub$=1$，同时作为加法器的最低位进位输入 $C_{\mathrm{in}}=1$。
+
+\bookbold{运算}：MUX 在 Sub$=1$ 时选择反相后的 $\overline{Y}$ 输出，加法器执行 $X+\overline{Y}+C_{\mathrm{in}}$（$X+\overline{Y}+1$），输出 $n$ 位结果 $F$ 和进位输出 $C_{\mathrm{out}}$，并生成状态标志位。
+
+\bookbold{语义解释}：
+\end{booktext}
+\begin{booksteps}
+\item 若 $X$、$Y$ 被视为无符号数，则该运算等价于计算 $X-Y+2^n$（模 $2^n$ 运算）\orginlinefootnote{无符号减法可表示为 $X-Y=X+(2^n-Y)-2^n$。其中，$2^n-Y$ 可视为 $Y$ 的无符号补码（模 $2^n$ 意义下的补数）。若用 $\overline{Y}$ 表示 $Y$ 的按位取反，则根据二进制运算性质有 $Y+\overline{Y}=2^n-1$（结果为 $n$ 位全 1）。由此可得 $2^n-Y=\overline{Y}+1$。因此，$X-Y$ 可进一步转换为加法形式 $X+\overline{Y}+1-2^n$。其中，$X+\overline{Y}+1$ 是一个纯加法运算，可直接由加法器完成，结果等于 $X-Y+2^n$。}：
+\begin{orgbullets}
+\item $X\ge Y$ 时，$X-Y+2^n\ge2^n$，有进位 $C_{\mathrm{out}}=1$，舍去高位后 $F=X-Y$，表示无借位（结果非负）。
+\item $X<Y$ 时，$0<X-Y+2^n<2^n$，无进位 $C_{\mathrm{out}}=0$，表示有借位（结果为负，超出 $n$ 位无符号数范围），表示发生无符号溢出。此时，标志 $\mathrm{CF}=C_{\mathrm{out}}$ 反映借位状态。
+\end{orgbullets}
+\item 若 $X$、$Y$ 被视为有符号数（$[X]_{\text{补}}$、$[Y]_{\text{补}}$），则该运算等价于 $[X-Y]_{\text{补}}=[X]_{\text{补}}+[-Y]_{\text{补}}$：
+\begin{orgbullets}
+\item 结果 $F$ 即为 $[X-Y]_{\text{补}}$。
+\item 若运算导致结果超出 $n$ 位补码表示范围（例如，正减负得负，或负减正得正），则发生有符号溢出，由溢出标志 OF 指示。
+\end{orgbullets}
+\end{booksteps}
+\booknotice{运算器本身无法识别所处理的二进制串是有符号数还是无符号数。例如，$0-1=00\cdots0+11\cdots1=11\cdots1$，若解释为有符号数，对应值为$-1$，结果正确；若解释为无符号数，对应值为 $2^n-1$（$n$ 位无符号数的最大值），与数学结果不符。此类易混点是统考极易考查的内容。}
+\orgcomponent{各类标志位的含义}
+\booktrack{各类标志位的分析（2011、2018、2022-2024）}
+\begin{booktext}
+可通过状态标志位来区分有符号数与无符号数的运算结果，各类标志位的含义如下。
+
+\bookkai{零标志 ZF}：当结果 $F=0$ 时，$\mathrm{ZF}=1$；否则 $\mathrm{ZF}=0$。对无符号数和有符号数均有意义。
+
+\bookkai{溢出标志 OF}：用于判断有符号数运算是否发生溢出，$\mathrm{OF}=C_n\oplus C_{n-1}$（符号位进位与最高数值%

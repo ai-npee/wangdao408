@@ -1,0 +1,4 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.75bp,>=Stealth,b/.style={draw,font=\fontsize{7.55bp}{8.9bp}\selectfont,inner sep=0bp,align=center,minimum width=54.3bp,minimum height=23.6bp}]
+\node[b](a)at(0,0){传入系统\\调用参数}; \node[b](b)at(82.5,0){执行陷阱指令\\陷入内核态}; \node[b](c)at(165,0){执行系统调用\\服务例程}; \node[b](d)at(247.5,0){返回用户态};
+\draw[->](a.east)--(b.west); \draw[->](b.east)--(c.west); \draw[->](c.east)--(d.west);
+\end{tikzpicture}

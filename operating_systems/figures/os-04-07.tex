@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.72bp,>=Stealth,t/.style={inner sep=0bp,font=\fontsize{7.55bp}{8.4bp}\selectfont}]
+\draw (46,0)rectangle(232,17.5);
+\foreach \i in {1,2,3}{\draw ({46+46.5*\i},0)--({46+46.5*\i},17.5);}
+\foreach \i in {1,2,3,4}{\node[t]at({46+46.5*(\i-.5)},8.75){User\(_{\i}\)};}
+\node[t,anchor=west]at(239.5,8.75){主文件目录};
+\foreach \l/\r/\parx in {0/92.5/72.5,100/146/117.5,152/198/165,205.5/272.5/208.5}{
+ \draw (\l,50.9)rectangle(\r,67.5);
+ \draw[->] (\parx,17.5)--(\l,50.9);
+}
+\foreach \x in {27,46,66.5,120.15,172.15,226.1,252}{
+ \draw (\x,50.9)--(\x,67.5);
+}
+\foreach \x/\v in {13.5/CAT,36.5/BO,56.25/A,79.5/TEST,110.1/A,133.1/TEST,162.1/A,185.1/DATA,215.8/X,239.05/DATA,262.25/A}{
+ \node[t]at(\x,59.2){\v};
+ \draw(\x,67.5)--(\x,84.5);
+ \draw(\x,91)circle(6.5bp);
+}
+\node[t,anchor=west]at(275.5,59.2){用户文件目录};
+\node[t,anchor=west]at(275.5,91){文件};
+\end{tikzpicture}

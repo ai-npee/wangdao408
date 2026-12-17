@@ -1,0 +1,6 @@
+% Source page: pages-245; 2017 applied question weighted graph.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.8}{9},every node/.style={inner sep=1bp}]
+\tikzset{dv/.style={circle,draw,minimum size=15bp,inner sep=0bp,line width=.65bp}}
+\foreach \id/\x/\y in {A/34/64,B/0/40,C/13/0,D/55/0,E/69/40}{\node[dv](\id)at(\x,\y){$\id$};}
+\foreach \a/\b/\w/\side/\place in {A/B/6/above left/.53,A/E/5/above right/.51,A/D/4/left/.36,B/C/4/left/.49,C/D/6/below/.5,C/E/5/above left/.34,D/E/4/right/.46}{\draw(\a)--node[\side,pos=\place]{\w}(\b);}
+\end{tikzpicture}

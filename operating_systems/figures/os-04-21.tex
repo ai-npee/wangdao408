@@ -1,0 +1,9 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.78bp,t/.style={font=\fontsize{7.45bp}{8.4bp}\selectfont,inner sep=0bp}]
+\draw(0,0)rectangle(308,72);
+\foreach \i in {1,...,16}{\node[t]at({8.1+(\i-1)*19.2},-5){\i};}
+\foreach \y/\l in {8/1,19.5/2,31/3,42.5/4,67.5/16}{\node[t]at(-12,\y){\l};}
+\node[t]at(-12,53.5){\(\vdots\)};
+\foreach \bit [count=\i from 0] in {1,1,0,0,0,1,1,1,0,0,1,0,0,1,1,0}{\node[t]at({8.1+\i*19.2},8){\bit};}
+\foreach \bit [count=\i from 0] in {0,0,0,1,1,1,1,1,1,0,0,0,0,1,1,1}{\node[t]at({8.1+\i*19.2},19.5){\bit};}
+\foreach \bit [count=\i from 0] in {1,1,1,0,0,0,1,1,1,1,1,1,0,0,0,0}{\node[t]at({8.1+\i*19.2},31){\bit};}
+\end{tikzpicture}

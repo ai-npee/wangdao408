@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.6bp,>=Stealth,t/.style={font=\fontsize{7.65bp}{8.8bp}\selectfont,inner sep=0bp,align=center}]
+\draw[dashed](41,0)rectangle(267,112);
+\node[t]at(83,-5.3){CPU与控制器的接口}; \node[t]at(227,-5.3){控制器与设备的接口};
+\draw(51,7)rectangle(115,107);
+\draw(57,11.2)rectangle(109,29.2) (57,33.6)rectangle(109,57.2);
+\node[t]at(83,20){数据寄存器}; \node[t]at(83,45.5){控制/状态\\寄存器};
+\draw(141.5,62.2)rectangle(176.5,101.2);
+\node[t]at(159,81.7){I/O逻辑}; \node[t]at(188.5,80){\(\vdots\)};
+\draw(210,6.5)rectangle(245,40.5) (210,67.5)rectangle(245,101.3);
+\node[t]at(227.5,23.5){控制器\\与设备\\接口1}; \node[t]at(227.5,84.4){控制器\\与设备\\接口\(i\)};
+\node[t]at(227.5,51.8){\(\vdots\)};
+\foreach \y/\tx in {14.0/数据,24/状态,34/控制,74/数据,84/状态,94/控制}{\node[t,anchor=west]at(279,\y){\tx};}
+\foreach \y in {14,24,74,84}{\draw[->](277.5,\y)--(245,\y);}
+\foreach \y in {34,94}{\draw[->](245,\y)--(277.5,\y);}
+\draw[->](0,20)--(57,20); \draw[->](44,20)--(44,45.5)--(57,45.5);
+\draw[->](0,67.5)--(51,67.5); \draw[dashed](51,67.5)--(115,67.5); \draw[->](115,67.5)--(141.5,67.5);
+\draw[->](0,95.3)--(141.5,95.3);
+\draw[<->](109,20)--(171,20)--(171,62.2);
+\draw[<->](109,45.5)--(148.3,45.5)--(148.3,62.2);
+\draw[<->](176.5,67.5)--(193,67.5)--(193,23.5)--(210,23.5);
+\draw[<-](176.5,95.3)--(210,95.3);
+\foreach \y/\tx in {14.5/数据线,61.7/地址线,89.3/控制线}{\node[t,anchor=east]at(38,\y){\tx};}
+\end{tikzpicture}

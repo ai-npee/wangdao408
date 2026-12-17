@@ -1,0 +1,30 @@
+% Source page: pages-177
+\begin{itemize}[nosep,label=\ensuremath{\bullet},leftmargin=31bp,labelwidth=10.4bp,labelsep=0pt,align=left]
+\item \bookkai{地址转换}。用户程序使用的是\bookbold{逻辑地址}（也称虚拟地址），而实际访问内存时必须使用\bookbold{物理地址}。操作系统需提供机制，将逻辑地址动态转换为对应的物理地址。
+\item \bookkai{内存空间的扩充}。通过\bookbold{虚拟存储技术}，使进程能够使用远大于物理内存容量的地址空间。
+\item \bookkai{内存共享}。允许多个进程安全地访问同一块物理内存区域，常用于共享库或进程间通信。
+\item \bookkai{存储保护}。确保各进程只能访问自身被授权的内存区域，防止相互干扰或非法破坏。
+\end{itemize}
+\begin{booktext}
+上述功能的实现依赖于内存管理的基本原理，其中逻辑地址与物理地址的区别尤为关键。此处仅作初步介绍，详细机制将在后续结合具体管理方法深入展开。
+\end{booktext}
+\bookpoint{程序的链接与装入}\label{point:os-program-link-load}
+\begin{booktext}
+创建进程时，首先需要将程序和数据装入内存。如\bookfigref{fig:os-program-load-stages} 所示，将用户源程序转换为可在内存中执行的程序，通常需经过以下三个步骤：
+\end{booktext}
+\bookfigure{figures/os-03-01}{将用户程序变为可在内存中执行的程序的步骤}{fig:os-program-load-stages}
+\booktrack{编译、链接和装入阶段的工作内容（2011）}
+\begin{booksteps}
+\item \bookkai{编译}。由编译程序将用户源代码翻译成若干\bookbold{目标模块}。
+\item \bookkai{链接}。由链接程序将这些目标模块及其所需的\bookbold{库函数}合并，形成一个完整的\bookbold{装入模块}。
+\item \bookkai{装入（加载）}。由装入程序将该装入模块载入内存，并启动其执行。
+\end{booksteps}
+\bookpoint{逻辑地址与物理地址}\label{point:os-logical-physical-addresses}
+\booktrack{进程虚拟地址空间的特点（2023）}
+\begin{booktext}
+编译后的每个目标模块通常从 0 号单元开始编址，这种地址称为该模块的\bookkai{相对地址}（或\bookkai{逻辑地址}）。链接程序将多个目标模块合并为一个完整的可执行程序时，依次将各模块的相对地址拼接成一个统一的、从 0 开始编址的\bookkai{逻辑地址空间}（或\bookkai{虚拟地址空间}）。以 32 位系统为例，该逻辑地址空间的范围为 \(0\sim2^{32}-1\)。进程运行时所使用的地址均为逻辑地址；用户程序和程序员只需关注逻辑地址，而底层的内存管理机制对其完全透明。不同进程可以拥有相同的逻辑地址，因为它们各自拥有独立的逻辑地址空间，这些地址会被映射到主存的不同位置。
+
+\bookkai{物理地址空间}是指主存中所有物理存储单元的集合，它是地址转换的最终目标。无论进程执行指令还是访问数据，最终都必须通过物理地址从主存中读取或写入信息。在早期系统中，程序装入内存时需将逻辑地址转换为物理地址，这一过程称为\bookkai{地址重定位}；而在现代支持虚拟内存的系统中，该转换由\bookkai{内存管理单元}（MMU）在硬件层面于运行时自动完成。
+
+具体而言，现代操作系统为每个进程维护一张\bookkai{页表}，用于\bookbold{记录逻辑页到物理页框的映射关系}。当进程访问某个逻辑地址时，MMU 会依据当前进程的页表，将其动态转换为相应的物理地址。整个过程对用户程序完全透明，构成了虚拟内存系统的基础。
+\end{booktext}

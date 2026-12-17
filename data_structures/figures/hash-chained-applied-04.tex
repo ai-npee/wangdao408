@@ -1,0 +1,19 @@
+% Source page: pages-328; downward chains, thirteen buckets.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.65}{9},>=stealth,every node/.style={inner sep=.45bp}]
+\draw(0,0)rectangle(221,11);
+\foreach \i in {0,...,12}{
+ \node at({17*\i+8.5},15.5){\i};
+ \ifnum\i>0\draw({17*\i},0)--({17*\i},11);\fi}
+\foreach \i in {1,4,7,8,9,11}{\node at({17*\i+8.5},5.5){$\wedge$};}
+\def\dropchain#1#2#3{%
+ \pgfmathsetmacro{\x}{#1*17+8.5}
+ \draw[->](\x,3)--(\x,-11);
+ \foreach \entry[count=\j from 1] in {#3}{
+  \pgfmathsetmacro{\dy}{-11-28.5*(\j-1)}
+  \draw({\x-7},\dy)rectangle({\x+7},{\dy-20});
+  \draw({\x-7},{\dy-12})--({\x+7},{\dy-12});
+  \node at(\x,{\dy-5.8}){\entry};
+  \ifnum\j=#2\node at(\x,{\dy-16}){$\wedge$};\else\draw[->](\x,{\dy-20})--(\x,{\dy-28.5});\fi}}
+\dropchain{0}{1}{26}\dropchain{2}{2}{41,15}\dropchain{3}{1}{68}
+\dropchain{5}{1}{44}\dropchain{6}{1}{6}\dropchain{10}{1}{36}\dropchain{12}{4}{38,12,51,25}
+\end{tikzpicture}

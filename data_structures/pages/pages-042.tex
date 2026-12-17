@@ -1,0 +1,25 @@
+% Source page: pages-042
+\bookchoices[mode=vertical]{\bookkai{只有尾结点指针没有头结点指针的循环单链表}}{\bookkai{只有尾结点指针没有头结点指针的非循环双链表}}{\bookkai{只有头结点指针没有尾结点指针的循环双链表}}{\bookkai{既有头结点指针又有尾结点指针的循环单链表}}
+\DSLongQuestion{有两个长度为 $n$ 的循环单链表，若要求两个循环单链表头尾相接的时间复杂度为 $O(1)$，则对应两个循环单链表各设置一个指针，分别指向（\quad）。}\label{q:linked-list-25}
+\bookchoices[mode=two]{\bookkai{各自的头结点}}{\bookkai{各自的尾结点}}{\bookkai{各自的首结点}}{\bookkai{一个表的头结点，另一个表的尾结点}}
+\DSLongQuestion{有一个长度为 $n$ 的循环单链表，若从表中删除首元结点的时间复杂度达到 $O(n)$，则此时采用的循环单链表的结构可能是（\quad）。}\label{q:linked-list-26}
+\bookchoices[mode=two]{\bookkai{只有表头指针，没有头结点}}{\bookkai{只有表尾指针，没有头结点}}{\bookkai{只有表尾指针，带头结点}}{\bookkai{只有表头指针，带头结点}}
+\DSLongQuestion{某线性表用带头结点的循环单链表存储，头指针为 \texttt{head}，当 \texttt{head->next->next==}\allowbreak\texttt{head} 成立时，线性表的长度可能是（\quad）。}\label{q:linked-list-27}
+\bookchoices[mode=four]{0}{1}{2}{\bookkai{可能为 0 或 1}}
+\DSLongQuestion{有两个长度都为 $n$ 的双链表，若以 $h_1$ 为头指针的双链表是非循环的，以 $h_2$ 为头指针的双链表是循环的，则下列叙述中正确的是（\quad）。}\label{q:linked-list-28}
+\bookchoices[mode=vertical]{\bookkai{对于双链表 $h_1$，删除首结点的时间复杂度是 $O(n)$}}{\bookkai{对于双链表 $h_2$，删除首结点的时间复杂度是 $O(n)$}}{\bookkai{对于双链表 $h_1$，删除尾结点的时间复杂度是 $O(1)$}}{\bookkai{对于双链表 $h_2$，删除尾结点的时间复杂度是 $O(1)$}}
+\DSLongQuestion{一个链表最常用的操作是在最后一个元素后插入一个元素和删除第一个元素，则选用（\quad）最节省时间。}\label{q:linked-list-29}
+\bookchoices[mode=two]{\bookkai{不带头结点的循环单链表}}{\bookkai{双链表}}{\bookkai{单链表}}{\bookkai{不带头结点且有尾指针的循环单链表}}
+\DSLongQuestion{需要分配较大连续空间，插入和删除不需要移动元素的线性表，其存储结构为（\quad）。}\label{q:linked-list-30}
+\bookchoices[mode=four]{\bookkai{单链表}}{\bookkai{静态链表}}{\bookkai{顺序表}}{\bookkai{双链表}}
+\DSLongQuestion{下列关于静态链表的说法中，正确的是（\quad）。}\label{q:linked-list-31}
+\begin{dsromansteps}
+\item 静态链表兼具顺序表和单链表的优点，因此存取表中第 $i$ 个元素的时间与 $i$ 无关
+\item 静态链表能容纳的最大元素个数在表定义时就确定了，以后不能增加
+\item 静态链表与动态链表在元素的插入、删除上类似，不需要移动元素
+\item 相比动态链表，静态链表可能浪费较多的存储空间
+\end{dsromansteps}
+\bookchoices[mode=two]{I、II、III}{II、III、IV}{I、III、IV}{I、II、IV}
+\DSLongQuestion{【2016 统考真题】已知一个带有表头结点的循环双链表 \texttt{L}，结点结构为\DSInlineNode{prev,data,next}，其中 \texttt{prev} 和 \texttt{next} 分别是指向其直接前驱和直接后继结点的指针。现要删除指针 \texttt{p} 所指的结点，正确的语句序列是（\quad）。}\label{q:linked-list-32}
+\bookchoices[mode=vertical]{\texttt{p->next->prev=p->prev; p->prev->next=p->prev; free(p);}}{\texttt{p->next->prev=p->next; p->prev->next=p->next; free(p);}}{\texttt{p->next->prev=p->next; p->prev->next=p->prev; free(p);}}{\texttt{p->next->prev=p->prev; p->prev->next=p->next; free(p);}}
+\DSLongQuestion{【2016 统考真题】已知表头元素为 \texttt{c} 的单链表在内存中的存储状态如\bookxref{tab:linked-list-addresses-question}{下表}所示。}\label{q:linked-list-33}

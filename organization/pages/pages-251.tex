@@ -1,0 +1,58 @@
+仅需一个功能段用于更新 PC，该操作可合并到 Exec 段完成。具体如下：
+\end{booktext}
+\begin{orgbullets}
+\item \bookbold{执行}（Exec）：计算目标地址并更新 PC。
+\end{orgbullets}
+\begin{booktext}
+从上述分析可见，\bookbold{lw 指令最复杂，需 5 个功能段}。为统一流水线结构，其他指令通过插入“空”段（不执行实际操作的阶段）对齐至 5 段。插入空段需遵循两个原则：
+\end{booktext}
+\begin{orgbullets}
+\item 每条指令对任一功能部件至多使用一次（如同一条指令不能多次使用寄存器的写口）。
+\item 相同功能部件必须在固定阶段使用（如寄存器写回总在第 5 阶段）。
+\end{orgbullets}
+\begin{booktext}
+因此，R 型和 I 型运算指令在 Write 前插入空 Mem 段，使其 Write 段与 lw 指令对齐；sw 和 beq 指令在 Exec 后插入空 Write 段；j 指令插入空 Mem 和 Write 段。通过上述对齐，所有指令均适配于 5 个功能段，因此该处理器可采用 5 段流水线设计。
+\end{booktext}
+\booksubsection{流水线的冒险与处理}\label{subsec:pipeline-hazards}
+\booktrack{导致流水线阻塞的各种原因（2010、2025）}
+\begin{booktext}
+在指令流水线中，某些情况可能导致后续指令无法正确执行，从而引起流水线阻塞，这种现象称为\bookkai{流水线冒险}。根据成因不同，可分为结构冒险、数据冒险和控制冒险三种类型。
+
+不同类型指令在各流水段的操作如\booktabref{tab:pipeline-stage-operation} 所示。
+\end{booktext}
+\orgbooktable{不同类型指令在各流水段中的操作}{tab:pipeline-stage-operation}{%
+\setlength{\tabcolsep}{2.4bp}
+\begin{tabular}{c|c|c|c|c|c}
+\toprule
+\raisebox{-5.4bp}[0pt][0pt]{指\quad 令}&\multicolumn{5}{c}{流\ 水\ 段}\\\cline{2-6}
+\makebox[33bp]{}&\makebox[69bp]{\bfseries IF}&\makebox[69bp]{\bfseries ID}&\makebox[69bp]{\bfseries EX}&\makebox[69bp]{\bfseries MEM}&\makebox[69bp]{\bfseries WB}\\\midrule
+ALU&取指&\shortstack{译码\\读寄存器堆}&执行&—&结果写回寄存器堆\\\hline
+取/存&取指&\shortstack{译码\\读寄存器堆}&计算访存有效地址&访存（读/写）&\shortstack{将读出的数据写入寄\\存器堆/—}\\\hline
+转移&取指&\shortstack{译码\\读寄存器堆}&\shortstack{计算转移目的地址，\\设置条件码}&\shortstack{若条件成立，将转移目\\的地址送 PC}&—\\\bottomrule
+\end{tabular}}
+\begin{booktext}
+这几类指令将在下面介绍流水线冲突时涉及。
+\end{booktext}
+\bookpoint{结构冒险}
+\booktrack{解决结构冒险的办法（2016）}
+\begin{booktext}
+结构冒险（又称\bookkai{资源冲突}）是指不同指令在\bookbold{同一时刻争用同一功能部件}所引发的冲突，其本质是硬件资源的物理限制。例如，在指令与数据共享同一存储器的系统中，第 $i$ 条 LOAD 指令在第 4 个时钟周期处于 MEM 段（访问数据存储器），而第 $i+3$ 条指令在同一周期处于 IF 段（取指令），两者同时访存，引发冲突。此时可暂停后续指令的取指操作一个周期，如\booktabref{tab:pipeline-structural-stall} 所示。当然，若第 $i$ 条指令不是访存指令，则其在 MEM 段不访问存储器，也就不会发生访存冲突。
+\end{booktext}
+\orgbooktable{用暂停后续指令的方法解决访存冲突}{tab:pipeline-structural-stall}{%
+\setlength{\tabcolsep}{3bp}
+\begin{tabular}{c|*{9}{c|}}
+\toprule
+\raisebox{-5.4bp}[0pt][0pt]{指\quad 令}&\multicolumn{9}{c}{时钟周期}\\\cline{2-10}
+\makebox[39bp]{}&\makebox[34bp]{\bfseries1}&\makebox[34bp]{\bfseries2}&\makebox[34bp]{\bfseries3}&\makebox[34bp]{\bfseries4}&\makebox[34bp]{\bfseries5}&\makebox[34bp]{\bfseries6}&\makebox[34bp]{\bfseries7}&\makebox[34bp]{\bfseries8}&\multicolumn{1}{c}{\makebox[34bp]{\bfseries9}}\\\midrule
+LOAD 指令&IF&ID&EX&MEM&WB&&&&\multicolumn{1}{c}{}\\\hline
+指令 $i+1$&&IF&ID&EX&MEM&WB&&&\multicolumn{1}{c}{}\\\hline
+指令 $i+2$&&&IF&ID&EX&MEM&WB&&\multicolumn{1}{c}{}\\\hline
+指令 $i+3$&&&&停顿&IF&ID&EX&MEM&\multicolumn{1}{c}{WB}\\\hline
+指令 $i+4$&&&&&&IF&ID&EX&\multicolumn{1}{c}{MEM}\\\bottomrule
+\end{tabular}}
+\begin{booktext}
+解决结构冒险的主要方法有：
+\end{booktext}
+\begin{booksteps}
+\item \bookbold{遵循功能部件使用原则：}确保每个功能部件在每条指令中至多使用一次，且总在固定阶段使用（如寄存器写回操作统一安排在 WB 段），可避免部分结构冲突。
+

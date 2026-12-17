@@ -1,0 +1,23 @@
+% Source page: pages-139
+链路层帧中，其长度受到 MTU 的严格限制。此外，从源主机到目的主机的路径上可能会经过多段链路，各段链路的 MTU 可能不同——例如，以太网的 MTU 通常为 1500B，而很多广域网的 MTU 不超过 576B。当 IP 数据报的总长度超过某段链路的 MTU 时，就必须将 IP 数据报中的数据分装在多个较小的 IP 数据报中，这些较小的数据报称为\bookkai{分片}（或\bookkai{片}）。
+\end{booktext}
+\booktrack{IP 分片相关首部字段（2011）}
+\begin{booktext}
+\bookbold{分片只能发生在源主机或中间路由器上，而重组仅在目的主机上进行}。目的主机利用 IP 首部中的\bookbold{标识、标志和片偏移}三个字段完成分片的重组。源主机在创建 IP 数据报时，会为其分配唯一的标识号。当该数据报被分片时，所有分片均继承原始数据报的标识号。目的主机收到来自同一源主机的多个数据报后，通过比对标识号，即可判断哪些分片属于同一个原始数据报。分片行为受标志字段控制：仅当 DF = 0 时，数据报才被允许分片；若 DF = 1，则禁止分片。此外，MF = 1 表示还有后续分片；MF = 0 表示这是最后一个分片。在重组过程中，依据片偏移字段确定每个分片在原始数据报中的起始位置，从而正确还原原始数据。
+\end{booktext}
+\booktrack{IP 分片的原理及分析（2021）}
+\begin{booktext}
+IP 分片涉及一定的计算。例如，一个总长 4000B 的 IP 数据报（首部 20B，数据部分 3980B）到达路由器，需转发到 MTU 为 1500B 的链路上。每个分片都是一个独立的 IP 数据报，均包含 20B 的 IP 首部，每片最多携带 1480B 数据，因此需划分为 3 个分片，数据部分依次为 1480B、1480B 和 1020B。假定原始数据报标识号为 777，则各分片如\bookfigref{fig:ip-fragmentation-example}所示。由于片偏移以 8B 为单位，为保证偏移值为整数，\bookbold{除最后一个分片外，其余分片的数据长度必须是 8B 的整数倍}。
+\end{booktext}
+\bookfigure{figures/ip_fragmentation_example}{IP 分片的例子}{fig:ip-fragmentation-example}
+\booksubsection{IPv4 地址}\label{subsec:ipv4-addresses}
+\bookpoint{IPv4 地址}
+\begin{booktext}
+IP 地址是为连接到互联网上的每台主机（或路由器）的\bookbold{每个接口}，分配的一个\bookbold{全球唯一的 32 位标识符}。IP 地址的分配由互联网名字与数字分配机构（ICANN）统一管理。为方便书写和记忆，通常将 32 位 IP 地址分为 4 段，每段 8 位，转换为等效的十进制数，并用小数点分隔，即一个 IP 地址用 4 段十进制数表示，这种表示方法称为\bookkai{点分十进制记法}。
+\end{booktext}
+\bookpoint{分类的 IP 地址}
+\begin{booktext}
+互联网早期采用的是分类的 IP 地址，如\bookfigref{fig:classful-ipv4}所示。
+
+无论哪类 IP 地址，都由\bookbold{网络号和主机号}两部分组成。即 IP 地址::=\{\textless 网络号\textgreater, \textless 主机号\textgreater\}。其中网络号标志主机（或路由器）的接口所连接到的网络，一个网络号在整个互联网范围内必须唯一。主机号标志该主机（或路由器）的接口，一个主机号在其网络号所指的网络范围内必须唯一。由此可见，\bookbold{每个 IP 地址在整个互联网中是唯一的}。
+\end{booktext}

@@ -1,0 +1,23 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp]
+\begin{scope}[treen/.style={circle,draw,minimum size=13.5bp,inner sep=0pt,line width=.77bp}]
+ \DSTreeParentCoordinates
+ \foreach \dsC/\dsP in \DSTreeParentChildren{\draw(ds\dsC)--(ds\dsP);}
+ \node at(45,87){\booksubfig{一棵树}};
+\end{scope}
+\begin{scope}[shift={(125,-36)}]
+ \foreach \dsEntry/\dsParent[count=\dsY from 0] in {R/$-1$,A/0,B/0,C/0,D/1,E/1,F/3,G/6,H/6,K/6}{
+  \draw(0,{11.1*\dsY})rectangle(53,{11.1*(\dsY+1)});
+  \draw(26.5,{11.1*\dsY})--(26.5,{11.1*(\dsY+1)});
+  \node at(13.25,{11.1*(\dsY+.5)}){$\dsEntry$};
+  \node at(39.75,{11.1*(\dsY+.5)}){\dsParent};
+  \node[anchor=east]at(-4,{11.1*(\dsY+.5)}){\dsY};
+ }
+ \node at(13.25,-5){data};\node at(39.75,-5){parent};
+ \node at(26.5,123){\booksubfig{双亲表示}};
+\end{scope}
+\begin{scope}[shift={(205,0)},treen/.style={rectangle,draw,minimum size=11.2bp,inner sep=0pt}]
+ \DSTreeParentCoordinates
+ \foreach \dsC/\dsP in \DSTreeParentChildren{\draw[->](ds\dsC)--(ds\dsP);}
+ \node at(49,87){\booksubfig{双亲指针图示}};
+\end{scope}
+\end{tikzpicture}%

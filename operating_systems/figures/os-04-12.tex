@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.6bp,>=Stealth,t/.style={inner sep=0bp,font=\fontsize{7.55bp}{8.4bp}\selectfont}]
+\fill[black!64](0,61)rectangle(81.5,71.4);
+\fill[black!19](0,71.4)rectangle(81.5,92.2);
+\draw(0,61)rectangle(81.5,92.2) (0,71.4)--(81.5,71.4) (0,81.8)--(81.5,81.8) (27.2,61)--(27.2,92.2) (49.5,61)--(49.5,92.2);
+\node[t,white]at(13.6,66.2){文件名}; \node[t,white]at(38.35,66.2){\(\cdots\cdots\)}; \node[t,white]at(65.5,66.2){起始块号};
+\node[t]at(13.6,76.6){aaa}; \node[t]at(13.6,87){bbb}; \node[t]at(65.5,76.6){2}; \node[t]at(65.5,87){7};
+\node[t]at(38.35,76.6){\(\cdots\)}; \node[t]at(38.35,87){\(\cdots\)}; \node[t]at(38.35,101){文件目录};
+\fill[black!64](110.5,0)rectangle(167,10.4);
+\foreach \i in {2,3,6,8,9}{\fill[black!19] (110.5,{10.4*\i})rectangle(167,{10.4*(\i+1)});}
+\draw (110.5,0)rectangle(167,124.8) (138.75,0)--(138.75,124.8);
+\foreach \i in {1,...,11}{\draw(110.5,{10.4*\i})--(167,{10.4*\i});}
+\node[t,white]at(124.625,5.2){盘块号}; \node[t,white]at(152.9,5.2){下一块};
+\foreach \osfatblk/\osfatnext [count=\i from 1] in {0/-2,1/-1,2/8,3/-2,4/-2,5/-1,6/-2,7/1,8/5}{
+ \node[t]at(124.625,{10.4*(\i+.5)}){\osfatblk};
+ \node[t]at(152.9,{10.4*(\i+.5)}){\osfatnext};
+}
+\node[t]at(124.625,109.2){\(\cdots\)}; \node[t]at(152.9,109.2){\(\cdots\)};
+\node[t]at(124.625,119.6){99}; \node[t]at(152.9,119.6){-2};
+\node[t]at(138.75,132){FAT（文件分配表）};
+\draw[->] (81.5,76.6)--(110.5,26);
+\draw[->] (81.5,87)--(110.5,88.4);
+\draw[->] (167,26)--(176,26)|-(167,98.8);
+\draw[->] (167,98.8)--(181,98.8)|-(167,67.6);
+\draw[->] (167,88.4)--(187,88.4)|-(167,15.6);
+\end{tikzpicture}

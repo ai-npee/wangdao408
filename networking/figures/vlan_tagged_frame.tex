@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,line join=round,every node/.style={font=\fontsize{7.7bp}{8.7bp}\selectfont,inner sep=1.1bp}]
+\fill[black!31](83,58)--(125,58)--(243,38)--(19,38)--cycle;
+\shade[top color=black!36,bottom color=black!15](19,8)rectangle(243,38);
+\draw[line width=.83bp](19,8)rectangle(243,38) (19,23.5)--(243,23.5) (131,8)--(131,38) (155,8)--(155,23.5);
+\node at(75,30.5){802.1Q标签类型};
+\node at(187,30.5){标签控制信息};
+\node at(75,15.5){\(1\,0\,0\,0\,0\,0\,0\,1\quad0\,0\,0\,0\,0\,0\,0\,0\)};
+\node at(143,15.5){4位};
+\node at(199,15.5){VID（12位）};
+\draw[<->,line width=.59bp](19,1)--(131,1)node[midway,fill=white]{2字节};
+\draw[<->,line width=.59bp](131,1)--(243,1)node[midway,fill=white]{2字节};
+\draw[fill=black!48,line width=.4bp](1.6,57.2)rectangle(266.8,74.5);
+\draw[fill=white,line width=.86bp](0,59)rectangle(265,76);
+\fill[black!23](85,59.2)rectangle(125,75.7);
+\foreach \a/\b/\x/\text in {0/43/6/目的地址,43/85/6/源地址,85/125/4/VLAN标签,125/164/2/类型,164/233/{42～1500}/数据,233/265/4/FCS}{
+ \ifnum\a>0\draw[line width=.55bp](\a,59)--(\a,76);\fi
+ \node at({(\a+\b)/2},67.5){\text};
+ \node at({(\a+\b)/2},84.5){\x};
+}
+\node[anchor=east,align=center] at(-7,67.5){以太网\\MAC帧};
+\node[anchor=east] at(3,84.5){字节};
+\draw[<->,line width=.59bp](0,99)--(265,99)node[midway,fill=white]{802.1Q帧};
+\end{tikzpicture}%

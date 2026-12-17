@@ -1,0 +1,54 @@
+% Printed body page 57.
+\bookpoint{尾数加减}
+\begin{booktext}
+由于 IEEE 754 标准采用定点原码小数表示尾数，因此尾数加减运算实质上是定点原码小数的加减运算，应根据相应的规则执行。对于规格化数，在运算前还需要将隐藏位还原到尾数部分，形成完整的 $1.f$ 形式。此外，对阶过程中为保持精度而保留的附加位也要参与尾数加减运算。
+\end{booktext}
+\bookpoint{尾数规格化}
+\begin{booktext}
+{\bfseries\wdsemikai 为在浮点运算中最大限度保留有效数字，需要对运算结果进行规格化处理。所谓规格化，是指通过调整尾数与阶码，使浮点数的尾数满足最高有效位为 1 的形式。}
+
+IEEE 754 规格化尾数的形式为 $1.{\times}\ldots{\times}$。尾数相加减后可能出现两类非规格化结果：
+\[
+\begin{aligned}
+1.{\times}\ldots{\times}+1.{\times}\ldots{\times}&=1{\times}.{\times}\ldots{\times}\\
+1.{\times}\ldots{\times}-1.{\times}\ldots{\times}&=0.0\ldots01{\times}\ldots{\times}
+\end{aligned}
+\]
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{右规}：当结果为 $1{\times}.{\times}\ldots{\times}$ 时，需要进行右规。尾数每右移一位，阶码加 1。尾数右移时，最高位 1 被移到小数点前一位作为隐藏位，最后一位移出时，要考虑舍入。
+\item \bookkai{左规}：当结果为 $0.0\ldots01{\times}\ldots{\times}$ 时，需要进行左规。尾数每左移一位，阶码减 1。可能需要左规多次，直到将第一位 1 移至小数点左边。
+\end{booksteps}
+\booknotice{\bookcircled{1} 左规一次相当于乘以 2，右规一次相当于除以 2；\bookcircled{2} 需要右规时，只需进行一次。}
+\bookpoint{舍入}
+\begin{booktext}
+在对阶和右规过程中，尾数右移可能导致低位丢失。为保证精度，移出的低位通常被保留用于中间计算。最终结果需通过舍入处理，还原为标准的 IEEE 754 格式。
+
+为此，IEEE 754 引入三个辅助位以指导精确舍入。
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{保护位}：紧邻尾数最低有效位之后的第一位，用于初步判断舍入方向。
+\item \bookkai{舍入位}：位于保护位之后，与保护位和粘滞位共同构成完整的舍入信息。
+\item \bookkai{粘滞位}：只要舍入位之后被移出的位中存在至少一个 1，粘滞位就置为 1，否则为 0。
+\end{booksteps}
+\begin{booktext}
+IEEE 754 定义了四种可选的舍入模式。
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{就近舍入（默认方式）}：选择最接近真实值的可表示数。若真实值恰好位于两个可表示数的正中间，则选择尾数最低有效位为 0 的那个（偶数）。具体规则：\bookcircled{1} 若保护位 $=0$，直接舍去；\bookcircled{2} 若保护位 $=1$ 且（舍入位 $=1$ 或粘滞位 $=1$），则尾数加 1；\bookcircled{3} 若保护位 $=1$、舍入位 $=0$、粘滞位 $=0$，则在尾数末位为奇数时向其加 1，以符合\bookbold{向偶数舍入}的要求。
+
+例如，运算后得到浮点数的临时尾数 $M_1$，舍入过程如下：\quad $M_1$
+\[
+M_1=1.\underline{1011\ 0011\ 1100\ 1100\ 1101\ 010}\quad \boldsymbol{1\ 0\ 1}
+\]
+注意，下划线部分为保留的 23 位尾数，其后依次为保护位、舍入位、粘滞位。
+
+由于保护位 $=1$、舍入位 $=0$、粘滞位 $=1$，结果属于非中间值，需要向尾数加 1。加 1 后的 23 位尾数为 1011 0011 1100 1100 1101 011。
+
+若运算后得到临时尾数 $M_2$，则舍入过程如下：
+\[
+M_2=1.\underline{1011\ 0011\ 1100\ 1100\ 1101\ 010}\quad \boldsymbol{1\ 0\ 0}
+\]
+由于保护位 $=1$、舍入位 $=0$、粘滞位 $=0$，结果恰好位于两个可表示数的正中间。此时尾数最低有效位为偶数，无须加 1。最终的 23 位尾数保持为 1011 0011 1100 1100 1101 010。
+\item \bookkai{正向舍入}：朝数轴 $+\infty$ 方向舍入，即选择数值更大的可表示数。
+\item \bookkai{负向舍入}：朝数轴 $-\infty$ 方向舍入，即选择数值更小的可表示数。

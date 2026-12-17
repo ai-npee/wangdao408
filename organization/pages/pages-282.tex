@@ -1,0 +1,45 @@
+\organswer{B}{ex:bus-overview-q15}
+\begin{booktext}
+总线中，数据总线是双向传输的，数据信息既可由 CPU 传送至内存或外设，又可由内存、外设传送至 CPU，选项 A 错误。地址总线是单向传输的，地址信息只能由 CPU 发送至内存或外设，选项 B 正确。控制信息和状态信息也是单向传输的，它们的传输方向正好相反，控制信息通过控制总线由 CPU 发送至内存或外设，而状态信息则通过状态总线由内存或外设发送至 CPU。
+\end{booktext}
+\organswer{B}{ex:bus-overview-q16}
+\begin{booktext}
+总线带宽是指单位时间内总线上传输数据的位数，通常用每秒传送信息的字节数来衡量，单位为 B/s。由题意可知，在 1 个总线周期（$=2$ 个时钟周期）内传输了 4 字节信息，时钟周期 $=1/10\mathrm{MHz}=0.1\mu\mathrm{s}$，因此总线带宽为 $4\mathrm{B}\div(2\times0.1\mu\mathrm{s})=4\mathrm{B}\div(0.2\times10^{-6}\mathrm{s})=20\mathrm{MB/s}$。
+\end{booktext}
+\organswer{D}{ex:bus-overview-q17}
+\begin{booktext}
+选项 A 中的 CRT 表示阴极射线管显示器；选项 B 中的 CPI 表示每条指令的时钟周期数；选项 C 中的 RAM 表示半导体随机存储器、MIPS 表示每秒执行多少百万条指令数。
+\end{booktext}
+\organswer{C}{ex:bus-overview-q18}
+\begin{booktext}
+取指令时，指令便是在数据线上传输的。操作数显然在数据线上传输。中断类型号用于指出中断向量（中断服务程序的入口地址）的地址，CPU 响应某一外部中断后，就会从数据总线上获取该中断源的中断类型号，然后据此计算对应中断向量在中断向量表（存放在内存中）的位置。而握手（应答）信号属于总线定时的控制信号，应在控制总线上传输。
+\end{booktext}
+\organswer{D}{ex:bus-overview-q19}
+\begin{booktext}
+USB 的特点有：\bookcircled{1} 即插即用；\bookcircled{2} 热插拔；\bookcircled{3} 有很强的连接能力，采用菊花链形式将众多外设连接起来；\bookcircled{4} 有很好的可扩充性，一个 USB 控制器可扩充高达 127 个外部 USB 设备；\bookcircled{5} 高速传输，速率可达 480Mb/s。USB 是串行总线，不能同时传输 2 位数据，选项 D 错误。
+\end{booktext}
+\organswer{B}{ex:bus-overview-q20}
+\begin{booktext}
+USB 是一种连接外部设备的 I/O 总线标准，属于设备总线，是设备和设备控制器之间的接口。而 PCI、AGP、PCI-E 作为计算机系统的局部总线标准，通常用来连接主存、网卡、视频卡等。
+\end{booktext}
+\organswer{C}{ex:bus-overview-q21}
+\begin{booktext}
+数据线有 32 根，也就是一次可以传送 $32\mathrm{b}/8=4\mathrm{B}$ 的数据，66MHz 意味着有 66M 个时钟周期，而每个时钟周期传送两次数据，可知总线每秒传送的最大数据量为 $66\mathrm{M}\times2\times4\mathrm{B}=528\mathrm{MB}$，所以总线的最大数据传输速率为 528MB/s。
+\end{booktext}
+\organswer{B}{ex:bus-overview-q22}
+\begin{booktext}
+由题目可知，计算机采用 3 通道存储器总线，存储器总线的工作频率为 1333MHz，即 1s 内传送 1333M 次数据，总线宽度为 64 位即单条总线工作一次可传输 8 字节，因此存储器总线的总带宽为 $3\times8\times1333\mathrm{MB/s}$，约为 32GB/s。
+\end{booktext}
+\organswer{C}{ex:bus-overview-q23}
+\begin{booktext}
+每个时钟周期传送 2 次，所以每秒传送的次数 $=$ 时钟频率$\times2=2.4\mathrm{G}\times2/\mathrm{s}$。
+
+总线带宽 $=$ 每秒传送次数$\times2\mathrm{B}\times2=2.4\mathrm{G}\times2\times2\mathrm{B}\times2/\mathrm{s}=19.2\mathrm{GB/s}$。
+
+题中已给出总线带宽公式，降低了难度。公式中的“$\times2\mathrm{B}$”是因为每次传输 16 位数据。
+
+注意，计算总线带宽或数据传输速率时，是否包含校验位、控制位等开销并无统一标准，要以题干为准。尽管 QPI 每周期实际传输 20 位（含 4 位校验），但本题明确按 16 位有效数据计算带宽。无特别说明时，通常默认仅计入有效用户数据，不含额外开销。
+\end{booktext}
+\organswer{B}{ex:bus-overview-q24}
+\begin{booktext}
+总线带宽（最大数据传输率）是理想情况（所有总线周期都在传送数据）下，不需考虑每个总

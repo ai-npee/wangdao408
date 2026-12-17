@@ -1,0 +1,39 @@
+% Source page: pages-131
+\NetProofPage
+\begin{booksteps}
+\setcounter{enumi}{5}
+\item \bookkai{资源利用率高}。通信双方不独占链路，带宽等资源由多个会话共享。
+\end{booksteps}
+\begin{booktext}
+采用这种设计思想的好处是：网络的造价大大降低、运行方式灵活、能够适应多种应用。互联网能够发展到今天的规模，充分证明了当初采用这种设计思想的正确性。
+
+数据报服务和虚电路服务的比较见\bookxref{tab:datagrams-and-virtual-circuits}{表 4.1}。
+\end{booktext}
+\NetTable{数据报服务和虚电路服务的比较}{tab:datagrams-and-virtual-circuits}{
+\setlength\tabcolsep{2.9bp}\setlength\aboverulesep{0pt}\setlength\belowrulesep{0pt}
+\begin{tabular}{c|p{175bp}|p{154.5bp}}
+\toprule
+&\multicolumn{1}{c|}{\bookhei{数据报服务}}&\multicolumn{1}{c}{\bookhei{虚电路服务}}\\
+\midrule
+连接的建立&不需要&必须有\\
+\midrule
+目的地址&每个分组都有完整的目的地址&仅在建立连接阶段使用，之后每个分组使用长度较短的虚电路号\\
+\midrule
+路由选择&每个分组独立地进行路由选择和转发&属于同一条虚电路的分组按照同一路由转发\\
+\midrule
+分组顺序&不保证分组的有序到达&保证分组的有序到达\\
+\midrule
+可靠性&不保证可靠通信，可靠性由用户来保证&可靠性由网络自身来保证\\
+\midrule
+对网络故障的适应性&可寻找新的路径转发分组，对故障的适应能力强&所有经过故障节点的虚电路均不能正常工作\\
+\midrule
+差错处理和流量控制&由用户主机进行流量控制，不保证数据报的可靠性&可由分组交换网负责，也可由用户主机负责\\
+\bottomrule
+\end{tabular}}
+\booksubsection{SDN 的基本概念}\label{subsec:sdn-fundamentals}
+\begin{booktext}
+网络层的核心任务是分组转发与路由选择。从功能架构上看，网络层可抽象地划分为两个逻辑平面：\bookkai{数据平面}（也称\bookkai{转发平面}）和\bookkai{控制平面}，其中，\bookbold{数据平面负责执行分组转发}，而\bookbold{控制平面负责实现路由选择}，生成并维护路由信息。
+
+\bookkai{软件定义网络}（Software Defined Network，SDN）是一种近年来广泛采用的创新网络架构，其核心在于\bookbold{控制平面与数据平面的解耦}：控制平面集中化，数据平面分布式部署。在传统网络中，每台路由器同时承担控制与转发功能，既运行路由协议，又维护转发表。而在 SDN 架构中（见\bookfigref{fig:sdn-architecture}），路由器仅保留数据平面功能，不再运行路由选择软件，因此彼此之间无须交换路由信息。网络的控制功能由一个\bookbold{逻辑集中式}的\bookkai{远程控制器}（通常由多个服务器协同实现）统一承担。该控制器掌握全网拓扑及主机状态，能\bookbold{为每个分组计算最优转发路径}，并通过 OpenFlow 等协议将相应的\bookkai{流表}（SDN 中的转发表）下发至各路由器。路由器的工作因此变得极为简洁：接收分组、匹配流表、执行转发。
+\end{booktext}
+\bookfigure{figures/sdn_architecture}{SDN 结构}{fig:sdn-architecture}

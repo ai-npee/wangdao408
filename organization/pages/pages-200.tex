@@ -1,0 +1,52 @@
+\organswer{A}{ex:cpu-arch-q07}
+\begin{booktext}
+CPU 根据程序计数器（PC）中的内容从主存储器中取指令。读者可能想到无条件转移指令或中断返回指令，认为不一定总是根据 PC 读出。实际上，当前指令正在执行时，PC 已经是下一条指令的地址。若遇到无条件转移指令，则只需简单地用转移地址覆盖原 PC 的内容即可，最终的结果还是根据 PC 从主存储器中读出。地址寄存器用来指出所取数据在主存储器中的地址。
+\end{booktext}
+\organswer{B}{ex:cpu-arch-q08}
+\begin{booktext}
+控制器是计算机中处理指令的部件，包含程序计数器。
+\end{booktext}
+\organswer{C}{ex:cpu-arch-q09}
+\begin{booktext}
+PC 中存放下一条要执行的指令的地址，选项 A 正确。PC 的值会根据 CPU 在执行指令的过程中修改（确切地说是在取指周期），或自增，或转移到程序的某处，选项 B 正确。转移指令时，需要判别转移是否成功，若成功则 PC 修改为转移指令的目标地址，否则下一条指令的地址仍然为 PC 自增后的地址，选项 C 错误。PC 的位数通常和 MAR 的位数一样，选项 D 正确。
+\end{booktext}
+\organswer{B}{ex:cpu-arch-q10}
+\begin{booktext}
+当指令按字边界对齐且 PC 采用字地址时，PC 的值表示下一条指令所在“字”的地址。设主存容量为 $M$ 字节，指令字长为 $W$ 字节，则主存最多容纳 $M/W$ 个指令字，PC 至少需要 $\log_2(M/W)$ 位。因此，PC 的位数取决于存储器容量和指令字长，而与机器字长无直接关系。
+\end{booktext}
+\organswer{B}{ex:cpu-arch-q11}
+\begin{booktext}
+机器指令中不能显式地使用 PC，PC 的值是自增的，或者是由转移类指令设置的。指令顺序执行时，PC 自动加 1，这里的“1”是指一条指令的长度，PC 的值不一定总是自动加 1，而是根据指令长度来确定的，具体取决于指令长度占几个编址单位。其余说法均正确。
+\end{booktext}
+\organswer{C}{ex:cpu-arch-q12}
+\begin{booktext}
+指令寄存器中保存当前正在执行的指令，所以其位数取决于指令字长。
+\end{booktext}
+\organswer{C}{ex:cpu-arch-q13}
+\begin{booktext}
+通用寄存器用于存放操作数和各种地址信息等，其位数与机器字长相等，因此便于操作控制。
+\end{booktext}
+\organswer{B}{ex:cpu-arch-q14}
+\begin{booktext}
+通用寄存器供用户自由编程，可以存放数据和地址。而指令寄存器是专门用于存放指令的专用寄存器，不能由通用寄存器代替。
+\end{booktext}
+\organswer{D}{ex:cpu-arch-q15}
+\begin{booktext}
+程序状态字寄存器用于存放程序状态字，而程序状态字的各位表征程序和机器的运行状态，如含有进位标志（CF）、结果为零标志（ZF）等。
+\end{booktext}
+\organswer{D}{ex:cpu-arch-q16}
+\begin{booktext}
+程序状态字寄存器用于保留算术、逻辑运算及测试指令的结果状态。
+\end{booktext}
+\organswer{C}{ex:cpu-arch-q17}
+\begin{booktext}
+标志寄存器是专用寄存器，不需要编号，也不能在指令中直接指定编号来访问；标志寄存器中的内容是执行指令的过程中，CPU 根据指令执行的结果生成的各种标志信息，用户不能直接修改它的值。标志寄存器中的标志位主要用于条件转移或条件设置类指令的条件判断。
+\end{booktext}
+\organswer{D}{ex:cpu-arch-q18}
+\begin{booktext}
+控制器的核心功能是在时序驱动下完成取指、译码，并根据操作码生成相应的控制信号，协调各部件工作。选项 A 仅描述其子功能（时序生成），选项 B 和 C 均只涉及单一环节；而选项 D 抓住了控制器“分析指令并发出控制命令”的本质，因此是对其功能最完整的描述。
+\end{booktext}
+\organswer{C}{ex:cpu-arch-q19}
+\begin{booktext}
+地址译码器是主存等存储器的组成部分，其作用是根据输入的地址码唯一选定一个存储单元，它不是 CPU 的组成部分。而 MAR、IR、PC 都是 CPU 的组成部分。
+\end{booktext}

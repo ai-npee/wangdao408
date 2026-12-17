@@ -1,0 +1,13 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,
+treen/.style={circle,draw,minimum size=14bp,inner sep=0pt,line width=.78bp}]
+\foreach \dsN/\dsV/\dsX/\dsY in {a/40/22/7,b/25/0/25,c/60/44/25,d/30/22/43,e/80/66/43,f/27/0/61}
+ \node[treen](ds\dsN)at(\dsX,\dsY){\dsV};
+\foreach \dsP/\dsC in {a/b,a/c,b/d,c/e,d/f}\draw(ds\dsP)--(ds\dsC);
+\node at(32,78){二叉树$T_1$};
+\begin{scope}[shift={(125,0)}]
+ \foreach \dsN/\dsV/\dsX/\dsY in {a/40/22/7,b/50/0/25,c/60/44/25,d/30/22/43,f/35/44/61}
+  \node[treen](ds\dsN)at(\dsX,\dsY){\dsV};
+ \foreach \dsP/\dsC in {a/b,a/c,b/d,d/f}\draw(ds\dsP)--(ds\dsC);
+ \node at(22,78){二叉树$T_2$};
+\end{scope}
+\end{tikzpicture}%

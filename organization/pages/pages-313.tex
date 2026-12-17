@@ -1,0 +1,27 @@
+\bookquestion{【2012 统考真题】响应外部中断的过程中，中断隐指令完成的操作，除保存断点外，还包括（\quad）。}\label{ex:io-methods-q37}
+\orgromantwo{关中断}{保存通用寄存器的内容}{形成中断服务程序入口地址并送 PC}{}
+\bookchoices[mode=four]{仅 I、II}{仅 I、III}{仅 II、III}{I、II、III}
+\bookquestion{【2013 统考真题】下列关于中断 I/O 方式和 DMA 方式比较的叙述中，错误的是（\quad）。}\label{ex:io-methods-q38}
+\bookchoices[mode=vertical]{中断 I/O 方式请求的是 CPU 处理时间，DMA 方式请求的是总线使用权}{中断响应发生在一条指令执行结束后，DMA 响应发生在一个总线事务完成后}{中断 I/O 方式下数据传送通过软件完成，DMA 方式下数据传送由硬件完成}{中断 I/O 方式适用于所有外部设备，DMA 方式仅适用于快速外部设备}
+\bookquestion{【2014 统考真题】若某设备中断请求的响应和处理时间为 100ns，每 400ns 发出一次中断请求，中断响应所允许的最长延迟时间为 50ns，则在该设备持续工作过程中，CPU 用于该设备的 I/O 时间占整个 CPU 时间的百分比至少是（\quad）。}\label{ex:io-methods-q39}
+\bookchoices[mode=four]{12.5\%}{25\%}{37.5\%}{50\%}
+\bookquestion{【2015 统考真题】在采用中断 I/O 方式控制打印输出的情况下，CPU 和打印控制接口中的 I/O 端口之间交换的信息不可能是（\quad）。}\label{ex:io-methods-q40}
+\bookchoices[mode=four]{打印字符}{主存地址}{设备状态}{控制命令}
+\bookquestion{【2017 统考真题】下列关于多重中断系统的叙述中，错误的是（\quad）。}\label{ex:io-methods-q41}
+\bookchoices[mode=vertical]{在一条指令执行结束时响应中断}{中断处理期间 CPU 处于关中断状态}{中断请求的产生与当前指令的执行无关}{CPU 通过采样中断请求信号检测中断请求}
+\bookquestion{【2018 统考真题】下列关于外部 I/O 中断的叙述中，正确的是（\quad）。}\label{ex:io-methods-q42}
+\bookchoices[mode=vertical]{中断控制器按所接收中断请求的先后次序进行中断优先级排队}{CPU 响应中断时，通过执行中断隐指令完成通用寄存器的保存}{CPU 只有在处于中断允许状态时，才能响应外部设备的中断请求}{有中断请求时，CPU 立即暂停当前指令执行，转去执行中断服务程序}
+\bookquestion{【2019 统考真题】某设备以中断方式与 CPU 进行数据交换，CPU 主频为 1GHz，设备接口中的数据缓冲寄存器为 32 位，设备的数据传输速率为 50kB/s。若每次中断开销（包括中断响应和中断处理）为 1000 个时钟周期，则 CPU 用于该设备输入/输出的时间占整个 CPU 时间的百分比最多是（\quad）。}\label{ex:io-methods-q43}
+\bookchoices[mode=four]{1.25\%}{2.5\%}{5\%}{12.5\%}
+\bookquestion{【2019 统考真题】下列关于 DMA 方式的叙述中，正确的是（\quad）。}\label{ex:io-methods-q44}
+\begin{orgromanlist}
+\item DMA 传送前由设备驱动程序设置传送参数
+\item 数据传送前由 DMA 控制器请求总线使用权
+\item 数据传送由 DMA 控制器直接控制总线完成
+\item DMA 传送结束后的处理由中断服务程序完成
+\end{orgromanlist}
+\bookchoices[mode=four]{仅 I、II}{仅 I、III、IV}{仅 II、III、IV}{I、II、III、IV}
+\bookquestion{【2020 统考真题】下列事件中，属于外部中断事件的是（\quad）。}\label{ex:io-methods-q45}
+\orgromanitems{访存时缺页}{定时器到时}{网络数据包到达}{}
+\bookchoices[mode=four]{仅 I、II}{仅 I、III}{仅 II、III}{I、II 和 III}
+

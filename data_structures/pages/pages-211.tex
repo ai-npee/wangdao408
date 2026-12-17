@@ -1,0 +1,52 @@
+% Source page: pages-211; multiple-choice explanations 09–20, with 20 continuing in p212.
+每条边存储两次，总存储空间为 $O(n+2e)$。而邻接矩阵只与图的顶点数有关，为 $O(n^2)$。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+无向图采用邻接表表示时，每条边存储两次，所以其边表结点的个数为偶数。题中边表结点为奇数个，所以必然是有向图，且有奇数条边。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+题中的边表是不包括顶点表的。因为任何顶点 $u$ 对应的边表中存放的都是以 $u$ 为起点的边所对应的另一个顶点 $v$。从而 $v$ 在边表中出现的次数也就是它的入度。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+最多有 $n(n-1)/2$ 条边，每条边在邻接表中存储两次，因此边表结点最多为 $n(n-1)$ 个。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+建立图的邻接表需要遍历所有的顶点和边，每个顶点有一个顶点表结点，每条边需要创建一个边表结点并插入到相应的链表中。因此，共需 $n+2e$ 次操作，时间复杂度为 $O(n+e)$。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+与顶点 $v$ 相关的边包括出边和入边，对于出边，只需遍历 $v$ 的顶点表结点和其指向的边表；对于入边，则需遍历整个边表。先删除出边：删除 $v$ 的顶点表结点的单链表，出边数最多为 $n-1$，时间复杂度为 $O(n)$；再删除入边：扫描整个边表（扫描剩余全部顶点表结点及其指向的边表），删除所有的顶点 $v$ 的入边，时间复杂度为 $O(n+e)$。因此总时间复杂度为 $O(n+e)$。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+为了求顶点 $v$ 的入度，只需要遍历邻接表中的所有边表，检查每条边是否指向顶点 $v$，这相当于遍历整个邻接表，因此算法的时间复杂度为 $O(n+e)$。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+无向图的邻接表中，第 $i$ 个顶点的度为第 $i$ 个链表中的结点数，所以选项 A 错。邻接表和邻接矩阵对于不同的操作各有优势，选项 B 和 C 都不准确。有向图顶点的度包括出度和入度，对于出度，需要遍历顶点表结点所对应的边表；对于入度，则需要遍历剩下的全部边表。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+邻接多重表是无向图的存储结构。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+十字链表是有向图的存储结构。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+邻接矩阵 $\boldsymbol A$ 为非对称矩阵，说明图是有向图，度为入度与出度之和。各顶点的度是矩阵中此顶点对应的行（对应出度）和列（对应入度）的非零元素之和。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+在邻接多重表中，统计一个顶点的入度、出度或度数（入度+出度）时，只需考虑所有的边结点。\bookxref{fig:adjacency-multilist-record-answer}{下图}是邻接多重表的边结点的结构：
+\end{booktext}
+\begin{bookmap}
+\booktargettop{fig:adjacency-multilist-record-answer}{\input{figures/adjacency-multilist-record-answer}}
+\end{bookmap}
+\begin{booktext}
+\noindent 其中，\texttt{ivex} 表示弧头的编号，\texttt{ilink} 域指向下一个弧头相同的边结点，\texttt{jvex} 表示弧尾的编号，\texttt{jlink} 域指向下一个弧尾相同的边结点。根据定义可知：求 $x$ 号顶点的入度时，只需统计 \texttt{jvex} 域等于 $x$ 的边结点个数；求 $x$ 号顶点的出度时，只需统计 \texttt{ivex} 域等于 $x$ 的边结点个数；$x$ 号顶点的度%

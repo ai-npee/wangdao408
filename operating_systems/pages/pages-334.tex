@@ -1,0 +1,42 @@
+% Source printed p334.
+\bookquestion{\bookkai{【2023 统考真题】进程 P 通过执行系统调用从键盘接收一个字符的输入，已知此过程中与进程 P 相关的操作包括：\bookcircled{1} 将进程 P 插入就绪队列；\bookcircled{2} 将进程 P 插入阻塞队列；\bookcircled{3} 将字符从键盘控制器读入系统缓冲区；\bookcircled{4} 启动键盘中断处理程序；\bookcircled{5} 进程 P 从系统调用返回；\bookcircled{6} 用户在键盘上输入字符。以上编号\bookcircled{1}～\bookcircled{6}仅用于标记操作，与操作的先后顺序无关。请回答下列问题。}}\label{ex:os-io-device-independence-app-03}
+\begin{osquestionsteps}
+\item 按照正确的操作顺序，操作\bookcircled{1}的前一个和后一个操作分别是上述操作中的哪一个？操作\bookcircled{6}的后一个操作是上述操作中的哪一个？
+\item 在上述哪个操作之后 CPU 一定从进程 P 切换到其他进程？在上述哪个操作之后 CPU 调度程序才能选中进程 P 执行？
+\item 完成上述哪个操作的代码属于键盘驱动程序？
+\item 键盘中断处理程序执行时，进程 P 处于什么状态？CPU 是处于内核态还是处于用户态？
+\end{osquestionsteps}
+\booksubsection{答案与解析}\label{subsec:os-io-device-independence-solutions}
+\bookgroup{单项选择题}
+\oskeepanswer{C}
+\begin{booktext}
+设备的独立性主要是指用户使用设备的透明性，即使用户程序和实际使用的物理设备无关。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+CPU 与 I/O 设备执行速度通常是不对等的，前者快、后者慢，通过高速缓冲技术来改善两者不匹配的问题。
+\end{booktext}
+\oskeepanswer{A}
+\begin{booktext}
+缓冲池是系统的共用资源，可供多个进程共享，并且既能用于输入又能用于输出。其一般包含三种类型的缓冲：\bookcircled{1} 空闲缓冲区；\bookcircled{2} 装满输入数据的缓冲区；\bookcircled{3} 装满输出数据的缓冲区。为了管理上的方便，可将相同类型的缓冲区链成一个队列。选项 B、C、D 属专用缓冲。
+\end{booktext}
+\oskeepanswer{A}
+\begin{booktext}
+输入井和输出井是在磁盘上开辟的存储空间，而输入/输出缓冲区是在内存中开辟的，因为 CPU 速度比 I/O 设备高很多，缓冲池通常在主存中建立。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+支持双向发送和接收数据的设备（如网卡等）应使用双缓冲区，双缓冲区可以实现同一时刻的双向数据传输，提高设备的效率和利用率。单缓冲区只能实现单向数据传输。多缓冲区和缓冲池用于提高 I/O 性能的技术，但不是必需的，也不一定适合所有的双向设备。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+缓冲区是一个存储区域，可由专门的硬件寄存器组成，也可利用内存来实现。缓冲区的作用是提高 CPU 和 I/O 设备之间的速度匹配，因为 CPU 的速度远高于 I/O 设备的速度，若没有缓冲区，则 CPU 就要等待 I/O 设备完成操作，造成资源浪费。缓冲区可用于输入设备和输出设备，如键盘、打印机等。缓冲区也可用于块设备和字符设备，如磁盘、串口等。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+两个进程之间若只设置单缓冲区，则同一时刻只能实现单向传输，但可在一段时间内用于发送数据，另一段时间内用于接收数据。若设置双缓冲区，则可以实现双向同时的并行传输。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+选项 A 和 C 都是动态分区分配的常用算法，选项 B 是进程调度的常用算法，设备分配的常用算法主要有先来先服务算法和最高优先级优先算法。
+\end{booktext}

@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.66bp,font=\wdsize{7.6}{9}]
+\foreach \i/\x in {0/0,1/7.7,2/15.4,3/23.1,8/54.5,16/110.2,24/163.5,32/218.8}{
+ \node[anchor=south,inner sep=.5bp] at(\x,50){\i};
+}
+\foreach \y/\start/\end/\head/\ty/\labeltext in {36/1/126/0/A/{网络号},14/128/191/{1,0}/B/{网络号},-8/192/223/{1,1,0}/C/{网络号},-30/224/239/{1,1,1,0}/D/{多播地址},-52/240/255/{1,1,1,1}/E/{保留为今后使用}}{
+ \node[anchor=east,inner sep=0bp]at(-3,\y+6.6){\ty 类(\start～\end)};
+ \draw[fill=white,line width=.8bp](0,\y)rectangle(220.8,\y+13.2);
+ \edef\tabtype{\ty}
+ \def\classA{A}\def\classB{B}\def\classC{C}
+ \ifx\tabtype\classA\def\p{54.5}\def\off{7.7}\else\ifx\tabtype\classB\def\p{110.2}\def\off{15.4}\else\ifx\tabtype\classC\def\p{164.5}\def\off{23.1}\else\def\p{0}\fi\fi\fi
+ \ifdim\p bp>0bp
+ \fill[black!11](.35,\y+.35)rectangle(\p,\y+12.85);
+ \draw(\p,\y)--(\p,\y+13.2);
+ \node[inner sep=0bp]at({(\p+\off)/2},\y+6.6){\labeltext};
+ \node[inner sep=0bp]at({(\p+220.8)/2},\y+6.6){主机号};
+ \else
+ \node[inner sep=0bp]at(111.5,\y+6.6){\labeltext};
+ \fi
+ \foreach \v [count=\idx from 0] in \head{
+ \draw[dashed,line width=.42bp]({(\idx+1)*7.7},\y+.36)--({(\idx+1)*7.7},\y+12.85);
+ \node[inner sep=0bp]at({(\idx+.5)*7.7},\y+6.6){\v};}
+}
+\end{tikzpicture}

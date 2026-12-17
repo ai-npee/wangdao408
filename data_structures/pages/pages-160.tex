@@ -1,0 +1,60 @@
+% Source page: pages-160; end-of-page code belongs to one p160–161 listing.
+\bookanswer{【解答】}
+\begin{booktext}
+计算一棵二叉树 \texttt{b} 中所有双分支结点数的递归模型 \texttt{f(b)} 如下：
+\end{booktext}
+\begin{bookmap}
+\begin{tabular}{@{}ll@{}}
+\texttt{f(b)=0}&若 \texttt{b=NULL}\\
+\texttt{f(b)=f(b->lchild)+f(b->rchild)+1}&若 \texttt{*b} 为双分支结点\\
+\texttt{f(b)=f(b->lchild)+f(b->rchild)}&其他情况（\texttt{*b} 为单分支结点或叶结点）
+\end{tabular}
+\end{bookmap}
+\begin{booktext}
+具体算法实现如下：
+\end{booktext}
+\begin{dsbalancedcode}
+int DsonNodes(BiTree b){
+    if(b==NULL)
+        return 0;
+    else if(b->lchild!=NULL&&b->rchild!=NULL)  //双分支结点
+        return DSonNodes(b->lchild)+DsonNodes(b->rchild)+1;
+    else
+        return DSonNodes(b->lchild)+DsonNodes(b->rchild);
+}
+\end{dsbalancedcode}
+\begin{booktext}
+当然，本题也可以设置一个全局变量 \texttt{Num}，每遍历到一个结点时，判断每个结点是否为分支结点（左右结点都不为空，注意是双分支），若是，则 \texttt{Num++}。
+\end{booktext}
+\bookanswer{【解答】}
+\begin{booktext}
+采用递归算法实现交换二叉树的左右子树，首先交换 \texttt{b} 结点的左孩子的左右子树，然后交换 \texttt{b} 结点的右孩子的左右子树，最后交换 \texttt{b} 结点的左右孩子，当结点为空时递归结束（后序遍历的思想）。算法实现如下：
+\end{booktext}
+\begin{dsbalancedcode}
+void swap(BiTree b){
+//本算法递归地交换二叉树的左右子树
+    if(b){
+        swap(b->lchild);            //递归地交换左子树
+        swap(b->rchild);            //递归地交换右子树
+        temp=b->lchild;             //交换左右孩子结点
+        b->lchild=b->rchild;
+        b->rchild=temp;
+    }
+}
+\end{dsbalancedcode}
+\bookanswer{【解答】}
+\begin{booktext}
+设置一个全局变量 \texttt{i}（初值为 1）来表示进行先序遍历时，当前访问的是第几个结点。然后可以借用先序遍历的代码模型，先序遍历二叉树。当二叉树 \texttt{b} 为空时，返回特殊字符 \texttt{'\#'}；当 \texttt{k==i} 时，该结点即要找的结点，返回 \texttt{b->data}；当 \texttt{k}$\ne$\texttt{i} 时，递归地在左子树中查找，若找到则返回该值，否则继续递归地在右子树中查找，并返回其结果。对应的递归模型如下：
+\end{booktext}
+\begin{bookmap}
+\wdsize{9.3}{13.5}%
+\begin{tabular}{@{}ll@{}}
+\texttt{f(b,k)='\#'}&当 \texttt{b=NULL} 时\\
+\texttt{f(b,k)=b->data}&当 \texttt{i=k} 时\\
+\texttt{f(b,k)=((ch=f(b->lchild,k))=='\#'?f(b->rchild,k):ch)}&其他情况
+\end{tabular}
+\end{bookmap}
+\begin{booktext}
+算法的实现如下：
+\end{booktext}
+\bookcodefile{listings/binary-tree-preorder-nth.c}

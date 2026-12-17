@@ -1,0 +1,54 @@
+% Source page: pages-172
+生死锁。当临界资源数为 \(n+1\) 时，则 \(n\) 个进程中至少有一个进程可以获得 2 个临界资源，顺利运行完后释放自己的临界资源，使得其他进程也能顺利运行，不会产生死锁。或者，根据死锁公式 \(m>n(r-1)\)，其中 \(m\) 是系统中临界资源的总数，\(n\) 是并发进程的个数，\(r\) 是每个进程所需临界资源的个数。若这个不等式成立，则系统不发生死锁。将本题的数据代入，得到 \(m>n(2-1)\)，即只要系统中临界资源的总数至少是 \(n+1\)，就可避免死锁。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+初始时系统中的可用资源数为\(\langle1,3,2\rangle\)，只能满足 \(\mathrm P_0\) 的需求\(\langle0,2,1\rangle\)，所以安全序列第一个只能是 \(\mathrm P_0\)，将资源分配给 \(\mathrm P_0\) 后，\(\mathrm P_0\) 执行完释放所占资源，可用资源数变为\(\langle1,3,2\rangle+\langle2,0,1\rangle=\langle3,3,3\rangle\)，此时可用资源数既能满足 \(\mathrm P_1\)，又能满足 \(\mathrm P_2\)，可以先分配给 \(\mathrm P_1\)，\(\mathrm P_1\) 执行完释放资源再分配给 \(\mathrm P_2\)；也可以先分配给 \(\mathrm P_2\)，\(\mathrm P_2\) 执行完释放资源再分配给 \(\mathrm P_1\)。所以安全序列可以是\bookcircled{1}\(\mathrm P_0\)、\(\mathrm P_1\)、\(\mathrm P_2\) 或\bookcircled{2}\(\mathrm P_0\)、\(\mathrm P_2\)、\(\mathrm P_1\)。
+\end{booktext}
+\bookgroup{综合应用题}
+\oskeepanswer{【解答】}
+\begin{booktext}
+不发生死锁要求，必须保证至少有一个进程得到所需的全部资源并执行完毕，\(m\geq n(k-1)+1\) 时，一定不会发生死锁。
+\end{booktext}
+\bookgrid{%
+ \begin{tabular}{@{}c|c|c|c|c|c@{}}\toprule
+ \bookhei{序\enspace 号}&\(m\)&\(n\)&\(k\)&\bookhei{是否会死锁}&\bookhei{说\enspace 明}\\\hline
+ 1&6&3&3&可能会&\(6<3(3-1)+1\)\\\hline
+ 2&9&3&3&不会&\(9>3(3-1)+1\)\\\hline
+ 3&13&6&3&不会&\(13=6(3-1)+1\)\\\bottomrule
+ \end{tabular}}
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item 可能发生死锁。满足发生死锁的 4 大条件，例如，\(\mathrm P_1\) 占有 \(\mathrm S_1\) 申请 \(\mathrm S_3\)，\(\mathrm P_2\) 占有 \(\mathrm S_2\) 申请 \(\mathrm S_1\)，\(\mathrm P_3\) 占有 \(\mathrm S_3\) 申请 \(\mathrm S_2\)。
+\item 可有以下几种答案。
+\begin{enumerate}[nosep,leftmargin=16bp,label=\Alph*.]
+\item 采用静态分配：因为执行前已获得所需的全部资源，所以不会出现占有资源又等待别的资源的现象（或不会出现循环等待资源的现象）。
+\item 采用按序分配：不会出现循环等待资源的现象。
+\item 采用银行家算法：因为在分配时，保证了系统处于安全状态。
+\end{enumerate}
+\end{booksteps}
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item 利用安全性算法对 \(T_0\) 时刻的资源分配情况进行分析，可得到如\bookxref{tab:os-deadlock-t0-solution}{下表}所示的安全性检测情况。可以看出，此时存在一个安全序列\(\{\mathrm P_2,\mathrm P_3,\mathrm P_4,\mathrm P_1\}\)，所以该系统是安全的。
+\end{booksteps}
+\bookgrid{%
+ \setlength{\tabcolsep}{4bp}
+ \begin{tabular}{@{}>{\centering\arraybackslash}p{33bp}|*{12}{c|}c@{}}\toprule
+ \multirow{3}{*}{\booktarget{tab:os-deadlock-t0-solution}\bookhei{进\enspace 程\enspace 名}}&\multicolumn{13}{c@{}}{\bookhei{资源情况}}\\\cline{2-14}
+ &\multicolumn{3}{c|}{\bfseries Work}&\multicolumn{3}{c|}{\bfseries Need}&\multicolumn{3}{c|}{\bfseries Allocation}&\multicolumn{3}{c|}{\bfseries Work + Allocation}&\multirow{2}{*}{\bfseries Finish}\\\cline{2-13}
+ &\(\mathrm R_1\)&\(\mathrm R_2\)&\(\mathrm R_3\)&\(\mathrm R_1\)&\(\mathrm R_2\)&\(\mathrm R_3\)&\(\mathrm R_1\)&\(\mathrm R_2\)&\(\mathrm R_3\)&\(\mathrm R_1\)&\(\mathrm R_2\)&\(\mathrm R_3\)&\\\hline
+ \(\mathrm P_2\)&2&1&2&2&0&2&4&1&1&6&2&3&True\\\hline
+ \(\mathrm P_3\)&6&2&3&1&0&3&2&1&1&8&3&4&True\\\hline
+ \(\mathrm P_4\)&8&3&4&4&2&0&0&0&2&8&3&6&True\\\hline
+ \(\mathrm P_1\)&8&3&6&2&2&2&1&0&0&9&3&6&True\\\bottomrule
+ \end{tabular}}
+\begin{booktext}\leftskip=36bp\noindent
+此处要注意，一般大多数题目中的安全序列并不唯一。
+\end{booktext}
+\begin{oscontinuedsteps}{2}
+\item 若此时 \(\mathrm P_1\) 发出资源请求 \(\text{Request}_1(1,0,1)\)，则按银行家算法进行检查：
+
+\noindent\(\text{Request}_1(1,0,1)\leq\text{Need}_1(2,2,2)\)
+
+\noindent\(\text{Request}_1(1,0,1)\leq\text{Available}(2,1,2)\)
+\end{oscontinuedsteps}

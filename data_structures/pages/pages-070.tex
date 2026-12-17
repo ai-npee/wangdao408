@@ -1,0 +1,50 @@
+% Source page: pages-070
+\bookanswer{C}
+\begin{booktext}
+数组下标范围为 $0\sim n-1$，初始时 \texttt{top} 为-1，第一个元素入栈后，\texttt{top} 为 0，即 \texttt{top} 指向栈顶元素。栈向高地址方向增长，所以入栈时应先将指针 \texttt{top} 加 1，然后存入元素 \texttt{x}，选项 C 正确。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+数组下标范围为 $1\sim n$，初始时 \texttt{top} 为 1，表示 \texttt{top} 指向栈顶元素的下一个元素。栈向高地址方向增长，所以入栈时应先存入元素 \texttt{x}，然后将指针 \texttt{top} 加 1，选项 B 正确。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+数组下标范围为 $1\sim n$，初始时 \texttt{top} 为 $n+1$，表示 \texttt{top} 指向栈顶元素。栈向低地址方向增长，所以入栈时应先将指针 \texttt{top} 减 1，然后存入元素 \texttt{x}，A 正确。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+每个元素需要 1 个存储单元，所以每入栈一次 \texttt{top} 加 1，出栈一次 \texttt{top} 减 1。指针 \texttt{top} 的值依次为 1001H, 1002H, 1001H, 1002H, 1001H, 1002H, 1001H, 1002H。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+顺序栈采用数组存储，数组的大小是固定的，不能动态地分配大小。和顺序栈相比，链栈的最大优势在于它可以动态地分配存储空间。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+对于双向循环链表，不管是表头指针还是表尾指针，都可以很方便地找到表头结点，方便在表头做插入或删除操作。而循环单链表通过尾指针可以很方便地找到表头结点，但通过头指针找尾结点需要遍历一次链表。对于选项 C，插入和删除结点后，找尾结点所需的时间为 $O(n)$。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+链栈采用不带头结点的单链表表示时，入栈操作在首部插入一个结点 \texttt{x}（\texttt{x->next=top}），插入完后需将 \texttt{top} 指向该插入的结点 \texttt{x}。请思考当链栈存在头结点时的情况。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+这里假设栈顶指针指向的是栈顶元素，所以选择选项 D；而选项 A 中首先将 \texttt{top} 指针赋给了 \texttt{x}，错误；选项 B 中没有修改 \texttt{top} 指针的值；选项 C 为 \texttt{top} 指针指向栈顶元素的上一个元素时的答案。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+执行前 3 句后，栈 \texttt{st} 内的值为 \texttt{a,b}，其中 \texttt{b} 为栈顶元素；执行第 4 句后，栈顶元素 \texttt{b} 出栈，\texttt{x} 的值为 \texttt{b}；执行最后一句，读取栈顶元素的值，\texttt{x} 的值为 \texttt{a}。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+当 $n$ 个不同元素入栈时，出栈序列的个数为
+\[
+\frac{1}{n+1}C_{2n}^n
+=\frac{1}{n+1}\frac{(2n)!}{n!\times n!}
+=\frac{6\times5\times4}{4\times3\times2\times1}=5
+\]
+考题中给出的 $n$ 值不会很大，可以根据栈的特点，若 $X_i$ 已经出栈，则 $X_i$ 前面的尚未出栈的元素一定逆置有序地出栈，因此，可以采用例举方法。如 $a,b,c$ 依次入栈的出栈序列有 $abc,acb,bac,bca,cba$。另外，在一些考题中可能会问符合某个特定条件的出栈序列有多少种，比如此题中问以 $b$ 开头的出栈序列有几种，这种类型的题目一般都使用穷举法。
+\end{booktext}
+\bookanswer{D}
+\begin{booktext}
+根据栈“先进后出”的特点，且在入栈操作的同时允许出栈操作，显然选项 D 中 $c$ 最先出栈，则此时栈内必定为 $a$ 和 $b$，但因为 $a$ 先于 $b$ 入栈，所以要晚出栈。对于某个出栈的元素，在它之前入栈却晚出栈的元素必定是按逆序出栈的，其余答案均是可能出现的情况。

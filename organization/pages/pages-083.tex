@@ -1,0 +1,16 @@
+% Printed body page 83; figure falls between items 3 and 4.
+\bookfigure{figures/memory-chip}{存储芯片结构图}{fig:memory-chip}
+\item 片选控制线。单个存储芯片容量有限，通常无法满足计算机对主存容量的需求，因此需将多个芯片组合扩展。在访问某个存储字时，必须“选中”该存储字所在的芯片，而其他芯片不被“选中”，因此需要有片选控制信号（经片选控制线传输）。
+\item 读/写控制线。根据 CPU 发出的读/写命令，通过读/写控制线选中单元执行相应操作。
+\end{booksteps}
+\bookpoint{DRAM 芯片的关键技术}
+\orgcomponent{地址引脚复用技术}
+\begin{booktext}
+\bookfigref{fig:dram-address-mux} 给出了一个 $4\mathrm{M}\times4$ 位 DRAM 芯片的逻辑结构图。该芯片共有 11 个地址引脚（$\mathrm{A}_0$～$\mathrm{A}_{10}$），在行选通信号 $\overline{\mathrm{RAS}}$ 和列选通信号 $\overline{\mathrm{CAS}}$ 的控制下，分时复用传送行地址和列地址。数据端口有 4 个引脚（$\mathrm{D}_1$～$\mathrm{D}_4$），因此每个芯片可同时读/写 4 位数据。$\overline{\mathrm{WE}}$ 为读/写控制信号，低电平表示写操作；$\overline{\mathrm{OE}}$ 为输出使能信号，低电平有效，高电平时断开输出驱动。芯片内部存储阵列采用\bookbold{三维结构}，总容量为 $2048\times2048\times4$ 位，即 $4\mathrm{M}\times4$ 位。因此，行地址和列地址各需 11 位，共 4 个位平面；在任意行与列的交叉点上，4 个位平面上的数据被同时读/写。
+\end{booktext}
+\bookfigure{figures/dram-address-mux}{一个 $4\mathrm{M}\times4$ 位 DRAM 芯片的逻辑结构图}{fig:dram-address-mux}
+\booktrack{DRAM 芯片地址引脚复用技术（2014）}
+\begin{booktext}
+DRAM 芯片容量较大，所需地址位数较多。为减少芯片地址引脚数量，通常采用\bookbold{地址引脚复用技术}：行地址和列地址通过相同的引脚分两次先后输入，从而使地址引脚数量减少一半。
+\end{booktext}
+

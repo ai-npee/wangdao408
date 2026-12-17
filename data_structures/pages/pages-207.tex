@@ -1,0 +1,33 @@
+% Source page: pages-207; graph storage multiple choice 03–13.
+\DSLongQuestion{在含有 $n$ 个顶点和 $e$ 条边的无向图的邻接矩阵中，零元素的个数为（\quad）。}
+\bookchoices[mode=four]{$e$}{$2e$}{$n^2-e$}{$n^2-2e$}
+\DSLongQuestion{带权有向图 $G$ 用邻接矩阵存储，则 $v_i$ 的入度等于邻接矩阵中（\quad）。}
+\bookchoices[mode=two]{\bookkai{第 $i$ 行非 $\infty$ 的元素个数}}{\bookkai{第 $i$ 列非 $\infty$ 的元素个数}}{\bookkai{第 $i$ 行非 $\infty$ 且非 0 的元素个数}}{\bookkai{第 $i$ 列非 $\infty$ 且非 0 的元素个数}}
+\DSLongQuestion{一个有 $n$ 个顶点的图用邻接矩阵 $\boldsymbol A$ 表示，若图为有向图，顶点 $v_i$ 的入度是（\quad）；若图为无向图，顶点 $v_i$ 的度是（\quad）。}
+\bookchoices[mode=two]{$\displaystyle\sum_{i=1}^n A[i][j]$}{$\displaystyle\sum_{j=1}^n A[j][i]$}{$\displaystyle\sum_{i=1}^n A[j][i]$}{$\displaystyle\sum_{j=1}^n A[j][i]$ 或 $\displaystyle\sum_{j=1}^n A[i][j]$}
+\DSLongQuestion{从邻接矩阵 $\boldsymbol A=\begin{bmatrix}0&1&0\\1&0&1\\0&1&0\end{bmatrix}$ 可以看出，该图共有（\bookcircled{1}）个顶点；若是有向图，则该图共有（\bookcircled{2}）条弧；若是无向图，则共有（\bookcircled{3}）条边。}
+\wdrow{\bookcircled{1}\enspace A.\enspace 9\qquad B.\enspace 3\qquad C.\enspace 6\qquad D.\enspace 1\qquad E.\enspace \bookkai{以上答案均不正确}}
+\wdrow{\bookcircled{2}\enspace A.\enspace 5\qquad B.\enspace 4\qquad C.\enspace 3\qquad D.\enspace 2\qquad E.\enspace \bookkai{以上答案均不正确}}
+\wdrow{\bookcircled{3}\enspace A.\enspace 5\qquad B.\enspace 4\qquad C.\enspace 3\qquad D.\enspace 2\qquad E.\enspace \bookkai{以上答案均不正确}}
+\DSLongQuestion{以下关于图的存储结构的叙述中，正确的是（\quad）。}
+\DSWrapChoices
+ {\bookkai{一个图的邻接矩阵表示唯一，邻接表表示唯一}}
+ {\bookkai{一个图的邻接矩阵表示唯一，邻接表表示不唯一}}
+ {\bookkai{一个图的邻接矩阵表示不唯一，邻接表表示唯一}}
+ {\bookkai{一个图的邻接矩阵表示不唯一，邻接表表示不唯一}}
+\DSLongQuestion{矩阵 $\boldsymbol A$ 是有向图 $G$ 的邻接矩阵，若矩阵 $\boldsymbol A^2$ 的某元素 $a_{i,j}^2=3$，则说明（\quad）。}
+\DSWrapChoices
+ {\bookkai{从顶点 $i$ 到 $j$ 存在 3 条长度为 2 的路径}}
+ {\bookkai{从顶点 $i$ 到 $j$ 存在 3 条长度不超过 2 的路径}}
+ {\bookkai{从顶点 $i$ 到 $j$ 存在 2 条长度为 3 的路径}}
+ {\bookkai{从顶点 $i$ 到 $j$ 存在 2 条长度不超过 3 的路径}}
+\DSLongQuestion{用邻接表法存储图所用的空间大小（\quad）。}
+\bookchoices[mode=two]{\bookkai{与图的顶点数和边数有关}}{\bookkai{只与图的边数有关}}{\bookkai{只与图的顶点数有关}}{\bookkai{与边数的平方有关}}
+\DSLongQuestion{若邻接表中有奇数个边表结点，则（\quad）。}
+\bookchoices[mode=two]{\bookkai{图中有奇数个顶点}}{\bookkai{图中有偶数个顶点}}{\bookkai{图为无向图}}{\bookkai{图为有向图}}
+\DSLongQuestion{在有向图的邻接表存储结构中，顶点 $v$ 在边表中出现的次数是（\quad）。}
+\bookchoices[mode=two]{\bookkai{顶点 $v$ 的度}}{\bookkai{顶点 $v$ 的出度}}{\bookkai{顶点 $v$ 的入度}}{\bookkai{依附于顶点 $v$ 的边数}}
+\DSLongQuestion{$n$ 个顶点的无向图的邻接表最多有（\quad）个边表结点。}
+\bookchoices[mode=four]{$n^2$}{$n(n-1)$}{$n(n+1)$}{$n(n-1)/2$}
+\DSLongQuestion{设某无向图中有 $n$ 个顶点和 $e$ 条边，则建立该图的邻接表的时间复杂度为（\quad）。}
+\bookchoices[mode=four]{$O(n+e)$}{$O(n^2)$}{$O(ne)$}{$O(n^3)$}

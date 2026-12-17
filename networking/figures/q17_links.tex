@@ -1,0 +1,9 @@
+% Source page: pages-011
+\begin{tikzpicture}[line width=.55bp,x=1bp,y=1bp,every node/.style={font=\fontsize{7.7}{9}\selectfont,inner sep=1.2bp}]
+\input{figures/question_devices}
+\draw (0,0)--node[above]{10Mb/s}(78,0)--node[above]{100Mb/s}(165,0)--node[above]{1000Mb/s}(252,0);
+\pic at(0,1){pc};\pic at(252,1){pc};
+\pic at(78,0){router};\pic at(165,0){router};
+\node[white] at(78,-2){R1};\node[white] at(165,-2){R2};
+\node at(0,-15){H1};\node at(252,-15){H2};
+\end{tikzpicture}

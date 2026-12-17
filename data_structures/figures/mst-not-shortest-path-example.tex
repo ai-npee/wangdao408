@@ -1,0 +1,12 @@
+\begin{tikzpicture}[ds tree panels]
+\DSTreePictureNodes{a/0/0/A,b/0/37/B,c/54/37/C,d/54/0/D}
+\DSTreePictureEdges{a/b,a/c,a/d,b/c}
+\foreach \x/\y/\w in {27/-5/1,-4/18/3,27/14/4,27/42/2}\node at(\x,\y){\w};
+\node at(103,10){最小生成树};
+\DSTreeOpenArrow[38]{84}{19}
+\begin{scope}[shift={(152,0)}]
+\DSTreePictureNodes{a/0/0/A,b/0/37/B,c/54/37/C,d/54/0/D}
+\DSTreePictureEdges{a/b,a/d,b/c}
+\foreach \x/\y/\w in {27/-5/1,-4/18/3,27/42/2}\node at(\x,\y){\w};
+\end{scope}
+\end{tikzpicture}%

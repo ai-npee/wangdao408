@@ -1,0 +1,34 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,line join=round,every node/.style={font=\fontsize{7.55bp}{8.7bp}\selectfont,inner sep=1.1bp}]
+\newcommand\NetTinyComputer{%
+ \filldraw[fill=black!23,line width=.42bp](-9,-3)--(2,2)--(11,-2.5)--(1,-7)--cycle;
+ \filldraw[fill=black!51,line width=.42bp](-3,0)--(3,2.2)--(9,-.5)--(3,-3.5)--cycle;
+ \filldraw[fill=black!48,line width=.4bp](-5,5.6)--(-1,8.2)--(7,5.6)--(3,3.1)--cycle;
+ \filldraw[fill=black!43,line width=.45bp](3,-2.2)--(7,0)--(7,5.6)--(3,3.1)--cycle;
+ \filldraw[fill=black!31,line width=.45bp](-5,-.1)--(3,-2.2)--(3,3.1)--(-5,5.6)--cycle;
+ \filldraw[fill=black!12,line width=.34bp](-4.1,.6)--(1.9,-.95)--(1.9,2.4)--(-4.1,4.1)--cycle;
+ \filldraw[fill=black!22,line width=.4bp](-11,-5)--(-6,-2.7)--(1,-6.1)--(-4,-8.4)--cycle;
+ \draw[line width=.33bp](-9,-5.3)--(-4,-7.6) (-7.7,-4.7)--(-2.6,-7.1);
+}
+\foreach \x/\s in {0/甲,111/乙}{
+  \begin{scope}[shift={(\x,128)}]\NetTinyComputer\end{scope}
+  \node at(\x+1,143){\s};
+  \draw[->,line width=.55bp](\x,119)--(\x,0);
+}
+\draw[->,line width=.63bp](0,116)--(111,84)node[pos=.15,above,sloped]{F0};
+\draw[->,line width=.63bp](0,99)--(43,86)node[pos=.43,above,sloped]{F1};
+\node[anchor=west] at(45,86){丢失};
+\draw[->,line width=.63bp](0,86)--(111,56)node[pos=.16,above,sloped]{F2};
+\draw[->,line width=.63bp](0,70)--(111,39)node[pos=.16,above,sloped]{F3};
+\draw[->,line width=.63bp](111,80)--(0,56)node[pos=.34,above,sloped]{ACK0};
+\draw[->,line width=.63bp](111,52)--(0,26)node[pos=.50,above,sloped]{ACK2};
+\draw[->,line width=.63bp](111,37)--(65,25)node[pos=.53,above,sloped]{ACK3};
+\node[anchor=east] at(64,25){丢失};
+\foreach \y/\n in {51/1,18/2}{
+  \fill(0,\y)circle[radius=1.45bp];
+  \node[anchor=east] at(-2.1,\y-1){\(t_\n\)};
+  \draw[->,line width=.63bp](0,\y)--(36,\y-11)node[pos=.55,above,sloped]{?};
+}
+\draw[line width=.46bp](-19,22)--(-5,22)--(0,18);
+\node[anchor=east] at(-20,22){F1超时};
+\node[anchor=east] at(-3,7){时间};
+\end{tikzpicture}%

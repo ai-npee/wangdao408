@@ -1,0 +1,38 @@
+% Source page: pages-083
+站点使用。由于令牌按顺序依次传递，所有联网计算机对信道的访问权是公平的。
+
+IEEE 802.5 令牌环网络中令牌和数据的传递过程如下：
+\end{booktext}
+\begin{booksteps}
+\item 当网络空闲时，环路中只有令牌帧在循环传递。
+\item 当令牌传递到有数据要发送的站点时，该站点修改令牌中的一个标志位，并在令牌中附加需要传输的数据，从而将令牌转换为一个数据帧，并将其发送出去。
+\item 数据帧沿着环路传输，各中间站点一边转发该帧，一边检查其目的地址。若目的地址与本站地址相同，则复制该数据帧用于本地处理，但仍继续转发。
+\item 数据帧沿环路继续传输，直至返回源站。源站识别出这是自己发出的帧后，便不再转发，并通过检验返回的帧判断传输过程中是否出错；若出错，则安排重传。
+\item 源站完成数据发送后，重新生成一个令牌，并传递给下一站点，交出信道控制权。
+\end{booksteps}
+\begin{booktext}
+令牌传递协议非常适合\bookbold{高负载的广播信道}（多个节点在同一时刻发送数据的概率较大），若采用随机介质访问控制，则冲突概率显著升高。令牌传递协议既不依赖时间分割，也不依赖空间隔离；它通过\bookbold{严格限制同一时刻仅有一个站点拥有发送权限}，从根本上避免了冲突。
+
+即使是广播信道，也可通过介质访问控制机制，将其转换为逻辑上的点对点信道。
+\end{booktext}
+\booksubsection{本节习题精选}
+\NetSingleHeading
+\bookquestion{信道划分介质访问控制的核心思想是（\quad）。}
+\bookchoices[mode=vertical]{通过分时、分频、分码等方法，将广播信道变为若干点对点信道}{胜利者通过争用获得信道，从而获得信息的发送权}{通过集中控制方式解决发送信息的次序问题}{通过轮询方式依次询问每个站点是否有数据要发送}
+\bookquestion{介质访问控制（MAC）子层的主要功能是（\quad）。}
+\setcounter{wdoption}{0}
+\wdrow{\wdoptionbox{188bp}{提供可靠的数据传输}\wdoptionbox{191bp}{控制和协调所有站点对共享介质的访问}}
+\wdrow{\wdoptionbox{188bp}{实现数据链路层和物理层之间的接口}\wdoptionbox{191bp}{为上层协议提供服务}}
+\bookquestion{将物理信道的总频带宽分割成若干子信道，每个子信道传输一路信号，这种信道复用技术是（\quad）。}
+\bookchoices[mode=four]{码分复用}{频分复用}{时分复用}{空分复用}
+\bookquestion{TDM 所用传输介质的性质是（\quad）。（注，本题选项中的带宽是指信号的频率范围。）}
+\bookchoices[mode=two]{介质的带宽大于结合信号的位速率}{介质的带宽小于单个信号的带宽}{介质的位速率小于最小信号的带宽}{介质的位速率大于单个信号的位速率}
+\bookquestion{从表面上看，FDM 比 TDM 能更好地利用信道的传输能力，但现在计算机网络更多地使用 TDM 而非 FDM，其原因是（\quad）。}
+\bookchoices[mode=two]{FDM 实际能力更差}{TDM 可用于数字传输而 FDM 不行}{FDM 技术不成熟}{TDM 能更充分地利用带宽}
+\bookquestion{在下列复用技术中，（\quad）具有动态分配时隙的功能。}
+\bookchoices[mode=four]{同步时分复用}{统计时分复用}{频分复用}{码分复用}
+\bookquestion{在下列协议中，不会发生冲突的是（\quad）。}
+\bookchoices[mode=four]{TDM}{ALOHA}{CSMA}{CSMA/CD}
+\bookquestion{在纯 ALOHA 协议中，一个站点想要发送数据时（\quad）。}
+\setcounter{wdoption}{0}
+\wdrow{\wdoptionbox{179bp}{必须等待信道空闲}\wdoptionbox{200bp}{必须等待下一个时间槽开始}}

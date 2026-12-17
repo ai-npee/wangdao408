@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.51bp,
+ every node/.style={inner sep=.6bp,outer sep=0pt,font=\wdsize{7.55}{8.2},align=center}]
+ \draw(22.3,0)rectangle(162.5,69);
+ \draw(58.65,0)--(58.65,69);
+ \draw(82.35,0)--(82.35,46) (106.25,0)--(106.25,46) (130.35,0)--(130.35,23);
+ \draw(22.3,23)--(162.5,23) (22.3,46)--(162.5,46);
+ \node[above]at(7,-7){格式};
+ \foreach\x/\num in {40.475/6,70.5/2,94.3/2,118.3/2,146.425/4}{\node[above]at(\x,-7){\num 位};}
+ \node[above,anchor=south west]at(180.7,-7){指令功能或指令类型说明};
+ \node[anchor=east]at(15.2,11.5){R 型}; \node[anchor=east]at(15.2,34.5){I 型};\node[anchor=east]at(15.2,57.5){J 型};
+ \node at(40.475,11.5){000000};\node at(70.5,11.5){rs};\node at(94.3,11.5){rt};
+ \node at(118.3,11.5){rd};\node at(146.425,11.5){op1};
+ \node at(40.475,34.5){op2};\node at(70.5,34.5){rs};\node at(94.3,34.5){rt};\node at(134.375,34.5){imm};
+ \node at(40.475,57.5){op3};\node at(110.575,57.5){target};
+ \node[anchor=west]at(168.2,11.5){R[rd] $\leftarrow$ R[rs] op1 R[rt]};
+ \node[anchor=west,align=left]at(168.2,34.5){含ALU运算、条件转移和访存\\操作3类指令};
+ \node[anchor=west]at(168.2,57.5){PC 的低 10 位 $\leftarrow$ target};
+\end{tikzpicture}%
+

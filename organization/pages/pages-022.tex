@@ -1,0 +1,36 @@
+% Source page: pages-022
+\orgcomponent{十进制数转换为任意进制数}
+\booktrack{十进制小数转换为二进制小数（2021、2022）}
+\begin{booktext}
+通常采用\bookkai{基数乘除法}，对整数部分和小数部分分别处理：
+\end{booktext}
+\begin{booksteps}
+\item \bookbold{整数部分}使用\bookkai{除基取余法}：不断除以目标进制的基数，记录余数，直至商为 0；\bookbold{最先得到的余数为最低位，最后得到的为最高位}。
+\item \bookbold{小数部分}使用\bookkai{乘基取整法}：不断乘以基数，记录整数部分，直至小数部分为 0 或达到所需精度。\bookbold{最先得到的整数为最高位，最后得到的为最低位}。
+\end{booksteps}
+\begin{booktext}
+最终将两部分的转换结果拼接，即得到目标进制数。
+\end{booktext}
+\begin{orgexample}{ex:convert-decimal}
+将十进制数 123.6875 转换为二进制数。
+\orgsolution
+整数部分（除 2 取余）：
+\begin{bookmap}
+\input{figures/decimal-integer-base}
+\end{bookmap}
+\noindent 所以，整数部分 $123=(1111011)_2$。
+
+小数部分（乘 2 取整）：
+\begin{bookmap}
+\input{figures/decimal-fraction-base}
+\end{bookmap}
+\noindent 所以，小数部分 $0.6875=(0.1011)_2$，因此，$123.6875=(1111011.1011)_2$。
+\end{orgexample}
+\booknotice{关于除基取余法和乘基取整法的原理，建议结合 $r$ 进制数的数值定义公式理解，避免死记硬背。并非所有十进制小数都能用有限位二进制小数精确表示。一个十进制小数能被有限位二进制精确表示，当且仅当它可以表示成形如 $k/2^n$ 的分数。例如，$0.3=3/10$，而 10 不是 2 的幂（其质因数包含 5），因此无法用有限位二进制精确表示。相反，任何有限位二进制小数都对应一个分母为 2 的幂的分数，因此总能精确地转换为十进制小数。这一特性在浮点数的表示与运算中尤为重要，需特别注意。}
+\booksubsection{定点数的编码表示}
+\bookpoint{真值和机器数}
+\begin{booktext}
+在日常生活中，数通常用“$+$”或“$-$”号表示正负（正号常省略），如$+15$、$-8$。这类带有符号的数称为\bookkai{真值}，即机器数所代表的实际数值。在计算机中，数的符号与数值部分一同编码：通常用“0”表示正，“1”表示负。这种将符号数字化的表示形式称为\bookkai{机器数}。
+
+例如，机器数 \bookbold{0},101（逗号仅用于分隔符号位与数值位）表示真值$+5$。
+\end{booktext}

@@ -1,0 +1,26 @@
+% Source page: pages-161
+\NetProofPage
+\noindent\hspace*{57.1bp}哪些主机能够收到？\par
+\bookquestion{一个 IPv4 分组到达这一个节点时，其首部信息（以十六进制表示）为：0x45 00 00 54 00 03 58 50 20 06 FF F0 7C 4E 03 02 B4 0E 0F 02。IP 分组的首部格式见\bookfigref{fig:ipv4-packet-format}。请回答：}
+\begin{NetPracticeSteps}
+\item 分组的源 IP 地址和目的 IP 地址各是什么（点分十进制表示法）？
+\item 该分组数据部分的长度是多少？
+\item 该分组是否已经分片？若有分片，则偏移量是多少？
+\end{NetPracticeSteps}
+\bookquestion{主机 A 的 IP 地址为 218.207.61.211，MAC 地址为 \mbox{00:1d:72:98:1d:fc}。A 收到一个帧，该帧的前 64 个字节的十六进制形式和 ASCII 形式\bookxref{fig:ch4-ipv4-problem11-hex}{如下图所示}。}
+\NetUnnumbered{figures/ch4_ipv4_problem11_hex}{fig:ch4-ipv4-problem11-hex}
+\noindent\hangindent=41bp\hangafter=1\hspace*{41bp}IP 分组的首部格式见\bookfigref{fig:ipv4-packet-format}，以太网帧的格式参见\bookxref{subsec:ethernet-ieee8023}{3.6.2 节}。问：\par
+\begin{NetPracticeSteps}
+\item 主机 A 所在网络的网关路由器的相应端口的 MAC 地址是多少？
+\item 该 IP 分组所携带的数据量为多少字节？
+\item 若该分组需要被路由器转发到一条 MTU 为 380B 的链路上，则路由器将做何种操作？
+\end{NetPracticeSteps}
+\bookquestion{某网络拓扑见\bookxref{fig:ch4-ipv4-problem12-nat}{下图}，R1 和 R2 为路由器，R2 实现了 NAT 功能，Switch 为交换机，Hub 为集线器，Web 服务器 S、主机 H1～H4 和路由器各接口的 IP 地址配置见图中标注。}
+\NetUnnumbered{figures/ch4_ipv4_problem12_nat}{fig:ch4-ipv4-problem12-nat}
+\noindent\hspace*{41bp}回答下列问题：\par
+\begin{NetPracticeSteps}
+\item R2 的 E1 接口的 IP 地址是什么？H1 配置的默认网关是什么？
+\item 假设 H1 和 R2 的 ARP 缓存初始均为空，交换机的交换表初始也为空，H1 向 H3 发送一个 IP 分组 A，H3 收到 A 后向 H1 发送一个响应 IP 分组 B，则能收到封装 A 的以太网帧的主机有哪些？能收到封装 B 的以太网帧的主机有哪些？
+\item H1 发出的封装有 HTTP 请求报文的 IP 分组 C，首部中的源 IP 地址和目的 IP 地址分别是什么？当 C 从 R2 转发出去时，首部中的源 IP 地址和目的 IP 地址分别是什么？
+\end{NetPracticeSteps}
+\bookquestion{\bookbold{【2009 统考真题】}某网络拓扑图\bookxref{fig:ch4-ipv4-problem13-lans}{如下图所示}，路由器 R1 通过接口 E1、E2 分别连接局域网 1、局域网 2，通过接口 L0 连接路由器 R2，并通过路由器 R2 连接域名服务器与互联网。R1 的 L0 接口的 IP 地址是 202.118.2.1；R2 的 L0 接口的 IP 地址是 202.118.2.2，L1 接口的 IP 地址是 130.11.120.1，E0 接口的 IP 地址是 202.118.3.1；域名服务器的 IP 地址是 202.118.3.2。}

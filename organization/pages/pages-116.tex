@@ -1,0 +1,32 @@
+\booktrack{Cache 标记信息的分析（2015、2021）}
+\begin{booktext}
+每行的标记信息通常包括：有效位、标记位、脏位和 LRU 替换位。其中，\bookbold{有效位和标记位}是所有 Cache 必须包含的；\bookbold{脏位}仅在采用回写策略时存在；\bookbold{LRU 替换位}仅在使用 LRU 算法时存在，其位数取决于组内行数。\bookfigref{fig:cache-field-composition}展示了不同映射方式下 Cache 各字段的组成与分布。
+\end{booktext}
+\bookfigure{figures/cache-field-composition}{不同映射方式下 Cache 各字段的组成与分布}{fig:cache-field-composition}
+\booktrack{标记位分析及总容量的计算（2010、2021）}
+\begin{orgexample}{ex:cache-capacity-address}
+假设某计算机的主存地址空间大小为 256MB，按字节编址，其数据 Cache 有 8 个 Cache 行，行长为 64B。请回答：
+\end{orgexample}
+\begin{booksteps}
+\item 若不考虑脏位和替换算法控制位，并采用直接映射方式，求该数据 Cache 的总容量？
+\item 若采用直接映射方式，主存地址为 3200（十进制）的主存块对应的 Cache 行号是多少？若采用 2 路组相联映射，对应的 Cache 组号及可能的行号是多少？
+\item 以直接映射方式为例，简述访存过程（设访存地址为 0123456H）。
+\end{booksteps}
+\orgsolution
+\begin{booksteps}
+\item Cache 总容量 $=$ 数据信息容量 $+$ 标记信息容量（包括有效位和标记位）。本题不考虑脏位和替换算法控制位。主存地址位数为 28 位（主存地址空间为 $256\text{MB}=2^{28}\text{B}$）；块内地址位数为 6 位（行长 $64\text{B}=2^6\text{B}$）；Cache 行号为 3 位（Cache 行数 $8=2^3$）。标记信息位数 $=28-6-3=19$ 位。每行含 1 位有效位 $+$ 19 位标记位 $=$ 20 位标记信息。每行数据部分为 $64\text{B}=512$ 位。因此，Cache 总容量为 $8\times(512+1+19)=4256$ 位。
+\item 主存地址 3200 对应的块号为 $3200\text{B}/64\text{B}=50$。在直接映射方式中，Cache 有 8 行，行号 $=50\bmod8=2$，故对应的 Cache 行号为 2。
+
+在组相联映射方式中，组内采用全相联映射，组外采用直接映射，组号 $=50\bmod4=2$，即该块可映射到第 2 组中的任意一行，对应的 Cache 行号为 4 或 5。
+\item 在直接映射方式中，28 位主存地址可分为 19 位的标记位，3 位的块号，6 位的块内地址，即 0000 0001 0010 0011 010 为标记位，001 为块号，010110 为块内地址。
+
+访存过程：根据行号 010 访问 Cache 第 2 行，比较其标记与地址高 19 位，并检查有效位：若匹配且有效位为 1，则命中，按块内地址 010110 读取数据并送至 CPU；否则未命中，从主存读取该块，写入 Cache 第 2 行，更新标记为地址高 19 位，并置有效位为 1。
+\end{booksteps}
+\begin{booktext}
+\bookkai{思考：}若 1）问中采用 2 路组相联映射方式，则 Cache 总容量是多少？结合主存与 Cache 的划分关系，推导 2 路组相联映射下的主存地址结构，并简述其访存过程。
+\end{booktext}
+\booksubsection{Cache 的应用}\label{subsec:cache-application}
+\orgcomponent{分离 Cache}
+\booktrack{采用分离的指令与数据 Cache 的目的（2014）}
+\begin{booktext}
+随着指令流水技术的发展，现代处理器通常将指令 Cache 和数据 Cache 分开设计，形成

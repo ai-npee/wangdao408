@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.64bp,>=Stealth,t/.style={inner sep=0bp,font=\fontsize{7.7bp}{8.5bp}\selectfont}]
+\foreach \start/\a/\b/\c/\d/\e in {0/10/15/7/12/20,195.5/1000/7000/2500/4000/8500}{
+\begin{scope}[shift={(\start,0)}]
+ \node[t]at(34.5,0){控制寄存器};
+ \draw (0,7)rectangle(69,18) (34.5,7)--(34.5,18);
+ \node[t]at(132.5,12.5){逻辑地址};
+ \draw (104,29.5)rectangle(173,40.5) (138.5,29.5)--(138.5,40.5);
+ \foreach \x/\v in {109.5/15,132/11,144/10,168.5/0}{\node[t]at(\x,24.8){\v};}
+ \node[t]at(121.3,35){3}; \node[t]at(155.8,35){586};
+ \draw[->] (51.8,18)--(69.2,63.5);
+ \draw[->] (121.3,40.5)--(121.3,49.4)--(66,49.4)..controls(64.5,46.7)and(61,46.7)..(60.3,49.4)--(60.3,102.9)--(69.2,102.9);
+ \draw (69.2,63.5)rectangle(103.5,120.5);
+ \foreach \i/\v in {0/\a,1/\b,2/\c,3/\d,4/\e}{
+  \node[t]at(86.35,{69.2+11.4*\i}){\v};
+ }
+ \foreach \i in {1,...,4}{\draw(69.2,{63.5+11.4*\i})--(103.5,{63.5+11.4*\i});}
+ \draw[->] (103.5,103.4)--(126.5,103.4); \draw (126.5,98)rectangle(161,108.8);
+ \node[t]at(143.7,92){物理地址};
+\end{scope}
+}
+\end{tikzpicture}

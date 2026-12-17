@@ -1,0 +1,40 @@
+\begin{booktext}
+\noindent 为避免错误执行后续指令，可在分支指令后插入 $C$ 条 nop 指令，如\booktabref{tab:pipeline-control-nop} 所示。
+\end{booktext}
+\begin{bookannotatedcode}
+I1   loop:add R1,R1,1                 #(R1)+1¤ensuremath«¤to»R1
+I2   bne R1,R2,loop                   #if(R1)!=(R2) goto loop
+\end{bookannotatedcode}
+\orgbooktable{用插入空操作的办法解决控制冲突}{tab:pipeline-control-nop}{%
+\setlength{\tabcolsep}{2.7bp}
+\begin{tabular}{c|*{9}{c|}c}
+\toprule
+\raisebox{-5.4bp}[0pt][0pt]{指\quad 令}&\multicolumn{10}{c}{时钟周期}\\\cline{2-11}
+\makebox[43bp]{}&\makebox[31bp]{\bfseries1}&\makebox[31bp]{\bfseries2}&\makebox[31bp]{\bfseries3}&\makebox[31bp]{\bfseries4}&\makebox[31bp]{\bfseries5}&\makebox[31bp]{\bfseries6}&\makebox[31bp]{\bfseries7}&\makebox[31bp]{\bfseries8}&\makebox[31bp]{\bfseries9}&\makebox[31bp]{\bfseries10}\\\midrule
+add&IF&ID&EX&MEM&WB&&&&&\\\hline
+bne&&IF&ID&EX&MEM&WB&&&&\\\hline
+add&&&&&&IF&ID&EX&MEM&WB\\\bottomrule
+\end{tabular}}
+\begin{booktext}
+解决控制冒险的主要方法包括：
+\end{booktext}
+\begin{booksteps}
+\item \bookbold{延迟分支处理：}对于由分支指令引起的冲突，可由软件在分支指令后插入若干 nop 指令，或由硬件自动阻塞（插入气泡）。插入 nop 指令的数量等于分支延迟周期数。
+\item \bookbold{分支预测技术：}尽早生成转移目标地址并预测转移方向，以减少流水线清空。\bookkai{静态预测}采用简单规则，总是预测转移发生或不发生；\bookkai{动态预测}根据程序运行时的转移历史动态调整预测策略，准确率更高。若预测错误，则需清空已进入流水线的错误路径指令，并从正确目标地址重新取指；若分支延迟周期数为 3，此时将损失 3 个时钟周期。
+\end{booksteps}
+\booknotice{Cache 缺失、中断或异常的发生也会引起流水线阻塞。}
+\booksubsection{高级流水线技术}\label{subsec:advanced-pipeline}
+\begin{booktext}
+有两种主要策略可用于提升指令级并行度：一是\bookkai{多发射技术}，通过配置多个内部功能部件，使流水线在每个时钟周期能同时处理多条指令，处理器一次可发射多条指令进入流水线执行；二是\bookkai{超流水线技术}，通过增加流水线级数，使更多指令在流水线中重叠执行。
+\end{booktext}
+\bookpoint{超标量流水线技术（动态多发射）}
+\booktrack{超标量流水线的特性（2017）}
+\begin{booktext}
+每个时钟周期可并发发射多条独立指令，为此需配置多个功能部件，如\bookfigref{fig:superscalar-pipeline} 所示。在简单的超标量处理器中，指令按顺序发射。但为了提升并行性能，多数现代超标量处理器结合动态调度技术（如动态分支预测等），支持\bookkai{乱序执行}，即指令的执行顺序可不同于程序顺序。
+\end{booktext}
+\bookfigure{figures/superscalar-pipeline}{超标量流水线技术}{fig:superscalar-pipeline}
+\bookpoint{超长指令字技术（静态多发射）}
+\begin{booktext}
+由编译器挖掘指令间的并行性，并将多条可并行执行的指令打包成一条\bookbold{超长指令字}，其中包含多个操作码字段，分别控制不同的处理部件。由于并行性由软件静态确定，控制相对简单。
+\end{booktext}
+

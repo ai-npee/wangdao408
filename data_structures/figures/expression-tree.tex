@@ -1,0 +1,16 @@
+\begin{tikzpicture}[ds list diagram,
+ ds op/.style={circle,draw,line width=.8bp,minimum size=14.5bp,font=\fontsize{7.6bp}{9bp}\selectfont\ttfamily}]
+\node[ds op](root)at(57,74){-};
+\node[ds op](sum)at(23,55){+};
+\node[ds op](div)at(90,55){/};
+\node[ds op](a)at(6,37){A};
+\node[ds op](prod)at(39,37){*};
+\node[ds op](e)at(74,37){E};
+\node[ds op](f)at(107,37){F};
+\node[ds op](b)at(23,19){B};
+\node[ds op](diff)at(56,19){-};
+\node[ds op](c)at(39,1){C};
+\node[ds op](d)at(73,1){D};
+\draw (root)--(sum) (root)--(div) (sum)--(a) (sum)--(prod)
+  (div)--(e) (div)--(f) (prod)--(b) (prod)--(diff) (diff)--(c) (diff)--(d);
+\end{tikzpicture}%

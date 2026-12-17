@@ -1,0 +1,45 @@
+\bookchoices[mode=two]{存储器地址寄存器}{指令寄存器}{地址译码器}{程序计数器}
+\bookquestion{以下关于计算机系统的概念中，正确的是（\quad）。}\label{ex:cpu-arch-q20}
+\begin{orgromanlist}
+\item CPU 不包括地址译码器
+\item CPU 的程序计数器中存放的是操作数地址
+\item CPU 中决定指令执行顺序的是程序计数器
+\item CPU 的状态寄存器对用户是完全透明的
+\end{orgromanlist}
+\bookchoices[mode=four]{I、III}{III、IV}{II、III、IV}{I、III、IV}
+\bookquestion{间址周期结束后，CPU 内寄存器 MDR 中的内容为（\quad）。}\label{ex:cpu-arch-q21}
+\bookchoices[mode=four]{指令}{操作数地址}{操作数}{无法确定}
+\bookquestion{【2010 统考真题】下列寄存器中，汇编语言程序员可见的是（\quad）。}\label{ex:cpu-arch-q22}
+\bookchoices[mode=two]{存储器地址寄存器（MAR）}{程序计数器（PC）}{存储器数据寄存器（MDR）}{指令寄存器（IR）}
+\bookquestion{【2016 统考真题】某计算机的主存储器空间为 4GB，字长为 32 位，按字节编址，采用 32 位字长指令字格式。若指令按字边界对齐存放，则程序计数器（PC）和指令寄存器（IR）的位数至少分别是（\quad）。}\label{ex:cpu-arch-q23}
+\bookchoices[mode=four]{30, 30}{30, 32}{32, 30}{32, 32}
+\bookquestion{【2020 统考真题】下列给出的部件中，其位数（宽度）一定与机器字长相同的是（\quad）。}\label{ex:cpu-arch-q24}
+\orgromanitems{ALU}{指令寄存器}{通用寄存器}{浮点寄存器}
+\bookchoices[mode=four]{仅 I、II}{仅 I、III}{仅 II、III}{仅 II、III、IV}
+\booksubsection{答案与解析}\label{subsec:cpu-architecture-answers}
+\orgquestiongroup{单项选择题}
+\setcounter{organswer}{0}
+\organswer{D}{ex:cpu-arch-q01}
+\begin{booktext}
+CPU 的基本功能包括：通过时序控制协调指令执行节奏，响应并处理异常与中断事件，以及利用 ALU 执行算术与逻辑运算。数据存储由主存、Cache 等存储器承担；CPU 仅包含少量寄存器用于临时暂存，不负责持久性或主体数据存储，因此不属于其基本功能，选项 D 错误。
+\end{booktext}
+\organswer{D}{ex:cpu-arch-q02}
+\begin{booktext}
+存放指令的寄存器是指令寄存器，选项 A 错误。存放程序状态字的寄存器是程序状态字寄存器，选项 B 错误。通用寄存器本身并不一定具有计数逻辑和移位逻辑功能，选项 C 错误。
+\end{booktext}
+\organswer{A}{ex:cpu-arch-q03}
+\begin{booktext}
+指令寄存器用于存放当前正在执行的指令。
+\end{booktext}
+\organswer{B}{ex:cpu-arch-q04}
+\begin{booktext}
+程序计数器用于存放下一条指令在主存储器中的地址，具有地址自增功能。
+\end{booktext}
+\organswer{B}{ex:cpu-arch-q05}
+\begin{booktext}
+指令寄存器用于存放当前正在执行的指令；程序计数器用于存放下一条指令的地址；地址寄存器用于暂存指令或数据的地址；程序状态字寄存器用于保存系统的运行状态。条件转移指令执行时，需要对标志寄存器的内容进行测试，判断是否满足转移条件。
+\end{booktext}
+\organswer{C}{ex:cpu-arch-q06}
+\begin{booktext}
+对汇编语言程序员透明是指无法通过汇编指令直接访问或修改。指令寄存器由硬件自动加载，程序员不可读/写，故完全透明，选项 C 正确。程序计数器可通过转移/调用间接控制，通用寄存器可直接使用，二者均不透明。状态寄存器部分标志位可被条件指令使用或读取，是半透明的。
+\end{booktext}

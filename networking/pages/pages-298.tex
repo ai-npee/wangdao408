@@ -1,0 +1,23 @@
+% Source page: pages-298
+\NetProofPage
+\NetUnnumbered{figures/http_app3_ethernet_header}{fig:http-app3-ethernet-header}
+\NetUnnumbered{figures/http_app3_ip_header}{fig:http-app3-ip-header}
+\bookquestion{【2021 统考真题】某网络拓扑如\bookxref{fig:http-app4-network}{下图}所示，以太网交换机 S 通过路由器 R 与 Internet 互连。路由器部分接口、本地域名服务器、H1、H2 的 IP 地址和 MAC 地址如图中所示。在 \(t_0\) 时刻 H1 的 ARP 表和 S 的交换表均为空，H1 在此刻利用浏览器通过域名 www.abc.com 请求访问 Web 服务器，在 \(t_1\) 时刻（\(t_1>t_0\)）S 第一次收到了封装 HTTP 请求报文的以太网帧，假设从 \(t_0\) 到 \(t_1\) 期间网络未发生任何与此次 Web 访问无关的网络通信。}
+\NetUnnumbered{figures/http_app4_network}{fig:http-app4-network}
+\wdrow{请回答下列问题。}
+\begin{NetPracticeSteps}
+\item 从 \(t_0\) 到 \(t_1\) 期间，H1 除了 HTTP，还运行了哪个应用层协议？从应用层到数据链路层，该应用层协议报文是通过哪些协议进行逐层封装的？
+\item 若 S 的交换表结构为<MAC 地址，端口>，则 \(t_1\) 时刻 S 交换表的内容是什么？
+\item 从 \(t_0\) 到 \(t_1\) 期间，H2 至少接收到几个与此次 Web 访问相关的帧？接收的是什么帧？帧的目的 MAC 地址是什么？
+\end{NetPracticeSteps}
+\booksubsection{答案与解析}
+\NetSingleHeading
+\bookquestion{C}
+\begin{booktext}
+DNS 采用 UDP 来传送数据，UDP 是一种面向无连接的协议。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+建立浏览器与服务器之间的连接需要知道服务器的 IP 地址和端口号（80 端口是熟知端口），而访问站点时浏览器从用户那里得到的是 WWW 站点的域名，所以浏览器必须首先向 DNS 请求
+\end{booktext}
+

@@ -1,0 +1,34 @@
+% Source page: pages-061. The node type listing is owned by pages-060.
+\DSAnswerStep{算法实现如下：}
+\begin{bookcode}
+void func (PNODE h,int n){
+    PNODE p=h,r;
+    int *q,m;
+    q=(int *)malloc(sizeof(int)*(n+1)); //申请 n+1 个位置的辅助空间
+    for(int i=0;i<n+1;i++)               //数组元素初值置 0
+        *(q+i)=0;
+    while(p->link!=NULL){
+        m=p->link->data>0? p->link->data:-p->link->data;
+        if(*(q+m)==0){                    //判断该结点的 data 是否已出现过
+            *(q+m)=1;                     //首次出现
+            p=p->link;                    //保留
+        }
+        else{                             //重复出现
+            r=p->link;                    //删除
+            p->link=r->link;
+            free(r);
+        }
+    }
+    free(q);
+}
+\end{bookcode}
+\DSAnswerStep{参考答案所给算法的时间复杂度为 $O(m)$，空间复杂度为 $O(n)$。}
+\end{dsanswersteps}
+\bookanswer{【解答】}\label{a:linked-applied-20}
+\begin{dsanswersteps}
+\DSAnswerStep{算法的基本设计思想：}
+\begin{booktext}
+先观察 $L=(a_1,\allowbreak a_2,\allowbreak a_3,\allowbreak\cdots,\allowbreak a_{n-2},\allowbreak a_{n-1},\allowbreak a_n)$ 和 $L'=(a_1,\allowbreak a_n,\allowbreak a_2,\allowbreak a_{n-1},\allowbreak a_3,\allowbreak a_{n-2},\allowbreak\cdots)$，发现 $L'$ 是由 $L$ 摘取第一个元素，再摘取倒数第一个元素……依次合并而成的。为了方便链表后半段取元素，需要先将 $L$ 后半段原地逆置［题目要求空间复杂度为 $O(1)$，不能借助栈］，否则每取最后一个结点都需要遍历一次链表。\bookcircled{1}\enspace 先找出链表 $L$ 的中间结点，为此设置两个指针\texttt{p}和\texttt{q}，指针\texttt{p}每次走一步，指针\texttt{q}每次走两步，当指针\texttt{q}到达链尾时，指针\texttt{p}正好在链表的中间结点；\bookcircled{2}\enspace 然后将 $L$ 的后半段结点原地逆置。\bookcircled{3}\enspace 从单链表前后两段中依次各取一个结点，按要求重排。
+\end{booktext}
+\DSAnswerStep{算法实现如下：}
+\bookcodefile{listings/linked-reorder-in-place.c}

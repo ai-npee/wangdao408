@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.3}{9.2},line width=.68bp,>={Stealth[length=4bp,width=3.25bp]},darr/.style={dashed,->}]
+\path[use as bounding box] (-7,-25) rectangle (202,105);
+\draw (36,92) rectangle (89,105);
+\node at (62.5,98.5){除数寄存器Y};
+\draw (10,75)--(33,75)--(41,69)--(49,75)--(72,75)--(60,52)--(22,52)--cycle;
+\node at (41,61){32位ALU};
+\draw[->] (62.5,92)--(62.5,75);
+\draw[->] (0,-1)--(0,94)--(20,94)--(20,75);
+\draw[->] (41,52)--(41,32);
+\draw (8,20) rectangle (125,32);
+\draw[dashed] (60,20)--(60,32);
+\node[font=\wdsize{6.9}{9}] at (34,26){余数寄存器R};
+\node[font=\wdsize{6.9}{9}] at (92.5,26){余数/商寄存器Q};
+\draw (41,20)--(41,2)--(0,2);
+\draw[->] (0,2)--(175,2)--(175,15.5);
+\draw[->] (181,2)--(181,15.5);
+\draw[rounded corners=10bp] (155,15.5) rectangle (200,37);
+\node at (177.5,26){控制逻辑};
+\draw[darr] (177,37)--(177,65)--(67,65);
+\draw[darr] (155,29)--(125,29);
+\draw[darr] (155,24)--(125,24);
+\foreach \x/\y in {20/85,62.5/84,41/43,41/10}{\draw[line width=.45bp] (\x-3.5,\y+3.5)--(\x+3.5,\y-3.5); \node[anchor=west,inner sep=0] at (\x+4,\y+.6){32};}
+\node[anchor=west,inner sep=0] at (73,70){ALUop};
+\node at (141,36){左移};
+\node at (141,15.8){写使能};
+\node at (97,13){32位};
+\node[anchor=west,inner sep=.5bp] at (183,5){时钟};
+\node at (100,-13){(b)};
+\end{tikzpicture}

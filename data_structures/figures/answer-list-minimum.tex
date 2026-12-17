@@ -1,0 +1,13 @@
+\begin{tikzpicture}[ds list diagram]
+\DSListNode{0}{0}{head}{}
+\DSListNode{63}{0}{$a_1$}{}
+\DSListNode{135}{0}{$a_{i-1}$}{}
+\DSListNode{197}{0}{$a_i$}{}
+\DSListNode{270}{0}{$a_n$}{end}
+\node at(-22,0){\texttt{L}};\draw[->](-18,0)--(0,0);
+\draw[->](44,0)--(63,0);\draw[->](179,0)--(197,0);
+\draw[->,dashed](115,0)--(135,0);\draw[->,dashed](248,0)--(270,0);
+\foreach \x/\y/\a in {149/25/pre,165/32/minpre,211/25/p,227/32/minp}{
+ \node at(\x,\y){\texttt{\a}};\draw[->](\x,\y-4)--(\x,7);
+}
+\end{tikzpicture}%

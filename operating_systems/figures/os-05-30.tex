@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.64bp,t/.style={font=\fontsize{7.55bp}{8.5bp}\selectfont,inner sep=0bp},>=Stealth]
+\draw[dashed](0,0)rectangle(253,71.2); \node[t,anchor=west]at(0,-7){固态硬盘（SSD）};
+\draw(4.8,33.2)rectangle(248.1,66.3);
+\node[t,anchor=west]at(6,27.4){闪存};
+\draw(96.3,4.3)rectangle(156.4,20.5); \node[t]at(126.35,12.4){闪存翻译层};
+\draw[<->](126.35,20.5)--(126.35,33.2);
+\fill(98,-27)rectangle(156,-20.4);
+\fill(123.6,-20.4)--(130.2,-20.4)--(130.2,-6.9)--(133.4,-6.9)--(126.9,-.6)--(120.4,-6.9)--(123.6,-6.9)--cycle;
+\node[t,anchor=west]at(98,-32.2){I/O总线}; \node[t,anchor=west]at(136,-11.3){读写逻辑磁盘块};
+\foreach \x/\nm in {10.3/块0,134.5/{块\(B-1\)}}{
+ \draw(\x,45.6)rectangle({\x+107.9},62.2);
+ \node[t,anchor=west]at(\x,39.6){\nm};
+ \draw({\x+3.9},49.1)rectangle({\x+56.9},58.9);
+ \draw({\x+30.4},49.1)--({\x+30.4},58.9);
+ \draw({\x+78.7},49.1)rectangle({\x+105.2},58.9);
+ \node[t]at({\x+17.15},54){页0}; \node[t]at({\x+43.65},54){页1};
+ \node[t]at({\x+68.9},54){\(\cdots\)}; \node[t]at({\x+91.95},54){页\(P-1\)};
+}
+\node[t]at(126.3,54){\(\cdots\)};
+\end{tikzpicture}

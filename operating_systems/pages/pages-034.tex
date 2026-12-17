@@ -1,0 +1,42 @@
+% Source page: pages-034
+说内核的服务越少内核越稳定，所以说法 III 错误。而说法 II、IV 正是微内核结构的优点。
+\end{booktext}
+\osanswer{C}\label{ans:os-vm-architecture-claims}
+\begin{booktext}
+Windows 是融合了宏内核和微内核的操作系统，说法 I 错误。说法 II 描述的是层次化架构的原则。微内核架构将操作系统的核心功能和其他服务分离，使不同的服务可在不同的处理器上并行执行，提高了系统的并发性和可扩展性；微内核架构可以方便地实现进程间的通信和同步，支持服务器之间的消息传递和远程过程调用，使得分布式系统的开发和管理更简单和高效，说法 III 正确。添加系统服务时不必修改内核，这就使得微内核架构的可扩展性和灵活性更强；微内核架构的主要问题是性能问题，“使系统更高效”显然错误。
+\end{booktext}
+\osanswer{B}\label{ans:os-vm-micro-false}
+\begin{booktext}
+微内核会增加一些开销，如上下文切换、消息传递、数据拷贝等。这些开销会降低操作系统的执行效率，尤其是对一些频繁调用的服务。选项 A、C、D 均正确。
+\end{booktext}
+\osanswer{C}\label{ans:os-vm-exokernel}
+\begin{booktext}
+在拥有外核的操作系统中，外核只负责硬件资源的分配、回收、保护等，进程管理相关的工作仍然由内核负责。
+\end{booktext}
+\osanswer{C}\label{ans:os-vm-boot-description}
+\begin{booktext}
+常驻内存的只是操作系统内核，其他部分仅在需要时才调入。
+\end{booktext}
+\osanswer{C}\label{ans:os-vm-boot-chip}
+\begin{booktext}
+BIOS（基本输入/输出系统）是一组固化在主板的 ROM 芯片上的程序，它包含系统设置程序、基本输入/输出程序、开机自检程序和系统启动自举程序等。
+\end{booktext}
+\osanswer{D}\label{ans:os-vm-boot-location}
+\begin{booktext}
+操作系统的引导程序位于磁盘活动分区的引导扇区中。引导程序分为两种：一种是位于 ROM 中的自举程序（BIOS 的组成部分），用于启动具体的设备；另一种是位于装有操作系统硬盘的活动分区的引导扇区中的引导程序（称为启动管理器），用于引导操作系统。
+\end{booktext}
+\osanswer{B}\label{ans:os-vm-boot-stages}
+\begin{booktext}
+在操作系统引导过程中，BIOS 执行硬件自检后，仅加载主引导记录（MBR）到内存中并执行；MBR 位于硬盘首扇区，通过解析分区表定位活动分区，并加载其分区引导记录（PBR）；PBR 负责加载启动管理器，而不由 BIOS 直接加载；内核初始化阶段除加载设备驱动外，还需要初始化进程控制块、调度队列和空闲进程等调度相关数据结构。综上，仅选项 B 正确。
+\end{booktext}
+\osanswer{A}\label{ans:os-vm-boot-partition}
+\begin{booktext}
+BIOS 将控制权交给排在首位的启动设备后，CPU 将该设备主引导扇区的内容［主引导记录（MBR）］加载到内存中，然后由 MBR 检查分区表，查找活动分区，并将该分区的引导扇区的内容［分区引导记录（PBR）］加载到内存加以执行。
+\end{booktext}
+\osanswer{A}\label{ans:os-vm-implementation}
+\begin{booktext}
+软件能实现的功能也能由硬件实现，因为虚拟机软件能实现的功能也能由硬件实现，软件和硬件的分界面是系统结构设计者的任务，说法 I 和 II 正确。实现真正并行的是多核处理机，多台虚拟机同时运行在同一物理机器上，类似于多个程序运行在同一个系统中。
+\end{booktext}
+\osanswer{B}\label{ans:os-vm-workstation}
+\begin{booktext}
+VMware Workstation 虚拟机属于第二类虚拟机管理程序，若真实硬件直接执行虚拟机中的敏感指令，则该指令非法时可能导致宿主操作系统崩溃，而这是不可能的，实际上是由第二类虚拟机管理程序模拟真实硬件环境。虚拟机看起来和真实物理计算机没什么两样，因此当然可以安装多个操作系统。VMware Workstation 就是一个安装在计算机上的程序，在创建虚拟机时，会为该%

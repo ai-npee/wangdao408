@@ -1,0 +1,36 @@
+% Source page: pages-319; open addressing, four probe sequences and chaining.
+\booktrack{冲突处理方法的特点（2025）}
+\bookpoint{开放定址法}\label{pt:hash-open-addressing}
+\begin{booktext}
+开放定址法是指散列表中的所有空闲地址均可用于存放任意关键字（无论是否与其同义）。其地址探测序列由如下递推公式给出：
+\[\booktarget{eq:hash-open-address-probe}H_i=(H(\mathrm{key})+d_i)\mathbin{\%}m\]
+其中，$H(\mathrm{key})$为散列函数；$d_i$ 为第 $i$ 次探测的增量，$i=1,2,\cdots,k$（$k\le m-1$）；$m$ 为散列表表长。
+
+一旦选定增量序列，对应的冲突处理方法即被确定。常见的增量序列取法有以下四种。
+\end{booktext}
+\booktrack{堆积现象导致的结果（2014）}
+\begin{dsanswersteps}
+\begin{dsflowanswerstep}
+{\kaishu 线性探测法}，也称线性探测再散列法。增量序列 $d_i=1,2,\cdots,m-1$。\newline
+其特点是：冲突发生时，顺序查看表中下一个单元；若探测到表尾地址 $m-1$，则下一个探测地址回绕至表首地址 0，如此循环，直到找到一个空闲单元（只要表未满，必能找到）。\newline
+然而，线性探测法容易引发“聚集（或称堆积）”现象：原本映射到地址 $i$ 的同义词被存入 $i+1$，而本应存入 $i+1$ 的元素则被迫占用 $i+2$，以此类推。这会导致大量元素在相邻地址上堆积，显著降低查找效率。
+\end{dsflowanswerstep}
+\begin{dsflowanswerstep}
+{\kaishu 平方探测法}，也称二次探测法。增量序列 $d_i=1^2,-1^2,2^2,-2^2,\cdots,k^2,-k^2$ （$k\le m/2$）。\newline
+其中，散列表长度 $m$ 必须是一个形如 $4k+3$ 的素数。\newline
+平方探测法能有效避免“堆积”问题，是一种较好的冲突处理方法。其缺点是无法探测散列表中的所有位置，但至少可以覆盖一半的地址空间。
+\end{dsflowanswerstep}
+\begin{dsflowanswerstep}
+{\kaishu 双散列法}。增量序列 $d_i=iH_2(\mathrm{key})$。\newline
+该方法需使用两个散列函数。当通过第一个散列函数 $H(\mathrm{key})$得到的地址发生冲突时，利用第二个散列函数 $H_2(\mathrm{key})$计算地址增量。其探测序列为：
+\end{dsflowanswerstep}
+\[\booktarget{eq:hash-double-probe}H_i=(H(\mathrm{key})+iH_2(\mathrm{key}))\mathbin{\%}m\]
+\noindent\hspace*{36bp}其中，初始探测位置 $H_0=H(\mathrm{key})\mathbin{\%}m$。$i=0,1,2,\cdots$ 表示探测序号。\par
+\DSAnswerStep{{\kaishu 伪随机序列法}。增量序列由一个伪随机数生成器产生，即 $d_i=$ 第 $i$ 个伪随机数。}
+\end{dsanswersteps}
+\booktrack{散列表中删除部分元素后的查找效率分析（2023）}
+\booknotice{采用开放定址法时，不能直接物理删除表中已有元素。否则，可能截断其他同义词的查找路径，导致查找失败。正确的做法是：对被删元素所在位置设置一个删除标记，实现逻辑删除。但该方法的副作用是：经过多次删除后，散列表看似已满，但实际上有许多位置未被利用。}
+\bookpoint{拉链法（链接法，chaining）}\label{pt:hash-chaining}
+\begin{dssidetext}[258bp]
+为了处理冲突，可将散列到同一地址的所有\textbf{同义词}组织成一个链表。每个链表由其对应的散列地址唯一确定。具体而言，若散列地址为 $i$，则该同义词链表的头指针存放在散列表的第 $i$ 个单元中。因此，查找、插入和删除操作主要在相应的同义词链表中进行。拉链法特别适用于需要频繁执行插入和删除操作的场景。例如，关键字序列 $\{19,14,23,01,68,20,84,27,55,11,10,79\}$，散列函数 $H(\mathrm{key})=\mathrm{key}\mathbin{\%}13$，采用拉链法处理冲突，建立的表如\bookfigref{fig:hash-chained-table} 所示。
+\end{dssidetext}\DSSideFigure[155bp]{figures/hash-chained-table}{拉链法处理冲突的散列表}{fig:hash-chained-table}

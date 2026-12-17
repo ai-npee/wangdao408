@@ -1,0 +1,39 @@
+% Source page: pages-008
+\begin{tikzpicture}[x=1bp,y=-1bp,>=Stealth,line width=.54bp, font=\fontsize{7}{8.5}\selectfont,
+ every node/.style={inner sep=.7bp}]
+\path[use as bounding box](0,0)rectangle(405,119);
+\draw[->](5,56)--(5,89);\node at(5,97){时间};
+\foreach \x in {39,158,301}{
+ \draw(\x,12)--(\x,104) ({\x+33},12)--({\x+33},104) ({\x+66},12)--({\x+66},104);
+ \node at(\x,7){A};\node at({\x+33},7){路由器};\node at({\x+66},7){B};
+ \node[align=right,anchor=east] at({\x-3},24){发送时延1\\0.08ms};
+}
+\begin{scope}[shift={(39,0)}]
+\filldraw[fill=black!16](0,16)rectangle(33,39);
+\filldraw[fill=black!16](33,39)rectangle(66,69);
+\draw[decorate,decoration={brace,amplitude=2bp}](0,39)--(0,16);
+\draw[decorate,decoration={brace,amplitude=2bp}](33,69)--(33,39);
+\node at(16.5,27.5){分组};\node at(49.5,54){分组};
+\node[align=right,anchor=east]at(30,50){发送时延2\\0.1ms};
+\end{scope}
+\foreach \x/\sy in {158/47,301/59}{
+ \begin{scope}[shift={(\x,0)}]
+ \filldraw[fill=black!14](0,16)--(33,24)--(33,48)--(0,39)--cycle;
+ \filldraw[fill=black!14](33,\sy)--(66,{\sy+14})--(66,{\sy+43})--(33,{\sy+28})--cycle;
+ \node[rotate=-13] at(16.5,32){分组};\node[rotate=-24]at(50,{\sy+21}){分组};
+ \draw[densely dashed](0,16)--(33,16) (33,\sy)--(66,\sy);
+ \draw[decorate,decoration={brace,amplitude=1.5bp}](33,16)--(33,24);
+\draw[decorate,decoration={brace,amplitude=1.5bp}](66,\sy)--(66,{\sy+14});
+\ifnum\sy=59\draw[decorate,decoration={brace,amplitude=1.5bp}](33,48)--(33,59);\fi
+\node[align=left,anchor=west]at(36,20){传播时延1\\0.01ms};
+ \node[align=right,anchor=east]at(31,{\sy+10}){发送时延2\\0.1ms};
+ \node[align=left,anchor=west]at(69,{\sy+5}){传播时延2\\0.05ms};
+ \draw[decorate,decoration={brace,amplitude=2bp}](0,39)--(0,16);
+ \draw[decorate,decoration={brace,amplitude=2bp}](33,{\sy+28})--(33,\sy);
+ \end{scope}
+}
+\node[align=left,anchor=west]at(338,46){排队和处理时延\\0.04ms};
+\node at(72,113){\booksubfig{场景一}};
+\node at(191,113){\booksubfig{场景二}};
+\node at(334,113){\booksubfig{场景三}};
+\end{tikzpicture}

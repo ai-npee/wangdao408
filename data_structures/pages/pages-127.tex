@@ -1,0 +1,35 @@
+% Source page: pages-127
+\bookquestion{\bookkai{对于一棵具有 $n$ 个结点、度为 4 的树来说，（\quad）。}}
+\bookchoices[mode=two]{\bookkai{树的高度至多是 $n-3$}}{\bookkai{树的高度至多是 $n-4$}}{\bookkai{第 $i$ 层上至多有 $4(i-1)$ 个结点}}{\bookkai{至少在某一层上正好有 4 个结点}}
+\bookquestion{\bookkai{度为 4、高度为 $h$ 的树，（\quad）。}}
+\bookchoices[mode=two]{\bookkai{至少有 $h+3$ 个结点}}{\bookkai{至多有 $4h-1$ 个结点}}{\bookkai{至多有 $4h$ 个结点}}{\bookkai{至少有 $h+4$ 个结点}}
+\bookquestion{\bookkai{假定一棵度为 3 的树中，结点数为 50，则其最小高度为（\quad）。}}
+\bookchoices[mode=two]{3}{4}{5}{6}
+\DSLongQuestion{设有一棵度为 3 的树，其中度为 3 的结点数 $n_3=2$，度为 2 的结点数 $n_2=1$，叶结点数 $n_0=6$，则该树的结点总数为（\quad）。}
+\bookchoices[mode=two]{12}{9}{10}{\bookkai{$\geq9$ 的任意整数}}
+\DSLongQuestion{设一棵 $m$ 叉树中有 $N_1$ 个度数为 1 的结点，$N_2$ 个度数为 2 的结点……$N_m$ 个度数为 $m$ 的结点，则该树中共有（\quad）个叶结点。}
+\bookchoices[mode=four]{$\displaystyle\sum_{i=1}^m(i-1)N_i$}{$\displaystyle\sum_{i=1}^mN_i$}{$\displaystyle\sum_{i=2}^m(i-1)N_i$}{$\displaystyle\sum_{i=2}^m(i-1)N_i+1$}
+\DSLongQuestion{【2010 统考真题】在一棵度为 4 的树 $T$ 中，若有 20 个度为 4 的结点，10 个度为 3 的结点，1 个度为 2 的结点，10 个度为 1 的结点，则树 $T$ 的叶结点数是（\quad）。}
+\bookchoices[mode=four]{41}{82}{113}{122}
+\DSLongQuestion{【2016 统考真题】若森林 $F$ 有 15 条边、25 个结点，则 $F$ 包含树的个数是（\quad）。}
+\bookchoices[mode=four]{8}{9}{10}{11}
+\Needspace{62bp}
+\bookgroup{综合应用题}
+\DSLongQuestion{含有 $n$ 个结点的三叉树的最小高度是多少？}
+\DSLongQuestion{已知一棵度为 4 的树中，度为 $0,1,2,3$ 的结点数分别为 $14,4,3,2$，求该树的结点总数 $n$ 和度为 4 的结点数，并给出推导过程。}
+\DSLongQuestion{已知一棵度为 $m$ 的树中，有 $n_1$ 个度为 1 的结点，有 $n_2$ 个度为 2 的结点……有 $n_m$ 个度为 $m$ 的结点，问该树有多少个叶结点？}
+\Needspace{75bp}
+\booksubsection{答案与解析}\label{subsec:trees-basics-answers}
+\bookgroup{单项选择题}
+\bookanswer{D}
+\begin{booktext}
+树是一种分层结构，它特别适合组织那些具有分支层次关系的数据。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+除根结点外，其他每个结点都是某个结点的孩子，因此树中所有结点的度数加 1 等于结点数，即所有结点的度数之和等于总结点数减 1。这是一个重要的结论，做题时经常用到。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+树的路径长度是指树根到每个结点的路径长的总和，根到每个结点的路径长度的最大值应是树的高度减 1。注意与哈夫曼树的带权路径长度相区别。
+\end{booktext}

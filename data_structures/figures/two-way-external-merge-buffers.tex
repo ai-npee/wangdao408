@@ -1,0 +1,5 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,font=\wdsize{8}{9},every node/.style={draw,rectangle,minimum width=50bp,minimum height=14bp,inner sep=0pt},line width=.65bp]
+\node(in1)at(0,13){输入缓冲区1};\node(in2)at(0,-9){输入缓冲区2};\node(out)at(72,1.5){输出缓冲区};
+\draw[->](in1.east)-|([xshift=-18bp]out.north);
+\draw[->](in2.east)-|([xshift=-11bp]out.south);
+\end{tikzpicture}

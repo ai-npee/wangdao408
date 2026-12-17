@@ -1,0 +1,47 @@
+% Printed body page 73, continues the first comprehensive solution.
+偏置值为 127，所以阶码的十进制真值为 $31-127=-96$。
+
+因为尾数为 1.11011111100000000000000。IEEE 754 标准中的尾数用原码表示，且采用隐藏尾数最高数位 1 的方法，隐藏的 1 是一位整数。所以尾数真值为
+\[
+1+2^{-1}+2^{-2}+2^{-4}+2^{-5}+2^{-6}+2^{-7}+2^{-8}+2^{-9}
+\]
+因为符号为 1，表示这个浮点数是个负数。所以单精度浮点数的真值为
+\[
+-(1+2^{-1}+2^{-2}+2^{-4}+2^{-5}+2^{-6}+2^{-7}+2^{-8}+2^{-9})\times2^{-96}
+\]
+\end{booksteps}
+\organswer{【解答】}{ex:float-practice02}
+\begin{booktext}
+强制类型转换，转换过程有两个，一是 unsigned int\orgarrow{}int\orgarrow{}long\orgarrow{}double，二是 float\orgarrow{}double，从后向前转换会使得数据丢失，进而使等号不成立。
+\end{booktext}
+\begin{booksteps}
+\item 是。因为 double 型比 int 型精度高，所以 int 型变量转换为 double 型变量时不会有精度损失。
+\item 不是。因为 float 型有小数部分，而 int 型没有小数部分，所以把 float 型变量转换为 int 型变量时，可能丢失小数部分。
+\item 是。因为 double 型比 float 型精度高，所以 float 型变量转换为 double 型变量时不会有精度损失。
+\item 不是。因为 float 型比 double 型的有效位数少，所以 double 型变量转换为 float 型变量时会有精度损失。
+\end{booksteps}
+\organswer{【解答】}{ex:float-practice03}
+\begin{booksteps}
+\item float 型变量在计算机中都被表示成 IEEE 754 单精度格式。$X=-68=-(1000100)_2=-1.0001\times2^6$，符号位为 1，阶码为 $127+6=128+5=(1000\ 0101)_2$，尾数为 1.0001，所以小数部分为 000 1000 0000 0000 0000 0000，合起来整个浮点数表示为 1 1000 0101 000 1000 0000 0000 0000 0000，写成十六进制为 C2880000H。
+
+$Y=-8.25=-(1000.01)_2=-1.00001\times2^3$，符号位为 1，阶码为 $127+3=128+2=(1000\ 0010)_2$，尾数为 1.00001，所以小数部分为 000 0100 0000 0000 0000 0000，合起来整个浮点数表示为 1 1000 0010 000 0100 0000 0000 0000 0000，写成十六进制为 C1040000H。
+
+因此，寄存器 A 和 B 的内容分别为 C2880000H、C1040000H。
+\item 两个浮点数相加的步骤如下。
+\begin{bookcircledsteps}
+\item 对阶：$E_x=10000101$，$E_y=10000010$，则
+\[
+[E_x-E_y]_{\text{补}}=[E_x]_{\text{补}}+[-E_y]_{\text{补}}=10000101+01111110=00000011
+\]
+$E_x$ 大于 $E_y$，所以对 $y$ 进行对阶。对阶后，$y=-0.00100001\times2^6$。
+\item 尾数相加：$x$ 的尾数为 $-1.000\allowbreak\ 1000\allowbreak\ 0000\allowbreak\ 0000\allowbreak\ 0000\allowbreak\ 0000$，$y$ 的尾数为 $-0.001\allowbreak\ 0000\allowbreak\ 1000\allowbreak\ 0000\allowbreak\ 0000\allowbreak\ 0000$，用原码加法运算实现，两数的符号相同，做加法，结果为 $-1.001\allowbreak\ 1000\allowbreak\ 1000\allowbreak\ 0000\allowbreak\ 0000\allowbreak\ 0000$。
+
+即 $x$ 加 $y$ 的结果为 $-1.001\ 1000\ 1\times2^6$，所以符号位为 1，尾数为 001 1000 1000 0000 0000 0000，阶码为 $127+6=128+5$，即 1000 0101。合起来为 1 1000 0101 001 1000 1000 0000 0000 0000，转换为十六进制形式为 C2988000H。
+
+所以寄存器 C 中的内容是 C2988000H。
+\end{bookcircledsteps}
+\item 两个浮点数相减的步骤同加法，对阶的结果也一样，只是尾数相减。
+
+尾数相减：$x$ 的尾数为 $-1.000\allowbreak\ 1000\allowbreak\ 0000\allowbreak\ 0000\allowbreak\ 0000\allowbreak\ 0000$，$y$ 的尾数为 $-0.001\allowbreak\ 0000\allowbreak\ 1000\allowbreak\ 0000\allowbreak\ 0000\allowbreak\ 0000$。
+
+用原码减法运算实现，两数的符号相同，做减法；符号位：取大数的符号，负数，为 1；数值部分：大数加小数负数的补码：

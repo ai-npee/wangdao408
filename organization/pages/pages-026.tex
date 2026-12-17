@@ -1,0 +1,70 @@
+% Source page: pages-026
+\booktrack{零扩展和符号扩展的应用（2012、2021、2024）}
+\item \bookkai{位扩展}：当短类型转换为长类型时，系统通过填充高位来保持数值语义不变。具体扩展的方式\bookbold{取决于源数据的符号性}：
+\begin{orgbullets}
+\item \bookkai{零扩展}：用于无符号数，在高位补 0。
+\item \bookkai{符号扩展}：用于补码表示的有符号数，高位重复填充符号位。
+\end{orgbullets}
+\end{booksteps}
+\begin{booktext}
+C 语言支持通过强制类型转换实现不同类型间的转换，其语法为“TYPE b = (TYPE) a”，转换结果是一个 TYPE 类型的值。根据源类型与目标类型的字长和符号性，可分为三种情形。
+\end{booktext}
+\booktrack{整型类型的相互转换（2011、2016、2019、2024）}
+\orgcomponent{长类型转换为短类型：位截断}
+\begin{booktext}
+\bookbold{转换规则}：保留低位，丢弃高位。
+
+考虑如下代码片段：
+\end{booktext}
+\begin{bookcode}
+int x=165537, u=-34991;            //int 型为 32 位
+short y=(short)x, v=(short)u;      //short 型为 16 位
+printf("x=%d, y=%d\n", x, y);
+printf("u=%d, v=%d\n", u, v);
+\end{bookcode}
+\begin{booktext}
+运行结果如下：
+\end{booktext}
+\begin{bookcode}
+x=165537, y=-31071
+u=-34991, v=30545
+\end{bookcode}
+\begin{booktext}
+其中，x, y, u, v 的十六进制表示分别为 0x000286A1, 0x86A1, 0xFFFF7751, 0x7751。可见，当长类型转换为短类型时，系统直接截断高位，仅保留低位部分。由于目标类型的数值范围较小，这种位截断可能导致结果与原值在语义上不一致。由于 $\mathrm{x}=165537$ 超出了 16 位有符号整数的最大值（32767），截断后的位模式被解释为$-31071$，这并非运算溢出，而是\bookbold{位截断引起的语义变化}。需要注意的是，此类转换不会触发任何异常或错误报告，具有很强的隐蔽性。
+\end{booktext}
+\orgcomponent{相同字长的转换：仅改变解释方式}
+\begin{booktext}
+\bookbold{转换规则}：二进制位模式保持不变，仅重新解释其含义。
+
+考虑如下代码片段：
+\end{booktext}
+\begin{bookcode}
+short x=-4321;
+unsigned short y=(unsigned short)x;
+printf("x=%d, y=%u\n", x, y);
+\end{bookcode}
+\begin{booktext}
+运行结果如下：
+\end{booktext}
+\begin{bookcode}
+x=-4321, y=61215
+\end{bookcode}
+\begin{booktext}
+有符号数 x 为负数，而无符号数 y 只能表示非负值。从输出结果看，y 的值似乎与 x 毫无关联；但将二者转换为二进制形式后（见\booktabref{tab:xy-bits}），可观察到：short 型强制转换为 unsigned short 型后，\bookbold{所有二进制位均保持不变}，x 按补码规则解释为有符号数，而 y 则按无符号规则解读。
+\end{booktext}
+\booktable{y 与 x 的位级表示对比}{tab:xy-bits}{%
+\setlength{\tabcolsep}{3bp}\begin{tabular}{c|r|*{16}{c|}@{}}\toprule
+变\quad 量 & \multicolumn{1}{c|}{值} & \multicolumn{16}{c}{二进制位}\\\midrule
+ & &15&14&13&12&11&10&9&8&7&6&5&4&3&2&1&0\\\hline
+x&$-4321$&1&1&1&0&1&1&1&1&0&0&0&1&1&1&1&1\\\hline
+y&61215&1&1&1&0&1&1&1&1&0&0&0&1&1&1&1&1\\\bottomrule
+\end{tabular}}
+\begin{booktext}
+这表明：相同字长的整型类型转换\bookbold{不改变位模式}，仅改变对这些位的解释方式。
+\end{booktext}
+\orgcomponent{短类型转换为长类型：位扩展}
+\begin{booktext}
+\bookbold{转换规则}：若源数据为有符号数，则执行符号扩展；若源数据为无符号数，则执行零扩展。
+
+考虑如下代码片段：
+\end{booktext}

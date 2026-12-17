@@ -1,0 +1,49 @@
+% Source page: pages-261
+\NetProofPage
+\bookquestion{A}
+\begin{booktext}
+接收缓存为 64KB，远大于目标窗口 32KB，因此发送窗口由拥塞窗口决定。TCP 慢开始阶段，初始拥塞窗口 cwnd \(=1\)KB（1MSS），每经过 1RTT，cwnd 翻倍：1KB\(\rightarrow\)2KB\(\rightarrow\)4KB\(\rightarrow\)8KB\(\rightarrow\)\hfil\break 16KB\(\rightarrow\)32KB，共需 5RTT。每个 RTT\(=5\)ms，总时间 \(=5\times5\)ms \(=25\)ms。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+TCP 快速重传机制规定：当发送方收到对同一报文段的 3 个重复确认（冗余 ACK）时，立即重传丢失段。\(t_0\) 时刻首次收到 ack\_seq\(=100\) 的确认段，不计入冗余；\(t_1\)、\(t_2\)、\(t_3\) 连续收到三个相同的 ack\_seq\(=100\)，构成 3 个重复 ACK，因此在 \(t_3\) 时刻触发快速重传，重新发送 seq\(=100\) 的段。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+三次握手过程：甲发 SYN(seq\(=2018\))；乙回 SYN+ACK(seq\(=2046\), ack\(=2019\))；甲再发 ACK。第三次握手的确认序号应为乙的初始序号加 1，即 \(2046+1=2047\)。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+由于慢开始门限 ssthresh 可按需设置，为求拥塞窗口 cwnd 从 8KB 增长到 32KB 所需的最长时间，可将 ssthresh 设置小于或等于 8KB。即始终处于拥塞避免阶段，cwnd 从 8KB 增至 32KB，需增加 24KB，每经过一个 RTT，cwnd 加 1，故需 24 个 RTT，总时间为 \(24\times2\)ms \(=48\)ms。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+TCP 规定：SYN 段虽不携带数据，但要消耗一个序号，因此数据传输阶段所用的起始序号为 \(1000+1=1001\)。FIN 段也要消耗一个序号，因此已发送数据的最后一个字节序号为 \(5001-1=5000\)。因此已发送应用层数据字节数为 \(5000-1001+1=4000\)B。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+TCP 客户主动关闭连接：发 FIN 后进入 FIN\_WAIT\_1 状态；收到服务器 ACK 后进入\hfil\break FIN\_WAIT\_2 状态；收到服务器 FIN 后，客户发 ACK 后进入 TIME\_WAIT 状态；经过 2MSL 时间后才进入 CLOSED 状态。因此，当客户收到服务器 FIN 并发送 ACK 后，其状态为 TIME\_WAIT。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+UDP 首部固定为 8B，传输 12B 应用数据时总长度 \(=12+8=20\)B，有效载荷传输效率 \(=12/20=60\%\)。TCP 首部最短为 20B，总长度 \(=12+20=32\)B，有效载荷传输效率为 \(12/32=37.5\%\)。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+甲在 \(t_0\) 发送 seq\(=501\)、200B 数据的段，覆盖 501～700。\(t_1\) 收到乙的确认段：ack\_seq\(=501\)（表示序号 501 之前已接收），rcvwnd\(=500\)B（表示从 501 起可接收 500B 数据）。甲已发送 200B（501～700），故在未收到新的确认前，甲还可继续发送 \(500-200=300\)B，对应序号 701～1000。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+时刻 0 发生超时，将慢开始门限值 ssthresh 设为 \(16\)KB\(/2=8\)KB，拥塞窗口 cwnd 重置为 1KB。执行慢开始算法：cwnd 指数增长，经过 3RTT，达到 ssthresh；随后执行拥塞避免算法：cwnd 线性增长，再经过 8RTT，达到 16KB。共需 11RTT。拥塞窗口的变化如\bookxref{tab:tcp-q57-cwnd-evolution}{下表}所示。
+\end{booktext}
+\NetRoutingTable{\booktarget{tab:tcp-q57-cwnd-evolution}{}%
+\setlength\tabcolsep{0bp}
+\begin{tabular}{c|*{12}{c|}}
+\toprule
+\makebox[67bp]{时\qquad 刻}&\makebox[23bp]{0}&\makebox[23bp]{1}&\makebox[23bp]{2}&\makebox[23bp]{3}&\makebox[23bp]{4}&\makebox[23bp]{5}&\makebox[23bp]{6}&\makebox[23bp]{7}&\makebox[23bp]{8}&\makebox[23bp]{9}&\makebox[23bp]{10}&\multicolumn{1}{c}{\makebox[23bp]{11}}\\\midrule
+拥塞窗口&1&2&4&8&9&10&11&12&13&14&15&\multicolumn{1}{c}{16}\\\bottomrule
+\end{tabular}}
+\bookquestion{D}
+\begin{booktext}
+题目问的是最少时间，因此当服务器 S 收到客户 C 发的 FIN 后不再传输数据，而立即返回 ACK 和 FIN。客户 C 主动关闭：C 发 FIN（0ms）\(\rightarrow\)S 在 0.5RTT（25ms）收到后立即返回 ACK+FIN（因无数据待发）\(\rightarrow\)C 在 1RTT（50ms）收到 S 的 ACK+FIN 后，发送 ACK 并启动 2MSL 计
+\end{booktext}

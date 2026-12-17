@@ -1,0 +1,57 @@
+% Source page: pages-291; deletion of 5 then 15 in six actual stages.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.25}{8.6},>=stealth,every node/.style={inner sep=.35bp}]
+\input{figures/red-black-figure-tools}
+\begin{scope}[shift={(48,0)}]
+ \node[rbblack](a)at(0,0){8};\node[rbblack](b)at(-24,-20){5};\node[rbgray](c)at(24,-20){12};
+ \node[rbblack](d)at(10,-40){10};\node[rbblack](e)at(38,-40){15};
+ \draw(a)--(c)--(d) (c)--(e);\draw[dashed](a)--(b);
+ \node at(7,-61){\booksubfig{删除5}};
+\end{scope}
+\draw[dashed,->](90,-6)--(135,-6);
+\node at(114,1){删除5};\node[align=center]at(112,-18){空叶结点替换\\视为双黑结点};
+\begin{scope}[shift={(172,0)}]
+ \node[rbblack](a)at(0,0){8};\node[rbdouble](b)at(-23,-21){$N$};\node[rbgray](c)at(24,-20){12};
+ \node[rbblack](d)at(10,-40){10};\node[rbblack](e)at(38,-40){15};
+ \draw(a)--(c)--(d) (c)--(e);\draw[dashed](a)--(b);
+ \node at(-11,-17){$x$};\node at(13,-17){$w$};
+ \node at(6,-61){\booksubfig{删除后，空叶结点替换}};
+\end{scope}
+\draw[dashed,->](211,-6)--(267,-6);
+\node at(241,1){情况1};\node[align=center]at(240,-18){交换8和12的颜色\\对8做一次左旋};
+\begin{scope}[shift={(307,0)}]
+ \node[rbblack](a)at(0,0){12};\node[rbgray](b)at(-24,-20){8};\node[rbblack](c)at(24,-20){15};
+ \node[rbdouble](d)at(-38,-41){$N$};\node[rbblack](e)at(-9,-40){10};
+ \draw(c)--(a)--(b)--(e);\draw[dashed](b)--(d);
+ \node at(-52,-40){$x$};\node at(16,-40){新结点$w$};
+ \node at(0,-61){\booksubfig{第一步调整后}};
+\end{scope}
+\node[rblegblack]at(354,-3){};\node[anchor=west]at(363,-3){黑结点};
+\node[rbleggray]at(354,-18){};\node[anchor=west]at(363,-18){红结点};
+
+\draw[dashed,->](-8,-98)--(63,-98);
+\node at(29,-90){情况4};\node[align=center]at(27,-111){$N$和10各提取一重黑色\\8变为黑色};
+\begin{scope}[shift={(91,-96)}]
+ \node[rbblack](a)at(0,0){12};\node[rbblack](b)at(-18,-23){8};\node[rbdouble](c)at(20,-22){$N$};
+ \node[rbgray](d)at(0,-44){10};
+ \draw(a)--(b)--(d);\draw[dashed](a)--(c);
+ \node at(-7,-22){$w$};\node at(7,-22){$x$};
+ \node at(1,-60){\booksubfig{第二步调整后，删除15}};
+\end{scope}
+\draw[dashed,->](121,-106)--(194,-106);
+\node at(159,-97){情况3的对称情况（LR）};\node[align=center]at(151,-118){交换8和10的颜色\\对8做左旋};
+\begin{scope}[shift={(208,-96)}]
+ \node[rbblack](a)at(0,0){12};\node[rbgray](b)at(-18,-23){10};\node[rbdouble](c)at(20,-22){$N$};
+ \node[rbgray](d)at(-35,-44){8};
+ \draw(a)--(b)--(d);\draw[dashed](a)--(c);
+ \node at(-31,-31){$w'$};\node at(6,-26){$x'$};
+ \node at(0,-60){\booksubfig{第一步调整后}};
+\end{scope}
+\draw[dashed,->](232,-99)--(304,-99);
+\node[align=center]at(270,-85){交换10和12的颜色\\对12做右旋};
+\node at(270,-107){10的左孩子8着为黑色};
+\begin{scope}[shift={(315,-96)}]
+ \node[rbblack](a)at(0,0){10};\node[rbgray](b)at(-15,-24){8};\node[rbblack](c)at(17,-24){12};
+ \draw(b)--(a)--(c);
+ \node at(1,-60){\booksubfig{第二步调整后}};
+\end{scope}
+\end{tikzpicture}

@@ -1,0 +1,30 @@
+即 $\mathrm{EA}=(\mathrm{PC})+\mathrm{A}$，如\bookfigref{fig:relative-addressing}所示。其中，PC 为取指完成后自动更新的值，指向下一条指令的地址；A 是相对于该 PC 值的偏移量，可正可负，通常以补码表示。
+\end{booktext}
+\bookfigure{figures/relative-addressing}{相对寻址示意图}{fig:relative-addressing}
+\begin{booktext}
+\bookbold{相对寻址主要用于转移类指令}，形式地址 A 的位数决定了转移范围。例如，假设某机器按字节编址，指令长度为 2B。一条相对转移指令（JMP\quad A）位于地址 1000H，其形式地址 $\mathrm A=0005\text{H}$（补码表示），则取指完成后 $\mathrm{PC}=1002\text{H}$，实际转移目标地址为 $1002\text{H}+0005\text{H}=1007\text{H}$。
+
+优点是目标地址不固定，而是相对于当前指令位置偏移，因此程序可在内存中任意浮动而不影响转移正确性，便于实现重定位和共享代码。
+\end{booktext}
+\bookpoint{基址寻址}
+\booktrack{基址寻址的 EA 的计算（2019）}
+\begin{booktext}
+基址寻址是指将基址寄存器（BR）的内容与指令中的形式地址 A 相加，形成操作数的有效地址，即 $\mathrm{EA}=(\mathrm{BR})+\mathrm A$，如\bookfigref{fig:base-addressing}所示。BR 可以是专用基址寄存器或指定的通用寄存器。
+\end{booktext}
+\begingroup\def\orgbaseindexmode{1}
+\bookfigure{figures/base-and-index-addressing}{基址寻址}{fig:base-addressing}
+\endgroup
+\begin{booktext}
+在多道程序环境下，\bookbold{基址寄存器的内容由操作系统设定}，在程序执行期间保持不变（作为基地址），而形式地址 A 作为偏移量，由用户程序指定并可根据需要变化。当使用通用寄存器作为基址寄存器时，尽管用户可选择哪个寄存器扮演此角色，但其内容仍由操作系统控制。
+
+优点是：可扩大寻址范围（因基址寄存器位数通常大于形式地址 A），能访问更大的地址空间；简化编程，用户无须关注程序在主存的具体位置，有利于多道程序设计和浮动程序的实现。缺点是：形式地址 A 的位数较短，限制了偏移量的范围。
+\end{booktext}
+\bookpoint{变址寻址}
+\booktrack{变址寻址 EA 的相关计算（2013、2016、2024）}
+\begin{booktext}
+变址寻址是指将变址寄存器（IX）的内容与指令中的形式地址 A 相加，形成操作数的有效地址，即 $\mathrm{EA}=(\mathrm{IX})+\mathrm A$，如\bookfigref{fig:index-addressing}所示。IX 可以是专用变址寄存器或指定的通用寄存器。
+\end{booktext}
+\begingroup\def\orgbaseindexmode{2}
+\bookfigure{figures/base-and-index-addressing}{变址寻址}{fig:index-addressing}
+\endgroup
+

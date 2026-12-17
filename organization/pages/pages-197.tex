@@ -1,0 +1,36 @@
+\item 时序信号产生部件。以系统时钟为基础，生成指令执行所需的周期、节拍和工作脉冲，为整个 CPU 提供时序基准。
+\item 操作控制信号形成部件。综合译码信号、时序信号和状态标志，生成微操作控制信号。
+\item 总线控制逻辑。实现对总线传输的控制，包括对数据和地址信息的缓冲与控制。
+\item 中断机构。实现对异常情况和外部中断请求的处理。
+\end{booksteps}
+\booksubsection{CPU 中的寄存器}\label{subsec:cpu-registers}
+\booktrack{用户可见寄存器（2010、2015、2021）}
+\begin{booktext}
+CPU 中的寄存器可根据汇编语言（或机器语言）程序是否能够直接访问，分为两类。
+\end{booktext}
+\bookpoint{用户可见寄存器}
+\begin{booktext}
+这类寄存器可被用户程序直接读取或修改，用于暂存数据、地址或状态信息，从而减少对主存的访问次数，提高程序执行效率。这类寄存器主要包括通用寄存器组（GPRs）、专用地址寄存器（如基址寄存器、变址寄存器、堆栈指针等）、程序计数器（PC）。
+
+此外，还有一类\bookbold{只读型用户可见寄存器}，即标志寄存器（FR），其内容由 ALU 运算结果自动生成，用户程序不能直接修改其值。
+\end{booktext}
+\bookpoint{用户不可见寄存器}
+\begin{booktext}
+这类寄存器对用户程序完全透明，既不能被读取，又不能被修改，仅由 CPU 硬件或操作系统内核在特权模式下使用，如指令寄存器（IR）、存储器地址寄存器（MAR）、存储器数据寄存器（MDR）、页表基址寄存器等。
+\end{booktext}
+\booksubsection{本节习题精选}\label{subsec:cpu-architecture-exercises}
+\orgquestiongroup{单项选择题}
+\bookquestion{CPU 的核心功能是执行程序，下列不属于 CPU 的基本功能的是（\quad）。}\label{ex:cpu-arch-q01}
+\bookchoices[mode=two]{时序控制}{异常与中断处理}{执行算术和逻辑运算}{数据存储}
+\bookquestion{通用寄存器是（\quad）。}\label{ex:cpu-arch-q02}
+\bookchoices[mode=vertical]{可存放指令的寄存器}{可存放程序状态字的寄存器}{本身具有计数逻辑与移位逻辑的寄存器}{可编程指定多种功能的寄存器}
+\bookquestion{CPU 中保存当前正在执行指令的寄存器是（\quad）。}\label{ex:cpu-arch-q03}
+\bookchoices[mode=four]{指令寄存器}{指令译码器}{数据寄存器}{地址寄存器}
+\bookquestion{在 CPU 中，跟踪后继指令地址的寄存器是（\quad）。}\label{ex:cpu-arch-q04}
+\bookchoices[mode=four]{指令寄存器}{程序计数器}{地址寄存器}{状态寄存器}
+\bookquestion{条件转移指令执行时所依据的条件来自（\quad）。}\label{ex:cpu-arch-q05}
+\bookchoices[mode=four]{指令寄存器}{标志寄存器}{程序计数器}{地址寄存器}
+\bookquestion{在 CPU 的寄存器中，（\quad）对汇编语言程序员是完全透明的。}\label{ex:cpu-arch-q06}
+\bookchoices[mode=four]{程序计数器}{状态寄存器}{指令寄存器}{通用寄存器}
+\bookquestion{指令（\quad）从主存储器中读出。}\label{ex:cpu-arch-q07}
+

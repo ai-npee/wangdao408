@@ -1,0 +1,20 @@
+% Source page: pages-126, comprehensive question 27, panel (a).
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.64bp,
+  txt/.style={anchor=base west,inner sep=0pt,font=\fontsize{8.0bp}{9.6bp}\selectfont}]
+\draw (0,0) rectangle (219,120);
+\draw (0,12.6)--(219,12.6);
+\node[txt,anchor=base] at (109.5,9.9){某同学编写的伪代码};
+\draw[dashed,line width=.63bp] (10,37.6) rectangle (185,78.5);
+\draw[dashed,line width=.63bp] (10,91.5) rectangle (185,104.8);
+\node[txt] at (14.5,22.5){bool lock = FALSE;\quad //共享变量};
+\node[txt] at (14.5,32.5){...};
+\node[txt] at (14.5,48.4){bool key = TRUE;};
+\node[txt] at (14.5,60.1){if (key == TRUE)};
+\node[txt] at (27,72.4){swap key, lock;\quad //交换 key 和 lock 的值};
+\node[txt] at (14.5,86.8){临界区;};
+\node[txt] at (14.5,100.4){lock = TRUE;};
+\node[txt] at (14.5,110){...};
+\node[txt] at (187.5,48.8){进入区};
+\node[txt] at (187.5,100.5){退出区};
+\node[txt,anchor=base] at (109.5,130){(a)};
+\end{tikzpicture}%

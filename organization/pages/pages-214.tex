@@ -1,0 +1,28 @@
+\bookchoices[mode=two]{单总线结构}{多总线结构}{部件内总线结构}{专用数据通路结构}
+\bookquestion{下列有关数据通路的叙述中，错误的是（\quad）。}\label{ex:datapath-q02}
+\bookchoices[mode=vertical]{数据通路由若干组合逻辑元件和时序逻辑元件连接而成}{数据通路的功能由控制部件送出的控制信号决定}{ALU 属于操作元件，包含在数据通路中}{通用寄存器属于状态元件，但不包含在数据通路中}
+\bookquestion{数据通路是由操作元件和状态元件通过总线或分散方式连接而成的进行数据存储、处理和传送的路径，下列部件中属于状态元件的是（\quad）。}\label{ex:datapath-q03}
+\orgromanitems{算术逻辑部件}{译码器}{移位寄存器}{存储器数据寄存器}
+\bookchoices[mode=four]{I、III}{II、III、V}{III、IV}{I、IV}
+\bookquestion{下列关于采用单总线方式的 CPU 的说法中，正确的是（\quad）。}\label{ex:datapath-q04}
+\bookchoices[mode=vertical]{ALU 的两个输入端及输出端都可与总线相连}{ALU 的两个输入端可以与总线相连，但输出端需通过暂存器与总线相连}{ALU 的一个输入端可以与总线相连，其输出端也可与总线相连}{\orgwrapped{ALU 只能有一个输入端可以与总线相连，另一输入端需通过暂存器与总线相连}}
+\bookquestion{CPU 内部若多个部件共享一条总线，则每个部件与总线之间需设置一个常用的器件，CPU 控制该器件的状态，实现某个部件与总线的连接或断开。该器件是（\quad）。}\label{ex:datapath-q05}
+\bookchoices[mode=four]{触发器}{多路选择器}{三态门}{与非门}
+\bookquestion{CPU 内部电路通常采用总线连接方式，总线上信号流动的原则是（\quad）。}\label{ex:datapath-q06}
+\orgromantwo{\parbox[t]{153bp}{\raggedright 每个时刻只有一个器件发出信息}}{\parbox[t]{170bp}{\raggedright 每个时刻有一个或多个器件发出信息}}{\parbox[t]{153bp}{\raggedright 每个时刻只有一个器件接收信息}}{\parbox[t]{170bp}{\raggedright 每个时刻有一个或多个器件接收信息}}
+\bookchoices[mode=four]{I、III}{I、IV}{II、III}{II、IV}
+\bookquestion{下列关于 CPU 时钟信号的叙述中，错误的是（\quad）。}\label{ex:datapath-q07}
+\bookchoices[mode=vertical]{处理器总是每来一个时钟信号就开始执行一条新的指令}{边沿触发指状态单元总在时钟上升沿或下降沿开始改变状态}{时钟周期以相邻状态单元之间最长组合逻辑延迟为基准确定}{每个时钟周期称为一个节拍，机器的主频就是时钟周期的倒数}
+\bookquestion{下列操作中，从开始到完成所持续的时间不一定等于一个时钟周期的是（\quad）。}\label{ex:datapath-q08}
+\begin{orgromanlist}
+\item 单总线数据通路中完成一次主存读操作
+\item 单周期 CPU 中执行一条完整指令
+\item 单总线数据通路中，寄存器 R1 经内部总线传至寄存器 R2
+\item 流水线数据通路中，数据从一个流水段寄存器传入下一个流水段寄存器
+\item 单周期 CPU 中完成一次 ALU 运算
+\end{orgromanlist}
+\bookchoices[mode=four]{I、V}{I、III、V}{II、III、IV}{IV、V}
+\bookquestion{下列关于单周期 CPU 和多周期 CPU 的描述中，错误的是（\quad）。}\label{ex:datapath-q09}
+\bookchoices[mode=vertical]{单周期 CPU 更容易支持复杂指令（如乘法、除法）}{单周期 CPU 部件冗余大、利用率低，多周期 CPU 则刚好相反}{单周期 CPU 在 1 个时钟周期内执行一条指令，CPI $=1$}{多周期 CPU 至少需要 2 个时钟周期才能执行一条指令，CPI $>1$}
+\bookquestion{下列关于单周期数据通路和多周期数据通路的说法中，正确的是（\quad）。}\label{ex:datapath-q10}
+

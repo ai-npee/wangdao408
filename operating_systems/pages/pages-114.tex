@@ -1,0 +1,47 @@
+% Source page: pages-114
+程中可以设置多个条件变量。每个条件变量维护一个等待队列，用于记录所有因该条件而阻塞的进程。对条件变量仅支持两种操作：wait 和 signal。
+
+\bookbold{x.wait}：当条件变量 x 所代表的条件不满足时，当前执行管程过程的进程调用 x.wait()，将自身加入 x 的等待队列，并自动释放管程，从而允许其他进程进入。
+
+\bookbold{x.signal}：当 x 所代表的条件发生变化（可能已满足）时，调用 x.signal()，唤醒一个因等待该条件而阻塞在 x 上的进程。
+
+条件变量的定义和使用示例如下：
+\end{booktext}
+\begin{bookcode}
+monitor Demo{
+    共享数据结构 S;
+    condition x;                        //定义一个条件变量 x
+    init_code(){ ... }
+    take_away(){
+        if(S<=0) x.wait();              //资源不足，在条件变量 x 上阻塞等待
+        资源足够，分配资源，做一系列相应处理;
+    }
+    give_back(){
+        归还资源，做一系列相应处理;
+        if(有进程在等待) x.signal();    //唤醒一个阻塞进程
+    }
+}
+\end{bookcode}
+\begin{booktext}
+\bookbold{条件变量与信号量的比较}。相似点：wait/signal 操作与 P/V 操作均可实现进程的阻塞与唤醒。不同点：信号量具有整数值，反映可用资源数量；而条件变量不维护数值，仅用于线程排队和通知。在管程中，资源数量由共享变量（如 S）显式记录，条件变量只负责同步。
+\end{booktext}
+\booksubsection{本节小结}\label{subsec:os-synchronization-summary}
+\begin{booktext}
+本节开头提出的问题的参考答案如下。
+
+1）\bookkai{为什么要引入进程同步的概念？}
+
+在多道程序环境下，多个进程并发执行，彼此之间存在相互制约关系。为协调这些关系，确保进程能够正确、有序地协作或竞争共享资源，操作系统引入了\bookbold{进程同步}的概念。
+
+2）\bookkai{不同的进程之间会存在什么关系？}
+
+进程之间主要存在两种基本的制约关系：\bookbold{同步与互斥}。\bookkai{同步}是指为完成共同任务而建立的多个进程，在某些关键点上需要协调工作次序，通过等待或传递信息所形成的协作关系。\bookkai{互斥}是指当一个进程正在访问临界资源（处于临界区）时，其他进程必须等待；只有当前进程退出临界区后，其他进程才被允许进入，以保证对临界资源的独占访问。
+
+3）\bookkai{当单纯用本节介绍的方法解决这些问题时会遇到什么新的问题吗？}
+
+当两个或多个进程各自己占用某些资源，又同时请求对方所持有的资源时，可能形成一种\bookbold{互相等待}的局面。若无外部干预，这些进程将永久阻塞，无法继续推进，这种现象称为\bookkai{死锁}。其形成原因、必要条件、检测方法及解决方案将在\bookxref{sec:os-deadlocks}{下一节}中详细介绍。
+\end{booktext}
+\booksubsection{本节习题精选}\label{subsec:os-synchronization-practice}
+\bookgroup{单项选择题}
+\bookquestion{\bookkai{下列对临界区的论述中，正确的是（\enspace）。}}\label{ex:os-sync-mcq-01}
+% Full set of choices continues in pages-115.tex.

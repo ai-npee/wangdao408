@@ -1,0 +1,39 @@
+% Source page: pages-090
+\begin{booktext}
+甘特图在操作系统中有着广泛的应用，本节习题中会有不少这种类型的题目，若读者按照上面的方法求解，则解题时就可以做到胸有成竹。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+当这五个批处理作业采用短作业优先调度算法时，平均周转时间 \(=[2+(2+4)+(2+4+6)+\allowbreak(2+4+6+8)+(2+4+6+8+10)]/5=14\)。
+
+这道题主要考查读者对各种优先调度算法的认识。若按照\bookxref{ex:os-sjf-three-jobs-turnaround}{18 题}中的方法求解，则可能要花费一定的时间，但这是值得的，因为可以起到熟练基本方法的效果。在考试中很少会遇到操作量和计算量如此大的题目，所以读者不用担心。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+根据各个进程的到达时间和预计运行时间，画出\bookxref{fig:os-srtf-solution-gantt}{甘特图如下}。由此可知，各个进程的周转时间分别为 4h、1h、8h、12h、2h，所以总周转时间为 \(4+1+8+12+2=27\mathrm h\)。
+\end{booktext}
+\osanchoredgrid{fig:os-srtf-solution-gantt}{\input{figures/os-ex-srtf-solution-gantt}}
+\oskeepanswer{D}
+\begin{booktext}
+新进程总是先进入第一级队列的队尾。在 \(0\sim10\mathrm{ms}\) 时段，\(\mathrm{P}_1\) 在队列 A 上运行；在 \(10\sim30\mathrm{ms}\) 时段，\(\mathrm{P}_1\) 在队列 B 上运行；当 \(t=30\mathrm{ms}\) 时，\(\mathrm{P}_2\) 进入队列 A，因此在 \(30\sim40\mathrm{ms}\) 时段，\(\mathrm{P}_2\) 在队列 A 上运行；在 \(40\sim60\mathrm{ms}\) 时段，\(\mathrm{P}_2\) 在队列 B 上运行，此时 \(\mathrm{P}_2\) 运行结束；最后 \(\mathrm{P}_1\) 在 \(60\sim90\mathrm{ms}\) 和 \(90\sim120\mathrm{ms}\) 时段内，于队列 C 上运行 2 个时间片，因此 \(\mathrm{P}_1\) 的总周转时间为 120ms。
+\end{booktext}
+\osanchoredgrid{fig:os-mlfq-solution-trace}{\input{figures/os-ex-mlfq-solution-trace}}
+\oskeepanswer{A}
+\begin{booktext}
+分时系统需要同时满足多个用户的需要，因把处理器时间轮流分配给多个用户作业使用，即采用时间片轮转调度算法。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+先来先服务调度算法中，若一个长进程（作业）先到达系统，则会使后面的许多短进程（作业）等待很长的时间，因此对短进程（作业）不利。
+\end{booktext}
+\oskeepanswer{B}
+\begin{booktext}
+短进程优先调度算法具有最短的平均周转时间。平均周转时间 \(=\) 各进程周转时间之和/进程数。因为每个进程的执行时间都是固定的，所以变化的是等待时间，只有短进程优先调度算法能最小化等待时间。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+系统开销小不是多级反馈队列调度算法的特性，而正好相反，该算法需要设置多个就绪队列，并且要在不同的队列之间进行进程的转移和抢占，因此增加了系统开销。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+高响应比优先调度算法需根据进程的等待时间和服务时间来计算响应比；多级反馈队列调度算法涉及多个队列的管理，以及进程在队列之间的转移，它们的系统开销都较大。时间片轮转调%

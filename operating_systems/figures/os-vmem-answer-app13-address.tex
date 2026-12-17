@@ -1,0 +1,8 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.56bp,t/.style={inner sep=0bp,font=\fontsize{7.85bp}{9bp}\selectfont}]
+\draw (0,0)--(220,0) (0,29.7)--(220,29.7);
+\foreach \i in {0,...,5}{\draw[black!62]({40.2*\i+1.4},11.25)--({40.2*\i+1.4},18.5);}
+\foreach \a/\b [count=\i from 0] in {22/空闲,10/一级索引,10/二级索引,10/三级索引,12/页内偏移}{
+ \node[t]at({20.1+40.2*\i},14.88){\a\ 位};
+ \node[t,font=\fontsize{7.85bp}{9bp}\selectfont\bfseries]at({20.1+40.2*\i},44){\b};
+}
+\end{tikzpicture}

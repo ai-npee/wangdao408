@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.58bp,>=Stealth,t/.style={inner sep=0bp,font=\fontsize{7.8bp}{9bp}\selectfont}]
+\draw (40,10)rectangle(112.5,76.5);
+\foreach \y in {34.7,44.2,54.1}{\draw (40,\y)--(112.5,\y);}
+\node[t]at(76.25,5){页表};
+\node[t]at(76.25,39.45){页框号2}; \node[t]at(76.25,49.15){页框号1};
+\node[t,anchor=west]at(0,39.45){物理地址2}; \node[t,anchor=west]at(0,49.15){物理地址1};
+\node[t,anchor=west]at(0,72){0020 0000H};
+\draw (190,0)rectangle(231.3,62.4) (190,31.2)--(231.3,31.2);
+\node[t]at(210.65,16.3){代码页面2}; \node[t]at(210.65,46.8){代码页面1};
+\draw[->] (112.5,39.45)--(142.6,39.45)|-(190,31.2);
+\draw[->] (112.5,49.15)--(142.6,49.15)|-(190,62.4);
+\node[t]at(164.8,25.6){物理地址3};
+\node[t]at(165.7,56.6){0090 0000H};
+\end{tikzpicture}

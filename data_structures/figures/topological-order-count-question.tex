@@ -1,0 +1,6 @@
+% Source page: pages-238; selected question 16 graph.
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,
+ every node/.style={draw,circle,minimum size=14bp,inner sep=0bp,line width=.65bp,font=\wdsize{7.6}{9.1}}]
+\foreach \id/\x/\y in {A/0/0,B/28/0,C/54/23,D/56/-9,E/90/11,F/101/32,G/130/9}{\node(\id)at(\x,\y){$\id$};}
+\foreach \from/\to in {A/B,B/C,B/D,C/E,C/F,D/E,D/G,E/G,F/G}{\draw[->](\from)--(\to);}
+\end{tikzpicture}

@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=10bp,y=3.48bp,line width=.56bp,font=\wdsize{7.15}{8.7},>=Stealth]
+\fill[black!16](4,13.2)rectangle(12,30);
+\fill[black!16](17,11.6)rectangle(22.8,26.8);
+\fill[black!16](0,0)rectangle(4,-5.5) (13,0)rectangle(17,-5.5);
+\draw[->,line width=.7bp](0,0)--(23.6,0);
+\draw[->,line width=.7bp](0,0)--(0,28);
+\foreach \x in {0,...,22}{\draw[black!75](\x,0)--(\x,.83);}
+\foreach \x in {0,2,...,22}{\node[anchor=north,inner sep=.7bp]at(\x,-.38){\x};}
+\foreach \y in {0,4,...,24}{\draw[black!75](0,\y)--(.33,\y);}
+\foreach \y in {0,4,8,20,24}{\node[anchor=east,inner sep=1.9bp]at(0,\y){\y};}
+\draw[dashed,black!70](0,24)--(16.1,24) (0,16)--(4,16) (0,12)--(17,12);
+\node[anchor=east,inner sep=2.6bp]at(0,16){ssthresh的初始值16};
+\node[anchor=east,inner sep=2.6bp]at(0,12){新的ssthresh值12};
+\node[anchor=south,inner sep=0bp]at(0,28.25){拥塞窗口cwnd};
+\node[anchor=west,inner sep=0bp]at(22.4,2.2){传输轮次};
+\draw[line width=.84bp](0,1)--(1,2)--(2,4)--(3,8)--(4,16)--(5,17)--(6,18)--(7,19)--(8,20)--(9,21)--(10,22)--(11,23)--(12,24)--(13,1)--(14,2)--(15,4)--(16,8)--(17,12)--(18,13)--(19,14)--(20,15)--(21,16)--(21.6,16.5);
+\foreach \x/\y in {0/1,1/2,2/4,3/8,4/16,5/17,6/18,7/19,8/20,9/21,10/22,11/23,12/24,13/1,14/2,15/4,16/8,17/12,18/13,19/14,20/15,21/16}{\fill(\x,\y)circle[radius=1.5bp];}
+\node at(1.9,-4){慢开始};\node at(15,-4){慢开始};
+\node[align=center]at(6.8,27.1){拥塞避免\\“加法增大”};\node[align=center]at(20,23.6){拥塞避免\\“加法增大”};
+\node[anchor=east]at(-1.6,2.9){慢开始};
+\draw[->](-1.55,2.7)--(-.08,1.06);
+\node[anchor=west]at(4.95,4.6){指数规律增长};
+\draw[->](4.95,4.8)--(2.6,5.7);
+\node[anchor=west]at(12.9,28.4){网络拥塞};
+\draw[->](13.42,27.1)--(12.08,24.24);
+\node[fill=white,inner sep=.7bp]at(14.7,18.2){“乘法减小”};
+\draw[->](14.7,19.5)--(14.7,23.8);\draw[->](14.7,16.8)--(14.7,12.2);
+\end{tikzpicture}

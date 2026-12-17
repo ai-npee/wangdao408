@@ -1,0 +1,31 @@
+% Source page: pages-220; graph-traversal choice questions 11–18 and applied questions 01–02.
+\DSLongQuestion{无向图 $G=(V,E)$，其中 $V=\{a,b,c,d,e,f\}$，$E=\{(a,b),\allowbreak (a,e),\allowbreak (a,c),\allowbreak (b,e),\allowbreak (c,f),\allowbreak (f,d),\allowbreak (e,d)\}$。对该图进行深度优先遍历，不能得到的序列是（\quad）。}
+\bookchoices[mode=four]{\textit{acfdeb}}{\textit{aebdfc}}{\textit{aedfcb}}{\textit{abecdf}}
+\DSLongQuestion{判断有向图中是否存在回路，除拓扑排序外，还可利用（\quad）。（注：涉及\bookxref{sec:graph-applications}{下节}内容）}
+\bookchoices[mode=two]{\bookkai{求关键路径的方法}}{\bookkai{求最短路径的 Dijkstra 算法}}{\bookkai{深度优先遍历算法}}{\bookkai{广度优先遍历算法}}
+\DSLongQuestion{设无向图 $G=(V,E)$ 和 $G'=(V',E')$，若 $G'$ 是 $G$ 的生成树，则下列说法错误的是（\quad）。}
+\bookchoices[mode=two]{\bookkai{$G'$ 为 $G$ 的子图}}{\bookkai{$G'$ 为 $G$ 的连通分量}}{\bookkai{$G'$ 为 $G$ 的极小连通子图且 $V=V'$}}{\bookkai{$G'$ 是 $G$ 的一个无环子图}}
+\DSLongQuestion{图的广度优先生成树的树高比深度优先生成树的树高（\quad）。}
+\bookchoices[mode=four]{\bookkai{小或相等}}{\bookkai{小}}{\bookkai{大或相等}}{\bookkai{大}}
+\DSLongQuestion{\bookhei{【2012 统考真题】}对有 $n$ 个顶点、$e$ 条边且使用邻接表存储的有向图进行广度优先遍历，其算法的时间复杂度为（\quad）。}
+\bookchoices[mode=four]{$O(n)$}{$O(e)$}{$O(n+e)$}{$O(ne)$}
+\begin{dssidetext}[257bp]
+\DSLongQuestion{\bookhei{【2013 统考真题】}下列选项中，不是\bookxref{fig:breadth-first-order-2013-question}{右图}所示无向图的广度优先遍历序列的是（\quad）。}
+\DSWrapChoices{$h,c,a,b,d,e,g,f$}{$e,a,f,g,b,h,c,d$}{$d,b,c,a,h,e,f,g$}{$a,b,c,d,h,e,f,g$}
+\end{dssidetext}%
+\DSSideUnnumbered{156bp}{fig:breadth-first-order-2013-question}{\input{figures/breadth-first-order-2013-question}}
+\DSLongQuestion{\bookhei{【2015 统考真题】}设有向图 $G=(V,E)$，顶点集 $V=\{V_0,V_1,V_2,V_3\}$，边集 $E=\{\langle v_0,v_1\rangle,\langle v_0,v_2\rangle,\langle v_0,v_3\rangle,\langle v_1,v_3\rangle\}$。若从顶点 $V_0$ 开始对图进行深度优先遍历，则可能得到的不同遍历序列个数是（\quad）。}
+\bookchoices[mode=four]{2}{3}{4}{5}
+\begin{dssidetext}[338bp]
+\DSLongQuestion{\bookhei{【2016 统考真题】}下列选项中，不是\bookxref{fig:depth-first-order-2016-question}{右图}所示深度优先搜索序列的是（\quad）。}
+\setcounter{wdoption}{0}
+\wdrow{\wdoptionbox{174bp}{$V_1,V_5,V_4,V_3,V_2$}\wdoptionbox{118bp}{$V_1,V_3,V_2,V_5,V_4$}}
+\wdrow{\wdoptionbox{174bp}{$V_1,V_2,V_5,V_4,V_3$}\wdoptionbox{118bp}{$V_1,V_2,V_3,V_4,V_5$}}
+\end{dssidetext}%
+\DSSideUnnumbered{77bp}{fig:depth-first-order-2016-question}{\input{figures/depth-first-order-2016-question}}
+\bookgroup{综合应用题}
+\DSLongQuestion{图 $G=(V,E)$ 以邻接表存储，如\bookxref{fig:dfs-bfs-spanning-tree-adjacency-question}{下图}所示，试画出图 $G$ 的深度优先生成树和广度优先生成树（假设从顶点 1 开始遍历）。}
+\begin{bookmap}
+\booktargettop{fig:dfs-bfs-spanning-tree-adjacency-question}{\input{figures/adjacency-list-to-matrix-question}}
+\end{bookmap}
+\DSLongQuestion{给定一个连通无向图，采用邻接表存储，将图的所有顶点分别染成红色或蓝色，若存在一种染色方法使图中每条边的两个顶点的颜色都不相同，则称这个图能被二分。}

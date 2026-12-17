@@ -1,0 +1,17 @@
+\begin{tikzpicture}[ds list diagram]
+\DSDListNode{0}{0}{head}
+\foreach \x/\i in {78/1,155/2,244/n} {\DSDListNode{\x}{0}{$a_\i$}}
+\node at(-35,-3){\texttt{L}};
+\draw[->](-31,-3)--(0,-3);
+\foreach \x/\n in {0/78,78/155}{
+ \fill(\x+50,0) circle[radius=1.68bp];
+ \draw[->](\x+50,0)--(\n,0);
+ \draw[->](\n+11,0)--(\n+11,-20)--(\x+30,-20)--(\x+30,-7);
+}
+\fill(205,0) circle[radius=1.68bp];
+\draw[->,dashed](205,0)--(244,0);
+\draw[->,dashed](255,0)--(255,-20)--(187,-20)--(187,-7);
+\draw[->](293,0)--(293,22)--(30,22)--(30,7);
+\draw[->](10,0)--(10,-27)--(275,-27)--(275,-7);
+\node at(289,-17){\texttt{p}};\draw[->](287,-14)--(279,-7);
+\end{tikzpicture}%

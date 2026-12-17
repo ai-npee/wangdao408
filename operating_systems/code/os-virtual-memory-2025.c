@@ -1,0 +1,10 @@
+char *ptr;
+void main()
+{
+    int length;
+    ptr = (char *)malloc(100);
+    scanf("%s", ptr);
+    length = strlen(ptr);
+    printf("length = %d\n", length);
+    free(ptr);
+}

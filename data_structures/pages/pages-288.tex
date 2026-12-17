@@ -1,0 +1,15 @@
+% Source page: pages-288; red-black recoloring, worked insertion and starred deletion.
+父结点再次形成红--红冲突。因此，将 $z.p.p$ 视为新的“待调整结点 $z$”，继续向上回溯检查。调整过程如\bookfigref{fig:red-black-insertion-case-three} 所示。该过程可能多次重复，每次循环 $z$ 都会上移两层，直至满足以下任何一个终止条件：$z$ 成为根结点（此时染黑，结束）；进入\bookxref{step:red-black-insertion-case-one}{情形 1}或\bookxref{step:red-black-insertion-case-two}{情形 2}（执行旋转后结束）。
+\end{booktext}
+\bookfigure{figures/red-black-insertion-case-three}{情况 3 的调整方式}{fig:red-black-insertion-case-three}
+\begin{booktext}
+\textbf{补充说明：}尽管新结点最初总是插入在某个叶结点位置，但在\bookxref{step:red-black-insertion-case-three}{情形 3}的回溯过程中，指针 $z$ 可能已上移至内部结点，从而拥有子树。因此，所有调整操作都必须考虑其子树的存在。
+
+以\booksubfigref{fig:red-black-insertion-example}{1}中的红黑树为例（虚线表示插入后的状态），依次插入 5、4 和 12 的过程如\bookfigref{fig:red-black-insertion-example} 所示。插入 5，属于\bookxref{step:red-black-insertion-case-three}{情形 3}，将 5 的父结点 3 与叔结点 10 染黑，爷结点 7 染红；由于 7 是根结点，需将其重新染黑，树的黑高加 1，结束。插入 4，属于\bookxref{step:red-black-insertion-case-one}{情形 1}的对称情形（RL 型），先对以 5 为根的子树执行右旋，转为\bookxref{step:red-black-insertion-case-two}{情形 2}的对称情形（RR 型），交换 3 和 4 的颜色，再对以 4 为根的子树执行左旋，结束。插入 12，其父结点为黑色，无须调整，直接结束。
+\end{booktext}
+\bookfigure{figures/red-black-insertion-example}{红黑树的插入过程}{fig:red-black-insertion-example}
+\bookpoint[extra]{红黑树的删除}
+\booknotice{本节内容难度较大，考查概率较低，读者可根据自身情况决定是否学习或学习的时机。}
+\begin{booktext}
+红黑树的插入操作可能破坏性质\bookxref{prop:red-black-red-adjacency}{\bookcircled{4}}（无连续红结点）。而删除操作则更易破坏性质\bookxref{prop:red-black-black-height}{\bookcircled{5}}（所有路径的黑结点数相等），特别是当被删结点为黑色时，会导致经过该结点的所有路径黑高减 1。
+\end{booktext}

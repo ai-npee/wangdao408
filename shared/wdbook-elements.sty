@@ -1,0 +1,29 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{wdbook-elements}[2026/12/17 v0.1.2 Additional source-proven elements]
+\usetikzlibrary{backgrounds}
+\newcounter{wdsubpoint}[wdpoint]
+\newcommand\booksubpointcounter[2]{\par\refstepcounter{#1}\noindent\hspace*{\parindent}\bookkai{（\arabic{#1}）#2}\par\nobreak}
+\newcommand\booksubpoint[1]{\booksubpointcounter{wdsubpoint}{#1}}
+\newcounter{wdanswer}[wdgroup]
+\newcommand\bookanswer[1]{\par\refstepcounter{wdanswer}\noindent\hspace*{\parindent}\makebox[20.4bp][l]{\bfseries\ifnum\value{wdanswer}<10 0\fi\arabic{wdanswer}.}#1\par\nobreak}
+\DeclareRobustCommand\bookcircled[2][8.25bp]{\tikz[baseline=(wdglyph.base)]\node[draw,circle,minimum size=#1,inner sep=.4bp,line width=.3bp,font=\normalfont\fontsize{\dimexpr#1*4/5\relax}{#1}\selectfont](wdglyph){#2};}
+\newenvironment{bookcircledsteps}{\begin{enumerate}[nosep,label=\bookcircled{\arabic*},leftmargin=36bp,labelwidth=11bp,labelsep=4.4bp,align=left]}{\end{enumerate}}
+\newcommand\bookcirclefootnote[1]{\begingroup\renewcommand\@makefnmark{\hbox{\@textsuperscript{\bookcircled[6bp]{\@thefnmark}}}}\bookfootnote{#1}\endgroup}
+\newcounter{wdcodecase}
+\newcommand\bookcodecase{\stepcounter{wdcodecase}\llap{\bookcircled{\arabic{wdcodecase}}\hspace{13bp}}}
+\newcommand\wdlisting@begin{\par\begingroup\setcounter{wdcodecase}{0}\setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}\setlength{\fboxsep}{0pt}\setlength{\FrameSep}{0pt}\setlength{\OuterFrameSep}{0pt}\def\FrameCommand{\colorbox{wdcodebg}}\begin{MakeFramed}{\advance\hsize-\width\FrameRestore}}
+\newcommand\wdlisting@end{\end{MakeFramed}\endgroup\par}
+\newcommand\bookcodefile[2][]{\wdlisting@begin\VerbatimInput[xleftmargin=43bp,formatcom=\wdsize{8.5}{10.5},#1]{#2}\wdlisting@end}
+\newenvironment{bookannotatedcode}{\VerbatimEnvironment\wdlisting@begin\begin{Verbatim}[xleftmargin=43bp,formatcom=\wdsize{8.5}{10.5},commandchars=¤«»]}{\end{Verbatim}\wdlisting@end}
+\newcommand\booknotice[2][注\quad 意]{\par\addvspace{3bp}\begingroup\noindent\hspace*{-\@totalleftmargin}\begin{tikzpicture}[baseline=(wdnotice.north)]\node[draw=black!48,fill=white,text width=\dimexpr\textwidth-18bp\relax,inner sep=5bp,align=justify](wdnotice){\wdsize{9}{13}\noindent\rule{0pt}{11bp}\par\noindent\hspace*{19bp}\bookkai{#2}};\begin{scope}[on background layer]\fill[black!32]([xshift=5bp,yshift=-5bp]wdnotice.south west)rectangle([xshift=5bp,yshift=-5bp]wdnotice.north east);\end{scope}\node[fill=black!60,text=white,anchor=north west,minimum width=42bp,inner ysep=1bp,inner xsep=2bp] at(wdnotice.north west){\wdsize{9}{12}\heiti #1};\end{tikzpicture}\par\endgroup\addvspace{3bp}}
+\newcommand\bookgrid[1]{\par\addvspace{4bp}\begingroup\centering\wdsize{8.2}{10.3}\renewcommand\arraystretch{1.05}\noindent#1\par\endgroup\addvspace{4bp}}
+\newcommand\booktable[3]{\par\addvspace{4bp}\begingroup\centering\noindent\refstepcounter{table}\label{#2}{\bfseries\wdsize{8.8}{11}表\,\thetable\quad #1\par}\nobreak\vspace{3bp}{\wdsize{7.7}{9.2}\renewcommand\arraystretch{1.14}#3\par}\endgroup\addvspace{4bp}}
+\newcounter{wdsummary}[section]
+\newcounter{wdsummarypoint}[wdsummary]
+\newcommand\booksummarytitle[2]{\par\addvspace{16bp}\stepcounter{wdsummary}\noindent\phantomsection\begingroup\let\@currentlabel\@empty\label{#2}\endgroup\addcontentsline{toc}{subsection}{#1}{\heiti\wdsize{14}{18}#1}\par\nobreak\vspace{10bp}}
+\newcommand\booksummarypoint[1]{\par\addvspace{2.5bp}\refstepcounter{wdsummarypoint}\noindent\hspace*{20.6bp}{\bfseries\arabic{wdsummarypoint}．{\wdsemikai #1}}\par\nobreak\vspace{1.7bp}}
+\newcounter{wdcodepair}[chapter]
+\newcounter{wdcodeexample}[wdcodepair]
+\newcommand\wdpair@item[2]{\begin{minipage}[t]{.36\textwidth}\vspace{0pt}\begin{minipage}[t]{14bp}\vspace{0pt}\wdsize{8.5}{10.5}\refstepcounter{wdcodeexample}\label{#1}\arabic{wdcodeexample}.\end{minipage}\begin{minipage}[t]{\dimexpr\linewidth-17bp\relax}\vspace{0pt}\VerbatimInput[formatcom=\wdsize{8.5}{10.5}]{#2}\end{minipage}\end{minipage}}
+\newcommand\bookexamplepair[4]{\par\addvspace{3bp}\stepcounter{wdcodepair}\noindent\hspace*{.12\textwidth}\wdpair@item{#1}{#2}\hspace{.02\textwidth}\wdpair@item{#3}{#4}\par\addvspace{3bp}}
+\endinput

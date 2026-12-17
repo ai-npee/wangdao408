@@ -1,0 +1,36 @@
+% Source page: pages-113
+0.0512ms；甲方收到确认帧后，即发送下一数据帧，因此甲方的发送周期 \(T=\)数据帧发送时延 \(+\) 确认帧发送时延 \(+\) 双程传播时延 \(=t_1+t_2+2t_0=\mathrm{1.2856ms}\)。
+\end{booksteps}
+\begin{booktext}
+有效数据传输速率\(=\)信道利用率\(\times\)信道带宽（最大数据传输速率），或有效数据传输速率\(=\)发送周期内发送的数据量/发送周期。因此，甲方的有效数据传输速率为 \(1500\times8/T=\allowbreak\mathrm{12000bit/1.2856ms}\approx\)9.33Mb/s（以太网帧的数据部分为 1500B）。
+\end{booktext}
+\booksection{广域网}\label{sec:wide-area-networks}
+\booksubsection{广域网的基本概念}\label{subsec:wan-fundamentals}
+\begin{booktext}
+广域网（Wide Area Network，WAN）通常指覆盖范围很广（远超一个城市）的长距离网络，其主要任务是\bookbold{长距离运送主机所发送的数据}。连接广域网中各节点交换机的链路均为高速链路，因此广域网首要考虑的问题是通信容量是否足够大，以支持日益增长的通信需求。
+
+广域网不等于互联网。互联网可以连接不同类型的网络，通常通过路由器实现互联。如\bookfigref{fig:wan-interconnects-lans} 所示，多个相距较远的局域网可通过路由器接入广域网，从而构成一个覆盖范围广泛的互联网。因此，\bookbold{一个局域网可通过广域网与另一个远程局域网通信}。
+\end{booktext}
+\bookfigure{figures/wan_interconnects_lans}{由相距较远的局域网通过路由器与广域网相连而成的互联网}{fig:wan-interconnects-lans}
+\begin{booktext}
+广域网由若干\bookbold{节点交换机}（注意不是路由器）及连接这些交换机的链路组成。节点交换机与路由器都用于转发分组，工作原理相似；但节点交换机工作在单个网络内部，而路由器用于连接多个网络构成的互联网。节点交换机的核心功能是\bookbold{存储并转发分组}。广域网中节点之间采用\bookbold{点到点连接}，但为提高网络可靠性，一个节点交换机通常与多个其他交换机相连。
+
+广域网和局域网的区别与联系见\bookxref{tab:wan-lan-comparison}{表 3.5}。
+\end{booktext}
+\NetTable{广域网和局域网的区别与联系}{tab:wan-lan-comparison}{
+\setlength\tabcolsep{7bp}\setlength\aboverulesep{0pt}\setlength\belowrulesep{0pt}
+\begin{tabular}{c|p{157bp}|p{149bp}}
+\toprule
+\bookhei{项\quad 目}&\multicolumn{1}{c|}{\bookhei{广\enspace 域\enspace 网}}&\multicolumn{1}{c}{\bookhei{局\enspace 域\enspace 网}}\\
+\midrule
+覆盖范围&很广，通常跨区域&较小，通常在一个区域内\\
+\midrule
+连接方式&通常采用点对点连接&普遍使用广播信道\\
+\midrule
+OSI 层次&三层：物理层、数据链路层、网络层&两层：物理层、数据链路层\\
+\midrule
+联系与相似点&\multicolumn{2}{p{320bp}}{1.\enspace 广域网和局域网都是互联网的重要构件，从互联网角度看，两者地位平等（不存在包含关系）\newline 2.\enspace 当主机在所属广域网或局域网的内部通信时，仅需使用该网络的物理地址}\\
+\midrule
+着重点&强调资源共享&强调数据传输\\
+\bottomrule
+\end{tabular}}

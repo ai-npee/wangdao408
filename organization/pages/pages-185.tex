@@ -1,0 +1,24 @@
+&\multicolumn{3}{l}{\quad for ( j = 0; j $<$ 64; j++ )}\\
+8&0040108A&C7 45 FC 00 00 00 00&mov [ebp-4], 0\\
+&\ldots\ldots&\ldots\ldots&\ldots\ldots\\
+\rowcolor{wdcodebg}&\multicolumn{3}{l}{\qquad a[i][j] = 10;}\\
+&\ldots\ldots&\ldots\ldots&\ldots\ldots\\
+\booktarget{line:array-c04-mov}19&\textbf{004010AE}&\textbf{C7 84 82 00 20 42 00 0A 00 00 00}&\textbf{mov [ecx+edx*4+00422000h], 0Ah}\\
+\booktarget{line:array-c04-20}20&\ldots\ldots&\ldots\ldots&\ldots\ldots\\
+\end{tabular}\end{center}
+\orgquestioncontinues{请回答下列问题。}
+\begin{booksteps}
+\item 第 20 条指令的虚拟地址是多少？
+\item 已知\bookxref{line:array-c04-jmp}{第 2 条 jmp} 和\bookxref{line:array-c04-jge}{第 7 条 jge} 都是转移指令，其操作码分别是 EBH 和 7DH，转移目标地址分别为 0040 1084H、0040 10BCH，这两条指令都采用什么寻址方式？给出\bookxref{line:array-c04-jmp}{第 2 条指令 jmp} 的转移目标地址计算过程。
+\item 已知\bookxref{line:array-c04-mov}{第 19 条 mov 指令}的功能为“a[i][j]$\leftarrow$10”，其中 ecx 和 edx 为寄存器名，0042 2000H 是数组 a 的首地址，指令中源操作数采用什么寻址方式？已知 edx 中存放的是变量 j，ecx 中存放的是什么？根据该指令的机器码判断 M 采用的是大端还是小端方式。
+\item 第一次执行\bookxref{line:array-c04-mov}{第 19 条指令}时，取指令过程中是否会发生缺页异常？为什么？
+\end{booksteps}
+\bookquestion{【2024 统考真题】假定计算机 M 字长为 32 位，按字节编址，采用 32 位定长指令字，指令 add、slli 和 lw 的格式、编码和功能说明如\bookxref{fig:rv32-operand-formats-q05}{图(a)}所示。}\label{ex:machine-code-comprehensive-q05}
+\bookgrid{\orgmaptarget{fig:rv32-operand-formats-q05}{\input{figures/rv32-operand-encodings}}}
+\orgquestioncontinues{其中，R[x]表示通用寄存器 x 的内容，M[x]表示地址为 x 的存储单元内容，shamt 为移位位数，imm 为补码表示的偏移量。\bookxref{fig:rv32-alu-datapath-q05}{图(b)}给出了计算机 M 的部分数据通路及其控制信号（用带箭头虚线表示），其中 A 和 B 分别表示从通用寄存器 rs1 和 rs2 中读出的内容；IR[31:20] 表示指令寄存器中的高 12 位；控制信号 Ext 为 0、1 时扩展器分别实现零扩展、符号扩展，ALUctr 为 000、001、010 时 ALU 分别实现加、减、逻辑左移运算。请回答下列问题。}
+\bookgrid{\orgmaptarget{fig:rv32-alu-datapath-q05}{\input{figures/rv32-alu-exam-datapath}}}
+\begin{booksteps}
+\item 计算机 M 最多有多少个通用寄存器？为什么 shamt 字段占 5 位？
+\item 执行 add 指令时，控制信号 ALUBsrc 的取值应是什么？若 rs1 和 rs2 寄存器内容分别是 8765 4321H 和 9876 5432H，则 add 指令执行后，ALU 输出端 F、OF 和 CF 的结果分别是什么？若该 add 指令处理的是无符号整数，则应根据哪个标志判断是否溢出？
+\item 执行 slli 指令时，控制信号 Ext 的取值可以是 0 也可以是 1，为什么？
+\item 执行 lw 指令时，控制信号 Ext、ALUctr 的取值分别是什么？

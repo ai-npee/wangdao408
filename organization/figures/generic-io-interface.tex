@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.9}{9.65},line width=.57bp,>=Stealth,
+ target/.style={draw,line width=.78bp,inner sep=0,fill=white}]
+\path[use as bounding box] (-50,-1) rectangle (222,156);
+\draw[dashed] (0,0) rectangle (189,128);
+\node[target,minimum width=69bp,minimum height=14bp] (buf) at (49,95){数据缓冲寄存器};
+\node[target,minimum width=69bp,minimum height=14bp] (stat) at (49,63){状态/控制寄存器};
+\node[target,minimum width=76bp,minimum height=24bp] (logic) at (71,27){\shortstack{地址译码和\\I/O控制逻辑}};
+\node[target,minimum width=43bp,minimum height=24bp] (outa) at (155,95){\shortstack{外设界面\\控制逻辑}};
+\node[target,minimum width=43bp,minimum height=24bp] (outb) at (155,27){\shortstack{外设界面\\控制逻辑}};
+\node[inner sep=0] at (155,61){\(\vdots\)};
+\draw[->] (-9,79)--(-25,79) node[left,inner sep=2.1bp]{数据线};
+\draw[->] (-9,79)|-(buf.west);
+\draw[->] (-9,79)|-(stat.west);
+\draw[<->] (buf.east)--(103,95)--(103,39);
+\draw[<->] (62,56)--(62,39);
+\draw[<->] (-23,34.5) node[left,inner sep=2.2bp]{地址线}--(33,34.5);
+\draw[<->] (-23,19.1) node[left,inner sep=2.2bp]{控制线}--(33,19.1);
+\draw[<->] (109,34.5)--(120,34.5)|-(outa.west);
+\draw[->] (109,19.1)--(133.5,19.1);
+\foreach \base in {95,27}{
+  \draw[<->] (176.5,{\base+9})--(201,{\base+9}) node[right,inner sep=2.1bp]{数据};
+  \draw[<-] (176.5,\base)--(201,\base) node[right,inner sep=2.1bp]{状态};
+  \draw[->] (176.5,{\base-9})--(201,{\base-9}) node[right,inner sep=2.1bp]{控制};
+}
+\draw[decorate,decoration={brace,amplitude=3.1bp}] (-25,135)--(23,135);
+\draw[decorate,decoration={brace,amplitude=3.1bp}] (161,135)--(209,135);
+\node[inner sep=0] at (-.7,149){主机侧（系统总线）};
+\node[inner sep=0] at (185,149){设备侧（接口电缆）};
+\end{tikzpicture}
+

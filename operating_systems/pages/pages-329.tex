@@ -1,0 +1,32 @@
+% Source printed p329; Q04 completed on p330.
+\begin{booktext}
+整个 I/O 操作的工作流程如\bookfigref{fig:os-io-scanf-flow}所示。
+\end{booktext}
+\bookfigure{figures/os-05-17}{整个 I/O 操作的工作流程}{fig:os-io-scanf-flow}
+\begin{booktext}
+值得注意的是，在此过程中，用户输入的字符首先从键盘 I/O 接口的数据端口送入内核缓冲区，再从内核缓冲区送入用户缓冲区。前者由设备驱动程序完成（因其需直接操作 I/O 端口），后者由设备无关的 I/O 软件层完成（因其不依赖具体硬件）。数据的流向如\bookfigref{fig:os-io-scanf-data-flow}所示。
+\end{booktext}
+\bookfigure{figures/os-05-18}{数据的流向}{fig:os-io-scanf-data-flow}
+\booksubsection{本节小结}\label{subsec:os-io-device-independence-summary}
+\begin{booktext}
+本节开头提出的问题的参考答案如下。
+
+\bookkai{1）当处理机和外部设备的速度差距较大时，有什么办法可以解决问题？}
+
+可采用缓冲技术来缓解 CPU 与外设速度上的矛盾，即在主存中设立一片缓冲区，外设与 CPU 的输入/输出都经过该缓冲区，从而减少相互等待，提高系统效率。
+
+\bookkai{2）什么是设备的独立性？引入设备的独立性有什么好处？}
+
+设备独立性是指应用程序使用逻辑设备名进行 I/O 操作，而无须指定具体的物理设备。操作系统在运行时将逻辑设备名动态映射到实际可用的物理设备。引入设备独立性的主要优点包括：\bookcircled{1} 简化编程，屏蔽底层硬件细节；\bookcircled{2} 提高程序可移植性，使同一程序能在不同硬件配置的系统上运行；\bookcircled{3} 支持 I/O 重定向与设备动态绑定，提升系统灵活性和资源利用率。
+\end{booktext}
+\booksubsection{本节习题精选}\label{subsec:os-io-device-independence-practice}
+\bookgroup{单项选择题}
+\bookquestion{\bookkai{设备的独立性是指（\enspace）。}}\label{ex:os-io-device-independence-mcq-01}
+\oslongchoice{A}{设备独立于计算机系统}
+\oslongchoice{B}{系统对设备的管理是独立的}
+\oslongchoice{C}{用户编程时使用的设备与实际使用的设备无关}
+\oslongchoice{D}{每台设备都有唯一的编号}
+\bookquestion{\bookkai{引入高速缓冲的主要目的是（\enspace）。}}\label{ex:os-io-device-independence-mcq-02}
+\bookchoices[mode=two]{\bookkai{提高 CPU 的利用率}}{\bookkai{提高 I/O 设备的利用率}}{\bookkai{改善 CPU 与 I/O 设备速度不匹配的问题}}{\bookkai{节省内存}}
+\bookquestion{\bookkai{为了使多个并发进程能有效地进行输入和输出，最好采用（\enspace）结构的缓冲技术。}}\label{ex:os-io-device-independence-mcq-03}
+\bookchoices[mode=four]{\bookkai{缓冲池}}{\bookkai{循环缓冲}}{\bookkai{单缓冲}}{\bookkai{双缓冲}}

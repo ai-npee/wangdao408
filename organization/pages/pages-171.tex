@@ -1,0 +1,20 @@
+
+相对偏移量 OFFSET 为 8 位补码，表示范围为 $-128$～127，根据转移目标地址为 $(\mathrm{PC})+2+2\times\mathrm{OFFSET}$，若要向后转移，则要求 OFFSET 必须为负数，OFFSET 的最小值为 $-128$，但在执行转移指令之前，PC 进行了自增 $+2$ 的操作，所以向后最多可转移 127 条指令。
+\item 指令中 $\mathrm C=0$，$\mathrm Z=1$，$\mathrm N=1$，因此应根据 ZF 和 NF 的值来判断是否转移。$\mathrm{CF}=0$，$\mathrm{ZF}=0$，$\mathrm{NF}=1$ 时，需转移。已知指令中的偏移量为 $1110\ 0011\mathrm B=\mathrm{E3H}$，符号扩展后为 FFE3H，左移一位（乘以 2）后为 FFC6H，因此 PC 的值（转移目标地址）为 $200\mathrm{CH}+2+\mathrm{FFC6H}=1\mathrm{FD4H}$。$\mathrm{CF}=1$，$\mathrm{ZF}=0$，$\mathrm{NF}=0$ 时不转移。PC 的值为 $200\mathrm{CH}+2=200\mathrm{EH}$。
+\item 指令中的 C、Z 和 N 应分别设置为 $\mathrm C=\mathrm Z=1$，$\mathrm N=0$。两个数之间的大小比较通常是对两个数做减法运算，即两个数相减当结果为 0 或为负时转移，若为 0，则 ZF 标志应当是 1，若为负，则借位标志应该是 1，而无符号数并不涉及符号标志 NF。
+\item 部件\bookxref{fig:conditional-branch-datapath}{\bookcircled{1}}用于存放当前指令，不难得出为指令寄存器；多路选择器根据符号标志 C/Z/N 来决定下一条指令的地址是 $\mathrm{PC}+2$ 还是 $\mathrm{PC}+2+2\times\mathrm{OFFSET}$，因此多路选择器左边线上的结果应是 $\mathrm{PC}+2+2\times\mathrm{OFFSET}$。根据运算的先后顺序及与 $\mathrm{PC}+2$ 的连接，部件\bookxref{fig:conditional-branch-datapath}{\bookcircled{2}}用于左移一位实现乘以 2，为移位寄存器。部件\bookxref{fig:conditional-branch-datapath}{\bookcircled{3}}用于 $\mathrm{PC}+2$ 和 $2\times\mathrm{OFFSET}$ 相加，为加法器。
+
+部件\bookxref{fig:conditional-branch-datapath}{\bookcircled{2}}：移位寄存器（用于左移一位）；部件\bookxref{fig:conditional-branch-datapath}{\bookcircled{3}}：加法器（地址相加）。
+\end{booksteps}
+\organswer{【解答】}{ex:addressing-comprehensive-q05}
+\begin{booksteps}
+\item ALU 的宽度为 16 位，ALU 的宽度即 ALU 运算对象的宽度，通常与字长相同。地址线为 20 位，按字节编址，可寻址主存空间大小为 $2^{20}$ 字节（或 1MB）。指令寄存器有 16 位，和单条指令长度相同。MAR 有 20 位，和地址线位数相同。MDR 有 8 位，和数据线宽度相同。
+\item R 型格式的操作码有 4 位，最多有 $2^4$（或 16）种操作。I 型和 J 型格式的操作码有 6 位，因为它们的操作码部分重叠，所以共享这 6 位的操作码空间，且前 6 位全为 0 的编码已被 R 型格式占用，因此 I 和 J 型格式最多有 $2^6-1=63$ 种操作。从 R 型和 I 型格式的寄存器编号部分可知，只用 2 位对寄存器编码，因此通用寄存器最多有 4 个。
+\item 指令 $01\mathrm{B2H}=000000\ 01\ 10\ 11\ 0010\mathrm B$ 为一条 R 型指令，操作码 0010 表示有符号整数减法指令，其功能为 $\mathrm{R[3]}\leftarrow\mathrm{R[1]}-\mathrm{R[2]}$。执行指令 01B2H 后，$\mathrm{R[3]}=\mathrm{B052H}-0008\mathrm H=\mathrm{B04AH}$，结果未溢出。指令 $01\mathrm{B3H}=000000\ 01\ 10\ 11\ 0011\mathrm B$，操作码 0011 表示有符号整数乘法指令，执行指令 01B3H 后，$\mathrm{R[3]}=\mathrm{R[1]}\times\mathrm{R[2]}=\mathrm{B052H}\times0008\mathrm H=8290\mathrm H$，B052H 乘以 8 相当于将 B052H 算术左移 3 位，B052H 是一个负数，符号位为 1，在算术左移的过程中移出了 101，不全为 1，由此可以判断结果溢出。
+\item 在进行指令的转移时，既可能向前转移，又可能向后转移，偏移量是一个有符号整数，因此在地址计算时，应对 imm 进行符号扩展。
+\item 无条件转移指令可以采用 J 型格式，将 target 部分写入 PC 的低 10 位，完成转移。
+\end{booksteps}
+\booksection{程序的机器级代码表示}\label{sec:machine-code-programs}
+\booktrack{涉及汇编代码的年份（2012、2014、2015、2017、2019、2023、2024）}
+\begin{booktext}
+本节是 2022 年新增考点，但相关知识早已多次以综合题形式出现在历年真题中，难度较大，不少跨考生感到无从下手。通过本节学习后，考生应能从容应对此类问题。统考大纲未指定具体指令集，但历年真题主要考查 x86 和 MIPS 汇编指令。其中，MIPS 指令通常会在试题中附带功能

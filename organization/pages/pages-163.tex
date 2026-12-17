@@ -1,0 +1,24 @@
+\bookquestion{【2009 统考真题】某机器字长为 16 位，主存按字节编址，转移指令采用相对寻址，由 2 字节组成，第一个字节为操作码字段，第二字节为相对位移量字段。假定取指令时，每取一字节，PC 自动加 1。若某转移指令所在主存地址为 2000H，相对位移量字段的内容为 06H，则该转移指令成功转移后的目标地址是（\quad）。}\label{ex:addressing-q23}
+\bookchoices[mode=four]{2006H}{2007H}{2008H}{2009H}
+\bookquestion{【2011 统考真题】偏移寻址通过将某个寄存器的内容与一个形式地址相加来生成有效地址。下列寻址方式中，不属于偏移寻址方式的是（\quad）。}\label{ex:addressing-q24}
+\bookchoices[mode=four]{间接寻址}{基址寻址}{相对寻址}{变址寻址}
+\bookquestion{【2011 统考真题】某机器有一个标志寄存器，其中有进位/借位标志 CF、零标志 ZF、符号标志 SF 和溢出标志 OF，条件转移指令 bgt（无符号整数比较大于时转移）的转移条件是（\quad）。}\label{ex:addressing-q25}
+\bookchoices[mode=four]{$\mathrm{CF}+\mathrm{OF}=1$}{$\overline{\mathrm{SF}}+\mathrm{ZF}=1$}{$\overline{\mathrm{CF}+\mathrm{ZF}}=1$}{$\overline{\mathrm{CF}+\mathrm{SF}}=1$}
+\bookquestion{【2013 统考真题】假设变址寄存器 R 的内容为 1000H，指令中的形式地址为 2000H；地址 1000H 中的内容为 2000H，地址 2000H 中的内容为 3000H，地址 3000H 中的内容为 4000H，则变址寻址方式下访问到的操作数是（\quad）。}\label{ex:addressing-q26}
+\bookchoices[mode=four]{1000H}{2000H}{3000H}{4000H}
+\bookquestion{【2014 统考真题】某计算机有 16 个通用寄存器，采用 32 位定长指令字，操作码字段（含寻址方式位）为 8 位，STORE 指令的源操作数和目的操作数分别采用寄存器直接寻址和基址寻址方式。若基址寄存器可使用任意一个通用寄存器，且偏移量用补码表示，则 STORE 指令中偏移量的取值范围是（\quad）。}\label{ex:addressing-q27}
+\bookchoices[mode=two]{$-32768$～$+32767$}{$-32767$～$+32768$}{$-65536$～$+65535$}{$-65535$～$+65536$}
+\bookquestion{【2016 统考真题】某\bookxref{tab:addressing-q28-opcode}{指令格式}如下所示。}\label{ex:addressing-q28}
+\bookgrid{\orgmaptarget{tab:addressing-q28-opcode}{\begin{tabular}{|c|c|c|c|}\hline
+\makebox[39bp]{OP}&\makebox[26bp]{M}&\makebox[26bp]{I}&\makebox[26bp]{D}\\\hline
+\end{tabular}}}
+\orgquestioncontinues{其中 M 为寻址方式，I 为变址寄存器编号，D 为形式地址。若采用先变址后间址的寻址方式，则操作数的有效地址是（\quad）。}
+\bookchoices[mode=four]{$\mathrm I+\mathrm D$}{$(\mathrm I)+\mathrm D$}{$((\mathrm I)+\mathrm D)$}{$((\mathrm I))+\mathrm D$}
+\bookquestion{【2017 统考真题】下列寻址方式中，最适合按下标顺序访问一维数组元素的是（\quad）。}\label{ex:addressing-q29}
+\bookchoices[mode=four]{相对寻址}{寄存器寻址}{直接寻址}{变址寻址}
+\bookquestion{【2018 统考真题】按字节编址的计算机中，某 double 型数组 A 的首地址为 2000H，使用变址寻址和循环结构访问数组 A，保存数组下标的变址寄存器的初值为 0，每次循环取一个数组元素，其偏移地址为变址值乘以 sizeof（double），取完后变址寄存器的内容自动加 1。若某次循环所取元素的地址为 2100H，则进入该次循环时变址寄存器的内容是（\quad）。}\label{ex:addressing-q30}
+\bookchoices[mode=four]{25}{32}{64}{100}
+\bookquestion{【2019 统考真题】某计算机采用大端方式，按字节编址。某指令中操作数的机器数为 1234 FF00H，该操作数采用基址寻址方式，形式地址（用补码表示）为 FF12H，基址寄存器的内容为 F000 0000H，则该操作数的 LSB（最低有效字节）所在的地址是（\quad）。}\label{ex:addressing-q31}
+\bookchoices[mode=four]{F000 FF12H}{F000 FF15H}{EFFF FF12H}{EFFF FF15H}
+\bookquestion{【2020 统考真题】某计算机采用 16 位定长指令字格式，操作码位数和寻址方式位数固定，指令系统有 48 条指令，支持直接、间接、立即、相对 4 种寻址方式。在单地址指令中，直接寻址方式的可寻址范围是（\quad）。}\label{ex:addressing-q32}
+\bookchoices[mode=four]{0～255}{0～1023}{$-128$～127}{$-512$～511}

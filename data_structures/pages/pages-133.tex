@@ -1,0 +1,34 @@
+% Source page: pages-133; opening prose continues printed p132.
+形态特征及所需执行的运算类型）选择合适的存储方式。
+
+容易验证，在含有 $n$ 个结点的二叉链表中，共有 $n+1$ 个空链域（重要结论），常出现在选择题中。\bookxref{sec:binary-tree-traversal-threading}{下一节}将利用这些空链域构造一种新的链表结构——\textbf{线索链表}。
+\end{booktext}
+\Needspace{75bp}
+\booksubsection{本节试题精选}\label{subsec:binary-tree-concepts-questions}
+\bookgroup{单项选择题}
+\bookquestion{\bookkai{下列关于二叉树的说法中，正确的是（\quad）。}}
+\bookchoices[mode=vertical]{\bookkai{度为 2 的有序树就是二叉树}}{\bookkai{含有 $n$ 个结点的二叉树的高度为 $\lfloor\log_2 n\rfloor+1$}}{\bookkai{在完全二叉树中，若一个结点没有左孩子，则它必是叶结点}}{\bookkai{含有 $n$ 个结点的完全二叉树的高度为 $\lceil\log_2 n\rceil$}}
+\bookquestion{\bookkai{“二叉树为空”意味着二叉树（\quad）。}}
+\bookchoices[mode=two]{\bookkai{根结点没有子树}}{\bookkai{不存在}}{\bookkai{没有结点}}{\bookkai{由一些没有赋值的空结点构成}}
+\bookquestion{\bookkai{下列关于完全二叉树的说法中，正确的是（\quad）。}}
+\bookchoices[mode=vertical]{\bookkai{在完全二叉树中，叶结点的双亲的左兄弟（若存在）一定不是叶结点}}{\bookkai{任何一棵二叉树中，叶结点数为度为 2 的结点数减 1，即 $n_0=n_2-1$}}{\bookkai{完全二叉树不适合顺序存储结构，只有满二叉树适合顺序存储结构}}{\bookkai{结点按完全二叉树层序编号的二叉树中，第 $i$ 个结点的左孩子的编号为 $2i$}}
+\bookquestion{\bookkai{具有 10 个叶结点的二叉树中有（\quad）个度为 2 的结点。}}
+\bookchoices[mode=four]{8}{9}{10}{11}
+\DSLongQuestion{设高度为 $h$ 的二叉树上只有度为 0 和度为 2 的结点，则此类二叉树中所包含的结点数至少为（\quad）。}
+\bookchoices[mode=four]{$h$}{$2h-1$}{$2h+1$}{$h+1$}
+\bookquestion{\bookkai{具有 $n$ 个结点且高度为 $n$ 的二叉树的数目为（\quad）。}}
+\bookchoices[mode=four]{$\log_2n$}{$n/2$}{$n$}{$2^{n-1}$}
+\bookquestion{\bookkai{假设一棵二叉树的结点数为 50，则它的最小高度是（\quad）。}}
+\bookchoices[mode=four]{4}{5}{6}{7}
+\bookquestion{\bookkai{设二叉树有 $2n$ 个结点，且 $m<n$，则不可能存在（\quad）的结点。}}
+\bookchoices[mode=four]{\bookkai{$n$ 个度为 0}}{\bookkai{$2m$ 个度为 0}}{\bookkai{$2m$ 个度为 1}}{\bookkai{$2m$ 个度为 2}}
+\bookquestion{\bookkai{一个具有 1025 个结点的二叉树的高 $h$ 为（\quad）。}}
+\bookchoices[mode=four]{11}{10}{$11\sim1025$}{$10\sim1024$}
+\DSLongQuestion{设二叉树只有度为 0 和 2 的结点，其结点数为 15，则该二叉树的最大深度为（\quad）。}
+\bookchoices[mode=four]{4}{5}{8}{9}
+\bookquestion{\bookkai{高度为 $h$ 的完全二叉树最少有（\quad）个结点。}}
+\bookchoices[mode=four]{$2^h$}{$2^h+1$}{$2^{h-1}$}{$2^h-1$}
+\DSLongQuestion{已知一棵完全二叉树的第 6 层（设根为第 1 层）有 8 个叶结点，则完全二叉树的结点数最少是（\quad）。}
+\bookchoices[mode=four]{39}{52}{111}{119}
+\DSLongQuestion{若一棵深度为 6 的完全二叉树的第 6 层有 3 个叶结点，则该二叉树共有（\quad）个叶结点。}
+\bookchoices[mode=four]{17}{18}{19}{20}

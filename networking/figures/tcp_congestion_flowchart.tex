@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.76bp,font=\wdsize{7.65}{9},>=Stealth]
+\draw(-78,80)rectangle(79,126) (-78,21)rectangle(79,54);
+\draw(-156,94)rectangle(-89,115) (89,56)rectangle(156,77);
+\node at(0,142){TCP连接建立};\node at(0,6){TCP连接释放};
+\node at(0,119){慢开始};\node[align=center,inner sep=0bp]at(0,103){拥塞窗口cwnd = 1\\按指数规律增大};
+\node at(0,87){cwnd\(\ge\)ssthresh};
+\node at(0,47){拥塞避免};\node[align=center,inner sep=0bp]at(0,32){拥塞窗口cwnd\\按线性规律增大};
+\foreach \y in {39,104}{\node at(-68,\y){超时};\node[align=center]at(61,\y){3个重复\\的ACK};}
+\node[align=center,inner sep=0bp]at(-122.5,104.5){ssthresh = cwnd/2\\cwnd = 1};
+\node[align=center,inner sep=0bp]at(122.5,66.5){ssthresh = cwnd/2\\cwnd = ssthresh};
+\draw[->](0,136)--(0,126);
+\draw[->](0,80)--(0,54);
+\draw[->](0,21)--(0,12);
+\draw[->](-78,104.5)--(-89,104.5);
+\draw[->](-78,37)--(-122.5,37)--(-122.5,94);
+\draw[->](-122.5,115)--(-122.5,136)--(-32,136)--(-32,126);
+\draw[->](79,103)--(122.5,103)--(122.5,77);
+\draw[->](79,37)--(122.5,37)--(122.5,56);
+\draw[->](89,66.5)--(0,66.5);
+\end{tikzpicture}

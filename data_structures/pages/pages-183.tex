@@ -1,0 +1,37 @@
+% Source page: pages-183; definition, storage, and first declaration of union–find.
+\booksubsection{并查集}\label{subsec:disjoint-set-union}
+\bookpoint{并查集的概念}
+\begin{booktext}
+并查集是一种处理不相交集合的合并与查询问题的树状数据结构，它支持三种基本操作：
+\end{booktext}
+\begin{booksteps}
+\item \texttt{Initial(S)}：将集合 \texttt{S} 中的每个元素都初始化为一个独立的单元素子集合。
+\item \texttt{Union(S,Root1,Root2)}：将集合 \texttt{S} 中的子集合 \texttt{Root2} 并入子集合 \texttt{Root1}。要求 \texttt{Root1} 和 \texttt{Root2} 属于不同的子集合，否则不执行合并操作。
+\item \texttt{Find(S,x)}：在集合 \texttt{S} 中查找单元素 \texttt{x} 所属的子集合，并返回该子集合的根结点。
+\end{booksteps}
+\bookpoint{并查集的存储结构}
+\begin{booktext}
+并查集通常采用\textbf{树的双亲表示法}作为其存储结构：每个子集合用一棵树来表示，所有子集合对应的树共同构成一个森林，并统一存储在一个数组中。在该数组中，\textbf{数组下标代表集合中的元素编号}，而每个元素所存的\textbf{值为其双亲结点的下标}；对于根结点，其双亲域设为负数——通常取该子集合元素数量的相反数，既标识其为根，又记录了集合的规模。
+
+例如，设有一个全集合为 $S=\{0,1,2,3,4,5,6,7,8,9\}$，初始化时每个元素自成一个单元素子集合，对应数组中每个位置的值均为 $-1$，如\bookfigref{fig:union-find-initialization} 所示。
+\end{booktext}
+\bookfigure{figures/union-find-initialization}{并查集的初始化}{fig:union-find-initialization}
+\begin{booktext}
+经过若干合并操作后，这些子集合可能被合并为三个更大的子集合：$S_1=\{0,6,7,8\}$，$S_2=\{1,4,9\}$，$S_3=\{2,3,5\}$，此时并查集的树形及其对应的数组存储形式如\bookfigref{fig:union-find-three-trees} 所示。
+\end{booktext}
+\bookfigure{figures/union-find-three-trees}{用树表示并查集}{fig:union-find-three-trees}
+\begin{booktext}
+要实现两个子集合的并操作（$S_1\cup S_2$），只需将其中一个子集合根结点在数组中的值设为另一个子集合的根结点下标。例如，将 $S_2$ 的根指向 $S_1$ 的根后，所得结构如\bookfigref{fig:union-find-joined-trees} 所示。
+\end{booktext}
+\bookfigure{figures/union-find-joined-trees}{$S_1\cup S_2$ 的表示方法}{fig:union-find-joined-trees}
+\begin{booktext}
+在该存储方案中，集合元素的编号从 0 到 \texttt{SIZE-1}，其中 \texttt{SIZE} 表示集合中元素的最大数量。
+\end{booktext}
+\bookpoint{并查集的基本实现}
+\begin{booktext}
+并查集的结构定义如下：
+\end{booktext}
+\begin{bookcode}
+#define SIZE 100
+int     UFSets[SIZE];               //集合元素数组（双亲指针数组）
+\end{bookcode}

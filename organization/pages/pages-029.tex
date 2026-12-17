@@ -1,0 +1,44 @@
+% Source page: pages-029
+\bookquestion{16 位补码整数 0x8FA0 扩展为 32 位应该是（\quad）。}\label{ex:sign-extension-8fa0}
+\bookchoices[mode=four]{0x0000 8FA0}{0xFFFF 8FA0}{0xFFFF FFA0}{0x8000 8FA0}
+\bookquestion{【2012 统考真题】假定编译器规定 int 型和 short 型长度分别为 32 位和 16 位，执行下列 C 语言语句：}\label{ex:unsigned-extension-2012}
+\begin{bookcode}
+unsigned short x=65530;
+unsigned int y=x;
+\end{bookcode}
+\orgquestioncontinues{得到 y 的机器数为（\quad）。}
+\bookchoices[mode=four]{0000 7FFAH}{0000 FFFAH}{FFFF 7FFAH}{FFFF FFFAH}
+\bookquestion{【2015 统考真题】由 3 个“1”和 5 个“0”组成的 8 位二进制补码，能表示的最小整数是（\quad）。}\label{ex:minimum-three-ones-2015}
+\bookchoices[mode=four]{$-126$}{$-125$}{$-32$}{$-3$}
+\bookquestion{【2016 统考真题】有如下 C 语言程序段：}\label{ex:short-to-unsigned-2016}
+\begin{bookcode}
+short si = -32767;
+unsigned short usi = si;
+\end{bookcode}
+\orgquestioncontinues{执行上述两条语句后，usi 的值为（\quad）。}
+\bookchoices[mode=four]{$-32767$}{32767}{32768}{32769}
+\bookquestion{【2018 统考真题】冯·诺依曼结构计算机中的数据采用二进制编码表示，其主要原因是（\quad）。}\label{ex:binary-reasons-2018}
+\orgromantwo{二进制的运算规则简单}{制造两个稳态的物理器件较容易}{便于用逻辑门电路实现算术运算}{}
+\bookchoices[mode=four]{仅 I、II}{仅 I、III}{仅 II、III}{I、II 和 III}
+\bookquestion{【2019 统考真题】考虑以下 C 语言代码：}\label{ex:unsigned-to-short-2019}
+\begin{bookcode}
+unsigned short usi = 65535;
+short si = usi;
+\end{bookcode}
+\orgquestioncontinues{执行上述程序段后，si 的值是（\quad）。}
+\bookchoices[mode=four]{$-1$}{$-32767$}{$-32768$}{$-65535$}
+\bookquestion{【2021 统考真题】已知有符号整数用补码表示，变量 $x,y,z$ 的机器数分别为 FFFDH, FFDFH, 7FFCH，下列结论中，正确的是（\quad）。}\label{ex:machine-number-order-2021}
+\bookchoices[mode=vertical]{若 $x,y$ 和 $z$ 为无符号整数，则 $z<x<y$}{若 $x,y$ 和 $z$ 为无符号整数，则 $x<y<z$}{若 $x,y$ 和 $z$ 为有符号整数，则 $x<y<z$}{若 $x,y$ 和 $z$ 为有符号整数，则 $y<x<z$}
+\bookquestion{【2022 统考真题】32 位补码所能表示的整数范围是（\quad）。}\label{ex:encoding-range-2022}
+\bookchoices[mode=four]{$-2^{32}\sim2^{31}-1$}{$-2^{31}\sim2^{31}-1$}{$-2^{32}\sim2^{32}-1$}{$-2^{31}\sim2^{32}-1$}
+\bookquestion{【2025 统考真题】在 32 位计算机上执行下列 C 语言代码段后，ui 的值是（\quad）。}\label{ex:short-to-unsigned-int-2025}
+\begin{bookcode}
+short si = -32767;
+unsigned int ui = si;
+\end{bookcode}
+\bookchoices[mode=four]{$2^{15}-1$}{$2^{15}+1$}{$2^{32}-2^{15}-1$}{$2^{32}-2^{15}+1$}
+\booksubsection{答案与解析}
+\orgquestiongroup{单项选择题}
+\organswer{B}{ex:octal-137}
+\begin{booktext}
+十进制数转换为八进制数，整数部分采用除基取余法：将整数除以 8，所得余数即为转换后

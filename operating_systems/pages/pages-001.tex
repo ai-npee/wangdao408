@@ -1,0 +1,24 @@
+% Source page: pages-001
+\bookchapter{计算机系统概述}\label{ch:os-overview}
+\bookrole{考纲内容}
+\begin{bookoutline}
+\item 操作系统的基本概念
+\item 操作系统的发展历程
+\item 程序运行环境
+\bookdetail{CPU 运行模式：内核模式与用户模式；中断和异常的处理；系统调用；程序的链接与装入；程序运行时内存映像与地址空间\osnumberedfootnote{这两个考点将在\bookxref{ch:os-memory}{第 3 章}的\bookxref{sec:os-memory-fundamentals}{3.1 节}中介绍。}}
+\item 操作系统结构
+\bookdetail{分层、模块化、宏内核、微内核、外核}
+\item 操作系统引导
+\item 虚拟机
+\end{bookoutline}
+\bookrole{复习提示}
+\begin{booktext}
+本章通常以选择题的形式进行考查，要求考生在宏观上把握操作系统的整体架构，在微观上掌握关键概念与核心机制。作为全书的导引章节，本章有助于构建对操作系统的整体认知框架，为后续深入学习进程管理、内存管理、文件系统等核心内容奠定基础。因此，复习时应首先建立清晰的知识体系，通过反复练习巩固理解，最终实现对各模块知识的有机整合。
+\end{booktext}
+\booksection{操作系统的基本概念}\label{sec:os-concepts}
+\booksubsection{操作系统的概念}\label{subsec:os-concept-definition}
+\begin{booktext}
+在信息化时代，软件是计算机系统的灵魂，而作为其核心的操作系统，已与现代计算机系统深度融合。从使用层次来看，计算机系统自下而上可分为四层：硬件、操作系统、应用程序和用户（该划分侧重人机交互视角，不同于计算机组成原理中的结构分层）。其中，硬件（如中央处理器、内存、输入/输出设备等）提供基本计算资源；应用程序（如文字处理软件、电子表格、编译器、浏览器等）则利用这些资源解决用户的实际问题。操作系统负责\bookbold{管理硬件资源，为应用程序提供运行环境，并充当硬件与用户之间的桥梁}。
+
+具体而言，操作系统通过有效协调多个应用程序对硬件资源的访问，确保系统高效、安全地运行。综上所述，\bookkai{操作系统}（Operating System，OS）是控制和管理计算机系统软/硬件资源、合理调度任务与分配资源，并为用户及其他软件提供统一接口与运行环境的最基本的系统软件。
+\end{booktext}

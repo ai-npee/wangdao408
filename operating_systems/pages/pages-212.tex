@@ -1,0 +1,40 @@
+% Source page: pages-212; the final paragraph is joined from p213.
+\booksection{虚拟内存管理}\label{sec:os-virtual-memory}
+\begin{booktext}
+在学习本节时，请读者思考以下问题：
+
+\bookkai{1）为什么要引入虚拟内存？}
+
+\bookkai{2）虚拟内存空间的大小由什么因素决定？}
+
+\bookkai{3）虚拟内存是怎么解决问题的？会带来什么问题？}
+
+读者要掌握虚拟内存解决问题的思想，了解各种置换算法的优劣，掌握虚实地址的变换方法。
+\end{booktext}
+\booksubsection{虚拟内存的基本概念}\label{subsec:os-virtual-memory-concept}
+\bookpoint{传统存储管理方式的特征}\label{point:os-traditional-memory-characteristics}
+\begin{booktext}
+\bookxref{sec:os-memory-fundamentals}{3.1 节}讨论的各种内存管理策略，都是为了将多个进程同时保留在内存中，以支持多道程序设计。它们具有以下两个共同特征。
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{一次性}。作业必须一次性全部装入内存后才能开始运行。这会带来两个问题：\bookcircled{1} 当作业过大而无法全部装入内存时，该作业将无法运行；\bookcircled{2} 当大量作业请求运行时，由于内存不足以容纳所有作业，只能让少数作业先运行，导致系统\bookbold{并发度下降}。
+\item \bookkai{驻留性}。作业一旦装入内存，便一直驻留其中，其任何部分都不会被换出，直至作业运行结束。然而，运行中的进程常因等待 I/O 而被阻塞，可能长时间处于等待状态。
+\end{booksteps}
+\begin{booktext}
+由上述分析可知，许多在程序运行中\bookbold{暂未使用或暂时不用的代码和数据}仍占据大量内存空间，而一些急需运行的作业却因内存不足无法装入，显然造成了宝贵内存资源的浪费。
+\end{booktext}
+\bookpoint{局部性原理}\label{point:os-memory-locality}
+\begin{booktext}
+要真正理解虚拟内存技术的思想，首先必须了解著名的\bookkai{局部性原理}。从广义上讲，快表、页高速缓存及虚拟内存技术都属于\bookkai{缓存技术}，这个技术所依赖的原理就是\bookkai{局部性原理}。局部性原理既适用于程序结构，又适用于数据结构。局部性原理表现在以下两个方面。
+\end{booktext}
+\booktrack{页面置换算法的时间局部性分析（2012）}
+\begin{booksteps}
+\item \bookkai{时间局部性}。程序中的某条指令或某个数据项一旦被访问，不久之后很可能再次被访问。这主要是由于程序中存在大量的循环和重复操作。
+\item \bookkai{空间局部性}。一旦程序访问了某个存储单元，在不久之后，其附近的存储单元也很可能被访问。这是因为指令通常按顺序存放并顺序执行，而数据（如向量、数组、表等）也一般以连续或簇聚的方式存储。
+\end{booksteps}
+\begin{booktext}
+时间局部性通过将近期使用的指令和数据保存在高速缓存中，并借助多级缓存层次结构加以利用；空间局部性则通过采用较大容量的缓存，并集成预取机制到缓存控制逻辑中实现。\bookbold{虚拟内存技术正是基于局部性原理}，将外存作为内存的透明扩展，有效缓解物理内存不足的问题。
+\end{booktext}
+\bookpoint{虚拟存储器的定义和特征}\label{point:os-virtual-storage-definition}
+\booktrack{虚拟存储器的特点（2012）}
+% The following source paragraph continues at the start of p213.

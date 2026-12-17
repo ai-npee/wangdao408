@@ -1,0 +1,39 @@
+% Source page: pages-227
+\NetProofPage
+\NetTable{一些典型互联网应用及其对应的传输层协议}{tab:transport-application-protocols}{%
+\setlength\aboverulesep{0pt}\setlength\belowrulesep{0pt}\setlength\tabcolsep{4.2bp}\renewcommand\arraystretch{1.29}
+\begin{tabular}{l|l|c}
+\toprule
+\makebox[70bp]{\textbf{互联网应用}}&\makebox[126bp]{\textbf{TCP/IP 应用层协议}}&\makebox[90bp]{\textbf{TCP/IP 传输层协议}}\\\midrule
+域名解析&域名系统（DNS）&UDP\\\midrule
+文件传送&简单文件传送协议（TFTP）&UDP\\\midrule
+路由选择&路由信息协议（RIP）&UDP\\\midrule
+IP 地址分配&动态主机配置协议（DHCP）&UDP\\\midrule
+网络管理&简单网络管理协议（SNMP）&UDP\\\midrule
+电子邮件&简单邮件传送协议（SMTP）&TCP\\\midrule
+远程终端接入&远程终端协议（TELNET）&TCP\\\midrule
+万维网&超文本传送协议（HTTP）&TCP\\\midrule
+文件传送&文件传送协议（FTP）&TCP\\\bottomrule
+\end{tabular}}
+\NetNote{IP 数据报和 UDP 数据报的区别：IP 数据报在网络层需经路由器存储转发；而 UDP 数据报作为 IP 数据报的载荷，在网络层传输时，其内容对路由器不可见。}
+\booksubsection{本节习题精选}
+\NetSingleHeading
+\bookquestion{在 OSI 参考模型中，提供端到端的透明传输服务、差错控制和流量控制的层是（\quad）。}
+\bookchoices[mode=four]{物理层}{网络层}{传输层}{会话层}
+\bookquestion{传输层为（\quad）之间提供逻辑通信。}
+\bookchoices[mode=four]{主机}{进程}{路由器}{操作系统}
+\bookquestion{下列关于传输层的面向连接服务特性的说法中，正确的是（\quad）。}
+\bookchoices[mode=two]{不保证可靠和顺序交付}{不保证可靠但保证顺序交付}{保证可靠但不保证顺序交付}{保证可靠和顺序交付}
+\bookquestion{在 TCP/IP 模型中，传输层的主要作用是在互联网的源主机和目的主机对等实体之间建立用于会话的（\quad）。}
+\bookchoices[mode=four]{操作连接}{点到点连接}{控制连接}{端到端连接}
+\bookquestion{可靠传输协议中的“可靠”指的是（\quad）。}
+\bookchoices[mode=two]{使用面向连接的会话}{使用尽力而为的传输}{使用滑动窗口来维持可靠性}{使用确认机制来确保传输的数据不丢失}
+\bookquestion{下列选项中，（\quad）能够唯一确定一个在互联网上通信的进程。}
+\bookchoices[mode=two]{主机名}{IP 地址及 MAC 地址}{MAC 地址及端口号}{IP 地址及端口号}
+\bookquestion{在（\quad）范围内的端口号被称为熟知端口号并限制使用，这些端口号是为常用的应用层协议如 FTP、HTTP 等保留的。}
+\bookchoices[mode=four]{0～127}{0～255}{0～511}{0～1023}
+\bookquestion{下列哪个 TCP 熟知端口号是错误的？（\quad）}
+\bookchoices[mode=four]{TELNET:23}{SMTP:25}{HTTP:80}{FTP:24}
+\bookquestion{下列关于 TCP 和 UDP 端口的说法中，正确的是（\quad）。}
+\setcounter{wdoption}{0}
+\NetRoutingChoice{TCP 和 UDP 分别拥有自己的端口号，它们互不干扰，可以共存于同一台主机}

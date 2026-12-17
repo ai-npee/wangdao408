@@ -1,0 +1,6 @@
+% Source page: pages-240; unweighted directed graph for choice 27.
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,
+ every node/.style={draw,circle,minimum size=14bp,inner sep=0bp,line width=.65bp,font=\wdsize{7.6}{9.1}}]
+\foreach \id/\x/\y in {a/0/0,b/24/-26,c/58/-26,d/87/0,e/43/17}{\node(\id)at(\x,\y){$\id$};}
+\foreach \from/\to in {a/e,e/d,a/b,a/c,b/c,c/d}{\draw[->](\from)--(\to);}
+\end{tikzpicture}

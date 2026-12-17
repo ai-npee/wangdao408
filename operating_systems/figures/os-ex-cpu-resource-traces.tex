@@ -1,0 +1,15 @@
+% Source page: pages-085, comprehensive exercise 02.
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.5bp,every node/.style={inner sep=.75bp,font=\fontsize{7.6bp}{9bp}\selectfont}]
+\def\osjobline#1#2#3{%
+  \node[anchor=east] at (-10,#1-2){作业#2};
+  \node[anchor=west] at (169,#1-2){ms};
+  \draw (0,#1)--(166.5,#1);
+  \draw (0,#1-5.5)--(0,#1);
+  \foreach \l/\r/\t/\unit in {#3}{%
+    \draw (\r,#1-5.5)--(\r,#1);
+    \node at ({(\l+\r)/2},#1-10.8){\t};
+    \node at ({(\l+\r)/2},#1+6.6){\unit};}}
+\osjobline{0}{A}{0/11/10/{\(\mathrm{I/O}_2\)},11/33.2/20/CPU,33.2/66.4/30/{\(\mathrm{I/O}_1\)},66.4/78/10/CPU,78/122.2/40/{\(\mathrm{I/O}_1\)},122.2/144.5/20/CPU,144.5/166.5/20/{\(\mathrm{I/O}_1\)}}
+\osjobline{33.3}{B}{0/33.2/30/{\(\mathrm{I/O}_1\)},33.2/77.8/40/CPU,77.8/111.2/30/{\(\mathrm{I/O}_2\)},111.2/144.5/30/CPU,144.5/166.5/30/{\(\mathrm{I/O}_1\)}}
+\osjobline{66.6}{C}{0/44.4/40/CPU,44.4/67/20/{\(\mathrm{I/O}_1\)},67/89.5/20/CPU,89.5/166.5/70/{\(\mathrm{I/O}_2\)}}
+\end{tikzpicture}%

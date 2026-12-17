@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.65bp,t/.style={font=\fontsize{7.55bp}{8.5bp}\selectfont,inner sep=0bp},d/.style={t,draw,minimum width=14.7bp,minimum height=14bp},f/.style={t,draw,circle,minimum size=13.8bp}]
+\node[d,minimum width=35.3bp,minimum height=18bp](r)at(75,0){根目录};
+\node[d](A)at(0,36.2){A}; \node[d](B)at(22.4,36.2){B}; \node[d](C)at(50.4,36.2){C}; \node[d](D)at(135.2,36.2){D};
+\node[d](E)at(36.5,67){E}; \node[d](F)at(67.6,67){F}; \node[d](G)at(111,67){G}; \node[d](H)at(158.3,67){H};
+\node[f](I)at(36.5,89.6){I}; \node[f](J)at(67.6,89.6){J}; \node[d](K)at(96.5,91.7){K}; \node[f](L)at(125.2,92.8){L}; \node[f](M)at(144.3,92.8){M}; \node[f](N)at(173.9,92.8){N};
+\node[d](O)at(73.4,118.7){O}; \node[d](P)at(117,118.7){P};
+\node[f](Q)at(59.9,144){Q}; \node[f](R)at(88.2,144){R}; \node[f](S)at(103.3,144){S}; \node[f](T)at(132,144){T};
+\draw([xshift=-14bp]r.south)--(A.north) ([xshift=-10bp]r.south)--(B.north) ([xshift=-7bp]r.south)--(C.north) ([xshift=12bp]r.south)--(D.north);
+\foreach \from/\dest in {C/E,C/F,D/G,D/H,E/I,F/J,G/K,G/L,H/M,H/N,K/O,K/P,O/Q,O/R,P/S,P/T}{\draw(\from.south)--(\dest.north);}
+\end{tikzpicture}

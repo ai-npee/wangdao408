@@ -1,0 +1,20 @@
+% Source page: pages-111; all 5 place settings and chairs are native paths.
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.57bp,
+  cha/.style={font=\fontsize{7.4bp}{8bp}\selectfont}]
+\filldraw[fill=black!11] (0,0) circle (30.2);
+\foreach \a in {54,126,198,270,342}{
+  \draw (\a:23.6) circle (3.8);
+}
+\foreach \a in {19,90,161,234,307}{
+  \draw[line width=.95bp] (\a:20.8)--(\a:26.3);
+}
+\foreach \a/\n in {126/0,198/1,270/2,342/3,54/4}{
+  \begin{scope}[shift={(\a:39.1)},rotate=\a-90]
+  \path[fill=black!11,draw,rounded corners=.7bp] (-8.3,-5.1) rectangle (8.3,5.1);
+  \path[fill=black!11,draw,line width=.55bp]
+   (-8.8,4.8) .. controls (-6.1,8.5) and (6.1,8.5) .. (8.8,4.8)
+   --(7.2,3.0) .. controls (0,4.65) and (0,4.65) .. (-7.2,3.0)--cycle;
+  \end{scope}
+  \node[cha] at (\a:38.7){\n};
+}
+\end{tikzpicture}%

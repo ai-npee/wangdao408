@@ -1,0 +1,33 @@
+% Source page: pages-257; applied solutions 06–08 and start of 09.
+\bookanswer{\bookhei{【解答】}}
+\begin{booktext}
+Dijkstra 算法每一步都会贪婪地选择与源点 $v_0$ 最近的下一条边，直到 $v_0$ 连接到图中所有顶点。Prim 算法（已知是最小生成树算法）与 Dijkstra 算法高度相似，但是在每个阶段，它贪婪地选择与该阶段已加入 MST 中任意一个顶点最近的下一条边。显然，Dijkstra 算法可以产生一棵生成树，但该树不一定是最小生成树，只需举出一个反例即可，以\bookxref{fig:dijkstra-prim-trees-applied-answer-06}{下图} $G$ 为例（将 $a$ 作为源点）。
+\end{booktext}
+\begin{bookmap}
+\booktargettop{fig:dijkstra-prim-trees-applied-answer-06}{\input{figures/dijkstra-prim-trees-applied-answer-06}}
+\end{bookmap}
+\begin{booktext}
+Dijkstra 算法得到的路径集合为 $\{(a,b),(a,c),(a,d)\}$，该生成树的总权值为 $5+5+5=15$。
+
+Prim 算法得到的边集合为 $\{(a,d),(b,d),(c,d)\}$，该最小生成树的总权值为 $5+1+1=7$。
+
+显然，Dijkstra 算法得到的生成树不一定是最小生成树。
+\end{booktext}
+\bookanswer{\bookhei{【解答】}}\label{ans:dfs-topological-sort-applied}
+\begin{booktext}
+\bookxref{sec:graph-topological-sort}{本节前面}给出了 DFS 实现拓扑排序的思想，下面是利用 DFS 求各顶点结束时间的代码（在 DFS 的基础上加入了 \texttt{time} 变量）。将结束时间从大到小排序，即可得到拓扑序列。
+\end{booktext}
+\bookcodefile{listings/dfs-finishing-time-topological-sort.c}
+\bookanswer{\bookhei{【解答】}}
+\begin{dssidetext}[319bp]
+该方法不一定能（或不能）求得最短路径。
+
+例如，对于\bookxref{fig:greedy-nearest-vertex-applied-answer-08}{右图}所示的带权图，若按照题中的原则，从 $A$ 到 $C$ 的最短路径是 $A\to B\to C$，事实上其最短路径是 $A\to D\to C$。
+\end{dssidetext}%
+\DSSideUnnumbered{97bp}{fig:greedy-nearest-vertex-applied-answer-08}{\input{figures/greedy-nearest-vertex-applied-answer-08}}
+\bookanswer{\bookhei{【解答】}}
+\begin{dsanswersteps}
+\DSAnswerStep{在上三角矩阵 \texttt{A[6][6]} 中，第 1 行至第 5 行主对角线上方的元素个数分别为 $5,4,3,2,1$，由此可以画出压缩存储数组中的元素所属行的情况，如\bookxref{fig:critical-path-upper-triangle-applied-answer-09}{下图}所示。}
+\begin{bookmap}
+\booktargettop{fig:critical-path-upper-triangle-applied-answer-09}{\input{figures/critical-path-upper-triangle-applied-answer-09}}
+\end{bookmap}

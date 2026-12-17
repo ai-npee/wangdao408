@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line join=round,every node/.style={font=\fontsize{7.4bp}{8.2bp}\selectfont,inner sep=1bp}]
+\fill(-75,-14)rectangle(0,14);
+\fill(-75,0)ellipse[x radius=10,y radius=14];
+\draw[white,line width=1.2bp](-83,7)--(0,7);
+\draw[fill=white,line width=.8bp](0,0)ellipse[x radius=10,y radius=14];
+\begin{scope}
+\clip(-6,0)ellipse[x radius=8,y radius=10] (-6,-10)rectangle(26,10);
+\foreach \i in {-36,-30,...,50}{
+  \draw[line width=.5bp](\i,-12)--++(38,24) (\i,12)--++(38,-24);
+}
+\end{scope}
+\draw[line width=.7bp](-6,10)--(26,10) (-6,-10)--(26,-10);
+\draw[line width=.7bp](-6,10)arc[start angle=90,end angle=270,x radius=8,y radius=10];
+\filldraw[fill=white,line width=.9bp](26,-9)--(54,-9)arc[start angle=-90,end angle=90,x radius=5,y radius=9]--(26,9)arc[start angle=90,end angle=270,x radius=5,y radius=9]--cycle;
+\draw[line width=.7bp](54,0)ellipse[x radius=5,y radius=9];
+\filldraw[fill=white,line width=.8bp](54,-2.7)--(73,-2.7)arc[start angle=-90,end angle=90,x radius=2,y radius=2.7]--(54,2.7)arc[start angle=90,end angle=270,x radius=1.5,y radius=2.7]--cycle;
+\draw[line width=.65bp](73,0)ellipse[x radius=2,y radius=2.7];
+\draw[black!70](-41,14)--(-40,20) (12,10)--(13,21) (41,4)--(70,21);
+\node[anchor=south] at(-40,21){绝缘保护套层};
+\node[anchor=south] at(13,22){外导体屏蔽层};
+\node[anchor=south] at(71,23){绝缘层};
+\node[anchor=west] at(77,0){内导体};
+\end{tikzpicture}%

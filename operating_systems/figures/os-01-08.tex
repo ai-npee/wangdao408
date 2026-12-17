@@ -1,0 +1,38 @@
+% Source page: pages-030
+\begin{tikzpicture}[x=1bp,y=-1bp,every node/.style={font=\fontsize{7.4bp}{8.5bp}\selectfont,inner sep=1bp,align=center}]
+  \tikzset{vm line/.style={line width=.79bp},vm arrow/.style={->,>=stealth,line width=.58bp}}
+  \fill[black!11] (0,36) rectangle (44.5,72.5);
+  \fill[black!27] (44.5,36) rectangle (88.5,72.5);
+  \draw[vm line] (0,36) rectangle (117,114.5);
+  \draw[vm line] (44.5,36)--(44.5,72.5) (88.5,36)--(88.5,72.5) (0,72.5)--(117,72.5) (0,92)--(117,92);
+  \node at (22.25,64) {Windows};
+  \node at (66.5,64) {Linux};
+  \node at (102.5,55) {控制域};
+  \node at (58.5,82.25) {第一类虚拟机管理程序};
+  \node at (58.5,103) {硬件（CPU、磁盘、\\网络、中断等）};
+  \foreach \x/\tx/\name in {14/12/Excel,31/32/Word,57/54.5/Mplayer,75/77.5/Emacs}{
+    \filldraw[fill=white,draw=black,line width=.78bp] (\x,45.2) circle[radius=5.4bp];
+    \node[anchor=south,font=\fontsize{6.7bp}{8bp}\selectfont] at (\tx,23){\name};
+    \draw[vm arrow] (\tx,24.5)--(\x,39.8);
+  }
+  \node at (58.5,129){\booksubfig{}};
+  \begin{scope}[shift={(150,0)}]
+    \fill[black!11] (0,18) rectangle (75.5,56);
+    \fill[black!27] (75.5,56) rectangle (122,72.5);
+    \fill[black!27] (0,72.5) rectangle (122,92);
+    \draw[vm line] (0,18)--(75.5,18)--(75.5,56)--(122,56)--(122,114.5)--(0,114.5)--cycle;
+    \draw[vm line] (75.5,56)--(0,56) (75.5,56)--(75.5,72.5) (0,72.5)--(122,72.5) (0,92)--(122,92);
+    \draw[vm line,dashed] (0,36.5)--(75.5,36.5);
+    \foreach \x in {14.5,38,61}{\filldraw[fill=white,draw=black,line width=.78bp] (\x,27.2) circle[radius=5.4bp];}
+    \foreach \x in {89,107.7}{\filldraw[fill=white,draw=black,line width=.78bp] (\x,64.3) circle[radius=5.4bp];}
+    \node at (38,46){客户操作系统\\（如Windows）};
+    \node at (38,64.7){第二类虚拟机管理程序};
+    \node at (61,82.25){宿主操作系统（如Linux）};
+    \node at (61,103){硬件（CPU、磁盘、\\网络、中断等）};
+    \node[anchor=base] at (44,3){客户操作系统进程};
+    \draw[vm arrow] (61,7)--(61,21.5);
+    \node at (95,24){宿主操作\\系统进程};
+    \draw[vm arrow] (89,35)--(89,58.7);
+    \node at (61,129){\booksubfig{}};
+  \end{scope}
+\end{tikzpicture}%

@@ -1,0 +1,42 @@
+% Source page: pages-151
+\NetProofPage
+\setcounter{footnote}{0}
+\begin{booksteps}
+\setcounter{enumi}{4}
+\item \bookkai{源点抑制}\bookfootnote{ICMP 标准正在不断更新，最新的 ICMP 标准[RFC6633]已不再使用“源点抑制报文”。}。\scalebox{.965}[1]{当路由器或主机因拥塞而丢弃数据报时，通过此报文请求源点降低发送速率。}
+\end{booksteps}
+\begin{booktext}
+为了避免无限循环或无意义反馈，以下几种情形不应发送 ICMP 差错报告报文：
+\end{booktext}
+\begin{booksteps}
+\item 对 ICMP 差错报告报文本身，不再发送 ICMP 差错报告报文。
+\item 对第一个数据报片之后的所有后续分片，不发送 ICMP 差错报告报文。
+\item 对目的地址为多播或广播地址的数据报，不发送 ICMP 差错报告报文。
+\item 对具有特殊地址（如 127.0.0.0 或 0.0.0.0）的数据报，不发送 ICMP 差错报告报文。
+\end{booksteps}
+\begin{booktext}
+常用的 ICMP 询问报文有两种类型：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{回送请求和回答报文}。用来测试目的主机是否可达，并获取其状态信息。
+\item \bookkai{时间戳请求和回答报文}。通过报文中记录的时间戳，发送方可估算当前的往返时延。
+\end{booksteps}
+\begin{booktext}
+ICMP 的两个典型应用是：分组网间探测 \bookbold{PING}，利用 ICMP 回送请求与回答报文，测试两台主机之间的连通性；路由跟踪 \bookbold{Traceroute}（UNIX）/\bookbold{Tracert}（Windows），通过逐步增大 TTL 值，触发沿途路由器返回 ICMP 时间超过报文，从而追踪分组经过的路由路径。
+\end{booktext}
+\booksubsection{本节习题精选}\label{subsec:ipv4-practice}
+\bookgroup{单项选择题}
+\setcounter{wdquestion}{0}
+\bookquestion{Internet 的网络层含有 4 个重要的协议，分别为（\quad）。}
+\bookchoices[mode=two]{IP，ICMP，ARP，UDP}{TCP，ICMP，UDP，ARP}{IP，ICMP，ARP，RARP}{UDP，IP，ICMP，RARP}
+\bookquestion{下列关于 IPv4 分组结构的描述中，错误的是（\quad）。}
+\bookchoices[mode=vertical]{IP 分组头的长度是可变的}{协议字段表示 IP 的版本，值为 4 表示 IPv4}{IP 分组首部长度字段以 4B 为单位，总长度字段以字节为单位}{生存时间字段值表示一个分组可以经过的最多的跳数}
+\bookquestion{IPv4 分组首部中有两个有关长度的字段：首部长度和总长度，其中（\quad）。}
+\bookchoices[mode=vertical]{首部长度字段和总长度字段都以 8 比特为计数单位}{首部长度字段以 8 比特为计数单位，总长度字段以 32 比特为计数单位}{首部长度字段以 32 比特为计数单位，总长度字段以 8 比特为计数单位}{首部长度字段和总长度字段都以 32 比特为计数单位}
+\bookquestion{下列关于 IP 分组的首部检验和字段的说法中，正确的是（\quad）。}
+\bookchoices[mode=vertical]{检验和字段检查的范围是整个 IP 分组}{计算检验和的方法是对首部的每个 16 比特按反码运算求和再取反码}{若网络层发现检验和错误，则丢弃该 IP 分组并发送 ICMP 差错报文}{IP 分组检验和的计算需要加入一个伪首部}
+\bookquestion{当数据报到达目的网络后，要传送到目的主机，需要知道 IP 地址对应的（\quad）。}
+\bookchoices[mode=four]{逻辑地址}{动态地址}{域名}{物理地址}
+\bookquestion{若 IPv4 的分组太大，会在传输中被分片，则在（\quad）处将对分片后的数据报重组。}
+\bookchoices[mode=four]{中间路由器}{下一跳路由器}{核心路由器}{目的主机}
+\bookquestion{在 IP 首部的字段中，与分片和重组无关的字段是（\quad）。}

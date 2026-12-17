@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.5bp,font=\wdsize{7.5}{9}]
+\input{figures/question_devices}
+\input{figures/ch4_exercise_devices}
+\draw(-67,84)--(0,86)--(80,84) (-68,84)--(-103,48)--(-129,13) (-103,48)--(-82,13)
+(-67,84)--(-28,48)--(-54,13) (-28,48)--(-7,13)
+(80,84)--(46,48)--(19,13) (46,48)--(64,13)
+(80,84)--(116,48)--(93,13) (116,48)--(136,13);
+\pic[scale=1.03]at(0,87){router};
+\foreach \x in {-67,80}{\pic[scale=.98]at(\x,87){reviewswitch=0};}
+\foreach \x in {-103,-28,46,116}{\pic[scale=.94]at(\x,49){reviewswitch=1};}
+\foreach \x in {-129,-54,19,93}{\pic[scale=.89]at(\x,11){reviewpc};}
+\foreach \x in {-82,-7,64,136}{\pic[scale=.87]at(\x,11){laptop};}
+\node at(-66,102){以太网交换机};
+\node at(0,104){路由器};
+\node at(-4,64){100Base-T集线器};
+\end{tikzpicture}

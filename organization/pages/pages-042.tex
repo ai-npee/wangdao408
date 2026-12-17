@@ -1,0 +1,38 @@
+% Source page: pages-042
+\orgcomponent{无符号整数的除法运算原理}
+\booktrack{除法运算的异常及处理（2025）}
+\begin{booktext}
+无符号整数除法与乘法类似，也是一种\bookbold{基于移位与加减}的迭代过程，但流程更为复杂。下面以两个无符号数为例，说明手算除法步骤。
+\end{booktext}
+\begin{bookmap}
+\input{figures/unsigned-division-hand}
+\end{bookmap}
+\begin{booktext}
+在手算二进制除法中，为便于从最高位开始逐位试商，通常按固定位宽书写被除数，并在高位补 0（例如将 4 位的 1111 写成 00001111），这些前导零不改变数值大小。具体步骤如下：
+\end{booktext}
+\begin{booksteps}
+\item 取被除数的高 $n$ 位部分（与除数同宽）作为初始部分被除数，与除数相减。若够减，则上商 1，并将差值作为中间余数；若不够减，则上商 0，中间余数即为该部分被除数。
+\item 将被除数的下一位“带下来”，并接到当前余数末尾，形成新的 $n$ 位部分被除数；再与除数相减，确定下一位商。如此重复，直到所有位处理完毕。
+\end{booksteps}
+\begin{booktext}
+手算中在被除数前补 0 主要是为了便于对齐和观察；硬件设计采用类似的策略，将 $n$ 位被除数高位补 0 扩展为 $2n$ 位，以支持统一的迭代过程。
+\end{booktext}
+\orgcomponent{无符号整数的除法运算电路}
+\booktrack{除法运算器的结构（2025）}
+\begin{booktext}
+\bookfigref{fig:unsigned-divide} 所示为一个 32 位除法逻辑结构图。为了适应逐位试商的迭代过程，需要将被除数加载到一个 64 位寄存器中（高 32 位为 0，低 32 位为实际被除数）。一般而言，$n$ 位无符号数除法采用一个 $2n$ 位的被除数（\bookbold{高位补 0}）除以一个 $n$ 位的除数，产生 $n$ 位的商和 $n$ 位的余数。
+\end{booktext}
+\bookfigure{figures/division-datapath}{一个 32 位除法逻辑结构图}{fig:unsigned-divide}
+\begin{booktext}
+下面介绍其主要组成部分及其工作原理。
+\end{booktext}
+\begin{booksteps}
+\item \bookbold{初始化}
+\begin{orgbullets}
+\item \bookbold{除数寄存器 $\boldsymbol{Y}$}：存储 $n$ 位除数，在整个除法过程中保持不变。
+\item \bookbold{余数/商寄存器 $\boldsymbol{Q}$}：初始时存储 $n$ 位被除数；在迭代过程中逐步生成 $n$ 位商。
+\item \bookbold{余数寄存器 $\boldsymbol{R}$}：初始化为 0，用于暂存中间余数。
+\item \bookbold{计数器 $\boldsymbol{C_n}$}：初始化为 $n$，表示需要执行 $n$ 轮迭代。
+\item \bookbold{异常预检}：若除数为 0，则立即触发“除零错误”异常，停止除法运算；若被除数 $<$ 除数，则商 $=0$，余数 $=$ 被除数，无须进入执行过程。
+\end{orgbullets}
+

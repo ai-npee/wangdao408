@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.48bp,
+ every node/.style={inner sep=.4bp,outer sep=0pt,font=\wdsize{7.45}{8.1},align=center}]
+ \draw(37,0)rectangle(218,14.6);
+ \draw(157,0)--(157,14.6) (177,0)--(177,14.6);
+ \node[anchor=east]at(33.3,7.3){主存地址};
+ \node at(97,7.3){标记};\node at(167,7.3){块号};\node at(197.5,7.3){块内地址};
+ \node[above,anchor=south west]at(37,-.3){27};
+ \node[above]at(157,-.3){8};\node[above]at(173,-.3){6};\node[above]at(180,-.3){5};
+ \node[anchor=south east]at(218,-.3){0};
+ \draw(157,31)rectangle(218,45.6);
+ \draw(177,31)--(177,45.6);
+ \node[anchor=east]at(153.3,38.3){Cache地址};
+ \node at(167,38.3){块号};\node at(197.5,38.3){块内地址};
+ \node[above]at(157,30.7){8};\node[above]at(173,30.7){6};\node[above]at(180,30.7){5};
+ \node[anchor=south east]at(218,30.7){0};
+\end{tikzpicture}%
+

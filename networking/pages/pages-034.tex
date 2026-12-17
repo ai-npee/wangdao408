@@ -1,0 +1,34 @@
+% Source page: pages-034
+有跳变表示 0。这种方式具有更强的抗干扰能力。
+\end{booksteps}
+\begin{booktext}
+\bookbold{传统以太网采用的就是曼彻斯特编码}，而差分曼彻斯特编码常用于令牌环网等高速网络。常见数字编码方式的特性对比如\booktabref{tab:digital-coding-properties} 所示。
+\end{booktext}
+\NetTable{常见数字编码方式的特性对比}{tab:digital-coding-properties}{%
+\begin{tabular}{c|c|c|c|c|c}
+\toprule
+特\quad 性&归零编码&非归零编码&反向非归零编码&曼彻斯特编码&差分曼彻斯特编码\\\hline
+自同步能力&有&无&需增加冗余位&有&有\\\hline
+浪费带宽&浪费&无&不太浪费&浪费&浪费\\\hline
+抗干扰能力&弱&弱&弱&强&强\\\bottomrule
+\end{tabular}}
+\bookpoint{模拟数据编码为数字信号}
+\begin{booktext}
+该过程通常采用 PCM（脉冲编码调制），包含三个步骤。
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{采样}：对模拟信号进行周期性采样，将其从时间连续变为时间离散。根据奈奎斯特定理，采样频率不得低于信号最高频率的两倍。
+\item \bookkai{量化}：将采样所得的幅值按预设分级取整，将连续的模拟电平转换为离散的数值。
+\item \bookkai{编码}：将量化后的整数转换为对应的二进制码。
+\end{booksteps}
+\bookpoint{数字数据调制为模拟信号}
+\begin{booktext}
+数字数据调制技术在发送端将数字信号转换为模拟信号，在接收端则将模拟信号还原为数字信号，分别对应于调制解调器的调制和解调过程。\bookfigref{fig:digital-modulation} 显示了数字调制的三种方式。
+\end{booktext}
+\bookfigure{figures/digital_modulation}{数字调制的三种方式}{fig:digital-modulation}
+\booktrack{数字调制技术的分类与特点（2024）}
+\booktrack{调制阶数与码元比特数的关系（2011、2022）}
+\begin{booksteps}
+\item \bookkai{幅移键控}（Amplitude Shift Keying，ASK）。通过改变载波的振幅来表示数字信号 1 和 0。例如，用有载波和无载波输出分别表示 1 和 0。这种方式容易实现，但抗干扰能力差。
+\item \bookkai{频移键控}（Frequency Shift Keying，FSK）。通过改变载波的频率来表示数字信号 1 和 0。例如，用频率 \(f_1\) 和频率 \(f_2\) 分别表示 1 和 0。这种方式容易实现，并且抗干扰能力强。
+\item \bookkai{相移键控}（Phase Shift Keying，PSK）。通过改变载波的相位来表示数字信号 1 和 0。例如，用相位 0 和 \(\pi\) 分别表示 1 和 0，它是一种绝对调相方式。

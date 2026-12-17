@@ -1,0 +1,45 @@
+% Source page: pages-193
+\NetProofPage
+\begin{booktext}
+\noindent 状态和链路开销）。然而，要构建完整的 LSDB，若采用全网广播所有路由器的完整链路状态信息，则会带来巨大的通信开销。为此，OSPF 采用了一种高效且可靠的同步机制。
+
+首先，相邻路由器通过\bookbold{数据库描述}分组交换各自 LSDB 中\bookbold{链路状态通告}（LSA）的摘要信息；随后，路由器根据摘要对比，使用\bookbold{链路状态请求}分组向邻居请求自身缺失或过期的 LSA 详细内容；对方则通过\bookbold{链路状态更新}分组发送所请求的 LSA，接收方成功接收后需返回\bookbold{链路状态确认}分组以确保可靠传输。通过这一系列交互，相邻路由器最终实现 LSDB 的完全同步。
+\end{booktext}
+\NetParenPoint{链路状态变更的实时传播}
+\begin{booktext}
+在网络运行过程中，一旦路由器检测到自己的\bookbold{链路状态}发生变化（如接口故障或邻居失效等），就会立即生成新的 LSA，并通过\bookbold{链路状态更新}分组以\bookbold{可靠的洪泛}方式向整个区域传播。其他路由器收到后，同样必须\bookbold{返回确认}，随后更新自己的 LSDB，重新运行 Dijkstra 算法计算路由。
+\end{booktext}
+\NetParenPoint{链路状态通告的定期更新}
+\begin{booktext}
+每条 LSA 的最大生存时间为 60 分钟，为防止 LSA 丢失或异常，最初生成该 LSA 的路由器需定期（通常是每隔 30 分钟）刷新该 LSA，从而确保 LSDB 与实际网络拓扑始终保持一致。
+
+由于每个路由器的链路状态信息仅描述其与直连邻居的连接关系及链路代价，与全网规模\bookbold{无直接关联}。因此，当网络规模很大时，OSPF 要显著优于基于跳数且收敛缓慢的 RIP。
+\end{booktext}
+\booksubsection{边界网关协议}\label{subsec:bgp}
+\bookpoint{BGP 的基本特点}
+\booktrack{BGP 的功能（2013）}
+\begin{booktext}
+边界网关协议（Border Gateway Protocol, BGP）是不同自治系统的路由器之间交换路由信息的协议，是一种外部网关协议。BGP 常用于互联网的 AS 之间。而 RIP 和 OSPF 都只能在一个 AS 内工作；若没有 BGP，则全世界数以万计的 AS 都将是一个个彼此孤立的“孤岛”。
+
+内部网关协议主要是设法使分组在一个 AS 内尽可能有效地从源站传送到目的站。在一个 AS 内部通常不需要考虑其他方面的策略。然而 BGP \bookbold{使用的环境却不同}，主要原因如下：
+\end{booktext}
+\begin{booksteps}
+\item 互联网的规模太大，使得 AS 之间的路由选择非常困难，每个主干网路由器表中的项目数都非常庞大。对于 AS 之间的路由选择，要寻找最佳路由是很不现实的。
+\item AS 之间的路由选择必须考虑政治、安全或经济等有关因素。
+\end{booksteps}
+\booktrack{BGP 使用的下层协议（2013、2017）}
+\begin{booktext}
+因此，BGP 只能力求寻找一条能够到达目的网络且比较好的路由（不能兜圈子），而并非要寻找一条最佳路由。BGP 采用了路径向量路由选择协议，它与距离向量协议（如 RIP）和链路状态协议（如 OSPF）都有很大的区别。BGP 是\bookbold{应用层协议，基于 TCP} 实现。
+\end{booktext}
+\bookpoint{BGP 路由}
+\begin{booktext}
+\bookbold{BGP 路由的一般格式}如下：
+\end{booktext}
+{\centering BGP 路由 \(=\) \textless 前缀, BGP 属性\textgreater{} \(=\) \textless 前缀, AS-PATH, NEXT-HOP\textgreater\par}
+\begin{booktext}
+BGP 属性有多种类型。当一个路由器通过 BGP 会话向对等方通告一条 BGP 路由时，最重要的两个属性是 AS-PATH（\bookbold{自治系统路径}）和 NEXT-HOP（\bookbold{下一跳}）。
+
+\bookbold{AS-PATH} 记录了该 BGP 路由所经过的自治系统序列。在 BGP 中，每个自治系统由一个全局唯一的自治系统号（ASN）标识。BGP 路由每经过一个 AS，就向其 ASN 加入 AS-PATH。可见，BGP 路由明确指出了\bookbold{所经过的 AS 路径}，但不指明具体经过哪些路由器。
+
+\bookbold{NEXT-HOP} 表示接收该 BGP 路由的路由器去往目的网络时应使用的下一跳地址。具体而言，
+\end{booktext}

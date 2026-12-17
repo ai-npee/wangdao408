@@ -1,0 +1,41 @@
+% Source printed p335.
+\oskeepanswer{A}
+\begin{booktext}
+采用单缓冲区传送数据时，设备与处理机对缓冲区的操作是串行的，当进行第 \(i\) 次读磁盘数据送至缓冲区时，系统再同时读出用户区中第 \(i-1\) 次数据进行计算，此两项操作可以并行，并与数据从缓冲区传送到用户区的操作串行进行，所以系统处理一块数据所用的总时间为 \(\max(80\,\mu\mathrm{s},30\,\mu\mathrm{s})+40\,\mu\mathrm{s}=120\,\mu\mathrm{s}\)。
+\end{booktext}
+\oskeepanswer{D}
+\begin{ospairfiguretext}{181bp}{figures/os-io-buffer-answer10}{fig:os-io-buffer-answer10}
+计算处理一个磁盘块数据的平均时间，可以假定系统的初始状态：用户区为空，缓冲区 1 为满，缓冲区 2 为空，如\bookxref{fig:os-io-buffer-answer10}{右图}所示。\bookcircled{1} \(0\sim T_2\) 时段，将缓冲区 1 中的数据送入用户区；\bookcircled{2} \(T_2\sim T_2+T_3\) 时段，处理用户区中的数据，\bookcircled{3} \(0\sim T_1\) 时段，将数据从磁盘送入缓冲区 2，只有\bookcircled{2}和\bookcircled{3}都完成后，系统才重新回到初始状态，因此平均处理一个磁盘块数据的时间为 \(\max(T_1,T_2+T_3)\)。
+\end{ospairfiguretext}
+\oskeepanswer{B}
+\begin{booktext}
+缓冲区主要解决输入/输出速度比 CPU 处理的速度慢而造成数据积压的矛盾。所以当 I/O 花费的时间比 CPU 处理时间短很多时，缓冲区没有必要设置。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+在缓冲机制中，无论是单缓冲、多缓冲还是缓冲池，因为缓冲区是一种临界资源，所以在使用缓冲区时都有一个申请和释放（互斥）的问题需要考虑。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+在鼠标移动时，若有高优先级的操作产生，为了记录鼠标活动的情况，必须使用缓冲技术，说法 I 正确。由于磁盘驱动器和目标或源 I/O 设备间的吞吐量不同，必须采用缓冲技术，说法 II 正确。为了能使数据从用户作业空间传送到磁盘或从磁盘传送到用户作业空间，必须采用缓冲技术，说法 III 正确。为了便于多幅图形的存取及提高性能，缓冲技术是可以采用的，特别是在显示当前一幅图形又要得到下一幅图形时，应采用双缓冲技术，说法 IV 正确。
+\end{booktext}
+\oskeepanswer{A}
+\begin{booktext}
+DCT 是设备控制表；COCT 是控制器控制表；CHCT 是通道控制表；PCB 是进程控制块，不属于设备管理的数据结构。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+设备的分配方式主要有独享分享、共享分配和虚拟分配，选项 D 是内存的分配方式。
+\end{booktext}
+\oskeepanswer{A}
+\begin{booktext}
+在设备分配的过程中，访问数据结构的顺序通常是按设备管理的逻辑层次来安排的。设备分配过程通常从系统设备表（SDT）开始，然后依次获取设备控制表（DCT）、控制器控制表（COCT）和通道控制表（CHCT）中的信息，最终完成对设备的分配。
+\end{booktext}
+\oskeepanswer{C}
+\begin{booktext}
+共享设备是指在一个时间间隔内可被多个进程同时访问的设备，只有磁盘满足。打印机在一个时间间隔内被多个进程访问时，打印出来的文档会乱；磁带机旋转到所需的读/写位置需要较长时间，若一个时间间隔内被多个进程访问，磁带机就只能一直旋转，没时间读/写。
+\end{booktext}
+\oskeepanswer{D}
+\begin{booktext}
+在单机系统中，最关键的资源是处理器资源，最大化地提高处理器利用率，就是最大化地提高系统效率。多道程序设计技术是提高处理器利用率的关键技术，其他均为设备和内存的相关技术。
+\end{booktext}

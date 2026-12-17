@@ -1,0 +1,30 @@
+% Source page: pages-275
+\NetProofPage
+\noindent\hangindent=41bp\hangafter=1\hspace*{41bp}规范域名为 www.abc.xyz.com 的网站时，本地域名服务器在完成该域名解析的过程中，可能发出 DNS 查询的最少和最多次数分别是（\quad）。\par
+\bookchoices[mode=four]{0，3}{1，3}{0，4}{1，4}
+\bookquestion{【2018 统考真题】下列 TCP/IP 应用层协议中，可以使用传输层无连接服务的是（\quad）。}
+\bookchoices[mode=four]{FTP}{DNS}{SMTP}{HTTP}
+\bookquestion{【2020 统考真题】假设\bookxref{fig:dns-q14-network}{下图}所示网络中的本地域名服务器只提供递归查询服务，其他域名服务器都只提供迭代查询服务；局域网内主机访问 Internet 上各服务器的往返时间（RTT）均为 10ms，忽略其他各种时延。若主机 H 通过超链接 http://www.abc.com/index.\allowbreak html 请求浏览纯文本 Web 页 index.html，则从单击超链接开始到浏览器接收到 index.html 页面为止，所需的最短时间与最长时间分别是（\quad）。}
+\NetUnnumbered{figures/dns_q14_network}{fig:dns-q14-network}
+\bookchoices[mode=four]{10ms，40ms}{10ms，50ms}{20ms，40ms}{20ms，50ms}
+\bookgroup{综合应用题}
+\bookquestion{DNS 使用 UDP 而非 TCP，若一个 DNS 分组丢失，没有自动恢复，则这会引起问题吗？若会，则应如何解决？}
+\bookquestion{为何要引入域名的概念？举例说明域名转换过程。域名服务器中的高速缓存有何作用？}
+\booksubsection{答案与解析}
+\bookgroup{单项选择题}
+\bookquestion{D}
+\begin{booktext}
+若一台主机通过两块网卡连接到两个网络（如服务器双线接入），则就具有两个 IP 地址，每个网卡对应一个 MAC 地址，显然这两个 IP 地址可以映射到同一个域名上。此外，多台主机也可以映射到同一个域名上（如负载均衡），一台主机也可以映射到多个域名上（如虚拟主机）。因此，选项 A、B 和 C 和域名均不具有一一对应的关系。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+Internet 上提供访问的主机一定要有 IP 地址，而不一定要有域名，选项 A 错误。域名在不同的时间可以解析出不同的 IP 地址，因此可以用多台服务器来分担负载，选项 B 正确。可以把多个域名指向同一台主机的 IP 地址，选项 C 正确。IP 子网中主机也可以由不同的域名服务器来维护其映射，选项 D 正确。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+DNS 是一个基于 C/S 模型的分布式数据库系统，主要用于域名和 IP 地址的映射。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+DNS 提供从域名到 IP 地址或从 IP 地址到域名的映射服务。它被设计成为一个联机分布式数据库系统，并采用客户/服务器模式。域名的解析是由若干域名服务器程序完成的。从内部 IP 地
+\end{booktext}

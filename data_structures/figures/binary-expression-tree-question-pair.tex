@@ -1,0 +1,11 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,
+ treen/.style={circle,draw,minimum size=13.8bp,inner sep=0pt,line width=.78bp}]
+\foreach \dsN/\dsV/\dsX/\dsY in {a/\ast/40/6,b/+/14/26,c/\ast/66/26,d/a/0/47,e/b/30/47,f/c/51/47,g/-/82/47,h/d/98/68}
+ \node[treen](ds\dsN)at(\dsX,\dsY){$\dsV$};
+\foreach \dsP/\dsC in {a/b,a/c,b/d,b/e,c/f,c/g,g/h}\draw(ds\dsP)--(ds\dsC);
+\begin{scope}[shift={(151,0)}]
+\foreach \dsN/\dsV/\dsX/\dsY in {a/+/40/6,b/\ast/14/26,c/-/66/26,d/a/0/47,e/b/30/47,f/-/82/47,g/c/66/68,h/d/98/68}
+ \node[treen](ds\dsN)at(\dsX,\dsY){$\dsV$};
+\foreach \dsP/\dsC in {a/b,a/c,b/d,b/e,c/f,f/g,f/h}\draw(ds\dsP)--(ds\dsC);
+\end{scope}
+\end{tikzpicture}%

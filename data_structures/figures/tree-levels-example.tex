@@ -1,0 +1,11 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,
+ treen/.style={circle,draw,line width=.8bp,minimum size=14.4bp,inner sep=0pt}]
+\foreach \dsName/\dsX/\dsY in {A/117/7,B/80/31,C/117/31,D/155/31,E/63/55,F/97/55,G/117/55,H/137/55,I/155/55,J/172/55,K/45/79,L/80/79,M/137/79}
+ \node[treen](\dsName) at(\dsX,\dsY){$\dsName$};
+\foreach \dsP/\dsC in {A/B,A/C,A/D,B/E,B/F,C/G,D/H,D/I,D/J,E/K,E/L,H/M}
+ \draw(\dsP)--(\dsC);
+\foreach \dsLayer/\dsY in {1/9,2/32,3/55,4/79}
+ \node[anchor=west]at(194,\dsY){第\dsLayer 层};
+\draw(0,0)--(28,0)(14,0)--(14,38)(14,47)--(14,86)(0,86)--(28,86);
+\node at(14,42.5){高度为4};
+\end{tikzpicture}%

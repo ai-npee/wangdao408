@@ -1,0 +1,23 @@
+% Source figure 2.8, one-bit ALU.
+\begin{tikzpicture}[x=.42bp,y=-.42bp,line width=.6bp,
+ every node/.style={inner sep=0pt,outer sep=0pt,font=\fontsize{8bp}{9bp}\selectfont,align=center},
+ signal/.style={-{Stealth[length=5bp,width=2.6bp]}}]
+\draw(94,0)--(122,0)..controls(146,0)and(146,38)..(122,38)--(94,38)--cycle;
+\draw(94,66)..controls(124,65)and(139,66)..(147,85)..controls(138,104)and(123,105)..(94,104)..controls(107,90)and(107,80)..cycle;
+\draw(103,126)rectangle(181,190);\node at(142,157){一位\\全加器};
+\draw(223,0)--(270,19)--(270,171)--(223,192)--cycle;
+\node[rotate=90]at(256,86){MUX};\node[anchor=west]at(227,86){01};\node[anchor=west]at(227,160){10};
+\draw[signal](8,5)--(94,5);\node[anchor=east]at(3,5){$A$};
+\draw(38,5)--(38,147);\draw[signal](38,74)--(99,74);\draw[signal](38,147)--(103,147);
+\draw(8,178)--(61,178);\node[anchor=east]at(3,178){$B$};
+\draw[signal](61,178)--(103,178);\draw(61,178)--(61,32);\draw[signal](61,32)--(94,32);
+\draw[signal](61,94)--(99,94);
+\foreach \x/\y in {38/5,38/74,61/94,61/178}\fill(\x,\y)circle[radius=1.25bp];
+\draw[signal](159,-28)--(159,126);\node at(159,-39){$C_{\mathrm{in}}$};
+\draw[signal](142,190)--(142,221);\node[anchor=west]at(151,218){$C_{\mathrm{out}}$};
+\draw[signal](142,18)--(223,18);\node[anchor=south]at(199,15){and};
+\draw[signal](147,86)--(223,86);\node[anchor=south]at(204,84){or};
+\draw[signal](181,159)--(223,159);\node[anchor=south]at(203,155){add};
+\draw[signal](270,86)--(320,86);\node[anchor=west]at(312,72){$F$};
+\draw[signal](244,-27)--(244,7);\draw(238,-10)--(250,-20);\node[anchor=west]at(256,-21){ALUop};\node at(232,-20){2};
+\end{tikzpicture}%

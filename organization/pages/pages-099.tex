@@ -1,0 +1,27 @@
+% Printed body page 99.
+\bookpoint{字位同时扩展法}
+\begin{booktext}
+当芯片的字长和容量均不足时，需同时进行位扩展和字扩展。该方法将位扩展后的芯片组视为一个逻辑单元，再对这些单元进行字扩展。
+
+\bookbold{连接方式}：先将若干芯片按位扩展方式组成一组（满足字长要求）；再将多组按字扩展方式连接；系统地址线低位接各组内部芯片的地址引脚，高位经译码器生成各组的片选信号。
+
+如\bookfigref{fig:memory-word-and-bit-expansion} 所示，用 8 片 $16\mathrm{K}\times4$ 位的 RAM 芯片构成 $64\mathrm{K}\times8$ 位的存储器。每 2 片组成一组（位扩展为 $16\mathrm{K}\times8$ 位），共 4 组。地址线 $\mathrm A_{15}\mathrm A_{14}$ 经译码器产生 4 个片选信号：当 $\mathrm A_{15}\mathrm A_{14}=00$ 时，选中第一组（芯片\bookcircled{1}和\bookcircled{2}）；当 $\mathrm A_{15}\mathrm A_{14}=01$ 时，选中第二组（芯片\bookcircled{3}和\bookcircled{4}）；以此类推。
+\end{booktext}
+\bookfigure{figures/memory-word-and-bit-expansion}{字位同时扩展及 CPU 的连接图}{fig:memory-word-and-bit-expansion}
+\booksubsection{本节习题精选}
+\bookgroup{单项选择题}
+\bookquestion{用存储容量为 $16\mathrm{K}\times1$ 位的存储芯片来组成一个 $64\mathrm{K}\times8$ 位的存储器，则在字方向和位方向分别扩展了（\quad）倍。}\label{ex:cpu-memory-q01}
+\bookchoices[mode=four]{4, 2}{8, 4}{2, 4}{4, 8}
+\bookquestion{80386DX 是 32 位系统，以 4B 为编址单位，当在该系统中用 8KB（$8\mathrm{K}\times8$ 位）的存储芯片构造 32KB 的存储体时，应完成存储器的（\quad）设计。}\label{ex:cpu-memory-q02}
+\bookchoices[mode=four]{位扩展}{字扩展}{字位扩展}{字位均不扩展}
+\bookquestion{4 个 $16\mathrm{K}\times8$ 位的存储芯片，可设计为（\quad）容量的存储器。}\label{ex:cpu-memory-q03}
+\bookchoices[mode=four]{$32\mathrm{K}\times16$ 位}{$16\mathrm{K}\times16$ 位}{$32\mathrm{K}\times8$ 位}{$8\mathrm{K}\times16$ 位}
+\bookquestion{16 片 $2\mathrm{K}\times4$ 位的存储器可以设计为（\quad）存储容量的 16 位存储器。}\label{ex:cpu-memory-q04}
+\bookchoices[mode=four]{16K}{32K}{8K}{2K}
+\bookquestion{设 CPU 地址总线有 24 根，数据总线有 32 根，用 $512\mathrm{K}\times8$ 位的 RAM 芯片构成该计算机的主存储器，则该计算机主存最多需要（\quad）片这样的存储芯片。}\label{ex:cpu-memory-q05}
+\bookchoices[mode=four]{256}{512}{64}{128}
+\bookquestion{地址总线 $\mathrm A_0$（高位）～$\mathrm A_{15}$（低位），用 $4\mathrm{K}\times4$ 位的存储芯片组成 16KB 存储器，则产生片选信号的译码器的输入地址线应该是（\quad）。}\label{ex:cpu-memory-q06}
+\bookchoices[mode=four]{$\mathrm A_2\mathrm A_3$}{$\mathrm A_0\mathrm A_1$}{$\mathrm A_{12}\mathrm A_{13}$}{$\mathrm A_{14}\mathrm A_{15}$}
+\bookquestion{若内存地址区间为 4000H～43FFH，每个存储单元可存储 16 位二进制数，该内存区域用 4 片存储芯片构成，构成该内存所用的存储芯片的容量是（\quad）。}\label{ex:cpu-memory-q07}
+\bookchoices[mode=four]{$512\times16\mathrm{bit}$}{$256\times8\mathrm{bit}$}{$256\times16\mathrm{bit}$}{$1024\times8\mathrm{bit}$}
+

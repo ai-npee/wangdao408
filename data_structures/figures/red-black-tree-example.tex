@@ -1,0 +1,18 @@
+% Source page: pages-286; actual node colors visualized as original grayscale.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.2}{8.5},every node/.style={inner sep=0bp}]
+\tikzset{tn/.style={draw,circle,minimum size=15.5bp,line width=.5bp},blk/.style={tn,fill=black,text=white},red/.style={tn,fill=black!17},nil/.style={fill=black,minimum width=7.7bp,minimum height=10.5bp}}
+\node[blk](a)at(55,0){6};\node[blk](b)at(29,-21){2};\node[red](c)at(79,-21){15};
+\node[blk](d)at(61,-46){11};\node[blk](e)at(101,-46){18};
+\node[red](f)at(47,-68){8};\node[red](g)at(74,-68){14};\node[red](h)at(120,-68){20};
+\foreach \id/\x/\y in {i/21/-46,j/36/-46,k/93/-68,l/40/-90,m/55/-90,n/67/-90,o/82/-90,p/113/-90,q/128/-90}
+ \node[nil](\id)at(\x,\y){};
+\draw(b)--(a)--(c) (b)--(i) (b)--(j) (c)--(d)--(f)--(l) (f)--(m)
+ (d)--(g)--(n) (g)--(o) (c)--(e)--(k) (e)--(h)--(p) (h)--(q);
+\foreach \x/\y/\n in {65/0/2,39/-21/1,89/-21/2,71/-46/1,110/-46/1,129/-68/1,134/-90/0}{
+ \node[anchor=west]at(\x,\y){bh=\n};}
+\node[anchor=east]at(15,-46){bh=0};
+\node[anchor=east]at(34,-68){bh=1};\node[anchor=east]at(34,-90){bh=0};
+\node[nil]at(135,-3){};\node[anchor=west]at(143,-3){空结点};
+\node[blk,minimum size=9.5bp]at(135,-17){};\node[anchor=west]at(143,-17){黑结点};
+\node[red,minimum size=9.5bp]at(135,-29){};\node[anchor=west]at(143,-29){红结点};
+\end{tikzpicture}

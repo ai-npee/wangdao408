@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.45bp,font=\wdsize{6.9}{8.5}]
+\input{figures/question_devices}
+\draw[line width=.82bp](0,0)ellipse[x radius=89,y radius=30.5];
+\ifcase\NetRipStage\or
+\draw[black!31,line width=14.7bp,line cap=round,line join=round](-79,-5)--(0,-5) (-30,-5)--(-30,18);
+\or
+\draw[black!31,line width=15bp,line cap=round,line join=round](-79,-5)--(30,-5) (-29,-5)--(-29,18)--(0,18)--(30,18)--(0,-5);
+\or
+\draw[black!31,line width=14.7bp,line cap=round] (79,-5)--(0,-5);
+\or
+\draw[black!31,line width=14.7bp,line cap=round,line join=round](79,-5)--(-30,-5) (0,-5)--(30,18);
+\or
+\draw[black!31,line width=14.7bp,line cap=round,line join=round](79,-5)--(-30,-5)--(-30,18)--(30,18)--(0,-5);
+\fi
+\tikzset{routingipnet/.style={fill=black!11,cloud,cloud puff arc=120,cloud puffs=8,aspect=3.4,minimum width=45bp,minimum height=13bp,inner sep=.4bp}}
+\node[routingipnet](l)at(-62,-5){210.2.3.0/24}; \node[routingipnet](r)at(64,-5){210.2.4.0/24};
+\draw(l)--(r) (-30,18)--(30,18)--(0,-5) (-30,18)--(-30,-5) (0,18)--(0,30) (-30,18)--(-48,26) (30,18)--(43,27);
+\foreach \x/\y in {-30/18,0/18,30/18,-30/-5,0/-5,30/-5}{\pic[scale=.58]at(\x,\y){router};}
+\foreach \x/\y/\lab in {-47/18/R11,0/8/R12,43/18/R13,-30/-15/R14,0/-15/R15,30/-15/R16,-68/11/AS1,-2/-23/内部网关协议：RIP}{\node[inner sep=.2bp]at(\x,\y){\lab};}
+\end{tikzpicture}

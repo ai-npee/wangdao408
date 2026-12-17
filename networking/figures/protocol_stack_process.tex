@@ -1,0 +1,40 @@
+% Source page: pages-022
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.47bp,>=Stealth,
+ every node/.style={inner sep=.6bp,font=\fontsize{7.3bp}{8bp}\selectfont}]
+\path[use as bounding box](0,0)rectangle(414,150);
+\foreach \x/\host in {105/A,238/B}{
+ \node at({\x+33},8){主机\host};\draw(\x,20)rectangle+ (66,105);
+ \foreach \i/\nn/\name in {0/5/应用层,1/4/传输层,2/3/网络层,3/2/数据链路层,4/1/物理层}{
+ \pgfmathsetmacro\y{20+21*\i}
+ \ifnum\i>0\draw(\x,\y)--({\x+66},\y);\fi
+ \node at({\x+33},{\y+10.5}){\nn\enspace\name};
+ \pgfmathsetmacro\xp{\x+7}
+ \ifnum\x=105 \pgfmathsetmacro\xp{\x+58}\def\sca{1}\else\def\sca{-1}\fi
+ \path[draw,fill=black!20,shift={(\xp,{\y+20})},yscale=\sca](-2,-3)--(2,-3)--(2,1)--(5,1)--(0,5)--(-5,1)--(-2,1)--cycle;
+ }}
+\draw[densely dotted,->](177,45)--(177,103);\node[align=center]at(185,73){封\\装};
+\draw[densely dotted,->](231,103)--(231,45);\node[align=center]at(224,73){解\\封};
+\foreach \ctr/\sign in {68/1,374/-1}{
+ \foreach \i in {0,...,4}{
+ \pgfmathsetmacro\y{21.5*\i}
+ \draw[fill=black!21]({\ctr-10},\y)rectangle+(21,14);\node at(\ctr,{\y+7}){数据};
+ \path[draw,fill=black!20,shift={(\ctr,{\y+17.6})},yscale=\sign](-2,-3)--(2,-3)--(2,1)--(4.5,1)--(0,4.8)--(-4.5,1)--(-2,1)--cycle;
+ \ifnum\i>0
+ \foreach \j in {1,...,\i}{
+ \pgfmathsetmacro\x{\ctr-10-10*\j}\pgfmathtruncatemacro\n{6-\j}
+ \draw(\x,\y)rectangle +(10,14);\node at({\x+5},{\y+7}){\(\mathrm{H}_{\n}\)};}
+ \ifnum\i=4 \draw({\ctr+11},\y)rectangle+(10,14);\node at({\ctr+16},{\y+7}){\(\mathrm{T}_2\)};\fi
+ \fi
+ }
+ \draw({\ctr-50},108)rectangle+(71,14);\node at({\ctr-14},115){10100比特流110100};
+ \foreach \i/\s in {0/应用层,1/传输层,2/网络层,3/链路层}{
+ \pgfmathsetmacro\y{21.5*\i}\pgfmathsetmacro\x{\ctr-26-9*\i}
+ \node[align=center]at(\x,{\y+7}){\s\\首部};
+ \draw[->]({\x+9},{\y+11})--({\x+12},{\y+18});
+ }
+ \node[align=center]at({\ctr+27},75){链路层\\尾部};\draw[->]({\ctr+19},78)--({\ctr+16},85);
+}
+\draw[line width=.78bp](152,130)--(258,130)..controls(262,132)and(262,143)..(258,145)--(152,145);
+\draw[line width=.78bp](152,137.5)ellipse[x radius=3,y radius=7.5];
+\draw[line width=.68bp](170,137)--(172,135)--(174,141)--(176,133)--(178,142)--(180,134)--(182,143)--(185,132)--(188,139)--(191,135)--(194,141)--(197,133)--(200,141)--(203,134)--(206,139)--(209,133)--(212,140)--(215,134)--(218,139)--(221,135)--(224,138)--(227,136)--(230,138)--(233,133)--(236,141);
+\end{tikzpicture}

@@ -1,0 +1,50 @@
+% Source page: pages-017
+\organswer{D}{ex:flops-2011}
+\begin{booktext}
+MIPS 是每秒执行多少百万条指令，适用于衡量标量机的性能。CPI 是平均每条指令的时钟周期数。IPC 是 CPI 的倒数，即每个时钟周期执行的指令数。MFLOPS 是每秒执行多少百万条浮点数运算，用来描述浮点数运算速度，适用于衡量向量机的性能。
+\end{booktext}
+\organswer{D}{ex:amdahl-2012}
+\begin{booktext}
+程序 A 的运行时间为 100s，减去 CPU 时间 90s，剩余 10s 为 I/O 时间。CPU 提速 50\%后运行基准程序 A 所耗费的时间是 $T=90\div1.5+10=70\mathrm{s}$。
+\end{booktext}
+\booknotice[误\quad 区]{CPU 速度提高 50\%，而误认为 CPU 时间减少一半，从而误选选项 A。}
+\organswer{C}{ex:mips-2013}
+\begin{booktext}
+基准程序的 CPI $=2\times0.5+3\times0.2+4\times0.1+5\times0.2=3$。计算机的主频为 1.2GHz，即 1200MHz，因此该机器的 MIPS $=1200\div3=400$。
+\end{booktext}
+\organswer{D}{ex:compiler-optimization-2014}
+\begin{booktext}
+假设原来的指令条数为 $x$，则原 CPI 为 $20f/x$（$f$ 为 CPU 的时钟频率），经过编译优化后，指令条数减少到原来的 70\%，即指令条数为 $0.7x$，而 CPI 增加到原来的 1.2 倍，即 $24f/x$，则现在程序 P 在机器 M 上的执行时间就为：（指令条数$\times$CPI）$/f=(0.7x\times24\times f/x)/f=24\times0.7=16.8\mathrm{s}$。
+\end{booktext}
+\organswer{C}{ex:time-ratio-2017}
+\begin{booktext}
+运行时间 $=$ 指令数$\times$CPI/主频。M1 的时间 $=$ 指令数$\times2/1.5$，M2 的时间 $=$ 指令数$\times1/1.2$，两者之比为 $(2/1.5):(1/1.2)=1.6$。
+\end{booktext}
+\organswer{D}{ex:flops-2021}
+\begin{booktext}
+PFLOPS $=$ 每秒千万亿（$10^{15}$）次浮点运算。故 93.0146 PFLOPS $\approx$ 每秒 $9.3\times10^{16}$ 次浮点运算，即每秒 9.3 亿亿次浮点运算。
+\end{booktext}
+\organswer{A}{ex:cpi-time-2022}
+\begin{booktext}
+CPI 指平均每条指令的执行需要多少个时钟周期。80\%的指令执行平均需要 1 个时钟周期，20\%的指令执行平均需要 10 个时钟周期，因此 CPI $=80\%\times1+20\%\times10=2.8$。计算机主频为 1GHz，程序 P 共执行 10000 条指令，平均每条指令需要 2.8 个时钟周期，因此，CPU 执行时间 $=(10000\times2.8)\div10^9=2.8\times10^{-5}\mathrm{s}=28\mu\mathrm{s}$。
+\end{booktext}
+\organswer{C}{ex:ips-time-2023}
+\begin{booktext}
+程序 P 的指令条数为 $5\times10^5$，平均 CPI 为 1.2，程序 P 的总时钟周期数为 $5\times10^5\times1.2=6\times10^5$，主频 1.5GHz 说明 1s 有 $1.5\mathrm{G}=1.5\times10^9$ 个时钟周期，故指令执行速度 $=$ 主频/平均 CPI $=1.5\times10^9\div1.2=1.25\mathrm{GIPS}$，用户 CPU 时间 $=6\times10^5\div(1.5\times10^9)\mathrm{s}=4\times10^{-4}\mathrm{s}=0.4\mathrm{ms}$。
+\end{booktext}
+\bookgroup{综合应用题}
+\organswer{【解答】}{ex:microcomputers}
+\begin{booksteps}
+\item 微机 A 的 CPU 主频为 8MHz，所以微机 A 的 CPU 时钟周期 $=1\div8\mathrm{MHz}=0.125\mu\mathrm{s}$。
+\item 微机 A 的平均指令周期 $=1\div0.4\mathrm{MIPS}=2.5\mu\mathrm{s}$。
+\item 微机 A 平均每条指令的时钟周期数 $=2.5\mu\mathrm{s}\div0.125\mu\mathrm{s}=20$。
+\end{booksteps}
+\begin{booktext}
+因微机 A 和 B 的片内逻辑电路完全相同，所以微机 B 平均每条指令的时钟周期数也为 20。
+
+因为微机 B 的 CPU 主频为 12MHz，所以微机 B 的 CPU 时钟周期 $=1\div12\mathrm{MHz}=1/12\mu\mathrm{s}$。
+
+微机 B 的平均指令周期 $=20\times(1/12)=5/3\mu\mathrm{s}$。
+
+微机 B 的平均指令执行速度 $=1\div(5/3)\mu\mathrm{s}=0.6\mathrm{MIPS}$。
+\end{booktext}

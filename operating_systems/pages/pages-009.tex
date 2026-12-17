@@ -1,0 +1,32 @@
+% Source page: pages-009
+的时间片轮转机制，转而采用基于任务紧迫性或截止时间的调度策略，确保高优先级任务能够及时获得处理器资源。根据时限要求的严格程度，实时操作系统可分为两类：\setcounter{osinline}{0}\osinlineitem{} \bookkai{硬实时操作系统}：要求任务必须在规定的截止时间前完成，否则可能引发灾难性后果。例如飞机的控制系统、导弹的制导系统等，这类系统必须提供绝对可靠的时间保证；\osinlineitem{} \bookkai{软实时操作系统}：允许偶尔错过截止时间，只要不造成永久性损害即可。例如飞机订票系统、银行管理系统等，其短暂延迟通常可被容忍。
+
+在实时操作系统的控制下，计算机在接收到外部事件后，能够在可预测且有保障的时限内完成处理。其主要特点包括：\bookbold{确定性}（响应时间可预测）、\bookbold{高可靠性}和\bookbold{强时效性}。
+\end{booktext}
+\booksubsection{网络操作系统和分布式系统}\label{subsec:os-network-distributed}
+\begin{booktext}
+\bookkai{网络操作系统}是在单机操作系统基础上扩展网络功能而形成的系统，主要用于支持计算机之间的通信、数据传输以及资源共享（如文件、打印机共享等）。在该系统中，各计算机保持独立运行，用户需显式指定远程资源的位置才能访问，系统不提供统一的全局视图。
+
+\bookkai{分布式系统}是由多台计算机组成的集合，具有以下特征：节点地位对等，无固定的主从关系；系统资源可被所有用户透明地共享；具备良好的可扩展性与容错能力，支持动态重组；能够将一个任务分解为多个子任务，并分布到不同节点上并行执行、协同完成。用于管理此类系统的操作系统称为\bookkai{分布式操作系统}，其核心特点包括\bookbold{分布性、并行性和透明性}。其中，透明性尤为关键，用户无须感知底层的多机结构，操作体验如同使用一台计算机。
+
+\bookbold{二者的区别在于}：网络操作系统仅实现资源共享与通信功能，用户需主动干预远程操作；而分布式操作系统通过协同机制，使多台计算机共同完成同一任务，并向用户提供\bookbold{单一系统映像}。
+\end{booktext}
+\booksubsection{微机操作系统}\label{subsec:os-microcomputer}
+\begin{booktext}
+\bookkai{微机操作系统}是为微型计算机（如个人计算机、工作站等）设计的操作系统，广泛应用于日常计算与办公环境。根据用户数量和任务并发能力，可分为以下三类。
+\end{booktext}
+\bookpoint{单用户单任务操作系统}\label{point:os-single-user-task}
+\begin{booktext}
+仅允许一个用户登录并运行一个程序。这类系统结构简单，但资源利用率低，典型代表为早期的 MS-DOS（16 位）。
+\end{booktext}
+\bookpoint{单用户多任务操作系统}\label{point:os-single-user-multitask}
+\booktrack{多任务操作系统的特点（2018）}
+\begin{booktext}
+支持一个用户同时运行多个应用程序，系统通过时间片轮转实现任务切换，显著提升了交互体验与资源利用率。代表性系统包括 Windows XP 及后续版本、macOS 以及现代 Linux 桌面版。此类系统是当前主流的微机操作系统，兼具良好的人机交互性、高效率与稳定性。
+\end{booktext}
+\bookpoint{多用户多任务操作系统}\label{point:os-multi-user-multitask}
+\begin{booktext}
+允许多个用户通过终端或网络同时登录，各自并发执行多个任务，资源共享且互不干扰。常用于服务器或高性能工作站，典型代表为 UNIX、Linux 服务器版和 Windows Server 系列。
+
+操作系统的发展历程如\bookxref{fig:os-evolution}{图 1.2} 所示。
+\end{booktext}

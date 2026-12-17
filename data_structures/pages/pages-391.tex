@@ -1,0 +1,19 @@
+% Source page: pages-391; closes chapter summary and extension, the final body page.
+少总的比较与移动次数。希尔排序代码简洁，空间开销小（开销为 $O(1)$），但属于不稳定排序。
+\end{booktext}
+\booksummarypoint{大规模高效排序算法：当 $n$ 很大时，应选用时间复杂度为 $O(n\log_2 n)$ 的算法。}
+\begin{booktext}
+快速排序是最通用的高效内部排序方法，平均时间复杂度为 $O(n\log_2 n)$，平均空间复杂度为 $O(\log_2 n)$，虽然在最坏情况下（如输入已有序）退化为 $O(n^2)$，但可通过“三者取中”等策略有效规避。堆排序的时间复杂度稳定为 $O(n\log_2 n)$，无性能退化问题，且仅需 $O(1)$ 的额外空间，但平均性能通常略逊于快速排序。归并排序的时间复杂度始终为 $O(n\log_2 n)$，与输入无关，稳定性好，但需要 $O(n)$ 的额外存储空间。基数排序具有线性时间复杂度 $O(d(n+r))$，但其实际效率受限于关键字结构和平台支持，通用性较弱，应用不如比较类排序广泛。
+\end{booktext}
+\booksummarypoint{混合策略：}
+\begin{booktext}
+实际系统常结合多种算法以扬长避短。例如，在归并排序或快速排序的递归底层切换为直接插入排序，可减少函数调用开销并提升局部效率。
+
+综上，排序算法的选择应综合考虑数据规模、内存限制、稳定性要求及输入特性。深入理解各类算法的优劣，有助于在实际应用中做出更合理、高效的决策。
+\end{booktext}
+\booksummarytitle{思维拓展}{sec:integer-sorting-extension}
+\begin{booktext}
+一道看似吓人的题目：对 $n$ 个整数进行排序，要求时间复杂度为 $O(n)$，空间复杂度为 $O(1)$。
+\end{booktext}
+\booknotice[提\quad 示]{设待排序整数的范围为 $0\sim65535$，设定一个数组 \texttt{int count[65535]} 并初始化为 0，则所需空间与 $n$ 无关，为 $O(1)$。扫描一遍待排序列 \texttt{X[]}，\texttt{count[X[i]]++}，时间复杂度为 $O(n)$；再扫描一次 \texttt{count[]}，当 \texttt{count[i]>0} 时，输出 \texttt{count[i]} 个 \texttt{i}，排序完毕所需的时间复杂度也为 $O(n)$；所以总时间复杂度为 $O(n)$，空间复杂度为 $O(1)$。另外，读者可能会问假如有负整数怎么办，这种情况下可以给所有整数都加上一个偏移量，使之都变成正整数，再使用上述方法。}
+% The standalone store advertisement and QR beneath the last paragraph are excluded.

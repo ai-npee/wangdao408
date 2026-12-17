@@ -1,0 +1,27 @@
+% Source page: pages-012
+\booksummarypoint{循环主体中的变量与循环条件无关}
+\begin{booktext}
+此类问题可采用数学归纳法或直接累计循环执行次数。分析多层循环时，应从内向外逐层计算，忽略单步语句、条件判断语句，仅关注主体语句的执行次数。此类问题又可分以下两种。
+\begin{bookbullets}
+\item \bookkai{递归程序}通常通过建立递推关系式求解。时间复杂度的分析如下：
+\[
+T(n)=1+T(n-1)=1+1+T(n-2)=\cdots=n-1+T(1)
+\]
+即 $T(n)=O(n)$。
+\item \bookkai{非递归程序}的分析较为简单，可直接累加次数。本节前面已给出相关习题。
+\end{bookbullets}
+\end{booktext}
+\booksummarytitle{思维拓展}{sec:fibonacci-extension}
+\begin{booktext}
+求解斐波那契数列
+\[
+F(n)=
+\begin{cases}
+0, & n=0\\
+1, & n=1\\
+F(n-1)+F(n-2), & n>1
+\end{cases}
+\]
+有两种常用的算法：递归算法和非递归算法。试分别分析两种算法的时间复杂度。
+\end{booktext}
+\booknotice[提\enspace 示]{请结合\bookxref{sec:complexity-summary}{归纳总结}中的两种方法进行解答。}

@@ -1,0 +1,14 @@
+\begin{tikzpicture}[ds list diagram]
+\foreach \cell[count=\i from 0] in {a_{1,1},a_{2,1},a_{2,2},a_{3,1},a_{3,2},a_{3,3},\cdots,a_{n,1},a_{n,2},\cdots,a_{n,n},c}{
+ \draw({20.4*\i},0)rectangle({20.4*(\i+1)},13);
+ \node at({20.4*\i+10.2},6.5){$\cell$};
+}
+\foreach \idx [count=\i from 0] in {0,1,2,3,4,5,\cdots}{\node at({20.4*\i+10.2},18.3){$\idx$};}
+\node at(195,18.3){$\cdots$};
+\node at(237,18.3){$n(n+1)/2$};
+\DSMatrixBrace{0}{20.4}{第1行}
+\DSMatrixBrace{20.4}{61.2}{第2行}
+\DSMatrixBrace{61.2}{122.4}{第3行}
+\DSMatrixBrace{142.8}{224.4}{第$n$行}
+\DSMatrixBrace{224.4}{244.8}{常数项}
+\end{tikzpicture}%

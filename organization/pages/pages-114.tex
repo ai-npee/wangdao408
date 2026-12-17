@@ -1,0 +1,37 @@
+从主存读取该地址所在块，将其装入该组中任意一个空闲行（若无空闲行，则按替换算法选择一行），置有效位为 1，写入标记，并将所需数据送至 CPU。
+\end{booktext}
+\booktrack{组相联映射中比较器的个数和位数（2022）}
+\begin{booktext}
+直接映射中每块仅对应一个唯一的 Cache 行，因此只需设置 1 个比较器。而 $r$ 路组相联映射需在同一组的 $r$ 个 Cache 行中并行比较，因此需设置 $r$ 个比较器。
+
+在 Cache 容量和主存块大小固定的条件下，三种映射方式的特性对比如下：
+\end{booktext}
+\begin{booksteps}
+\item \bookbold{命中率}：直接映射最低，全相联映射最高。
+\item \bookbold{判断开销与所需时间}：直接映射最小、最快，全相联映射最大、最慢。
+\item \bookbold{标记存储开销}：直接映射最少，全相联映射最多。
+\end{booksteps}
+\orgsubsectionwithnote{Cache 中主存块的替换算法}{本考点建议结合《操作系统考研复习指导》复习。}{subsec:cache-replacement}
+\begin{booktext}
+在采用全相联映射或组相联映射方式时，当向 Cache 传送一个新主存块而 Cache（或 Cache 组）已满，就需要使用替换算法选择被替换的 Cache 行。而在直接映射中，每个主存块只能映射到唯一的 Cache 行，因此当该行已被占用时，新块直接覆盖旧块，无须替换算法。
+
+常用的替换算法包括随机、先进先出、最近最少使用和最不经常使用算法。
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{随机（RAND）算法}：随机选择一个 Cache 行进行替换。实现简单，但未利用程序访问的局部性原理，命中率通常较低。
+\item \bookkai{先进先出（FIFO）算法}：替换最早装入的 Cache 行。实现较容易，但未考虑局部性原理，最早进入的块可能仍是当前热点数据，因此命中率不高。
+\end{booksteps}
+\booktrack{组相联映射中 LRU 算法的命中率分析（2012、2021）}
+\begin{booksteps}
+\setcounter{enumi}{2}
+\item \bookkai{最近最少使用（LRU）算法}：基于程序访问的局部性原理，优先替换\bookbold{最近最久未被访问}的 Cache 行。其平均命中率通常高于 FIFO。LRU 算法是考查重点。
+\end{booksteps}
+\booktrack{LRU 替换位及其位数的计算（2018、2020）}
+\begin{booktext}
+在硬件实现中，LRU 算法为每组 Cache 维护一组计数器（常称 LRU 替换位），用来记录各 Cache 行的相对访问顺序。LRU 位的位数取决于组的路数：2 路组相联需 1 位 LRU 位，4 路组相联需 2 位 LRU 位。假定采用 4 路组相联，5 个主存块 $\{1,2,3,4,5\}$ 映射到同一 Cache 组，访问序列为 $\{1,2,3,4,1,2,5,1,2,3,4,5\}$，LRU 替换过程如\bookfigref{fig:cache-lru-replacement}所示。\bookxref{fig:cache-lru-replacement}{图中}左边阴影部分的数字表示对应 Cache 行的 LRU 计数值（反映最近访问顺序），右侧数字为主存块号。
+\end{booktext}
+\bookfigure{figures/cache-lru-replacement}{LRU 算法的替换过程示意图}{fig:cache-lru-replacement}
+\begin{booktext}
+计数器的更新规则：\bookcircled{1} \bookbold{命中时}，所命中行的计数器清零，比其低的计数器加 1，其余不变；\bookcircled{2} \bookbold{未命中且有空闲行时}，新装入的行的计数器置 0，其他非空闲行全加 1；\bookcircled{3} \bookbold{未命中且无空闲行时}，替换计数值最大（本例中为 3）的行，新装入的行的计数器置 0，其余全加 1。
+
+当被频繁访问的主存块数量超过 Cache 每组的行数时，可能导致持续缺失。例如，若访问序列变为 $1,2,3,4,5,1,2,3,4,5,\cdots$，而 Cache 每组仅有 4 行，则每次访问第 5 个块都会驱逐下一个

@@ -1,0 +1,26 @@
+% Source page: pages-148; final two choices of question 24 continue on printed p149.
+\DSLongQuestion{若二叉树中结点的先序序列是 $\cdots a\cdots b\cdots$，中序序列是 $\cdots b\cdots a\cdots$，则（\quad）。}
+\bookchoices[mode=vertical]{\bookkai{结点 $a$ 和结点 $b$ 分别在某结点的左子树和右子树中}}{\bookkai{结点 $b$ 在结点 $a$ 的右子树中}}{\bookkai{结点 $b$ 在结点 $a$ 的左子树中}}{\bookkai{结点 $a$ 和结点 $b$ 分别在某结点的两棵非空子树中}}
+\DSLongQuestion{一棵二叉树的先序遍历序列为 1234567，它的中序遍历序列可能是（\quad）。}
+\bookchoices[mode=four]{3124567}{1234567}{4135627}{1463572}
+\DSLongQuestion{下列序列中，不能唯一地确定一棵二叉树的是（\quad）。}
+\bookchoices[mode=two]{\bookkai{层次序列和中序序列}}{\bookkai{先序序列和中序序列}}{\bookkai{后序序列和中序序列}}{\bookkai{先序序列和后序序列}}
+\DSLongQuestion{若一棵二叉树的中序序列和后序序列相同，则（\quad）。}
+\bookchoices[mode=vertical]{\bookkai{二叉树为空树或二叉树任一结点没有左子树}}{\bookkai{二叉树为空树或二叉树任一结点没有右子树}}{\bookkai{二叉树为空树或二叉树中每个结点的度为 1}}{\bookkai{二叉树为空树或二叉树为满二叉树}}
+\DSLongQuestion{已知一棵二叉树的后序序列为 \textit{DABEC}，中序序列为 \textit{DEBAC}，则先序序列为（\quad）。}
+\bookchoices[mode=four]{\textit{ACBED}}{\textit{DECAB}}{\textit{DEABC}}{\textit{CEDBA}}
+\DSLongQuestion{已知一棵二叉树的先序遍历结果为 \textit{ABCDEF}，中序遍历结果为 \textit{CBAEDF}，则后序遍历的结果为（\quad）。}
+\bookchoices[mode=four]{\textit{CBEFDA}}{\textit{FEDCBA}}{\textit{CBEDFA}}{\bookkai{不确定}}
+\DSLongQuestion{已知一棵二叉树的层次序列为 \textit{ABCDEF}，中序序列为 \textit{BADCFE}，则先序序列为（\quad）。}
+\bookchoices[mode=four]{\textit{ACBEDF}}{\textit{ABCDEF}}{\textit{BDFECA}}{\textit{FCEDBA}}
+\DSLongQuestion{某二叉树中结点 $x$ 在先序、中序、后序遍历序列中的编号分别为 $\operatorname{pre}(x)$、$\operatorname{in}(x)$、$\operatorname{post}(x)$（假设都从 1 开始依次顺序编号），$a$ 和 $b$ 是该二叉树中的两个结点，其中 $a$ 是 $b$ 的祖先，则下列选项中不可能出现的是（\quad）。}
+\bookchoices[mode=four]{$\operatorname{pre}(a)<\operatorname{pre}(b)$}{$\operatorname{post}(a)<\operatorname{post}(b)$}{$\operatorname{in}(a)<\operatorname{in}(b)$}{$\operatorname{in}(a)>\operatorname{in}(b)$}
+\DSLongQuestion{某二叉树采用二叉链表存储结构，若要删除该二叉链表中的所有结点，并释放它们占用的存储空间，则采用（\quad）遍历方法最合适。}
+\bookchoices[mode=four]{\bookkai{中序}}{\bookkai{层次}}{\bookkai{后序}}{\bookkai{先序}}
+\DSLongQuestion{某二叉树 $T$ 采用二叉链表存储结构，$T$ 的中序遍历序列为一个升序序列，要求采用某种方法对 $T$ 进行某种操作之后得到一棵新的二叉树 $T'$，要求 $T'$ 的中序遍历序列为一个降序序列，则下列关于该算法的叙述中，正确的是（\quad）。}
+\DSWrapChoices{\bookkai{采用中序遍历的方法最合适}}{\bookkai{采用后序遍历的方法最合适}}{\bookkai{$T'$ 中的根结点一定不是原 $T$ 中的根结点}}{\bookkai{$T'$ 中的叶结点不一定是原 $T$ 中的叶结点}}
+\DSLongQuestion{引入线索二叉树的目的是（\quad）。}
+\bookchoices[mode=two]{\bookkai{加快查找结点的前驱或后继的速度}}{\bookkai{为了能在二叉树中方便插入和删除}}{\bookkai{为了能方便找到双亲}}{\bookkai{使二叉树的遍历结果唯一}}
+\DSLongQuestion{$n$ 个结点的线索二叉树上含有的线索数为（\quad）。}
+\bookchoices[mode=four]{$2n$}{$n-1$}{$n+1$}{$n$}
+\DSLongQuestion{判断线索二叉树中 \texttt{*p} 结点有右孩子结点的条件是（\quad）。}

@@ -1,0 +1,47 @@
+% Source page: pages-107; opening figure and prose complete answer 11.
+\begin{bookmap}
+\booktargettop{fig:answer-tridiagonal-packed}{\input{figures/tridiagonal-packed-storage}}
+\end{bookmap}
+\begin{booktext}
+可以计算矩阵 $\mathbf A$ 中 3 条对角线上的元素 $a_{i,j}$（$1\leqslant i,j\leqslant n,|i-j|\leqslant1$）在一维数组 B 中存放的下标为 $k=2i+j-3$，公式很难记忆，我们通常采用解法 2。
+
+解法 1：针对该题，仅需将数字逐一代入公式：$k=2\times30+30-3=87$，结果为 87。
+
+解法 2：观察\bookxref{fig:answer-tridiagonal-matrix}{上图}的三对角矩阵不难发现，第一行有两个元素，剩下的在元素 $m_{30,30}$ 所在行之前的 28 行（注意下标 $1\leqslant i,j\leqslant100$）中，每行都有 3 个元素，而 $m_{30,30}$ 之前仅有一个元素 $m_{30,29}$，不难发现元素 $m_{30,30}$ 在数组 N 中的下标是 $2+28\times3+2-1=87$。
+\end{booktext}
+\booknotice{矩阵和数组的下标从 0 或 1 开始（如矩阵可能从 $a_{0,0}$ 或 $a_{1,1}$ 开始，数组可能从 $\mathrm B[0]$ 或 $\mathrm B[1]$ 开始），这时就需要适时调整计算方法（方法无非是多计算 1 或少计算 1 的问题）。}
+\bookanswer{A}
+\begin{booktext}
+三元组表的结点存储了行（row）、列（col）、值（value）三种信息，是主要用来存储稀疏矩阵的一种数据结构。十字链表将行单链表和列单链表结合起来存储稀疏矩阵。邻接矩阵空间复杂度达 $O(n^2)$，不适合存储稀疏矩阵。二叉链表又名左孩子右兄弟表示法，可用于表示树或森林。
+\end{booktext}
+\bookanswer{A}
+\begin{booktext}
+在 C 语言中，数组 N 的下标从 0 开始。第一个元素 $m_{1,1}$ 对应存入 $n_0$，矩阵 $\mathbf M$ 的第一行有 12 个元素，第二行有 11 个，第三行有 10 个，第四行有 9 个，第五行有 8 个，所以 $m_{6,6}$ 是第 $12+11+10+9+8+1=51$ 个元素，下标应为 50。
+\end{booktext}
+\bookanswer{C}
+\begin{booktext}
+上三角矩阵按列优先存储，先存储只有 1 个元素的第一列，再存储有 2 个元素的第二列，以此类推。$m_{7,2}$ 位于左下角，对应右上角的元素为 $m_{2,7}$，在 $m_{2,7}$ 之前存有
+
+第 1 列：1
+
+第 2 列：2
+
+$\cdots\cdots$
+
+第 6 列：6
+
+第 7 列：1
+
+前面共存储有 $1+2+3+4+5+6+1=22$ 个元素（数组下标范围为 $0\sim21$），注意数组下标从 0 开始，所以 $m_{2,7}$ 在数组 N 中的下标为 22，即 $m_{7,2}$ 在数组 N 中的下标为 22。
+\end{booktext}
+\bookanswer{B}
+\begin{booktext}
+二维数组 A 按行优先存储，每个元素占用 1 个存储单元，由 $\mathrm A[0][0]$ 和 $\mathrm A[3][3]$ 的存储地址可知，$\mathrm A[3][3]$ 是二维数组 A 中的第 121 个元素，假设二维数组 A 的每行有 $n$ 个元素，则 $n\times3+4=121$，求得 $n=39$，所以元素 $\mathrm A[5][5]$ 的存储地址为 $100+39\times5+6-1=300$。
+\end{booktext}
+\bookanswer{A}
+\begin{dssidetext}[251bp]
+用三元组表存储结构存储稀疏矩阵 $\mathbf M$ 时，每个非零元素都由三元组（行标、列标、关键字值）组成。但是，仅通过三元组表中的元素无法判断稀疏矩阵 $\mathbf M$ 的大小，因此还要保存 $\mathbf M$ 的行数和列数。此外，还可以保存 $\mathbf M$ 的非零元素个数。例如，\bookxref{fig:sparse-matrix-answer-sizes}{右图}所示的两个稀疏矩阵的三元组表是相同的，若不保存行数和列数，则无法判断两个稀疏矩阵的大小。
+\end{dssidetext}%
+\begin{minipage}[t]{160bp}\vspace{0pt}\raggedleft
+\booktargettop{fig:sparse-matrix-answer-sizes}{\input{figures/sparse-matrix-answer-sizes}}
+\end{minipage}\par

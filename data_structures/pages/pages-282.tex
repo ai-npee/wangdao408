@@ -1,0 +1,30 @@
+% Source page: pages-282; BST ASL and Section 7.3.2 AVL tree properties.
+\begin{booktext}
+在等概率情况下，\booksubfigref{fig:bst-balanced-vs-chain}{1}查找成功的平均查找长度为
+\[
+\booktarget{eq:bst-short-structure-average}
+\mathrm{ASL}_{\mathrm a}=(1+2\times2+3\times4+4\times3)/10=2.9
+\]
+\noindent 而\booksubfigref{fig:bst-balanced-vs-chain}{2}查找成功的平均查找长度为
+\[
+\booktarget{eq:bst-chain-average}
+\mathrm{ASL}_{\mathrm b}=(1+2+3+4+5+6+7+8+9+10)/10=5.5
+\]
+从查找过程来看，二叉排序树与二分查找相似。就平均时间性能而言，二者相近。但二分查找所对应的判定树是唯一的，而由相同关键字集合可能生成不同的二叉排序树——其具体形态取决于关键字的插入顺序，如\bookfigref{fig:bst-balanced-vs-chain} 所示。
+
+就维护表的有序性而言，二叉排序树无须移动结点，仅需修改指针即可完成插入和删除操作；平均时间复杂度为 $O(\log_2n)$。而二分查找的对象是有序顺序表，若需执行插入或删除操作，必须移动大量元素，时间复杂度为 $O(n)$。因此，\textbf{当表为静态查找表时}，宜采用顺序表存储并使用二分查找；\textbf{若表为动态查找表}（需频繁插入或删除），则应选择二叉排序树作为其逻辑结构。
+\end{booktext}
+\booksubsection{平衡二叉树}\label{subsec:search-tree-avl}
+\bookpoint{平衡二叉树的定义}
+\begin{booktext}
+为了避免树的高度增长过快而导致二叉排序树性能下降，在插入和删除结点时，需保证任意结点的左右子树高度差的绝对值不超过 1。满足这一条件的二叉树称为平衡二叉树（Balanced Binary Tree），也称 AVL 树。定义结点左子树与右子树的高度差为该结点的平衡因子，则平衡二叉树中所有结点的平衡因子只能取 $-1$、0 或 1。
+\booktrack{平衡二叉树的定义（2009）}
+因此，平衡二叉树可形式化定义为：它或者是一棵空树，或者是具有下列性质的二叉树——其左子树和右子树均为平衡二叉树，且左右子树的高度差的绝对值不超过 1。\booksubfigref{fig:avl-balanced-unbalanced-examples}{1}是一棵平衡二叉树，\booksubfigref{fig:avl-balanced-unbalanced-examples}{2}是一棵不平衡的二叉树。结点内的数字表示其平衡因子。
+\end{booktext}
+\bookfigure{figures/avl-balanced-unbalanced-examples}{平衡二叉树和不平衡的二叉树}{fig:avl-balanced-unbalanced-examples}
+\bookpoint{平衡二叉树的插入}
+\begin{booktext}
+平衡二叉树\textbf{维持平衡的基本思想}如下：每当插入一个结点后，沿查找路径向上检查各祖先结点是否因该操作而失去平衡。若存在失衡结点，则定位插入路径上离新结点最近、且平衡因子绝对值大于 1 的结点 $A$，以 $A$ 为根的子树即为最小不平衡子树。随后，在保持二叉排序树特性的前提下，通过旋转调整该子树的结构，使其重新达到平衡。
+\booktrack{平衡二叉树中插入操作的特点（2015）}
+每次调整的对象都是最小不平衡子树，\bookfigref{fig:avl-insertion-worked-rotation} 中的虚线框内所示即为最小不平衡子树。
+\end{booktext}

@@ -1,0 +1,44 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,
+ treen/.style={circle,draw,minimum size=13.5bp,inner sep=0pt,line width=.78bp},
+ casearrow/.style={->,dashed}]
+\newcommand\dsPostQuestionBase[1]{%
+ \foreach \dsN/\dsX/\dsY in {a/22/6,b/0/39,c/44/39,d/22/72}
+  \node[treen](ds\dsN)at(\dsX,\dsY){$\dsN$};
+ \draw(dsb)--(dsa)--(dsc)(dsb)--(dsd);
+ \node at(19,87){#1};}
+\dsPostQuestionBase{A.}
+\draw[casearrow](dsb.north west)to[bend left=59](dsa.west);
+\draw[casearrow](dsc.west)--(dsb.east);
+\draw[casearrow](dsd.north)to[out=90,in=160](dsc.south);
+\draw[casearrow](dsc.south east)to[bend left=33](dsd.east);
+\draw[casearrow](dsd.west)--(-9,76);
+\node at(-1,70){Null};
+\begin{scope}[shift={(91,0)}]
+\dsPostQuestionBase{B.}
+\draw[casearrow](dsb.west)--(-27,39);
+\node at(-17,33){Null};
+\draw[casearrow](dsd.west)to[out=178,in=245](dsb.south west);
+\draw[casearrow](dsd.east)to[out=-94,in=240](dsa.south west);
+\draw[casearrow](dsc.north west)--(dsa.south east);
+\draw[casearrow](dsc.east)--(75,39);
+\node at(62,33){Null};
+\end{scope}
+\begin{scope}[shift={(188,0)}]
+\dsPostQuestionBase{C.}
+\draw[casearrow](dsb.north west)to[bend left=58](dsa.west);
+\draw[casearrow](dsd.west)to[out=177,in=248](dsb.south west);
+\draw[casearrow](dsd.north)to[out=90,in=166](dsc.south);
+\draw[casearrow](dsc.south east)to[bend left=33](dsd.east);
+\draw[casearrow](dsc.east)--(74,39);
+\node at(61,33){Null};
+\end{scope}
+\begin{scope}[shift={(287,0)}]
+\dsPostQuestionBase{D.}
+\draw[casearrow](dsc.north east)to[bend right=55](dsa.east);
+\draw[casearrow](dsc.west)--(dsb.east);
+\draw[casearrow](dsd.east)to[bend right=64](dsb.south east);
+\draw[casearrow](dsb.south west)to[bend right=58](dsd.south west);
+\draw[casearrow](dsd.south west)--(-8,78);
+\node at(-5,72){Null};
+\end{scope}
+\end{tikzpicture}%

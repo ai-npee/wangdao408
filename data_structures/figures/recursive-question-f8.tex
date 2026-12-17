@@ -1,0 +1,5 @@
+\begin{tikzpicture}[ds list diagram,
+ rnd/.style={circle,draw,line width=.75bp,minimum size=19bp,font=\fontsize{7bp}{9bp}\selectfont\ttfamily}]
+\foreach \v/\x/\y/\a in {a/89/63/8,b/59/42/6,c/119/42/4,d/29/21/4,e/78/21/2,f/100/21/2,g/149/21/0,h/0/0/2,i/49/0/0}{\node[rnd](\v)at(\x,\y){F(\a)};}
+\foreach \from/\to in {a/b,a/c,b/d,b/e,c/f,c/g,d/h,d/i}{\draw(\from)--(\to);}
+\end{tikzpicture}%

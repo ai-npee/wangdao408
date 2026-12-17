@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.65bp,font=\wdsize{7.7}{9.3}]
+\draw[line width=.86bp](0,0)--(378,0) (0,76)--(378,76);
+\foreach \y in {15.2,30.4,45.6,60.8}{\draw(0,\y)--(378,\y);}
+\foreach \k in {1,...,8}{\draw(42*\k,0)--(42*\k,76);}
+\draw(0,76)--(42,60.8);
+\foreach \k in {0,...,7}{
+ \node[inner sep=0bp]at(63+42*\k,68.4){\the\numexpr7-\k\relax};
+}
+\foreach \n/\row/\bits in {32/53.2/{0,0,1,0,0,0,0,0},40/38/{0,0,1,0,1,0,0,0},48/22.8/{0,0,1,1,0,0,0,0},56/7.6/{0,0,1,1,1,0,0,0}}{
+ \node[inner sep=0bp]at(21,\row){\n};
+ \foreach \v[count=\k from 0] in \bits{
+  \node[inner sep=0bp]at(63+42*\k,\row){\v};}
+}
+\end{tikzpicture}

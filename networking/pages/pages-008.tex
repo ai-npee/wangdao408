@@ -1,0 +1,25 @@
+% Source page: pages-008
+\NetProofPage
+\begin{NetCircledSteps}
+\item 若忽略传播时延、处理时延和排队时延，则
+\par “A\(\to\)链路 1”的分组发送时延 \(=\mathrm{1000B}\div\mathrm{100Mb/s}=\mathrm{0.08ms}\)；
+\par “路由器\(\to\)链路 2”的分组发送时延 \(=\mathrm{1000B}\div\mathrm{80Mb/s}=\mathrm{0.1ms}\)；
+\par 总时延 \(=\mathrm{0.08ms}+\mathrm{0.1ms}=\mathrm{0.18ms}\)，如\booksubfigref{fig:delay-scenarios}{1}所示。
+\item 若需考虑传播时延，假设链路 1 和链路 2 的传播时延分别为 0.01ms 和 0.05ms，则
+\par 总时延 \(=\mathrm{0.01ms}+\mathrm{0.08ms}+\mathrm{0.05ms}+\mathrm{0.1ms}=\mathrm{0.24ms}\)，如\booksubfigref{fig:delay-scenarios}{2}所示。
+\item 若还需考虑路由器的处理时延和排队时延，假设这两项时延合计为 0.04ms，则
+\par 总时延 \(=\mathrm{0.01ms}+\mathrm{0.08ms}+\mathrm{0.04ms}+\mathrm{0.05ms}+\mathrm{0.1ms}=\mathrm{0.28ms}\)，如\booksubfigref{fig:delay-scenarios}{3}所示。
+\end{NetCircledSteps}
+\bookfigure{figures/delay_scenarios}{三种典型场景下总时延的分析}{fig:delay-scenarios}
+\begin{booktext}
+在考试中，通常无须考虑处理时延和排队时延（除非题目另有说明）。
+\end{booktext}
+\begin{booksteps}
+\setcounter{enumi}{4}
+\item \bookkai{时延带宽积}。指发送端发送的第一个比特即将到达接收端时，发送端已发出的比特总数，即已发出但尚未到达接收端的最大比特数，也称以比特为单位的链路长度。
+\[\text{时延带宽积}=\text{传播时延}\times\text{信道带宽}\]
+如\bookfigref{fig:pipe} 所示，可将链路想象为一条圆柱形管道：其长度表示传播时延，横截面积表示链路带宽，则时延带宽积表示\bookbold{该管道可容纳的比特数量}。
+\bookfigure{figures/pipe}{链路就像一条空心管道}{fig:pipe}
+\item \bookkai{往返时延}（Round-Trip Time，RTT）。指从发送端发出一个短分组，到收到接收端返回的确认信号所经历的\bookbold{总时间}。往返时延包括：发送端与接收端之间的往返传播时延；接收端的处理时延；在互联网环境中，还包括各中间节点的处理时延和排队时延。注意，\bookkai{往返时延不包括数据分组本身的发送时延}，如\bookfigref{fig:rtt} 所示。
+\bookfigure{figures/rtt}{往返时延 RTT 的分析}{fig:rtt}
+\end{booksteps}

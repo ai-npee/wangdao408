@@ -1,0 +1,41 @@
+% Source page: pages-040
+\def\orgmultiplymode{1}
+\bookfigure{figures/multiply-datapath}{一个 32 位无符号数乘法运算器的逻辑结构}{fig:unsigned-multiply}
+\begin{booktext}
+下面介绍其主要组成部分及其工作原理。
+\end{booktext}
+\begin{booksteps}
+\item \bookbold{初始化}
+\begin{orgbullets}
+\item \bookbold{被乘数寄存器 $\boldsymbol{X}$}：存储 32 位被乘数 $X$，在整个乘法过程中保持不变。
+\item \bookbold{乘数寄存器 $\boldsymbol{Y}$}：初始时存储 32 位乘数 $Y$。
+\item \bookbold{乘积寄存器 $\boldsymbol{P}$}：初始化为 0，用于存放累加的部分积（高 32 位结果）。
+\item \bookbold{计数器 $\boldsymbol{C_n}$}：初始化为 $n$（本例为 32），表示需进行 $n$ 次迭代。
+\end{orgbullets}
+\item \bookbold{执行过程}（循环 $n$ 次）
+\begin{bookcircledsteps}
+\item \bookbold{判断}：将乘数寄存器 $Y$ 的最低位，送入控制逻辑。
+\item \bookbold{加法操作}：若 $Y$ 的最低位为 1，则将当前部分积 $P$ 加上被乘数 $X$，并将进位存入进位触发器 $C$；若 $Y$ 的最低位为 0，则执行空操作。
+\item \bookbold{移位操作}：将 $C$、$P$ 和 $Y$ 视为一个整体，执行一次\bookbold{逻辑右移}。具体来说，进位 $C$ 移入 $P$ 的最高位；$P$ 的最低位移入 $Y$ 的最高位；$Y$ 的最低位被丢弃。
+\item \bookbold{更新计数器}：计数器 $C_n$ 减 1。若 $C_n\ne0$，则继续下一轮迭代，否则算法结束。
+\end{bookcircledsteps}
+\booktrack{无符号数乘法指令的溢出判断（2019、2020）}
+\item \bookbold{结果与溢出判断}
+\begin{orgbullets}
+\item \bookbold{最终结果}：64 位乘积结果存储在寄存器对 $[P:Y]$ 中，其中 $P$ 为高 32 位，$Y$ 为低 32 位。
+\item \bookbold{溢出判断}：若高 32 位结果 $P$ 不为零，则表明乘积超出了 32 位无符号数的表示范围，发生溢出。此时，处理器将溢出标志 OF 与进位标志 CF 同时置 1。
+\end{orgbullets}
+\item \bookbold{溢出处理}
+\end{booksteps}
+\begin{booktext}
+溢出处理属于软件层面的操作，通过检查 CF 或 OF 标志位即可判断是否发生溢出。若检测到溢出，则可在乘法指令后插入一条\bookbold{溢出自陷指令}，自动触发异常处理程序，以处理错误（如报告错误、转为高精度计算等）。对于不要求结果精确性的应用，程序员可选择忽略溢出。
+\end{booktext}
+\orgcomponent{有符号整数的乘法运算电路}
+\begin{booktext}
+有符号整数采用补码表示，其乘法需要同时处理符号与数值。A. D. Booth 提出的 Booth 算法让符号位与数值位统一参与运算，\bookbold{直接生成补码形式的乘积}，且对正数和负数一视同仁。
+\end{booktext}
+\def\orgmultiplymode{2}
+\bookfigure{figures/multiply-datapath}{32 位补码一位乘法器的逻辑结构}{fig:booth-multiply}
+\begin{booktext}
+\bookfigref{fig:booth-multiply} 所示为 32 位补码一位乘法器的逻辑结构，其整体架构与\bookfigref{fig:unsigned-multiply} 中的无符号乘法器非常相似，主要区别在于控制逻辑。需要说明的是，Booth 算法的数学推导较为复杂，通常不在考研考查范围内，因此本书仅介绍其实现结构，不深入讨论其背后的原理。
+\end{booktext}

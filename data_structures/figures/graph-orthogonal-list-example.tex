@@ -1,0 +1,44 @@
+\begin{tikzpicture}[ds tree panels,dstree/.append style={minimum size=14.2bp}]
+\DSTreePictureNodes{a/0/1/{V_1},b/37/1/{V_2},c/0/42/{V_3},d/37/42/{V_4}}
+\foreach \s/\t in {a/b,a/c,c/d,d/a,d/b}\draw[->](d\s)--(d\t);
+\draw[->](dc)to[bend left=55](da);
+\draw[->](dd)to[bend left=45](dc);
+\node at(18,81){\booksubfig{}};
+\begin{scope}[shift={(59,-1)}]
+\foreach \i in {0,1,2,3}{
+ \pgfmathtruncatemacro\dsV{\i+1}
+ \draw(0,{20*\i-6})rectangle(37,{20*\i+6})(12,{20*\i-6})--(12,{20*\i+6})(25,{20*\i-6})--(25,{20*\i+6});
+ \ifnum\i<3\draw(0,{20*\i+6})--(0,{20*\i+14})(37,{20*\i+6})--(37,{20*\i+14});\fi
+ \node at(-4,{20*\i}){\i};\node at(6,{20*\i}){$V_{\dsV}$};
+}
+\node at(30,20){$\wedge$};
+\def\DSArcRow#1#2#3#4#5#6#7{\begin{scope}[shift={(#2,#3)}]
+ \draw(0,-6)rectangle(42,6)(10.5,-6)--(10.5,6)(21,-6)--(21,6)(31.5,-6)--(31.5,6);
+ \node at(5.25,0){#4};\node at(15.75,0){#5};\node at(26.25,0){#6};\node at(36.75,0){#7};
+ \coordinate(#1W)at(0,0);\coordinate(#1HT)at(16,-6);\coordinate(#1TT)at(27,-6);\coordinate(#1HS)at(26.5,1);\coordinate(#1TS)at(37,1);
+ \coordinate(#1TB)at(16,6);\coordinate(#1QB)at(28,6);
+ \end{scope}}
+\DSArcRow{a}{99}{0}{0}{1}{}{}
+\DSArcRow{b}{150}{0}{0}{2}{}{$\wedge$}
+\DSArcRow{c}{48}{39}{2}{0}{}{}
+\DSArcRow{d}{188}{39}{2}{3}{$\wedge$}{$\wedge$}
+\DSArcRow{e}{48}{60}{3}{0}{$\wedge$}{}
+\DSArcRow{f}{99}{60}{3}{1}{$\wedge$}{}
+\DSArcRow{g}{150}{60}{3}{2}{$\wedge$}{$\wedge$}
+\draw[->](31,1)--(aW);
+\draw[->](31,40)--(cW);
+\draw[->](31,61)--(eW);
+\draw[->](18,1)--(18,10)--(64,10)--(cHT);
+\draw[->](18,20)--(18,29)--(115,29)--(aTB);
+\draw[->](18,40)--(18,48)--(166,48)--(bTB);
+\draw[->](18,60)--(18,71)--(204,71)--(dTB);
+\draw[->](aTS)--(bW);
+\draw[->](aHS)--(125.5,54);
+\draw[->](bHS)--(176.5,54);
+\draw[->](cHS)--(74.5,54);
+\draw[->](cTS)--(dW);
+\draw[->](eTS)--(fW);
+\draw[->](fTS)--(gW);
+\node at(101,80){\booksubfig{}};
+\end{scope}
+\end{tikzpicture}%

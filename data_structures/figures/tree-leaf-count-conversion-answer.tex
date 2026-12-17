@@ -1,0 +1,7 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,tc/.style={circle,draw,minimum size=14.4bp,inner sep=0pt,line width=.78bp}]
+\foreach \k/\x/\y in {a/26/0,b/7/27,c/26/27,d/43/27,p/145/0,q/123/11,r/144/22,s/165/33}
+ \node[tc](n\k)at(\x,\y){};
+\foreach \c/\p in {b/a,c/a,d/a,q/p,r/q,s/r}\draw(n\c)--(n\p);
+\node at(81,8){树转换为二叉树};
+\draw[fill=white](68,18)--(94,18)--(94,14)--(98,20)--(94,27)--(94,23)--(68,23)--cycle;
+\end{tikzpicture}%

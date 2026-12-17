@@ -1,0 +1,60 @@
+% Source pages: pages-118 to pages-119 (one contiguous listing).
+\begin{bookannotatedcode}
+¤oscodeleft«¤osverbatimtarget«ex:os-sync-equal-priority-code»¤osprocname«1»»¤osprocname«2»
+¤oscodeleft«...»...
+¤oscodeleft«y:=1;»x:=1
+¤oscodeleft«y:=y+2;»x:=x+1;
+¤oscodeleft«z:=y+1;»P(s1);
+¤oscodeleft«V(s1);»x:=x+y;
+¤oscodeleft«P(s2);»z:=x+z;
+¤oscodeleft«y:=z+y;»V(s2);
+¤oscodeleft«...»...
+\end{bookannotatedcode}
+\bookchoices[mode=four]{5, 9, 9}{5, 9, 4}{5, 12, 9}{5, 12, 4}
+\bookquestion{\bookkai{【2010 统考真题】设与某资源关联的信号量初值为 3，当前值为 1。若 \(M\) 表示该资源的可用个数，\(N\) 表示等待该资源的进程数，则 \(M,N\) 分别是（\enspace）。}}\label{ex:os-sync-mcq-47}
+\bookchoices[mode=four]{0, 1}{1, 0}{1, 2}{2, 0}
+\bookquestion{\bookkai{【2010 统考真题】进程 \(\mathrm P_0\) 和进程 \(\mathrm P_1\) 的共享变量定义及其初值为：}}\label{ex:os-sync-mcq-48}
+\begin{bookcode}
+boolean flag[2];
+int turn=0;
+flag[0]=false; flag[1]=false;
+\end{bookcode}
+\wdrow{\bookkai{若进程 \(\mathrm P_0\) 和进程 \(\mathrm P_1\) 访问临界资源的类 C 代码实现\bookxref{ex:os-sync-peterson-2010-code}{如下}：}}
+\begin{bookannotatedcode}
+¤oscodeleft«¤osverbatimtarget«ex:os-sync-peterson-2010-code»void P0()   //进程 ¤osprocindex«0»»void P1()   //进程 ¤osprocindex«1»
+¤oscodeleft«{»{
+¤oscodeleft«    while(true)»    while(true)
+¤oscodeleft«    {»    {
+¤oscodeleft«        flag[0]=true;turn=1;»        flag[1]=true;turn=0;
+¤oscodeleft«        while(flag[1]&&(turn==1));»        while(flag[0]&&(turn==0));
+¤oscodeleft«» 
+¤oscodeleft«        临界区;»        临界区;
+¤oscodeleft«        flag[0]=false;»        flag[1]=false;
+¤oscodeleft«    }»    }
+¤oscodeleft«}»}
+\end{bookannotatedcode}
+\wdrow{\bookkai{则并发执行进程 \(\mathrm P_0\) 和进程 \(\mathrm P_1\) 时产生的情况是（\enspace）。}}
+\bookchoices[mode=vertical]{\bookkai{不能保证进程互斥进入临界区，会出现“饥饿”现象}}{\bookkai{不能保证进程互斥进入临界区，不会出现“饥饿”现象}}{\bookkai{能保证进程互斥进入临界区，会出现“饥饿”现象}}{\bookkai{能保证进程互斥进入临界区，不会出现“饥饿”现象}}
+\bookquestion{\bookkai{【2011 统考真题】有两个并发执行的进程 \(\mathrm P_1\) 和进程 \(\mathrm P_2\)，共享初值为 1 的变量 x。\(\mathrm P_1\) 对 x 加 1，\(\mathrm P_2\) 对 x 减 1。加 1 和减 1 操作的指令序列分别\bookxref{ex:os-sync-add-sub-2011-code}{如下}：}}\label{ex:os-sync-mcq-49}
+\begin{bookannotatedcode}
+¤oscodeleft«¤osverbatimtarget«ex:os-sync-add-sub-2011-code»//加 1 操作»//减 1 操作
+¤oscodeleft«load  R1,x  //取 x 到寄存器 R1»load  R2,x  //取 x 到寄存器 R2
+¤oscodeleft«inc  R1»dec  R2
+¤oscodeleft«store  x,R1 //将 R1 的内容存入 x»store  x,R2 //将 R2 的内容存入 x
+\end{bookannotatedcode}
+\wdrow{\bookkai{两个操作完成后，x 的值（\enspace）。}}
+\bookchoices[mode=two]{\bookkai{可能为\(-1\)或 3}}{\bookkai{只能为 1}}{\bookkai{可能为 0, 1 或 2}}{\bookkai{可能为\(-1\), 0, 1 或 2}}
+\bookquestion{\bookkai{【2016 统考真题】进程 \(\mathrm P_1\) 和 \(\mathrm P_2\) 均包含并发执行的线程，部分伪代码描述\bookxref{ex:os-sync-threads-2016-code}{如下所示}。}}\label{ex:os-sync-mcq-50}
+\bookgrid{%
+\begin{tabular}{|p{116bp}|p{116bp}|}\hline
+\booktarget{ex:os-sync-threads-2016-code}// 进程P1 & // 进程P2 \\[5bp]
+\hspace*{10bp}int x=0; & \hspace*{10bp}int x=0; \\[5bp]
+\hspace*{10bp}Thread1（ ） & \hspace*{10bp}Thread3（ ） \\[5bp]
+\hspace*{10bp}\{\enspace int a; & \hspace*{10bp}\{\enspace int a; \\[5bp]
+\hspace*{28bp}a=1;\quad x+\,=\,1; & \hspace*{28bp}a=x;\quad x+\,=\,3; \\[5bp]
+\hspace*{10bp}\} & \hspace*{10bp}\} \\[5bp]
+\hspace*{10bp}Thread2（ ） & \hspace*{10bp}Thread4（ ） \\[5bp]
+\hspace*{10bp}\{\enspace int a; & \hspace*{10bp}\{\enspace int b; \\[5bp]
+\hspace*{28bp}a=2;\quad x+\,=\,2; & \hspace*{28bp}b=x;\quad x+\,=\,4; \\[5bp]
+\hspace*{10bp}\} & \hspace*{10bp}\} \\\hline
+\end{tabular}}

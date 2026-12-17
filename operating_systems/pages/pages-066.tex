@@ -1,0 +1,45 @@
+% Source page: pages-066
+若一个进程终止，则它的所有子进程也终止，这种现象称为级联终止。但是，不是所有操作系统都是这么设计的，因此终止子进程不一定在终止进程时执行。
+\end{booktext}
+\osanswer{B}
+\begin{booktext}
+线程可理解为轻量级进程，仅拥有一点必不可少、能保证独立运行的资源。例如，在每个线程中都有一个用于控制线程运行的线程控制块（TCB）、用于指示被执行指令序列的程序计数器、保留局部变量、少数状态参数和返回地址等的一组寄存器和堆栈。因此，线程 T 的栈空间是线程 T 所独有的，不会被线程 Ta 和 Tb 共享。多个线程共享所属进程所拥有的资源，进程 P 的线程可以访问进程 P 的全部地址空间和资源（如已打开的文件、定时器、信号量机构等）以及它申请到的 I/O 设备等。综上所述，Ta 和 Tb 可共享的是进程 P 的地址空间和文件描述符 fd。
+\end{booktext}
+\end{osanswers}
+\bookgroup{综合应用题}
+\begin{osanswers}
+\osanswer{【解答】}
+\begin{booksteps}
+\item 进程控制块（PCB）是操作系统内核用于管理进程的核心数据结构，始终位于\bookbold{内核区}。当进程执行 scanf()等待键盘输入时，因需等待 I/O 完成而主动放弃 CPU，进入\bookbold{阻塞态}。
+\item main()函数的代码存储在\bookbold{只读代码段}中。scanf()和 printf()虽为标准库函数，但其底层通过系统调用访问设备（如键盘、终端），最终依赖\bookbold{设备驱动程序}完成实际 I/O 操作。
+\item ptr 是全局变量，被分配在\bookbold{可读/写数据段}；length 是 main()中的局部变量，若未被优化至寄存器，则分配在\bookbold{用户栈}；ptr 指向的字符串由 malloc()动态分配，位于\bookbold{运行时堆}中。
+\end{booksteps}
+\end{osanswers}
+\booksection{CPU 调度}\label{sec:os-cpu-scheduling}
+\begin{booktext}
+在学习本节时，请读者思考以下问题：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{为什么要进行 CPU 调度？}
+\item \bookkai{结合本章学习到的调度算法，思考哪些调度算法比较适合分时系统和实时系统？}
+\end{booksteps}
+\begin{booktext}
+希望读者能够在学习调度算法前，先自己思考一些调度算法，在学习的过程中注意将自己的想法与这些经典的算法进行比对，并学会计算一些调度算法的周转时间。
+\end{booktext}
+\Needspace{61bp}
+\booksubsection{调度的概念}\label{subsec:os-scheduling-concept}
+\bookpoint{调度的基本概念}\label{point:os-scheduling-basic-concept}
+\begin{booktext}
+在多道程序系统中，进程的数量通常远多于 CPU 的个数，因此多个进程争用 CPU 的情况在所难免。CPU 调度是指按照一定的算法（兼顾公平性与效率），从就绪队列中选择一个进程，并将 CPU 分配给它运行，从而实现多个进程的并发执行。
+
+CPU 调度是多道程序操作系统的基础，也是操作系统设计的核心问题之一。
+\end{booktext}
+\bookpoint{调度的层次}\label{point:os-scheduling-levels}
+\begin{booktext}
+一个作业从提交到完成，通常要经历以下三级调度，如\bookfigref{fig:os-cpu-scheduling-levels}所示。
+\end{booktext}
+\ossubpoint{高级调度（作业调度）}
+\begin{booktext}
+高级调度负责从外存后备队列中按照一定规则挑选一个或多个作业，为其分配内存、I/O 设备等必要资源，并创建相应的进程，使其获得参与 CPU 竞争的资格。简言之，作业调度实现了\bookbold{内存与外存之间的调度}。每个作业在整个生命周期中仅被调入一次、调出一次。
+
+传统多道批处理系统普遍配备作业调度；而在分时系统或实时系统中，由于用户进程通常由%

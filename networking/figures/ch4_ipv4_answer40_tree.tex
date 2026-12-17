@@ -1,0 +1,25 @@
+\usetikzlibrary{shapes.geometric}
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.45}{8.8},line width=.78bp]
+\tikzset{bnode/.style={draw,ellipse,minimum width=24bp,minimum height=15.6bp,inner sep=.1bp,fill=white}}
+\node[bnode,minimum width=65bp] (n) at(0,0){\bfseries /24};
+\node[bnode,fill=black!30] (n0) at(-95.2,-18){0};
+\node[bnode] (n1) at(82,-18){1};
+\foreach \nn/\x/\v in {n00/-136.2/00,n01/-51.2/01,n10/40.8/10,n11/127/11}{
+ \ifnum\v=10 \node[bnode,fill=black!67,text=white](\nn)at(\x,-38.1){\v};
+ \else\ifnum\v=1 \node[bnode,fill=black!32](\nn)at(\x,-38.1){\v};
+ \else \node[bnode](\nn)at(\x,-38.1){\v};\fi\fi}
+\foreach \nn/\xx/\v in {n000/-159.8/000,n001/-116.3/001,n010/-73.6/010,n011/-29.8/011,n100/20/100,n101/63/101,n110/106.2/110,n111/148.9/111}{
+ \ifnum\v=11 \node[bnode,fill=black!34](\nn)at(\xx,-61){\v};
+ \else\ifnum\v=111 \node[bnode,fill=black!34](\nn)at(\xx,-61){\v};
+ \else \node[bnode](\nn)at(\xx,-61){\v};\fi\fi
+ \node[inner sep=0bp]at(\xx,-73){\(\vdots\)};
+}
+\foreach \from/\to/\v in {n/n0/0,n/n1/1,n0/n00/0,n0/n01/1,n1/n10/0,n1/n11/1,n00/n000/0,n00/n001/1,n01/n010/0,n01/n011/1,n10/n100/0,n10/n101/1,n11/n110/0,n11/n111/1}{
+ \draw(\from)--node[font=\bfseries\wdsize{7.25}{8},above=.72bp,inner sep=.35bp,fill=white]{\v}(\to);}
+\foreach \yy/\text in {0/24,-18/25,-38.1/26,-61/27}{\node[anchor=east,inner sep=0bp,font=\bfseries\wdsize{7.35}{8}]at(-179,\yy){/\text};}
+\node[anchor=south,inner sep=.3bp,font=\bfseries\wdsize{7.35}{8.1}]at(-100,-10){A: 0/25};
+\node[anchor=south,inner sep=.3bp,font=\bfseries\wdsize{7.35}{8.1}]at(-41.3,-29.5){B: 64/26};
+\node[anchor=south east,inner sep=.3bp,font=\bfseries\wdsize{7.35}{8.1}]at(48.6,-30.1){题：x.128/26};
+\node[anchor=south west,inner sep=.3bp,font=\bfseries\wdsize{7.35}{8.1}]at(-31,-52.1){C: 96/27};
+\node[anchor=south west,inner sep=.3bp,font=\bfseries\wdsize{7.35}{8.1}]at(148.2,-52.1){D: 224/27};
+\end{tikzpicture}

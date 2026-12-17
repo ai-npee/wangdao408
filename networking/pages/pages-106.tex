@@ -1,0 +1,42 @@
+% Source page: pages-106
+机乙发送数据，主机乙成功收到一个数据帧后，就立即向主机甲发送一个 64B 的确认帧，主机甲收到确认帧后方可发送下一个数据帧。此时主机甲的有效数据传输速率是多少（不考虑以太网的前导码）？
+\end{enumerate}
+\booksubsection{答案与解析}
+\bookgroup{单项选择题}
+\bookquestion{C}
+\begin{booktext}
+这里 Base 前面的数字代表数据率，单位为 Mb/s；Base 指介质上的信号为基带信号（基带传输，采用曼彻斯特编码）；后面的 5 或 2 表示每段电缆的最长长度为 500m 或 200m（实际上为 185m），T 表示双绞线，F 表示光纤。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+局域网通常采用类似 10Base-T 的方式来表示，其中第 1 部分的数字表示数据传输速率，如 10 表示 10Mb/s、100 表示 100Mb/s；第 2 部分的 Base 表示基带传输。第 3 部分若是字母，则表示传输介质，如 T 表示双绞线、F 表示光纤；若是数字，则表示所支持的最大传输距离。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+在以太网中，数据以帧的形式传输。源端用户的较长报文需要分为若干数据块，这些数据块在各层中还要加上相应的控制信息，在网络层中是分组，在数据链路层中是以太网的帧。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+通常情况下，网卡是用来实现以太网协议的。网卡不仅能实现与局域网传输介质之间的物理连接和电信号匹配，还涉及帧的发送与接收、帧的封装与拆封、介质访问控制、数据的编码与解码及数据缓存等功能，因此实现的功能主要在物理层和数据链路层。
+\end{booktext}
+\bookquestion{B}
+\begin{booktext}
+10Base-T 以太网使用曼彻斯特编码。曼彻斯特编码提取每个比特中间的电平跳变作为收发双方的同步信号，不需要额外的同步信号，是一种“自含时钟编码”的编码方式。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+域名解析用于将主机名解析成对应的 IP 地址，它不涉及 MAC 地址。实际上，MAC 地址通常是通过 ARP 查得的。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+用集线器连接的以太网一定工作在半双工状态，用交换机连接的以太网既可以工作在半双工状态，又可以工作在全双工状态，选项 A、B 正确。光纤主要是为了扩大以太网的覆盖范围，用于支持点对点通信（中继设备之间的传输），通常不会直接连接终端设备，选项 C 正确。一根光纤线内部至少包含两条光纤，用以实现全双工通信，因此用光纤连接的以太网不采用 CSMA/CD 协议，选项 D 错误。
+\end{booktext}
+\bookquestion{A}
+\begin{booktext}
+以太网 MAC 帧的最小帧长为 64B，数据字段的长度至少为 46B，但 802.1Q 帧会额外插入 4B 的 VLAN 标签，所以 802.1Q 帧的数据字段的长度至少为 42B，因此需要额外填充 2 字节。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+当网卡收到一个帧时，首先检查该帧的目的 MAC 地址是否与当前网卡的物理地址相同，若相同，则做下一步处理；若不同，则直接丢弃，并不需要向网络层报告错误消息。
+\end{booktext}
+\bookquestion{C}

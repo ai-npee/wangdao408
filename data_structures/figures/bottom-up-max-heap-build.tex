@@ -1,0 +1,46 @@
+\input{figures/heap-tree-vector-tools}
+\begin{tikzpicture}[dsheap]
+\begin{scope}
+ \DSHeapTree{53,17,78,09,45,65,87,32}
+ \draw[dashed](-48,-36)rectangle(-21,-78);
+ \draw[->](-49,-33)--(-40,-39);
+ \node at(-49,-29){\texttt{i=4}};
+ \draw[->]([xshift=-4bp]n4.south)--([xshift=1bp,yshift=1bp]n8.north);
+ \node at(1,-80){(a)初始\texttt{i=4}};
+\end{scope}
+\begin{scope}[xshift=92bp]
+ \DSHeapTree{53,17,78,32,45,65,87,09}
+ \draw[dashed](0,-10)rectangle(39,-54);
+ \draw[->](33,-6)--(27,-13);
+ \node at(37,-2){\texttt{i=3}};
+ \draw[->]([xshift=2bp]n3.south)--([xshift=-1bp,yshift=1bp]n7.north);
+ \node at(0,-80){(b)\texttt{i=3}};
+\end{scope}
+\begin{scope}[xshift=194bp]
+ \DSHeapTree{53,17,87,32,45,65,78,09}
+ \draw[dashed](-40,-10)rectangle(0,-54);
+ \draw[->](-34,-6)--(-29,-13);
+ \node at(-36,-2){\texttt{i=2}};
+ \draw[->]([xshift=3bp]n2.south)--([xshift=-2bp,yshift=1bp]n5.north);
+ \node at(0,-80){(c)\texttt{i=2}};
+\end{scope}
+\begin{scope}[xshift=-7bp,yshift=-109bp]
+ \DSHeapTree{53,45,87,32,17,65,78,09}
+ \draw[dashed](-30,10)rectangle(28,-29);
+ \draw[->](-13,13)--(-4,5);
+ \node at(-12,17){\texttt{i=1}};
+ \draw[->]([xshift=2bp]n1.south east)--([xshift=-1bp,yshift=1bp]n3.north west);
+\end{scope}
+\begin{scope}[xshift=86bp,yshift=-109bp]
+ \DSHeapTree{87,45,53,32,17,65,78,09}
+ \draw[dashed](0,-10)rectangle(39,-54);
+ \draw[->](-12,13)--(-4,5);
+ \node at(-9,17){\texttt{i=1}};
+ \draw[->]([xshift=2bp]n3.south)--([xshift=-1bp,yshift=1bp]n7.north);
+\end{scope}
+\node at(38,-192){(d)\texttt{i=1}};
+\begin{scope}[xshift=191bp,yshift=-109bp]
+ \DSHeapTree{87,45,78,32,17,65,53,09}
+ \node at(0,-80){(e)结果};
+\end{scope}
+\end{tikzpicture}

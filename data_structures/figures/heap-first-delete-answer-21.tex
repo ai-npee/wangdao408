@@ -1,0 +1,6 @@
+\input{figures/heap-tree-vector-tools}
+\begin{tikzpicture}[dsheap]
+\foreach \x/\seq/\m in {0/{5,22,20,19,8,12,15}/h1,92/{22,5,20,19,8,12,15}/h2,185/{22,19,20,5,8,12,15}/h4}{
+ \begin{scope}[xshift=\x bp]\expandafter\DSHeapTree\expandafter{\seq}\DSHeapMark{\m}{5}\end{scope}}
+\foreach \x in {45,141}{\begin{scope}[shift={(\x,-22)}]\fill[black!49](-9,-2)--(4,-2)--(4,-5.4)--(10,0)--(4,5.4)--(4,2)--(-9,2)--cycle;\end{scope}}
+\end{tikzpicture}

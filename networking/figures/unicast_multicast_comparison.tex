@@ -1,0 +1,49 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.58bp,font=\wdsize{7.25}{9},>=Stealth]
+\input{figures/question_devices}
+\tikzset{pics/videoserver/.style={code={
+\draw[fill=black!35](-7,0)--(-7,25)--(0,25)--(0,0)--cycle;
+\draw[fill=black!56](-7,25)--(-10,28)--(-10,6)--(-7,0);
+\draw[fill=black!27](-10,28)--(-2,28)--(0,25)--(-7,25)--cycle;
+\draw[line width=1.05bp](-6,20)--(-1,20) (-6,16.5)--(-1.5,16.5);
+\foreach \z in {3,5,7,9}{\draw[line width=.46bp](-5.8,\z)--(-1.5,\z);}
+}}}
+\newcommand\wdmultibranch[3]{\draw[->,line width=#3,shorten >=1.5bp](#1)--(#2);}
+\foreach \shift/\ismulti in {0/0,229/1}{
+\begin{scope}[xshift=\shift bp]
+\pic[scale=.87]at(0,124){videoserver};
+\draw(0,123)--(0,99)--(-41,66) (0,99)--(0,66) (0,99)--(44,66);
+\foreach \x in {-41,0,44}{
+\draw(\x,65)--(\x,42); \draw[line width=1.13bp](\x-18,42)--(\x+20,42);
+\draw(\x-12,42)--(\x-12,33) (\x+14,42)--(\x+14,33);
+\pic[scale=.69]at(\x-12,27){pc};\pic[scale=.69]at(\x+14,27){pc};
+\node at(\x+1,32){\textbf{\(\cdots\)}};
+\pic[scale=.58]at(\x,66){router};
+}
+\pic[scale=.58]at(0,99){router};
+\node[anchor=east]at(-18,144){视频服务器};
+\node at(-9,107){R1};
+\node at(-52,70){R2};\node at(-12,70){R3};\node at(33,69){R4};
+\ifnum\ismulti=0
+\foreach \off in {0,2.5,5}{
+\wdmultibranch{5+\off,119-\off}{5+\off,99-\off}{2.15bp}
+\wdmultibranch{-19+\off,87+\off/2}{-30+\off,78+\off/2}{2.05bp}
+\wdmultibranch{4+\off,90-\off}{4+\off,73-\off}{2.05bp}
+\wdmultibranch{21+\off/2,87+\off}{36+\off/2,77+\off}{2.05bp}
+\foreach \xx in {-41,0,44}{\wdmultibranch{\xx+4+\off,61-\off}{\xx+4+\off,43-\off}{2.05bp}}
+}
+\foreach \x/\y/\lab in {20/118/90个,-34/89/30个,19/74/30个,41/89/30个,-21/52/30个,24/53/30个,64/53/30个,11/12/共有90个主机接收视频节目,6/-3/(a) 单播}{\node[inner sep=0bp]at(\x,\y){\lab};}
+\node[draw,align=center,inner sep=4bp]at(84,129){不使用多播时需要\\发送90次单播};
+\else
+\begin{scope}[gray]
+\wdmultibranch{4,120}{4,103}{1.75bp}
+\wdmultibranch{-18,88}{-29,78}{1.65bp}
+\wdmultibranch{4,91}{4,72}{1.65bp}
+\wdmultibranch{23,88}{37,78}{1.65bp}
+\foreach \xx in {-41,0,44}{\wdmultibranch{\xx+4,60}{\xx+4,44}{1.75bp}}
+\end{scope}
+\foreach \x/\y/\lab in {31/129/发送1次多播,15/119/1个,20/103/复制,-29/89/1个,16/80/1个,43/86/1个,-27/58/1个,16/56/1个,60/56/1个,-50/48/多播,-10/48/多播,35/48/多播,6/-3/(b) 多播}{\node[inner sep=0bp]at(\x,\y){\lab};}
+\draw[dashed,rounded corners=7bp,black!64](-67,11)rectangle(65,36);
+\node[align=left,anchor=east]at(-72,24){多播组成员\\共有90个};
+\fi
+\end{scope}}
+\end{tikzpicture}

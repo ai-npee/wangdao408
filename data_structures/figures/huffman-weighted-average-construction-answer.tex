@@ -1,0 +1,25 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,
+ dsavgbox/.style={rectangle,draw,minimum width=16bp,minimum height=9bp,inner sep=1bp,line width=.7bp},
+ dsavgleaf/.style={circle,draw,fill=black!12,minimum size=10bp,inner sep=.7bp,line width=.65bp}]
+\def\dsB#1{\foreach \k/\x/\y/\v in {#1}\node[dsavgbox](d\k)at(\x,\y){\v};}
+\def\dsL#1{\foreach \k/\x/\y/\v in {#1}\node[dsavgleaf](d\k)at(\x,\y){\v};}
+\def\dsOp#1#2#3{\node[anchor=south]at(#1+17,#2-3){合并#3};\draw[fill=black!58](#1,#2-2)--(#1+31,#2-2)--(#1+31,#2-4)--(#1+35,#2)--(#1+31,#2+4)--(#1+31,#2+2)--(#1,#2+2)--cycle;}
+\dsB{a/21/0/{\textbf{3 4} 5 6 8 10},b/97/0/{\textbf{5 6} 7 8 10},c/171/0/{\textbf{7 8} 10 11},d/280/0/{\textbf{10 11} 15}}
+\dsOp{41}{19}{3、4}\dsOp{116}{19}{5、6}\dsOp{225}{19}{7、8}
+\begin{scope}
+\dsB{a/98/20/{\textbf{7}},b/171/20/{\textbf{7}},c/204/20/{\textbf{11}},d/289/20/{\textbf{15}},e/326/20/{\textbf{11}},f/278/35/{\textbf{7}}}
+\dsL{g/89/35/3,h/107/35/4,i/162/35/3,j/180/35/4,k/195/35/5,l/213/35/6,m/269/50/3,n/287/50/4,o/299/35/8,p/317/35/5,q/335/35/6}
+\DSTreePictureEdges{g/a,h/a,i/b,j/b,k/c,l/c,f/d,o/d,m/f,n/f,p/e,q/e}
+\end{scope}
+\begin{scope}[shift={(0,62)}]
+\dsB{u/80/0/{\textbf{15 21}}}
+\dsOp{26}{19}{10、11}\dsOp{157}{19}{15、21}
+\dsB{a/90/20/{\textbf{15}},b/79/35/{\textbf{7}},c/140/20/{\textbf{21}},d/129/35/{\textbf{11}},e/250/6/{\textbf{36}},f/224/20/{\textbf{15}},g/273/20/{\textbf{21}},h/213/35/{\textbf{7}},i/262/35/{\textbf{11}}}
+\dsL{j/70/50/3,k/88/50/4,l/99/35/8,m/120/50/5,n/138/50/6,o/149/35/10,p/204/50/3,q/222/50/4,r/233/35/8,s/253/50/5,t/271/50/6,v/282/35/10}
+\DSTreePictureEdges{b/a,l/a,j/b,k/b,d/c,o/c,m/d,n/d,f/e,g/e,h/f,r/f,i/g,v/g,p/h,q/h,s/i,t/i}
+\foreach \x/\y/\v in {273/6/0,292/20/1,303/35/2,311/50/3}{
+ \draw[dashed](\x,\y)--(321,\y);
+ \node[anchor=west]at(322,\y){编码长度：\v};
+}
+\end{scope}
+\end{tikzpicture}%

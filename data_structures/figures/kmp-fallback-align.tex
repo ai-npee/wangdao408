@@ -1,0 +1,28 @@
+\begin{tikzpicture}[ds list diagram]
+\pgfmathsetmacro\ww{25.3}
+\fill[black!17]({6*\ww},0)rectangle({9*\ww},-38);
+\foreach \y/\label in {0/主串,-12.7/子串,-25.4/右滑}{
+ \draw(-39,\y)--(0,\y);
+ \node at(-19.5,{\y-6.35}){\label};
+}
+\draw(-39,-38.1)--(0,-38.1) (0,0)--(0,-38.1);
+\foreach \c/\v in {0/s_1,1/\cdots,2/\cdots,3/\cdots,4/\cdots,5/\cdots,
+    6/s_{i-k+1},7/\cdots,8/s_{i-1},9/\underline{s_i},10/\cdots,11/\cdots,12/\cdots,13/\cdots,14/s_n}{
+ \draw({\c*\ww},0)rectangle({(\c+1)*\ww},-12.7);
+ \node at({(\c+.5)*\ww},-6.35){$\v$};
+}
+\foreach \c/\v in {2/p_1,3/\cdots,4/p_{k-1},5/\cdots,6/p_{j-k+1},7/\cdots,8/p_{j-1},9/\underline{p_j},10/\cdots,11/p_m,12/{}}{
+ \draw({\c*\ww},-12.7)rectangle({(\c+1)*\ww},-25.4);
+ \node at({(\c+.5)*\ww},-19.05){$\v$};
+}
+\foreach \c/\v in {6/p_1,7/\cdots,8/p_{k-1},9/p_k,10/\cdots,11/\cdots,12/p_m}{
+ \draw({\c*\ww},-25.4)rectangle({(\c+1)*\ww},-38.1);
+ \node at({(\c+.5)*\ww},-31.75){$\v$};
+}
+\foreach \c in {0,1,13,14}{
+ \draw[densely dotted,black!58]({\c*\ww},-12.7)rectangle({(\c+1)*\ww},-25.4);
+}
+\foreach \c in {0,1,2,3,4,5,13,14}{
+ \draw[densely dotted,black!58]({\c*\ww},-25.4)rectangle({(\c+1)*\ww},-38.1);
+}
+\end{tikzpicture}%

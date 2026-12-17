@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,line join=round,every node/.style={font=\fontsize{7.55bp}{8.7bp}\selectfont,inner sep=1.1bp}]
+\draw[fill=black!13,line width=.61bp](90,31)rectangle(184,47.5);
+\node at(137,39){IP 数据报};
+\draw[fill=black!13,draw=none](90,0)rectangle(184,19);
+\draw[line width=.65bp](0,0)rectangle(241,19);
+\foreach \a/\b/\n/\l in {0/18/1/{F\\7E},18/36/1/{A\\FF},36/54/1/{C\\03},54/90/2/协议,90/184/{不超过1500B}/信息部分,184/220/2/FCS,220/241/1/{F\\7E}}{
+ \ifnum\a>0\draw[line width=.5bp](\a,0)--(\a,19);\fi
+ \node[align=center] at({(\a+\b)/2},9.5){\l};
+ \node at({(\a+\b)/2},-6.3){\n};
+}
+\node[anchor=east] at(-4,-6.3){字节};
+\draw[fill=white,line width=.53bp](135,31)--(138,31)--(138,25)--(141,25)--(136.5,19.2)--(132,25)--(135,25)--cycle;
+\draw[decorate,decoration={brace,amplitude=3.4bp},line width=.44bp](0,21)--(90,21);
+\draw[decorate,decoration={brace,amplitude=3.4bp},line width=.44bp](184,21)--(241,21);
+\node at(46,30){首部};
+\node at(213,30){尾部};
+\draw[dashed,line width=.43bp](90,20)--(90,31) (184,20)--(184,31);
+\draw[->,line width=.57bp](-.2,38)--(-.2,22);
+\node[anchor=east] at(-2,34){先发送};
+\draw[<->,line width=.57bp](0,-18)--(241,-18)node[midway,fill=white]{PPP帧};
+\end{tikzpicture}%

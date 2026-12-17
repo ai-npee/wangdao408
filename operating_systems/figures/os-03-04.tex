@@ -1,0 +1,33 @@
+% Source page: pages-181. Partition ledger (a) and corresponding memory stack (b).
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.53bp,
+ tx/.style={inner sep=0pt,font=\fontsize{7.6bp}{8.7bp}\selectfont}]
+\draw[line width=.79bp](0,0)rectangle(142,79.3);
+\foreach \x in {35.5,71,106.5}{\draw (\x,0)--(\x,79.3);}
+\foreach \y in {15.86,31.72,47.58,63.44}{\draw (0,\y)--(142,\y);}
+\foreach \y/\a/\b/\c/\d in {7.93/分区号/大小/始址/状态,23.79/1/12/20/已分配,39.65/2/32/32/已分配,55.51/3/64/64/已分配,71.37/4/128/128/未分配}{
+ \node[tx]at(17.75,\y){\a};
+ \ifdim\y bp<10bp
+ \node[tx]at(53.25,\y){\b/KB};
+ \node[tx]at(88.75,\y){\c/KB};
+ \else
+ \node[tx]at(53.25,\y){\b};
+ \node[tx]at(88.75,\y){\c};
+ \fi
+ \node[tx]at(124.25,\y){\d};
+}
+\node[tx]at(71,90.8){\booksubfig{分区使用表}};
+\begin{scope}[shift={(205,3.5)}]
+\draw[line width=.75bp](0,0)--(46.4,0)--(46.4,63.7) (0,0)--(0,63.7);
+\draw[line width=.75bp](0,66.9)--(0,71.0)--(46.4,71.0)--(46.4,66.9);
+\foreach \y in {12.1,23.7,35.5,58.6}{\draw (0,\y)--(46.4,\y);}
+\foreach \x in {0,46.4}{
+ \draw([xshift=-3.2bp]\x,64.0) .. controls (\x-1.6,61.5) and (\x+1.6,65.6)..(\x+3.2,62.3);
+ \draw(\x-3.2,67.5) .. controls (\x-1.6,65.0) and (\x+1.6,69.1)..(\x+3.2,65.7);
+}
+\foreach \y/\a in {6.1/操作系统,18.0/作业A,29.7/作业B,47.2/作业C}
+ {\node[tx]at(23.2,\y){\a};}
+\foreach \y/\a in {12.1/20KB,23.7/32KB,35.5/64KB,58.6/128KB,71/256KB}
+ {\node[tx,anchor=east]at(-5.0,\y){\a};}
+\end{scope}
+\node[tx]at(221,90.8){\booksubfig{存储空间分配情况}};
+\end{tikzpicture}%

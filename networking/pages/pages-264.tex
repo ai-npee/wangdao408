@@ -1,0 +1,32 @@
+% Source page: pages-264
+\NetProofPage
+\begin{booktext}
+\noindent 果测到的平均吞吐率就等于发送速率的一半，即 128kb/s，
+\end{booktext}
+{\centering \(8X\div(128\times2\times1000)=256\times0.001\quad\Rightarrow\qquad X=256\times1000\times256\times0.001/8=256\times32=8192\)\par}
+\begin{booktext}
+\noindent 所以，窗口值为 8192。
+\end{booktext}
+\bookquestion{【解答】}
+\begin{booktext}
+在 TCP 的拥塞控制算法中，除使用慢开始的接收窗口和拥塞窗口外，还使用第 3 个参数，即门槛值。发生超时的时候，该门槛值被设置成当前拥塞窗口值的一半即 9KB，而拥塞窗口则重置成一个最大报文段长。然后使用慢开始的算法决定网络可以接受的迸发量，一直增长到门槛值为止。从这一点开始，成功的传输线性地增加拥塞窗口，即每次迸发传输后只增加一个最大报文段，而不是每个报文段传输后都增加一个最大报文段的窗口值。现在由于发生了超时，下一次传输将是 1 个最大报文段，然后是 2 个、4 个和 8 个最大报文段，第四次发送成功，且门限为 9KB，所以在 4 次迸发量传输后，拥塞窗口将增加为 9KB。
+\end{booktext}
+\bookquestion{【解答】}
+\begin{booksteps}
+\item 源端口号为第 1、2 个字节，即 0D 28，转换为十进制数为 3368。目的端口号为第 3、4 个字节，即 00 15，转换为十进制数为 21。
+\item 第 5～8 个字节为序号，即 50 5F A9 06。第 9～12 个字节为确认序号，即 00 00 00 00，也即十进制数 0。
+\item 第 13 个字节的前 4 位为 TCP 首部的长度，这里的值是 7（以 4B 为单位），因此乘以 4 后得到 TCP 首部的长度为 28B，说明该 TCP 首部还有 8B 的选项数据。
+\item 根据目的端口是 21 可知这是一条 FTP 连接，而 TCP 的状态则需要分析第 14 个字节。第 14 个字节的值为 02，即 SYN 置为 1，而且 ACK\(=0\) 表示该数据段没有捎带的确认，这说明是第一次握手时发出的 TCP 连接。
+\end{booksteps}
+\bookquestion{【解答】}
+\begin{booksteps}
+\item 由\bookxref{fig:tcp-app13-ip-header}{图 1}看出，源 IP 地址为 IP 分组头的第 13～16 个字节。在\bookxref{tab:tcp-app13-captured-ip}{表 1}中，1、3、4 号分组的源 IP 地址均为 192.168.0.8（c0a80008H），所以 1、3、4 号分组是由 H 发送的。再观察 1, 3, 4 号分组的标识字段，分别是 9b, 9c, 9d，标识字段是一个计数器，每产生一个数据报就加 1，这也说明主机 H 先后发送了 1, 3, 4 号分组。\par
+在\bookxref{tab:tcp-app13-captured-ip}{表 1}中，1 号分组封装的 TCP 段的 SYN\(=1\)，ACK\(=0\)，seq\(=\)846b 41c5H；2 号分组封装的 TCP 段的 SYN\(=1\)，ACK\(=1\)，seq\(=\)e059 9fefH，ack\(=\)846b 41c6H；3 号分组封装的 TCP 段的 ACK\(=1\)，seq\(=\)846b 41c6H，ack\(=\)e059 9ff0H，所以 1、2、3 号分组完成了 TCP 连接的建立过程。\par
+由于快速以太网数据帧有效载荷的最小长度为 46B，\bookxref{tab:tcp-app13-captured-ip}{表 1}中 3、5 号分组的总长度为 40（28H）字节，小于 46B，其余分组总长度均大于 46B。所以 3、5 号分组通过快速以太网传输时需要填充。
+\item 由 3 号分组封装的 TCP 段可知，发送应用层数据初始序号为 seq\(=\)846b 41c6H，由 5 号分组封装的 TCP 段可知，ack 为 seq\(=\)846b 41d6H，所以 S 已经收到的应用层数据的字节数为 846b 41d6H\(-\)846b 41c6H\(=\)10H\(=16\)B。
+\item 因为 S 发出的 IP 分组的标识\(=\)6811H，所以该分组所对应的是\bookxref{tab:tcp-app13-captured-ip}{表 1}中的 5 号分组。S 发出的 IP 分组的 TTL\(=\)40H\(=64\)，5 号分组的 TTL\(=\)31H\(=49\)，\(64-49=15\)，所以可以推断该 IP 分组到达 H 时经过了 15 个路由器。
+\end{booksteps}
+\bookquestion{【解答】}
+\begin{booksteps}
+\item 第二次握手报文段的 SYN\(=1\)，ACK\(=1\)。确认序号是第一次握手报文段的序号 \(+1=101\)。
+\end{booksteps}

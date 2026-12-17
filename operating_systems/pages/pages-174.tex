@@ -1,0 +1,51 @@
+% Source page: pages-174
+\osbankfourmatrix{tab:os-deadlock-four-resources-solved}{Work}{Need}{Allocation}{Work + Allocation}{%
+ \(\mathrm P_0\)&1&5&2&0&0&0&0&0&0&0&1&2&1&5&3&2\\\hline
+ \(\mathrm P_2\)&1&5&3&2&1&0&0&2&1&3&5&4&2&8&8&6\\\hline
+ \(\mathrm P_1\)&2&8&8&6&0&7&5&0&1&0&0&0&3&8&8&6\\\hline
+ \(\mathrm P_3\)&3&8&8&6&0&6&4&2&0&0&1&4&3&8&9&10\\}
+\begin{booktext}\leftskip=36bp\noindent
+因为存在一个安全序列\(\langle\mathrm P_0,\mathrm P_2,\mathrm P_1,\mathrm P_3\rangle\)，所以系统处于安全状态。
+\end{booktext}
+\begin{oscontinuedsteps}{3}
+\item \(\text{Request}_1(0,4,2,0)<\text{Need}_1(0,7,5,0)\)
+
+\noindent\(\text{Request}_1(0,4,2,0)<\text{Available}(1,5,2,0)\)
+
+\noindent 假设先试着满足进程 \(\mathrm P_1\) 的这个请求，则 Available 变为\((1,1,0,0)\)。
+
+\noindent 系统状态变化见\bookxref{tab:os-deadlock-four-resources-trial}{下表}：
+\end{oscontinuedsteps}
+\osbankfourmatrix{tab:os-deadlock-four-resources-trial}{Max}{Allocation}{Need}{Available}{%
+ \(\mathrm P_0\)&0&0&1&2&0&0&1&2&0&0&0&0&\multirow{4}{*}{1}&\multirow{4}{*}{1}&\multirow{4}{*}{0}&\multirow{4}{*}{0}\\\cline{1-13}
+ \(\mathrm P_1\)&1&7&5&0&1&4&2&0&0&3&3&0&&&&\\\cline{1-13}
+ \(\mathrm P_2\)&2&3&5&6&1&3&5&4&1&0&0&2&&&&\\\cline{1-13}
+ \(\mathrm P_3\)&0&6&5&6&0&0&1&4&0&6&4&2&&&&\\}
+\begin{booktext}\leftskip=36bp\noindent
+再对系统进行安全性分析，见\bookxref{tab:os-deadlock-four-resources-trial-solved}{下表}：
+\end{booktext}
+\osbankfourmatrix{tab:os-deadlock-four-resources-trial-solved}{Work}{Need}{Allocation}{Work + Allocation}{%
+ \(\mathrm P_0\)&1&1&0&0&0&0&0&0&0&0&1&2&1&1&1&2\\\hline
+ \(\mathrm P_2\)&1&1&1&2&1&0&0&2&1&3&5&4&2&4&6&6\\\hline
+ \(\mathrm P_1\)&2&4&6&6&0&3&3&0&1&4&2&0&3&8&8&6\\\hline
+ \(\mathrm P_3\)&3&8&8&6&0&6&4&2&0&0&1&4&3&8&9&10\\}
+\begin{booktext}\leftskip=36bp\noindent
+因为存在一个安全序列\(\langle\mathrm P_0,\mathrm P_2,\mathrm P_1,\mathrm P_3\rangle\)，所以系统仍处于安全状态。所以进程 \(\mathrm P_1\) 的这个请求应该马上被满足。
+\end{booktext}
+\oskeepanswer{【解答】}
+\begin{booksteps}
+\item 根据 Need 矩阵可知，初始 Work 等于 Available 为\((1,4,0)\)，可以满足进程 \(\mathrm P_2\) 的需求；进程 \(\mathrm P_2\) 结束后释放资源，Work 为\((2,7,5)\)，可以满足 \(\mathrm P_0,\mathrm P_1,\mathrm P_3\) 和 \(\mathrm P_4\) 中任意一个进程的需求，所以系统不会出现死锁，当前处于安全状态。
+\[
+\text{Need}=\text{Max}-\text{Allocation}=
+\begin{bmatrix}
+0&0&4\\1&7&5\\2&3&5\\0&6&4\\0&6&5
+\end{bmatrix}
+-\begin{bmatrix}
+0&0&3\\1&0&0\\1&3&5\\0&0&2\\0&0&1
+\end{bmatrix}
+=\begin{bmatrix}
+0&0&1\\0&7&5\\1&0&0\\0&6&2\\0&6&4
+\end{bmatrix}
+\]
+\item 若初始 Work = Available 为\((0,6,2)\)，可满足进程 \(\mathrm P_0,\mathrm P_3\) 的需求；这两个进程结束后释放资源，Work 为\((0,6,7)\)，仅可满足进程 \(\mathrm P_4\) 的需求；\(\mathrm P_4\) 结束后释放资源，Work 为\((0,6,8)\)，此时不能满足余下任意一个进程的需求，系统出现死锁，因此当前系统处在非安全状态。
+\end{booksteps}

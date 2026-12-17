@@ -1,0 +1,20 @@
+% Source page: pages-314; redistribution from left sibling via parent.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.65}{9},>=stealth]
+\input{figures/b-tree-flow-tools}\tikzset{bnode/.append style={rounded corners=2bp,minimum height=11.5bp}}
+\def\btstate#1#2#3#4{\begin{scope}[shift={(#1,0)}]
+\btnode{r}{0}{0}{26}{45}\btnode{a}{-36}{-26}{32}{17\enspace35}\btnode{b}{42}{-26}{32}{55\enspace#2}
+\btnode{c}{-62}{-51}{16}{10}\btnode{d}{-36}{-51}{16}{21}\btnode{e}{-10}{-51}{16}{37}
+\btnode{f}{14}{-51}{16}{47}\btnode{g}{42}{-51}{#3}{#4}\btnode{h}{69}{-51}{16}{\ifnum#1=0 78\else65\fi}
+\draw(r.south)--(a.north) (r.south)--(b.north);
+\draw(a.south west)--(c.north) (a.south)--(d.north) (a.south east)--(e.north);
+\draw(b.south west)--(f.north) (b.south)--(g.north) (b.south east)--(h.north);
+\ifnum#1=0
+ \draw[dashed](46,-26)circle[radius=5bp] (46,-51)circle[radius=5bp];
+ \draw[->](46,-45)--(44,-33) (50,-28)--(64,-43);
+ \draw(65,-55)--(73,-47) (73,-55)--(65,-47);
+\fi
+\end{scope}}
+\btstate{0}{65}{32}{60\enspace62}
+\btstate{181}{62}{16}{60}
+\btarrow{85}{-35}{19}
+\end{tikzpicture}

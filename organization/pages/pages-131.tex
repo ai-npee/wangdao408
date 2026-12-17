@@ -1,0 +1,22 @@
+\bookpoint{页表}
+\begin{booktext}
+\bookfigref{fig:page-table-example}是一个页表示例。\bookkai{有效位}（也称装入位），表示对应虚页是否已调入主存，若为 1，表示该页已在主存，页表项中存放其物理页号；若为 0，表示未调入，页表项通常存放该页在外存（如磁盘）中的地址。\bookkai{脏位}（也称修改位），表示页面是否被修改过，在采用回写策略的虚拟存储系统中，置换页面时根据脏位决定是否需将其写回磁盘。\bookkai{引用位}（也称使用位），记录页面是否被访问过，主要用于实现基于使用历史的页面替换算法（如 Clock 或 LRU 算法）。
+\end{booktext}
+\bookfigure{figures/page-table-example}{主存中的页表示例}{fig:page-table-example}
+\booktrack{数组的分页存放、缺页分析与处理过程（2014、2019、2023、2025）}
+\begin{booktext}
+以\bookfigref{fig:page-table-example}的页表为例，若 CPU 访问第 1 页，有效位为 1，说明该页已驻留主存。地址转换部件将虚拟地址转换为物理地址，CPU 即可访问对应的物理页中的数据。若访问第 5 页，有效位为 0，则发生\bookbold{缺页异常}，系统调用缺页处理程序。该程序根据页表项中的外存地址，将该页从磁盘调入一个空闲的物理页框。若主存已满，则需选择一个页面进行置换；由于系统采用回写策略，换出页面时根据脏位决定是否写回磁盘。缺页处理完成后，更新页表中的相应项。
+
+页式虚拟存储器的优点是：页面大小固定，页表结构简单，调入操作方便。缺点是：程序大小通常不是页长的整数倍，导致\bookbold{最后一页产生内部碎片}；此外，页是物理划分单位，缺乏逻辑意义，因此在程序模块化、保护和共享方面不如段式虚拟存储器灵活。
+\end{booktext}
+\bookpoint{地址转换}
+\booktrack{虚拟地址结构的分析（2011、2019、2021、2024）}
+\begin{booktext}
+程序生成的地址为虚拟地址，CPU 执行指令时，必须先将其转换为物理地址，才能访问主存中的指令或数据。虚拟地址分为两部分：高位为虚页号，低位为页内偏移；物理地址同样分为高位物理页号和低位页内偏移。由于页面大小相同，两者的页内偏移完全一致。虚拟地址到物理地址的转换通过页表实现，页表是一张存放在主存中的虚页号与物理页号的映射表。
+\end{booktext}
+\booktrack{虚拟地址与物理地址的转换（2011、2013、2018、2022）}
+\begin{booktext}
+系统通过页表基址寄存器指向当前进程的页表起始地址（对应\bookxref{fig:paged-memory-translation}{\bookcircled{1}}）。地址转换时，首先从虚拟地址中提取虚页号（对应\bookxref{fig:paged-memory-translation}{\bookcircled{2}}），以此作为索引查找页表项；若该页表项的有效位为 1，则从中取出物理页号（对应\bookxref{fig:paged-memory-translation}{\bookcircled{3}}），并与虚拟地址中的页内偏移拼接，形成最终的物理地址（对应\bookxref{fig:paged-memory-translation}{\bookcircled{4}}）。若有效位为 0，则发生缺页异常，需由操作系统进行缺页处理。页式虚拟存储器的地址变换过程如\bookfigref{fig:paged-memory-translation}所示。
+\end{booktext}
+\bookfigure{figures/paged-memory-translation}{页式虚拟存储器的地址变换过程}{fig:paged-memory-translation}
+

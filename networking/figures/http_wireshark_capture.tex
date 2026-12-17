@@ -1,0 +1,65 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\ttfamily\wdsize{6.25}{7.1},line width=.36bp]
+\newcommand\netwsnode[4]{\node[anchor=west,inner sep=0pt,text=#1]at(#2,#3){#4};}
+\newcommand\netwstop[3]{\netwsnode{#1}{3}{#2}{#3}}
+\newcommand\netwstree[3]{\netwsnode{#1}{10}{#2}{#3}}
+\newcommand\netwstext[2]{\netwsnode{black}{19}{#1}{#2}}
+\newcommand\netwscrlf{\textbackslash r\textbackslash n}
+\newcommand\netwshbar[2]{\shade[top color=white,bottom color=black!8](2,#1)rectangle(346,#1+8);\draw[rounded corners=1bp,fill=black!13](11,#1+1)rectangle(#2,#1+7);\draw(4,#1+4)--(7,#1+6) (4,#1+4)--(7,#1+2) (343,#1+4)--(340,#1+6) (343,#1+4)--(340,#1+2);}
+\fill[white](0,0)rectangle(349,240);
+\begin{scope}
+\clip(2,2)rectangle(346,239);
+\fill[black!10](2,228)rectangle(346,239);
+\fill[black!85](2,221)rectangle(346,228);
+\fill[black!13](2,214)rectangle(346,221);
+\fill[black!17](2,207)rectangle(346,214);
+\foreach \x/\s in {4/No.,31/Time,70/Source,142/Destination,216/Protocol,245/Info}{\netwsnode{black}{\x}{234}{\s}}
+\netwstop{white}{224.5}{\detokenize{   8769 77.663141 113.105.78.11        219.223.210.112     HTTP   [TCP Retransmission] HTTP/}}
+\netwstop{black}{217.5}{\detokenize{   8792 77.753034 113.105.78.13        219.223.210.112     HTTP   HTTP/1.1 200 OK  (JPEG JFI}}
+\netwstop{black}{210.5}{\detokenize{   8813 77.835188 219.223.210.112      113.105.78.13       HTTP   GET /uploadfiles/sian/100/}}
+\netwshbar{198}{266}
+\foreach \y in {191,184,177,170}{
+\fill[black!9](2,\y-3.5)rectangle(346,\y+3.5);
+\draw[fill=white](4,\y-2)rectangle(8,\y+2);
+\draw(5,\y)--(7,\y) (6,\y-1)--(6,\y+1);}
+\fill[black!30](2,159.5)rectangle(346,166.5);
+\draw[fill=white](4,161)rectangle(8,165);
+\draw(5,163)--(7,163);
+\fill[black!68](2,152.5)rectangle(346,159.5);
+\draw[fill=white](12,154)rectangle(16,158); \draw(13,156)--(15,156) (14,155)--(14,157);
+\netwstree{black}{191}{\detokenize{Frame 8744: 819 bytes on wire (6552 bits), 819 bytes captured (6552 bits)}}
+\netwstree{black}{184}{\detokenize{Ethernet II, Src: Universa_67:73:8d (00:27:13:67:73:8d), Dst: Hangzhou_3f:27:3f (00:0f:e2}}
+\netwstree{black}{177}{\detokenize{Internet Protocol, Src: 219.223.210.112 (219.223.210.112), Dst: 113.105.78.10 (113.105.78}}
+\netwstree{black}{170}{\detokenize{Transmission Control Protocol, Src Port: tl1-raw (3082), Dst Port: http (80), Seq: 794, A}}
+\netwstree{black}{163}{Hypertext Transfer Protocol}
+\netwsnode{white}{19}{156}{GET /face/20.gif HTTP/1.1\netwscrlf}
+\netwstext{149}{Host:t.cskaoyan.com\netwscrlf}
+\netwstext{142}{Connection: keep-alive\netwscrlf}
+\netwstext{135}{\detokenize{Referer: http://t.cskaoyan.com/commentdetail.aspx?id=76791427&projectid=230010&c=19}\netwscrlf}
+\netwstext{128}{\detokenize{User-Agent: Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US) AppleWebKit/534.16 (KHTML,}}
+\netwstext{121}{Accept: */*\netwscrlf}
+\netwstext{114}{Accept-Encoding: gzip,deflate,sdch\netwscrlf}
+\netwstext{107}{Accept-Language: zh-CN,zh;q=0.8\netwscrlf}
+\netwstext{100}{Accept-Charset: GBK,utf-8;q=0.7,*;q=0.3\netwscrlf}
+\netwstext{93}{\detokenize{[truncated] Cookie: ASP.NET_SessionId=11dph5eepac11p45q1f12uis; c_bbs_banner_id=2; cnzz}}
+\netwstext{86}{\netwscrlf}
+\netwshbar{50}{132}
+\fill[black!68](94.2,22)rectangle(203,28) (25,15)rectangle(203,22) (25,8)rectangle(32,15)
+ (243,22)rectangle(280,28) (218,15)rectangle(280,22) (218,8)rectangle(222,15);
+\newcommand\netwsbytes[5]{\netwsnode{black}{3}{#1}{#2}\netwsnode{black}{25}{#1}{#3}\netwsnode{black}{115}{#1}{#4}\netwsnode{black}{218}{#1}{#5}}
+\netwsbytes{44}{0000}{00 0f e2 3f 27 3f 00 27}{13 67 73 8d 08 00 45 00}{\detokenize{...'?'.' .gs...E.}}
+\netwsbytes{37}{0010}{03 25 ad df 40 00 40 06}{1c 30 db df d2 70 71 69}{.\%..@.@. .0...pqi}
+\netwsbytes{30}{0020}{4e 0a 0c 0a 00 50 cd 96}{2e 2f e0 6a bd 02 50 18}{N....P.. ./.j..P.}
+\netwsbytes{25}{0030}{f9 be 70 db 00 00 \color{white}47 45}{\color{white}54 20 2f 66 61 63 65 2f}{..p...\color{white}GE T /face/}
+\netwsbytes{18}{0040}{\color{white}32 30 2e 67 69 66 20 48}{\color{white}54 54 50 2f 31 2e 31 0d}{\color{white}20.gif H TTP/1.1.}
+\netwsbytes{11}{0050}{\textcolor{white}{0a} 48 6f 73 74 3a 20 62}{62 73 2e 73 7a 68 6f 6d}{\textcolor{white}{.}Host: b bs.szhom}
+\end{scope}
+\fill[black!13](1,1)rectangle(348,8);
+\draw[fill=black!38](6,4.5)circle(3bp);
+\draw(131,1)--(131,8) (244,1)--(244,8);
+\netwsnode{black}{14}{4.5}{Text item (text), 27 bytes}
+\netwsnode{black}{134}{4.5}{\wdsize{5.2}{6.2}Packets: 74643 Displayed: 5125 Mark...}
+\netwsnode{black}{249}{4.5}{Profile: Default}
+\foreach \y in {212,233,13,43}{\draw[fill=black!8](341,\y-3)rectangle(347,\y+3);\draw(342,\y+1)--(344,\y-1)--(346,\y+1);}
+\draw[line width=1.25bp](0,0)rectangle(349,240);
+\end{tikzpicture}
+

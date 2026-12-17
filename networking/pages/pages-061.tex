@@ -1,0 +1,39 @@
+% Source page: pages-061
+项式来验证数据的正确性。选项 A 是正确结论，了解即可，无须掌握证明过程。
+\end{booktext}
+\bookquestion{C}
+\begin{booktext}
+假设一个帧有 \(m\) 位，其对应的多项式为 \(G(x)\)，则计算冗余码的步骤如下：
+\end{booktext}
+\begin{NetCircledSteps}
+\item 加 0。假设 \(G(x)\)的阶为 \(r\)，在帧的低位端加上 \(r\) 个 0。
+\item 模 2 除。利用模 2 除法，用 \(G(x)\)对应的数据串除\NetCircled{1}中计算出的数据串，得到的余数即为冗余码（共 \(r\) 位，前面的 0 不可省略）。
+\end{NetCircledSteps}
+\begin{booktext}
+多项式以 2 为模运算。按照模 2 运算规则，加法不进位，减法不借位，它刚好是异或操作。乘除法类似于二进制运算，只是在做加减法时按模 2 规则进行。
+\end{booktext}
+\bookquestion{D}
+\begin{booktext}
+观察选项：除后 4 位外，前 5 位都为 10111，可知发送方发送的数据部分为 10111，\bookxref{fig:ch3-crc-q08-division}{列式}求得余数部分为 1100，因此发送方发送的帧串为 10111 1100。
+\end{booktext}
+\NetUnnumbered{figures/ch3_crc_q08_division}{fig:ch3-crc-q08-division}
+\bookquestion{C}
+\begin{booktext}
+首先计算该编码集的码距：对四个码字两两比较，任意两个码字的码距至少为 4，故该编码集的码距 \(d_{\min}=4\)。根据差错控制理论，若编码集的码距为 \(d\)，则可检测不超过 \(d-1\) 位错误，能纠正不超过 \(\lfloor(d-1)/2\rfloor\)位错误。因此该编码集最多能检测 3 位错误、纠正 1 位错误。
+\end{booktext}
+\bookgroup{综合应用题}
+\bookquestion{\bookbold{【解答】}}
+\begin{booktext}
+根据题意，生成多项式 \(G(x)\)对应的比特序列为 11001。进行\bookxref{fig:ch3-crc-problem01-division}{如下}的二进制模 2 除法，被除数为 10110011010，除数为 11001：
+\end{booktext}
+\NetUnnumbered{figures/ch3_crc_problem01_division}{fig:ch3-crc-problem01-division}
+\begin{booktext}
+\noindent 所得余数为 0，因此该比特序列在传输过程中未出现差错。发送数据的比特序列是 1011001，CRC 检验码的比特序列是 1010。注，\underline{CRC 检验码的位数等于生成多项式 \(G(x)\)的最高次幂。}
+\end{booktext}
+\booksection{流量控制与可靠传输机制}\label{sec:reliable-link-transfer}
+\begin{booktext}
+在数据链路层中，流量控制机制和可靠传输机制是紧密交织的。
+\end{booktext}
+\booksubsection{流量控制与滑动窗口机制}\label{subsec:link-sliding-window}
+\begin{booktext}
+\NetFitOriginalLine{流量控制是指由接收方控制发送方的发送速率，确保接收方有足够的缓存空间来接收每一个}\vadjust{\penalty-10000}\hfil\break%

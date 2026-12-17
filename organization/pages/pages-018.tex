@@ -1,0 +1,47 @@
+% Source page: pages-018
+\begin{booktext}
+【另解】微机 B 的平均指令执行速度 $=$ 微机 A 的平均指令执行速度$\times(12/8)=0.4\mathrm{MIPS}\times(12/8)=0.6\mathrm{MIPS}$。
+\end{booktext}
+\organswer{【解答】}{ex:loadstore}
+\begin{bookcircledsteps}
+\item 本计算机共包含 4 种指令，则 CPI 就是这 4 种指令的数学期望，即
+\[
+\mathrm{CPI}=1\times43\%+2\times21\%+2\times12\%+2\times24\%=1.57
+\]
+\item 设原指令总数为 $M$，因为新增的算术操作有取操作数的功能，替代了 LOAD 的功能，所以新指令总数为
+\[
+M+(0.25\times0.43M)-(0.25\times0.43M)-(0.25\times0.43M)=0.8925M
+\]
+增加另一种算术逻辑指令后，每种指令所占的比例及 CPI 如\bookxref{tab:updated-cpi}{下表}所示：
+\end{bookcircledsteps}
+\bookgrid{\leavevmode\booktarget{tab:updated-cpi}\begin{tabular*}{.68\textwidth}{@{\extracolsep{\fill}}c|c|c}\toprule
+指令类型 & 指令所占比例 & \bookbold{CPI} \\\midrule
+算术逻辑指令 & $(0.43M-0.43M\times0.25)/0.8925M=0.3613$ & 1 \\\hline
+算术逻辑指令（新） & $(0.43M\times0.25)/0.8925M=0.1204$ & 2 \\\hline
+LOAD 指令 & $(0.21M-0.43M\times0.25)/0.8925M=0.1149$ & 2 \\\hline
+STORE 指令 & $0.12M/0.8925M=0.1345$ & 2 \\\hline
+转移指令 & $0.24M/0.8925M=0.2689$ & 3 \\\bottomrule
+\end{tabular*}}
+\begin{booktext}
+所以 CPI$'=1\times0.3613+2\times0.1204+2\times0.1149+2\times0.1345+3\times0.2689=1.9076$。
+\end{booktext}
+\booksection{本章小结}\label{sec:summary-overview}
+\begin{booktext}
+本章开头提出的问题的参考答案如下。
+\end{booktext}
+\orgreviewquestion{主频高的 CPU 一定比主频低的 CPU 性能更高吗？为什么？}
+\begin{booktext}
+不一定。CPU 性能受多种因素影响，不能仅凭主频高低判断优劣。主频表示 CPU 内部时钟信号的振荡频率，反映指令执行的节奏快慢，但并不直接等同于实际运算速度。实际性能还取决于微架构设计、流水线深度、缓存容量与层级、指令集效率、位宽、并行能力等。例如，一个主频较低但架构先进的 CPU，可能因更高的每周期指令数（IPC）而超越主频更高但架构陈旧的处理器。因此，在特定场景下，主频较高的 CPU 实际性能反而可能更低。
+\end{booktext}
+\orgreviewquestion{翻译程序、汇编程序、编译程序与解释程序有何区别？各自的特征是什么？}
+\begin{booktext}
+详见\bookxref{sec:faq-translation}{本章常见问题和易混淆知识点~\bookrefnumber{sec:faq-translation}}。
+\end{booktext}
+\orgreviewquestion{不同级别的语言所编写的程序有何差异？哪一类语言可被硬件直接执行？}
+\begin{booktext}
+机器语言由二进制指令构成，与硬件指令一一对应，可被 CPU 直接执行；汇编语言使用助记符，需要汇编后执行；高级语言更抽象，需要编译或解释转换。只有机器语言能被硬件直接执行。
+\end{booktext}
+\booksection{常见问题和易混淆知识点}\label{sec:faq-overview}
+\orgfaq{翻译程序、解释程序、汇编程序、编译程序的区别和联系是什么？}{sec:faq-translation}
+\begin{booktext}
+翻译程序是将一种编程语言转换为另一种语言的程序，主要包括编译程序、解释程序和汇编%

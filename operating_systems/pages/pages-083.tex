@@ -1,0 +1,40 @@
+% Source page: pages-083
+的作业分别是（\quad）。
+\end{oscontinuestem}
+\bookchoices[mode=four]{\(\mathrm{J}_2,\mathrm{J}_3\)}{\(\mathrm{J}_1,\mathrm{J}_4\)}{\(\mathrm{J}_2,\mathrm{J}_4\)}{\(\mathrm{J}_1,\mathrm{J}_3\)}
+\bookquestion{【2017 统考真题】下列有关基于时间片的进程调度的叙述中，错误的是（\quad）。}\label{ex:os-quantum-2017}
+\bookchoices[mode=vertical]{时间片越短，进程切换的次数越多，系统开销越大}{当前进程的时间片用完后，该进程状态由运行态变为阻塞态}{时钟中断发生后，系统会修改当前进程在时间片内的剩余时间}{影响时间片大小的主要因素包括响应时间、系统开销和进程数量等}
+\bookquestion{【2018 统考真题】某系统采用基于优先权的非抢占式进程调度策略，完成一次进程调度和进程切换的系统时间开销为 1\(\mu\)s。在 \(T\) 时刻就绪队列中有 3 个进程 \(\mathrm{P}_1\)、\(\mathrm{P}_2\) 和 \(\mathrm{P}_3\)，其在就绪队列中的等待时间、需要的 CPU 时间和优先权如\bookxref{tab:os-priority-waiting-2018}{下表}所示。}\label{ex:os-priority-mean-turnaround-2018}
+\osanchoredgrid{tab:os-priority-waiting-2018}{%
+  \begin{tabular}{@{}C{39bp}|C{34bp}|C{67bp}|C{34bp}@{}}\toprule
+  \bookhei{进 程 名}&\bookhei{等待时间}&\bookhei{需要的 CPU 时间}&\bookhei{优 先 权}\\\hline
+  \(\mathrm{P}_1\)&30\(\mu\)s&12\(\mu\)s&10\\\hline
+  \(\mathrm{P}_2\)&15\(\mu\)s&24\(\mu\)s&30\\\hline
+  \(\mathrm{P}_3\)&18\(\mu\)s&36\(\mu\)s&20\\\bottomrule
+  \end{tabular}}
+\begin{oscontinuestem}
+若优先权值大的进程优先获得 CPU，从 \(T\) 时刻起系统开始进程调度，则系统的平均周转时间为（\quad）。
+\end{oscontinuestem}
+\bookchoices[mode=four]{54\(\mu\)s}{73\(\mu\)s}{74\(\mu\)s}{75\(\mu\)s}
+\bookquestion{【2019 统考真题】系统采用二级反馈队列调度算法进行进程调度。就绪队列 \(\mathrm{Q}_1\) 采用时间片轮转调度算法，时间片为 10ms；就绪队列 \(\mathrm{Q}_2\) 采用短进程优先调度算法；系统优先调度 \(\mathrm{Q}_1\) 队列中的进程，当 \(\mathrm{Q}_1\) 为空时系统才会调度 \(\mathrm{Q}_2\) 中的进程；新创建的进程首先进入 \(\mathrm{Q}_1\)；\(\mathrm{Q}_1\) 中的进程执行一个时间片后，若未结束，则转入 \(\mathrm{Q}_2\)。若当前 \(\mathrm{Q}_1,\ \mathrm{Q}_2\) 为空，系统依次创建进程 \(\mathrm{P}_1,\ \mathrm{P}_2\) 后即开始进程调度，\(\mathrm{P}_1,\ \mathrm{P}_2\) 需要的 CPU 时间分别为 30ms 和 20ms，则进程 \(\mathrm{P}_1,\ \mathrm{P}_2\) 在系统中的平均等待时间为（\quad）。}\label{ex:os-two-level-feedback-2019}
+\bookchoices[mode=four]{25ms}{20ms}{15ms}{10ms}
+\bookquestion{【2020 统考真题】下列与进程调度有关的因素中，在设计多级反馈队列调度算法时需要考虑的是（\quad）。}\label{ex:os-mlfq-design-factors-2020}
+\osromangridtwo{就绪队列的数量}{就绪队列的优先级}{各就绪队列的调度算法}{进程在就绪队列间的迁移条件}
+\bookchoices[mode=four]{仅 I、II}{仅 III、IV}{仅 II、III、IV}{I、II、III 和 IV}
+\bookquestion{【2021 统考真题】在下列内核的数据结构或程序中，分时系统实现时间片轮转调度需要使用的是（\quad）。}\label{ex:os-rr-kernel-support-2021}
+\osromanreset
+\osromanrow{\makebox[81bp][l]{\osromanitem{进程控制块}}\makebox[111bp][l]{\osromanitem{时钟中断处理程序}}\makebox[99bp][l]{\osromanitem{进程就绪队列}}\osromanitem{进程阻塞队列}}
+\bookchoices[mode=four]{仅 II、III}{仅 I、IV}{仅 I、II、III}{仅 I、II、IV}
+\bookquestion{【2021 统考真题】下列事件中，可能引起进程调度程序执行的是（\quad）。}\label{ex:os-scheduling-trigger-2021}
+\osromanreset
+\osromanrow{\makebox[89bp][l]{\osromanitem{中断处理结束}}\makebox[75bp][l]{\osromanitem{进程阻塞}}\makebox[100bp][l]{\osromanitem{进程执行结束}}\osromanitem{进程的时间片用完}}
+\bookchoices[mode=four]{仅 I、III}{仅 II、IV}{仅 III、IV}{I、II、III 和 IV}
+\bookquestion{【2022 统考真题】进程 \(\mathrm{P}_0\)、\(\mathrm{P}_1\)、\(\mathrm{P}_2\) 和 \(\mathrm{P}_3\) 进入就绪队列的时刻、优先级（值越小优先权越高）及 CPU 执行时间如\bookxref{tab:os-priority-ready-queue-2022}{下表}所示。}\label{ex:os-priority-ready-queue-2022}
+\osanchoredgrid{tab:os-priority-ready-queue-2022}{%
+  \begin{tabular}{@{}C{40bp}|C{95bp}|C{49bp}|C{70bp}@{}}\toprule
+  \bookhei{进 程 名}&\bookhei{进入就绪队列的时刻}&\bookhei{优 先 级}&\bookhei{CPU 执行时间}\\\hline
+  \(\mathrm{P}_0\)&0ms&15&100ms\\\hline
+  \(\mathrm{P}_1\)&10ms&20&60ms\\\hline
+  \(\mathrm{P}_2\)&10ms&10&20ms\\\hline
+  \(\mathrm{P}_3\)&15ms&6&10ms\\\bottomrule
+  \end{tabular}}

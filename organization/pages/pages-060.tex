@@ -1,0 +1,45 @@
+% Printed body page 60.
+\item \bookkai{小端方式}（little endian）：LSB 存储在低地址，MSB 存储在高地址，字节顺序与标准书写顺序相反。
+\end{booksteps}
+\begin{booktext}
+在分析机器代码时，需特别注意字节顺序。例如，以下是由反汇编器生成的一行代码：
+\end{booktext}
+\begin{bookcode}
+4004d3:  01 05 64 94 04 08    add eax, 0x08049464
+\end{bookcode}
+\begin{booktext}
+其中，4004d3 是指令地址，01 05 64 94 04 08 是指令的机器码，add eax, 0x08049464 是其汇编形式。指令的第二个操作数是立即数 0x08049464，其在内存中按地址递增顺序存储为：64H、94H、04H、08H。由于低地址存放的是 LSB（64H），高地址存放的是 MSB（08H），符合小端方式的特征。将这 4 个字节按小端规则重组，即可得到正确的立即数 0x08049464。因此，在阅读小端机器代码时，需要将连续字节按逆序组合才能还原其逻辑数值。
+\end{booktext}
+\bookpoint{数据按“边界对齐”方式存储}
+\begin{booktext}
+在字长为 32 位的系统中，边界对齐要求数据的存储地址是其对齐值（通常等于该类型大小，单位：字节）的整数倍：字节可位于任意地址，半字地址须为 2 的倍数，字地址须为 4 的倍数。满足此条件时，CPU 可通过一次访存读取完整数据；否则，\bookbold{若数据跨越两个存储单元，则需两次访存并拼接字节}，显著降低效率。为满足对齐要求，编译器会在必要时填充空白字节。这种“\bookbold{以空间换时间}”的策略虽略微增加内存占用，但能大幅提升访问速度。
+
+例如，数据序列“字节 1、字节 2、字节 3、半字 1、半字 2、半字 3、字 1”按边界对齐与非对齐方式存储的格式分别如\bookfigref{fig:boundary-aligned} 和\bookfigref{fig:boundary-unaligned} 所示。
+\end{booktext}
+\par\addvspace{3bp}\noindent
+\begin{minipage}[t]{.48\linewidth}\def\orgalignmentmode{1}\bookfigure{figures/boundary-alignment}{按边界对齐方式存储}{fig:boundary-aligned}\end{minipage}\hfill
+\begin{minipage}[t]{.50\linewidth}\def\orgalignmentmode{2}\bookfigure{figures/boundary-alignment}{按边界不对齐方式存储}{fig:boundary-unaligned}\end{minipage}
+\par\addvspace{4bp}
+\booktrack{结构体的小端、边界对齐存储（2012、2020）}
+\begin{booktext}
+C 语言中，struct 型的内存布局遵循以下对齐规则：\bookcircled{1} 每个成员的起始地址必须是其对齐值的整数倍（例如：char 为 1，short 为 2，int 为 4）；\bookcircled{2} 整个结构体的大小必须是其\bookbold{最大成员对齐值}的整数倍（不足则在尾部填充）。这确保了每个结构体成员的起始地址均满足对齐要求。
+
+先看两个例子（基于 32 位 x86 环境，GCC 编译器）：
+\end{booktext}
+\begin{bookcode}
+struct A{                     struct B{
+    int a;                        char b;
+    char b;                       int a;
+    short c;                      short c;
+}                             }
+\end{bookcode}
+\begin{booktext}
+结果却是：$\mathrm{sizeof(A)}=8$，$\mathrm{sizeof(B)}=12$。
+
+设 B 从地址 0x0000 开始，成员 b 的对齐值是 1，其存放地址符合 0x0000\%1 $=0$；成员 a 的对齐值是 4，需对齐到 4 字节边界，故起始于 0x0004，占据 0x0004～0x0007；成员 c 的对齐值是 2，起始于 0x0008，占据 0x0008～0x0009。此外，结构体长度必须是最大对齐值（4）的整数倍，当前大小 10 字节，需填充至 12 字节（0x000A～0x000B）。
+
+设 A 也从地址 0x0000 开始，成员 a 的对齐值是 4，存放在 0x0000～0x0003；成员 b 的对齐值是 1，存放在 0x0004；成员 c 的对齐值是 2，为满足“起始地址\%对齐值 $=0$”的条件，只能存放在 0x0006～0x0007，总大小为 8 字节，无须尾部填充。
+
+精简指令集计算机（RISC）普遍采用边界对齐，以支持高效的指令流水线。
+\end{booktext}
+

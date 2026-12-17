@@ -1,0 +1,47 @@
+器 Rd。如\bookfigref{fig:mips-r-stages} 所示，R 型指令在流水线中经过 IFetch 和 Reg/Dec 阶段后，进入：
+\end{booktext}
+\begin{orgbullets}
+\item \bookbold{执行}（Exec）：在 ALU 中完成运算。
+\item \bookbold{写回}（Write）：将 ALU 的结果写入寄存器堆中的 Rd。
+\end{orgbullets}
+\def\orgstagecolumns{4}\def\orgstagelist{IFetch,Reg/Dec,Exec,Write}
+\bookfigure{figures/mips-stage-row}{R 型指令的功能段划分}{fig:mips-r-stages}
+\bookpoint{I 型指令的功能段划分}
+\begin{booktext}
+I 型指令包含 16 位立即数，用于立即数运算、内存访问或条件分支，是 RISC 处理器实现常量操作和地址计算的重要手段。I 型运算类指令先对 16 位立即数进行符号扩展（或零扩展），再与 Rs 的内容在 ALU 中运算，结果写入寄存器 Rt。其功能段划分与 R 型指令的完全相同。
+\end{booktext}
+\bookpoint{lw 指令的功能段划分}
+\begin{booktext}
+lw 指令的功能为 $\mathrm{R[Rt]}\gets\mathrm{M[R[Rs]}+\mathrm{SEXT(imm16)]}$，即从内存中读取一个字并写入寄存器 Rt。它将 Rs 的值与\bookbold{符号扩展}（Sign Extension）后的 16 位立即数相加，形成有效地址，再从该地址读取数据。如\bookfigref{fig:mips-load-stages} 所示，lw 指令在流水线中经过 IFetch 和 Reg/Dec 阶段后，进入：
+\end{booktext}
+\begin{orgbullets}
+\item \bookbold{执行}（Exec）：计算内存地址（$\mathrm{R[Rs]}+\mathrm{SEXT(imm16)}$）。
+\item \bookbold{访存}（Mem）：从数据存储器中读取一个字。
+\item \bookbold{写回}（Write）：将读取的数据写入寄存器堆中的 Rt。
+\end{orgbullets}
+\def\orgstagecolumns{5}\def\orgstagelist{IFetch,Reg/Dec,Exec,Mem,Write}
+\bookfigure{figures/mips-stage-row}{lw 指令的功能段划分}{fig:mips-load-stages}
+\bookpoint{sw 指令的功能段划分}
+\begin{booktext}
+sw 指令的功能为 $\mathrm{M[R[Rs]}+\mathrm{SEXT(imm16)]}\gets\mathrm{R[Rt]}$，即将寄存器 Rt 中的数据写入内存。如\bookfigref{fig:mips-store-stages} 所示，sw 指令在流水线中经过 IFetch 和 Reg/Dec 阶段后，进入：
+\end{booktext}
+\begin{orgbullets}
+\item \bookbold{执行}（Exec）：计算内存地址（$\mathrm{R[Rs]}+\mathrm{SEXT(imm16)}$）。
+\item \bookbold{访存}（Mem）：将 Rt 中的数据写入数据存储器中指定地址。
+\end{orgbullets}
+\def\orgstagecolumns{4}\def\orgstagelist{IFetch,Reg/Dec,Exec,Mem}
+\bookfigure{figures/mips-stage-row}{sw 指令的功能段划分}{fig:mips-store-stages}
+\bookpoint{beq 指令的功能段划分}
+\begin{booktext}
+beq 指令的功能为：若 $\mathrm{R[Rs]}=\mathrm{R[Rt]}$，则 $\mathrm{PC}\gets\mathrm{PC}+4+\mathrm{SEXT(imm16)}\times4$。它比较两个寄存器的值，若相等，则转移至目标地址，否则顺序执行。目标地址由当前 PC 加 4 后，再加上符号扩展并左移 2 位的 16 位立即数得到。beq 指令在流水线中经过 IFetch 和 Reg/Dec 阶段后，进入：
+\end{booktext}
+\begin{orgbullets}
+\item \bookbold{执行}（Exec）：比较 Rs 与 Rt，并计算分支目标地址（$\mathrm{PC}+4+\mathrm{SEXT(imm16)}\times4$）。
+\item \bookbold{访存}（Mem）：若比较结果为相等，则将目标地址写入 PC。
+\end{orgbullets}
+\begin{booktext}
+需要注意的是，beq 指令的 Mem 段并非真正的内存访问，而是将写 PC 操作安排在该段，以便与 lw、sw 等指令对齐。由于写 PC 的延迟小于存储器访问，因此可在 Mem 段完成。
+\end{booktext}
+\bookpoint{j 指令的功能段划分}
+\begin{booktext}
+j 指令是无条件转移指令，其功能是直接将目标地址送入 PC。除两个公共功能段外，j 指令

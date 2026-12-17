@@ -1,0 +1,68 @@
+% Source page: pages-184; the path-compression listing opens here and continues p185.
+\begin{booktext}
+下面是并查集主要运算的实现。
+\end{booktext}
+\DSOpStart
+\DSOperation{并查集的初始化操作}
+\begin{dsbalancedcode}
+void Initial(int S[]){                  //S 即并查集
+    for(int i=0;i<SIZE;i++)              //每个自成一个单元素集合
+        S[i]=-1;
+}
+\end{dsbalancedcode}
+\begin{booktext}
+将每个元素对应的数组值设为 $-1$，表示这些元素各自为根。
+\end{booktext}
+\DSOperation{并查集的 \texttt{Find} 操作}
+\begin{booktext}
+在并查集中查找并返回包含元素 \texttt{x} 的树的根。
+\end{booktext}
+\begin{dsbalancedcode}
+int Find(int S[],int x){
+    while(S[x]>=0)                      //循环寻找 x 的根
+        x=S[x];
+    return x;                           //根的 S[] 小于 0
+}
+\end{dsbalancedcode}
+\begin{booktext}
+判断两个元素是否属于同一集合，只需分别找到它们的根，再比较根是否相同即可。
+\end{booktext}
+\DSOperation{并查集的 \texttt{Union} 操作}
+\begin{booktext}
+合并两个不相交子集合的操作。当要合并两个元素所在的集合时，需要先找到这两个元素的根，然后让一棵子集树的根指向另一棵子集树的根。
+\end{booktext}
+\begin{dsbalancedcode}
+void Union(int S[],int Root1,int Root2){
+    if(Root1==Root2) return;            //要求 Root1 与 Root2 是不同的集合
+    S[Root2]=Root1;                     //将根 Root2 连接到另一根 Root1 下面
+}
+\end{dsbalancedcode}
+\begin{booktext}
+\texttt{Find} 和 \texttt{Union} 操作的时间复杂度分别为 $O(d)$ 和 $O(1)$，其中 $d$ 为树的深度。
+\end{booktext}
+\bookpoint{并查集实现的优化}
+\begin{booktext}
+在极端情况下，由 $n$ 个元素构成的集合树可能退化为一条链，深度达到 $n$，此时 \texttt{Find} 操作的最坏时间复杂度为 $O(n)$。改进的办法是：在执行 \texttt{Union} 操作前先比较两个子集合的规模，将规模较小的树作为子树挂到规模较大的树的根下，即“\textbf{小树并入大树}”。为此，可利用根结点的绝对值（其绝对值即为集合大小）来记录该集合中包含的元素个数。
+\end{booktext}
+\DSOpStart
+\DSOperation{改进的 \texttt{Union} 操作}
+\begin{dsbalancedcode}
+void Union(int S[],int Root1,int Root2){
+    if(Root1==Root2) return;
+    if(S[Root2]>S[Root1]){              //Root2 结点数更少
+        S[Root1]+=S[Root2];             //累加集合中的元素总数
+        S[Root2]=Root1;                //小树合并到大树
+    }
+    else{                              //Root1 结点数更少
+        S[Root2]+=S[Root1];             //累加结点总数
+        S[Root1]=Root2;                //小树合并到大树
+    }
+}
+\end{dsbalancedcode}
+\begin{booktext}
+采用这种\textbf{按集合大小合并}的策略后，所构造的集合树深度不超过 $\lfloor\log_2n\rfloor+1$。
+
+然而，随着子集不断合并，集合树的深度仍可能逐渐增大。为进一步缩短查找时间，还可对上述 \texttt{Find} 操作进一步优化：引入\textbf{路径压缩}机制——在找到根结点后，将从 \texttt{x} 到根路径上的所有中间结点直接挂接到根结点下，从而“\textbf{压平}”整条路径。
+\end{booktext}
+\DSOperation{改进的 \texttt{Find} 操作}
+\bookcodefile{listings/disjoint-set-find-compression.c}

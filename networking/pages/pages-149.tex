@@ -1,0 +1,32 @@
+% Source page: pages-149
+\NetProofPage
+\begin{booksteps}
+\item \bookbold{发送方是主机}（如 H1），要把 IP 分组发送到\bookbold{本网络上的另一台主机}（如 H2）。这时 H1 在网 1 上通过 ARP 解析出目的主机 H2 的 MAC 地址。
+\item \bookbold{发送方是主机}（如 H1），要把 IP 分组发送到\bookbold{其他网络上的主机}（如 H4）。这时 H1 通过 ARP 找到\bookbold{本网络中默认网关}（路由器 R1 的接口 L1）的 MAC 地址，并将分组发给 R1，后续工作由 R1 完成。
+\end{booksteps}
+\booktrack{跨局域网的 ARP 解析过程（2015）}
+\NetNote{起初，H1 向 R1 发送数据时，MAC 帧首部的源/目的地址分别为 H1 和 L1 的 MAC 地址。R1 收到该帧后，在数据链路层将其解封装并重新封装，源/目的地址分别更新为 L2 和 L3 的 MAC 地址。随后，R2 收到该帧，同样进行解封装与重新封装，源/目的地址再次更新为 L4 和 H4 的 MAC 地址。可见，\NetWavy{IP 分组}\allowbreak\NetWavy{每经过一个路由器，其外层 MAC 帧的源/目的地址都会更新为当前链路两端设备的接口 MAC 地址}。}
+\begin{booksteps}
+\setcounter{enumi}{2}
+\item \bookbold{发送方是路由器}（如 R1），要把 IP 分组转发到\bookbold{与其直连的网络}（网 2）上的主机（如 H3）。这时 R1 在网 2 上通过 ARP 解析出 H3 的 MAC 地址。
+\item \bookbold{发送方是路由器}（如 R1），要把 IP 分组转发到\bookbold{非直连网络}（网 3）上的主机（如 H4）。这时 R1 在其出接口所在网络（网 2）上，通过 ARP 找到下一跳路由器 R2 的接口 L3 的 MAC 地址，并将分组发给 R2，后续工作由 R2 完成。
+\end{booksteps}
+\begin{booktext}
+\bookbold{整个 ARP 过程对用户完全透明}。只要需要与本局域网内的设备通信，系统便会自动完成 IP 地址到 MAC 地址的解析，并封装成帧发送，用户无须也无法干预这一过程。
+\end{booktext}
+\booksubsection{动态主机配置协议 DHCP}\label{subsec:dhcp}
+\begin{booktext}
+动态主机配置协议（Dynamic Host Configuration Protocol，DHCP）常用于给主机动态地分配 IP 地址，它提供了即插即用的联网机制，这种机制允许一台计算机加入新的网络和自动获取 IP 地址，而不用手工参与。DHCP 是\bookbold{应用层协议}，它是基于 UDP 的。
+\end{booktext}
+\NetNote{连接到互联网的计算机需要配置的项目包括：\NetCircled{1} IP 地址，\NetCircled{2} 子网掩码，\NetCircled{3} 默认路由器的 IP 地址（默认网关），\NetCircled{4} 域名服务器的 IP 地址。}
+\booktrack{DHCP 发现报文的作用（2022）}
+\begin{booktext}
+DHCP 使用\bookbold{客户/服务器模型}。其\bookbold{工作原理}是：需要 IP 地址的主机在启动时就向 DHCP 服务器广播发送发现报文，这时该主机就成为 DHCP 客户。本地网络上的所有主机都能收到这个广播报文，但只有 DHCP 服务器才能回答该广播报文。DHCP 服务器先在其数据库中查找该计算机的配置信息。若找到，则返回找到的信息；若找不到，则从服务器的 IP 地址池中取一个地址分配给该主机。DHCP 服务器的回答报文称为\bookbold{提供报文}，包含提供的 IP 地址等配置信息。
+\end{booktext}
+\booktrack{DHCP 报文的地址分析（2015、2022、2025）}
+\begin{booktext}
+DHCP 客户与 DHCP 服务器的\bookbold{交换过程}如下：
+\end{booktext}
+\begin{booksteps}
+\item DHCP 客户广播“DHCP Discover”发现报文，试图找到网络中的 DHCP 服务器，以便从 DHCP 服务器获得一个 IP 地址。此时，DHCP 客户未分配 IP 地址，也不知道 DHCP 服务器的 IP 地址，因此\bookbold{源地址}为 0.0.0.0，\bookbold{目的地址}为 255.255.255.255。网络中的所有主机都能收到该广播报文，但只有 DHCP 服务器才对 DHCP 发现报文进行响应。
+\end{booksteps}

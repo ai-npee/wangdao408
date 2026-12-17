@@ -1,0 +1,11 @@
+% Source page: pages-090, solution 29.
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.5bp,every node/.style={inner sep=.45bp,font=\fontsize{7.7bp}{9bp}\selectfont}]
+\draw[->,>=stealth] (0,0)--(203,0);
+\node[anchor=west] at (207,0){\(t\)/ms};
+\draw (0,0)--(0,6.2);
+\foreach \l/\r/\p/\dur in {0/12.5/1/10,12.5/39.2/1/20,39.2/52.7/2/10,52.7/77.3/2/20,77.3/119.9/1/30,119.9/162.6/1/30}{
+  \draw (\r,0)--(\r,6.2);
+  \node at ({(\l+\r)/2},9.6){\(\mathrm{P}_{\p}\)};
+  \node at ({(\l+\r)/2},-9.6){\dur};
+}
+\end{tikzpicture}%

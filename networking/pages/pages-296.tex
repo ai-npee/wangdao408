@@ -1,0 +1,33 @@
+% Source page: pages-296
+\NetProofPage
+\noindent\hangindent=41bp\hangafter=1\hspace*{41bp}图像的请求），一次请求响应的时间为 RTT，忽略其他各种时延，不考虑拥塞控制和流量控制，则从发出 HTTP 请求报文开始到收到全部内容为止，所耗费的时间是（\quad）。\par
+\bookchoices[mode=four]{2RTT}{2.5RTT}{4RTT}{4.5RTT}
+\bookquestion{主机通过超链接 http://www.cskaoyan.com/index.html 请求浏览 Web 页 index.html，浏览器使用流水线方式的 HTTP/1.1 协议，该 Web 页引用了同一网站上的 7 个小图像文件，假设主机到本地域名服务器和互联网上各服务器的往返时延均为 1RTT。本地域名服务器只提供递归查询服务，其他域名服务器只提供迭代查询服务，忽略其他所有时延，则从点击超链接开始到浏览器接收到所有内容为止，所需的往返时间 RTT 数最多是（\quad）。}
+\bookchoices[mode=four]{5}{6}{7}{8}
+\bookquestion{主机 H 通过持久的 HTTP/1.1 协议请求服务器 S 上的 5KB 数据，最大段长 MSS\(=1\)KB，往返时间 RTT\(=50\)ms，最长报文段寿命 MSL\(=800\)ms，假设双方的接收窗口都足够大，当 H 收到来自 S 的第一个携带数据的报文段后，立即向 S 发送连接释放报文段（注：连接释放报文段可以携带数据信息或确认信息）。从 H 请求与 S 建立 TCP 连接时刻起，到 H 进入 CLOSED 状态为止，所需的时间至少是（\quad）。}
+\bookchoices[mode=four]{1000ms}{1200ms}{1600ms}{1800ms}
+\bookquestion{假定一个 NAT 路由器的公网地址为 205.56.79.35，并且有如下\bookxref{tab:http-q15-nat}{表项}：}
+\NetRoutingTable{\booktarget{tab:http-q15-nat}{}\begin{tabular}{c|c|c}
+\toprule
+\makebox[119bp]{\bookhei{转\,换\,端\,口}}&\makebox[90bp]{\bookhei{源 IP 地址}}&\makebox[83bp]{\bookhei{源\,端\,口}}\\\midrule
+2056&192.168.32.56&21\\\midrule
+2057&192.168.32.56&20\\\midrule
+1892&192.168.48.26&80\\\midrule
+2256&192.168.55.106&80\\\bottomrule
+\end{tabular}}
+\wdrow{它收到一个源 IP 地址为 192.168.32.56、源端口为 80 的分组，其动作是（\quad）。}
+\bookchoices[mode=vertical]{转换地址，将源 IP 变为 205.56.79.35，端口变为 2056，然后发送到公网}{添加一个新的条目，转换 IP 地址及端口然后发送到公网}{不转发，丢弃该分组}{直接将分组转发到公网}
+\bookquestion{\resizebox{377bp}{\height}{【2014 统考真题】使用浏览器访问某大学的 Web 网站主页时，不可能使用到的协议是（\quad）。}}
+\bookchoices[mode=four]{PPP}{ARP}{UDP}{SMTP}
+\bookquestion{【2015 统考真题】某浏览器发出的 HTTP 请求报文如下：}
+\par\addvspace{3bp}\noindent\hspace*{114bp}
+\begingroup\setlength{\fboxsep}{5bp}\fbox{\begin{minipage}{122bp}
+GET\quad /index.html HTTP/1.1\\
+Host: www.test.edu.cn\\
+Connection: Close\\
+Cookie: 123456
+\end{minipage}}\endgroup\par\addvspace{3bp}
+\wdrow{下列叙述中，错误的是（\quad）。}
+\bookchoices[mode=vertical]{该浏览器请求浏览 index.html}{index.html 存放在 www.test.edu.cn 上}{该浏览器请求使用持续连接}{该浏览器曾经浏览过 www.test.edu.cn}
+\bookquestion{【2022 统考真题】假设主机 H 通过 HTTP/1.1 请求浏览某 Web 服务器 S 上的 Web 页 news408.html，news408.html 引用了同目录下的 1 幅图像，news408.html 文件大小为 1MSS}
+

@@ -1,0 +1,19 @@
+% Source page: pages-017
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.56bp,>=Stealth,every node/.style={inner sep=1bp,font=\fontsize{7.55bp}{9bp}\selectfont}]
+\path[use as bounding box](0,0)rectangle(279,86);
+\draw[dashed](29,36)--(269,36);
+\draw[dashed](47,63)rectangle(240,85);
+\node[anchor=west] at(1,8){服务用户};\node[anchor=west]at(0,75){服务提供者};
+\node at(264,19){第 \(n+1\) 层};\node at(263,62){第 \(n\) 层};
+\foreach \x in {56,178}{
+ \foreach \y/\i in {0/{n+1},66/{n}}{
+ \fill({\x+1.2},{\y+1.2})rectangle+ (45,15);\draw[fill=white,line width=.73bp](\x,\y)rectangle+ (45,15);
+ \node at({\x+22.5},{\y+7.5}) {实体\((\i)\)};}
+ \draw[fill=white]({\x+19},59)rectangle+ (7,7);
+ \draw[fill=white] ({\x+22.5},17)--({\x+25},24)--({\x+23.2},24)--({\x+23.2},51)--({\x+25},51)--({\x+22.5},58)--({\x+20},51)--({\x+21.7},51)--({\x+21.7},24)--({\x+20},24)--cycle;
+}
+\node[anchor=west]at(84,26){交换服务原语};\node[anchor=east]at(198,26){交换服务原语};
+\node[anchor=west]at(83,55){SAP};\node[anchor=east]at(196,56){SAP};
+\draw[<->,dashed](101,7.5)--(178,7.5)node[pos=.5,fill=white]{协议\((n+1)\)};
+\draw[<->,dashed](101,73.5)--(178,73.5)node[pos=.5,fill=white]{协议\((n)\)};
+\end{tikzpicture}

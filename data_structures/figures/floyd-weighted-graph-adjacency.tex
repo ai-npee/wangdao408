@@ -1,0 +1,13 @@
+% Source page: pages-231; directed graph with its adjacency matrix.
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,font=\wdsize{8}{9.7},every node/.style={inner sep=1bp}]
+\tikzset{dv/.style={circle,draw,minimum size=15bp,inner sep=0bp,line width=.65bp}}
+\node[dv](u)at(0,48){$V_0$};\node[dv](v)at(73,48){$V_1$};\node[dv](w)at(36,0){$V_2$};
+\draw[->](v)to[bend right=12]node[above]{10}(u);
+\draw[->](u)to[bend right=12]node[above]{6}(v);
+\draw[->](u)to[bend left=15]node[right]{13}(w);
+\draw[->](w)to[bend left=17]node[left]{5}(u);
+\draw[->](v)to[bend left=15]node[right]{4}(w);
+\node at(150,10){$\begin{bmatrix}0&6&13\\10&0&4\\5&\infty&0\end{bmatrix}$};
+\node at(36,-18){\booksubfig{} 有向图 $G$};
+\node at(150,-18){\booksubfig{} $G$ 的邻接矩阵};
+\end{tikzpicture}

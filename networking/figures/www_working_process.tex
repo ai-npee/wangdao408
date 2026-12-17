@@ -1,0 +1,47 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.6}{9},line width=.56bp,>=Stealth]
+\tikzset{pics/netdocument/.style={code={
+\draw[fill=white](-9,-13)rectangle(-8,-12);
+\draw[fill=white](-9,-13)--(10,-13)--(10,6)--(3,14)--(-9,14)--cycle (3,14)--(3,6)--(10,6);
+\draw(-6,10)--(0,10) (-6,6)--(0,6) (-6,2)--(7,2) (-6,-2)--(7,-2) (-6,-6)--(7,-6) (-6,-10)--(7,-10);}}}
+\draw[fill=black!17](-18,127)--(-18,142)--(-12,148)--(10,148)--(15,142)--(15,127)--cycle;
+\draw[fill=white](-11,129)rectangle(9,143);
+\draw[fill=black!32](-18,127)--(16,127)--(20,119)--(-22,119)--cycle;
+\draw[fill=black!64](-20,116)--(18,116)--(20,119)--(-22,119)--cycle;
+\node at(-4,153){客户};
+\draw[fill=black!46](123,110)--(123,145)--(141,156)--(156,156)--(156,109)--(141,102)--cycle;
+\draw[fill=black!20](123,110)--(123,145)--(141,145)--(141,102)--cycle;
+\draw[fill=black!13](123,145)--(141,145)--(156,156)--(141,156)--cycle;
+\draw(126,140)--(133,140) (126,138)--(133,138) (124,129)--(141,129);
+\node at(146,162){服务器};
+\draw[->](-3,137)to[out=31,in=152](138,144);
+\node at(61,162){链接到URL的超链接};
+\foreach \x/\y in {4/126,131/126}{\draw[fill=black!9](\x,119.5) ellipse[x radius=8.5,y radius=3.3];}
+\draw[<->](12.5,119.5)--(122.5,119.5)node[midway,above,inner sep=1.2bp]{HTTP};
+\node at(34,135){浏览器程序}; \draw(26,131)--(12,122);
+\node at(101,135){服务器程序}; \draw(109,131)--(126,122);
+\draw[fill=black!25](134,111)--(134,106) arc (180:360:8 and 1.85)--(150,111)--cycle;
+\draw[fill=black!15](142,111)ellipse[x radius=8,y radius=1.85];
+\draw[->](148,107)--(167,102);\pic at(172,105){netdocument};
+\draw[dotted,rounded corners=11bp](5,116)--(5,96)--(130,96)--(130,116);
+\draw[->,rounded corners=14bp](-2,118)--(-2,87)--(143,87)--(143,110);
+\foreach \x/\y/\s in {71/96/1.17,77/93/1.08,63/93/1.02,69/96/1}{
+\node[cloud,cloud puffs=12,cloud puff arc=110,draw,fill=white,minimum width=80bp,minimum height=41bp,inner sep=0bp,scale=\s]at(\x,\y){};}
+\node at(69,98){HTTP使用此TCP连接};
+\node at(68,84){因特网};
+\draw(-5,84)--(-5,0) (140,84)--(140,0);
+\foreach \y/\l in {64/建立TCP连接,11/释放TCP连接}{
+\draw[<->,densely dotted,line width=.57bp](-5,\y)--(140,\y)
+ node[midway,fill=white,inner sep=1.8bp]{\l};}
+\draw[->,densely dashed](-5,46)--(140,46);
+\draw[->,densely dashed](140,28)--(-5,28);
+\node[anchor=west,inner sep=1bp]at(-5,51){\NetCircled{1}请求文档};
+\node[anchor=west,inner sep=1bp]at(-5,34){\NetCircled{2}响应文档};
+\draw[fill=black!7](42,39)rectangle(99,53);
+\draw[fill=black!7](99,43)--(111,43)--(111,41)--(116,46)--(111,51)--(111,49)--(99,49);
+\node at(70.5,46){HTTP请求报文};
+\draw[fill=black!13](103,21)rectangle(47,35);
+\draw[fill=black!13](47,25)--(35,25)--(35,23)--(30,28)--(35,33)--(35,31)--(47,31);
+\node at(75,28){HTTP响应报文};
+\pic at(114,28){netdocument};
+\end{tikzpicture}
+

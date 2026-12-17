@@ -1,0 +1,28 @@
+% Source page: pages-030
+\bookchapter{物\quad 理\quad 层}\label{ch:physical-layer}
+\bookrole{考纲内容}
+\begin{bookoutline}
+\item 通信基础
+\bookdetail{信道、信号、带宽、码元、波特、速率、信源与信宿等基本概念；}
+\bookdetail{奈奎斯特定理与香农定理；编码与调制；}
+\bookdetail{电路交换、报文交换与分组交换；数据报与虚电路\bookfootnote{“电路交换、报文交换与分组交换”的介绍见 \bookxref{subsec:network-switching}{1.1.4 节}，“数据报与虚电路”的介绍见 \bookxref{subsec:datagrams-virtual-circuits}{4.1.3 节}。}}
+\item 传输介质
+\bookdetail{双绞线、同轴电缆、光纤与无线传输介质；物理层接口的特性}
+\item 物理层设备
+\bookdetail{中继器；集线器}
+\end{bookoutline}
+\bookrole{复习提示}
+\begin{booktext}
+物理层考虑的是怎样才能在连接各台计算机的传输介质上传输数据比特流，而不是具体的传输介质。本章概念较多，易出选择题，复习时应抓住重点，如奈奎斯特定理和香农定理的应用、编码与调制技术、物理层接口的特性、物理层设备的功能和特点等。
+\end{booktext}
+\booksection{通信基础}\label{sec:communication-fundamentals}
+\booksubsection{基本概念}
+\bookpoint{数据、信号与码元}
+\begin{booktext}
+通信的目的是传输信息，如文字、图像和视频等。\bookkai{数据}是信息的载体，即用于传送信息的实体。\bookkai{信号}则是数据的电气或电磁表现，是数据在传输过程中的存在形式。数据和信号均可分为模拟和数字两类：\bookkai{模拟信号}的取值是连续的；\bookkai{数字信号}的取值是离散的。
+
+在通信系统中，通常用一个固定时长的信号波形表示一个 \(k\) 进制符号，该波形称为\bookkai{码元}（也称 \(k\) 进制码元），而该时长称为\bookkai{码元宽度}（或信号周期）。每个码元能够承载的信息量与其所表示的信号状态数量直接相关，\bookbold{1 码元可以携带若干比特的信息量}。例如，若一个信号周期内可能出现 2 种信号，则每种信号可表示 1 位二进制数，意味着 1 码元可携带 1 比特信息；若可能出现 4 种信号，则每种信号可表示 2 位二进制数，意味着 1 码元可携带 2 比特信息。
+\end{booktext}
+\bookpoint{信源、信道与信宿}
+\begin{booktext}
+\bookfigref{fig:unidirectional-system} 所示为一个单向通信系统的模型，实际的通信系统大多数是双向的，可进行双向通信。数据通信系统主要划分为\bookbold{信源、信道和信宿}三部分。\bookkai{信源}是产生和发送数据的源头，\bookkai{信宿}是接收\NetProofContinue%

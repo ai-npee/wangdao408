@@ -1,0 +1,31 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,line join=round,every node/.style={font=\fontsize{7.2bp}{8.2bp}\selectfont,inner sep=.85bp}]
+\node[anchor=east] at(-10,62){发送方};
+\node[anchor=east] at(-10,0){接收方};
+\foreach \num[count=\i from 0] in {0,1,2,3,4,5,6,7,8,2,3,4,5,6,7,8}{
+  \node[draw=black,line width=.55bp,minimum width=12.5bp,minimum height=11.8bp] (sent\i) at(\i*16.4,62){\num};
+}
+\foreach \num[count=\i from 0] in {0,1,E,D,D,D,D,D,D,2,3,4,5,6,7}{
+  \ifnum\i=2
+     \node[minimum width=12.5bp,minimum height=11.8bp] (received\i) at(\i*16.4+10.2,0){\num};
+  \else\ifnum\i>2\ifnum\i<9
+     \node[minimum width=12.5bp,minimum height=11.8bp] (received\i) at(\i*16.4+10.2,0){\num};
+  \else
+     \node[draw=black,line width=.55bp,minimum width=12.5bp,minimum height=11.8bp] (received\i) at(\i*16.4+10.2,0){\num};
+  \fi\else
+     \node[draw=black,line width=.55bp,minimum width=12.5bp,minimum height=11.8bp] (received\i) at(\i*16.4+10.2,0){\num};
+  \fi\fi
+  \draw[->,line width=.5bp](sent\i.south)--(received\i.north);
+}
+\draw[->,line width=.5bp](sent15.south)--++(4.5,-20);
+\foreach \src/\dest/\tag/\pos in {0/3/0/.11,1/4/1/.12,9/12/2/.23,10/13/3/.23,11/14/4/.24,12/15/5/.24}{
+  \draw[dashed,->,line width=.45bp](received\src.north)--(sent\dest.south)node[pos=\pos,above,sloped,below=0.45bp]{ACK\tag};
+}
+\draw[dashed,->,line width=.45bp](received13.north)--++(16,24)node[pos=.82,below,sloped]{ACK6};
+\draw[dashed,->,line width=.45bp](received14.north)--++(12,18)node[pos=.71,below,sloped]{ACK7};
+\draw[<->,line width=.55bp](39.3,73.2)--(138,73.2)node[midway,fill=white]{超时间隔};
+\draw[line width=.55bp](39.3,67)--(39.3,79) (138,67)--(138,79);
+\draw[->,line width=.52bp](43,-15.5)--(43,-6.7);
+\node at(43,-20.7){出错};
+\draw[line width=.55bp](60,-6.2)--(60,-11)--(142,-11)--(142,-6.2) (100,-11)--(100,-16);
+\node at(100,-20.7){被数据链路层丢弃的帧};
+\end{tikzpicture}%

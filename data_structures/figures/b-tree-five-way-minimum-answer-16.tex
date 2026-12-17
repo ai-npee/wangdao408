@@ -1,0 +1,10 @@
+% Source page: pages-314; minimum legal internal keys for a two-level 5-way B-tree.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.65}{9}]
+\input{figures/b-tree-flow-tools}\tikzset{bnode/.append style={rounded corners=2bp,minimum height=14.5bp}}
+\btnode{r}{0}{0}{30}{$\times$}
+\btnode{l}{-26}{-30}{30}{$\times\,\times$}\btnode{m}{26}{-30}{30}{$\times\,\times$}
+\foreach \x in {-41,-26,-11,11,26,41}{
+ \node[bnode,minimum width=8bp,minimum height=11bp](leaf)at(\x,-55){};
+ \ifnum\x<0 \draw(l.south)--(leaf.north);\else\draw(m.south)--(leaf.north);\fi}
+\draw(r.south west)--(l.north) (r.south east)--(m.north);
+\end{tikzpicture}

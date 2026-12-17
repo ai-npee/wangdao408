@@ -1,0 +1,45 @@
+% Source page: pages-374; Table 8.1 and first application question, whose choices follow on p375.
+\begin{booktext}
+\booktabref{tab:internal-sorting-algorithm-properties} 列出了各种排序算法的时空复杂度和稳定性情况。其中，空间复杂度仅列出平均情况；由于希尔排序的时间复杂度依赖于所选的增量序列，因此无法给出精确表达式。
+\end{booktext}
+\DSTrackedTable{各种排序算法的性质}{tab:internal-sorting-algorithm-properties}{%
+\setlength{\tabcolsep}{9bp}%
+\begin{tabular}{c|c|c|c|c|c}
+\noalign{\hrule height .9pt}
+\textbf{算法种类}&\multicolumn{3}{c|}{\textbf{时间复杂度}}&\multirow{2}{*}{\textbf{空间复杂度}}&\multirow{2}{*}{\textbf{是否稳定}}\\\cline{1-4}
+&\textbf{最好情况}&\textbf{平均情况}&\textbf{最坏情况}&&\\\hline
+直接插入排序&$O(n)$&$O(n^2)$&$O(n^2)$&$O(1)$&是\\\hline
+冒泡排序&$O(n)$&$O(n^2)$&$O(n^2)$&$O(1)$&是\\\hline
+简单选择排序&$O(n^2)$&$O(n^2)$&$O(n^2)$&$O(1)$&否\\\hline
+希尔排序&\multicolumn{3}{c|}{}&$O(1)$&否\\\hline
+快速排序&$O(n\log_2 n)$&$O(n\log_2 n)$&$O(n^2)$&$O(\log_2 n)$&否\\\hline
+堆排序&$O(n\log_2 n)$&$O(n\log_2 n)$&$O(n\log_2 n)$&$O(1)$&否\\\hline
+2 路归并排序&$O(n\log_2 n)$&$O(n\log_2 n)$&$O(n\log_2 n)$&$O(n)$&是\\\hline
+基数排序&$O(d(n+r))$&$O(d(n+r))$&$O(d(n+r))$&$O(r)$&是\\
+\noalign{\hrule height .9pt}
+\end{tabular}}
+\booksubsection{内部排序算法的应用}\label{subsec:internal-sort-application}
+\begin{booktext}
+通常情况，对排序算法的比较和应用应考虑以下情况。
+\end{booktext}
+\booktrack{选取排序算法时需要考虑的因素（2019）}
+\bookpoint{选取排序算法需要考虑的因素}
+\begin{booksteps}
+\item 待排序元素的个数 $n$。
+\item 待排序序列的初始状态（如是否基本有序）。
+\item 关键字的结构及其分布情况。
+\item 对稳定性的要求。
+\item 存储结构类型及辅助空间的限制等。
+\end{booksteps}
+\bookpoint{排序算法选型小结}
+\begin{booksteps}
+\item 若 $n$ 较小，可采用直接插入排序或简单选择排序。直接插入排序的记录移动次数通常多于简单选择排序，因此当记录本身信息量较大时，简单选择排序更为合适。
+\item 若 $n$ 较大，应采用时间复杂度为 $O(n\log_2 n)$ 的排序算法，如快速排序、堆排序或归并排序。当关键字随机分布时，快速排序通常被认为是最高效的基于比较的内部排序算法。堆排序所需辅助空间少于快速排序，且不会退化到最坏情况，但两者均为不稳定排序。若既要求稳定性，又希望达到 $O(n\log_2 n)$ 的时间复杂度，则应选用归并排序。
+\item 若初始序列已基本有序，则直接插入或冒泡排序更为高效，因其最好时间复杂度为 $O(n)$。
+\item 在基于比较的排序算法中，每次比较两个关键字仅有两种可能的结果，因此其执行过程可用一棵判定树来描述。由此可证明：对于 $n$ 个关键字的随机排列，任何基于比较的排序算法，在最坏情况下至少需要 $O(n\log_2 n)$ 的时间。
+\item 若 $n$ 很大，且关键字位数较少、可分解为多个子关键字（如整数、字符串），则基数排序是更优选择，因其时间复杂度可接近线性。
+\item 当记录本身信息量较大（如包含大量字段或大对象）时，为避免因频繁移动记录而产生高昂开销，宜采用链表作为存储结构，此时插入类或归并类排序更具优势。
+\end{booksteps}
+\booksubsection{本节试题精选}\label{subsec:internal-sort-questions}
+\bookgroup{单项选择题}
+\DSLongQuestion{若要求排序是稳定的，且关键字为实数，则在下列排序算法中应选（\quad）。}

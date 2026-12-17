@@ -1,0 +1,15 @@
+\begin{tikzpicture}[ds list diagram]
+\DSDListNode{0}{0}{$A$}
+\DSDListNode{77}{0}{$C$}
+\DSDListNode{40}{-24}{$B$}
+\node at(-21,0){$\cdots$};
+\node at(145,0){$\cdots$};
+\foreach \xr/\xl in {-15/0,48/77,127/137}{
+ \draw[->](\xr,3)--(\xl,3);
+ \draw[->](\xl,-3)--(\xr,-3);
+}
+\node at(19,17){\texttt{p}};
+\draw[->](21,15)--(21,7);
+\node at(17,-24){\texttt{q}};
+\draw[->](22,-24)--(37,-24);
+\end{tikzpicture}%

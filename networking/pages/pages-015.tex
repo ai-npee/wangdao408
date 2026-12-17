@@ -1,0 +1,46 @@
+% Source page: pages-015
+\NetProofPage
+\begin{booktext}
+传播时延 \(=2\times10^3\mathrm{m}\div(2\times10^8\mathrm{m/s})=10^{-5}\mathrm{s}=\mathrm{10\,\mu s}\)。
+\end{booktext}
+\begin{booksteps}
+\item 分组大小为 100B：
+\par 假设带宽大小为 \(x\)，要使传播时延等于发送时延，带宽如下：
+\[x=\mathrm{100B}\div\mathrm{10\,\mu s}=\mathrm{10MB/s}=\mathrm{80Mb/s}\]
+\item 分组大小为 512B：
+\par 假设带宽大小为 \(y\)，要使传播时延等于发送时延，带宽如下：
+\[y=\mathrm{512B}\div\mathrm{10\,\mu s}=\mathrm{51.2MB/s}=\mathrm{409.6Mb/s}\]
+\par 因此，带宽应分别等于 80Mb/s 和 409.6Mb/s。
+\end{booksteps}
+\bookquestion{\bookbold{【解答】}}
+\begin{booktext}
+若网络容易丢失分组，则对每个分组逐一进行确认较好，此时仅重传丢失的分组。另一方面，若网络高度可靠，则在不发生差错的情况下，仅在整个文件传送的结尾发送一次确认，以减少确认次数，进而节省带宽。不过，即使只有单个分组丢失，也要重传整个文件。
+\end{booktext}
+\booksection{计算机网络体系结构与参考模型}\label{sec:network-architecture-models}
+\booksubsection{计算机网络分层结构}
+\begin{booktext}
+计算机网络是一个非常复杂的系统，因此在早期就采用了分层的设计思想。分层可将庞大而复杂的问题转换为若干较小的局部问题，而这些局部问题更易于研究和处理。
+\end{booktext}
+\booktrack{网络体系结构的概念（2010）}
+\begin{booktext}
+计算机网络的各层及其协议的集合称为网络的\bookkai{体系结构}（Architecture）。换言之，计算机网络的体系结构是对该网络及其所应完成功能的精确定义。需要强调的是，这些功能究竟由何种硬件或软件实现，属于\bookkai{实现}（Implementation）问题。\bookbold{体系结构是抽象的，而实现是具体的}，体现在实际运行的计算机硬件和软件中。计算机网络体系结构通常具有可分层的特性，能将复杂的大系统分解为若干较易实现的层次。
+
+分层的\bookbold{基本原则}如下：
+\end{booktext}
+\begin{booksteps}
+\item 每层实现一种相对独立的功能，以降低整个系统的复杂度。
+\item 各层之间的接口清晰、简洁，相互依赖尽可能少，便于理解与维护。
+\item 各层功能的定义独立于具体实现方法，可采用最合适的技术来实现。
+\item 保持下层对上层的独立性，上层单向使用下层提供的服务。
+\item 整个分层结构应有利于标准化工作。
+\end{booksteps}
+\begin{booktext}
+在网络分层结构中，第 \(n\) 层的活动元素通常称为第 \(n\) 层\bookkai{实体}。具体而言，实体指任何可发送或接收信息的硬件或软件进程，通常是某个特定的软件模块。不同机器上的同一层称为\bookkai{对等层}，同一层的实体互为\bookkai{对等实体}。第 \(n\) 层向第 \(n+1\) 层提供的服务，实际上是\bookbold{其自身及以下所有层所提供服务的总和}。第 \(n\) 层的实体称为\bookkai{服务提供者}，第 \(n+1\) 层的实体称为\bookkai{服务用户}。
+\end{booktext}
+\begin{bookbullets}
+\item \bookkai{协议数据单元}（PDU）：对等层之间传送的数据单位。第 \(n\) 层的 PDU 记为 \(n\)-PDU。各层的 PDU 均由服务数据单元和协议控制信息两部分组成。
+\item \bookkai{服务数据单元}（SDU）：相邻层之间交换的数据单位。第 \(n\) 层的 SDU 记为 \(n\)-SDU。
+\item \bookkai{协议控制信息}（PCI）：用于控制协议操作的信息。第 \(n\) 层的 PCI 记为 \(n\)-PCI。
+\end{bookbullets}
+\begin{booktext}
+每层的 PDU 都有其通俗的名称：物理层的 PDU 称为比特流，数据链路层的 PDU 称为帧，\NetProofContinue%

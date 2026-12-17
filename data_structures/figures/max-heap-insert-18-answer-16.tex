@@ -1,0 +1,22 @@
+\input{figures/heap-tree-vector-tools}
+\begin{tikzpicture}[dsheap]
+\begin{scope}[scale=.86]
+ \DSHeapTree{25,13,10,12,9,{}}
+ \node[heapnode,draw=none]at(h6){};
+ \node[heapnode,dashed,line width=.5bp]at(h6){};
+\end{scope}
+\DSHeapFlowArrow{38}{-5}{插入结点18}{}
+\begin{scope}[xshift=90bp,scale=.86]
+ \DSHeapTree{25,13,10,12,9,18}
+ \DSHeapBox{-4}{-9}{34}{-55}
+\end{scope}
+\DSHeapFlowArrow{126}{-5}{筛选结点10}{}
+\begin{scope}[xshift=195bp,scale=.86]
+ \DSHeapTree{25,13,18,12,9,10}
+ \DSHeapBox{-40}{10}{33}{-55}
+\end{scope}
+\DSHeapFlowArrow{245}{-5}{筛选结点25}{}
+\begin{scope}[xshift=289bp,scale=.86]
+ \DSHeapTree{25,13,18,12,9,10}
+\end{scope}
+\end{tikzpicture}

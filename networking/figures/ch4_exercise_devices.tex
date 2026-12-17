@@ -1,0 +1,46 @@
+% Shared vector primitives for diagrams in IPv4 review exercises.
+\tikzset{
+pics/reviewrouter/.style args={#1/#2}{code={
+\draw[fill=white,line width=.75bp](-11.3,2.3)--(-11.3,-7.6)arc(180:360:11.3 and 5.8)--(11.3,2.3)--cycle;
+\draw[fill=white,line width=.75bp](0,2.3)ellipse(11.3 and 6.1);
+\foreach \a/\b in {-7/4.5,7/4.5,-7/-4.5,7/-4.5}{
+ \draw[-stealth,line width=.78bp,black] (-\a*.6,2.3-\b*.6)--(\a,2.3+\b);}
+\ifnum#2=1
+ \draw[red!87!black,line width=1.2bp](-8.5,5.7)--(8.5,-.7) (-8.5,-.7)--(8.5,5.7);
+\fi
+\node[inner sep=0bp]at(0,-7.2){#1};
+}},
+pics/reviewswitch/.style args={#1}{code={
+\draw[fill=white,line width=.72bp](-15,0)--(0,9)--(15,0)--(0,-9)--cycle;
+\draw[fill=black!5,line width=.72bp](-15,0)--(0,-9)--(0,-18)--(-15,-9)--cycle;
+\draw[fill=white,line width=.72bp](0,-9)--(15,0)--(15,-9)--(0,-18)--cycle;
+\ifnum#1=0
+ \draw[-stealth,line width=.82bp](-6,-1)--(-1,2);
+ \draw[-stealth,line width=.82bp](-6,2.3)--(-1,5.3);
+ \draw[-stealth,line width=.82bp](1,2.8)--(6,-.2);
+ \draw[-stealth,line width=.82bp](1,-2)--(6,-5);
+\else
+ \ifnum#1=2
+ \draw[-stealth,line width=1.1bp](-6,-1)--(-1,3);
+ \draw[-stealth,line width=1.1bp,red!87!black](-2,4.3)--(6,-2.7);
+ \else
+ \draw[-stealth,line width=1.65bp](-6,4.2)--(6,-2.6);
+ \fi
+\fi
+}},
+pics/reviewpc/.style={code={
+\filldraw[fill=black!12](-6.3,1.1)rectangle(6.3,12.2);
+\draw(-4.6,2.9)rectangle(4.6,10.5);
+\filldraw[fill=white](-8.1,-3.8)rectangle(8,-.3);
+\draw[line width=.5bp](4.5,-2.1)--(6.8,-2.1);
+\filldraw[fill=black!93](-10.4,-6)--(10.4,-6)--(7.9,-3)--(-7.9,-3)--cycle;
+}},
+pics/reviewtower/.style={code={
+\filldraw[fill=black!28,line width=.62bp](-8,1)--(-2.5,3.4)--(-2.5,14.3)--(-8,11.6)--cycle;
+\filldraw[fill=black!8,line width=.58bp](-8,11.6)--(-2.5,14.3)--(4,10.8)--(-1.5,8.1)--cycle;
+\filldraw[fill=black!26,line width=.62bp](-2.5,3.4)--(4,.4)--(4,10.8)--(-2.5,14.3)--cycle;
+\draw[fill=white,line width=.47bp](-1.2,4.6)--(2.5,2.7)--(2.5,9.5)--(-1.2,11.4)--cycle;
+\filldraw[fill=black!33,line width=.58bp](-12,-.5)--(-5,-4.1)--(-8.7,-5.6)--(-16.1,-2.3)--cycle;
+\filldraw[fill=white,line width=.58bp](-1,-1)--(5.4,2)--(7.1,-.3)--(.6,-3.8)--cycle;
+}}
+}

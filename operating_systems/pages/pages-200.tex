@@ -1,0 +1,16 @@
+% Source page: pages-199 (last line) and pages-200.
+\bookquestion{\bookkai{在一个分页存储管理系统中，地址空间分页（每页 1KB），物理空间分块，设主存总容量是 256KB，描述主存分配情况的位示图如\bookxref{fig:os-memory-practice-bitmap}{下图}所示（0 表示未分配，1 表示已分配），此时作业调度程序选中一个长为 5.2KB 的作业投入内存。试问：}}\label{ex:os-memory-fundamentals-app-10}
+\osmemoryextext{1）为该作业分配内存后（分配内存时，首先分配低地址的内存空间），请填写该作业的页表内容。}
+\osmemoryextext{2）页式存储管理有无内存碎片存在？若有，会存在哪种内存碎片？为该作业分配内存后，会产生内存碎片吗？若产生，则大小为多少？}
+\osmemoryextext{3）假设一个 64MB 内存容量的计算机，采用页式存储管理（页面大小为 4KB），内存分配采用位示图方式管理，请问位示图将占用多大的内存？}
+\osproofexerciseimage{figures/os-mem-ex10}{fig:os-memory-practice-bitmap}
+\bookquestion{\bookkai{【2013 统考真题】某计算机主存按字节编址，逻辑地址和物理地址都是 32 位，页表项大小为 4B。请回答下列问题：}}\label{ex:os-memory-fundamentals-app-11}
+\osmemoryextext{1）若使用一级页表的分页存储管理方式，逻辑地址结构为}
+\osproofexerciseimage{figures/os-mem-ex11a}{fig:os-memory-practice-one-level-2013}
+\osmemoryextext{\quad 则页的大小是多少字节？页表最大占用多少字节？}
+\osmemoryextext{2）若使用二级页表的分页存储管理方式，逻辑地址结构为}
+\osproofexerciseimage{figures/os-mem-ex11b}{fig:os-memory-practice-two-level-2013}
+\osmemoryextext{\quad 设逻辑地址为 LA，请分别给出其对应的页目录号和页表索引的表达式。}
+\osmemoryextext{3）采用 1）中的分页存储管理方式，一个代码段的起始逻辑地址为 0000 8000H，其长度为 8 KB，被装载到从物理地址 0090 0000H 开始的连续主存空间中。页表从主存 0020 0000H 开始的物理地址处连续存放，如\bookxref{fig:os-memory-practice-page-location-2013}{下图}所示（地址大小自下向上递增）。请计算出该代码段对应的两个页表项的物理地址、这两个页表项中的页框号，以及代码页面 2 的起始物理地址。}
+\osproofexerciseimage{figures/os-mem-ex11c}{fig:os-memory-practice-page-location-2013}
+% Original section 3.1.8 begins here; the first solution crosses the source boundary and is joined in p201.

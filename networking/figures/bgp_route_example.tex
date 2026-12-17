@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.54bp,font=\wdsize{7.4}{9},>=stealth]
+\input{figures/question_devices}
+\node[cloud,cloud puffs=9,cloud puff arc=117,aspect=1.32,fill=black!38,minimum width=104bp,minimum height=76bp,inner sep=0bp]at(-26,47){};
+\node[cloud,cloud puffs=9,cloud puff arc=118,aspect=2.27,fill=black!37,minimum width=71bp,minimum height=40bp,inner sep=0bp]at(139,46){};
+\node[cloud,cloud puffs=7,cloud puff arc=129,aspect=1.71,fill=black!58,minimum width=21bp,minimum height=14bp,inner sep=0bp]at(174,37){X};
+\draw(-71,47)--(-22,73)--(31,47) (-71,47)--(-32,19)--(31,47);
+\draw[dashed](-71,47)--(31,47) (-22,73)--(31,47) (-32,19)--(31,47);
+\draw[line width=1bp](31,47)--(94,47);
+\draw[line width=.85bp,->](94,47) .. controls(123,51) and (148,50) .. (166,42);
+\foreach \x/\y/\k in {-71/47/R4,-22/73/R3,-32/19/R5,31/47/R2,94/47/R1}{\pic[scale=.59]at(\x,\y){router};}
+\foreach \x/\y/\lab in {-73/38/R4,-22/82/R3,-45/22/R5,32/57/R2,90/57/R1,-53/72/AS2,143/63/AS1,-40/41/iBGP,63/40/eBGP,131/41/BGP路由,60/12/边界路由器}{\node[inner sep=0bp]at(\x,\y){\lab};}
+\draw[->](41,19)--(31,42) (81,19)--(93,42);
+\foreach \x/\y/\ang in {5/50/0,14/62/-26,10/36/25,63/50/0}{
+\begin{scope}[shift={(\x,\y)},rotate=\ang]
+\draw[fill=white](-8,-1.7)rectangle(8,1.7);
+\draw[->](-8,0)--(-17,0);
+\end{scope}}
+\node[rotate=-24]at(10,70){iBGP}; \node[rotate=24]at(-4,25){iBGP};
+\draw(-158,84)--(-142,84); \draw[dashed](-158,75)--(-142,75); \draw[line width=1bp](-158,66)--(-142,66);
+\foreach \y/\lab in {84/物理连接,75/iBGP会话,66/eBGP会话}{\node[anchor=west,inner sep=0bp]at(-140,\y){\lab};}
+\fill[black](-167,29)--(-82,46)--(-82,28)--cycle;
+\draw[fill=white](-167,1)rectangle(-88,28);
+\draw(-121,1)--(-121,28) (-167,15)--(-88,15);
+\foreach \x/\y/\lab in {-144/21/前缀匹配,-105/21/下一跳,-144/8/X,-105/8/?}{\node[inner sep=0bp]at(\x,\y){\lab};}
+\draw[fill=white](-144,33)--(-144,42) .. controls(-180,44) and(-182,54)..(-153,59)
+ .. controls(-93,70) and(-57,43)..(-129,42)--cycle;
+\node[inner sep=0bp]at(-128,52){收到“X, AS1, R1”};
+\end{tikzpicture}

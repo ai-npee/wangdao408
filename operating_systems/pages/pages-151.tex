@@ -1,0 +1,40 @@
+% Source page: pages-151
+\begin{booktext}
+此外，\bookbold{同步机制使用不当也可能导致死锁}。例如，进程 A 等待进程 B 发送的消息，而进程 B 又在等待进程 A 的消息。此时，尽管未涉及传统硬件资源，但\bookbold{消息通道或同步对象可被视为一种逻辑资源}，其相互等待同样会使进程无法继续推进，形成死锁。
+\end{booktext}
+\bookpoint{死锁产生的必要条件}\label{point:os-deadlock-conditions}
+\begin{booktext}
+死锁的发生必须\bookbold{同时满足以下四个条件}；只要其中任一条件不成立，死锁就不可能发生。
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{互斥条件}。进程对所分配的资源（如打印机）要求排他性使用，即在一段时间内，某资源只能被一个进程占有；若有其他进程请求该资源，则必须等待。
+\item \bookkai{不可剥夺条件}。进程已获得的资源在使用完毕之前，不能被其他进程强行剥夺，只能由该进程主动释放。
+\item \bookkai{请求并保持条件}。进程在持有至少一个资源的同时，又提出新的资源请求；若该资源已被其他进程占有，则请求进程被阻塞，但对其已占有的资源仍保持不放。
+\item \bookkai{循环等待条件}。存在一个进程集合\(\{\mathrm P_1,\mathrm P_2,\ldots,\mathrm P_n\}\)，其中每个进程 \(\mathrm P_i\) 等待的资源正被下一个进程 \(\mathrm P_{(i+1)\operatorname{mod}(n+1)}\) 占有，从而形成一个循环等待链，如\bookfigref{fig:os-deadlock-circular-wait} 所示。
+\end{booksteps}
+\begin{booktext}
+直观上看，循环等待条件似乎与死锁的定义相同，实则不然。
+
+\bookbold{资源分配图中存在环，并不必然意味着死锁}。其根本原因在于：当某类资源有多个实例时，即使图中存在环，系统仍可能通过资源重分配打破僵局。例如，在\bookfigref{fig:os-deadlock-cycle-not-sufficient} 中，若输出设备有两个实例，进程 \(\mathrm P_0\) 和 \(\mathrm P_K\)（\(K\notin\{0,1,\ldots,n\}\)）各持有一台。当 \(\mathrm P_n\) 请求一台输出设备时，只要 \(\mathrm P_0\) 或 \(\mathrm P_K\) 任一释放其所持有的设备，\(\mathrm P_n\) 即可获得所需资源，从而解除等待环。
+\end{booktext}
+\begin{bookmap}
+\begin{minipage}[t]{172bp}\vspace{0bp}
+\bookfigure{figures/os-02-14}{循环等待}{fig:os-deadlock-circular-wait}
+\end{minipage}\hspace{12bp}%
+\begin{minipage}[t]{172bp}\vspace{0bp}
+\bookfigure{figures/os-02-15}{满足条件但无死锁}{fig:os-deadlock-cycle-not-sufficient}
+\end{minipage}
+\end{bookmap}
+\begin{booktext}
+因此，\bookbold{只有当系统中每类资源均仅有一个实例时}，资源分配图中的环才成为死锁的\bookbold{充分必要条件}；否则，环的存在仅表明系统处于\bookbold{潜在风险状态}，未必实际发生死锁。
+
+\bookbold{区分不可剥夺条件与请求并保持条件}，通过以下例子说明：若你手中持有一个苹果，他人不能强行将其拿走（使你暂时不吃），这体现了不可剥夺条件；若你已持有一个苹果，又去请求第二个苹果，但在获得第二个苹果前拒绝放下第一个，则体现了请求并保持条件。
+\end{booktext}
+\bookpoint{死锁的处理策略}\label{point:os-deadlock-strategies}
+\begin{booktext}
+处理死锁主要有三种策略：一是通过协议预防或避免死锁，确保系统永不进入死锁状态；二是允许死锁发生，但能检测并恢复；三是完全忽略死锁问题，假定其不会出现。其中，第一种策略包含\bookbold{预防死锁}和\bookbold{避免死锁}两种方法；第二种策略包含\bookbold{检测及解除死锁}方法；第三种策略被大多数通用操作系统（如 Linux 和 Windows）所采用。下面简要介绍这些处理方法。
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{预防死锁}。通过设置严格的限制条件，破坏死锁的四个必要条件中的一个或多个，从根本上杜绝死锁的可能。
+\item \bookkai{避免死锁}。在资源动态分配过程中，通过特定算法判断分配后系统是否仍处于安全状态，仅当安全时才允许分配，从而避免进入可能导致死锁的不安全状态。
+\item \bookkai{检测及解除死锁}。不施加任何预防性限制，允许进程自由申请资源；系统定期运行检测%

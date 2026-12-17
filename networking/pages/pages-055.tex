@@ -1,0 +1,34 @@
+% Source page: pages-055
+\NetProofPage
+\booksubsection{零比特填充法}\label{subsec:bit-stuffing}
+\booktrack{HDLC 的比特填充规则（2013）}
+\begin{booktext}
+零比特填充法允许数据帧包含任意数量的比特，并用固定比特串 01111110 作为帧的起始和结束标志，如\bookfigref{fig:bit-stuffing} 所示。为防止数据字段中出现与标志相同的比特序列，发送方在扫描数据时，每遇到 5 个连续的“1”，就在其后自动插入一个“0”，确保数据字段中\bookbold{不会出现 6 个连续的“1”}，避免与帧标志混淆。接收方执行逆操作：每收到 5 个连续的“1”，就自动删除其后的“0”，以恢复原始数据。早期的 HDLC 协议正是采用这种方法来实现透明传输。
+\end{booktext}
+\bookfigure{figures/bit_stuffing}{比特填充过程示例}{fig:bit-stuffing}
+\begin{booktext}
+零比特填充法易于硬件实现，性能优于字节填充法。
+\end{booktext}
+\booksubsection{违规编码法}\label{subsec:framing-code-violation}
+\begin{booktext}
+违规编码法利用物理层编码的冗余特性实现帧定界。例如，在曼彻斯特编码中：比特“1”编码为“高-低”电平对，比特“0”编码为“低-高”电平对。而“高-高”或“低-低”电平对在数据比特中是\bookbold{违规的}（未被采用），因此可借用这些违规编码序列来标识帧的起始或终止。局域网 IEEE 802 标准采用了这种方法（更多介绍见\bookxref{subsec:ethernet-ieee8023}{3.6.2 节}）。违规编码法\bookbold{无须任何填充技术即可实现透明传输}，但仅适用于采用冗余编码的特殊编码环境。
+
+由于字符计数法对计数字段错误极为敏感，而字节填充法在实现上较为复杂且存在兼容性问题，因此目前更常用的组帧方法是零比特填充法和违规编码法。
+\end{booktext}
+\booksubsection{本节习题精选}
+\bookgroup{单项选择题}
+\bookquestion{\bookbold{【2013 统考真题】}HDLC 协议对 01111100 01111110 组帧后，对应的比特串为（\quad）。}
+\par\noindent\hspace*{41bp}（注：HDLC 协议已从最新大纲中删除。）\par
+\bookchoices[mode=two]{01111100 00111110 10}{01111100 01111101 01111110}{01111100 01111101 0}{01111100 01111110 01111101}
+\bookgroup{综合应用题}
+\bookquestion{在一个数据链路协议中使用下列字符编码：}
+\wdrow{\makebox[82bp][l]{A 01000111;}\makebox[82bp][l]{B 11100011;}\makebox[100bp][l]{ESC 11100000;}FLAG 01111110}
+\par\noindent\hangindent=41bp\hangafter=1\hspace*{41bp}在使用下列组帧方法的情况下，说明为传送 4 个字符 A、B、ESC、FLAG 所组织的帧而实际发送的二进制位序列（使用 FLAG 作为首尾标志，ESC 作为转义字符）。\par
+\begin{enumerate}[nosep,label=\arabic*）,leftmargin=57bp,labelwidth=15.4bp,labelsep=0pt,align=left]
+\item 使用字符计数法。
+\item 使用字节填充法。
+\item 使用零比特填充法。
+\end{enumerate}
+\booksubsection{答案与解析}
+\bookgroup{单项选择题}
+\bookquestion{A}

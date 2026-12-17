@@ -1,0 +1,37 @@
+% Source page: pages-297
+\NetProofPage
+\noindent\hangindent=41bp\hangafter=1\hspace*{41bp}（最大段长），图像文件大小为 3MSS，H 访问 S 的往返时间 RTT\(=10\) ms，忽略 HTTP 响应报文的首部开销和 TCP 段传输时延。若 H 已完成域名解析，则从 H 请求与 S 建立 TCP 连接时刻起，到接收到全部内容止，所需的时间至少是（\quad）。\par
+\bookchoices[mode=four]{30ms}{40ms}{50ms}{60ms}
+\bookquestion{【2024 统考真题】若浏览器不支持并行 TCP 连接，使用非持久的 HTTP/1.0 协议请求浏览 1 个 Web 页，该页中引用同一网站上的 7 个小图像文件，则从浏览器为传输 Web 页请求建立 TCP 连接开始，到接收完所有内容为止，所需要的往返时间 RTT 数至少是（\quad）。}
+\bookchoices[mode=four]{4}{9}{14}{16}
+\bookgroup{综合应用题}
+\bookquestion{在浏览器中输入 http://cskaoyan.com 并按回车，直到王道论坛的首页显示在浏览器中，请问在此过程中，按照 TCP/IP 模型，从应用层到网络层都用到了哪些协议？}
+\bookquestion{在如下条件下，计算使用非持续方式和持续方式请求一个 Web 页面所需的时间：}
+\begin{NetPracticeSteps}
+\item 测试的 RTT 的平均值为 150ms，一个 gif 对象的平均发送时延为 35ms。
+\item 一个 Web 页面中有 10 幅 gif 图片，Web 页面的基本 HTML 文件、HTTP 请求报文、TCP 握手报文大小忽略不计。
+\item TCP 三次握手的第三步中捎带一个 HTTP 请求。
+\item 使用非流水线方式。
+\end{NetPracticeSteps}
+\bookquestion{【2011 统考真题】某主机的 MAC 地址为 00-15-C5-C1-5E-28，IP 地址为 10.2.128.100（私有地址）。\bookxref{fig:http-app3-topology}{图 1} 是网络拓扑，\bookxref{fig:http-app3-ethernet-bytes}{图 2} 是该主机进行 Web 请求的一个以太网数据帧前 80B 的十六进制数及 ASCII 码内容。}
+\NetUnnumbered{figures/http_app3_topology}{fig:http-app3-topology}
+\par\addvspace{4bp}\begingroup\centering\booktarget{fig:http-app3-ethernet-bytes}{}%
+\wdsize{7.65}{9.6}\setlength{\tabcolsep}{3.5bp}\renewcommand{\arraystretch}{1.4}%
+\begin{tabular}{|l l l l|}
+\hline
+0000&00 21 27 21 51 ee 00 15&c5 c1 5e 28 08 00 45 00&\verb|.!'!Q... ..^(..E.|\\
+0010&01 ef 11 3b 40 00 80 06&ba 9d 0a 02 80 64 40 aa&\verb|...;@... .....d@.|\\
+0020&62 20 04 ff 00 50 e0 e2&00 fa 7b f9 f8 05 50 18&\verb|b ...P.. ..{...P.|\\
+0030&fa f0 1a c4 00 00 47 45&54 20 2f 72 66 63 2e 68&\verb|......GE T /rfc.h|\\
+0040&74 6d 6c 20 48 54 54 50&2f 31 2e 31 0d 0a 41 63&\verb|tml HTTP /1.1..Ac|\\
+\hline
+\end{tabular}\par\vspace{4bp}{\wdsize{9}{12}图 2\quad 以太网数据帧（前 80B）\par}\endgroup\addvspace{4bp}
+\wdrow{请参考图中的数据回答以下问题。}
+\begin{NetPracticeSteps}
+\item Web 服务器的 IP 地址是什么？该主机的默认网关的 MAC 地址是什么？
+\item 该主机在构造\bookxref{fig:http-app3-ethernet-bytes}{图 2} 的数据帧时，使用什么协议确定目的 MAC 地址？封装该协议请求报文的以太网帧的目的 MAC 地址是什么？
+\item 假设 HTTP/1.1 协议以持续的非流水线方式工作，一次请求-响应时间为 RTT，rfc.html 页面引用了 5 幅 JPEG 小图像。问从发出\bookxref{fig:http-app3-ethernet-bytes}{图 2} 中的 Web 请求开始到浏览器收到全部内容为止，需要多少 RTT？
+\item 该帧封装的 IP 分组经过路由器 R 转发时，需修改 IP 分组头中的哪些字段？
+\end{NetPracticeSteps}
+\wdrow{注：以太网数据帧结构和 IP 分组头结构分别如\bookxref{fig:http-app3-ethernet-header}{图 3} 和\bookxref{fig:http-app3-ip-header}{图 4} 所示。}
+

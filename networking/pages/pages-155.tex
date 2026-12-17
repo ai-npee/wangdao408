@@ -1,0 +1,18 @@
+% Source page: pages-155
+\NetProofPage
+\bookchoices[mode=four]{192.168.1.0/25}{192.168.1.64/26}{192.168.1.96/27}{192.168.1.224/27}
+\bookquestion{位于不同子网的主机之间相互通信时，下列说法中正确的是（\quad）。}
+\bookchoices[mode=vertical]{路由器在转发 IP 数据报时，重新封装源硬件地址和目的硬件地址}{路由器在转发 IP 数据报时，重新封装源 IP 地址和目的 IP 地址}{路由器在转发 IP 数据报时，重新封装目的硬件地址和目的 IP 地址}{源站点可以直接进行 ARP 广播得到目的站点的硬件地址}
+\bookquestion{路由器收到目的 IP 地址为 255.255.255.255 的分组，则路由器的操作是（\quad）。}
+\bookchoices[mode=vertical]{丢弃该 IP 分组}{从所有其他接口转发该 IP 分组}{通过路由表中的默认路由转发该 IP 分组}{通过路由表中的特定主机路由转发该 IP 分组}
+\bookquestion{某以太网中，甲的 IP 地址为 211.71.136.23，子网掩码为 255.255.240.0，已知网关地址为 211.71.136.1。若甲向乙（IP 地址为 211.71.130.25）发送一个 IP 分组，则（\quad）。}
+\bookchoices[mode=vertical]{该分组封装成帧后直接发送给乙，帧中目的 MAC 地址为网关的 MAC 地址}{该分组封装成帧后直接发送给乙，帧中目的 MAC 地址为乙的 MAC 地址}{该分组封装成帧后交由网关转发，帧中目的 MAC 地址为网关的 MAC 地址}{该分组封装成帧后交由网关转发，帧中目的 MAC 地址为乙的 MAC 地址}
+\bookquestion{下列情况需要启动 ARP 请求的是（\quad）。}
+\bookchoices[mode=vertical]{主机需要接收信息，但 ARP 表中没有源 IP 地址与 MAC 地址的映射关系}{主机需要接收信息，但 ARP 表中已有源 IP 地址与 MAC 地址的映射关系}{主机需要发送信息，但 ARP 表中没有目的 IP 地址与 MAC 地址的映射关系}{主机需要发送信息，但 ARP 表中已有目的 IP 地址与 MAC 地址的映射关系}
+\bookquestion{某网络拓扑\bookxref{fig:ch4-ipv4-q45-switch-and-hub}{如下图所示}，H1 与 H2 的默认网关和子网掩码都分别配置为 192.168.3.1 和 255.255.255.0，H3 和 H4 的默认网关和子网掩码都分别配置为 192.168.3.254 和 \hfil\break 255.255.255.128，初始时所有设备的 ARP 缓存均为空。则下列说法中错误的是（\quad）。}
+\NetUnnumbered{figures/ch4_ipv4_q45_switch_and_hub}{fig:ch4-ipv4-q45-switch-and-hub}
+\bookchoices[mode=vertical]{若 H1 向 H3 发送数据，则 H2、H3、H4 都能收到 H1 发来的 ARP 请求报文}{若 H3 向 H1 发送数据，则 H3 能收到 H1 发来的 ARP 响应报文}{若 H1 向 H2 发送数据，则 H2、H3、H4 都能收到 H1 发来的 ARP 请求报文}{若 H3 向 H4 发送数据，则 H3 能收到 H4 发来的 ARP 响应报文}
+\bookquestion{可以动态为主机配置 IP 地址的协议是（\quad）。}
+\bookchoices[mode=four]{ARP}{RARP}{DHCP}{NAT}
+\bookquestion{若某路由器收到一个 TTL 值为 1 的 IP 数据报，则路由器的操作是（\quad）。}
+\bookchoices[mode=vertical]{转发该 IP 数据报}{仅仅丢弃该 IP 数据报}{丢弃该 IP 数据报并向源主机发送类型为终点不可达的 ICMP 差错报告报文}{丢弃该 IP 数据报并向源主机发送类型为时间超过的 ICMP 差错报告报文}

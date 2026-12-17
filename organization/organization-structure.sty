@@ -1,0 +1,91 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{organization-structure}[2026/12/17 Additional semantic owners for Computer Organization]
+\RequirePackage{colortbl}
+\RequirePackage{needspace}
+\usetikzlibrary{decorations.pathreplacing}
+\newcounter{orgcomponent}[wdpoint]
+\newcommand{\orgcomponent}[1]{\booksubpointcounter{orgcomponent}{#1}}
+\newcommand{\orgquestiongroup}[1]{\par\noindent\hspace*{\parindent}\bookkai{\addCJKfontfeatures{FakeBold=1.5}#1}\par\nobreak}
+\newcommand{\orgcpuref}{\bookxref{ch:cpu}{第~\bookrefnumber{ch:cpu}~章“中央处理器”}}
+\newcommand{\orgarrow}{\ensuremath{\to}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\newenvironment{orgbullets}{\begin{itemize}[nosep,label=$\bullet$,leftmargin=31bp,labelwidth=10.4bp,labelsep=0pt,align=left]}{\end{itemize}}
+\newfontfamily\orgcircledfont{FandolSong-Regular.otf}
+\DeclareRobustCommand{\orgfnsymbol}[1]{{\orgcircledfont\ifcase#1\or①\or②\or③\or④\else\number#1\fi}}
+\newif\iforgsectionnotemark
+\DeclareRobustCommand{\orgsectionmark}{\iforgsectionnotemark\footnotemark\fi}
+\newcommand\orgsectionwithnote[3][]{%
+  \begingroup
+  \renewcommand{\thefootnote}{\orgfnsymbol{\value{footnote}}}%
+  \orgsectionnotemarktrue
+  \booksection[#1]{#2\texorpdfstring{\orgsectionmark}{}}%
+  \orgsectionnotemarkfalse
+  \footnotetext{#3}%
+  \endgroup}
+\newcounter{organswer}[subsection]
+\newcommand{\organswer}[2]{\par\stepcounter{organswer}\noindent\hspace*{\parindent}%
+  \makebox[20.4bp][l]{\bookbold{\hyperref[#2]{\ifnum\value{organswer}<10 0\fi\arabic{organswer}.}}}#1\par\nobreak}
+\newcounter{orgcandidate}
+\newcommand{\orgcandidate}[1]{\stepcounter{orgcandidate}\Roman{orgcandidate}.\enspace #1}
+\newcommand{\orgromanitems}[4]{\par\noindent\hspace*{41bp}\setcounter{orgcandidate}{0}%
+  \orgcandidate{#1}\qquad\orgcandidate{#2}\qquad\orgcandidate{#3}%
+  \ifstrempty{#4}{}{\qquad\orgcandidate{#4}}\par}
+\newcounter{orgexample}[chapter]
+\renewcommand{\theorgexample}{\arabic{chapter}.\arabic{orgexample}}
+\newenvironment{orgexample}[1]{\par\noindent\refstepcounter{orgexample}\label{#1}\hspace*{\parindent}%
+  \bookbold{【例~\theorgexample】}\ignorespaces}{\par}
+\newcommand{\orgsolution}{\par\noindent\hspace*{\parindent}\bookkai{解：}\par\nobreak}
+\apptocmd{\bookgroup}{\setcounter{organswer}{0}}{}{}
+\newcommand{\orgwrapped}[1]{\parbox[t]{350bp}{\raggedright #1}}
+\newenvironment{orgromanlist}{\begin{enumerate}[nosep,label=\Roman*.,leftmargin=57bp,labelwidth=16bp,labelsep=0pt,align=left]}{\end{enumerate}}
+\newcommand{\orgquestioncontinues}[1]{\par\noindent\hangindent=41bp\hangafter=1\hspace*{41bp}#1\par}
+\newcounter{orgreview}[section]
+\newcommand{\orgreviewquestion}[1]{\par\addvspace{6bp}\stepcounter{orgreview}\noindent\hspace*{\parindent}\arabic{orgreview}）\bookkai{#1}\par\nobreak}
+\newcounter{orgfaq}[section]
+\newcommand{\orgfaq}[2]{\par\addvspace{7bp}\refstepcounter{orgfaq}\label{#2}\noindent\hspace*{\parindent}\arabic{orgfaq}.\enspace\bookkai{#1}\par\nobreak}
+\newcommand\orgfixedpair{\par\addvspace{3bp}\noindent
+\begin{minipage}[t]{.49\linewidth}\def\orgfixedmode{1}\bookfigure{figures/fixed-point}{定点小数表示}{fig:fixed-fraction}\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\def\orgfixedmode{2}\bookfigure{figures/fixed-point}{定点整数表示}{fig:fixed-integer}\end{minipage}
+\par\addvspace{4bp}}
+\newcommand{\orgromantwo}[4]{%
+ \par\noindent\hspace*{41bp}\setcounter{orgcandidate}{0}%
+ \makebox[179bp][l]{\orgcandidate{#1}}\orgcandidate{#2}%
+ \par\noindent\hspace*{41bp}\makebox[179bp][l]{\orgcandidate{#3}}%
+ \ifstrempty{#4}{}{\orgcandidate{#4}}\par}
+\newcommand\orgalupair{\par\addvspace{3bp}\noindent
+\begin{minipage}[t]{.49\linewidth}\bookfigure{figures/alu-symbol}{ALU 的基本结构}{fig:alu-structure}\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\bookfigure{figures/one-bit-alu}{一位 ALU 结构图}{fig:one-bit-alu}\end{minipage}
+\par\addvspace{4bp}}
+\newcommand{\orginlinefootnote}[2][1]{\begingroup\renewcommand{\thefootnote}{\orgfnsymbol{#1}}\footnote[#1]{#2}\endgroup}
+\newcommand{\orgmaptarget}[2]{\ifcsdef{booktargettop}{\booktargettop{#1}{#2}}{\booktarget{#1}#2}}
+\newcommand{\orgsidecode}[2]{%
+  \begin{minipage}[t]{.48\linewidth}\noindent #1\par\vspace{2bp}%
+  \begingroup\setlength{\fboxsep}{3bp}%
+  \fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}%
+  \VerbatimInput[numbers=left,xleftmargin=16bp,numbersep=6bp,formatcom=\wdsize{7.1}{9.2}]{#2}%
+  \end{minipage}}\endgroup\end{minipage}}
+\DeclareRobustCommand{\orgsubsectionmark}{\iforgsectionnotemark
+  \bookxref{\orgcurrentnotekey}{\textsuperscript{\orgfnsymbol{1}}}\fi}
+\newcommand\orgsubsectionwithnote[3]{%
+  \begingroup
+  \renewcommand{\thefootnote}{\orgfnsymbol{1}}%
+  \def\orgcurrentnotekey{#3-note}%
+  \orgsectionnotemarktrue
+  \booksubsection{#1\texorpdfstring{\orgsubsectionmark}{}}\label{#3}%
+  \orgsectionnotemarkfalse
+  \footnotetext[1]{\booktarget{#3-note}#2}%
+  \endgroup}
+\let\orgbooktable\booktable
+\newcommand{\orgpipeboxed}[1]{%
+ \tikz[baseline=(stage.base)] \node[draw=black!50,line width=.9bp,inner sep=1.1bp,minimum width=22bp](stage){#1};}
+
+\newcommand\orgsectionfntarget[4][]{%
+ \begingroup
+ \renewcommand{\thefootnote}{\orgfnsymbol{1}}%
+ \def\orgcurrentnotekey{#4-note}%
+ \orgsectionnotemarktrue
+ \booksection[#1]{#2\texorpdfstring{\orgsubsectionmark}{}}\label{#4}%
+ \orgsectionnotemarkfalse
+ \footnotetext[1]{\booktarget{#4-note}#3}%
+ \endgroup}
+\endinput

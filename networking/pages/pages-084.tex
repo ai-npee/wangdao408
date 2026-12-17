@@ -1,0 +1,29 @@
+% Source page: pages-084
+\NetProofPage
+\wdrow{\wdoptionbox{179bp}{可以立即发送}\wdoptionbox{200bp}{必须先发送 RTS 帧}}
+\bookquestion{下列几种 CSMA 协议中，（\quad）协议在监听到信道空闲时仍可能不发送。}
+\bookchoices[mode=four]{1-坚持 CSMA}{非坚持 CSMA}{\(p\)-坚持 CSMA}{以上都不是}
+\bookquestion{在 CSMA 的非坚持协议中，当信号忙时，则（\quad）直到介质空闲。}
+\bookchoices[mode=two]{延迟一个固定的时间单位再监听}{继续监听}{延迟一个随机的时间单位再监听}{放弃监听}
+\bookquestion{在 CSMA 的非坚持协议中，当站点监听到总线信道空闲时，它（\quad）。}
+\bookchoices[mode=two]{以概率 \(p\) 传送}{马上传送}{以概率 \(1-p\) 传送}{以概率 \(p\) 延迟一个时间单位后传送}
+\bookquestion{与采用 CSMA/CD 协议的网络相比，令牌环网络更适合的环境是（\quad）。}
+\bookchoices[mode=four]{负载轻}{负载重}{距离远}{距离近}
+\bookquestion{下列关于令牌环网络的描述中，错误的是（\quad）。}
+\bookchoices[mode=vertical]{令牌环网络存在冲突的可能}{同一时刻，环上只有一个节点的数据在传输}{网上所有节点共享网络带宽}{数据从一个节点到另一节点的时间可以计算}
+\bookquestion{下列关于令牌环网络的说法中，错误的是（\quad）。}
+\wdrow{I.\enspace 信道的利用率比较公平}
+\wdrow{II.\enspace 重负载下信道利用率高}
+\wdrow{III.\enspace 节点可以一直持有令牌，直至所要发送的数据传输完毕}
+\wdrow{IV.\enspace 节点只能持有令牌一段固定的时间，对于没有数据要发送的节点也是如此}
+\bookchoices[mode=four]{I、II 和 III}{III}{III 和 IV}{IV}
+\bookquestion{在令牌环网络中，当网络空闲时，环路中（\quad）。}
+\bookchoices[mode=two]{只有令牌帧在循环传递}{只有数据帧在循环传递}{令牌帧和数据帧都在循环传递}{令牌帧和数据帧都不在循环传递}
+\bookquestion{在令牌环网络中，当一个站点收到自己发出去的数据帧后，它将（\quad）。}
+\bookchoices[mode=vertical]{不再转发该帧，并重新产生一个令牌}{不再转发该帧，并等待下一个令牌}{继续转发该帧，并重新产生一个令牌}{继续转发该帧，并等待下一个令牌}
+\bookquestion{在令牌环网络中，当所有站点都有数据帧要发送时，一个站点在最坏情况下等待获得令牌和发送数据帧的时间等于（\quad）。}
+\bookchoices[mode=vertical]{所有站点传送令牌的时间总和}{所有站点传送令牌和发送帧的时间总和}{所有站点传送令牌的时间总和的一半}{所有站点传送令牌和发送帧的时间总和的一半}
+\bookquestion{一条广播信道上连有 4 个站点 a、b、c、d，采用码分复用技术，当 a、b、c 要向 d 发送数据时，设 a 的码片序列为（\(1,-1,1,-1\)），则 b 和 c 的码片序列可以为（\quad）。}
+\bookchoices[mode=two]{（\(-1,1,1,1\)）和（\(-1,-1,-1,1\)）}{（\(-1,-1,1,1\)）和（\(-1,1,-1,1\)）}{（\(-1,1,1,-1\)）和（\(1,1,-1,-1\)）}{（\(-1,-1,-1,-1\)）和（\(1,1,1,1\)）}
+\NetOpenQuestion 站 A、B、C、D 通过 CDMA 共享链路，A、B、C 要向 D 发送数据，A、B、C 的码片\NetCdmaQuestionContinue%
+\NetCdmaQuestionEnd

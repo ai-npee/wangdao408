@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=9.3bp,y=3.65bp,line width=.54bp,font=\wdsize{7.1}{8.5},>=Stealth]
+\draw[->,line width=.69bp](0,0)--(27.2,0);\draw[->,line width=.69bp](0,0)--(0,26.2);
+\foreach \x in {0,2,...,24}{\draw(\x,0)--(\x,.65);\node[anchor=north,inner sep=.85bp]at(\x,-.25){\x};}
+\foreach \y in {0,4,...,24}{\draw(0,\y)--(.31,\y);\node[anchor=east,inner sep=1.7bp]at(0,\y){\y};}
+\node[anchor=south,inner sep=0bp]at(0,27){拥塞窗口cwnd};
+\node[anchor=west,inner sep=0bp]at(26.35,-1.6){传输轮次};
+\draw[dashed,black!76](0,24)--(12,24) (0,16)--(4,16) (0,12)--(17,12) (0,8)--(22,8)
+(4,0)--(4,16) (12,0)--(12,24) (17,0)--(17,12) (21,0)--(21,16) (22,0)--(22,8);
+\draw[line width=.82bp](0,1)--(1,2)--(2,4)--(3,8)--(4,16)--(5,17)--(6,18)--(7,19)--(8,20)--(9,21)--(10,22)--(11,23)--(12,24)--(13,1)--(14,2)--(15,4)--(16,8)--(17,12)--(18,13)--(19,14)--(20,15)--(21,16)--(22,8)--(23,9)--(24,10)--(25,11)--(26,12)--(27,13);
+\foreach \x/\y in {0/1,1/2,2/4,3/8,4/16,5/17,6/18,7/19,8/20,9/21,10/22,11/23,12/24,13/1,14/2,15/4,16/8,17/12,18/13,19/14,20/15,21/16,22/8,23/9,24/10,25/11,26/12}{\fill(\x,\y)circle[radius=1.42bp];}
+\foreach \y/\lab in {16/ssthresh的初始值,12/新的ssthresh值\_1,8/新的ssthresh值\_2}{
+\node[anchor=east,inner sep=.8bp]at(-2.1,\y){\lab};\draw[->](-2.1,\y)--(-1.35,\y);}
+\node[draw,inner sep=2.5bp](slow)at(-3.7,3){慢开始};\draw[->](slow.east)--(-.18,1.12);
+\node[draw,inner sep=2.5bp](slow2)at(9.7,4.6){慢开始};\draw[->](slow2.east)--(12.8,1.18);
+\node[rotate=22]at(7.2,21){拥塞避免};\node[rotate=24]at(18.45,15.1){拥塞避免};\node[rotate=23]at(24,11.4){拥塞避免};
+\node[anchor=west,align=left,inner sep=.8bp]at(13.1,25.7){超时（网络发生拥塞）\\执行慢开始算法};
+\draw[->](12.9,26.9)--(12.12,24.25);
+\node[anchor=west,inner sep=.6bp]at(12.5,18.6){第1次调整ssthresh};
+\draw[->](15.6,17.5)--(16.86,12.25);
+\node[anchor=west,align=left,inner sep=.6bp]at(22.3,18.6){收到3个重复ACK\\执行快恢复算法};
+\draw[->](22.15,18.8)--(21.13,16.23);
+\node[anchor=west,inner sep=.6bp]at(23.25,4.8){第2次调整ssthresh};
+\draw[->](23.2,5.6)--(22.1,7.75);
+\end{tikzpicture}

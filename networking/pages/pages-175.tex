@@ -1,0 +1,52 @@
+% Source page: pages-175
+3 个字节前 6 位相同，因此共同前缀为 \(8+8+6=22\) 位，因为这 4 个地址块的第 1、2 个字节相同，考虑它们的第 3 个字节：\(132=(10000100)_2\)，\(133=(10000101)_2\)，\(134=(10000110)_2\)，\(135=(1000\,0111)_2\)，所以共同的前缀有 22 位，即 1101010000111000100001，聚合的 CIDR 地址块是 212.56.132.0/22。
+\end{booktext}
+\bookquestion{\bookbold{【解答】}}
+\begin{booksteps}
+\item 可以采用划分子网的方法对该公司的网络进行划分。因为该公司包括 5 个部门，所以共需要划分为 5 个子网。
+\item 已知网络地址 192.168.161.0 是一个 C 类地址，所需的子网数为 5，每个子网的主机数为 20～30。子网号的比特数为 3，即最多有 \(2^3=8\) 个可分配的子网，主机号的比特数为 5，因为主机号不能为全 0 或全 1，所以每个子网最多有 \(2^5-2=30\) 个可分配的 IP 地址。\par
+5 个部门子网的子网掩码均为 255.255.255.224，各部门的网络地址与部门主机的 IP 地址范围可分配\bookxref{tab:ch4-ipv4-solution05-subnet-plans}{如下}：
+\end{booksteps}
+{\par\centering\booktarget{tab:ch4-ipv4-solution05-subnet-plans}\wdsize{7.8}{9.3}\setlength\tabcolsep{0bp}\setlength\aboverulesep{0pt}\setlength\belowrulesep{0pt}\renewcommand\arraystretch{1.25}%
+\begin{tabular}{c|c|c}
+\toprule
+\makebox[52bp]{\bookhei{部\qquad 门}}&\makebox[109bp]{\bookhei{部门网络地址}}&\makebox[181bp]{\bookhei{主机 IP 地址范围}}\\
+\midrule
+工程技术部&192.168.161.0&192.168.161.1～192.168.161.30\\
+\midrule
+市场部&192.168.161.32&192.168.161.33～192.168.161.62\\
+\midrule
+客服部&192.168.161.64&192.168.161.65～192.168.161.94\\
+\midrule
+财务部&192.168.161.96&192.168.161.97～192.168.161.126\\
+\midrule
+办公室&192.168.161.128&192.168.161.129～192.168.161.158\\
+\bottomrule
+\end{tabular}\par}
+\bookquestion{\bookbold{【解答】}}
+\begin{booksteps}
+\item 使用 CIDR 时，可能会导致有多个匹配结果，应当从当前匹配结果中选择具有最长网络前缀的路由。下面来一一分析分组 A 与表中这四项的匹配性：\par
+\noindent\hangindent=15bp\hangafter=1 \NetCircled{1} 131.128.56.0/24 与 131.128.55.33 不匹配，因为前 24 位不同。\par
+\noindent\hangindent=15bp\hangafter=1 \NetCircled{2} 131.128.55.32/28 与 131.128.55.33 的前 24 位匹配，只需看后面 4 位是否匹配，32 转换为二进制为 \bookbold{0010} 0000，33 转换为二进制为 \bookbold{0010} 0001，匹配，且匹配了 28 位。\par
+\noindent\hangindent=15bp\hangafter=1 \NetCircled{3} 131.128.55.32/30 与 131.128.55.33 的前 24 位匹配，只需要看后面 6 位是否匹配，32 转换为二进制为 \bookbold{0010 00}00，33 转换为二进制为 \bookbold{0010 00}01，匹配，且匹配了 30 位。\par
+\noindent\hangindent=15bp\hangafter=1 \NetCircled{4} 131.128.0.0/16 与 131.128.55.33 匹配，且匹配了 16 位。\par
+综上，对于分组 A，第 2、3、4 项都能与之匹配，但根据最长网络前缀匹配原则，应该选择网络前缀为 131.128.55.32/30 的表项进行转发，下一跳路由器为 C。\par
+同理，对于分组 B，路由表中第 2、4 项都能与之匹配，但是根据最长网络前缀匹配原则，应该选择第 2 个路由表项转发，下一跳路由器为 B。
+\item 即增加 1 条特定主机路由：网络前缀 131.128.55.33/32；下一跳 A。
+\item 即增加 1 条默认路由：网络前缀 0.0.0.0/0；下一跳 E。
+\item 要划分成 4 个规模尽可能大的子网，需要从主机位中划出 2 位作为子网位（\(2^2=4\)，CIDR 广泛使用之后允许子网位可以全 0 和全 1）。子网掩码均为 11111111 11111111 11111111 11000000，即 255.255.255.192。而地址范围中不能包含主机位全 0 或全 1 的地址。
+\end{booksteps}
+{\par\centering\booktarget{tab:ch4-ipv4-solution06-prefixes}\wdsize{7.8}{9.3}\setlength\tabcolsep{0bp}\setlength\aboverulesep{0pt}\setlength\belowrulesep{0pt}\renewcommand\arraystretch{1.25}%
+\begin{tabular}{c|c|c}
+\toprule
+\makebox[120bp]{\bookhei{子\qquad 网}}&\makebox[57bp]{\bookhei{子 网 掩 码}}&\makebox[159bp]{\bookhei{地 址 范 围}}\\
+\midrule
+131.128.56.0/26&255.255.255.192&131.128.56.1～131.128.56.62\\
+\midrule
+131.128.56.64/26&255.255.255.192&131.128.56.65～131.128.56.126\\
+\midrule
+131.128.56.128/26&255.255.255.192&131.128.56.129～131.128.56.190\\
+\midrule
+131.128.56.192/26&255.255.255.192&131.128.56.193～131.128.56.254\\
+\bottomrule
+\end{tabular}\par}

@@ -1,0 +1,33 @@
+% Source page: pages-058
+\begin{booktext}
+则有 \texttt{2(a+x)=a+n*r+x}，即 \texttt{a=nr-x}。显然从头结点到环的入口点的距离等于 \texttt{n} 倍的环长减去环的入口点到相遇点的距离。因此可设置两个指针，一个指向 \texttt{head}，另一个指向相遇点，两个指针同步移动（均为一次走一步），相遇点即环的入口点。
+\end{booktext}
+\DSAnswerStep{本题代码如下：}
+\begin{bookcode}
+LNode* FindLoopStart(LNode *head){
+    LNode *fast=head, *slow=head;    //设置快慢两个指针
+    while(fast!=NULL&&fast->next!=NULL){
+        slow=slow->next;             //每次走一步
+        fast=fast->next->next;       //每次走两步
+        if(slow==fast) break;       //相遇
+    }
+    if(fast==NULL||fast->next==NULL)
+        return NULL;                //没有环，返回 NULL
+    LNode *p1=head, *p2=slow ;      //分别指向开始点、相遇点
+    while(p1!=p2){
+        p1=p1->next;
+        p2=p2->next;
+    }
+    return p1;                      //返回入口点
+}
+\end{bookcode}
+\DSAnswerStep{当 \texttt{fast} 与 \texttt{slow} 相遇时，\texttt{slow} 肯定没有遍历完链表，故算法的时间复杂度为 $O(n)$，空间复杂度为 $O(1)$。}
+\end{dsanswersteps}
+\bookanswer{【解答】}\label{a:linked-applied-16}
+\begin{dsanswersteps}
+\DSAnswerStep{算法的基本设计思想：}
+\begin{booktext}
+设置快、慢两个指针分别为 \texttt{fast} 和 \texttt{slow}，初始时 \texttt{slow} 指向 \texttt{L}（第一个结点），\texttt{fast} 指向 \texttt{L->next}（第二个结点），之后 \texttt{slow} 每次走一步，\texttt{fast} 每次走两步。当 \texttt{fast} 指向表尾（第 $n$ 个结点）时，\texttt{slow} 正好指向链表的中间点（第 $n/2$ 个结点），即 \texttt{slow} 正好指向链表前半部分的最后一个结点。将链表的后半部分逆置，然后设置两个指针分别指向链表前半部分和后半部分的首结点，在遍历过程中计算两个指针所指结点的元素之和，并维护最大值。
+\end{booktext}
+\DSAnswerStep{本题代码如下：}
+\bookcodefile{listings/linked-pair-sum.c}

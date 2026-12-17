@@ -1,0 +1,32 @@
+% Source page: pages-242; closes question 40 and gives 41–47.
+\DSWrapChoice{$(a,e),(c,e),(b,e),(b,f),(b,d)$}
+\DSLongQuestion{\bookhei{【2020 统考真题】}修改递归方式实现的图的深度优先搜索（DFS）算法，将输出（访问）顶点信息的语句移到退出递归前（执行输出语句后立刻退出递归）。采用修改后的算法遍历有向无环图 $G$，若输出结果中包含 $G$ 中的全部顶点，则输出的顶点序列是 $G$ 的（\quad）。}
+\DSGraphChoices{拓扑有序序列}{逆拓扑有序序列}{广度优先搜索序列}{深度优先搜索序列}
+\DSLongQuestion{\bookhei{【2020 统考真题】}若使用 AOE 网估算工程进度，则下列叙述中正确的是（\quad）。}
+\begingroup\kaishu
+\DSWrapChoices{关键路径是从源点到汇点边数最多的一条路径}{关键路径是从源点到汇点路径长度最长的路径}{增加任意一个关键活动的时间不会延长工程的工期}{缩短任意一个关键活动的时间将会缩短工程的工期}
+\endgroup{}
+\begin{dssidetext}[314bp]
+\DSLongQuestion{\bookhei{【2021 统考真题】}给定\bookxref{fig:topological-order-count-2021-question}{右图}所示有向图，该图的拓扑有序序列的个数是（\quad）。}
+\setcounter{wdoption}{0}
+\wdrow{\wdoptionbox{160bp}{1}\wdoptionbox{105bp}{2}}
+\wdrow{\wdoptionbox{160bp}{3}\wdoptionbox{105bp}{4}}
+\end{dssidetext}%
+\DSSideUnnumbered{98bp}{fig:topological-order-count-2021-question}{\input{figures/topological-order-count-2021-question}}
+\DSLongQuestion{\bookhei{【2021 统考真题】}使用 Dijkstra 算法求\bookxref{fig:dijkstra-2021-question}{下图}中从顶点 1 到其余各顶点的最短路径，将当前找到的从顶点 1 到顶点 2, 3, 4, 5 的最短路径长度保存在数组 \texttt{dist} 中，求出第二条最短路径后，\texttt{dist} 中的内容更新为（\quad）。}
+\begin{bookmap}
+\booktargettop{fig:dijkstra-2021-question}{\input{figures/dijkstra-2021-question}}
+\end{bookmap}
+\DSGraphChoices[four]{$26,3,14,6$}{$25,3,14,6$}{$21,3,14,6$}{$15,3,14,6$}
+\DSLongQuestion{\bookhei{【2022 统考真题】}\bookxref{fig:aoe-slack-2022-question}{下图}是一个有 10 个活动的 AOE 网，时间余量最大的活动是（\quad）。}
+\begin{bookmap}
+\booktargettop{fig:aoe-slack-2022-question}{\input{figures/aoe-slack-2022-question}}
+\end{bookmap}
+\DSGraphChoices[four]{$\mathrm{c}$}{$\mathrm{g}$}{$\mathrm{h}$}{$\mathrm{j}$}
+\DSLongQuestion{\bookhei{【2023 统考真题】}已知无向连通图 $G$ 中各边的权值均为 1。在下列算法中，一定能够求出图 $G$ 中从某顶点到其余各顶点最短路径的是（\quad）。}
+\wdrow{\bookkai{I.\enspace Prim 算法\quad II.\enspace Kruskal 算法\quad III.\enspace 图的广度优先搜索算法}}
+\DSGraphChoices[four]{仅 I}{仅 III}{仅 I、II}{I、II、III}
+\DSLongQuestion{\bookhei{【2025 统考真题】}下列关于图的叙述中，正确的是（\quad）。}
+\setcounter{wdoption}{0}
+\DSWrapChoice{\bookkai{有向图必存在入度为 0 的顶点}}
+\DSWrapChoice{\bookkai{有向无环图的拓扑有序序列存在且唯一}}

@@ -1,0 +1,28 @@
+% Source page: pages-009
+\bookquestion{关于编译程序和解释程序，下列说法中错误的是（\quad）。}\label{ex:compiler-interpreter}
+\bookchoices[mode=vertical]{编译程序和解释程序的作用都是将高级语言程序转换为机器语言程序}{编译程序编译时间较长，运行速度较快}{解释程序方法较简单，运行速度也较快}{解释程序将源程序翻译成机器语言，并且翻译一条以后，立即执行这条语句}
+\bookquestion{只有当程序执行时才将源程序翻译成机器语言，并且一次只能翻译一行语句，边翻译边执行的是（\quad）程序，把汇编语言源程序转换为机器语言程序的过程是（\quad）。}\label{ex:interpret-assemble}
+\orgromanitems{编译}{目标}{汇编}{解释}
+\bookchoices[mode=four]{I、II}{IV、II}{IV、I}{IV、III}
+\bookquestion{下列关于各种级别语言的描述中，错误的是（\quad）。}\label{ex:language-levels}
+\bookchoices[mode=vertical]{可用高级语言和低级语言编写出功能等价的程序}{低级语言的执行效率一般情况下高于高级语言}{机器语言源程序可在机器上直接执行，而高级语言和汇编语言源程序不可以}{汇编语言与机器结构无关}
+\bookquestion{下列关于机器指令和汇编指令的叙述中，错误的是（\quad）。}\label{ex:machine-assembly}
+\bookchoices[mode=vertical]{可以直接用机器语言（机器指令）编写程序}{汇编指令和机器指令都能被计算机直接执行}{汇编语言和机器语言都与计算机系统结构相关}{汇编指令和机器指令一一对应，功能相同}
+\bookquestion{【2015 统考真题】计算机硬件能够直接执行的是（\quad）。}\label{ex:direct-execution}
+\orgromanitems{机器语言程序}{汇编语言程序}{硬件描述语言程序}{}
+\bookchoices[mode=four]{仅 I}{仅 I、II}{仅 I、III}{I、II、III}
+\bookquestion{【2016 统考真题】将高级语言源程序转换为机器级目标代码文件的程序是（\quad）。}\label{ex:machine-level-target}
+\bookchoices[mode=four]{汇编程序}{链接程序}{编译程序}{解释程序}
+\bookquestion{【2019 统考真题】下列关于冯·诺依曼机基本思想的叙述中，错误的是（\quad）。}\label{ex:von-neumann-2019}
+\bookchoices[mode=vertical]{程序的功能都通过中央处理器执行指令实现}{指令和数据都用二进制数表示，形式上无差别}{指令按地址访问，数据都在指令中直接给出}{程序执行前，指令和数据需预先存放在存储器中}
+\bookquestion{【2022 统考真题】将高级语言源程序转换为可执行目标文件的主要过程是（\quad）。}\label{ex:build-2022}
+\bookchoices[mode=two]{预处理\orgarrow{}编译\orgarrow{}汇编\orgarrow{}链接}{预处理\orgarrow{}汇编\orgarrow{}编译\orgarrow{}链接}{预处理\orgarrow{}编译\orgarrow{}链接\orgarrow{}汇编}{预处理\orgarrow{}汇编\orgarrow{}链接\orgarrow{}编译}
+\booksubsection{答案与解析}
+\orgquestiongroup{单项选择题}
+\organswer{D}{ex:complete-system}
+\begin{booktext}
+选项 A 是计算机主机的组成部分，而选项 B、C 只涉及计算机系统的部分内容，都不完整。
+\end{booktext}
+\organswer{A}{ex:von-neumann-operation}
+\begin{booktext}
+冯·诺依曼机的基本工作方式是控制流驱动方式，也就是按照指令的执行序列，依次读取指令，然后根据指令所含的控制信息，调用数据信息进行处理。因此，在执行程序的过程中，始终

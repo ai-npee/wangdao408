@@ -1,0 +1,3 @@
+\tikzset{dsmergeweight/.style={x=1bp,y=1bp,font=\wdsize{7.7}{9},line width=.58bp,mergeleaf/.style={circle,draw,line width=.83bp,fill=white,minimum size=14.8bp,inner sep=.3bp},mergeparent/.style={draw,rectangle,minimum height=9bp,minimum width=18bp,inner sep=.5bp}}}
+\providecommand\DSMergeWeightedLeaf[4]{\node[mergeleaf](#1)at(#2,#3){#4};}
+\providecommand\DSMergeWeightedParent[7]{\node[mergeparent](#1)at(#2,#3){#4};\draw(#1.north)--(#5)(#1.north)--(#6)(#1.north)--(#7);}

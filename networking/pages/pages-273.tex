@@ -1,0 +1,26 @@
+% Source page: pages-273
+\NetProofPage
+\begin{booktext}
+\noindent 务器的迭代查询请求时，\bookbold{要么直接给出所查询的 IP 地址，要么告诉本地域名服务器}：“你下一步应向哪个顶级域名服务器查询”。随后，由本地域名服务器向该顶级域名服务器发起新的查询请求。同样，顶级域名服务器收到请求后，要么直接给出所查询的 IP 地址，要么告诉本地域名服务器下一步应当向哪个权限域名服务器查询。如此逐级查询，直到获得目标 IP 地址，最后由本地域名服务器将结果返回给发起查询的主机，如\booksubfigref{fig:dns-query-comparison}{2}所示。
+\end{booktext}
+\bookfigure{figures/dns_query_comparison}{两种域名解析方式工作原理}{fig:dns-query-comparison}
+\begin{booktext}
+下面举例说明域名解析的过程。假设某客户希望获取主机 y.abc.com 的 IP 地址，整个域名解析过程（最多涉及 8 个 UDP 报文：4 个查询报文和 4 个回答报文）如下：
+\end{booktext}
+\begin{NetCircledSteps}
+\item 客户向其本地域名服务器发送 DNS 请求报文（\bookbold{递归查询}）。
+\item 本地域名服务器收到请求后，先查询本地缓存；若未命中，则以 DNS 客户身份向根域名服务器发送解析请求报文（\bookbold{迭代查询}）。
+\item 根域名服务器收到请求后，识别该域名属于.com 顶级域，返回.com 顶级域名服务器 dns.com 的 IP 地址。
+\item 本地域名服务器向顶级域名服务器 dns.com 发送解析请求报文（\bookbold{迭代查询}）。
+\item 顶级域名服务器 dns.com 收到请求后，识别该域名属于 abc.com 区，返回其权限域名服务器 dns.abc.com 的 IP 地址。
+\item 本地域名服务器向权限域名服务器 dns.abc.com 发送解析请求报文（\bookbold{迭代查询}）。
+\item 权限域名服务器 dns.abc.com 收到请求后，返回 y.abc.com 对应的 IP 地址。
+\item 本地域名服务器将结果保存到本地缓存，并返回给客户。
+\end{NetCircledSteps}
+\begin{booktext}
+为提高 DNS 查询效率并减少互联网上的查询流量，域名服务器广泛使用 \bookkai{DNS 高速缓存}，用于存储近期查询过的域名与 IP 地址的映射。当后续收到相同域名的查询时，服务器可直接从缓存返回结果，无须再次发起完整的解析流程。由于主机名与 IP 地址的映射关系并非永久有效，DNS 缓存中的记录会设置生存时间（TTL），到期后自动失效并被清除。此外，主机端也常维护本地 DNS 缓存，在运行过程中缓存最近访问过的域名。只有当本地缓存未命中时，才会向 DNS 服务器发起查询，从而进一步提升解析速度并减轻网络负载。
+\end{booktext}
+\booksubsection{本节习题精选}
+\bookgroup{单项选择题}
+\bookquestion{域名与（\quad）具有一一对应的关系。}
+\bookchoices[mode=four]{IP 地址}{MAC 地址}{主机}{以上都不是}

@@ -1,0 +1,26 @@
+\item 在微指令的编码中，效率最低的是直接编码方式
+\item 水平型微指令能充分利用数据通路的并行结构
+\end{orgromanlist}
+\bookchoices[mode=four]{I、II}{II、IV}{I、III}{III、IV}
+\bookquestion{下列说法中，正确的是（\quad）。}\label{ex:controllers-q16}
+\begin{orgromanlist}
+\item 微程序控制方式和硬布线控制方式相比较，前者可以使指令的执行速度更快
+\item 若采用微程序控制方式，则可用 \(\mu\)PC 取代 PC
+\item 控制存储器可以用 ROM 元件实现
+\item 指令周期也称 CPU 时钟周期
+\end{orgromanlist}
+\bookchoices[mode=four]{I、III}{II、III}{只有 III}{I、III、IV}
+\bookquestion{通常一条指令对应一个微程序，一个微程序的周期对应一个（\quad）。}\label{ex:controllers-q17}
+\bookchoices[mode=four]{指令周期}{主频周期}{时钟周期}{工作周期}
+\bookquestion{下列部件中属于控制部件的是（\quad）。}\label{ex:controllers-q18}
+\orgromanitems{指令寄存器}{操作控制器}{程序计数器}{状态条件寄存器}
+\bookchoices[mode=four]{I、III、IV}{I、II、III}{I、II、IV}{I、II、III、IV}
+\bookquestion{为了确定下一条微指令的地址，通常采用断定方式，其基本思想是（\quad）。}\label{ex:controllers-q19}
+\bookchoices[mode=vertical]{用程序计数器（PC）来产生后继微指令地址}{用微程序计数器（\(\mu\)PC）来产生后继微指令地址}{\orgwrapped{通过后继微指令地址字段由设计者指定或转移控制字段控制产生后继微指令地址}}{通过指令中指定一个专门字段来控制产生后继微指令地址}
+\bookquestion{\bookxref{fig:microprogrammed-controller-q20}{下图}是某微程序控制器的基本结构，\(\mu\)PC 是一个 8 位寄存器，\(\mu\)IR 是一个 32 位寄存器，一条机器指令平均由 4 条不同的微指令组成（不含取指部分），则下列描述中错误的是（\quad）。}\label{ex:controllers-q20}
+\bookgrid{\orgmaptarget{fig:microprogrammed-controller-q20}{\input{figures/microprogram-controller-question}}}
+\bookchoices[mode=two]{微指令的地址形成方式是增量法}{条件码来自标志寄存器}{最多有 64 条不同的机器指令}{控制存储器的容量为 1KB}
+\bookquestion{【2009 统考真题】相对于微程序控制器，硬布线控制器的特点是（\quad）。}\label{ex:controllers-q21}
+\bookchoices[mode=vertical]{指令执行速度慢，指令功能的修改和扩展容易}{指令执行速度慢，指令功能的修改和扩展难}{指令执行速度快，指令功能的修改和扩展容易}{指令执行速度快，指令功能的修改和扩展难}
+\bookquestion{【2012 统考真题】某计算机的控制器采用微程序控制方式，微指令中的操作控制字段采用字段直接编码法，共有 33 个微命令，构成 5 个互斥类，分别包含 7、3、12、5 和 6 个微命令，则操作控制字段至少有（\quad）。}\label{ex:controllers-q22}
+\bookchoices[mode=four]{5 位}{6 位}{15 位}{33 位}

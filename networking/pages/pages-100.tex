@@ -1,0 +1,25 @@
+% Source page: pages-100
+\NetProofPage
+\bookfigure{figures/vlan_switch_trunk}{利用以太网交换机构成虚拟局域网}{fig:vlan-switch-trunk}
+\booktrack{虚拟局域网的特性（2024）}
+\begin{booktext}
+假定 A 站向 B 站发送帧，交换机 1 根据目的 MAC 地址，识别出 B 属于本交换机管理的 VLAN-10，于是将该帧当作普通以太网帧直接转发。若 A 站向 E 站发送帧，交换机 1 必须将帧转发到交换机 2，此时必须先插入 VLAN 标签，再通过干线链路传输。否则，交换机 2 无法判断该帧应归属哪个 VLAN。因此，\bookbold{干线链路上传输的是 802.1Q 帧}。交换机 2 在向 E 站转发前，会剥离 VLAN 标签，确保 E 站收到的是标准以太网帧。若 A 站向 C 站发送帧（虽同属交换机 1，但分属 VLAN-10 与 VLAN-20），则因二者处于不同的广播域，无法直接通信。此时\bookbold{需借助上层路由器实现跨 VLAN 通信}，或通过\bookbold{支持三层功能的交换机完成第 3 层转发}。
+
+虚拟局域网只是局域网为用户提供的一种逻辑服务，并不是一种新型局域网。
+\end{booktext}
+\booksubsection{本节习题精选}
+\bookgroup{单项选择题}
+\bookquestion{下列以太网中，采用双绞线作为传输介质的是（\quad）。}
+\bookchoices[mode=four]{10Base-2}{10Base-5}{10Base-T}{10Base-F}
+\bookquestion{10Base-T 以太网采用的传输介质是（\quad）。}
+\bookchoices[mode=four]{双绞线}{同轴电缆}{光纤}{微波}
+\bookquestion{就交换技术而言，以太网采用的是（\quad）。}
+\bookchoices[mode=four]{分组交换技术}{电路交换技术}{报文交换技术}{混合交换技术}
+\bookquestion{网卡实现的主要功能在（\quad）。}
+\bookchoices[mode=two]{物理层和数据链路层}{数据链路层和网络层}{物理层和网络层}{数据链路层和应用层}
+\bookquestion{每个以太网卡都有自己的时钟，每个网卡在互相通信时为了知道什么时候一位结束、下一位开始，即具有同样的频率，它们采用了（\quad）。}
+\bookchoices[mode=four]{量化机制}{曼彻斯特机制}{奇偶检验机制}{定时令牌机制}
+\bookquestion{以下关于以太网地址的描述，错误的是（\quad）。}
+\bookchoices[mode=vertical]{以太网地址就是通常所说的 MAC 地址}{MAC 地址也称局域网硬件地址}{MAC 地址是通过域名解析查得的}{以太网地址通常存储在网卡中}
+\bookquestion{下列关于用光纤连接的以太网和用双绞线连接的以太网的说法中，错误的是（\quad）。}
+\bookchoices[mode=vertical]{用集线器连接的双绞线以太网一定工作在半双工状态}{用交换机连接的双绞线以太网可以工作在全双工状态}{光纤以太网主要用于支持点对点通信，目的是扩大以太网的覆盖范围}{光纤以太网也可以选用 CSMA/CD 协议}

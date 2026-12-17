@@ -1,0 +1,22 @@
+\item 2 路组相联映射。当 $\mathrm{s}=64$ 时：访问顺序为 a[0], a[64]; a[0], a[64], $\cdots$；循环 10000 次。因为 a[0] 所在主存块和 a[64] 所在主存块正好相差 8 个主存块，在 2 路组相联映射方式下，除以 4 同余，这两个主存块会映射到同一组，可放在同一组的不同 Cache 行中，不会发生冲突，总缺失次数仅为 2 次，缺失率近似为 0。当 $\mathrm{s}=63$ 时：访问顺序为 a[0], a[63], a[126]; a[0], a[63], a[126], $\cdots$；循环 10000 次。因为 a[63] 所在主存块和 a[126] 所在主存块正好相差 8 个主存块，这两个主存块会映射到同一组，可放在同一组的不同 Cache 行中，而 a[0] 不会发生冲突，总缺失次数仅为 3 次，缺失率近似为 0。
+\end{booksteps}
+\organswer{【解答】}{ex:cache-comprehensive-q04}
+\begin{booksteps}
+\item 每个 Cache 行对应一个标记项，如下\bookxref{tab:cache-exam-tag-contents}{图}所示。
+\bookgrid{\orgmaptarget{tab:cache-exam-tag-contents}{\begin{tabular}{|c|c|c|c|}\hline
+\makebox[18bp]{有效位}&\makebox[16bp]{脏位}&\makebox[50bp]{替换控制位}&\makebox[130bp]{标记位}\\\hline
+\end{tabular}}}
+
+不考虑用于 Cache 一致性维护和替换算法的控制位。地址总长度为 28 位（$2^{28}=256\text{M}$），块内地址为 6 位（$2^6=64$），Cache 块号为 3 位（$2^3=8$），因此标记的位数为 $28-6-3=19$ 位，还需使用一个有效位，因此题中数据 Cache 行的结构如下\bookxref{fig:cache-exam-line-bits}{图}所示。
+\bookgrid{\orgmaptarget{fig:cache-exam-line-bits}{\input{figures/cache-exam-line-bits}}}
+
+数据 Cache 共有 8 行，因此数据 Cache 的总容量为 $8\times(64+20/8)\text{B}=532\text{B}$。
+\item 数组 a 在主存的存放位置及其与 Cache 之间的映射关系如下\bookxref{fig:cache-exam-array-mapping}{图}所示。
+\bookgrid{\orgmaptarget{fig:cache-exam-array-mapping}{\input{figures/cache-exam-array-mapping}}}
+
+数组按行优先方式存放，首地址为 320，数组元素占 4B。a[0][31] 所在的主存块对应的 Cache 行号为 $[(320+(0\times256+31)\times4)\operatorname{div}2^6]\bmod2^3=6$；a[1][1] 所在的主存块对应的 Cache 行号为 $[(320+(1\times256+1)\times4)\operatorname{div}2^6]\bmod2^3=5$。
+
+\bookbold{【另解】}由 1）中可知主存和 Cache 的地址格式如下\bookxref{fig:cache-exam-address-formats}{图}所示。
+\bookgrid{\orgmaptarget{fig:cache-exam-address-formats}{\input{figures/cache-exam-main-and-cache-address}}}
+
+数组按行优先方式存放，首地址为 320，数组元素占 4B。a[0][31] 的地址为 $320+31\times4=1\,1011\,1100_{\mathrm B}$，因此其对应的 Cache 行号为 $110_{\mathrm B}=6$；a[1][1] 的地址为 $320+256\times4+1\times4=

@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.8}{9.4},line width=.52bp,>={Stealth[length=4.3bp,width=3.4bp]}]
+\path[use as bounding box] (0,0) rectangle (418,58);
+\pgfmathsetmacro{\dx}{358/\orgpipewidth}
+\draw[line width=.96bp] (0,0)--(418,0) (0,58)--(418,58);
+\draw (0,14.5)--(418,14.5) (0,29)--(418,29) (60,43.5)--(418,43.5) (60,0)--(60,58);
+\foreach \i in {1,...,\orgpipewidth}{
+  \ifnum\i<\orgpipewidth
+    \draw ({60+\i*\dx},0)--++(0,43.5);
+  \fi
+  \node[inner sep=0] at ({60+(\i-.5)*\dx},36.25){\bfseries\i};
+}
+\node at (30,43.5){指\quad 令};
+\node at (239,50.75){时钟周期};
+\node at (30,21.75){\orgpipefirst};
+\node at (30,7.25){\orgpipesecond};
+\foreach \st [count=\i from 1] in \orgpipeupper{
+  \node[inner sep=0] at ({60+(\i-.5)*\dx},21.75){\st};
+}
+\foreach \st [count=\i from 2] in \orgpipelower{
+  \node[inner sep=0] at ({60+(\i-.5)*\dx},7.25){\st};
+}
+\pgfmathsetmacro{\startx}{60+(\orgpipesrc-.5)*\dx}
+\pgfmathsetmacro{\endx}{\startx+\dx}
+\draw[black!50,line width=.95bp] ({\startx-11.2},16.95) rectangle ++(22.4,9.6) ({\endx-11.2},2.45) rectangle ++(22.4,9.6);
+\draw[->,line width=.45bp] ({\startx+11.2},21.75)--({\endx-12.55},7.25);
+\end{tikzpicture}
+

@@ -1,0 +1,28 @@
+% Source page: pages-292; the four offered red-black tree shapes.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.7}{9.1},every node/.style={inner sep=.3bp}]
+\input{figures/red-black-figure-tools}
+\begin{scope}
+\node at(-18,16){A.};
+\node[rbblack](a)at(0,0){3};\node[rbblack](b)at(-16,-20){2};\node[rbblack](c)at(17,-20){5};
+\node[rbgray](d)at(-23,-42){1};\node[rbgray](e)at(9,-42){4};
+\draw(d)--(b)--(a)--(c)--(e);
+\end{scope}
+\begin{scope}[shift={(80,0)}]
+\node at(-17,16){B.};
+\node[rbblack](a)at(0,0){3};\node[rbblack](b)at(-14,-20){1};\node[rbblack](c)at(14,-20){4};
+\node[rbgray](d)at(-22,-42){2};\node[rbgray](e)at(22,-42){5};
+\draw(d)--(b)--(a)--(c)--(e);
+\end{scope}
+\begin{scope}[shift={(160,0)}]
+\node at(-18,16){C.};
+\node[rbblack](a)at(0,0){2};\node[rbgray](b)at(-16,-20){1};\node[rbgray](c)at(16,-20){4};
+\node[rbblack](d)at(5,-42){3};\node[rbblack](e)at(28,-42){5};
+\draw(b)--(a)--(c)--(d) (c)--(e);
+\end{scope}
+\begin{scope}[shift={(264,0)}]
+\node at(-26,16){D.};
+\node[rbblack](a)at(0,15){4};\node[rbgray](b)at(-12,-6){3};\node[rbblack](c)at(14,-6){5};
+\node[rbblack](d)at(-21,-27){2};\node[rbgray](e)at(-30,-50){1};
+\draw(e)--(d)--(b)--(a)--(c);
+\end{scope}
+\end{tikzpicture}

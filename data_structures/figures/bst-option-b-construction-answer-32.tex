@@ -1,0 +1,9 @@
+% Source page: pages-300; BST construction demonstrates option B is wrong.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.75}{9},every node/.style={inner sep=.4bp}]
+\input{figures/tree-stage-outline-tools}
+\node[outline tree node]at(0,0){4};
+\outlinedstage{36}{0}{4/0/0,5/16/-25}{4/5}
+\outlinedstage{95}{0}{4/0/0,1/-16/-25,5/16/-25}{4/1,4/5}
+\outlinedstage{161}{0}{4/0/0,1/-16/-25,5/16/-25,2/0/-50}{4/1,4/5,1/2}
+\outlinedstage{224}{0}{4/0/0,1/-16/-25,5/16/-25,2/0/-50,3/16/-75}{4/1,4/5,1/2,2/3}
+\end{tikzpicture}

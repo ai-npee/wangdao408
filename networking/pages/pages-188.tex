@@ -1,0 +1,37 @@
+% Source page: pages-188
+后，可本地计算全局最优路径，收敛过程通常较快且无环；\NetCircled{3} 链路状态报文仅包含本节点的直连链路信息，单个报文大小与网络总规模无关，因此在大型网络中具有更好的可扩展性。
+
+两种路由算法的\bookbold{比较}：\NetCircled{1} 在\bookbold{距离-向量算法}中，每个节点仅与直接邻居交换信息，发送的是完整的距离向量（大小与节点数成正比），通信开销较大；\NetCircled{2} 在\bookbold{链路状态算法}中，每个节点通过洪泛方式向全网广播自身直连链路的状态，但每条报文仅包含局部信息，总体扩展性更好。
+
+典型的链路状态算法是 \bookbold{OSPF} 算法。
+\end{booktext}
+\booksubsection{分层次的路由选择协议}\label{subsec:hierarchical-routing-protocols}
+\begin{booktext}
+互联网采用的是自适应的分布式路由选择协议。由于互联网规模非常庞大，且许多联网单位不愿对外暴露其内部网络细节，因此采用了\bookbold{分层次}的路由选择协议。
+
+为此，整个互联网被划分为多个较小的\bookkai{自治系统}（Autonomous System，AS）。每个自治系统在对外通信时，表现为一个\bookbold{单一且一致的路由选择策略}。自治系统的管理者有权自主决定在其内部使用何种路由选择协议（如 RIP 或 OSPF）。
+
+基于此，互联网的路由选择协议被划分为两大类。
+\end{booktext}
+\bookpoint{内部网关协议（Interior Gateway Protocol，IGP）}
+\begin{booktext}
+内部网关协议用于自治系统内部的路由选择，与其他自治系统所采用的协议无关。目前这类路由选择协议使用得最多，如 RIP 和 OSPF。
+\end{booktext}
+\bookpoint{外部网关协议（External Gateway Protocol，EGP）}
+\begin{booktext}
+当源主机和目的主机位于不同的自治系统中（这两个自治系统可能使用不同的 IGP），数据报在到达某一自治系统边界时，就需要借助一种协议将路由信息传递到另一个自治系统。这类协议称为外部网关协议。当前广泛使用的外部网关协议是 BGP-4。
+
+自治系统之间的路由选择也称\bookkai{域间路由选择}，自治系统内部的路由选择也称\bookkai{域内路由选择}。
+
+\bookfigref{fig:autonomous-systems-link}是两个自治系统互连的示意图。每个自治系统可以自行选择内部使用的网关协议（如 RIP 或 OSPF）。但每个自治系统都至少有一个或多个边界路由器（\bookxref{fig:autonomous-systems-link}{图中}的 R1 和 R2），这些路由器除运行本系统的内部网关协议外，还需运行外部网关协议（如 BGP-4）。
+\end{booktext}
+\bookfigure{figures/autonomous_systems_link}{两个自治系统互连的示意图}{fig:autonomous-systems-link}
+\booksubsection{路由信息协议}\label{subsec:rip}
+\begin{booktext}
+路由信息协议（Routing Information Protocol，RIP）是内部网关协议（IGP）中最早得到广泛应用的协议之一。RIP 是一种\bookbold{分布式的、基于距离向量}的路由选择协议。
+\end{booktext}
+\bookpoint{RIP 的规定}
+\begin{booksteps}
+\item RIP 使用\bookkai{跳数}（Hop Count，也称\bookkai{距离}）来衡量到达目的网络的远近。规定从一个路由器到其直连网络的距离为 1；每经过一个路由器，跳数加 1。
+\item RIP 认为“好”的路由就是所经路由器数量最少的路径，即\bookbold{跳数最少}。
+\end{booksteps}

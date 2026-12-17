@@ -1,0 +1,13 @@
+% Captionless source tables in exercises. Keep the link target attached to the table's top.
+\newcommand\osprocessgrid[3]{%
+  \bookgrid{\booktargettop{#1}{%
+    \begin{tabular}{@{}C{42bp}|C{#2}|C{42bp}@{}}\toprule
+      \bookhei{进 程 名}&\bookhei{到达时间/h}&\bookhei{运行时间/h}\\\hline
+      #3\bottomrule
+    \end{tabular}%
+  }}%
+}
+% Use the same ownership for captionless tables with more general columns.
+\newcommand\osanchoredgrid[2]{\bookgrid{\booktargettop{#1}{#2}}}
+% Natural hanging body in a continued exercise stem.
+\newenvironment{oscontinuestem}{\par\begingroup\leftskip=41bp\noindent}{\par\endgroup}

@@ -1,0 +1,22 @@
+% Source page: pages-286; minimum-node AVL trees from T_1 to T_h.
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.7}{9},every node/.style={inner sep=.5bp}]
+\tikzset{tn/.style={draw,circle,minimum size=14bp,inner sep=0bp,line width=.67bp}}
+\node[tn]at(0,0){};\node at(0,12){$T_1$};
+\begin{scope}[shift={(28,0)}]
+\node[tn](a)at(0,0){};\node[tn](b)at(13,-19){};\draw(a)--(b);\node at(0,12){$T_2$};
+\end{scope}
+\begin{scope}[shift={(82,0)}]
+\node[tn](a)at(0,0){};\node[tn](b)at(-13,-19){};\node[tn](c)at(15,-19){};
+\node[tn](d)at(27,-38){};\draw(b)--(a)--(c)--(d);\node at(0,12){$T_3$};
+\end{scope}
+\begin{scope}[shift={(155,0)}]
+\node[tn](a)at(0,0){};\node[tn](b)at(-19,-18){};\node[tn](c)at(19,-18){};
+\node[tn](d)at(-10,-37){};\node[tn](e)at(9,-37){};\node[tn](f)at(32,-37){};\node[tn](g)at(43,-55){};
+\draw(d)--(b)--(a)--(c)--(e) (c)--(f)--(g);\node at(0,12){$T_4$};
+\end{scope}
+\begin{scope}[shift={(247,0)}]
+\node[tn](a)at(0,0){};\node[draw,minimum width=21bp,minimum height=12bp,line width=.67bp](b)at(-15,-21){$T_{h-2}$};
+\node[draw,minimum width=21bp,minimum height=12bp,line width=.67bp](c)at(16,-21){$T_{h-1}$};
+\draw(a)--(b) (a)--(c);\node at(0,12){$T_h$};
+\end{scope}
+\end{tikzpicture}

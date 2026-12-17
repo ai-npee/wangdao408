@@ -1,0 +1,16 @@
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={font=\fontsize{7.8bp}{9bp}\selectfont,inner sep=1bp}]
+\draw[line width=1bp](0,0)rectangle(300,24);
+\foreach \i/\name/\abbr/\len in {
+  0/标志/F/01111110,
+  1/地址/A/8 位,
+  2/控制/C/8 位,
+  3/数据/I/{\(N\) 位（可变）},
+  4/帧检验序列/FCS/16 位,
+  5/标志/F/01111110
+  }{
+  \ifnum\i>0 \draw[line width=.75bp](50*\i,0)--(50*\i,24);\fi
+  \node at(50*\i+25,30){\name};
+  \node at(50*\i+25,17.2){\abbr};
+  \node at(50*\i+25,6.1){\len};
+}
+\end{tikzpicture}%

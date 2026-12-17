@@ -1,0 +1,19 @@
+% Source page: pages-022
+\NetProofPage
+\booktrack{应用层数据的逐层封装过程（2021）}
+\begin{booktext}
+最后，简单介绍使用协议栈进行通信的过程，如\bookfigref{fig:protocol-stack-process} 所示。每个协议栈的顶端是一个面向用户的接口。用户首先将数据交给本主机的应用层，应用层加上必要的控制信息，组成应用层的 PDU；然后下放到传输层，作为传输层的 SDU，加上传输层的 PCI，组成传输层的 PDU；接着下放到网络层，组成网络层的 SDU，加上网络层的 PCI，再次组成网络层的 PDU；继续下放到数据链路层……如此层层下放，层层封装，最终形成的数据帧（或数据包）经过物理链路传输。到达接收方节点后，协议栈逆向逐层拆开“包裹”，并将收到的数据递交给用户。
+\end{booktext}
+\bookfigure{figures/protocol_stack_process}{协议栈的通信过程示例}{fig:protocol-stack-process}
+\booksubsection{本节习题精选}
+\NetSingleHeading
+\bookquestion{下列选项中，不属于对网络模型进行分层的目标的是（\quad）。}
+\bookchoices[mode=two]{提供标准语言}{定义功能执行的方法}{定义标准界面}{增加功能之间的独立性}
+\bookquestion{将用户数据分成一个个数据块传输的优点不包括（\quad）。}
+\bookchoices[mode=vertical]{减少延迟时间}{提高错误控制效率}{使得多个应用更公平地使用共享通信介质}{有效数据在协议数据单元（PDU）中所占比例更大}
+\bookquestion{协议是指在（\quad）之间进行通信的规则或约定。}
+\bookchoices[mode=two]{同一节点的上下层}{不同节点}{相邻实体}{不同节点对等实体}
+\bookquestion{OSI 参考模型中的实体指的是（\quad）。}
+\bookchoices[mode=two]{实现各层功能的规则}{上下层之间进行交互时所要的信息}{各层中实现该层功能的软件或硬件}{同一节点中相邻两层相互作用的地方}
+\bookquestion{在 OSI 参考模型中，第 \(n\) 层与它之上的第 \(n+1\) 层的关系是（\quad）。}
+\bookchoices[mode=vertical]{第 \(n\) 层为第 \(n+1\) 层提供服务}{第 \(n+1\) 层为从第 \(n\) 层接收的报文添加一个报头}{第 \(n\) 层使用第 \(n+1\) 层提供的服务}{第 \(n\) 层和第 \(n+1\) 层相互没有影响}

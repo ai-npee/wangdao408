@@ -1,0 +1,48 @@
+% Source page: pages-280; BST insertion, construction and the three deletion cases.
+\begin{booktext}
+二叉排序树插入操作的算法描述如下：
+\end{booktext}
+\begin{dsbalancedcode}
+int BST_Insert(BiTree &T,KeyType k){
+    if(T==NULL){             //原树为空，新插入的记录为根结点
+        T=(BiTree)malloc(sizeof(BSTNode));
+        T->data=k;
+        T->lchild=T->rchild=NULL;
+        return 1;            //返回 1，插入成功
+    }
+    else if(k==T->data)      //树中存在相同关键字的结点，插入失败
+        return 0;
+    else if(k<T->data)       //插入 T 的左子树
+        return BST_Insert(T->lchild,k);
+    else                     //插入 T 的右子树
+        return BST_Insert(T->rchild,k);
+}
+\end{dsbalancedcode}
+\bookpoint{二叉排序树的构造}
+\booktrack{构造二叉排序树的过程（2020）}
+\begin{booktext}
+从一棵空树开始，依次将给定元素插入二叉排序树的合适位置（重复关键字将被忽略）。设插入的关键字序列为 $\{45,24,53,45,12,24\}$，则生成的二叉排序树如\bookfigref{fig:bst-construction-stages} 所示。
+\end{booktext}
+\bookfigure{figures/bst-construction-stages}{二叉排序树的构造过程}{fig:bst-construction-stages}
+\begin{booktext}
+构造二叉排序树的算法描述如下：
+\end{booktext}
+\begin{dsbalancedcode}
+void Creat_BST(BiTree &T,KeyType str[],int n){
+    T=NULL;            //初始时 T 为空树
+    int i=0;
+    while(i<n){        //依次将每个关键字插入二叉排序树
+        BST_Insert(T,str[i]);
+        i++;
+    }
+}
+\end{dsbalancedcode}
+\bookpoint{二叉排序树的删除}\label{pt:bst-deletion}
+\begin{booktext}
+在二叉排序树中删除一个结点时，不能把以该结点为根的子树都删除，而必须将该结点从存储结构中摘下，并重新连接因删除操作而断裂的链表，同时确保整棵树仍满足二叉排序树的性质。删除操作需根据被删结点的不同情况分别处理，具体分为以下三种情形：
+\begin{dsgraphcircledsteps}
+\item\booktarget{step:bst-delete-leaf} 若被删结点 $z$ 是叶结点，则{\wdsemikai\bfseries 直接删除}即可，不会破坏二叉排序树的性质。
+\item\booktarget{step:bst-delete-one-child} 若结点 $z$ 仅有一棵非空子树（左子树或右子树），则将其唯一的子树{\wdsemikai\bfseries 上移}，作为 $z$ 的父结点的新子树，从而{\wdsemikai\bfseries 替代} $z$ 的位置。
+\item 若结点 $z$ 同时具有左右两棵子树，则可用 $z$ 的{\wdsemikai\bfseries 直接后继或直接前驱}（分别为中序遍历中的下一个或上一个结点）来替代 $z$。替换完成后，再从树中删除该直接后继（或前驱）。由于直接后继（或前驱）至多只有一个子树，这样就转化为第\bookxref{step:bst-delete-leaf}{\bookcircled{1}}或第\bookxref{step:bst-delete-one-child}{\bookcircled{2}}种情况。
+\end{dsgraphcircledsteps}
+\end{booktext}

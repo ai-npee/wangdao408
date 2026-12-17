@@ -1,0 +1,27 @@
+\begin{booktext}
+由此可见，\bookbold{主存块号的低 $c$ 位即为其对应的 Cache 行号}。
+
+为标识来源，每个 Cache 行设置一个长度为 $t=m-c$ 的\bookbold{标记}。当某主存块调入 Cache 后，将其块号的高 $t$ 位存入对应 Cache 行的标记字段中，如\booksubfigref{fig:cache-direct-mapping}{1}所示。
+\end{booktext}
+\bookfigure{figures/cache-direct-mapping}{Cache 和主存之间的直接映射方式}{fig:cache-direct-mapping}
+\begin{booktext}
+直接映射的地址结构如下
+\end{booktext}
+\bookgrid{\orgmaptarget{tab:cache-direct-address}{\begin{tabular}{|c|c|c|}\hline
+\makebox[68bp]{标记}&\makebox[73bp]{Cache 行号}&\makebox[62bp]{块内地址}\\\hline
+\end{tabular}}}
+\begin{booktext}
+CPU 访存过程：根据访存地址中间的 $c$ 位确定 Cache 行，将该 Cache 行中的标记与主存地址的高 $t$ 位进行比较，若标记相等且有效位为 1，则 \bookbold{Cache 命中}，根据地址低位的块内地址从该 Cache 行中读取数据；若标记不等或有效位为 0，则 \bookbold{Cache 未命中}，CPU 需从主存读取该地址所在块，将其装入对应 Cache 行，\bookbold{置有效位为 1，更新标记为地址高 $t$ 位}，并将所需数据送至 CPU。
+\end{booktext}
+\bookpoint{全相联映射}
+\begin{booktext}
+主存中的每一块可以装入 Cache 中的\bookbold{任何位置}，如\bookfigref{fig:cache-full-mapping}所示。每行的标记用于指出该行来自主存的哪一块，因此 CPU 访存时需要与所有 Cache 行的标记进行比较。优点：\bookcircled{1} Cache 块的冲突概率低，只要有空闲 Cache 行，就不会发生冲突；\bookcircled{2} 空间利用率高；\bookcircled{3} 命中率高。缺点：\bookcircled{1} 标记的比较速度较慢；\bookcircled{2} 实现成本较高，通常需采用按内容寻址的相联存储器。
+\end{booktext}
+\bookfigure{figures/cache-full-mapping}{Cache 和主存之间的全相联映射方式}{fig:cache-full-mapping}
+\begin{booktext}
+全相联映射的地址结构如下
+\end{booktext}
+\bookgrid{\orgmaptarget{tab:cache-full-address}{\begin{tabular}{|c|c|}\hline
+\makebox[151bp]{标记}&\makebox[59bp]{块内地址}\\\hline
+\end{tabular}}}
+

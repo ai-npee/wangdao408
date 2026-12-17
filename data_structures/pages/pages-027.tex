@@ -1,0 +1,20 @@
+% Source page: pages-027. Previous code is singly owned in pages-026.
+\DSAnswerStep{上述算法中三个 \texttt{Reverse} 函数的时间复杂度分别为 $O(p/2)$、$O((n-p)/2)$ 和 $O(n/2)$，故所设计的算法的时间复杂度为 $O(n)$，空间复杂度为 $O(1)$。}
+\end{dsanswersteps}
+\begin{booktext}
+【另解】借助辅助数组来实现。算法思想：创建大小为 $p$ 的辅助数组 S，将 R 中前 $p$ 个整数依次暂存在 S 中，同时将 R 中后 $n-p$ 个整数左移，然后将 S 中暂存的 $p$ 个数依次放回到 R 中的后续单元。时间复杂度为 $O(n)$，空间复杂度为 $O(p)$。
+\end{booktext}
+\bookanswer{【解答】}\label{a:sequential-applied-11}
+\begin{dsanswersteps}
+\DSAnswerStep{算法的基本设计思想如下。}
+\begin{booktext}
+分别求两个升序序列 $A$、$B$ 的中位数，设为 $a$ 和 $b$，求序列 $A$、$B$ 的中位数过程如下：
+\begin{bookcircledsteps}
+\item 若 $a=b$，则 $a$ 或 $b$ 为所求中位数，算法结束。
+\item 若 $a<b$，则舍弃序列 $A$ 中较小的一半，同时舍弃序列 $B$ 中较大的一半，要求两次舍弃的长度相等。
+\item 若 $a>b$，则舍弃序列 $A$ 中较大的一半，同时舍弃序列 $B$ 中较小的一半，要求两次舍弃的长度相等。
+\end{bookcircledsteps}
+在保留的两个升序序列中，重复过程\bookcircled{1}、\bookcircled{2}、\bookcircled{3}，直到两个序列中均只含一个元素时为止，较小者为所求的中位数。
+\end{booktext}
+\DSAnswerStep{本题代码如下：}
+\bookcodefile[commandchars=¤«»]{listings/median-search.c}

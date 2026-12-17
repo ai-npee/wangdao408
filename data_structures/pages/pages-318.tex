@@ -1,0 +1,43 @@
+% Source page: pages-318; hash function construction and collision definition.
+面，由于冲突总是不可避免的，因此还需设计有效的冲突处理方法。
+
+{\kaishu 散列表（也称哈希表）：}一种根据关键字直接进行访问的数据结构。它建立了关键字到存储地址的直接映射。
+
+在理想情况下，对散列表进行查找的时间复杂度为 $O(1)$，即与表中元素的个数无关。下面将分别介绍常用的散列函数和处理冲突的方法。
+\end{booktext}
+\booksubsection{散列函数的构造方法}\label{subsec:hash-function-construction}
+\begin{booktext}
+在构造散列函数时，必须注意以下几点：
+\begin{booksteps}
+\item 散列函数的定义域必须包含全部关键字，而值域的范围则取决于散列表的大小。
+\item 散列函数计算出的地址应尽可能均匀地分布在整个地址空间，以有效减少冲突。
+\item 散列函数应尽量简单，能在较短时间内计算出任意关键字对应的散列地址。
+\end{booksteps}
+下面介绍常用的散列函数。
+\end{booktext}
+\bookpoint{直接定址法}
+\begin{booktext}
+直接取关键字的某个线性函数值作为散列地址，其散列函数为
+\[H(\mathrm{key})=\mathrm{key}\qquad\text{或}\qquad H(\mathrm{key})=a\cdot\mathrm{key}+b\]
+其中，$a$ 和 $b$ 是常数。该方法计算最简单，且不会产生冲突，适用于关键字分布基本连续的情形。若关键字分布稀疏、空位较多，则会造成存储空间的浪费。
+\end{booktext}
+\bookpoint{除留余数法}\label{pt:hash-modulo}
+\begin{booktext}
+这是最简单且最常用的散列函数构造方法。设散列表长度为 $m$，选取一个不超过 $m$ 且尽可能接近 $m$ 的质数 $p$，通过以下公式将关键字映射为散列地址：
+\[\booktarget{eq:hash-modulo-function}H(\mathrm{key})=\mathrm{key}\mathbin{\%}p\]
+除留余数法的关键在于合理选择 $p$，使得不同关键字经该函数映射后能近似等概率地落在散列空间的各个位置，从而尽可能减少冲突。
+\end{booktext}
+\bookpoint{数字分析法}
+\begin{booktext}
+设关键字是 $r$ 进制数，其各位上的数码（共 $r$ 种）出现的频率可能不同：某些数位上数码分布较为均匀，各种数码出现的机会接近均等；而另一些数位上分布不均，仅有少数几种数码频繁出现。此时应选取那些数码分布较为均匀的数位，以其组合构成散列地址。该方法适用于已知且固定的关键字集合，若关键字集合发生变化，则需重新构造新的散列函数。
+\end{booktext}
+\bookpoint{平方取中法}
+\begin{booktext}
+顾名思义，该方法取关键字平方值的中间几位作为散列地址。具体取多少位根据散列表大小和关键字范围确定。由于平方运算与关键字的每位都有关系，因此使得散列地址的分布较为均匀。该方法适用于关键字的各位取值分布不均或关键字本身位数较少的情形。
+
+在不同应用场景下，各类散列函数的性能表现各异，因此不能笼统地说某种方法最优。实际选择时，应根据关键字集合的特性合理选用散列函数的构造方法。
+\end{booktext}
+\booksubsection{处理冲突的方法}\label{subsec:hash-collision-resolution}
+\begin{booktext}
+应当注意到，\textbf{任何散列函数都无法绝对避免冲突}。因此，必须设计有效的冲突处理机制，即为发生冲突的关键字寻找下一个可用的散列地址。设 $H_i$ 表示第 $i$ 次探测所得的散列地址。若初始地址 $H_0=H(\mathrm{key})$发生冲突，则尝试 $H_1$；若 $H_1$ 仍冲突，则继续计算 $H_2$，以此类推，直到找到首个不发生冲突的地址 $H_k$，该地址即为关键字在散列表中的最终存储位置。
+\end{booktext}

@@ -1,0 +1,8 @@
+\input{figures/heap-tree-vector-tools}
+\begin{tikzpicture}[dsheap]
+\DSHeapTree{87,45,78,32,17,65,53,09}
+\foreach \v[count=\i from 0] in {87,45,78,32,17,65,53,09}{
+ \draw[line width=.55bp]({57+11.7*\i},-43.6) rectangle ({57+11.7*(\i+1)},-21.6);
+ \node at ({57+11.7*(\i+.5)},-32.6){\v};
+}
+\end{tikzpicture}

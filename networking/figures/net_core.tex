@@ -1,0 +1,22 @@
+% Source page: pages-002
+\begin{tikzpicture}[x=1bp,y=1bp,every node/.style={font=\fontsize{7.5bp}{9bp}\selectfont,inner sep=2bp},line width=.7bp,
+pics/pc/.style={code={
+\filldraw[fill=black!20,draw=black!25] (-4,-2) -- (4,-2) -- (5,-5) -- (-5,-5) -- cycle;
+\filldraw[fill=black!18,draw=black!30] (-3.5,-1.5)rectangle(3.5,4);
+\fill[white] (-2.5,-.5)rectangle(2.5,3);
+\draw[black!55,line width=.5bp](-4,-4)--(4,-4);
+}},pics/router/.style={code={
+\filldraw[fill=black!12] (0,-1.3)ellipse[x radius=5.7,y radius=3.3];
+\filldraw[fill=black!8] (0,.4)ellipse[x radius=5.7,y radius=3.3];
+}},pics/cloudlet/.style={code={
+\path[draw,fill=black!22,line join=round] (-8,0)..controls(-10,2)and(-7,3)..(-6,2.8)..controls(-7,5)and(-2,6)..(-1,4.7)..controls(1,7)and(6,5.4)..(5,3.9)..controls(9,4.5)and(10,2)..(7,1.3)..controls(10,-1)and(7,-2.8)..(5,-2.4)..controls(6,-4)and(1,-5.1)..(-1,-3.6)..controls(-4,-5)and(-8,-3.6)..(-7,-2.3)..controls(-10,-2.6)and(-11,-.4)..(-8,0)--cycle;
+}}]
+\draw (0,0)ellipse[x radius=109,y radius=53];
+\draw (0,0)ellipse[x radius=68,y radius=28];
+\node[draw,line width=.5bp] at (1,40) {互联网的边缘部分};
+\node at (5,0) {互联网的核心部分};
+\foreach \P in {(-69,26),(-90,4),(-61,-25),(-8,-38),(62,-27),(86,0),(62,28)}{\pic at \P {pc};}
+\foreach \P in {(-29,9),(-40,-10),(7,-19),(29,13),(51,-9)}{\pic at \P {router};}
+\foreach \P in {(-51,-1),(1,15),(-18,-18),(28,-16),(55,2)}{\pic at \P {cloudlet};}
+\node at (-54,30){主机};\node at (-50,10){网络};\node at (-27,18){路由器};
+\end{tikzpicture}

@@ -1,0 +1,17 @@
+\begin{tikzpicture}[ds list diagram]
+\DSDListNode{0}{0}{\texttt{a}}
+\DSDListNode{85}{0}{\texttt{b}}
+\DSDListNode{168}{0}{\texttt{c}}
+\draw[->](-15,3.4)--(11,3.4);
+\draw[->](11,-3.4)--(-15,-3.4);
+\foreach \xr/\xl in {49/95,134/179,218/245}{
+ \draw[->](\xr,3.4)--(\xl,3.4);
+ \draw[->](\xl,-3.4)--(\xr,-3.4);
+}
+\draw[->,dashed](50,7)--(50,27)--(198,27)--(198,7);
+\draw[->,dashed](178,-7)--(178,-30)--(30,-30)--(30,-7);
+\node at(30,22){\texttt{p}};\draw[->](30,17)--(30,7);
+\node at(96,22){\texttt{q}};\draw[->](96,17)--(96,7);
+\node at(133,33){\bookcircled{1}};
+\node at(133,-24){\bookcircled{2}};
+\end{tikzpicture}%

@@ -1,0 +1,38 @@
+\organswer{A}{ex:cache-q35}
+\begin{booktext}
+Cache 采用组相联映射，主存地址结构应分为标记、组号、块内地址三部分。主存块大小 $=$ Cache 块大小 $=64\text{B}=2^6\text{B}$，因此块内地址占 6 位。Cache 数据区容量为 32KB，每个 Cache 块大小为 64B，则 Cache 总块数 $=32\text{KB}/64\text{B}=2^9$，因为采用 8 路组相联映射，即每 8 个 Cache 块为一个分组，所以共被分为 $2^9/8=2^6$ 组，因此，组号占 6 位。除了块内地址和组号，剩余的位为标记位，占 $32-6-6=20$ 位。地址结构如下所示。
+\end{booktext}
+\bookgrid{\orgmaptarget{tab:cache-comparator-address}{\begin{tabular}{|c|c|c|}\hline
+\makebox[132bp]{标记}&\makebox[59bp]{组号}&\makebox[59bp]{块内地址}\\\hline
+20 位&6 位&6 位\\\hline
+\end{tabular}}}
+\begin{booktext}
+Cache 采用 8 路组相联映射，因此在访问一个物理地址时，要先根据组号定位到某一分组，然后用物理地址的高 20 位（标记）与分组中 8 个 Cache 行的标记做并行比较（用 8 个 20 位“比较器”实现），若某个 Cache 行的标记与物理地址的高 20 位完全一致，则选中该 Cache 行。综上所述，在组相联映射的 Cache 中，“比较器”用于并行地比较分组中所有 Cache 行的标记位与要访问物理地址的标记位，因此比较器的个数就是分组中的 Cache 行数 8，比较器的位数就是标记位数 20。
+\end{booktext}
+\bookgroup{综合应用题}
+\organswer{【解答】}{ex:cache-comprehensive-q01}
+\begin{booktext}
+块大小为 64B，因此块内地址字段占 6 位；Cache 中有 128 个主存块，采用 4 路组相联，所以 Cache 分为 32 组（$128/4=32$），因此组号字段占 5 位；标记字段为剩余的 $32-5-6=21$ 位。
+
+数据 Cache 的总位数应包括标记项的总位数和数据块的位数。每个 Cache 块对应一个标记项，标记项中应包括标记字段、有效位和“脏”位（仅适用于回写法）。
+\end{booktext}
+\begin{booksteps}
+\item 主存地址中标记为 21 位，位于主存地址前部；Index 为 5 位，位于主存地址中部；Offset 为 6 位，位于主存地址后部。
+\item 标记项的总位数 $=128\times(21+1+1)=128\times23=2944$ 位，数据块位数 $=128\times64\times8=65536$ 位，所以数据 Cache 的总位数 $=2944+65536=68480$ 位。
+\end{booksteps}
+\organswer{【解答】}{ex:cache-comprehensive-q02}
+\begin{booksteps}
+\item $64\text{KB}/128\text{B}=512$，因此有 512 行。而该 Cache 是 4 路组相联，所以 $512/4=128$ 组。
+\item 每行有一个标记项，因此有 512 个标记项。主存字块标记长度就是标记位的长度，因为该 Cache 有 128 组（$=2^7$），所以 7 位为组地址。而行长 128B（$=2^7$），7 位为字块内地址，因此该标记项中的标记位长度为 $32-7-7=18$ 位。
+\item LRU 算法要记录每个 Cache 行的生存时间，故每个标记项有两位替换控制位。而全写法没有脏位（一致性控制位），再加一个有效位即可。因此每个标记项位数是 $18+2+1=21$ 位，因此总大小为 $512\times21=10752$ 位。
+\end{booksteps}
+\begin{booktext}
+回写法则是每个标记项加一个一致性控制位，因此为 $512\times22=11264$ 位。
+\end{booktext}
+\organswer{【解答】}{ex:cache-comprehensive-q03}
+\begin{booktext}
+块大小为 32B，数组起始地址正好是一个主存块的开始，因此每 8 个数组元素占一个主存块；Cache 共有 $256\text{B}/32\text{B}=8$ 行，采用 2 路组相联映射方式时，Cache 有 4 组。下面分析两种情况。
+\end{booktext}
+\begin{booksteps}
+\item 直接映射。当 $\mathrm{s}=64$ 时：访问顺序为 a[0], a[64]; a[0], a[64], $\cdots$；循环 10000 次。因为 a[0] 所在主存块和 a[64] 所在主存块正好相差 8 个主存块，在直接映射方式下，除以 8 同余，这两个主存块会映射到同一个 Cache 行，每次都会发生冲突，缺失率为 100\%。当 $\mathrm{s}=63$ 时：访问顺序为 a[0], a[63], a[126]; a[0], a[63], a[126], $\cdots$；循环 10000 次。因为 a[63] 所在主存块和 a[126] 所在主存块正好相差 8 个主存块，在直接映射方式下，这两个主存块会映射到同一个 Cache 行，每次都会发生冲突，而 a[0] 不会发生冲突，缺失率约为 67\%。
+

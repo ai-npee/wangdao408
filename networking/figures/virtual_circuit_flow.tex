@@ -1,0 +1,74 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.52bp,font=\wdsize{7}{8.1},line cap=round,>=stealth]
+\input{figures/question_devices}
+\newcommand\vcp[2]{
+\begin{scope}[shift={(#1,#2)}]
+\filldraw[fill=black!15](-12,8)--(-8,11)--(13,11)--(10,8)--cycle;
+\filldraw[fill=black!41](-12,-6)rectangle(10,8);
+\filldraw[fill=black!30](10,-6)--(13,-3)--(13,11)--(10,8)--cycle;
+\shade[shading=axis,left color=black!16,right color=black!52](-9.9,-3.9)rectangle(7.5,5.8);
+\draw(-9.9,-3.9)rectangle(7.5,5.8);
+\filldraw[fill=black!24](-16,-16)rectangle(13,-8);
+\filldraw[fill=black!47](13,-16)--(17,-12)--(17,-5)--(13,-8)--cycle;
+\filldraw[fill=black!45](-16,-8)--(-12,-5)--(17,-5)--(13,-8)--cycle;
+\draw[black!70](-10.2,-10)--(-4,-10) (-10.2,-13)--(-4,-13) (2,-10)--(10,-10) (2,-13)--(10,-13);
+\end{scope}}
+\begin{scope}[shift={(0,217)}]
+\vcp{-112}{13}\vcp{116}{13}
+\node[anchor=north,inner sep=0bp]at(-111,-6.5){主机A};
+\node[anchor=north,inner sep=0bp]at(117,-6.5){主机B};
+\draw(-94,3)--(-57,3)--(-28,24.5)--(29,24.5)--(57,3)--(101,3)
+ (-57,3)--(-28,-18.5)--(29,-18.5)--(57,3)
+ (-28,24.5)--(1.3,3)--(-28,-18.5)
+ (1.3,3)--(57,3);
+\foreach \x/\y/\lab/\side in {-57/3/A/north east,-28/24.5/E/south,-28/-18.5/B/north,1.3/3/C/north west,29/24.5/F/south,29/-18.5/G/north,57/3/D/north west}{
+ \draw[fill=black!4] (\x,\y)circle(3.2bp);
+ \ifdim\y bp=3bp
+  \node[anchor=\side,inner sep=.35bp]at(\x,\y-3.9){节点\lab};
+ \else
+  \ifdim\y bp<0bp \node[anchor=\side,inner sep=.35bp]at(\x,\y-4.3){节点\lab};
+  \else \node[anchor=\side,inner sep=.35bp]at(\x,\y+4.2){节点\lab};\fi
+ \fi}
+\draw[-stealth](-89,6)--(-65,6);
+\draw[-stealth](-49,0)--(-32,-13);
+\draw[-stealth](-23,-12)--(-8,0);
+\draw[-stealth](10,6)--(45,6);
+\draw[-stealth](62,6)--(91,6);
+\end{scope}
+\begin{scope}[shift={(6,0)}]
+\foreach \x in {-100,-34,33,100}{\draw[dash pattern=on 9bp off 1.1bp on .5bp off 1.1bp,black!70] (\x,0)--(\x,186);}
+\draw(-126,0)--(-100,0) (-126,50)--(-100,50) (-126,132)--(-100,132) (-126,182)--(-100,182);
+\foreach \low/\high/\lab in {0/50/{虚\\电\\路\\拆\\除},50/132/{数\\据\\传\\输},132/182/{虚\\电\\路\\建\\立}}{
+ \draw[stealth-stealth](-113,\low)--(-113,\high);
+ \node[anchor=east,inner sep=3bp,align=center]at(-113,{(\low+\high)/2}){\lab};}
+\newcommand\vcslice[7]{\filldraw[fill=black!11,line width=.42bp](#1,#2)--(#4,#5)--(#4,#6)--(#1,#3)--cycle;
+\ifnum#7=1\draw[-stealth](#4-21,#5-3)--(#4-8,#5-3);\else\ifnum#7=-1\draw[-stealth](#1+21,#2-3)--(#1+8,#2-3);\fi\fi}
+\vcslice{-100}{176}{179}{-34}{169}{172}{1}
+\vcslice{-34}{164}{167}{33}{159}{162}{1}
+\vcslice{33}{153}{156}{100}{148}{151}{0}
+\vcslice{33}{143}{146}{100}{144}{147}{-1}
+\vcslice{-34}{139}{142}{33}{143}{146}{-1}
+\vcslice{-100}{135}{138}{-34}{139}{142}{-1}
+\draw[-stealth](40,150.1)--(54,150.1);
+\node[inner sep=0bp,anchor=west]at(-86,166){呼叫请求};\node[inner sep=0bp,anchor=west]at(59,138){呼叫应答};
+\vcslice{-100}{121}{129}{-34}{114}{122}{0}
+\vcslice{-34}{108}{116}{33}{102}{110}{0}
+\vcslice{33}{97}{104}{100}{90}{97}{0}
+\vcslice{-100}{108}{115}{-34}{102}{109}{1}
+\vcslice{-34}{96}{103}{33}{89}{96}{1}
+\vcslice{33}{83}{90}{100}{79}{86}{0}
+\foreach \oldx/\oldy/\packet in {-72/123/1,-72/110/2,-.5/110/1,-.5/97/2,66/99/1,66/86/2}{\node[inner sep=0bp]at(\oldx,\oldy){P\textsubscript{\packet}};}
+\vcslice{33}{66}{75}{100}{70}{79}{-1}
+\vcslice{-34}{60}{67}{33}{63}{71}{-1}
+\vcslice{-100}{53}{60}{-34}{56}{63}{-1}
+\draw[-stealth](40,79.2)--(54,79.2);
+\node[inner sep=0bp]at(-69,58){ACK};\node[inner sep=0bp]at(0,65){ACK};\node[inner sep=0bp]at(65,72){ACK};
+\vcslice{-100}{44}{47}{-34}{37}{40}{1}
+\vcslice{-34}{36}{39}{33}{29}{32}{1}
+\vcslice{33}{28}{31}{100}{22}{25}{0}
+\vcslice{33}{15}{18}{100}{19}{22}{-1}
+\vcslice{-34}{10}{13}{33}{15}{18}{-1}
+\vcslice{-100}{4}{7}{-34}{8}{11}{-1}
+\draw[-stealth](40,24)--(54,24);
+\node[inner sep=0bp,anchor=west]at(-86,33){释放请求};\node[inner sep=0bp,anchor=west]at(59,12){释放应答};
+\end{scope}
+\end{tikzpicture}

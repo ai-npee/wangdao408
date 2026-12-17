@@ -1,0 +1,30 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.55bp,
+ every node/.style={inner sep=0pt,outer sep=0pt,align=center,font=\wdsize{7.6}{8.3}},
+ localarrow/.style={-{Stealth[length=5bp,width=2.7bp]}}]
+ \fill[black!18](40,33)rectangle(126,49);
+ \fill[black!18](190,33)rectangle(276,49);
+ \fill[black!10](126,49)rectangle(146,66);
+ \fill[black!10](170,49)rectangle(190,66);
+ \draw[{Stealth[length=5bp,width=2.7bp]}-{Stealth[length=5bp,width=2.7bp]}](0,49)--(319,49);
+ \node[anchor=west]at(322,49){数轴};
+ \foreach \x/\number in {
+  40/{$-(2-2^{-23})\times2^{127}$},
+  126/{$-1.0\times2^{-126}$},
+  190/{$+1.0\times2^{-126}$},
+  276/{$+(2-2^{-23})\times2^{127}$}}
+   {\node[anchor=south] at(\x,8){\number};\draw[localarrow,dashed](\x,11)--(\x,33);}
+ \foreach \x in {40,126,190,276}{\draw(\x,33)--(\x,49);}
+ \foreach \x in {126,146,170,190}{\draw(\x,49)--(\x,66);}
+ \draw(158,27)--(158,49);\node[anchor=south] at(158,26){零};
+ \node at(83,27){可表示的负数};\node at(233,27){可表示的正数};
+ \node at(83,40.8){规格化浮点数};\node at(233,40.8){规格化浮点数};
+ \node at(22,40.8){负上溢};\node at(298,40.8){正上溢};
+ \node at(142,40.8){负下溢};\node at(174,40.8){正下溢};
+ \node[font=\wdsize{6.6}{6.9}] at(136,57.5){非规格\\化负数};
+ \node[font=\wdsize{6.6}{6.9}] at(180,57.5){非规格\\化正数};
+ \draw[localarrow,dashed](139,79)--(146,66);
+ \draw[localarrow,dashed](177,79)--(170,66);
+ \node[anchor=north]at(131,80){$-1.0\times2^{-149}$};
+ \node[anchor=north]at(185,80){$+1.0\times2^{-149}$};
+\end{tikzpicture}%
+

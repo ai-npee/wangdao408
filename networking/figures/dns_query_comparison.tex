@@ -1,0 +1,42 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.53bp,font=\wdsize{7.2}{8.66},>=Stealth]
+\input{figures/ch4_exercise_devices}
+\tikzset{pics/dnsserver/.style={code={
+\draw[fill=black!11](-7,0)--(-7,18)--(-2,22)--(8,15)--(8,-1)--(2,-6)--cycle;
+\draw[fill=black!13](-7,18)--(2,11)--(8,15)--(-2,22)--cycle;
+\draw[fill=black!8](2,11)--(2,-6)--(8,-1)--(8,15)--cycle;
+\draw[line width=.43bp](3,6)--(7,9) (3,3.6)--(7,6.5) (4,-2)--(6,-.5);
+}}}
+\foreach \dx/\mode in {0/1,187/2}{
+\begin{scope}[xshift=\dx bp]
+\pic at(0,119){dnsserver};\pic at(57,119){dnsserver};
+\pic at(0,71){dnsserver};\pic at(59,71){dnsserver};
+\pic[scale=.53]at(0,31){reviewpc};
+\node[anchor=east,inner sep=1.2bp]at(-9,125){根域名服务器};
+\node[anchor=west,align=center,inner sep=0bp]at(66,123){顶级域名服务器\\dns.com};
+\node[anchor=east,align=center,inner sep=0bp]at(-12,76){本地域名服务器\\dns.xyz.com};
+\node[anchor=west,align=center,inner sep=0bp]at(69,73){权限域名服务器\\dns.abc.com};
+\node[anchor=north,inner sep=0bp]at(0,23){m.xyz.com};
+\node[anchor=west,inner sep=0bp]at(8,33){需要查找y.abc.com的IP地址};
+\node[draw,anchor=west,inner sep=1.45bp]at(6,50){y.abc.com的IP地址};
+\node[anchor=east,align=left,inner sep=.9bp]at(-7,55){递归\\查询};
+\draw[->](-2,41)--(-2,64);\draw[->](2.3,64)--(2.3,41);
+\node[inner sep=0bp]at(-8,43){\NetCircled{1}}; \node at(11,62){\NetCircled{8}};
+\draw[->](-2,93)--(-2,113); \draw[->](2.3,113)--(2.3,93);
+\node at(-11,98){\NetCircled{2}};
+\ifnum\mode=1
+\node at(29,138){递归查询};
+\draw[->](8.5,120)--(48,120);\draw[->](48,116)--(8.5,116);
+\draw[->](58,112)--(58,90);\draw[->](54,90)--(54,112);
+\node at(12,126){\NetCircled{3}};\node at(69,108){\NetCircled{4}};
+\node at(47,97){\NetCircled{5}};\node at(45,111){\NetCircled{6}};\node at(10.5,109){\NetCircled{7}};
+\node at(32,6){(a)本地域名服务器采用递归查询};
+\else
+\node at(28,129){迭代查询};
+\draw[->](8,92)--(49,120);\draw[->](53,116)--(8,87);
+\draw[->](8,80)--(51,80);\draw[->](51,75)--(9,75);
+\node at(12,112){\NetCircled{3}};\node at(9,99){\NetCircled{4}};
+\node at(54,108){\NetCircled{5}};\node at(16,84){\NetCircled{6}};\node at(46,68){\NetCircled{7}};
+\node at(32,6){(b)本地域名服务器采用迭代查询};
+\fi
+\end{scope}}
+\end{tikzpicture}

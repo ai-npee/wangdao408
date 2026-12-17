@@ -1,0 +1,32 @@
+% Source page: pages-196. The first choice line belongs to question 52.
+\bookchoices[mode=four]{I、II、III}{III、IV}{\bookkai{仅} II}{II、III、IV}
+\bookquestion{\bookkai{下列关于页式存储管理的论述中，正确的是（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-53}
+\noindent\hspace*{40bp}I.\quad\bookkai{若关闭 TLB，则每存取一条指令或一个操作数都至少要访存 2 次}\par
+\noindent\hspace*{40bp}II.\quad\bookkai{页式存储管理不会产生内部碎片}\par
+\noindent\hspace*{40bp}III.\quad\bookkai{页式存储管理中的页面是用户所能感知的}\par
+\noindent\hspace*{40bp}IV.\quad\bookkai{页式存储方式可以采用静态重定位}\par
+\bookchoices[mode=four]{I、II、IV}{I、IV}{\bookkai{仅} I}{\bookkai{全部正确}}
+\bookquestion{\bookkai{在某分页存储管理系统中，地址结构长 18 位，其中 11～17 位为页号，0～10 位为页内偏移量，则主存的最大容量为（\enspace）KB，主存可分为（\enspace）个页。若有一作业依次放入 2、3、7 号物理块，相对地址 1500 处有一条指令“store r1, 2500”，该指令地址所在页的页号为 0，则指令的物理地址为（\enspace），指令数据的存储地址所在页的页框号为（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-54}
+\bookchoices[mode=two]{256、256、5596、3}{256、128、5596、3}{256、128、5596、7}{256、128、3548、7}
+\bookquestion{\bookkai{在某页式存储管理的系统中，主存容量为 1MB，被分成 256 个页框，页框号为 \(0,1,2,\ldots,255\)。某作业的地址空间占用 4 页，其页号为 \(0,1,2,3\)，被分配到主存的第 \(2,4,1,5\) 号页框中，则作业中的 2 号页在主存中的始址是（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-55}
+\bookchoices[mode=four]{1}{1024}{2048}{4096}
+\bookquestion{\bookkai{下列关于分页和分段的描述中，正确的是（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-56}
+\oslongchoice{A}{分段是信息的逻辑单位，段长由系统决定}
+\oslongchoice{B}{引入分段的主要目的是实现离散分配并提高内存利用率}
+\oslongchoice{C}{分页是信息的物理单位，页长由用户决定}
+\oslongchoice{D}{页面在物理内存中只能从页面大小的整数倍地址开始存放}
+\bookquestion{\bookkai{在采用页式存储管理的系统中，逻辑地址空间大小为 256TB，页表项大小为 8B，页面大小为 4KB，则该系统中的页表应该采用（\enspace）级页表。}}\label{ex:os-memory-fundamentals-mcq-57}
+\bookchoices[mode=four]{2}{3}{4}{5}
+\bookquestion{\bookkai{若对经典的页式存储管理方式的页表做出稍微改造，允许不同页表的页表项指向同一个页帧，则可能的结果有（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-58}
+\noindent\hspace*{40bp}\makebox[157bp][l]{I.\quad\bookkai{可以实现对可重入代码的共享}}II.\quad\parbox[t]{\dimexpr\linewidth-218bp\relax}{\bookkai{只需修改页表项，就能实现内存“复制”操作}}\par
+\noindent\hspace*{40bp}\makebox[157bp][l]{III.\quad\bookkai{容易发生越界访问}}IV.\quad\bookkai{可以实现进程间通信}\par
+\bookchoices[mode=four]{I、II、IV}{II、III}{I、II、III}{\bookkai{仅} I}
+\bookquestion{\bookkai{【2009 统考真题】分区分配内存管理方式的主要保护措施是（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-59}
+\bookchoices[mode=four]{\bookkai{界地址保护}}{\bookkai{程序代码保护}}{\bookkai{数据保护}}{\bookkai{栈保护}}
+\bookquestion{\bookkai{【2009 统考真题】一个分段存储管理系统中，地址长度为 32 位，其中段号占 8 位，则最大段长是（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-60}
+\bookchoices[mode=four]{\(2^8\mathrm B\)}{\(2^{16}\mathrm B\)}{\(2^{24}\mathrm B\)}{\(2^{32}\mathrm B\)}
+\bookquestion{\bookkai{【2010 统考真题】某基于动态分区存储管理的计算机，其主存容量为 55MB（初始为空），采用最佳适配（Best Fit）算法，分配和释放的顺序为：分配 15MB，分配 30MB，释放 15MB，分配 8MB，分配 6MB，此时主存中最大空闲分区的大小是（\enspace）。}}\label{ex:os-memory-fundamentals-mcq-61}
+\bookchoices[mode=four]{7MB}{9MB}{10MB}{15MB}
+\bookquestion{\bookkai{【2010 统考真题】某计算机采用二级页表的分页存储管理方式，按字节编址，页大小为 \(2^{10}\mathrm B\)，页表项大小为 2B，逻辑地址结构为}}\label{ex:os-memory-fundamentals-mcq-62}
+\osproofexerciseimage{figures/os-mem-mcq62}{fig:os-memory-practice-page-catalog}
+% Question 62 sentence/options continue on p197.

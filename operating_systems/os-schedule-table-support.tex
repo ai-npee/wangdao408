@@ -1,0 +1,13 @@
+% Shared layout for the source's four-job scheduling tables. The foot rows span every column.
+\newcommand\osschedtable[6]{%
+  \Needspace{112bp}%
+  \booktable{#1}{#2}{%
+    \setlength{\tabcolsep}{3.5bp}%
+    \begin{tabular}{@{}*{7}{>{\centering\arraybackslash}p{35bp}|}>{\centering\arraybackslash}p{50bp}@{}}\toprule
+      \bookhei{作\enspace 业\enspace 号}&\bookhei{提交时间}&\bookhei{运行时间}&\bookhei{开始时间}&\bookhei{等待时间}&\bookhei{完成时间}&\bookhei{周转时间}&\bookhei{带权周转时间}\\\hline
+      #3\hline
+      \multicolumn{8}{@{}l@{}}{\hspace{5bp}平均等待时间 \(#4\)；平均周转时间 \(#5\)；}\\
+      \multicolumn{8}{@{}l@{}}{\hspace{5bp}平均带权周转时间 \(#6\)。}\\\bottomrule
+    \end{tabular}%
+  }%
+}

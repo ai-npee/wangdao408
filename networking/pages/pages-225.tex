@@ -1,0 +1,21 @@
+% Source page: pages-225
+\NetProofPage
+\bookfigure{figures/transport_process_communication}{传输层为相互通信的进程提供逻辑通信}{fig:transport-process-communication}
+\bookpoint{复用和分用}
+\begin{booktext}
+\bookkai{复用}是指发送方的多个应用进程可使用同一个传输层协议传送数据。\bookkai{分用}是指接收方的传输层在剥去报文首部后，能将数据正确交付给对应的目的应用进程。
+\end{booktext}
+\NetNote{网络层也具备复用和分用的功能，但其复用是指将不同传输层协议的数据封装成 IP 数据报发送；分用则是指接收方网络层根据首部的协议字段，将数据交付给相应的传输层协议。}
+\bookpoint{差错检测}
+\begin{booktext}
+传输层对收到的整个报文（包括首部和数据部分）进行差错检测。对于 TCP，若接收方发现报文段出错，则要求发送方重传。对于 UDP，若发现数据报出错，则直接丢弃。相比之下，网络层的 IP 数据报仅对其首部进行校验，不检查数据部分。
+\end{booktext}
+\bookpoint{提供面向连接和无连接的传输服务}
+\begin{booktext}
+传输层向上层屏蔽了底层网络的复杂性（如拓扑结构、路由协议等），使应用进程感知到的是一条端到端的逻辑通信信道。该信道的特性取决于所采用的传输层协议：使用 \bookbold{TCP}（\bookbold{面向连接}）时，尽管底层网络仅提供“尽最大努力”的服务，逻辑信道仍表现为一条全双工的可靠信道；使用 \bookbold{UDP}（\bookbold{无连接}）时，逻辑信道则仍为不可靠信道。
+\end{booktext}
+\booksubsection{传输层的寻址与端口}\label{subsec:transport-addressing-ports}
+\bookpoint{端口的作用}
+\begin{booktext}
+\bookkai{端口}是传输层与应用层交互的接口：应用进程通过端口将数据向下交付给传输层；传输层则通过端口将收到的数据向上交付给正确的应用进程。发送时，应用进程将数据送至指定端口，传输层读取后封装并发送；接收时，传输层将数据送至对应端口，应用进程从中读取。TCP 和 UDP 通过首部中的源端口和目的端口两个字段，实现传输层与应用层之间的服务访问。
+\end{booktext}

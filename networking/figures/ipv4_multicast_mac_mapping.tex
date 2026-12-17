@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1bp,y=1bp,line width=.5bp,font=\wdsize{7.65}{9},>=Stealth]
+\draw[line width=.86bp](92.8,66)rectangle(278.4,86.4) (0,1)rectangle(278.4,21.4);
+\foreach \n in {1,...,47}{
+\pgfmathtruncatemacro\isbyte{mod(\n,8)}
+\pgfmathtruncatemacro\ishalf{mod(\n,4)}
+\ifnum\isbyte=0 \draw(\n*5.8,1)--(\n*5.8,21.4);\else
+\ifnum\ishalf=0 \draw(\n*5.8,1)--(\n*5.8,14);\else \draw(\n*5.8,1)--(\n*5.8,8.5);\fi\fi
+\ifnum\n>16
+\ifnum\isbyte=0 \draw(\n*5.8,66)--(\n*5.8,86.4);\else
+\ifnum\ishalf=0 \draw(\n*5.8,66)--(\n*5.8,79);\else \draw(\n*5.8,66)--(\n*5.8,73.5);\fi\fi\fi
+}
+\draw(145,21.4)--(145,66) (278.4,21.4)--(278.4,66);
+\draw(116,86.4)--(116,97.5) (145,86.4)--(145,97.5);
+\draw[<->](116,92.4)--(145,92.4);
+\foreach[count=\i from 0] \bit in {0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,1,1,1,1,0,0}{
+\node[inner sep=0bp]at(\i*5.8+2.9,16){\bit};}
+\foreach[count=\i from 16] \bit in {1,1,1,0}{\node[inner sep=0bp]at(\i*5.8+2.9,81){\bit};}
+\node[anchor=east,inner sep=0bp]at(89.8,76.5){32位IP多播地址};
+\node[anchor=west,inner sep=0bp]at(18.8,28.4){48位MAC地址（以太网）};
+\node[anchor=south west,align=left,inner sep=0bp]at(89.2,99){此5位地址不作映射，因此32位\\多播地址映射成一个MAC地址};
+\node[align=center,inner sep=0bp]at(212.4,44.5){IP多播地址后23位\\映射到MAC地址};
+\end{tikzpicture}

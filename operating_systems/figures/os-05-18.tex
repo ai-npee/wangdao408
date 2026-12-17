@@ -1,0 +1,10 @@
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.71bp,>=Stealth,t/.style={font=\fontsize{7.45bp}{8.6bp}\selectfont,inner sep=0bp,align=center},b/.style={t,draw,minimum width=32.7bp,minimum height=18bp}]
+\node[b](a)at(0,0){键盘};
+\node[b](b)at(71.5,0){键盘\\I/O接口};
+\node[b](c)at(143,0){内核\\缓冲区};
+\node[b](d)at(214.5,0){用户\\缓冲区};
+\node[b](e)at(286,0){变量d\\的内存};
+\foreach \u/\v/\label in {a/b/用户输入,b/c/{设备\\驱动程序},c/d/{系统调用\\服务例程},d/e/{scanf()\\函数解析}}{
+ \draw[->](\u.east)--(\v.west) node[t,midway,above=2bp]{\label};
+}
+\end{tikzpicture}

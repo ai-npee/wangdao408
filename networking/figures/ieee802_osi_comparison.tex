@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1bp,y=1bp,>=stealth,line join=round,every node/.style={font=\fontsize{7.7bp}{8.8bp}\selectfont,inner sep=1.1bp}]
+\draw[line width=.76bp](0,0)rectangle(53,116) (101,0)rectangle(181,49.7);
+\foreach \i/\tag in {0/物理层,1/数据链路层,2/网络层,3/传输层,4/会话层,5/表示层,6/应用层}{
+ \ifnum\i>0\draw[line width=.46bp](0,16.57*\i)--(53,16.57*\i);\fi
+ \node at(26.5,16.57*\i+8.28){\tag};
+}
+\foreach \i/\tag in {0/物理层,1/介质访问控制子层,2/逻辑链路控制子层}{
+ \ifnum\i>0\draw[line width=.46bp](101,16.57*\i)--(181,16.57*\i);\fi
+ \node at(141,16.57*\i+8.28){\tag};
+}
+\draw[dashed,line width=.52bp](53,16.57)--(101,16.57) (53,33.14)--(101,49.7);
+\foreach \x in {124,143,162}{\draw[fill=white,line width=.75bp](\x,49.7)circle[radius=4.1bp];}
+\draw[->,line width=.56bp](143,73)--(143,55);
+\node at(143,78){服务访问点};
+\end{tikzpicture}%

@@ -1,0 +1,34 @@
+% Printed body page 102.
+\organswer{C}{ex:cpu-memory-q14}
+\begin{booktext}
+000000～3FFFFF，共有 $\mathrm{3FFFFFH}-\mathrm{000000H}+\mathrm{1H}=\mathrm{400000H}=2^{22}$ 个地址，按字编址，字长为 32 位（4B），因此 RAM 区大小为 $2^{22}\times4\mathrm B=2^{22}\times32\mathrm{bit}$。每个 RAM 芯片的容量为 $512\mathrm K\times8\mathrm{bit}=2^{19}\times8\mathrm{bit}$，所以需要 RAM 芯片的数量为 $(2^{22}\times32\mathrm{bit})\div(2^{19}\times8\mathrm{bit})=32$。
+\end{booktext}
+\organswer{C}{ex:cpu-memory-q15}
+\begin{booktext}
+地址空间为 $2^{30}$，地址范围为 0000 0000H～3FFF FFFFH。RAM:ROM $=3:1$，则 ROM 可分配的地址空间为 $2^{28}$，从 3FFF FFFFH 往前数 $2^{28}$ 个地址，即 ROM 的地址范围是 3000 0000H～3FFF FFFFH。
+\end{booktext}
+\bookgroup{综合应用题}
+\organswer{【解答】}{ex:cpu-memory-practice01}
+\begin{booksteps}
+\item 因为所需的组成存储器的最终容量为 $4\mathrm M\times32$ 位，所以需要 32 根数据线。而存储器又是按字编址的，所以此时不需要将存储器的容量先转换成 $16\mathrm M\times8$ 位，直接是 $4\mathrm M\times32$ 位中的 4M，所以只需要 22 根地址线（$2^{22}=4\mathrm M$）。
+\item 采用 $512\mathrm K\times8$ 位的 Flash 存储器芯片组成 $4\mathrm M\times32$ 位的存储器时，需要同时进行位扩展和字扩展。位扩展：4 片 $512\mathrm K\times8$ 位的 Flash 存储器芯片位扩展可组成 $512\mathrm K\times32$ 位的 Flash 存储器芯片。字扩展：8 片 $512\mathrm K\times32$ 位的 Flash 存储器芯片字扩展可组成 $4\mathrm M\times32$ 位的存储器。综上可知，一共需要 $4\times8=32$ 片 $512\mathrm K\times8$ 位的存储芯片。
+\item 在 CPU 的 22 根地址线中（$\mathrm A_0$～$\mathrm A_{21}$），地址线的作用分配如下：首先，此时不需要指定 $\mathrm A_0$、$\mathrm A_1$ 来标识每组中的 4 片存储器，因为此时是按字寻址的，所以 4 片每次都是一起取的，而不是按字节编址时需要取 4 片中的某一片。
+
+$\mathrm A_0$～$\mathrm A_{18}$：每片都是 512K，所以需要 19 位（$2^{19}=512\mathrm K$）来表示。
+
+$\mathrm A_{19}$、$\mathrm A_{20}$、$\mathrm A_{21}$：因为在扩展中 4 片一组，一共有 8 组（$=2^3$），所以需要用 3 位地址线来决定取哪一组（通过 3/8 译码器形成片选信号）。
+\end{booksteps}
+\booksection{外部存储器}\label{sec:external-memory}
+\booksubsection{磁盘存储器}\label{subsec:magnetic-disk}
+\begin{booktext}
+磁盘存储器采用磁盘作为存储介质，具有以下优点：\bookcircled{1} 存储容量大，成本低；\bookcircled{2} 支持数据的重复写入和删除；\bookcircled{3} 能长期保存信息，即使脱机也能存档；\bookcircled{4} 读取操作是非破坏性的，无须再生数据。然而，其缺点包括存取速度较慢、机械结构复杂以及对工作环境要求较高。
+\end{booktext}
+\bookpoint{磁盘存储器}
+\booktrack{磁盘存储器的相关概念（2019）}
+\orgcomponent{磁盘设备的组成}
+\begin{bookcircledsteps}
+\item 磁盘存储器的组成。磁盘存储器由\bookbold{磁盘驱动器、磁盘控制器}和\bookbold{盘片}组成。
+\begin{orgbullets}
+\item \bookkai{磁盘驱动器}。驱动磁盘旋转并通过磁头在盘面上执行读/写操作，如\bookfigref{fig:disk-drive} 所示。
+\item \bookkai{磁盘控制器}。磁盘驱动器与主机之间的接口，负责接收并解析来自 CPU 的命令，向磁盘驱动器发送控制信号，同时监控其运行状态。
+

@@ -1,0 +1,52 @@
+% Source page: pages-206
+\NetProofPage
+\begin{booktext}
+\noindent 网络 Net1～Net4 的距离，如\bookxref{tab:ch4-routing-a27-distance-vector}{下表}所示，选择到达每个目的网络距离的最短值。
+\end{booktext}
+\NetRoutingTable{\booktarget{tab:ch4-routing-a27-distance-vector}{}%
+\begin{tabular}{c|c|c|c|c}
+\toprule
+\bookhei{目的网络}&\bookhei{经过 A 需要的距离}&\bookhei{经过 B 需要的距离}&\bookhei{经过 C 需要的距离}&\bookhei{经过 D 需要的距离}\\\midrule
+Net1&\textbf{\underline{9}}&33&32&28\\\midrule
+Net2&\textbf{\underline{20}}&45&42&34\\\midrule
+Net3&32&\textbf{\underline{28}}&\textbf{\underline{28}}&42\\\midrule
+Net4&44&40&\textbf{\underline{20}}&30\\\bottomrule
+\end{tabular}}
+\begin{booktext}
+所以距离分别是 9、20、28、20。
+\end{booktext}
+\bookgroup{综合应用题}
+\bookquestion{【解答】}
+\begin{booktext}
+RIP 处于 UDP 的上层，RIP 所接收的路由信息都封装在 UDP 的数据报中；OSPF 的位置位于网络层，因为要交换的信息量较大，所以应使报文的长度尽量短，因此采用 IP；BGP 要在不同的自治系统之间交换路由信息，因为网络环境复杂，需要保证可靠的传输，所以选择 TCP。
+
+内部网关协议主要设法使数据报在一个自治系统中尽可能有效地从源站传送到目的站，在一个自治系统内部并不需要考虑其他方面的策略，然而 BGP 使用的环境却不同。主要有以下三个原因：第一，互联网规模太大，使得自治系统之间的路由选择非常困难；第二，对于自治系统之间的路由选择，要寻找最佳路由是不现实的；第三，自治系统之间的路由选择必须考虑有关策略。因为上述情况，BGP 只能力求寻找一条能够到达目的网络且较好的路由，而并非寻找一条最佳路由，所以 BGP 不需要像 RIP 那样周期性地和邻站交换路由信息。
+\end{booktext}
+\bookquestion{【解答】}
+\noindent\hspace*{20.6bp}%
+\begin{minipage}[t]{253bp}
+\wdsize{10.04}{15.25}\parindent=0bp\hangindent=16bp\hangafter=1
+1）根据 RIP 算法，首先将从 C 收到的路由信息的下一跳改为 C，并且将每个距离都加 1，得到\bookxref{tab:ch4-routing-app2-c-adjusted}{右表}。将题中\bookxref{tab:ch4-routing-app2-c-vector}{表 2}与原路由表项进行比较，根据以下规则更新路由表项：\NetCircled{1} 若目的网络相同，且下一跳路由器相同，则直接更新；\NetCircled{2} 若是新的目的网络地址，则增加表项；\NetCircled{3} 若目的网络相同，且下一跳路由器不同，而距离更短，则更新；\NetCircled{4} 否则，无操作。更新后的路由表见\bookxref{tab:ch4-routing-app2-b-updated}{下表}。
+\end{minipage}\hfill
+\begin{minipage}[t]{135bp}
+\NetRoutingTable{\booktarget{tab:ch4-routing-app2-c-adjusted}{}%
+\setlength\tabcolsep{3bp}
+\begin{tabular}{c|c|c}
+\toprule \makebox[35bp]{目的网络}&\makebox[34bp]{距\quad 离}&\makebox[44bp]{下\quad 一\quad 跳}\\\midrule
+N2&16&C\\\midrule N3&3&C\\\midrule N4&9&C\\\midrule N8&3&C\\\midrule N7&5&C\\\bottomrule
+\end{tabular}}
+\end{minipage}\par
+\NetRoutingTable{\booktarget{tab:ch4-routing-app2-b-updated}{}%
+\begin{tabular}{c|c|c!{\vrule width .95bp}c|c|c}
+\toprule
+\makebox[59bp]{目的网络}&\makebox[24bp]{距\quad 离}&\makebox[63bp]{下一跳路由器}&\makebox[41bp]{目的网络}&\makebox[23bp]{距\quad 离}&\makebox[63bp]{下一跳路由器}\\\midrule
+N1&7&A&N6&8&F\\\midrule N2&16&C&N7&5&C\\\midrule N3&3&C&N8&3&C\\\midrule N4&9&C&N9&4&D\\\bottomrule
+\end{tabular}}
+\begin{booksteps}
+\setcounter{enumi}{1}
+\item 在更新后的路由表中，路由器 B 到 N2 的距离为 16（网络拓扑结构变化导致），这意味着 N2 网络不可达，这时路由器 B 应该丢弃该 IP 分组并向源主机报告目的不可达。
+\end{booksteps}
+\bookquestion{【解答】}
+\begin{booktext}
+首先，要明白路由器端口旁的数字的含义——路由器向该链路转发分组的代价，即便是同一段链路的两个不同端点的路由器，转发分组的代价也可能不同。其次，要明白一个网络所连接的几个路由器之间转发分组并不需要经过任何其他中间路由器。例如，R6 到网络 N1 经过的路径和
+\end{booktext}

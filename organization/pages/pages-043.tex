@@ -1,0 +1,45 @@
+% Printed body page 43; continue the unsigned divider procedure begun on page 42.
+\item \bookbold{执行过程}（循环 $n$ 次）
+\begin{bookcircledsteps}
+\item \bookbold{移位}：将 $R$ 与 $Q$ 视为一个整体，执行一次\bookbold{逻辑左移}。具体来说，$R$ 的最高位被移出（通常丢弃），$Q$ 的最高位移入 $R$ 的最低位，$Q$ 的最低位空出以接收新商位。
+\item \bookbold{试商与减法}：计算 $[R]-[Y]$；若结果大于或等于 0，则当前商位为 1，并将结果（差值）写回 $R$；若结果小于 0，则当前商位为 0，并执行 $[R]+[Y]$ 以恢复余数（撤销减法）。
+\item \bookbold{循环控制}：计数器 $C_n$ 减 1。若 $C_n\ne0$，则继续下一轮迭代，否则算法结束。
+\end{bookcircledsteps}
+\item \bookbold{最终结果}
+
+最终的 $n$ 位商存储在寄存器 $Q$ 中，$n$ 位余数存储在寄存器 $R$ 中。
+\item \bookbold{异常处理}
+
+当检测到“除数为 0”时，除法器立即停止运算，并置位“除零”异常标志。该异常通常由硬件自动捕获，并通过中断向量表跳转至预设的异常处理程序。
+\end{booksteps}
+\booknotice{两个 $n$ 位无符号数相除不会发生溢出。因为被除数最大为 $2^n-1$，最小的非零除数为 1，此时商为最大值，即为 $2^n-1$，恰好可用 $n$ 位无符号数表示。}
+\orgcomponent{补码除法运算的工作原理}
+\begin{booktext}
+补码作为有符号整数的标准表示形式，其除法运算需要同时处理符号与数值。补码除法让符号位与数值位统一参与运算，商的符号在运算过程中自然生成。对于两个 $n$ 位补码数相除，被除数需要先进行\bookbold{符号扩展}至 $2n$ 位；若被除数为 $2n$ 位，除数为 $n$ 位，则无需扩展。
+
+由于补码除法涉及有符号数的比较、加减和移位，其试商规则要比无符号除法复杂得多。根据考试大纲要求，仅需掌握其基本实现，底层的原理可参见教材。补码除法的硬件结构与\bookxref{fig:booth-multiply}{图~2.11} 所示的无符号除法电路基本一致，下面结合该图说明其基本工作过程。
+\end{booktext}
+\booktrack{除法运算器的初始化步骤（2025）}
+\begin{booksteps}
+\item 初始化：
+\begin{orgbullets}
+\item \bookbold{除数寄存器 $\boldsymbol{Y}$}：存储 $n$ 位除数，在整个除法过程中保持不变。
+\item \bookbold{余数/商寄存器 $\boldsymbol{Q}$}：初始时存储 $n$ 位被除数；在迭代过程中逐步生成 $n$ 位商。
+\item \bookbold{余数寄存器 $\boldsymbol{R}$}：所有位都初始化为被除数的符号位，即完成符号扩展。
+\item \bookbold{计数器 $\boldsymbol{C_n}$}：初始化为 $n$，表示需要执行 $n$ 轮迭代。
+\item \bookbold{异常预检}：若除数为 0，则立即触发“除零错误”异常，停止除法运算；若 $|\text{被除数}|<|\text{除数}|$，则商 $=0$，余数 $=$ 被除数，无须进入执行过程。
+\end{orgbullets}
+\item \bookbold{执行过程}（循环 $n$ 次）
+\begin{bookcircledsteps}
+\item \bookbold{移位}：将 $R$ 与 $Q$ 视为一个整体，执行一次\bookbold{算术左移}。
+\item \bookbold{试商与加减}：控制逻辑根据 $[R]$ 与 $[Y]$ 的关系，发出加法或减法信号以确定当前商位。由于涉及有符号数的恢复机制，具体判定规则较复杂，此处不展开。
+\item \bookbold{循环控制}：计数器 $C_n$ 减 1。若 $C_n\ne0$，则继续下一轮迭代，否则算法结束。
+\end{bookcircledsteps}
+\item \bookbold{最终结果}
+
+最终的商存储在 $Q$ 中，\bookbold{余数}（符号与被除数相同）存储在 $R$ 中。
+\item \bookbold{异常处理}
+
+当检测到\bookbold{除数为 0} 或发生\bookbold{商溢出}时，除法器立即停止运算，并置位相应异常标志，该异常的捕获和处理方式与无符号除法类似。值得注意的是，在两个 $n$ 位补码除法中，\bookbold{商溢出仅有一种情形}：被除数为最大负数 $-2^{n-1}$，且除数为 $-1$，此时结果 $2^{n-1}$ 无法用 $n$ 位补码表示。
+\end{booksteps}
+

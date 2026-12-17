@@ -1,0 +1,36 @@
+\booktrack{变址寻址的特点与应用（2017、2018、2024）}
+\begin{booktext}
+变址寄存器面向用户，其内容（作为偏移量）可以在程序执行中\bookbold{由用户动态修改}，而形式地址 A（作为基地址）保持不变。该方式不仅扩大了寻址范围，还特别适用于数组等数据结构的处理——通过调整 IX 的值，可高效访问数组中任意元素，非常适合编写循环程序。例如，假设数组 B 首地址为 1000H，存储在形式地址 A 中；变址寄存器 IX 初始为 0。要访问 B[3] 元素（每个元素占 4B），可将 IX 置为 0CH（$3\times4=12$），则该元素 $\mathrm{EA}=(\mathrm{IX})+\mathrm A=0\mathrm{CH}+1000\mathrm H=100\mathrm{CH}$。
+
+尽管变址寻址与基址寻址均通过“\bookbold{寄存器内容 $+$ 形式地址}”生成有效地址，但二者\bookbold{本质不同}：基址寻址面向系统，基址寄存器（BR）的内容由操作系统设定且运行时不可变，用于支持多道程序和存储分配；而变址寻址面向用户，IX 的值可由程序动态调整，用于灵活的数据访问。
+\end{booktext}
+\booktrack{偏移寻址的范畴（2011）}
+\begin{booktext}
+相对寻址、基址寻址和变址寻址均属于\bookkai{偏移寻址}，其共同特点是通过某个寄存器的值与形式地址相加来确定操作数的有效地址，便于统一理解和应用。
+\end{booktext}
+\bookpoint{堆栈寻址}
+\begin{booktext}
+\bookkai{堆栈}是存储器（或寄存器组）中一块按后进先出原则管理的特定存储区，其读/写单元的地址由一个称为堆栈指针（SP）的特定寄存器给出。堆栈可分为两类：硬堆栈由高速寄存器构成，成本较高，容量较小；软堆栈则是从主存中划分一段区域实现，更为经济实用。
+
+在采用堆栈结构的计算机中，多数指令表面上表现为无操作数形式，因为其操作数地址由 SP 隐含指定。在访问堆栈时，SP 会自动更新以指向新的栈顶位置。
+
+上述各寻址方式的有效地址计算方法及访存次数（不含取本条指令）的总结见\booktabref{tab:addressing-modes-summary}。
+\end{booktext}
+\orgbooktable{寻址方式、有效地址及访存次数}{tab:addressing-modes-summary}{%
+\begin{tabular}{c|c|c}\toprule
+\makebox[107bp]{\bookbold{寻址方式}}&\makebox[107bp]{\bookbold{有效地址}}&\makebox[107bp]{\bookbold{访存次数}}\\\midrule
+立即寻址&A 即是操作数&0\\\hline
+直接寻址&$\mathrm{EA}=\mathrm A$&1\\\hline
+一次间接寻址&$\mathrm{EA}=(\mathrm A)$&2\\\hline
+寄存器寻址&$\mathrm{EA}=R_i$&0\\\hline
+寄存器间接一次寻址&$\mathrm{EA}=(R_i)$&1\\\hline
+相对寻址&$\mathrm{EA}=(\mathrm{PC})+\mathrm A$&1\\\hline
+基址寻址&$\mathrm{EA}=(\mathrm{BR})+\mathrm A$&1\\\hline
+变址寻址&$\mathrm{EA}=(\mathrm{IX})+\mathrm A$&1\\\bottomrule
+\end{tabular}}
+\booksubsection{本节习题精选}
+\bookgroup{单项选择题}
+\bookquestion{指令系统中采用不同寻址方式的目的是（\quad）。}\label{ex:addressing-q01}
+\bookchoices[mode=vertical]{提供扩展操作码的可能并降低指令译码难度}{可缩短指令字长，扩大寻址空间，提高编程的灵活性}{实现程序控制}{三者都正确}
+\bookquestion{采用直接转移的无条件转移指令的功能是将指令中的地址码送入（\quad）。}\label{ex:addressing-q02}
+\bookchoices[mode=two]{程序计数器（PC）}{指令译码器（ID）}{指令寄存器（IR）}{地址寄存器（MAR）}

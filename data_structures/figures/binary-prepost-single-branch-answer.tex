@@ -1,0 +1,17 @@
+\begin{tikzpicture}[ds list diagram,y=-1bp,
+treen/.style={circle,draw,minimum size=13.5bp,inner sep=0pt,line width=.78bp}]
+\foreach \dsOffset/\dsB/\dsC in {0/-8/-16,42/-8/0,91/8/0,131/8/16}{
+ \begin{scope}[shift={(\dsOffset,0)}]
+ \node[treen](dsA)at(0,7){$A$};
+ \node[treen](dsB)at(\dsB,26){$B$};
+ \node[treen](dsC)at(\dsC,46){$C$};
+ \draw(dsA)--(dsB)--(dsC);
+ \end{scope}
+}
+\begin{scope}[shift={(197,0)}]
+ \node[treen](dsA)at(0,7){$A$};
+ \node[treen](dsB)at(-9,26){$B$};
+ \node[treen](dsC)at(9,26){$C$};
+ \draw(dsB)--(dsA)--(dsC);
+\end{scope}
+\end{tikzpicture}%

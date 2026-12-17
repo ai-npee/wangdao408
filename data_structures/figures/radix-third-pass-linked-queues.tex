@@ -1,0 +1,12 @@
+\input{figures/radix-linked-queue-tools}
+\begin{tikzpicture}[dsradix]
+\DSRadixLabels
+\DSRadixQueue{0}{008,063,083}
+\DSRadixQueue{1}{109,184}
+\DSRadixQueue{2}{269,278}
+\DSRadixQueue{5}{505,589}
+\DSRadixQueue{9}{930}
+\node at(4.5,-68){(a) 第三趟分配后};
+\DSRadixChain{-85}{008,063,083,109,184,269,278,505,589,930}
+\node at(4.5,-99){(b) 第三趟收集后};
+\end{tikzpicture}

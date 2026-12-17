@@ -1,0 +1,55 @@
+% Source page: pages-080
+\NetProofPage
+\begin{booktext}
+\[
+ \boldsymbol S\!\cdot\!\boldsymbol T = \frac1m\sum_{i=1}^m S_iT_i=0
+\]
+任何站点的码片向量和该码片向量自身的规格化内积都是 1：
+\[
+ \boldsymbol S\!\cdot\!\boldsymbol S
+ =\frac1m\sum_{i=1}^m S_iS_i
+ =\frac1m\sum_{i=1}^m S_i^2
+ =\frac1m\sum_{i=1}^m(\pm1)^2=1
+\]
+任何站点的码片向量和该码片反码的向量的规格化内积都是\(-1\)：
+\[
+ \boldsymbol S\!\cdot\!\overline{\boldsymbol S}
+ =\frac1m\sum_{i=1}^m S_i\overline{S_i}
+ =-\frac1m\sum_{i=1}^mS_i^2=-1
+\]
+令向量 \(\boldsymbol T\) 为（\(-1\ {-1}\ {+1}\ {-1}\ {+1}\ {+1}\ {+1}\ {-1}\)）。
+
+当 A 站向 C 站发送数据 1 时，就发送了向量（\(-1\ {-1}\ {-1}\ {+1}\ {+1}\ {-1}\ {+1}\ {+1}\)）。
+
+当 B 站向 C 站发送数据 0 时，就发送了向量（\(+1\ {+1}\ {-1}\ {+1}\ {-1}\ {-1}\ {-1}\ {+1}\)）。
+
+两个向量在公共信道上叠加，实际上是线性相加，得到
+\[
+ \boldsymbol S+\overline{\boldsymbol T}=(0\quad0\quad-2\quad2\quad0\quad-2\quad0\quad2)
+\]
+\end{booktext}
+\booktrack{CDMA 中的数据恢复计算（2014）}
+\begin{booktext}
+到达 C 站后，进行数据分离。若要提取来自 A 站的数据，则 C 站需知道 A 站的码片向量 \(\boldsymbol S\)，并计算 \(\boldsymbol S\) 与 \(\boldsymbol S+\overline{\boldsymbol T}\) 的规格化内积。根据叠加原理，其他站点的信号都在内积结果中被过滤掉，内积的相关项都是 0，而保留 A 站发送的信号，得到
+\[
+ \boldsymbol S\!\cdot\!(\boldsymbol S+\overline{\boldsymbol T})=1
+\]
+\noindent 因此，A 站发出的数据是 1。同理，若要提取来自 B 站的数据，则
+\[
+ \boldsymbol T\!\cdot\!(\boldsymbol S+\overline{\boldsymbol T})=-1
+\]
+\noindent 因此，从 B 站发送过来的信号向量是一个反码向量，代表 0。
+
+规格化内积是线性代数的内容，它在计算两个向量的内积后，再除以向量的分量个数。
+
+下面举一个直观的例子来理解频分复用、时分复用和码分复用。
+
+假设 A 站要向 C 站运送黄豆，B 站要向 C 站运送绿豆，A 站、B 站与 C 站之间有一条公共道路，可类比为广播信道。在频分复用方式下，公共道路被划分为两个车道，分别供 A 站到 C 站、B 站到 C 站的车通行，两类车可以同时通行，但都只使用了一半的道路，因此频分复用（波分复用也类似）共享时间而不共享空间。在时分复用方式下，先让 A 站到 C 站的车走一趟，再让 B 站到 C 站的车走一趟，两类车交替使用道路，因此时分复用共享空间，但不共享时间。码分复用与另外两种信道划分方式不同，在这种方式下，黄豆与绿豆放在同一辆车上运送，到达 C 站后，由 C 站负责把车上的黄豆和绿豆分开，因此码分复用既共享空间，又共享时间。
+
+码分复用技术具有频谱利用率高、抗干扰能力强、保密性好、语音质量好等优点，还可以减少投资及降低运行成本，广泛应用于无线通信系统，特别是移动通信系统。
+\end{booktext}
+\booksubsection{随机访问介质访问控制}\label{subsec:random-medium-access}
+\booktrack{信道划分与随机访问介质访问控制的特点（2014）}
+\begin{booktext}
+在随机访问协议中，不采用集中控制方式来协调各站点的发送次序，而是允许所有用户根据自身意愿随机发送信息，并可占用信道的全部带宽。在总线形网络中，当两个或多个用户同时发送信息时，就会产生冲突（也称碰撞），导致所有冲突用户的发送均以失败告终。为解决此类冲突，每个用户需按照特定规则反复重传帧，直至该帧无冲突地成功传输。随机访问介质访问控制的核心思想是：\bookbold{通过争用获得信道使用权，胜者方可发送数据}。
+\end{booktext}

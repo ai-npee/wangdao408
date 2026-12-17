@@ -1,0 +1,20 @@
+\begin{tikzpicture}[ds list diagram]
+\DSListNode{0}{0}{head}{dot}
+\DSListNode{57}{0}{$a_1$}{dot}
+\DSListNode{129}{0}{$a_n$}{end}
+\node[anchor=west] at (-15,6){\texttt{L}};
+\draw[->](-13,0)--(0,0);
+\draw[->](36,0)--(57,0);
+\draw[->](93,0)--(109,0);
+\node at(114,0){$\cdots$};
+\draw[->](120,0)--(129,0);
+\node at (84,-17) {\booksubfig{带表头结点的单链表}};
+\DSListNode{232}{0}{$a_1$}{dot}
+\DSListNode{304}{0}{$a_n$}{end}
+\node at (217,6){\texttt{L}};
+\draw[->](211,0)--(232,0);
+\draw[->](268,0)--(284,0);
+\node at(289,0){$\cdots$};
+\draw[->](295,0)--(304,0);
+\node at (290,-17) {\booksubfig{不带表头结点的单链表}};
+\end{tikzpicture}%

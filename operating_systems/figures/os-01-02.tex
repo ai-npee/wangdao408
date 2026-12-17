@@ -1,0 +1,24 @@
+% Source page: pages-010
+\begin{tikzpicture}[x=1bp,y=-1bp,
+ every node/.style={font=\fontsize{7.25bp}{8.5bp}\selectfont,inner sep=1.2bp},
+ evolution box/.style={draw,line width=.65bp,minimum width=50bp,minimum height=30bp,align=center},
+ evolution arrow/.style={->,>=stealth,line width=.57bp}]
+ \node[evolution box] (b1) at (0,0) {独占计算机\\资源、资源\\利用率低};
+ \node[evolution box] (b2) at (72,0) {减少了CPU的\\空闲时间，提\\高了I/O速度};
+ \node[evolution box] (b3) at (141,0) {高效利用CPU\\的资源};
+ \node[evolution box] (b4) at (209,0) {多道、宏观上\\并行、微观上\\串行};
+ \node[evolution box] (b5) at (278,0) {交互性强};
+ \node[evolution box] (b6) at (278,56) {及时性和可靠\\性强，交互性\\不如分时系统};
+ \node[evolution box] (b7) at (209,56) {服务于计算机\\网络，集中控\\制方式};
+ \node[evolution box,minimum width=54bp] (b8) at (141,56) {建立在网络操作\\系统上，控制功\\能均为分布式};
+ \node[evolution box] (b9) at (72,56) {目前最广泛};
+ \foreach \x/\y/\name in {0/21/手工阶段,72/21/脱机处理,141/21/早期批处理,209/21/多道批处理,278/21/分时操作系统,278/77/实时操作系统,209/77/网络操作系统,141/77/分布式操作系统,72/77/微机操作系统}{\node at (\x,\y){\name};}
+ \draw[evolution arrow] (b1.east)--(b2.west);
+ \draw[evolution arrow] (b2.east)--(b3.west);
+ \draw[evolution arrow] (b3.east)--(b4.west);
+ \draw[evolution arrow] (b4.east)--(b5.west);
+ \draw[evolution arrow] (b5.east)--(318,0)--(318,56)--(b6.east);
+ \draw[evolution arrow] (b6.west)--(b7.east);
+ \draw[evolution arrow] (b7.west)--(b8.east);
+ \draw[evolution arrow] (b8.west)--(b9.east);
+\end{tikzpicture}%

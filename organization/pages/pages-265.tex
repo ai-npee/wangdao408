@@ -1,0 +1,53 @@
+由程序员或编译器用于临时数据存储，选项 A 错误。选项 C 具有一定的迷惑性：单周期 CPU 在一个时钟周期内完成整条指令，控制器只需根据操作码一次性生成全部控制信号，逻辑相对简单；而多周期 CPU 需分多个周期执行指令，控制器要在不同阶段动态产生控制信号，设计更复杂——尽管单周期性能较差（受限于最慢指令），但其控制器确实更简单。
+\end{booktext}
+\bookgroup{综合应用题}
+\organswer{【解答】}{ex:pipeline-comprehensive-q01}
+\begin{booksteps}
+\item x 的机器码为 $[\mathrm{x}]_{\text{补}}=\mathrm{1111\ 1101\ 1111\ 1111B}$，即指令执行前(R1) $=$ FDFFH，右移 1 位后为 $\mathrm{1111\ 1110\ 1111\ 1111B}$，即指令执行后(R1) $=$ FEFFH。
+\item 每个时钟周期只能有一条指令进入流水线，从第 5 个时钟周期开始，每个时钟周期都会有一条指令执行完毕，因此至少需要 $4+(5-1)=8$ 个时钟周期。
+\item $I_3$ 的 ID 段被阻塞的原因：因为 $I_3$ 与 $I_1$ 和 $I_2$ 都存在数据相关，需等到 $I_1$ 和 $I_2$ 将结果写回寄存器后，$I_3$ 才能读寄存器内容，所以 $I_3$ 的 ID 段被阻塞。$I_4$ 的 IF 段被阻塞的原因：因为 $I_4$ 的前一条指令 $I_3$ 在 ID 段被阻塞，所以 $I_4$ 的 IF 段被阻塞。若 $I_4$ 的 IF 段不被阻塞，则会覆盖指令寄存器的内容，导致 $I_3$ 的译码结果出错。
+
+注意：要求“按序发射，按序完成”，因此，第二问中下一条指令的 IF 段可以和上一条指令的 ID 段并行，以免因上一条指令发生冲突而导致下一条指令先执行完。
+\item 因 2*x 操作有左移和加法两种实现方法，因此 $x=x*2+a$ 对应的指令序列为
+\end{booksteps}
+\begin{bookannotatedcode}
+I1  LOAD        R1, [x]
+I2  LOAD        R2, [a]
+I3  SHL         R1          //¤bookkai«或者»    ADD    R1, R1
+I4  ADD         R1, R2
+I5  STORE       R2, [x]
+\end{bookannotatedcode}
+\begin{booktext}
+\hspace*{15.4bp}这 5 条指令在流水线中执行过程如\bookxref{tab:pipeline-2012-multiply-add-solution}{下图}所示。
+\end{booktext}
+\bookgrid{\orgmaptarget{tab:pipeline-2012-multiply-add-solution}{%
+\wdsize{7.8}{9.5}\setlength\tabcolsep{1.8bp}
+\begin{tabular}{c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c}
+\toprule
+&\multicolumn{17}{c}{时间单元}\\\hline
+\makebox[29bp]{指\quad 令}&\makebox[15.8bp]{\bfseries 1}&\makebox[15.8bp]{\bfseries 2}&\makebox[15.8bp]{\bfseries 3}&\makebox[15.8bp]{\bfseries 4}&\makebox[15.8bp]{\bfseries 5}&\makebox[15.8bp]{\bfseries 6}&\makebox[15.8bp]{\bfseries 7}&\makebox[15.8bp]{\bfseries 8}&\makebox[15.8bp]{\bfseries 9}&\makebox[15.8bp]{\bfseries 10}&\makebox[15.8bp]{\bfseries 11}&\makebox[15.8bp]{\bfseries 12}&\makebox[15.8bp]{\bfseries 13}&\makebox[15.8bp]{\bfseries 14}&\makebox[15.8bp]{\bfseries 15}&\makebox[15.8bp]{\bfseries 16}&\makebox[15.8bp]{\bfseries 17}\\\midrule
+I1&IF&ID&EX&M&WB&&&&&&&&&&&&\\\hline
+I2&&IF&ID&EX&M&WB&&&&&&&&&&&\\\hline
+I3&&&IF&&&ID&EX&M&WB&&&&&&&&\\\hline
+I4&&&&&&IF&&&&ID&EX&M&WB&&&&\\\hline
+I5&&&&&&&&&&IF&&&&ID&EX&M&WB\\\bottomrule
+\end{tabular}}}
+\begin{booktext}
+\hspace*{15.4bp}因此执行 $x=x*2+a$ 语句最少需要 17 个时钟周期。
+\end{booktext}
+\organswer{【解答】}{ex:pipeline-comprehensive-q02}
+\begin{booktext}
+该题为计算机组成原理的综合题型，涉及指令系统、存储管理和 CPU 三部分内容，特别是五段式流水线应引起考生的高度重视。整个指令执行过程中各流水段的时间是相同的，由统一的时钟控制。各流水段在 \bookxref{subsec:pipeline-basic-concepts}{5.6.1 节}中介绍过，这里讨论流水段发生阻塞的情况：
+\end{booktext}
+\begin{bookcircledsteps}
+\item 若本条指令的源寄存器是上一条指令的目的寄存器，若不采取任何措施，则本条指令取到的将是寄存器的旧值，这就是 RAW 数据冒险。这时有 3 个时钟周期的阻塞，使本指令 ID 应在上一条指令 WB 段后。本题中，I1 在 WB 段结束才将结果写回 R4，而 I2 在 ID 段就需要取 R4 的值，如\bookxref{tab:pipeline-2014-adjacent-stall}{下图}所示。
+\end{bookcircledsteps}
+\bookgrid{\orgmaptarget{tab:pipeline-2014-adjacent-stall}{%
+\wdsize{7.8}{9.5}\setlength\tabcolsep{3bp}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+\makebox[51bp]{指\quad 令}&\makebox[12bp]{1}&\makebox[12bp]{2}&\makebox[12bp]{3}&\makebox[12bp]{4}&\makebox[12bp]{5}&\makebox[12bp]{6}&\makebox[12bp]{7}&\makebox[12bp]{8}&\makebox[12bp]{9}\\\hline
+\(I_1\)&IF&ID&EX&M&WB&&&&\\\hline
+\(I_2\)&&IF&&&&ID&EX&M&WB\\\hline
+\end{tabular}}}
+

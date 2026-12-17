@@ -1,0 +1,41 @@
+\begin{tikzpicture}[x=1bp,y=1bp,font=\wdsize{7.65}{9.3},line width=.58bp,>={Stealth[length=4.1bp,width=3.3bp]},sig/.style={->,densely dashed},flow/.style={->},boxline/.style={line width=.74bp}]
+\path[use as bounding box] (0,0) rectangle (227,110);
+\draw[boxline] (35,10) rectangle (84,49.5);
+\node[align=center,inner sep=0] at (60,30){32\quad 32-bit\\Registers};
+\foreach \x/\label/\r in {48/Rw/Rd,61/Ra/Rs,76/Rb/Rt}{
+\node at (\x,44.3){\label}; \node[anchor=south,inner sep=0] at (\x,67.2){\r};
+\draw (\x,49.5)--(\x,64);
+\draw (\x-2.1,54.6)--(\x+2.1,58.8);
+\node[anchor=east,inner sep=1.5bp] at (\x,59.3){5};}
+\draw[boxline] (34.6,81)--(44.3,81)--(44.3,72.2) arc[start angle=0,end angle=-180,radius=4.85bp]--cycle;
+\draw (39.5,67.35)--(39.5,49.5);
+\draw[sig] (36.1,95.6)--(36.1,81);
+\node at (36.1,101.5){RegWr};
+\draw[flow] (23,31.5)--(35,31.5);
+\draw (20,14)--(32,14);
+\node[anchor=west,inner sep=0] at (15.5,18.3){CLK};
+\draw (33.5,14) circle(1.3bp) (35,12.2)--(38,14)--(35,15.8);
+\draw[flow] (84,43.5)--(148,43.5);
+\draw[flow] (84,17)--(148,17);
+\node at (107.5,49.5){busA};\node at (107.5,22){busB};
+\node at (114,37.2){32};\node at (114,11){32};
+\draw (112,41.4)--(116.3,45.8) (112,14.7)--(116.3,19.2);
+\draw[boxline] (148,11.7)--(163,19.7)--(163,43)--(148,50.7)--(148,37.3)--(153.5,31.3)--(148,24.9)--cycle;
+\node[rotate=270] at (156.8,31.5){ALU};
+\draw[sig] (156,63.6)--(156,46.7);
+\node[align=left,inner sep=0,anchor=west] at (121,71.8){ALUctr:\\add/sub/subu/slt/sltu};
+\draw[flow] (163,37)--(227,37);\draw[flow] (163,26)--(227,26);
+\node[anchor=west,inner sep=0] at (193.6,42){Overflow};
+\node[anchor=west,inner sep=0] at (196,30.5){Result};
+\draw (176.4,23.9)--(180.6,28.1);
+\node at (175.3,20){32};
+\fill (191,37) circle(1.28bp) (191,26) circle(1.28bp);
+\draw (191,37)--(191,46.3);
+\draw (187.7,46.3)--(194.3,46.3)--(191,53.4)--cycle;
+\draw (191,54.7) circle(1.24bp);
+\draw[flow] (191,56.0)--(191,90.2)--(42.6,90.2)--(42.6,81);
+\draw[flow] (191,26)--(191,.2)--(0,.2)--(0,31.5)--(35,31.5);
+\node[anchor=west,inner sep=0] at (3,37){busW};
+\draw (15,29.3)--(19.3,33.6);
+\node at (11.6,26.9){32};
+\end{tikzpicture}

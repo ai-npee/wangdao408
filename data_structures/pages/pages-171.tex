@@ -1,0 +1,49 @@
+% Source page: pages-171; opening paragraph continues printed p170.
+对应的二叉树；由于每棵转换后的二叉树根结点均无右子树，可将这些根结点视为兄弟；将第二棵二叉树作为第一棵二叉树根的右子树……以此类推，最终形成一棵完整的二叉树。
+
+森林转换为二叉树的手工画法：
+\end{booktext}
+\begin{booksteps}
+\item 将森林中的每棵树转换为相应的二叉树；
+\item 每棵树的根也可视为兄弟关系，在各树的根之间依次添加连线；
+\item 以第一棵树的根为轴心，顺时针旋转 $45^\circ$。
+\end{booksteps}
+\begin{booktext}
+等效做法是：先在各树的根之间添加连线，然后整体应用树转二叉树的方法处理。
+\end{booktext}
+\bookpoint{二叉树转换为森林}
+\booktrack{由遍历序列构造一棵二叉树并转换为对应的森林（2020、2021）}
+\begin{booktext}
+若给定的二叉树非空，则其\textbf{转换为森林的规则}：二叉树的根及其左子树对应第一棵树的二叉树表示；将根的右指针断开，其右子树即代表剩余森林转换后的二叉树；对右子树递归应用相同规则，不断分离出下一棵树，直至右子树为空；最后将每棵分离出的二叉树还原为普通树，即可得到原始森林。此过程如\bookfigref{fig:forest-to-binary-correspondence} 所示。\textbf{二叉树转换为树或森林的结果是唯一的。}
+\end{booktext}
+\bookfigure{figures/forest-to-binary-correspondence}{森林与二叉树的对应关系}{fig:forest-to-binary-correspondence}
+\Needspace{76bp}
+\booksubsection{树和森林的遍历}\label{subsec:tree-forest-traversal}
+\bookpoint{树的遍历}
+\booktrack{树与二叉树遍历方法的对应关系（2019）}
+\begin{booktext}
+树的遍历是指以某种方式访问树中的每个结点，且仅访问一次。主要有两种方式：
+\end{booktext}
+\begin{booksteps}
+\item 先根遍历。若树非空，则按如下规则遍历：
+\begin{bookbullets}
+\item 先访问根结点。
+\item 再依次遍历根结点的每棵子树，遍历子树时仍遵循先根后子树的规则。
+\end{bookbullets}
+其遍历序列与这棵树相应二叉树的\textbf{先序序列}相同。
+\item 后根遍历。若树非空，则按如下规则遍历：
+\begin{bookbullets}
+\item 先依次遍历根结点的每棵子树，遍历子树时仍遵循先子树后根的规则。
+\item 再访问根结点。
+\end{bookbullets}
+其遍历序列与这棵树相应二叉树的\textbf{中序序列}相同。
+\end{booksteps}
+\begin{booktext}
+\bookfigref{fig:tree-to-binary-correspondence} 的树的先根遍历序列为 \textit{ABEFCDG}，后根遍历序列为 \textit{EFBCGDA}。
+
+此外，树也支持\textbf{层次遍历}，与二叉树的层次遍历原理相似，即按层序依次访问各个结点。
+\end{booktext}
+\bookpoint{森林的遍历}
+\begin{booktext}
+基于森林和树相互递归的定义，可得出森林的两种遍历方法。
+\end{booktext}

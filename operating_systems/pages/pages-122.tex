@@ -1,0 +1,49 @@
+% Source pages: pages-121 to pages-122 (question 07 and bridge diagram).
+\begin{ospairexercise}{96bp}{figures/os-sync-one-lane-bridge}{fig:os-sync-one-lane-bridge}
+\bookquestion{\bookkai{有桥如\bookxref{fig:os-sync-one-lane-bridge}{右图}所示。车流方向如箭头所示。回答如下问题：}}\label{ex:os-sync-app-07}
+\begin{osquestionsteps}
+\item \bookkai{假设桥上每次只能有一辆车行驶，试用信号灯的 P, V 操作实现交通管理。}
+\item \bookkai{假设桥上不允许两车交会，但允许同方向多辆车一次通过（桥上可有多辆同方向行驶的车）。试用信号灯的 P, V 操作实现桥上的交通管理。}
+\end{osquestionsteps}
+\end{ospairexercise}
+\bookquestion{\bookkai{假设有两个线程（编号为 0 和 1）需要去访问同一个共享资源，为避免竞争状态的问题，我们必须实现一种互斥机制，使得在任何时候只能有一个线程访问这个资源。假设有\bookxref{ex:os-sync-thread-flag-code}{如下一段代码}：}}\label{ex:os-sync-app-08}
+\begin{bookannotatedcode}
+¤osverbatimtarget«ex:os-sync-thread-flag-code»bool flag[2];            //flag 数组，初始化为 FALSE
+Enter_Critical_Section(int my_thread_id,int other_thread_id){
+while(flag[other_thread_id]==TRUE);        //空循环语句
+flag[my_thread_id]=TRUE;
+}
+Exit_Critical_Section(int my_thread_id,int other_thread_id){
+flag[my_thread_id]=FALSE;
+}
+\end{bookannotatedcode}
+\begin{booktext}\leftskip=41bp\noindent\bookkai{当一个线程想要访问临界资源时，就调用上述的这两个函数。例如，线程 0 的代码可能是这样的：}\end{booktext}
+\begin{bookcode}
+Enter_Critical_Section(0,1);
+使用这个资源;
+Exit_Critical_Section(0,1);
+做其他的事情;
+\end{bookcode}
+\wdrow{\bookkai{试问：}}
+\begin{osquestionsteps}
+\item \bookkai{以上的这种机制能够实现资源互斥访问吗？为什么？}
+\item \bookkai{若把 Enter\_Critical\_Section()函数中的两条语句互换位置，可能发生死锁吗？}
+\end{osquestionsteps}
+\bookquestion{\bookkai{设自行车生产线上有一个箱子，其中有 \(N\) 个位置（\(N\geq3\)），每个位置可存放一个车架或一个车轮；又设有 3 名工人，其活动分别为：}}\label{ex:os-sync-app-09}
+\begin{bookannotatedcode}
+¤oscodeworkersleft«工人 1 活动：»¤oscodeworkersmid«工人 2 活动：»工人 3 活动：
+¤oscodeworkersleft«do{»¤oscodeworkersmid«do{»do{箱中取一个车架;
+¤oscodeworkersleft«加工一个车架;»¤oscodeworkersmid«加工一个车轮;»箱中取二个车轮;
+¤oscodeworkersleft«车架放入箱中;»¤oscodeworkersmid«车轮放入箱中;»组装为一台车;
+¤oscodeworkersleft«}while(1)»¤oscodeworkersmid«}while(1)»}while(1)
+\end{bookannotatedcode}
+\wdrow{\bookkai{试分别用信号量与 PV 操作实现三名工人的合作，要求解中不含死锁。}}
+\bookquestion{\bookkai{设 P, Q, R 共享一个缓冲区，P, Q 构成一对生产者-消费者，R 既为生产者又为消费者，若缓冲区为空，则可以写入；若缓冲区不空，则可以读出。使用 P, V 操作实现其同步。}}\label{ex:os-sync-app-10}
+\bookquestion{\bookkai{理发店里有一位理发师、一把理发椅和 \(n\) 把供等候理发的顾客坐的椅子。若没有顾客，理发师便在理发椅上睡觉，一位顾客到来时，顾客必须叫醒理发师，若理发师正在理发时又有顾客来到，且有空椅子可坐，则坐下来等待，否则就离开。试用 P, V 操作实现，并说明信号量的定义和初值。}}\label{ex:os-sync-app-11}
+\bookquestion{\bookkai{假设一个录像厅有 1, 2, 3 三种不同的录像片可由观众选择放映，录像厅的放映规则如下：}}\label{ex:os-sync-app-12}
+\begin{osquestionsteps}
+\item \bookkai{任意时刻最多只能放映一种录像片，正在放映的录像片是自动循环放映的，最后一名观众主动离开时结束当前录像片的放映。}
+\item \bookkai{选择当前正在放映的录像片的观众可立即进入，允许同时有多位选择同一种录像片的观众同时观看，同时观看的观众数量不受限制。}
+\item \bookkai{等待观看其他录像片的观众按到达顺序排队，当一种新的录像片开始放映时，所有等待观看该录像片的观众可依次序进入录像厅同时观看。用一个进程代表一个观众，要求：用信号量方法 PV 操作实现，并给出信号量定义和初始值。}
+\end{osquestionsteps}
+% Question 13 starts in the scan here and is recorded intact in pages-123.tex.

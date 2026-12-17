@@ -1,0 +1,30 @@
+% Source printed p345; last paragraph is completed in p346.
+\bookfigure{figures/os-05-27}{C-LOOK 调度}{fig:os-disk-clook}
+\begin{booktext}
+若无特别说明，实际系统中所称的 SCAN 算法和 C-SCAN 算法通常指 LOOK 调度和 C-LOOK 调度。
+
+以上四种磁盘调度算法的优缺点如\booktabref{tab:os-disk-scheduling-comparison}所示。
+\end{booktext}
+\osmemorynumberedtable{tab:os-disk-scheduling-comparison}{四种磁盘调度算法的优缺点}{%
+\begin{tabular}{@{}C{65bp}|J{145bp}|J{171bp}@{}}\toprule
+算\qquad 法&\centering 优\qquad 点&\centering\arraybackslash 缺\qquad 点\\\hline
+FCFS 算法&公平、简单&平均寻道距离大，仅适用于磁盘 I/O 较少的场合\\\hline
+SSTF 算法&性能优于“先来先服务”&不能保证平均寻道时间最短，可能出现“饥饿”现象\\\hline
+SCAN 算法&寻道性能较好，可避免“饥饿”现象&对远离磁头当前位置一端的请求响应较慢\\\hline
+C-SCAN 算法&消除了对两端磁道请求的不公平性&—\\\bottomrule
+\end{tabular}}
+\booksubpoint{NStepSCAN 算法和 FSCAN 算法}
+\begin{booktext}
+SSTF 算法、SCAN 算法和 C-SCAN 算法在特定情况下可能出现\bookkai{磁臂黏着}现象：当一个或多个进程频繁发出对某个磁道的 I/O 请求时，磁头会长期滞留于该区域，导致其他进程难以获得服务。
+
+为了缓解这一问题，NStepSCAN 算法将磁盘请求队列划分为\bookbold{若干长度为 \(N\) 的子队列}。调度器按 \bookbold{FCFS 原则依次处理各子队列}，而在处理每个子队列内部时，则采用 \bookbold{SCAN 算法}进行扫描。在处理某个子队列的过程中，若有新请求到达，则系统将其\bookbold{放入尚未处理的其他子队列中}，不插入当前正在服务的子队列。这一机制有效避免了磁头因局部热点请求而长期滞留的现象，进而避免了磁臂黏着。算法性能随 \(N\) 值变化：当 \(N\) 值较大时，NStepSCAN 算法的行为趋近于 SCAN 算法；当 \(N=1\) 时，每个子队列仅含一个请求，算法退化为 FCFS 算法。
+
+FSCAN 算法是 NStepSCAN 算法的简化形式，其做法是将请求队列固定划分为两个子队列：\bookcircled{1} \bookkai{当前服务队列}，包含调度开始时已存在的所有请求，按 SCAN 算法处理；\bookcircled{2} \bookkai{新请求队列}，在当前扫描过程中新到达的请求全部暂存于此，推迟至下一轮扫描时处理。通过\bookbold{“冻结当前、延后新请求”}的策略，FSCAN 算法不仅保留了 SCAN 算法的特性，还避免了磁臂黏着，且实现简单、开销低。
+\end{booktext}
+\bookpoint{减少延迟时间的方法}
+\begin{booktext}
+除减少寻道时间外，减少\bookbold{旋转延迟时间}也是提高磁盘 I/O 效率的重要途径。
+\end{booktext}
+\begin{osiofigurepair}{150bp}{figures/os-05-28}{盘面扇区的交替编号}{fig:os-disk-sector-interleaving}
+磁盘是连续旋转设备。当磁头读取一个扇区后，系统需要一定时间处理数据，才能开始读取下一个扇区。若逻辑上相邻的块在物理上也相邻，则在处理当前扇区的过程中，下一个目标扇区可能已随盘面旋转而掠过磁头；待处理完成时，该扇区已不可访问，只能等待近一整圈才能再次到达，从而造成显著延迟。为此，可对单个盘面的扇区采用\bookkai{交替编号}［假设盘面有 8 个扇区，见\booksubfigref{fig:os-disk-sector-interleaving}{2}］，使逻辑相邻的块在物理布局上保持适当间隔，确保在处理完一个扇区后，下一个目标扇区能及时旋转至磁头下方，从而有效减少因错过扇区而导致的长延迟。
+\end{osiofigurepair}

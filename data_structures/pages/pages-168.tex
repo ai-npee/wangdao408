@@ -1,0 +1,42 @@
+% Source page: pages-168; begins inside the second solution; final listing spans p168–169.
+二叉搜索树需要满足的条件是：任意一个结点值大于其左子树中的全部结点值，小于其右子树中的全部结点值。设置两个数组 \texttt{pmax} 和 \texttt{pmin}。根据二叉搜索树的定义，\texttt{SqBiTNode[i]} 中的值应该大于以 \texttt{SqBiTNode[2i+1]} 为根的子树中的最大值（保存在 \texttt{pmax[2i+1]} 中），小于以 \texttt{SqBiTNode[2i+2]} 为根的子树中的最小值（保存在 \texttt{pmin[2i+1]} 中）。初始时，用数组 \texttt{SqBiTNode} 中前 \texttt{ElemNum} 个元素的值对数组 \texttt{pmax} 和 \texttt{pmin} 初始化。
+
+在数组 \texttt{SqBiTNode} 中从后向前扫描，扫描过程中逐一验证结点与子树之间是否满足上述的大小关系。
+\item 算法实现。
+\end{booksteps}
+\begin{dsbalancedcode}
+#define false 0
+#define true 1
+typedef int bool;
+bool judgeBST(SqBiTree bt){
+    int k,m,*pmin,*pmax;
+    pmin=(int *)malloc(sizeof(int)*(bt.ElemNum));
+    pmax=(int *)malloc(sizeof(int)*(bt.ElemNum));
+    for(k=0;k<bt.ElemNum;k++)         //辅助数组初始化
+        pmin[k]=pmax[k]=bt.SqBiTNode[k];
+    for(k=bt.ElemNum-1;k>0;k--){      //从最后一个叶结点向根遍历
+        if(bt.SqBiTNode[k]!=-1){
+            m=(k-1)/2;              //双亲
+            if(k%2==1&&bt.SqBiTNode[m]>pmax[k]) //其为左孩子
+                pmin[m]=pmin[k];
+            else if(k%2==0&&bt.SqBiTNode[m]<pmin[k]) //其为右孩子
+                pmax[m]=pmax[k];
+            else return false;
+        }
+    }
+    return true;
+}
+\end{dsbalancedcode}
+\Needspace{96bp}
+\booksection{树、森林}\label{sec:trees-forests}
+\booksubsection{树的存储结构}\label{subsec:tree-storage}
+\begin{booktext}
+树的存储方式有多种，既可采用顺序存储结构，也可采用链式存储结构。无论采用何种方式，都必须能够\textbf{唯一地反映树中各结点之间的逻辑关系}。下面介绍三种常用的存储结构。
+\end{booktext}
+\bookpoint{双亲表示法}
+\begin{booktext}
+双亲表示法使用一组连续的存储空间（如数组）来存放树中的所有结点。每个结点除包含数据域外，还增设一个“伪指针”域，用于指示其双亲结点在数组中的下标。如\bookfigref{fig:tree-parent-storage} 所示，根结点位于下标 0 处，其双亲域设为 $-1$，表示无双亲。
+
+双亲表示法的存储结构定义如下：
+\end{booktext}
+\bookcodefile{listings/tree-parent-storage.c}

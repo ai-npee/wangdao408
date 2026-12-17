@@ -1,0 +1,41 @@
+% Source page: pages-004
+一跳，如此\bookbold{逐跳转发}，直至到达目的端。每个报文可\bookbold{独立选择通往目的端的路径}。
+
+报文交换技术的\bookbold{优点}：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{无建立和释放连接的时延}。通信前无须建立连接，用户可随时发送报文。
+\item \bookkai{线路分配灵活}。交换节点在存储完整报文后，可选择当前最优空闲链路进行转发；若某条路径发生故障，该节点可动态切换至其他路径。
+\item \bookkai{线路利用率高}。报文仅在一段链路上传输时才占用这段链路的资源。
+\item \bookkai{支持差错控制}。交换节点可对缓存中的报文进行差错检验。
+\end{booksteps}
+\begin{booktext}
+报文交换技术的\bookbold{缺点}：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{存储转发时延高}。节点必须完整接收整个报文后，才能开始转发。
+\item \bookkai{缓存开销大}。由于报文大小没有限制，这就要求交换节点配备大容量缓存。
+\item \bookkai{错误处理低效}。报文越长，出错概率相对更大，重传整个报文的代价较大。
+\end{booksteps}
+\bookpoint{分组交换}
+\booktrack{分组交换的时延分析（2010、2013、2023、2025）}
+\begin{booktext}
+分组交换同样采用存储转发技术，但有效解决了报文交换中因报文过长带来的问题。报文过长时，不仅对交换节点的缓存容量要求较高，差错处理的效率也会降低。源主机在发送前，先将较长的报文划分为若干\bookbold{较小的等长数据段}，并在每个数据段前面添加由必要控制信息（如源地址、目的地址、分组编号等）组成的\bookkai{首部}，构成\bookkai{分组}（Packet），如\bookfigref{fig:packet-formation} 所示。
+\end{booktext}
+\bookfigure{figures/packet}{构成分组的过程}{fig:packet-formation}
+\begin{booktext}
+源主机将分组发送到分组交换网，网络中的\bookbold{分组交换机}（如路由器）收到一个分组后，先将其缓存，然后从首部提取目的地址，据此查找转发表，并将分组转发给下一个分组交换机。经过多个分组交换机的\bookbold{存储转发}，分组最终到达目的主机。
+
+分组交换不仅继承了报文交换的诸多优点，还具有以下\bookbold{优势}：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{便于存储管理，转发开销小}。由于分组长度固定，缓冲区大小可预设，管理更高效。
+\item \bookkai{传输效率高}。分组可逐个发送，实现流水线操作，即后一个分组的接收可与前一个分组的转发并行，从而减少整体传输时间。
+\item \bookkai{降低出错概率与重传代价}。由于分组较短，出错概率也必然减小，重传数据量大幅减少，既提高了可靠性，又降低了传输时延。
+\end{booksteps}
+\begin{booktext}
+分组交换技术的\bookbold{缺点}：
+\end{booktext}
+\begin{booksteps}
+\item \bookkai{存在存储转发时延}。尽管比报文交换的传输时延小，但相比于电路交换仍存在存储转发时延，且要求节点交换机具备更强的处理能力。
+\item \bookkai{需要传输额外的信息量}。每个数据段都需附加控制信息以构成分组，使得传送的信息量增大约 5\%～10\%，从而增加了控制复杂度，降低了通信效率。

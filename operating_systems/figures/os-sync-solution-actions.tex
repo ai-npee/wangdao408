@@ -1,0 +1,10 @@
+% Source page: pages-147, comprehensive solution 24.
+\begin{tikzpicture}[x=1bp,y=-1bp,line width=.73bp,>=stealth,
+ n/.style={draw,circle,inner sep=0pt,minimum size=15.1bp,font=\fontsize{7.4bp}{8.5bp}\selectfont}]
+\node[n](a)at(0,0){A};
+\node[n](b)at(13.2,28.6){B};
+\node[n](c)at(43.4,0){C};
+\node[n](d)at(57.8,28.6){D};
+\node[n](e)at(87.2,0){E};
+\foreach \a/\b in {a/c,b/c,c/e,d/e}{\draw[->](\a)--(\b);}
+\end{tikzpicture}%

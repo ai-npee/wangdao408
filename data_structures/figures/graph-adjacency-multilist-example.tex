@@ -1,0 +1,36 @@
+\begin{tikzpicture}[ds tree panels,dstree/.append style={minimum size=14.2bp}]
+\DSTreePictureNodes{a/0/3/a,b/66/3/b,c/33/27/c,d/0/51/d,e/66/51/e}
+\DSTreePictureEdges{a/b,a/d,b/c,b/e,c/d,c/e}
+\begin{scope}[shift={(95,-4)}]
+\draw(0,-8)rectangle(43,72)(14.5,-8)--(14.5,72);
+\foreach \i/\v in {0/a,1/b,2/c,3/d,4/e}{
+ \draw(0,{16*\i+8})--(43,{16*\i+8});
+ \node at(7,{16*\i}){$\v$};\node at(-6,{16*\i}){\i};
+}
+\def\DSEdgeRow#1#2#3#4#5#6#7{\begin{scope}[shift={(#2,#3)}]
+ \draw(0,-5.4)rectangle(60,5.4)(15,-5.4)--(15,5.4)(30,-5.4)--(30,5.4)(45,-5.4)--(45,5.4);
+ \node at(7.5,0){#4};\node at(22.5,0){#5};\node at(37.5,0){#6};\node at(52.5,0){#7};
+ \coordinate(#1W)at(0,0);\coordinate(#1It)at(22.5,-5.4);\coordinate(#1Jt)at(52.5,-5.4);
+ \coordinate(#1Ib)at(22.5,5.4);\coordinate(#1Jb)at(52.5,5.4);
+ \coordinate(#1I)at(22.5,0);\coordinate(#1J)at(52.5,0);
+ \end{scope}}
+\DSEdgeRow{a}{94}{0}{0}{}{1}{}
+\DSEdgeRow{b}{172}{0}{0}{$\wedge$}{3}{$\wedge$}
+\DSEdgeRow{c}{94}{32}{2}{}{1}{}
+\DSEdgeRow{d}{172}{32}{2}{}{3}{}
+\DSEdgeRow{e}{94}{64}{4}{}{1}{$\wedge$}
+\DSEdgeRow{f}{172}{64}{2}{$\wedge$}{4}{$\wedge$}
+\draw[->](39,0)--(aW);
+\draw[->](39,16)--(63,16)--(63,-19)--(146.5,-19)--(aJt);
+\draw[->](39,32)--(cW);
+\draw[->](39,48)--(224.5,48)--(dJb);
+\draw[->](39,64)--(eW);
+\draw[->](aI)--(116.5,-13)--(194.5,-13)--(bIt);
+\draw[->](aJ)--(cJt);
+\draw[->](cI)--(116.5,18)--(194.5,18)--(dIt);
+\draw[->](cJ)--(eJt);
+\draw[->](dI)--(fIt);
+\draw[->](dJ)--(bJb);
+\draw[->](eI)--(116.5,77)--(224.5,77)--(fJb);
+\end{scope}
+\end{tikzpicture}%

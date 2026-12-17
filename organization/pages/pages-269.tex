@@ -1,0 +1,22 @@
+\booksubsection{多核处理器的基本概念}\label{subsec:multiple-cores}
+\begin{booktext}
+\bookkai{多核处理器}（Multi-core Processor）是指将多个独立的处理单元集成到单个 CPU 芯片中，每个处理单元称为一个核（core），也称\bookkai{片上多处理器}。每个核通常配备私有的 L1 Cache（有时还包括 L2），而多个核则共享更高层级的 Cache（如 L3）；所有核通过互连网络共享主存储器。\bookfigref{fig:dual-core-private-cache} 展示了一种简化的双核结构，其中各核仅拥有私有缓存，不共享任何缓存层级。
+\end{booktext}
+\bookfigure{figures/dual-core-private-cache}{不共享缓存（Cache）的双核 CPU 结构}{fig:dual-core-private-cache}
+\begin{booktext}
+在多核系统中，要充分发挥硬件的并行计算能力，必须采用多线程（或多进程）模型，确保每个核在运行时均有可执行的线程。与单核系统中的多线程不同，多核架构支持多线程\bookbold{在物理上同时执行}：每个核独立运行一个线程，实现真正的并行处理。而单核系统若采用细粒度或粗粒度多线程，其多个线程以\bookbold{时间交错}方式执行，任一时刻仅有一个线程处于运行状态；但若支持同时多线程（SMT），则可在单个核上\bookbold{并发执行来自不同线程的多条指令}。
+
+下面通过一个直观的例子说明相关概念。假设需将四块石头滚到马路对面，滚动每块石头需 1 分钟。\bookbold{串行处理器}（单核）逐一滚动，共需 4 分钟；\bookbold{双核处理器}相当于两名工人，每人负责两块石头，耗时 2 分钟；\bookbold{向量处理器}则如同使用一根长木板同时推动四块石头，由于对所有石头施加完全相同的操作，理论上只需 1 分钟即可完成。由此可见，多核处理器通过\bookbold{增加处理单元数量}实现任务级并行，而向量处理器则通过\bookbold{单指令作用于多数据}实现数据级并行。
+\end{booktext}
+\booksubsection{共享内存多处理器的基本概念}\label{subsec:shared-memory-multiprocessors}
+\begin{booktext}
+具有共享单一物理地址空间的多处理器系统称为\bookkai{共享内存多处理器}（Shared Memory multi-Processor，SMP）。在 SMP 系统中，所有 CPU 均可通过常规的访存指令访问内存中的任意位置，并通过读/写共享变量进行通信。需要注意的是，尽管物理地址空间是统一的，各 CPU 仍可在各自独立的虚拟地址空间中运行程序，操作系统负责将虚拟地址映射到统一的物理地址空间。
+
+SMP 系统根据内存访问延迟的特性可分为两类：
+\end{booktext}
+\begin{orgbullets}
+\item \bookkai{统一存储访问}（UMA）多处理器。所有 CPU 访问任意内存单元的延迟基本相同，与发起请求的 CPU 及目标地址无关。
+\item \bookkai{非统一存储访问}（NUMA）多处理器。内存访问延迟取决于请求 CPU 与目标内存的物理位置关系。通常，主存被划分为多个区域，分别连接到不同的 CPU。
+\end{orgbullets}
+\begin{booktext}
+早期的计算机系统普遍采用北桥架构：内存控制器集成于北桥芯片，CPU 通过前端总线（FSB）连接北桥以访问内存。随着多核与多处理器技术的发展，多个 CPU 对前端总线的争用使其成为系统性能瓶颈。为突破这一限制，NUMA 架构应运而生：内存控制器被集成到各 CPU 内

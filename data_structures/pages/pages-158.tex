@@ -1,0 +1,37 @@
+% Source page: pages-158; opening paragraph is answer 41 continued, final code runs across p158–159.
+因此一定先访问 $p$，再访问 $F$，最后访问 $q$，$p$ 和 $q$ 不可能相邻出现，说法 III 不可能。
+\end{booktext}
+\begin{bookmap}
+\input{figures/binary-inorder-adjacency-panels}
+\end{bookmap}
+\begin{dssidetext}[330bp]
+\bookanswer{A}
+根据二叉树的树形和后序遍历序列，可以轻松地将各字母填入结点中，如\bookxref{fig:binary-post-to-pre-answer}{右图}所示。
+
+然后对该二叉树进行先序遍历，得到序列 \textit{aedfbc}。
+\end{dssidetext}%
+\DSSideUnnumbered{88bp}{fig:binary-post-to-pre-answer}{\input{figures/binary-post-to-pre-answer}}
+\bookanswer{A}
+\begin{booktext}
+根据中序遍历的特点，$v$ 有左右子树，以 $v$ 为根的子树的中序序列为：$v$ 的左子树的中序序列，$v$，$v$ 的右子树的中序序列。又因为 $T$ 的中序序列为“$\cdots,p,v,q,\cdots$”，可知 $p$ 属于 $v$ 的左子树，$q$ 属于 $v$ 的右子树。在 $v$ 的左子树的中序序列中：假设 $p$ 有右孩子，则 $p$ 的右孩子在中序序列中应在 $p$ 之后，与 $p$ 是最后一个遍历结点矛盾，因此 $p$ 不存在右孩子。在 $v$ 的右子树的中序序列中：假设 $q$ 存在左孩子，则 $q$ 的左孩子在中序序列中应在 $q$ 之前，与 $q$ 是第一个遍历结点矛盾，因此 $q$ 不存在左孩子。
+\end{booktext}
+\Needspace{63bp}
+\bookgroup{综合应用题}
+\bookanswer{【解答】}
+\begin{booktext}
+二叉树的先序序列是 NLR，后序序列是 LRN。要使 NLR $=$ NRL（后序序列反序）成立，L 或 R 应为空，这样的二叉树每层只有一个结点，即二叉树的形态是其高度等于结点数。以 3 个结点 $a,b,c$ 为例，其形态如\bookxref{fig:binary-single-branch-answer}{下图}所示。
+\end{booktext}
+\begin{bookmap}
+\booktargettop{fig:binary-single-branch-answer}{\input{figures/binary-single-branch-answer}}
+\end{bookmap}
+\bookanswer{【解答】}
+\begin{booktext}
+二叉树的先序序列是 NLR，后序序列是 LRN。要使 NLR $=$ LRN 成立，L 和 R 均应为空，所以满足条件的二叉树只有一个根结点。
+\end{booktext}
+\bookanswer{【解答】}
+\begin{booktext}
+采用层次遍历的算法，设置变量 \texttt{level} 记录当前结点所在的层数，设置变量 \texttt{last} 指向当前层的最右结点，每次层次遍历出队时与 \texttt{last} 指针比较，若两者相等，则层数加 1，并让 \texttt{last} 指向下一层的最右结点，直到遍历完成。\texttt{level} 的值即二叉树的高度。
+
+算法实现如下：
+\end{booktext}
+\bookcodefile{listings/binary-tree-depth-level.c}
