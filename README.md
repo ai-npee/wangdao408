@@ -1,17 +1,28 @@
 # 2027 考研 408 四册矢量重建 · LaTeX 源码（样式优化版）
 
-只读书时直接打开独立的 PDF 压缩包，不需要安装 LaTeX。本源码包保留可重新编译的排版和原生矢量图，不依赖原扫描 PDF，不需要 OCR，也不需要执行书中示例程序。四册共享 `shared/`，请保持该目录与四个分册目录平级。
+## 卷前信息页与下载
 
-| 分册 | 实际发行入口 | 编号原正文页数 | 成品 PDF 总页数 |
+[v1.0.1 Release](https://github.com/ai-npee/wangdao408/releases/tag/v1.0.1) 提供与原四册对应的新版 PDF。每册仅在原封面后、内容简介前添加一页“开源信息与交流”（PDF 物理第 2 页），旧页印刷编号、页签、版面和跳转不变。保留 [v1.0.0](https://github.com/ai-npee/wangdao408/releases/tag/v1.0.0)。
+
+- 构建需要原有 XeLaTeX、CTeX/Fandol/TikZ 和正文推荐字体，以及 Python 3.11+ 与 `project-info/requirements.txt` 的两个拼页依赖。
+- 仓库根目录先运行 `python -m pip install -r project-info/requirements.txt`，再运行 `.\build.ps1`。可用 `-Book data_structures` 等命令只编一册，也可用 `-OutputDirectory` 指定目录。默认新文件为 `dist-open-info/王道…pdf`，不覆盖早期已跟踪的 `dist/` PDF。
+- 正文使用原书源码已指定的 Liberation Serif 和 Liberation Mono。可在系统安装，或把 [Liberation Fonts 2.1.5 官方 TTF 发布](https://github.com/liberationfonts/liberation-fonts/releases/tag/2.1.5) 解压后用 `-FontDirectory 路径`；若同级有 `build-fonts/`，构建会优先使用其中的这两组字体。显式字体目录只用于本次编译，不更改系统字体。字体不随 Git 源码分发，独立字体许可仍为 SIL OFL 1.1。
+- 源码构建从 LaTeX 编译正文和独立的矢量信息页，不读取历史 PDF。为了让已公开的旧发行页字节完全保留，发布附件在旧发行原 PDF 的对象上增量插入同一矢量叶；附件校验以 Release 的 SHA256SUMS.txt 为准，过程见 [发行复现](project-info/release-recipe.md)。
+
+只读书时直接打开 Release 的相应 PDF，不需要安装 LaTeX。本源码包保留可重新编译的排版和原生矢量图，不依赖原扫描 PDF，不需要 OCR，也不需要执行书中示例程序。四册共享 `shared/`，请保持该目录与四个分册目录平级。
+
+| 分册 | LaTeX 入口 | 旧版物理页数 | 新版物理页数 |
 |---|---|---:|---:|
-| 数据结构 | `data_structures/data-structures.tex` | 391 | 420 |
-| 计算机网络 | `networking/book.tex` | 303 | 313 |
-| 操作系统 | `operating_systems/main.tex` | 359 | 380 |
-| 计算机组成原理 | `organization/organization.tex` | 327 | 350 |
+| 数据结构 | `data_structures/data-structures.tex` | 420 | 421 |
+| 计算机网络 | `networking/book.tex` | 313 | 314 |
+| 操作系统 | `operating_systems/main.tex` | 380 | 381 |
+| 计算机组成原理 | `organization/organization.tex` | 350 | 351 |
 
-## 重新编译
+Windows 使用官方 Liberation Serif / Mono 2.1.5 对四册净源码各编译三遍；原有 1463 个物理页的 96 dpi 渲染画面、文字层、页签、链接与书签目标均与旧发行一致，且无缺字。成品仍由旧 PDF 增量插页产生，保留既有的页面对象。
 
-建议安装完整的 TeX Live（审核用 XeLaTeX/TeX Live 2025）及中文 CTeX/Fandol、PGF/TikZ、hyperref。为接近审核稿可安装 Liberation Serif 与 Liberation Mono。不同版本、字体或系统可能使分页、字距和 PDF 二进制散列有所变化。
+## 单册正文原生编译（不含新增页）
+
+建议安装完整的 TeX Live（旧版审核使用 XeLaTeX/TeX Live 2025）及中文 CTeX/Fandol、PGF/TikZ、hyperref。为接近审核稿可安装 Liberation Serif 与 Liberation Mono。不同版本、字体或系统可能使分页、字距和 PDF 二进制散列有所变化。
 
 解压后进入所选分册目录（例如 `operating_systems`），下列 `main.tex` 对应上表该册的入口文件名，不能对不同册一律假设为 `main.tex`。
 
@@ -29,11 +40,9 @@ export TEXINPUTS='.:../shared:'
 for n in 1 2 3; do xelatex -no-shell-escape -halt-on-error -interaction=nonstopmode main.tex || exit; done
 ```
 
-若末次仍提示交叉引用或书签需更新，在编译无错误的前提下再运行一遍。生成的同名 PDF 位于所选分册目录。
+若末次仍提示交叉引用或书签需更新，在编译无错误的前提下再运行一遍。这里生成的只是正文及原前后置页；要生成带“开源信息与交流”的完整新版，使用上面的仓库根目录一键命令。
 
-`编译校验清单.json` 记录实际参与发行编译的项目文件、内部跳转核验和发行 PDF 的 SHA-256。散列只保证本次发行字节，不要求另一环境重编后字节完全一致。原印文字疑点及排除范围见 `校对与保留说明.md`。
-
-本版样式改动、保留差异及页数见《408四册_样式交叉复核.md》。
+新版发行文件的 SHA-256 见 [PDF-SHA256.txt](PDF-SHA256.txt)。它验证发行字节，不要求其他系统重编后字节完全一致。
 
 ## 许可证
 
