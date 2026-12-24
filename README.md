@@ -1,8 +1,10 @@
 # 2027 考研 408 四册矢量重建 · LaTeX 源码（样式优化版）
 
+> **最新修正版 [v1.0.2](https://github.com/ai-npee/wangdao408/releases/tag/v1.0.2)**：已更正信息页 QQ 群邀请链接及二维码，其他内容保持原样。旧 Release 保留。
+
 ## 卷前信息页与下载
 
-[v1.0.1 Release](https://github.com/ai-npee/wangdao408/releases/tag/v1.0.1) 提供与原四册对应的新版 PDF。每册仅在原封面后、内容简介前添加一页“开源信息与交流”（PDF 物理第 2 页），旧页印刷编号、页签、版面和跳转不变。保留 [v1.0.0](https://github.com/ai-npee/wangdao408/releases/tag/v1.0.0)。
+[v1.0.2 Release](https://github.com/ai-npee/wangdao408/releases/tag/v1.0.2) 提供与原四册对应的新版 PDF。每册仅在原封面后、内容简介前添加一页“开源信息与交流”（PDF 物理第 2 页），旧页印刷编号、页签、版面和跳转不变。保留 [v1.0.0](https://github.com/ai-npee/wangdao408/releases/tag/v1.0.0)。
 
 - 构建需要原有 XeLaTeX、CTeX/Fandol/TikZ 和正文推荐字体，以及 Python 3.11+ 与 `project-info/requirements.txt` 的两个拼页依赖。
 - 仓库根目录先运行 `python -m pip install -r project-info/requirements.txt`，再运行 `.\build.ps1`。可用 `-Book data_structures` 等命令只编一册，也可用 `-OutputDirectory` 指定目录。默认新文件为 `dist-open-info/王道…pdf`，不覆盖早期已跟踪的 `dist/` PDF。
