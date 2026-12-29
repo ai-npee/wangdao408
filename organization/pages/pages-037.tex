@@ -31,7 +31,7 @@
 \item 若 $X$、$Y$ 被视为无符号数，则该运算等价于计算 $X-Y+2^n$（模 $2^n$ 运算）\orginlinefootnote{无符号减法可表示为 $X-Y=X+(2^n-Y)-2^n$。其中，$2^n-Y$ 可视为 $Y$ 的无符号补码（模 $2^n$ 意义下的补数）。若用 $\overline{Y}$ 表示 $Y$ 的按位取反，则根据二进制运算性质有 $Y+\overline{Y}=2^n-1$（结果为 $n$ 位全 1）。由此可得 $2^n-Y=\overline{Y}+1$。因此，$X-Y$ 可进一步转换为加法形式 $X+\overline{Y}+1-2^n$。其中，$X+\overline{Y}+1$ 是一个纯加法运算，可直接由加法器完成，结果等于 $X-Y+2^n$。}：
 \begin{orgbullets}
 \item $X\ge Y$ 时，$X-Y+2^n\ge2^n$，有进位 $C_{\mathrm{out}}=1$，舍去高位后 $F=X-Y$，表示无借位（结果非负）。
-\item $X<Y$ 时，$0<X-Y+2^n<2^n$，无进位 $C_{\mathrm{out}}=0$，表示有借位（结果为负，超出 $n$ 位无符号数范围），表示发生无符号溢出。此时，标志 $\mathrm{CF}=C_{\mathrm{out}}$ 反映借位状态。
+\item $X<Y$ 时，$0<X-Y+2^n<2^n$，无进位 $C_{\mathrm{out}}=0$，表示有借位（结果为负，超出 $n$ 位无符号数范围），表示发生无符号溢出。此时，标志 $\mathrm{CF}=\overline{C_{\mathrm{out}}}$ 反映借位状态。
 \end{orgbullets}
 \item 若 $X$、$Y$ 被视为有符号数（$[X]_{\text{补}}$、$[Y]_{\text{补}}$），则该运算等价于 $[X-Y]_{\text{补}}=[X]_{\text{补}}+[-Y]_{\text{补}}$：
 \begin{orgbullets}

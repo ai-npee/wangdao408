@@ -5,7 +5,7 @@
 \begin{enumerate}[nosep,leftmargin=36bp,labelwidth=15.4bp,labelsep=0pt,align=left,label=\arabic*）,start=2]
 \item 从滑动窗口的角度看，停止-等待协议与后面将要介绍的后退 \(N\) 帧协议和选择重传协议的主要区别在于\bookbold{发送窗口和接收窗口的大小}：
 
-停止-等待协议：发送窗口 \(W_{\mathrm T}=1\)，接收窗口 \(W_{\mathrm R}=1\)。
+停止-等待协议：发送窗口 \(W_{\mathrm T}=1\)，接收窗口 \(W_{\mathrm R}=1\)。若采用 \(n\)（\(n\ge1\)）比特对帧编号，则 \(W_{\mathrm T}+W_{\mathrm R}\le2\)。
 
 后退 \(N\) 帧协议：发送窗口 \(W_{\mathrm T}>1\)，接收窗口 \(W_{\mathrm R}=1\)。
 

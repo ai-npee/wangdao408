@@ -1,0 +1,167 @@
+{
+  "王道操作系统.pdf": {
+    "pages": 381,
+    "bookmarks": 159,
+    "links": 570,
+    "destinations": 3610,
+    "changed_physical_pages": [
+      2,
+      215,
+      234,
+      310,
+      311,
+      312,
+      313,
+      314
+    ],
+    "text_changed_pages": [
+      215,
+      234,
+      310,
+      311,
+      312,
+      313,
+      314
+    ],
+    "unchanged_pixels": 373,
+    "invalid_internal_links": [],
+    "invalid_destinations": [],
+    "sha256": "1e69577fbbafa1bdddab87093fec595e60320f0b2abf63ed8738c4e8ce343cad",
+    "info_links": [
+      "https://github.com/ai-npee/wangdao408",
+      "https://qm.qq.com/q/saxNRxmHaC",
+      "https://qm.qq.com/q/saxNRxmHaC"
+    ],
+    "info_qr": [
+      "https://qm.qq.com/q/saxNRxmHaC"
+    ]
+  },
+  "王道数据结构.pdf": {
+    "pages": 421,
+    "bookmarks": 214,
+    "links": 971,
+    "destinations": 3833,
+    "changed_physical_pages": [
+      2,
+      21,
+      33,
+      34,
+      69,
+      94,
+      98,
+      165,
+      226,
+      232,
+      233,
+      234,
+      260,
+      284,
+      288,
+      315
+    ],
+    "text_changed_pages": [
+      21,
+      33,
+      34,
+      69,
+      94,
+      98,
+      165,
+      226,
+      232,
+      233,
+      234,
+      260,
+      284,
+      288
+    ],
+    "unchanged_pixels": 405,
+    "invalid_internal_links": [],
+    "invalid_destinations": [],
+    "sha256": "5437ce3f7e4a3aeb30f65b7d1f73cbbed2474729c566d88ef7fe92f6a598886c",
+    "info_links": [
+      "https://github.com/ai-npee/wangdao408",
+      "https://qm.qq.com/q/saxNRxmHaC",
+      "https://qm.qq.com/q/saxNRxmHaC"
+    ],
+    "info_qr": [
+      "https://qm.qq.com/q/saxNRxmHaC"
+    ]
+  },
+  "王道计算机组成原理.pdf": {
+    "pages": 351,
+    "bookmarks": 209,
+    "links": 1248,
+    "destinations": 2953,
+    "changed_physical_pages": [
+      2,
+      9,
+      15,
+      48,
+      55,
+      82,
+      131,
+      133,
+      190,
+      229,
+      231,
+      233,
+      241,
+      322
+    ],
+    "text_changed_pages": [
+      9,
+      15,
+      55,
+      82,
+      131,
+      133,
+      190,
+      229,
+      231,
+      233,
+      241,
+      322
+    ],
+    "unchanged_pixels": 337,
+    "invalid_internal_links": [],
+    "invalid_destinations": [],
+    "sha256": "d4e162a3cb8c8d570ed77a7d776db8baeee4b4fd8aa899ea71cdfb6b3c94e30b",
+    "info_links": [
+      "https://github.com/ai-npee/wangdao408",
+      "https://qm.qq.com/q/saxNRxmHaC",
+      "https://qm.qq.com/q/saxNRxmHaC"
+    ],
+    "info_qr": [
+      "https://qm.qq.com/q/saxNRxmHaC"
+    ]
+  },
+  "王道计算机网络.pdf": {
+    "pages": 314,
+    "bookmarks": 196,
+    "links": 592,
+    "destinations": 3036,
+    "changed_physical_pages": [
+      2,
+      43,
+      67,
+      73
+    ],
+    "text_changed_pages": [
+      67,
+      73
+    ],
+    "unchanged_pixels": 310,
+    "invalid_internal_links": [],
+    "invalid_destinations": [],
+    "sha256": "9575362d8c66f2fea4bfb92c18510eeb8a1c4798d1236761f78e5cca0f978263",
+    "info_links": [
+      "https://github.com/ai-npee/wangdao408",
+      "https://qm.qq.com/q/saxNRxmHaC",
+      "https://qm.qq.com/q/saxNRxmHaC"
+    ],
+    "info_qr": [
+      "https://qm.qq.com/q/saxNRxmHaC"
+    ]
+  }
+}

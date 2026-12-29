@@ -4,8 +4,8 @@
 \begin{booksteps}
 \item \bookbold{目的寄存器选择：}R 型指令使用目的寄存器 Rd，而 I 型指令使用目的寄存器 Rt。因此，在寄存器堆的写地址端 Rw 处增设多路选择器，由控制信号 RegDst 控制：
 \begin{orgbullets}
-\item $\mathrm{RegDst}=1$（执行 R 型指令）时，选择 Rd 为目的寄存器。
-\item $\mathrm{RegDst}=0$（执行 I 型指令）时，选择 Rt 为目的寄存器。
+\item $\mathrm{RegDst}=0$（执行 R 型指令）时，选择 Rd 为目的寄存器。
+\item $\mathrm{RegDst}=1$（执行 I 型指令）时，选择 Rt 为目的寄存器。
 \end{orgbullets}
 \item \bookbold{立即数扩展：}I 型指令的 16 位立即数需扩展为 32 位才能送入 ALU。数据通路中新增一个立即数扩展器，其输入为指令的 imm16 字段。由控制信号 ExtOp 决定扩展方式：
 \begin{orgbullets}

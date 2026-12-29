@@ -1,15 +1,15 @@
 # 2027 考研 408 四册矢量重建 · LaTeX 源码（样式优化版）
 
-> **最新修正版 [v1.0.2](https://github.com/ai-npee/wangdao408/releases/tag/v1.0.2)**：已更正信息页 QQ 群邀请链接及二维码，其他内容保持原样。旧 Release 保留。
+> **最新勘误版 [v1.0.3](https://github.com/ai-npee/wangdao408/releases/tag/v1.0.3)**：核对 2027 王道四册 33 条勘误，修订 29 条（其中两条为同一处），4 条原本正确。详见 [勘误记录](勘误记录-2026-12-29.md)。历史 Release 保留。
 
 ## 卷前信息页与下载
 
-[v1.0.2 Release](https://github.com/ai-npee/wangdao408/releases/tag/v1.0.2) 提供与原四册对应的新版 PDF。每册仅在原封面后、内容简介前添加一页“开源信息与交流”（PDF 物理第 2 页），旧页印刷编号、页签、版面和跳转不变。保留 [v1.0.0](https://github.com/ai-npee/wangdao408/releases/tag/v1.0.0)。
+[v1.0.3 Release](https://github.com/ai-npee/wangdao408/releases/tag/v1.0.3) 提供四册最新勘误 PDF，每册保留封面后的“开源信息与交流”（PDF 物理第 2 页）。下载优先使用最新 Release；仓库 `dist/` 内文件仅为历史 v1.0.0 原始发行备份。保留 [v1.0.2](https://github.com/ai-npee/wangdao408/releases/tag/v1.0.2)、[v1.0.1](https://github.com/ai-npee/wangdao408/releases/tag/v1.0.1) 和 [v1.0.0](https://github.com/ai-npee/wangdao408/releases/tag/v1.0.0)。
 
 - 构建需要原有 XeLaTeX、CTeX/Fandol/TikZ 和正文推荐字体，以及 Python 3.11+ 与 `project-info/requirements.txt` 的两个拼页依赖。
 - 仓库根目录先运行 `python -m pip install -r project-info/requirements.txt`，再运行 `.\build.ps1`。可用 `-Book data_structures` 等命令只编一册，也可用 `-OutputDirectory` 指定目录。默认新文件为 `dist-open-info/王道…pdf`，不覆盖早期已跟踪的 `dist/` PDF。
 - 正文使用原书源码已指定的 Liberation Serif 和 Liberation Mono。可在系统安装，或把 [Liberation Fonts 2.1.5 官方 TTF 发布](https://github.com/liberationfonts/liberation-fonts/releases/tag/2.1.5) 解压后用 `-FontDirectory 路径`；若同级有 `build-fonts/`，构建会优先使用其中的这两组字体。显式字体目录只用于本次编译，不更改系统字体。字体不随 Git 源码分发，独立字体许可仍为 SIL OFL 1.1。
-- 源码构建从 LaTeX 编译正文和独立的矢量信息页，不读取历史 PDF。为了让已公开的旧发行页字节完全保留，发布附件在旧发行原 PDF 的对象上增量插入同一矢量叶；附件校验以 Release 的 SHA256SUMS.txt 为准，过程见 [发行复现](project-info/release-recipe.md)。
+- 源码构建从 LaTeX 编译勘误后的正文和独立的矢量信息页，不读取历史 PDF。v1.0.3 附件由新源码全量编译后插入正确二维码信息页；校验以 Release 的 SHA256SUMS.txt 为准，过程见 [发行复现](project-info/release-recipe.md)。
 
 只读书时直接打开 Release 的相应 PDF，不需要安装 LaTeX。本源码包保留可重新编译的排版和原生矢量图，不依赖原扫描 PDF，不需要 OCR，也不需要执行书中示例程序。四册共享 `shared/`，请保持该目录与四个分册目录平级。
 
@@ -20,7 +20,7 @@
 | 操作系统 | `operating_systems/main.tex` | 380 | 381 |
 | 计算机组成原理 | `organization/organization.tex` | 350 | 351 |
 
-Windows 使用官方 Liberation Serif / Mono 2.1.5 对四册净源码各编译三遍；原有 1463 个物理页的 96 dpi 渲染画面、文字层、页签、链接与书签目标均与旧发行一致，且无缺字。成品仍由旧 PDF 增量插页产生，保留既有的页面对象。
+Windows 使用官方 Liberation Serif / Mono 2.1.5 对四册净源码各编译三遍；新旧版本页数、书签数量相同，内部跳转有效，且无缺字。除勘误相关页及重新生成的交流页外，其他页面 72 dpi 渲染与 v1.0.2 像素一致。详见 [校验记录](errata-verification.json)。
 
 ## 单册正文原生编译（不含新增页）
 

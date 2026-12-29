@@ -28,7 +28,7 @@ CRC 校验过程的具体描述如下。
 \begin{itemize}[nosep,leftmargin=34.6bp,labelwidth=14bp,labelsep=0pt,align=left,label={\protect\tikz[baseline=-.3bp]{\fill (0,0) circle[radius=1.8bp];}}]
 \item \bookbold{约定生成多项式 \(G(x)\)}
 
-收发双方事先约定一个 \(r+1\) 阶的生成多项式 \(G(x)\)，其对应的二进制系数串长度为 \(r+1\) 位，且\bookbold{最高位和最低位必须为 1}。例如，位串 1101 对应多项式 \(x^3+x^2+1\)，其阶数 \(r=3\)。
+收发双方事先约定一个 \(r+1\) 阶的生成多项式 \(G(x)\)，其对应的二进制系数串长度为 \(r+1\) 位，且\bookbold{最高位和最低位必须为 1}。例如，位串 1101 对应多项式 \(x^3+x^2+1\)，其中 \(r=3\)。
 \item \bookbold{发送方生成 FCS}
 
 假设待发送数据为 \(m\) 位，记作位串 \(M\)；在 \(M\) 后面添加 \(r\) 个 0，得到长度为 \(m+r\) 的扩展串（相当于将 \(M\) 左移 \(r\) 位，即乘以 \(2^r\)）；用 \(G(x)\)对应的位串对该扩展串进行\bookbold{模 2 除法}（不进位的二进制除法，其减法操作由异或实现）；所得余数（共 \(r\) 位，不足时补前导 0）即为 \bookbold{FCS}；将原扩展串末尾的 \(r\) 个 0 替换为 FCS，形成\bookbold{最终发送帧}（\(2^rM+\mathrm{FCS}\)），总长度为 \(m+r\) 位。

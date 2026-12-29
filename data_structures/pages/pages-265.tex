@@ -31,6 +31,6 @@ int Search_Seq(SSTable ST,ElemType key){
 }
 \end{dsbalancedcode}
 \begin{booktext}
-上述算法中，将 \texttt{ST.elem[0]} 称为哨兵。引入哨兵的目的是\textbf{避免在循环中反复判断数组下标是否越界}。算法从表尾（下标 \texttt{TableLen}）向前查找，一旦 \texttt{ST.elem[i]==key}，即返回 \texttt{i}，表示查找成功；否则，否则，循环最终会在 $i=0$ 时终止（因为 \texttt{ST.elem[0]==key}），此时返回 0，表示查找失败。通过设置哨兵，可以省去边界判断，从而提高程序效率。
+上述算法中，将 \texttt{ST.elem[0]} 称为哨兵。引入哨兵的目的是\textbf{避免在循环中反复判断数组下标是否越界}。算法从表尾（下标 \texttt{TableLen}）向前查找，一旦 \texttt{ST.elem[i]==key}，即返回 \texttt{i}，表示查找成功；否则，循环最终会在 $i=0$ 时终止（因为 \texttt{ST.elem[0]==key}），此时返回 0，表示查找失败。通过设置哨兵，可以省去边界判断，从而提高程序效率。
 
 对于含 $n$ 个元素的表，若给定关键字 \texttt{key} 与表中第 $i$ 个元素相等，即定位第 $i$ 个元素时，需进行 $n-i+1$ 次关键字比较，即 $C_i=n-i+1$。查找成功的平均查找长度为

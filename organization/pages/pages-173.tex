@@ -54,7 +54,7 @@ inc <mem> / dec <mem>
 dec eax                            #eax 值自减 1
 inc dword ptr [var]                #将地址 var 处的 4 字节内容自增 1
 \end{bookcode}
-\item \bookbold{imul 指令}。有符号整数乘法指令，支持两种格式：\bookcircled{1} 双操作数，将第二、第三操作数相乘，结果存入第一个操作数（必须为寄存器）；\bookcircled{2} 三操作数，将第二、第三操作数相乘，结果存入第一个操作数（必须为寄存器）。其语法如下：
+\item \bookbold{imul 指令}。有符号整数乘法指令，支持两种格式：\bookcircled{1} 双操作数，将第一、第二操作数相乘，结果存入第一个操作数（必须为寄存器）；\bookcircled{2} 三操作数，将第二、第三操作数相乘，结果存入第一个操作数（必须为寄存器）。其语法如下：
 \begin{bookcode}
 imul <reg32>,<reg32>
 imul <reg32>,<mem>

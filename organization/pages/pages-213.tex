@@ -27,7 +27,7 @@
 \item \bookbold{数据通路资源专用：}由于所有操作需要在一个周期内并发完成，关键功能单元（如用于 PC 更新和地址计算的加法器）需要配置多个独立的实例，硬件无法复用，开销较大。
 \item \bookbold{控制信号单周期有效：}所有控制信号（如 RegWr、MemWr 等）在一个时钟周期内保持有效，指令“取指、执行、写回”的完整流程在单个时钟脉冲内完成，无流水线分段。
 \end{booksteps}
-{\renewcommand{\thesubsection}{\thesection.\number\numexpr\value{subsection}-1\relax}\booksubsection{本节习题精选}\label{subsec:datapath-exercises}}
+\booksubsection{本节习题精选}\label{subsec:datapath-exercises}
 \bookgroup{单项选择题}
 \bookquestion{下列不属于 CPU 数据通路结构的是（\quad）。}\label{ex:datapath-q01}
 

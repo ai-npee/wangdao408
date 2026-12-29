@@ -12,7 +12,7 @@
 \bookchoices[mode=two]{仅修改头指针}{仅修改尾指针}{头尾指针都要修改}{头尾指针可能都要修改}
 \DSLongQuestion{在一个链式队列中，假设队首指针为 \texttt{front}，队尾指针为 \texttt{rear}，\texttt{x} 所指向的元素需要入队，则需要执行的操作为（\quad）。}
 \bookchoices[mode=vertical]{\texttt{front=x, front=front->next}}{\texttt{x->next=front->next, front=x}}{\texttt{rear->next=x, rear=x}}{\texttt{rear->next=x, x->next=NULL, rear=x}}
-\DSLongQuestion{假设循环单链表表示的队列长度为 $n$，队头固定在链表尾，若只设头指针，则入队操作的时间复杂度为（\quad）。}
+\DSLongQuestion{假设循环单链表表示的队列长度为 $n$，队头固定在链表尾，若只设头指针，且不带头节点，则入队操作的时间复杂度为（\quad）。}
 \bookchoices[mode=four]{$O(n)$}{$O(1)$}{$O(n^2)$}{$O(n\log_2 n)$}
 \bookquestion{假设输入序列为 $1,2,3,4,5$，利用两个队列进行出入队操作，不可能输出的序列是（\quad）。}
 \bookchoices[mode=four]{$1,2,3,4,5$}{$5,2,3,4,1$}{$1,3,2,4,5$}{$4,1,5,2,3$}

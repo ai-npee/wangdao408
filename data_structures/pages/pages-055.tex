@@ -32,7 +32,7 @@ int Pattern(LinkList A,LinkList B){
 \booknotice{该题其实是字符串模式匹配的链式表示形式，读者应该结合字符串模式匹配的内容重新考虑能否优化该算法。}
 \bookanswer{【解答】}\label{a:linked-applied-11}
 \begin{booktext}
-算法思想：让 \texttt{p} 从左向右扫描，\texttt{q} 从右向左扫描，直到它们指向同一结点（\texttt{p==q}，当循环双链表中结点个数为奇数时）或相邻（\texttt{p->next=q} 或 \texttt{q->prior=p}，当循环双链表中结点个数为偶数时）为止，若它们所指结点值相同，则继续进行下去，否则返回 0。若比较全部相等，则返回 1。
+算法思想：让 \texttt{p} 从左向右扫描，\texttt{q} 从右向左扫描，直到它们指向同一结点（\texttt{p==q}，当循环双链表中结点个数为奇数时）或交错（\texttt{q->next==p} 或 \texttt{p->prior==q}，当循环双链表中结点个数为偶数时）为止，若它们所指结点值相同，则继续进行下去，否则返回 0。若比较全部相等，则返回 1。
 
 本题代码如下：
 \end{booktext}

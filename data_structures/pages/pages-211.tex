@@ -43,10 +43,10 @@
 \end{booktext}
 \bookanswer{B}
 \begin{booktext}
-在邻接多重表中，统计一个顶点的入度、出度或度数（入度+出度）时，只需考虑所有的边结点。\bookxref{fig:adjacency-multilist-record-answer}{下图}是邻接多重表的边结点的结构：
+在无向图的邻接多重表中，每条边用一个边结点表示。\bookxref{fig:adjacency-multilist-record-answer}{下图}是邻接多重表的边结点的结构：
 \end{booktext}
 \begin{bookmap}
 \booktargettop{fig:adjacency-multilist-record-answer}{\input{figures/adjacency-multilist-record-answer}}
 \end{bookmap}
 \begin{booktext}
-\noindent 其中，\texttt{ivex} 表示弧头的编号，\texttt{ilink} 域指向下一个弧头相同的边结点，\texttt{jvex} 表示弧尾的编号，\texttt{jlink} 域指向下一个弧尾相同的边结点。根据定义可知：求 $x$ 号顶点的入度时，只需统计 \texttt{jvex} 域等于 $x$ 的边结点个数；求 $x$ 号顶点的出度时，只需统计 \texttt{ivex} 域等于 $x$ 的边结点个数；$x$ 号顶点的度%
+\noindent 其中，\texttt{ivex} 和 \texttt{jvex} 平等地记录这条无向边所依附的两个顶点的编号；\texttt{ilink} 和 \texttt{jlink} 分别指向依附于这两个顶点的下一条边。求顶点 $x$ 的度时，可以统计编号 $x$ 在所有边结点的 \texttt{ivex} 和 \texttt{jvex} 两个索引域中出现的总次数，也可以从该顶点的 \texttt{firstedge} 出发，沿它所依附的边链遍历计数。

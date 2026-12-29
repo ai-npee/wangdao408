@@ -20,7 +20,7 @@ LRU 算法的性能接近 OPT 算法，但其实现开销较大。因此，操�
 \end{booktext}
 \booktrack{CLOCK 算法的应用分析（2010）}
 \begin{booktext}
-假设页面访问需列为 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 3, 2，采用简单 CLOCK 算法，分配 4 个页框，每个页框记录（页面号，访问位），具体过程如\bookfigref{fig:os-clock-replacement-trace}所示。
+假设页面访问序列为 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 3, 2，采用简单 CLOCK 算法，分配 4 个页框，每个页框记录（页面号，访问位），具体过程如\bookfigref{fig:os-clock-replacement-trace}所示。
 \end{booktext}
 \bookfigure{figures/os-03-25}{CLOCK 算法时的置换图}{fig:os-clock-replacement-trace}
 % Example prose at the end continues on p220.
