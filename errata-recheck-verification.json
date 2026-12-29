@@ -1,0 +1,95 @@
+{
+  "basis": "v1.0.3 / updated 33-item errata",
+  "independent_review_passed": 33,
+  "volumes": {
+    "computer-organization": {
+      "sha256": "d3408c5cbe018d8829eb3b711d9cddd060658bd8c484820112fa3b9ed915972a",
+      "pages": 351,
+      "bookmarks": 209,
+      "links": 1248,
+      "named_destinations": 2953,
+      "lost_original_names": 0,
+      "invalid_links": 0,
+      "pixel_changed_physical_pages": [
+        131,
+        233
+      ],
+      "text_changed_physical_pages": [
+        131
+      ],
+      "qr": "https://qm.qq.com/q/saxNRxmHaC"
+    },
+    "computer-networking": {
+      "sha256": "eecf1f525402b618948360023b9cba31032ba7d43e9b220c542fd1d6ce2ebbe5",
+      "pages": 314,
+      "bookmarks": 196,
+      "links": 592,
+      "named_destinations": 3036,
+      "lost_original_names": 0,
+      "invalid_links": 0,
+      "pixel_changed_physical_pages": [
+        43,
+        67,
+        73
+      ],
+      "text_changed_physical_pages": [
+        43,
+        67,
+        73
+      ],
+      "qr": "https://qm.qq.com/q/saxNRxmHaC"
+    },
+    "operating-systems": {
+      "sha256": "b4c8d1fd0fbe82498bff655ea3b084b56e8ba1913fa6b87b99d61aaf89b2a59f",
+      "pages": 381,
+      "bookmarks": 159,
+      "links": 570,
+      "named_destinations": 3610,
+      "lost_original_names": 0,
+      "invalid_links": 0,
+      "pixel_changed_physical_pages": [
+        215,
+        216,
+        217,
+        218,
+        234,
+        310
+      ],
+      "text_changed_physical_pages": [
+        215,
+        216,
+        217,
+        218,
+        234,
+        310
+      ],
+      "qr": "https://qm.qq.com/q/saxNRxmHaC"
+    },
+    "data-structures": {
+      "sha256": "b89fba5975a0570f0630a01d495f02b14b9db8110b21768133b4e7c0741a98ee",
+      "pages": 421,
+      "bookmarks": 214,
+      "links": 971,
+      "named_destinations": 3833,
+      "lost_original_names": 0,
+      "invalid_links": 0,
+      "pixel_changed_physical_pages": [
+        33,
+        226,
+        232,
+        284,
+        285,
+        286
+      ],
+      "text_changed_physical_pages": [
+        33,
+        226,
+        232,
+        284,
+        285,
+        286
+      ],
+      "qr": "https://qm.qq.com/q/saxNRxmHaC"
+    }
+  }
+}

@@ -43,10 +43,10 @@
 \end{booktext}
 \bookanswer{B}
 \begin{booktext}
-在无向图的邻接多重表中，每条边用一个边结点表示。\bookxref{fig:adjacency-multilist-record-answer}{下图}是邻接多重表的边结点的结构：
+本题考查无向图\bookxref{fig:adjacency-multilist-record-answer}{邻接多重表}的逻辑与物理结构。求顶点的度数本质上就是统计依附于该顶点的边数。
 \end{booktext}
 \begin{bookmap}
 \booktargettop{fig:adjacency-multilist-record-answer}{\input{figures/adjacency-multilist-record-answer}}
 \end{bookmap}
 \begin{booktext}
-\noindent 其中，\texttt{ivex} 和 \texttt{jvex} 平等地记录这条无向边所依附的两个顶点的编号；\texttt{ilink} 和 \texttt{jlink} 分别指向依附于这两个顶点的下一条边。求顶点 $x$ 的度时，可以统计编号 $x$ 在所有边结点的 \texttt{ivex} 和 \texttt{jvex} 两个索引域中出现的总次数，也可以从该顶点的 \texttt{firstedge} 出发，沿它所依附的边链遍历计数。
+\noindent 在邻接多重表的结构设计中，每个边结点内部都包含两个顶点索引域（\texttt{ivex}和\texttt{jvex}），用来平等地记录这条无向边所连接的两个顶点的编号，同时辅以指针域分别链接依附于这两个顶点的下一条边。因此，要计算某个顶点的度，最直观的方法就是全局统计该顶点的编号在所有边结点的索引域中出现的总次数，或者从左侧顶点表出发顺着指针链依次遍历。

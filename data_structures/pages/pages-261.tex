@@ -3,7 +3,18 @@
 \begin{dsanswersteps}
 \DSAnswerStep{计算 AOE 网中各事件的最早发生时间 $v_e$ 和最晚发生时间 $v_l$，以确定关键路径。}
 \begin{dsgraphcircledsteps}
-\item 求各事件的最早发生时间 $v_e$：从源点（事件 1）出发，按拓扑顺序递推。$v_e(1)=0$；$v_e(3)=v_e(1)+a=0+2=2$；$v_e(4)=\max\{v_e(1)+d,\allowbreak v_e(3)+e\}=\max\{0+3,\allowbreak 2+3\}=5$；$v_e(6)=\max\{v_e(3)+c,\allowbreak v_e(4)+g\}=\max\{2+1,\allowbreak 5+1\}=6$；$v_e(2)=\max\{v_e(1)+b,\allowbreak v_e(4)+f\}=\max\{0+5,\allowbreak 5+4\}=9$；$v_e(7)=\max\{v_e(6)+h,\allowbreak v_e(4)+m\}=\max\{6+1,\allowbreak 5+4\}=9$；$v_e(5)=\max\{v_e(2)+k,\allowbreak v_e(4)+j,\allowbreak v_e(7)+n\}=\max\{9+2,\allowbreak 5+1,\allowbreak 9+3\}=12$。\par
+\item 求各事件的最早发生时间 $v_e$：从源点（事件 1）出发，按拓扑顺序递推。
+\[
+\begin{aligned}
+v_e(1)&=0\\
+v_e(3)&=v_e(1)+a=0+2=2\\
+v_e(4)&=\max\{v_e(1)+d,v_e(3)+e\}=\max\{0+3,2+3\}=5\\
+v_e(6)&=\max\{v_e(3)+c,v_e(4)+g\}=\max\{2+1,5+1\}=6\\
+v_e(2)&=\max\{v_e(1)+b,v_e(4)+f\}=\max\{0+5,5+4\}=9\\
+v_e(7)&=\max\{v_e(6)+h,v_e(4)+m\}=\max\{6+1,5+4\}=9\\
+v_e(5)&=\max\{v_e(2)+k,v_e(4)+j,v_e(7)+n\}=\max\{9+2,5+1,9+3\}=12
+\end{aligned}
+\]
 \noindent 汇点(5)的值就是\textbf{\songti 完成工程的最短时间，即 12}。
 \item 求各事件的最晚发生时间 $v_l$：从汇点（事件 5）开始，按逆拓扑顺序反向递推。$v_l(5)=v_e(5)=12$；$v_l(2)=v_l(5)-k=12-2=10$；$v_l(7)=v_l(5)-n=12-3=9$；$v_l(6)=v_l(7)-h=9-1=8$；$v_l(4)=\min\{v_l(2)-f,\allowbreak v_l(6)-g,\allowbreak v_l(5)-j,\allowbreak v_l(7)-m\}=\min\{10-4,\allowbreak 8-1,\allowbreak 12-1,\allowbreak 9-4\}=5$；$v_l(3)=\min\{v_l(4)-e,\allowbreak v_l(6)-c\}=\min\{5-3,\allowbreak 8-1\}=2$；$v_l(1)=\min\{v_l(3)-a,\allowbreak v_l(2)-b,\allowbreak v_l(4)-d\}=\min\{2-2,\allowbreak 10-5,\allowbreak 5-3\}=0$。
 \item 关键活动是满足 $v_e(i)=v_l(i)$、$v_e(j)=v_l(j)$且 $v_l(j)-v_e(i)=\operatorname{duration}(i,j)$ 的活动。满足条件的事件序列为 $1,3,4,7,5$，对应的活动为 $a,e,m,n$，它们构成了\textbf{\songti 关键路径}。
