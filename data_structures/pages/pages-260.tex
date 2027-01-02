@@ -17,6 +17,8 @@
 \DSAnswerStep{图 $G$ 的 MST 是唯一的。第一小题的最小生成树包括了图中权值最小的 4 条边，其他边除 $(A,E)$ 外都比这 4 条边大，但若用 $(A,E)$ 替换同权值的 $(C,E)$，$A,D,E$ 三个顶点构成了回路，因此不能替换，所以此图的 MST 唯一。}
 \DSAnswerStep{当带权连通图的任意一个环中所包含的边的权值均不相同时，其 MST 是唯一的。此题不要求回答充分必要条件，所以回答一个限制边权值的充分条件即可。}
 \end{dsanswersteps}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch06.s04.written.012}{written}%
 \bookanswer{\bookhei{【解答】}}
 \begin{dsanswersteps}
 \DSAnswerStep{为了求解最经济的方案，可把问题抽象为求无向带权图的最小生成树。可以采用手动 Prim 算法或 Kruskal 算法作图。注意本题的最小生成树有两种构造，如\bookxref{fig:minimum-network-plans-applied-answer-12}{下图}所示。}
@@ -29,6 +31,8 @@
 \DSAnswerStep{存储题中的图可采用邻接矩阵（或邻接表）。构造最小生成树采用 Prim 算法（或 Kruskal 算法）。}
 \DSAnswerStep{$\mathrm{TTL}=5$，即 IP 分组的生存时间（最大传递距离）为 5，方案 1 中 TL 和 BJ 的距离过远，$\mathrm{TTL}=5$ 不足以让 IP 分组从 H1 传送到 H2，因此 H2 不能收到 IP 分组。而方案 2 中 TL 和 BJ 邻近，H2 可以收到 IP 分组。}
 \end{dsanswersteps}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch06.s04.written.013}{written}%
 \bookanswer{\bookhei{【解答】}}
 \begin{dsanswersteps}
 \DSAnswerStep{算法的基本设计思想：建立图 $G$ 各顶点的入度表 \texttt{degree[]}。选择入度为 0 的顶点 $v$，将 $v$ 的所有邻接点的入度减 1，重复执行这个过程。若每次选中的入度为 0 的顶点有且仅有一个，且共进行了 \texttt{G.numVertices} 次，则意味着存在唯一的拓扑序列，返回 1，否则不存在拓扑序列，或者存在多个拓扑序列，返回 0。}

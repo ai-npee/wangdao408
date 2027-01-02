@@ -1,10 +1,14 @@
 % Source page: pages-098; first words continue answer 11 from p97.
 错误。通常使用栈来处理函数或过程调用，选项 C 错误。队列和栈都是操作受限的线性表，但只有队列允许在表的两端进行运算，而栈只允许在栈顶方向进行操作，选项 D 错误。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch03.s03.choice.012}{choice}%
 \bookanswer{B}
 \begin{booktext}
 在提取数据时必须保持原来数据的顺序，所以缓冲区的特性是先进先出。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch03.s03.choice.013}{choice}%
 \bookanswer{A}
 \begin{booktext}
 在中缀表达式转后缀表达式的过程中，扫描到操作数时直接输出，扫描到操作符时根据其优先级进行相应的出入栈操作。有几点需要注意：\bookcircled{1} 若遇到界限符“\texttt{(}”，则直接入栈；\bookcircled{2} 若遇到界限符“\texttt{)}”，则不入栈，且依次弹出栈顶运算符，直到遇到“\texttt{(}”为止，并删除“\texttt{(}”；\bookcircled{3} 若当前运算符的优先级高于栈顶运算符或遇到栈顶为“\texttt{(}”，则直接入栈；\bookcircled{4} 若当前运算符的优先级低于或等于栈顶运算符，则依次弹出栈中的运算符并加入后缀表达式，直到遇到一个优先级低于它的运算符或遇到“\texttt{(}”或栈空为止，之后将当前运算符入栈。
@@ -30,6 +34,8 @@
 \begin{booktext}
 由\bookxref{tab:infix-operators-answer}{上述过程}可知，栈中操作符的最大个数为 5。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch03.s03.choice.014}{choice}%
 \bookanswer{B}
 \begin{booktext}
 中缀表达式 \texttt{a/b+(c*d-e*f)/g} 转换为后缀表达式的过程\bookxref{tab:infix-to-postfix-answer}{如下}：

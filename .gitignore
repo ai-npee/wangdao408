@@ -1,3 +1,7 @@
 /build/
 /dist-open-info/
 /build-fonts/
+/dist-semantic/
+**/__pycache__/
+**/workbook/qa-sample/
+**/workbook/proof-*/

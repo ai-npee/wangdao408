@@ -12,11 +12,11 @@
 \[y=\mathrm{512B}\div\mathrm{10\,\mu s}=\mathrm{51.2MB/s}=\mathrm{409.6Mb/s}\]
 \par 因此，带宽应分别等于 80Mb/s 和 409.6Mb/s。
 \end{booksteps}
-\bookquestion{\bookbold{【解答】}}
+\WDAnswerEnd\WDAnswerBegin{net.ch01.s01.written.003}{written}\bookquestion{\bookbold{【解答】}}
 \begin{booktext}
 若网络容易丢失分组，则对每个分组逐一进行确认较好，此时仅重传丢失的分组。另一方面，若网络高度可靠，则在不发生差错的情况下，仅在整个文件传送的结尾发送一次确认，以减少确认次数，进而节省带宽。不过，即使只有单个分组丢失，也要重传整个文件。
 \end{booktext}
-\booksection{计算机网络体系结构与参考模型}\label{sec:network-architecture-models}
+\WDAnswerEnd\WDAnswerKeyEnd\booksection{计算机网络体系结构与参考模型}\label{sec:network-architecture-models}
 \booksubsection{计算机网络分层结构}
 \begin{booktext}
 计算机网络是一个非常复杂的系统，因此在早期就采用了分层的设计思想。分层可将庞大而复杂的问题转换为若干较小的局部问题，而这些局部问题更易于研究和处理。

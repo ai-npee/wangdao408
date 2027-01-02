@@ -37,6 +37,8 @@ do{
     组装为一台车;
 }while(1);
 \end{bookcode}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch02.s03.written.010}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booktext}
 P, Q 构成消费者-生产者关系，因此设三个信号量 full, empty, mutex。full 和 empty 用来控制缓冲池状态，mutex 用来互斥进入。R 既为消费者又为生产者，因此必须在执行前判断状态，若 empty==1，则执行生产者功能；若 full==1，执行消费者功能。
@@ -63,6 +65,8 @@ semaphore mutex=1;               //互斥信号量
 ¤oscodeworkersleft«»¤oscodeworkersmid«»     }
 ¤oscodeworkersleft«»¤oscodeworkersmid«»}
 \end{bookannotatedcode}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch02.s03.written.011}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booksteps}
 \item 控制变量 waiting 用来记录等候理发的顾客数，初值为 0，进来一名顾客时，waiting 加 1，一名顾客理发时，waiting 减 1。

@@ -10,7 +10,7 @@
 \setcounter{enumi}{3}
 \item \(t\) 时刻 H3 请求断开连接，发出连接释放 FIN 报文段；S 收到后，最短时间的情况是 S 已没有要发送的数据，所以同时发出确认 ACK 报文段和连接释放 FIN 报文段，即 S 直接跳过 CLOSE-WAIT 状态；H3 收到 FIN 报文段后必须发出确认，S 收到确认后进入 CLOSED 状态，共经历 1.5RTT，因此 S 释放该连接的最短时间是 \(1.5\times200\)ms \(=300\)ms。
 \end{booksteps}
-\booksection{本章小结及疑难点}\label{sec:transport-layer-summary}
+\WDAnswerEnd\WDAnswerKeyEnd\booksection{本章小结及疑难点}\label{sec:transport-layer-summary}
 \NetSummaryPoint{MSS（最大报文段长度）设置得过大或过小会有什么影响？}
 \begin{booktext}
 MSS 的设定与接收方的缓存大小或接收窗口无关，其主要目的是\bookbold{避免 IP 分片}。若 MSS 设置得太小，网络利用率会显著降低。因为每个 TCP 报文段至少要加上 40B 的首部（TCP 首部 20B+IP 首部 20B）才能形成一个 IP 数据报。极端情况下，若数据部分仅 1B，则有效载荷占比仅为 1/41；若再考虑数据链路层的帧头尾开销，实际利用率还会更低。若 MSS 设置得太大，在 IP 层传输时可能因超过路径中某段链路的 MTU 而被分片。接收端需将所有分片重新组装成原始 TCP 报文段；一旦任一分片丢失，整个报文段都必须重传，反而增加传输开销和延迟。

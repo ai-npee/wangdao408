@@ -1,23 +1,23 @@
-\organswer{A}{ex:cpu-arch-q20}
+\WDAnswerEnd\WDAnswerBegin{org.ch05.s01.choice.020}{choice}\organswer{A}{ex:cpu-arch-q20}
 \begin{booktext}
 地址译码器位于存储器，说法 I 正确；程序计数器中存放的是欲执行指令的地址，它决定程序的执行顺序，说法 II 错误、说法 III 正确；程序状态字寄存器对用户不完全透明，说法 IV 错误。
 \end{booktext}
-\organswer{B}{ex:cpu-arch-q21}
+\WDAnswerEnd\WDAnswerBegin{org.ch05.s01.choice.021}{choice}\organswer{B}{ex:cpu-arch-q21}
 \begin{booktext}
 间址周期的作用是取操作数的有效地址，因此，间址周期结束后，MDR 中的内容为操作数地址。
 \end{booktext}
-\organswer{B}{ex:cpu-arch-q22}
+\WDAnswerEnd\WDAnswerBegin{org.ch05.s01.choice.022}{choice}\organswer{B}{ex:cpu-arch-q22}
 \begin{booktext}
 汇编语言程序员可见的是程序计数器（PC），即汇编语言程序员通过汇编程序可以对某个寄存器进行访问。汇编语言程序员可以通过指定待执行指令的地址来设置 PC 的值，如转移指令、子程序调用指令等。而 IR、MAR、MDR 是 CPU 的内部工作寄存器，对程序员不可见。
 \end{booktext}
-\organswer{B}{ex:cpu-arch-q23}
+\WDAnswerEnd\WDAnswerBegin{org.ch05.s01.choice.023}{choice}\organswer{B}{ex:cpu-arch-q23}
 \begin{booktext}
 PC 用于指出下一条指令的主存地址，虽然可以用 32 位的地址来表示指令地址，但实际上内存中最多只能存放 4GB/32 位 $=2^{30}$ 条指令，所以可以用 30 位的字地址来表示指令地址，这种情况下指令必须采用按边界对齐的方式存放，所以 PC 的位数至少是 30 位，即 PC 给出的地址是字地址。题干已说明指令按字边界对齐的方式存放，也就是说，指令地址都是 4 字节的整数倍，因此为了让 PC 的位数最少，可以采用字地址，取指令时将 PC 值左移 2 位到主存中取指令。指令寄存器（IR）用于存放从内存中取出的指令，它取决于指令字长，所以 IR 的位数至少是 32 位。
 \end{booktext}
-\organswer{B}{ex:cpu-arch-q24}
+\WDAnswerEnd\WDAnswerBegin{org.ch05.s01.choice.024}{choice}\organswer{B}{ex:cpu-arch-q24}
 \begin{booktext}
 机器字长是指 CPU 内部用于整数运算的数据通路的宽度。数据通路是指数据在指令执行过程中所经过的路径及路径上的部件，主要是 CPU 内部进行数据运算、存储和传送的部件，这些部件的宽度基本上要一致才能相互匹配。因此，机器字长等于 ALU 位数和通用寄存器宽度。
-\end{booktext}\booksection{指令执行过程}\label{sec:cpu-instruction-execution}
+\end{booktext}\WDAnswerEnd\WDAnswerKeyEnd\booksection{指令执行过程}\label{sec:cpu-instruction-execution}
 \booksubsection{指令执行的一般流程}\label{subsec:instruction-execution-flow}
 \booktrack{指令执行的过程（2011）}
 \begin{booktext}

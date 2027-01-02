@@ -1,11 +1,11 @@
 % Source page: pages-186
 链路上，则丢弃该数据报，并向发送方发送一个指示分组太大的 ICMP 报文。
 \end{booktext}
-\bookquestion{D}
+\WDAnswerEnd\WDAnswerBegin{net.ch04.s03.choice.007}{choice}\bookquestion{D}
 \begin{booktext}
 IPv4 地址占 32 位，地址空间为 \(2^{32}\)；IPv6 地址占 128 位，地址空间为 \(2^{128}\)，IPv6 地址空间是 IPv4 地址空间的 \(2^{96}\) 倍，说法 I 错误。IPv4 首部长度是 4B 的倍数，长度可变；IPv6 基本首部长度是 40B，不可变，说法 II 错误。IPv4 向 IPv6 过渡可以采用双协议栈（设备同时支持 IPv4 和 IPv6）和隧道技术（IPv6 数据报封装 IPv4 的数据部分），说法 III 正确。IPv6 首部的 Hop Limit 字段和 IPv4 首部的 TTL 字段都用于限制数据报在网络中经过的路由器数量，说法 IV 正确。
 \end{booktext}
-\booksection{路由算法与路由协议}\label{sec:routing-algorithms-and-protocols}
+\WDAnswerEnd\WDAnswerKeyEnd\booksection{路由算法与路由协议}\label{sec:routing-algorithms-and-protocols}
 \booksubsection{路由算法}\label{subsec:routing-algorithms}
 \begin{booktext}
 路由选择协议的核心是路由算法，即用于生成路由表中各项条目的计算方法。其目的很明确：给定一组路由器及其互连链路，路由算法要找到一条从源路由器到目的路由器的\bookbold{最佳路径}。通常，“最佳”路径是指\bookbold{费用最低的路径}，该费用可根据跳数、带宽、延迟等因素定义。

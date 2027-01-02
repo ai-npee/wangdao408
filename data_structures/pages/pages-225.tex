@@ -24,6 +24,8 @@ int BFS(ALGraph G,int i,int j){
 \begin{booktext}
 本题也可以这样解答：调用以 $i$ 为参数的 \texttt{DFS(G,i)} 或 \texttt{BFS(G,i)}，执行结束后判断 \texttt{visited[j]} 是否为 \texttt{TRUE}，若是，则说明 $v_j$ 已被遍历，图中必存在由 $v_i$ 到 $v_j$ 的路径。但此种解法每次都耗费最坏时间复杂度对应的时间，需要遍历与 $v_i$ 连通的所有顶点。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch06.s03.written.005}{written}%
 \bookanswer{【解答】}
 \begin{booktext}
 本题采用基于递归的深度优先遍历算法，从顶点 \texttt{u} 出发，递归深度优先遍历图中顶点，若访问到顶点 \texttt{v}，则输出该搜索路径上的顶点。为此，设置一个 \texttt{path} 数组来存放路径上的顶点（初始为空），\texttt{d} 表示路径长度（初始为 \texttt{-1}）。查找从顶点 \texttt{u} 到 \texttt{v} 的简单路径过程说明如下（假设查找函数名为 \texttt{FindPath()}）：

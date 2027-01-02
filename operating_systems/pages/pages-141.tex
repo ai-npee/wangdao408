@@ -37,6 +37,8 @@ process P6(){
     执行 P6 的任务;
 coEnd
 \end{bookcode}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch02.s03.written.015}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booktext}
 本题是经典的生产者-消费者问题。把缓冲区的每 20 个字视为一个基本单位，因此缓冲区共有 \(1000/20=50\) 个空位。设置互斥信号量 mutex，用于对缓冲区的访问；还需要设置两个同步信号量：full 表示缓冲区已有多少数据，empty 表示缓冲区还有多少空位置。
@@ -57,6 +59,8 @@ Semaphore empty=50;        //表示缓冲区还有多少个 20 字空位，初�
 ¤oscodeleft«»    print();
 ¤oscodeleft«»}
 \end{bookannotatedcode}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch02.s03.written.016}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booktext}
 供应者与 3 个抽烟者分别是同步关系。由于供应者无法同时满足两个或以上的抽烟者，3 个抽烟者对抽烟这个动作互斥（或者理解为互斥访问桌子）。显然这里有 4 个进程。供应者作为生产者向 3 个抽烟者提供材料。设置信号量 offer1, offer2, offer3 分别表示烟草和纸组合的资源、烟草和胶水组合的资源、纸和胶水组合的资源，信号量 finish 用于互斥进行抽烟动作。代码如下：

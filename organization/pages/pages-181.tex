@@ -24,9 +24,9 @@ add 过程经 GCC 编译并链接后，对应的机器代码如下：
 \end{booktext}
 \booksubsection{本节习题精选}
 \bookgroup{单项选择题}
-\bookquestion{假设 R[ax] $=\mathrm{FFE8H}$，R[bx] $=\mathrm{7FE6H}$，执行指令“add ax, bx”后，寄存器的内容和各标志的变化为（\quad）。}\label{ex:machine-code-q01}
+\WDQuestionBegin{org.ch04.s03.choice.001}{choice}\bookquestion{假设 R[ax] $=\mathrm{FFE8H}$，R[bx] $=\mathrm{7FE6H}$，执行指令“add ax, bx”后，寄存器的内容和各标志的变化为（\quad）。}\label{ex:machine-code-q01}
 \bookchoices[mode=vertical]{R[ax] $=\mathrm{7FCEH}$，OF $=1$，SF $=0$，CF $=0$，ZF $=0$}{R[bx] $=\mathrm{7FCEH}$，OF $=1$，SF $=0$，CF $=0$，ZF $=0$}{R[ax] $=\mathrm{7FCEH}$，OF $=0$，SF $=0$，CF $=1$，ZF $=0$}{R[bx] $=\mathrm{7FCEH}$，OF $=0$，SF $=0$，CF $=1$，ZF $=0$}
-\bookquestion{假设 R[ax] $=\mathrm{7FE6H}$，R[bx] $=\mathrm{FFE8H}$，执行指令“sub bx, ax”后，寄存器的内容和各标志的变化为（\quad）。}\label{ex:machine-code-q02}
+\WDQuestionEnd\WDQuestionBegin{org.ch04.s03.choice.002}{choice}\bookquestion{假设 R[ax] $=\mathrm{7FE6H}$，R[bx] $=\mathrm{FFE8H}$，执行指令“sub bx, ax”后，寄存器的内容和各标志的变化为（\quad）。}\label{ex:machine-code-q02}
 \bookchoices[mode=vertical]{R[ax] $=\mathrm{8002H}$，OF $=0$，SF $=1$，CF $=1$，ZF $=0$}{R[bx] $=\mathrm{8002H}$，OF $=0$，SF $=1$，CF $=0$，ZF $=0$}{R[ax] $=\mathrm{8002H}$，OF $=1$，SF $=1$，CF $=0$，ZF $=0$}{R[bx] $=\mathrm{8002H}$，OF $=1$，SF $=1$，CF $=0$，ZF $=0$}
-\bookquestion{某计算机的数据采用小端方式存储，减法指令“sub ax, imm”的功能为 $(\mathrm{ax})-\mathrm{imm}\to\mathrm{ax}$，imm 表示立即数，该指令对应的十六进制机器码为 2dxxxx（从左到右以字节为单位由低地址到高地址），其中 xxxx 对应 imm 的机器码，若 $\mathrm{imm}=-3$，$(\mathrm{ax})=7$，则该指令对应的机器码和执行后 OF 标志位的值分别为（\quad）。}\label{ex:machine-code-q03}
+\WDQuestionEnd\WDQuestionBegin{org.ch04.s03.choice.003}{choice}\bookquestion{某计算机的数据采用小端方式存储，减法指令“sub ax, imm”的功能为 $(\mathrm{ax})-\mathrm{imm}\to\mathrm{ax}$，imm 表示立即数，该指令对应的十六进制机器码为 2dxxxx（从左到右以字节为单位由低地址到高地址），其中 xxxx 对应 imm 的机器码，若 $\mathrm{imm}=-3$，$(\mathrm{ax})=7$，则该指令对应的机器码和执行后 OF 标志位的值分别为（\quad）。}\label{ex:machine-code-q03}
 \bookchoices[mode=four]{2DFFFDH，0}{2DFFFDH，1}{2DFDFFH，0}{2DFDFFH，1}

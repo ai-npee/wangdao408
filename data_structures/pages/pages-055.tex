@@ -2,6 +2,8 @@
 \begin{booktext}
 链表归并类型的试题在各学校历年真题中出现的频率很高，故应扎实掌握解决此类问题的思想。该算法的时间复杂度为 $O(\mathrm{len1}+\mathrm{len2})$，空间复杂度为 $O(1)$。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch02.s03.written.010}{written}%
 \bookanswer{【解答】}\label{a:linked-applied-10}
 \begin{booktext}
 算法思想：因为两个整数序列已存入两个链表中，操作从两个链表的第一个结点开始，若对应数据相等，则后移指针；若对应数据不等，则 A 链表从上次开始比较结点的后继开始，B 链表仍从第一个结点开始比较，直到 B 链表到尾表示匹配成功。A 链表到尾而 B 链表未到尾表示失败。操作中应记住 A 链表每次的开始结点，以便下次匹配时好从其后继开始。
@@ -30,6 +32,8 @@ int Pattern(LinkList A,LinkList B){
 }
 \end{bookcode}
 \booknotice{该题其实是字符串模式匹配的链式表示形式，读者应该结合字符串模式匹配的内容重新考虑能否优化该算法。}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch02.s03.written.011}{written}%
 \bookanswer{【解答】}\label{a:linked-applied-11}
 \begin{booktext}
 算法思想：让 \texttt{p} 从左向右扫描，\texttt{q} 从右向左扫描，直到它们指向同一结点（\texttt{p==q}，当循环双链表中结点个数为奇数时）或交错（\texttt{q->next==p} 或 \texttt{p->prior==q}，当循环双链表中结点个数为偶数时）为止，若它们所指结点值相同，则继续进行下去，否则返回 0。若比较全部相等，则返回 1。

@@ -1,5 +1,7 @@
 % Source page: pages-125
 \Needspace{230bp}
+\WDQuestionEnd% WD-SEM
+\WDQuestionBegin{os.ch02.s03.written.022}{written}% WD-SEM
 \bookquestion{\bookkai{【2017 统考真题】某进程中有 3 个并发执行的线程 thread1, thread2 和 thread3，其伪代码\bookxref{ex:os-sync-complex-2017-code}{如下所示}。}}\label{ex:os-sync-app-22}
 \bookgrid{%
 \begin{tabular}{|p{104bp}|p{65bp}|p{64bp}|}\hline
@@ -21,9 +23,15 @@ cnum add (cnum p, cnum q) & \hspace*{7bp}cnum w; & \\[4bp]
 \} & & \\\hline
 \end{tabular}}
 \begin{booktext}\leftskip=41bp\noindent\bookkai{请添加必要的信号量和 P, V [ 或 wait(), signal() ] 操作，要求确保线程互斥访问临界资源，并且最大限度地并发执行。}\end{booktext}
+\WDQuestionEnd% WD-SEM
+\WDQuestionBegin{os.ch02.s03.written.023}{written}% WD-SEM
 \bookquestion{\bookkai{【2019 统考真题】有 \(n\)（\(n\geq3\)）名哲学家围坐在一张圆桌边，每名哲学家交替地就餐和思考。在圆桌中心有 \(m\)（\(m\geq1\)）个碗，每两名哲学家之间有一根筷子。每名哲学家必须取到一个碗和两侧的筷子后，才能就餐，进餐完毕，将碗和筷子放回原位，并继续思考。为使尽可能多的哲学家同时就餐，且防止出现死锁现象，请使用信号量的 P, V 操作[ wait(), signal()操作 ] 描述上述过程中的互斥与同步，并说明所用信号量及初值的含义。}}\label{ex:os-sync-app-23}
+\WDQuestionEnd% WD-SEM
+\WDQuestionBegin{os.ch02.s03.written.024}{written}% WD-SEM
 \bookquestion{\bookkai{【2020 统考真题】现有 5 个操作 A、B、C、D 和 E，操作 C 必须在 A 和 B 完成后执行，操作 E 必须在 C 和 D 完成后执行，请使用信号量的 wait()、signal()操作（P、V 操作）描述上述操作之间的同步关系，并说明所用信号量及其初值。}}\label{ex:os-sync-app-24}
 \Needspace{211bp}
+\WDQuestionEnd% WD-SEM
+\WDQuestionBegin{os.ch02.s03.written.025}{written}% WD-SEM
 \bookquestion{\bookkai{【2021 统考真题】\bookxref{tab:os-sync-interrupt-semaphores-2021}{下表}给出了整型信号量 S 的 wait()和 signal()操作的功能描述，以及采用开/关中断指令实现信号量操作互斥的两种方法。}}\label{ex:os-sync-app-25}
 \bookgrid{%
 \renewcommand\arraystretch{1.24}

@@ -4,6 +4,8 @@
 
 本题也可以先将单链表中的元素全部入栈，然后扫描单链表 \texttt{L} 并比较，直到比较到单链表 \texttt{L} 尾为止，但算法需要两次扫描单链表 \texttt{L}，效率不及上述算法高。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch03.s01.written.005}{written}%
 \bookanswer{【解答】}
 \begin{booktext}
 两个栈共享向量空间，将两个栈的栈底设在向量两端，初始时，\texttt{S1} 栈顶指针为\texttt{-1}，\texttt{S2} 栈顶指针为 \texttt{maxsize}。两个栈顶指针相邻时为栈满。两个栈顶相向、迎面增长，栈顶指针指向栈顶元素。

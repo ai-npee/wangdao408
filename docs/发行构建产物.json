@@ -1,0 +1,112 @@
+{
+  "style": "native Wangdao original",
+  "public_release": "v1.0.5",
+  "roles": {
+    "choice": 2458,
+    "multi": 1,
+    "written": 432,
+    "all": 2891
+  },
+  "native_bracket_slots": 2537,
+  "actual_pdf": {
+    "王道数据结构.pdf": {
+      "pages": 421,
+      "sha256": "5fd87b6f7876099fdbccd349eb5ec35bf681cb5734e498c02ceb3f6b65bd5014",
+      "bytes": 3560420,
+      "bookmarks": 214,
+      "links": 971,
+      "questions": null,
+      "choice_slots": null,
+      "release_asset": "data-structures.pdf",
+      "verified_ordinary_candidate_bytes_preserved": true
+    },
+    "[做题本] 王道数据结构.pdf": {
+      "pages": 404,
+      "sha256": "6f93f7bd17d53c18a96287f77aa401cc50411fde5d601a1ea267ee71f7ef7720",
+      "bytes": 1317803,
+      "bookmarks": 932,
+      "links": 269,
+      "questions": 805,
+      "choice_slots": 670,
+      "release_asset": "data-structures-workbook.pdf",
+      "verified_ordinary_candidate_bytes_preserved": false
+    },
+    "王道计算机网络.pdf": {
+      "pages": 314,
+      "sha256": "4b64c17f31040f018d281098cde753ced8a061e5b594e0a889276d84f4cd5606",
+      "bytes": 3037993,
+      "bookmarks": 196,
+      "links": 592,
+      "questions": null,
+      "choice_slots": null,
+      "release_asset": "computer-networking.pdf",
+      "verified_ordinary_candidate_bytes_preserved": true
+    },
+    "[做题本] 王道计算机网络.pdf": {
+      "pages": 300,
+      "sha256": "05a36baa8c8d6de0b57aa2cf90a1bae654c2ab1f7802fed2f0d8cfde301b46cb",
+      "bytes": 1018591,
+      "bookmarks": 751,
+      "links": 277,
+      "questions": 643,
+      "choice_slots": 582,
+      "release_asset": "computer-networking-workbook.pdf",
+      "verified_ordinary_candidate_bytes_preserved": false
+    },
+    "王道计算机组成原理.pdf": {
+      "pages": 351,
+      "sha256": "5cd4c439fe9e338fdecaa0cc6c52f0dde171a5ad62d854036ba0e0264d1c32e2",
+      "bytes": 2910615,
+      "bookmarks": 209,
+      "links": 1248,
+      "questions": null,
+      "choice_slots": null,
+      "release_asset": "computer-organization.pdf",
+      "verified_ordinary_candidate_bytes_preserved": true
+    },
+    "[做题本] 王道计算机组成原理.pdf": {
+      "pages": 309,
+      "sha256": "f57620d93fdf7d9edcda2c8b0ba5d1ee69356bea001df1b16c611405a2046ca2",
+      "bytes": 972709,
+      "bookmarks": 789,
+      "links": 246,
+      "questions": 683,
+      "choice_slots": 613,
+      "release_asset": "computer-organization-workbook.pdf",
+      "verified_ordinary_candidate_bytes_preserved": false
+    },
+    "王道操作系统.pdf": {
+      "pages": 381,
+      "sha256": "816dbb222d14dc9b18531e02caf12b940a6ef4fae7ce70bd9b6136deb2e0209c",
+      "bytes": 3294243,
+      "bookmarks": 159,
+      "links": 570,
+      "questions": null,
+      "choice_slots": null,
+      "release_asset": "operating-systems.pdf",
+      "verified_ordinary_candidate_bytes_preserved": true
+    },
+    "[做题本] 王道操作系统.pdf": {
+      "pages": 348,
+      "sha256": "b3644ad6d9165576a334b89a23015f372f2f739e0f37cfb16c4e430bdd91a5a6",
+      "bytes": 1449176,
+      "bookmarks": 827,
+      "links": 204,
+      "questions": 760,
+      "choice_slots": 672,
+      "release_asset": "operating-systems-workbook.pdf",
+      "verified_ordinary_candidate_bytes_preserved": false
+    }
+  },
+  "baseline_release": "v1.0.4",
+  "ordinary_pdf_bytes_preserved_from_verified_candidate": true,
+  "ordinary_visual_text_geometry_navigation_matches_v1.0.4": true,
+  "independent_clean_rebuild": {
+    "pdfs": 8,
+    "pages": 2828,
+    "workbook_pages": 1361,
+    "all_rendered_pixels_text_geometry_bookmarks_and_links_equal": true,
+    "real_question_keys": 2891,
+    "real_native_choice_slots": 2537
+  }
+}

@@ -25,6 +25,8 @@ int findMinofTrip(int A[],int n,int B[],int m,int C[],int p){
 \end{bookcode}
 \DSAnswerStep{设 $n=(|S_1|+|S_2|+|S_3|)$，时间复杂度为 $O(n)$，空间复杂度为 $O(1)$。}
 \end{dsanswersteps}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch02.s02.written.015}{written}%
 \bookanswer{【解答】}\label{a:sequential-applied-15}
 \begin{dsanswersteps}
 \DSAnswerStep{算法的基本设计思想：}
@@ -48,6 +50,8 @@ void calMulMax(int A[], int res[], int n)
 \end{bookcode}
 \DSAnswerStep{算法的时间复杂度为 $O(n)$，空间复杂度为 $O(1)$。}
 \end{dsanswersteps}
+\WDAnswerEnd%
+\WDAnswerKeyEnd%
 \booksection{线性表的链式表示}\label{sec:linear-list-linked}
 \begin{booktext}
 顺序表支持随机存取任意元素，但插入和删除操作需要移动大量元素，\textbf{效率较低}。相比之下，链式存储的线性表不要求地址连续的存储单元，即逻辑上相邻的元素在物理位置上是可以不相邻的；它通过指针建立元素之间的逻辑关系，因此插入或删除操作无须移动元素，而只需修改相关指针，效率较高。然而，这样做的代价是\textbf{失去了顺序表的随机存取能力}，只能从头开始顺序访问。

@@ -19,6 +19,8 @@ LinkList Reverse_2(LinkList L){
 \begin{booktext}
 上述两个算法的时间复杂度为 $O(n)$，空间复杂度为 $O(1)$。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch02.s03.written.004}{written}%
 \bookanswer{【解答】}\label{a:linked-applied-04}
 \begin{booktext}
 因为链表是无序的，所以只能逐个结点进行检查，执行删除。
@@ -40,6 +42,8 @@ void RangeDelete(LinkList &L,int min,int max){
         }
 }
 \end{dsbalancedcode}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch02.s03.written.005}{written}%
 \bookanswer{【解答】}\label{a:linked-applied-05}
 \begin{booktext}
 两个单链表有公共结点，即两个链表从某一结点开始，它们的 \texttt{next} 都指向同一结点。每个单链表结点只有一个 \texttt{next} 域，因此从第一个公共结点开始，之后的所有结点都是重合的，不可能再出现分叉。所以两个有公共结点而部分重合的单链表，拓扑形状看起来像 Y，而不可能像 X。

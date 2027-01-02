@@ -32,6 +32,8 @@ void Search(BiTree bt,ElemType x){
 \begin{booktext}
 因为查找的过程就是后序遍历的过程，所以使用的栈的深度不超过树的深度。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch05.s03.written.010}{written}%
 \bookanswer{【解答】}
 \begin{booktext}
 后序遍历最后访问根结点，即在递归算法中，根是压在栈底的。本题要找 \texttt{p} 和 \texttt{q} 的最近公共祖先结点 \texttt{r}，不失一般性，设 \texttt{p} 在 \texttt{q} 的左边。算法思想：采用后序非递归算法，栈中存放二叉树结点的指针，当访问到某结点时，栈中所有元素均为该结点的祖先。后序遍历必然先遍历到结点 \texttt{p}，栈中元素均为 \texttt{p} 的祖先。先将栈复制到另一辅助栈中。继续遍历到结点 \texttt{q} 时，将栈中元素从栈顶开始逐个到辅助栈中去匹配，第一个匹配（相等）的元素就是结点 \texttt{p} 和 \texttt{q} 的最近公共祖先。算法实现如下：

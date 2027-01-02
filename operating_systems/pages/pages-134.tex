@@ -41,6 +41,8 @@ while(1){
     将取得的 A 产品和 B 产品组装成产品;
 }
 \end{bookcode}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch02.s03.written.005}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booktext}
 从井中取水并放入水缸是一个连续的动作，可视为一个进程；从缸中取水可视为另一个进程。设水井和水缸为临界资源，引入 well 和 vat；三个水桶无论是从井中取水还是将水倒入水缸都是一次一个，应该给它们一个信号量 pail，抢不到水桶的进程只好等待。水缸满时，不可以再放水，设置 empty 信号量来控制入水量；水缸空时，不可以取水，设置 full 信号量来控制。本题需要设置 5 个信号量来进行控制：

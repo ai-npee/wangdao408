@@ -20,7 +20,7 @@ C7&AC$\leftarrow$(MDR) $+$ (A)&MDRout, ADD, ACin\\\hline
 C8&MDR$\leftarrow$(AC)&ACout, MDRin\\\hline
 C9&M(MAR)$\leftarrow$(MDR)&MDRoutE, MemW\\\bottomrule
 \end{tabular}}}
-\organswer{【解答】}{ex:datapath-comprehensive-q08}
+\WDAnswerEnd\WDAnswerBegin{org.ch05.s03.written.008}{written}\organswer{【解答】}{ex:datapath-comprehensive-q08}
 \begin{booksteps}
 \item 程序员可见寄存器为通用寄存器（R0$\sim$R3）和 PC。因为采用了单总线结构，因此若无暂存器 T，则 ALU 的 A、B 端口会同时获得两个相同的数据，使数据通路不能正常工作。
 \item ALU 共有 7 种操作，其操作控制信号 ALUop 至少需要 3 位；移位寄存器有 3 种操作，其操作控制信号 SRop 至少需要 2 位。
@@ -29,7 +29,7 @@ C9&M(MAR)$\leftarrow$(MDR)&MDRoutE, MemW\\\bottomrule
 \item 连线 1，\bookcircled{6}$\to$\bookcircled{9}；连线 2，\bookcircled{7}$\to$\bookcircled{4}。
 \item 因为每条指令的长度为 16 位，按字节编址，所以每条指令占用 2 个内存单元，顺序执行时，下条指令地址为(PC) $+2$。MUX 的一个输入端为 2，可便于执行(PC) $+2$ 操作。
 \end{booksteps}
-\organswer{【解答】}{ex:datapath-comprehensive-q09}
+\WDAnswerEnd\WDAnswerBegin{org.ch05.s03.written.009}{written}\organswer{【解答】}{ex:datapath-comprehensive-q09}
 \begin{booksteps}
 \item 指令操作码有 7 位，因此最多可定义 $2^7=128$ 条指令。
 \item 各条指令的机器代码如下：
@@ -43,7 +43,7 @@ C9&M(MAR)$\leftarrow$(MDR)&MDRoutE, MemW\\\bottomrule
 \bookcircled{1}0；\bookcircled{2}mov；\bookcircled{3}mova；\bookcircled{4}left；\bookcircled{5}read；\bookcircled{6}sub；\bookcircled{7}mov；\bookcircled{8}SRout。
 \item 指令“sub R1, R3, (R2)”的执行阶段至少包含 4 个时钟周期；指令“inc R1”的执行阶段至少包含 2 个时钟周期。
 \end{booksteps}
-\organswer{【解析】}{ex:datapath-comprehensive-q10}
+\WDAnswerEnd\WDAnswerBegin{org.ch05.s03.written.010}{written}\organswer{【解析】}{ex:datapath-comprehensive-q10}
 \begin{booksteps}
 \item 符号标志 SF 表示运算结果的正负性，因此 $\mathrm{SF}=\mathrm{F}_{15}$。
 

@@ -5,10 +5,14 @@
 为简单起见，以 5 个顶点为例，左边 4 个顶点和 $4\times3/2=6$ 条边构成一个完全图，此时若再添加一条边（可以是虚线中的任意一条），则能保证这 5 个顶点在任何情况下都是连通的，如\bookxref{fig:complete-plus-isolated-connectivity-answer}{右图}所示。若边数小于 7，则不能保证 5 个顶点在任何情况下都是连通的。
 \end{dssidetext}%
 \DSSideUnnumbered{77bp}{fig:complete-plus-isolated-connectivity-answer}{\input{figures/complete-plus-isolated-connectivity-answer}}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch06.s01.choice.017}{choice}%
 \bookanswer{B}
 \begin{booktext}
 无向图边数的 2 倍等于各顶点度数的总和。要求至少的顶点数，应使每个顶点的度取最大，而其他顶点的度均小于 3，因此可设它们的度都为 2，并设它们的数量为 $x$，列出方程 $4\times3+3\times4+2x=16\times2$，解得 $x=4$。因此至少包含 $4+4+3=11$ 个顶点。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch06.s01.choice.018}{choice}%
 \bookanswer{D}
 \begin{booktext}
 对于此类分析图的边数、顶点数与连通性问题，思路是寻找临界情况，在临界情况下任意增加或减少一条边，都会改变图的连通性。第一种临界情况如\bookxref{fig:minimum-connected-graph-boundary-answer}{图 1} 所示，此时若减少任意一条边，图就由连通变为不连通，即无向图连通的最小边数是 $|V|-1$，因此，当 $|E|<|V|-1$ 时，图一定不连通，选项 C 错误，选项 D 正确。第二种临界情况如\bookxref{fig:maximum-disconnected-graph-boundary-answer}{图 2} 所示，此时若增加任意一条边，则图就由不连通变为连通，即无向图不连通的最大边数是 $(|V|-1)(|V|-2)/2$（此时 $|V|-1$ 个顶点构成一个完全图），因此，仅当 $|E|\geq(|V|-1)(|V|-2)/2+1$ 时才能保证无向图一定连通，选项 A、B 错误。
@@ -23,12 +27,16 @@
  \draw(0,0)rectangle(26,26) (0,0)--(26,26) (26,0)--(0,26);
 }
 \end{bookmap}
+\WDAnswerEnd%
 \bookgroup{综合应用题}
+\WDAnswerBegin{ds.ch06.s01.written.001}{written}%
 \bookanswer{【解答】}
 \begin{booktext}
 图 $G$ 是一个非连通无向图，当边数固定时，顶点数最少的情况是该图由两个连通子图构成，且其中之一只含一个顶点，另一个为完全图。其中只含一个顶点的子图没有边，另一个完全图的边数为 $n(n-1)/2=28$，得 $n=8$。所以该图至少有 $1+8=9$ 个顶点。
 \end{booktext}
 \Needspace{85bp}
+\WDAnswerEnd%
+\WDAnswerKeyEnd%
 \booksection{图的存储及基本操作}\label{sec:graph-storage}
 \begin{booktext}
 图的存储必须要完整、准确地反映顶点集和边集的信息。针对不同的图结构和算法需求，选择合适的存储方式将显著影响程序的效率，因此所采用的存储结构应与待求解的问题相适应。

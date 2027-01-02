@@ -7,7 +7,7 @@
 
 发送方发送 \(0\text{～}5\) 号共 6 个数据帧时，因发送窗口已满，发送暂停。接收方收到所有数据帧，对每个帧都发送确认帧，并期待后面的 6、7、0 号帧。若所有的确认帧都未到达发送方，经过发送方计时器控制的超时时间后，发送方再次发送之前的 6 个数据帧，而接收方收到 0 号帧后，无法判断是新的数据帧还是重传的旧的数据帧。
 \end{booktext}
-\bookquestion{\bookbold{【解答】}}
+\WDAnswerEnd\WDAnswerBegin{net.ch03.s04.written.002}{written}\bookquestion{\bookbold{【解答】}}
 \begin{booktext}
 设数据帧长为 \(L\)。在停止-等待协议中，发送数据帧的时间为 \(L/B\)，发送完数据帧后等待确认的时间为 \(2R\)。要使协议的效率至少为 50\%，要求信道利用率 \(U\) 至少为 50\%，则
 \[
@@ -18,7 +18,7 @@
 
 因此，当帧长大于或等于 300bit 时，停止-等待协议的效率至少为 50\%。
 \end{booktext}
-\bookquestion{\bookbold{【解答】}}
+\WDAnswerEnd\WDAnswerBegin{net.ch03.s04.written.003}{written}\bookquestion{\bookbold{【解答】}}
 \begin{booktext}
 RTT \(=250\times2=\mathrm{500ms}=\)0.5s。
 
@@ -30,7 +30,7 @@ RTT \(=250\times2=\mathrm{500ms}=\)0.5s。
 \]
 \noindent 解得 \(x=26\)，即发送窗口取 26 即可。因为 \(16<26<32\)，所以帧序号应为 5 位。在使用连续 ARQ 的情况下，发送窗口的最大值是 31，大于 26，可以不间断地发送帧，此时信道利用率是 100\%。
 \end{booktext}
-\bookquestion{\bookbold{【解答】}}
+\WDAnswerEnd\WDAnswerBegin{net.ch03.s04.written.004}{written}\bookquestion{\bookbold{【解答】}}
 \begin{booktext}
 最大信道利用率即每个传输周期内每个协议可发送的最大帧数。由题意，数据帧的长度为 1kbit，信道的数据传输速率为 50kb/s，因此信道的发送时延为 \(\mathrm{1/50s}=\)0.02s，另外信道端到端的传播时延\(=\)0.27s。本题中的确认帧是捎带的（通过数据帧来传送），因此每个数据帧的传输周期为 \((0.02+0.27+0.02+0.27)\mathrm{s}=\)0.58s，
 \end{booktext}

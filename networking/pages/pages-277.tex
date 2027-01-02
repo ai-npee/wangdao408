@@ -3,12 +3,12 @@
 \begin{booktext}
 \noindent 服务器（abc.com），共 3RTT；随后 H 建立 TCP 连接并获取页面，需 2RTT；总计 5RTT\(=50\)ms。
 \end{booktext}
-\bookgroup{综合应用题}
-\bookquestion{【解答】}
+\WDAnswerEnd\bookgroup{综合应用题}
+\WDAnswerBegin{net.ch06.s02.written.001}{written}\bookquestion{【解答】}
 \begin{booktext}
 DNS 使用传输层的 UDP 而非 TCP，因为它不需要使用 TCP 在发生传输错误时执行的自动重传功能。实际上，对于 DNS 服务器的访问，多次 DNS 请求都返回相同的结果，即做多次和做一次的效果一样。因此 DNS 操作可以重复执行。当一个进程做一次 DNS 请求时，它启动一个定时器。若定时器计满而未收到回复，则它就再请求一次，这样做不会有害处。
 \end{booktext}
-\bookquestion{【解答】}
+\WDAnswerEnd\WDAnswerBegin{net.ch06.s02.written.002}{written}\bookquestion{【解答】}
 \begin{booktext}
 IP 地址很难记忆，引入域名是为了便于人们记忆和识别。
 
@@ -16,7 +16,7 @@ IP 地址很难记忆，引入域名是为了便于人们记忆和识别。
 
 域名服务器中高速缓存的作用：将近期访问过的域名信息保存在高速缓存，再次访问时会从缓存中读取，不需要重新解析，这样就可以加快域名解析的响应速度。
 \end{booktext}
-\booksection{文件传输协议}\label{sec:ftp}
+\WDAnswerEnd\WDAnswerKeyEnd\booksection{文件传输协议}\label{sec:ftp}
 \booksubsection{FTP 的工作原理}\label{subsec:ftp-operation}
 \begin{booktext}
 文件传输协议（File Transfer Protocol，FTP）是互联网上使用最广泛的文件传输协议。FTP 提供交互式访问，允许用户指定文件的类型与格式，并支持对文件设置存取权限。它屏蔽了不同计算机系统的底层细节，因此适用于在异构网络中的任意两台计算机之间可靠地传送文件。

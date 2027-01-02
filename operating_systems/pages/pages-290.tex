@@ -2,17 +2,23 @@
 \begin{booktext}
 注，第二问中的每个盘块都正好装满，相当于访问每个盘块的概率是相等的，因此计算起来比第一问方便很多。
 \end{booktext}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch04.s02.written.003}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booksteps}
 \item 可以建立链接。因为 F 是目录，而 R 是文件，所以可以建立 R 到 F 的符号链接。除了符号链接，也可以通过硬链接的方式。
 \item 不一定能删除 R。由于 R 被多个目录共享，能否删除 R 取决于文件系统实现共享的方法。若采用基于索引节点的共享方法，则因删除后存在指针悬空问题而不能删除 R 节点。若采用基于符号共享的方法，则可以删除 R 节点。
 \item 不一定能删除 N。因为 N 的子目录中存在共享文件 R，而 R 节点本身不一定能被删除，所以 N 也不一定能被删除。
 \end{booksteps}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch04.s02.written.004}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booksteps}
 \item \bookcircled{1} 因为目录 D 中没有已命名为 A 的文件，所以在目录 D 中，可以建立一个名为 A 的文件。\bookcircled{2} 因为在文件系统的根目录下已存在一个名为 A 的目录，所以根目录下的目录 C 不能改名为 A。
 \item \bookcircled{1} 用户 G 需要通过依次访问目录 K 和目录 P，才能访问文件 S 和文件 T。为了提高文件访问速度，可在目录 G 下建立两个链接文件，分别链接到文件 S 和文件 T 上。这样用户 G 就可直接访问这两个文件。\bookcircled{2} 用户 E 可以修改文件 I 的存取控制表来对文件 I 加以保护，不让别的用户使用。具体实现方法是：在文件 I 的存取控制表中，只留下用户 E 的访问权限，其他用户对该文件无操作权限，从而达到不让其他用户访问的目的。
 \end{booksteps}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch04.s02.written.005}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booksteps}
 \item 因为磁盘块大小为 512B，所以索引块大小也为 512B，每个磁盘地址大小为 2B。因此，一个一级索引表可容纳 256 个磁盘地址。同样，一个二级索引表可容纳 256 个一级索引表地址，一个三级索引表可容纳 256 个二级索引表地址。这样，一个普通文件最多可有的文件页数为 \(10+256+256\times256+256\times256\times256=16843018\)。

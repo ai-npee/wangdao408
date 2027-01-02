@@ -6,6 +6,8 @@
 \end{dssidetext}\def\DSBTStage{5}\DSSideUnnumbered{123bp}{fig:b-tree-modification-applied-02-delete-80}{\input{figures/b-tree-modification-applied-02}}
 \end{dsanswersteps}
 \booknotice{B 树中结点的插入、删除操作（特别是插入、删除后的结点分裂与合并）是本节的重点，也是难点，请读者务必熟练掌握。}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch07.s04.written.003}{written}%
 \bookanswer{\bookhei{【解答】}}
 \begin{booktext}
 根据 B 树的概念，一个索引结点应适应操作系统一次读/写的物理记录大小，其大小应取不超过但最接近一个磁盘页块的大小。假设 B 树为 $m$ 阶，一个 B 树结点最多存放 $m-1$ 个关键字（5B）和对应的记录地址（5B）、$m$ 个子树指针（5B）和 1 个指示结点中的实际关键字个数的整数（2B），则有
@@ -14,6 +16,8 @@
 
 一个索引结点最多可以存放 $m-1=266$ 个索引项，最少可以存放 $\lceil m/2\rceil-1=133$ 个索引项。全部有 $n=20000000$ 个记录，每个记录占用空间 200B，每个页块可以存放 $4000/200=20$ 个记录，则全部记录分布在 $20000000/20=1000000$ 个页块中，最多需要占用 $1000000/133=7519$ 个磁盘页块作为 B 树索引，最少需要占用 $1000000/266=3760$ 个磁盘页块作为 B 树索引（注意 B 树与 B+树的不同，B 树所有对数据记录的索引项分布在各个层次的结点中，B+树所有对数据记录的索引项都在叶结点中）。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerKeyEnd%
 \booksection{散列（Hash）表}\label{sec:hash-tables}
 \booksubsection{散列表的基本概念}\label{subsec:hash-tables-definition}
 \begin{booktext}

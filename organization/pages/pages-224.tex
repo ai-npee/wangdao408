@@ -1,7 +1,7 @@
 \begin{booktext}
 注：Y 是与 ALU 的一个输入端相连接的暂存器。
 \end{booktext}
-\organswer{【解答】}{ex:datapath-comprehensive-q03}
+\WDAnswerEnd\WDAnswerBegin{org.ch05.s03.written.003}{written}\organswer{【解答】}{ex:datapath-comprehensive-q03}
 \begin{booktext}
 指令 ADD (R0), R1 的功能是把 R0 的内容作为地址送到主存中取得一个操作数，再与 R1 中的内容相加，最后将结果送回主存，即实现((R0)) $+$ (R1)$\to$(R0)。其流程和控制信号如下。
 \end{booktext}
@@ -37,7 +37,7 @@
 2&(Z)$\to$MDR&Zout, MDRin&将运算结果送至 MDR\\\hline
 3&(MDR)$\to$M(MAR)&MemW, MDRoutE, MARout&向主存写入数据\\\bottomrule
 \end{tabular}}}
-\organswer{【解答】}{ex:datapath-comprehensive-q04}
+\WDAnswerEnd\WDAnswerBegin{org.ch05.s03.written.004}{written}\organswer{【解答】}{ex:datapath-comprehensive-q04}
 \begin{booksteps}
 \item b 单向连接微控制器，由微控制器的作用可以推出 b 是 IR；a 和 c 直接连接主存，只可能是 MDR 和 MAR，c 到主存是单向连接，a 和主存双向连接，根据指令执行的特点，MAR 只单向给主存传送地址，而 MDR 既存放从主存中取出的数据，又存放将要写入主存的数据，因此 c 为 MAR，a 为 MDR。d 具有自动加 1 的功能，且单向连接 MAR，为 PC。因此，a 为 MDR，b 为 IR，c 为 MAR，d 为 PC。
 \item 将指令地址从 PC 送入 MAR，在相关的控制下从主存中取出指令送至 MDR，然后将 MDR 中的指令送至 IR，最后流向微控制器。取指令的数据通路为

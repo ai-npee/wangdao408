@@ -1,0 +1,153 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{wdbook-workbook}[2027/01/02 Native original Wangdao layout + semantic workbook]
+\RequirePackage{exercise-workbook}
+\RequirePackage{array}
+\RequirePackage{etoolbox}
+\RequirePackage{letltxmacro}
+\providecommand\WDWorkbookMode{1}
+% Native cover, native front Roman labels, native TOC, native running heads.
+% Do not use wbworkbook/fancyhdr rendering or invent a footer.
+\newcommand\WDWorkbookCover{\bookfrontstart\bookseriescover{\wdtitle}}
+\renewcommand\WBTableOfContents{%
+ \global\WBHasTOCtrue
+ \begingroup\let\WD@starttoc\@starttoc
+ \def\@starttoc##1{\Hy@raisedlink{\hyper@anchorstart{wb.toc}\hyper@anchorend}\WD@starttoc{##1}}%
+ \bookmaketoc\endgroup}
+\newcommand\WDWorkbookStart{\bookbodystart\setcounter{tocdepth}{2}\wdnormal}
+\DeclareRobustCommand\WBNativeTitleLink[1]{\ifWBHasTOC\WBJump{toc}{#1}\else#1\fi}
+% Wrap the authentic ink-producing heading macro, NOT a rewritten visual approximation.
+% The stable anchor sits at the same counter step as the original header.
+\pdfstringdefDisableCommands{\def\WBNativeTitleLink#1{#1}}
+\newif\ifWD@nativeWroteTOC
+\newif\ifWD@nativeAnchored
+\newcommand\WD@nativeMark[1]{%
+ \ifWD@nativeAnchored\else
+  \global\WD@nativeAnchoredtrue
+  \Hy@raisedlink{\hyper@anchorstart{wb.#1}\hyper@anchorend}%
+ \fi}
+\newcommand\WD@nativeRender[3]{%
+ \WBAssertUnique{#1}%
+ \global\WD@nativeAnchoredfalse \global\WD@nativeWroteTOCfalse
+ \begingroup
+  \let\WD@oldStep\stepcounter
+  \let\WD@oldRefStep\refstepcounter
+  \def\stepcounter##1{\WD@oldStep{##1}\ifstrequal{##1}{#2}{\WD@nativeMark{#1}}{}}%
+  \def\refstepcounter##1{\WD@oldRefStep{##1}\ifstrequal{##1}{#2}{\WD@nativeMark{#1}}{}}%
+  \let\WD@nativeAddContentsline\addcontentsline
+  \def\addcontentsline##1##2##3{%
+   \global\WD@nativeWroteTOCtrue
+   \begingroup
+    \let\WBNativeTitleLink\@firstofone
+    \edef\@currentHref{wb.#1}\WD@nativeAddContentsline{##1}{##2}{##3}%
+   \endgroup}%
+  #3%
+ \endgroup
+ \ifWD@nativeAnchored\else
+   \PackageWarning{wdbook-workbook}{Native heading #1 has no matching counter step}%
+   \WD@nativeMark{#1}%
+ \fi}
+\newcommand\WD@nativeTOC[3]{%
+ \begingroup\edef\@currentHref{wb.#1}%
+ \addcontentsline{toc}{#2}{#3}\endgroup}
+\newcommand\WBNativeChapter[3]{%
+ \WBFlush\clearpage
+ \setcounter{chapter}{\numexpr#2-1\relax}%
+ \gdef\WBCurrentTitle{第#2章\quad#3}\gdef\WBLeftHead{#3}%
+ \WD@nativeRender{#1}{chapter}{\bookchapter{\WBNativeTitleLink{#3}}}%
+ % The original running head always prints the chapter name, not a new link label.
+ \gdef\wdchapter{#3}%
+ \ifWD@nativeWroteTOC\else\WD@nativeTOC{#1}{chapter}{第\thechapter 章\quad #3}\fi%
+ \gdef\WBProblemDepth{2}}
+\newcommand\WBNativeSection[4]{%
+ \WBFlush
+ \setcounter{section}{\numexpr#2-1\relax}%
+ \WD@nativeRender{#1}{section}{#4}%
+ \ifWD@nativeWroteTOC\else\WD@nativeTOC{#1}{section}{\protect\numberline{\thesection}#3}\fi%
+ \gdef\WBProblemDepth{3}}
+\newcommand\WBNativeSelected[4]{%
+ \WBFlush
+ \setcounter{subsection}{\numexpr#2-1\relax}%
+ \WD@nativeRender{#1}{subsection}{#4}%
+ \ifWD@nativeWroteTOC\else\WD@nativeTOC{#1}{subsection}{\protect\numberline{\thesubsection}#3}\fi%
+ \gdef\WBProblemDepth{3}}
+\newcommand\WBNativeGroup[4]{%
+ \WBFlush
+ \setcounter{wdgroup}{\numexpr#2-1\relax}%
+ \WD@nativeRender{#1}{wdgroup}{#4}%
+ % Type headings remain real native ink and are detailed PDF bookmarks;
+ % the printed TOC uses the same original depth (up to subsection).
+ \bookmark[dest={wb.#1},level=3]{#3}%
+ % The native first-line interline glue was lost by the measured workbook box;
+ % 11 independent original/pilot group comparisons measure 5.14--5.16bp for
+ % both original numbered and unnumbered baseline families.
+ \nobreak\vskip5.15bp%
+ \gdef\WBProblemDepth{4}}
+% No fallback to the generic headings: every generated group needs authentic metadata.
+\renewcommand\WBChapter[2]{\PackageError{wdbook-workbook}{Missing native chapter metadata #1}{Use WBNativeChapter.}}
+\renewcommand\WBSection[2]{\PackageError{wdbook-workbook}{Missing native section metadata #1}{Use WBNativeSection.}}
+\newcommand\WBGroup[2]{\PackageError{wdbook-workbook}{Missing native group metadata #1}{Use WBNativeGroup.}}
+% Native original number groove, weight, and two-digit source label.
+\renewcommand\WBProblemLabel[1]{\hspace*{20.6bp}\makebox[20.4bp][l]{\bfseries #1}}
+\newcommand\WDFill[1][3em]{\leavevmode\underline{\hspace{#1}}}
+% The user's semantic slot renders actual full-width Chinese brackets, never a square.
+% Embed a zero-ink named target for every actual slot, so the output can be audited
+% without confusing function parentheses or mathematical bracket expressions.
+\newcount\WD@slotCount
+\newcommand\WDChoiceBox{%
+ \global\advance\WD@slotCount by1\relax
+ \typeout{WDSLOT|\the\WD@slotCount|\WBKeyLocal|\the\baselineskip}%
+ \leavevmode\hbox{\Hy@raisedlink{\hyper@anchorstart{wb.slot.\the\WD@slotCount}\hyper@anchorend}（\hspace{1em}）}}
+\AtEndDocument{\typeout{WDSLOT|TOTAL|\the\WD@slotCount}}
+\newcommand\WDStem[1]{#1\par}
+\renewcommand\bookquestion[1]{#1\par\nobreak}
+\renewcommand\bookwrappedoption[1]{#1}
+\renewcommand\bookfitoption[1]{#1}
+% Preserve authentic A. letter grooves and 41bp option-row indent.
+% Explicit source modes are retained; a row may safely degrade to fewer columns
+% if actual unbreakable ink would exceed the original content width.
+\newsavebox\WDOptA \newsavebox\WDOptB \newsavebox\WDOptC \newsavebox\WDOptD
+\newlength\WDOptWidth \newlength\WDOptTotal
+\newcommand\WDOptCell[3]{\begin{minipage}[t]{#1}\raggedright
+ \setlength{\parindent}{0pt}\hangindent=16bp\hangafter=1\makebox[16bp][l]{#2.}#3\par\end{minipage}}
+\newcommand\WDOptStart{\par\noindent\hspace*{41bp}\setlength{\WDOptTotal}{\dimexpr\linewidth-41bp\relax}}
+\newcommand\WDOptRowOne[2]{\WDOptStart\WDOptCell{\WDOptTotal}{#1}{#2}\par}
+\newcommand\WDOptRowTwo[4]{\WDOptStart\WDOptCell{.475\WDOptTotal}{#1}{#2}\hfill\WDOptCell{.515\WDOptTotal}{#3}{#4}\par}
+\newcommand\WDOptRowFour[4]{\WDOptStart
+ \WDOptCell{.245\WDOptTotal}{A}{#1}\hfill\WDOptCell{.245\WDOptTotal}{B}{#2}\hfill
+ \WDOptCell{.245\WDOptTotal}{C}{#3}\hfill\WDOptCell{.245\WDOptTotal}{D}{#4}\par}
+\newcommand\WDChoicesVertical[4]{\WDOptRowOne{A}{#1}\WDOptRowOne{B}{#2}\WDOptRowOne{C}{#3}\WDOptRowOne{D}{#4}}
+\newcommand\WDChoicesMeasured[5]{%
+ \par\begingroup\setlength{\WDOptTotal}{\dimexpr\linewidth-41bp\relax}%
+ \sbox\WDOptA{#2}\sbox\WDOptB{#3}\sbox\WDOptC{#4}\sbox\WDOptD{#5}%
+ \def\WD@mode{#1}%
+ \ifdefstring{\WD@mode}{mode=vertical}{\WDChoicesVertical{#2}{#3}{#4}{#5}}{%
+  \setlength{\WDOptWidth}{.245\WDOptTotal}\addtolength{\WDOptWidth}{-16bp}%
+  \ifboolexpr{not test{\ifdefstring{\WD@mode}{mode=two}} and test{\ifdimless{\wd\WDOptA}{\WDOptWidth}} and test{\ifdimless{\wd\WDOptB}{\WDOptWidth}} and test{\ifdimless{\wd\WDOptC}{\WDOptWidth}} and test{\ifdimless{\wd\WDOptD}{\WDOptWidth}}}
+  {\WDOptRowFour{\usebox\WDOptA}{\usebox\WDOptB}{\usebox\WDOptC}{\usebox\WDOptD}}
+  {\setlength{\WDOptWidth}{.475\WDOptTotal}\addtolength{\WDOptWidth}{-16bp}%
+   \ifboolexpr{test{\ifdimless{\wd\WDOptA}{\WDOptWidth}} and test{\ifdimless{\wd\WDOptB}{\WDOptWidth}} and test{\ifdimless{\wd\WDOptC}{\WDOptWidth}} and test{\ifdimless{\wd\WDOptD}{\WDOptWidth}}}
+   {\WDOptRowTwo{A}{\usebox\WDOptA}{B}{\usebox\WDOptB}\WDOptRowTwo{C}{\usebox\WDOptC}{D}{\usebox\WDOptD}}
+   {\WDChoicesVertical{#2}{#3}{#4}{#5}}}}%
+ \endgroup}
+\newcommand\WDChoices[4]{\WDChoicesMeasured{mode=auto}{#1}{#2}{#3}{#4}}
+\LetLtxMacro\WDOriginalBookChoices\bookchoices
+\LetLtxMacro\WDOriginalBookThreeChoices\bookthreechoices
+\renewcommand\bookchoices[5][mode=auto]{\WDChoicesMeasured{#1}{#2}{#3}{#4}{#5}}
+\renewcommand\bookthreechoices[3]{%
+ \par\begingroup\setlength{\WDOptTotal}{\dimexpr\linewidth-41bp\relax}%
+ \sbox\WDOptA{#1}\sbox\WDOptB{#2}\sbox\WDOptC{#3}%
+ \setlength{\WDOptWidth}{.32\WDOptTotal}\addtolength{\WDOptWidth}{-16bp}%
+ \ifboolexpr{test{\ifdimless{\wd\WDOptA}{\WDOptWidth}} and test{\ifdimless{\wd\WDOptB}{\WDOptWidth}} and test{\ifdimless{\wd\WDOptC}{\WDOptWidth}}}
+ {\WDOptStart\WDOptCell{.32\WDOptTotal}{A}{\usebox\WDOptA}\hfill\WDOptCell{.32\WDOptTotal}{B}{\usebox\WDOptB}\hfill\WDOptCell{.32\WDOptTotal}{C}{\usebox\WDOptC}\par}
+ {\WDOptRowOne{A}{#1}\WDOptRowOne{B}{#2}\WDOptRowOne{C}{#3}}%
+ \endgroup}
+% Actual original reference numbers are injected from ordinary book aux.
+\newcommand\WDSetNativeRef[2]{\csdef{WD@native@#1}{#2}}
+\newcommand\WDNativeRef[1]{%
+ \ifcsname WD@native@#1\endcsname\csuse{WD@native@#1}%
+ \else\ifcsname r@#1\endcsname\ref*{#1}\else\textbf{[原书引用]}\fi\fi}
+\ifdefined\bookrefnumber
+ \renewcommand\bookrefnumber[1]{\WDNativeRef{#1}}
+ \renewcommand\bookxref[2]{\ifcsname r@#1\endcsname\hyperref[#1]{#2}\else #2\fi}
+\fi
+\endinput

@@ -5,6 +5,8 @@
 \item 设备驱动程序负责驱动 I/O 设备工作，I/O 操作初始化，执行具体的 I/O 指令。将字符从键盘控制器读入系统缓冲区是和键盘直接相关的具体操作，完成操作\bookcircled{3}的代码属于键盘驱动程序。
 \item 键盘中断处理程序执行时，进程 P 还在阻塞队列，处于阻塞态。中断处理程序、设备驱动程序、设备独立性软件都属于内核 I/O 软件层，执行相关代码时，CPU 处于内核态。
 \end{booksteps}
+\WDAnswerEnd% WD-SEM
+\WDAnswerKeyEnd% WD-SEM
 \osfootnotelevelsection{磁盘和固态硬盘}{本节内容与《计算机组成原理考研复习指导》一书中的 3.4 节联系密切，建议结合复习。}{sec:os-disk-and-ssd}
 \begin{booktext}
 在学习本节时，请读者思考以下问题：

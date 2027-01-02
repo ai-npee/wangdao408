@@ -6,32 +6,32 @@
 \item 若采用 I 型格式的访存指令中 imm（偏移量）为有符号整数，则地址计算时应对 imm 进行零扩展还是符号扩展？
 \item 无条件转移指令可以采用上述哪种指令格式？
 \end{booksteps}
-\booksubsection{答案与解析}
+\WDQuestionEnd\WDAnswerKeyBegin{org.ch04.s02}\booksubsection{答案与解析}
 \bookgroup{单项选择题}
-\organswer{B}{ex:addressing-q01}
+\WDAnswerBegin{org.ch04.s02.choice.001}{choice}\organswer{B}{ex:addressing-q01}
 \begin{booktext}
 采用不同寻址方式的目的是为了缩短指令字长，扩大寻址空间，提高编程的灵活性，但这也提高了指令译码的复杂度。程序控制是靠转移指令而非寻址方式实现的。
 \end{booktext}
-\organswer{A}{ex:addressing-q02}
+\WDAnswerEnd\WDAnswerBegin{org.ch04.s02.choice.002}{choice}\organswer{A}{ex:addressing-q02}
 \begin{booktext}
 转移指令有条件/无条件、直接/间接、相对/绝对三种属性。条件转移是指需要先判断条件是否成立，才决定是否转移；无条件转移是指不用判断条件就可以转移，典型的是函数调用和返回。直接转移是指转移目标地址直接放在指令中，执行时直接将地址码送入 PC；间接转移是指转移目标地址存放在寄存器或内存单元中。相对转移是指转移目标地址为当前 PC 值加上偏移量，偏移量一般在指令中；绝对转移是指转移目标地址直接由指令或寄存器给出。
 \end{booktext}
-\organswer{D}{ex:addressing-q03}
+\WDAnswerEnd\WDAnswerBegin{org.ch04.s02.choice.003}{choice}\organswer{D}{ex:addressing-q03}
 \begin{booktext}
 CPU 中寄存器的数量都不会太多，用很短的编码就可以指定寄存器，寄存器寻址需要的地址段位数为 $\lceil\log_2(\text{通用寄存器个数})\rceil$，因此能有效地缩短地址段的位数。立即寻址，操作数直接保存在指令中，若地址段位数太小，则操作数表示的范围会很小；变址寻址，$\mathrm{EA}=\text{变址寄存器 IX 的内容}+\text{形式地址 A}$，A 与主存寻址空间有关；间接寻址中存放的仍然是主存地址。
 \end{booktext}
-\organswer{B}{ex:addressing-q04}
+\WDAnswerEnd\WDAnswerBegin{org.ch04.s02.choice.004}{choice}\organswer{B}{ex:addressing-q04}
 \begin{booktext}
 隐含寻址不明显给出操作数地址，而在指令中隐含操作数的地址，因此可以简化地址结构。
 \end{booktext}
-\organswer{B}{ex:addressing-q05}
+\WDAnswerEnd\WDAnswerBegin{org.ch04.s02.choice.005}{choice}\organswer{B}{ex:addressing-q05}
 \begin{booktext}
 立即寻址最快，指令直接给出操作数；寄存器寻址次之，只需访问一次寄存器；直接寻址再次之，访问一次内存；间接寻址最慢，要访问内存两次或以上。
 \end{booktext}
-\organswer{A}{ex:addressing-q06}
+\WDAnswerEnd\WDAnswerBegin{org.ch04.s02.choice.006}{choice}\organswer{A}{ex:addressing-q06}
 \begin{booktext}
 指令字中的形式地址为操作数的有效地址，这种方式为直接寻址。
 \end{booktext}
-\organswer{B}{ex:addressing-q07}
+\WDAnswerEnd\WDAnswerBegin{org.ch04.s02.choice.007}{choice}\organswer{B}{ex:addressing-q07}
 \begin{booktext}
 变址寻址的有效地址是 $(\mathrm X)+\mathrm A$，再进行变址间址寻址，即把 $(\mathrm X)+\mathrm A$ 中取出的内容作为真实地址 EA，即 $\mathrm{EA}=((\mathrm X)+\mathrm A)$。

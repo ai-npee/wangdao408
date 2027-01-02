@@ -11,6 +11,8 @@
 \begin{dssidetext}[263bp]
 如\bookxref{fig:b-tree-mixed-insert-applied-01-third}{上图}所示，插入 68，插入 60 所在的结点，不会引起分裂；继续插入 70，插入 60, 68 所在的结点，引起分裂，68 上升为新的父结点，68 上升到 30, 52 所在的结点后，会继续引起该结点的分裂，所以 52 上升为新的根结点。最后得到的 B 树如\bookxref{fig:b-tree-mixed-insert-applied-01-last}{右图}所示。
 \end{dssidetext}\def\DSBTStage{4}\DSSideUnnumbered{149bp}{fig:b-tree-mixed-insert-applied-01-last}{\input{figures/b-tree-mixed-insert-applied-01}}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch07.s04.written.002}{written}%
 \bookanswer{\bookhei{【解答】}}
 \begin{dsanswersteps}
 \DSAnswerStep{插入 90：将 90 插入 100 所在的结点，插入 90 后该结点中的元素个数不超过 $\lceil3/2\rceil=2$，不会引起结点的分裂，插入后的 B 树如\bookxref{fig:b-tree-modification-applied-02-insert-90}{下图}所示。}

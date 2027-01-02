@@ -1,5 +1,7 @@
 % Source page: pages-023. Deletion listing is owned by pages-022.
 \booknotice{本题也可用函数返回值返回，两者的区别是：函数返回值只能返回一个值，而参数返回（引用传参）可以返回多个值。}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch02.s02.written.002}{written}%
 \bookanswer{【解答】}\label{a:sequential-applied-02}
 \begin{booktext}
 算法思想：扫描顺序表 $L$ 的前半部分元素，对于元素 \texttt{L.data[i]}（\texttt{0<=i<L.length/2}），将其与后半部分的对应元素 \texttt{L.data[L.length-i-1]} 进行交换。
@@ -16,6 +18,8 @@ void Reverse(SqList &L){
     }
 }
 \end{bookcode}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch02.s02.written.003}{written}%
 \bookanswer{【解答】}\label{a:sequential-applied-03}
 \begin{booktext}
 解法 1：用 $k$ 记录顺序表 $L$ 中不等于 $x$ 的元素个数（需要保存的元素个数），扫描时将不等于 $x$ 的元素移动到下标 $k$ 的位置，并更新 $k$ 值。扫描结束后修改 $L$ 的长度。

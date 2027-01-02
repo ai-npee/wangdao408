@@ -11,34 +11,49 @@
 \item 为什么要取 \texttt{max\{k\}}，\texttt{k} 最大是多少？
 \item 其他情况是什么情况，为什么取 \texttt{next[j]=1}？
 \end{booksteps}
+\WDQuestionEnd%
+\WDQuestionBegin{ds.ch04.s02.written.002}{written}%
 \bookquestion{设有字符串 \texttt{S='aabaabaabaac', P='aabaac'}。}
 \begin{booksteps}
 \item 求出 \texttt{P} 的 \texttt{next} 数组。
 \item 若 \texttt{S} 作为主串，\texttt{P} 作为模式串，试给出 KMP 算法的匹配过程。
 \end{booksteps}
 \Needspace{75bp}
+\WDQuestionEnd%
+\WDAnswerKeyBegin{ds.ch04.s02}%
 \booksubsection{答案与解析}\label{subsec:kmp-answers}
 \bookgroup{单项选择题}
+\WDAnswerBegin{ds.ch04.s02.choice.001}{choice}%
 \bookanswer{C}
 \begin{booktext}
 求子串操作是从串 $\mathrm{S}$ 中截取第 $i$ 个字符起长度为 $l$ 的子串，选项 A 错误。选项 B、D 明显错误。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch04.s02.choice.002}{choice}%
 \bookanswer{B}
 \begin{booktext}
 在 KMP 算法的比较过程中，主串不会回溯，所以主串的指针不会变小。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch04.s02.choice.003}{choice}%
 \bookanswer{C、D}
 \begin{booktext}
 尽管实际应用中，一般情况下简单的模式匹配算法的时间复杂度近似为 $O(m+n)$，但它的理论时间复杂度还是 $O(mn)$。KMP 算法的时间复杂度为 $O(m+n)$。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch04.s02.choice.004}{choice}%
 \bookanswer{D}
 \begin{booktext}
 在 KMP 算法中，当主串的第 \texttt{i} 个字符和模式串的第 \texttt{j} 个字符不匹配时，主串的位指针 \texttt{i} 不变，将主串的第 \texttt{i} 个字符与模式串的第 \texttt{next[j]} 个字符比较，即 \texttt{j=next[j]}。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch04.s02.choice.005}{choice}%
 \bookanswer{B}
 \begin{booktext}
 在 KMP 算法中，当主串的第 \texttt{i} 个字符和模式串的第 \texttt{j} 个字符失配时，主串指针 \texttt{i} 不回溯。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch04.s02.choice.006}{choice}%
 \bookanswer{C}
 \begin{booktext}
 本题采用先求串 \texttt{S='ababaaababaa'} 的部分匹配值，再求 \texttt{next} 数组的方法。
@@ -62,6 +77,8 @@
 \begin{booktext}
 选项中 \texttt{next[1]} 等于 0，所以将 \texttt{next} 数组整体加 1。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch04.s02.choice.007}{choice}%
 \bookanswer{B}
 \begin{booktext}
 假设位序从 1 开始，手工计算出 \texttt{T} 的 \texttt{next} 数组\bookxref{tab:kmp-answer-aaab-next}{如下}。

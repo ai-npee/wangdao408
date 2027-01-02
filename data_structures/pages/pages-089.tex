@@ -10,6 +10,8 @@ int QueueEmpty(Stack S1,Stack S2){
         return 0;
 }
 \end{dsbalancedcode}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch03.s02.written.004}{written}%
 \bookanswer{【解答】}
 \begin{booksteps}
 \item 顺序存储无法满足要求\bookcircled{2}的队列占用空间随着入队操作而增加。根据要求来分析：要求\bookcircled{1}容易满足；链式存储方便开辟新空间，要求\bookcircled{2}容易满足；对于要求\bookcircled{3}，出队后的结点并不真正释放，用队首指针指向新的队头结点，新元素入队时，有空余结点则无须开辟新空间，赋值到队尾后的第一个空结点即可，然后用队尾指针指向新的队尾结点，这就需要设计成一个首尾相接的循环单链表，类似于循环队列的思想。设置队头、队尾指针后，链式队列的入队操作和出队操作的时间复杂度均为 $O(1)$，要求\bookcircled{4}可以满足。

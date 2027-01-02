@@ -1,0 +1,22 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{organization-workbook-adapter}[2027/01/02 Question-only native adapters]
+% Reuse semantic source content without the old indentation of a printed exercise list.
+% Native continuation indents are retained from organization-structure.sty.
+\renewcommand\orgwrapped[1]{#1}
+% Standalone workbook preserves literal references as written. Definitions in
+% non-exercise prose are intentionally not imported.
+\renewcommand\orgromanitems[4]{%
+  \par\noindent\textup{I.}\enspace#1\quad\textup{II.}\enspace#2\quad
+  \textup{III.}\enspace#3\ifstrempty{#4}{}{\quad\textup{IV.}\enspace#4}\par}
+\renewcommand\orgromantwo[4]{%
+  \par\noindent\begin{minipage}[t]{.48\linewidth}I.\enspace#1\end{minipage}\hfill
+  \begin{minipage}[t]{.48\linewidth}II.\enspace#2\end{minipage}\par
+  \noindent\begin{minipage}[t]{.48\linewidth}III.\enspace#3\end{minipage}\hfill
+  \begin{minipage}[t]{.48\linewidth}\ifstrempty{#4}{}{IV.\enspace#4}\end{minipage}\par}
+
+% One native two-column question places its shared question number at the
+% start of the left text column, rather than a separate outer paragraph.
+\let\OrgInlineProblemLabel\WBProblemLabel
+\renewcommand\WBProblemLabel[1]{%
+  \ifdefstring{\WBKeyLocal}{org.ch05.s03.written.004}{}{\OrgInlineProblemLabel{#1}}}
+\endinput

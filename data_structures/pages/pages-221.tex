@@ -7,16 +7,27 @@
 \item \bookkai{请设计一种算法用来判断图是否能被二分，仅用语言描述算法的思想即可。}
 \item \bookkai{给出你设计的算法的时间复杂度和空间复杂度。}
 \end{booksteps}
+\WDQuestionEnd%
+\WDQuestionBegin{ds.ch06.s03.written.003}{written}%
 \DSLongQuestion{\booktarget{q:graph-traversal-tree-test}试设计一个算法，判断一个无向图 $G$ 是否为一棵树。若是一棵树，则算法返回 \texttt{true}，否则返回 \texttt{false}。}
+\WDQuestionEnd%
+\WDQuestionBegin{ds.ch06.s03.written.004}{written}%
 \DSLongQuestion{分别采用基于深度优先遍历和广度优先遍历算法判别以邻接表方式存储的有向图中是否存在由顶点 $v_i$ 到顶点 $v_j$ 的路径（$i\ne j$）。注意，算法中涉及的图的基本操作必须在此存储结构上实现。}
+\WDQuestionEnd%
+\WDQuestionBegin{ds.ch06.s03.written.005}{written}%
 \DSLongQuestion{假设图用邻接表表示，设计一个算法，输出从顶点 $V_i$ 到顶点 $V_j$ 的所有简单路径。}
 \Needspace{87bp}
+\WDQuestionEnd%
+\WDAnswerKeyBegin{ds.ch06.s03}%
 \booksubsection{答案与解析}\label{subsec:graph-traversal-answers}
 \bookgroup{单项选择题}
+\WDAnswerBegin{ds.ch06.s03.choice.001}{choice}%
 \bookanswer{A}
 \begin{booktext}
 广度优先搜索以起始顶点为中心，一层一层地向外层扩展遍历图的顶点，因此无法考虑到边权值，只适合求边权值相等的图的单源最短路径。广度优先搜索相当于树的层序遍历，说法 III 错误。广度优先搜索需要用到队列，深度优先搜索需要用到栈，说法 IV 正确。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch06.s03.choice.002}{choice}%
 \bookanswer{D}
 \begin{booktext}
 图的深度优先遍历序列通常是不唯一的，说法 I 错误。\bookxref{fig:dfs-revisiting-acyclic-answer}{图 1} 是一个不存在回路的有向图，从顶点 1 开始执行广度优先遍历，若不设置访问标志位，则会重复访问顶点 3，说法 II 错误。深度优先遍历（\bookxref{ans:graph-dfs-cycle-test}{见本节后面习题的解析}）或拓扑排序算法可以判断有向图中是否有环，说法 III 正确。\bookxref{fig:bfs-reaches-weak-directed-answer}{图 2} 是一个非强连通图，但从顶点 1 开始调用一次广度优先遍历算法就可访问所有顶点，说法 IV 错误。
@@ -32,10 +43,14 @@
  \draw[->](n1)--(n2);\draw[->](n2)--(n3);
 }
 \end{bookmap}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch06.s03.choice.003}{choice}%
 \bookanswer{C}
 \begin{booktext}
 DFS（或 BFS）可用来计算无向图的连通分量数，因为一次遍历必然会将一个连通图中的所有顶点都访问到，所以计算图的连通分量数正好是 \texttt{DFSTraverse()} 中 DFS 被调用的次数。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch06.s03.choice.004}{choice}%
 \bookanswer{C、A、C、A}
 \begin{booktext}
 深度优先遍历时，每个顶点表结点和每个边表结点均查找一次，每个顶点递归调用一次，需要借助一个递归工作栈；而广度优先遍历时，也是每个顶点表结点和每个边表结点均查找一次，需要借助一个辅助队列。因此，时间复杂度都为 $O(n+e)$，空间复杂度都为 $O(n)$。

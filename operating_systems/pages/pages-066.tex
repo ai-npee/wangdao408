@@ -1,20 +1,26 @@
 % Source page: pages-066
 若一个进程终止，则它的所有子进程也终止，这种现象称为级联终止。但是，不是所有操作系统都是这么设计的，因此终止子进程不一定在终止进程时执行。
 \end{booktext}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch02.s01.choice.073}{choice}% WD-SEM
 \osanswer{B}
 \begin{booktext}
 线程可理解为轻量级进程，仅拥有一点必不可少、能保证独立运行的资源。例如，在每个线程中都有一个用于控制线程运行的线程控制块（TCB）、用于指示被执行指令序列的程序计数器、保留局部变量、少数状态参数和返回地址等的一组寄存器和堆栈。因此，线程 T 的栈空间是线程 T 所独有的，不会被线程 Ta 和 Tb 共享。多个线程共享所属进程所拥有的资源，进程 P 的线程可以访问进程 P 的全部地址空间和资源（如已打开的文件、定时器、信号量机构等）以及它申请到的 I/O 设备等。综上所述，Ta 和 Tb 可共享的是进程 P 的地址空间和文件描述符 fd。
 \end{booktext}
+\WDAnswerEnd% WD-SEM
 \end{osanswers}
 \bookgroup{综合应用题}
 \begin{osanswers}
+\WDAnswerBegin{os.ch02.s01.written.001}{written}% WD-SEM
 \osanswer{【解答】}
 \begin{booksteps}
 \item 进程控制块（PCB）是操作系统内核用于管理进程的核心数据结构，始终位于\bookbold{内核区}。当进程执行 scanf()等待键盘输入时，因需等待 I/O 完成而主动放弃 CPU，进入\bookbold{阻塞态}。
 \item main()函数的代码存储在\bookbold{只读代码段}中。scanf()和 printf()虽为标准库函数，但其底层通过系统调用访问设备（如键盘、终端），最终依赖\bookbold{设备驱动程序}完成实际 I/O 操作。
 \item ptr 是全局变量，被分配在\bookbold{可读/写数据段}；length 是 main()中的局部变量，若未被优化至寄存器，则分配在\bookbold{用户栈}；ptr 指向的字符串由 malloc()动态分配，位于\bookbold{运行时堆}中。
 \end{booksteps}
+\WDAnswerEnd% WD-SEM
 \end{osanswers}
+\WDAnswerKeyEnd% WD-SEM
 \booksection{CPU 调度}\label{sec:os-cpu-scheduling}
 \begin{booktext}
 在学习本节时，请读者思考以下问题：

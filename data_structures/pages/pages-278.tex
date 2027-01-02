@@ -1,6 +1,8 @@
 % Source page: pages-278; applied solutions 05–07 and Section 7.3 opening.
 意用链表实现时，在交换两个结点之前需要保存指向前一结点的指针。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch07.s02.written.006}{written}%
 \bookanswer{\bookhei{【解析】}}
 \begin{dsanswersteps}
 \DSAnswerStep{算法的基本设计思想：}
@@ -21,6 +23,8 @@ bool findkey(int A[][],int n,int k){
 \end{dsbalancedcode}
 \DSAnswerStep{比较次数不超过 $2n$ 次，时间复杂度为 $O(n)$；空间复杂度为 $O(1)$。}
 \end{dsanswersteps}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch07.s02.written.007}{written}%
 \bookanswer{\bookhei{【解答】}}
 \begin{dsanswersteps}
 \DSAnswerStep{折半查找要求元素有序顺序存储，字符串默认按字典序排序（字典序是一种比较两个字符串大小的方法，它按字母顺序从左到右逐个比较对应的字符，若某一位可以比较出大小，则不再继续比较后面的字符，如 $\mathrm{abd}<\mathrm{acd}$、$\mathrm{abc}<\mathrm{abcd}$ 等），对本题来说 $\mathrm{do}<\mathrm{for}<\mathrm{repeat}<\mathrm{while}$。若各个元素的查找概率不同，折半查找的性能不一定优于顺序查找。采用顺序查找时，元素按其查找概率的降序排列时查找长度最小。}
@@ -44,6 +48,8 @@ bool findkey(int A[][],int n,int k){
 \noindent\hspace*{36bp}查找成功时的平均查找长度 $=0.15\times1+0.35\times2+0.35\times2+0.15\times3=2.0$。
 \end{booktext}
 \end{dsanswersteps}
+\WDAnswerEnd%
+\WDAnswerKeyEnd%
 \booksection{树形查找}\label{sec:search-tree-avl}
 \booksubsection{二叉排序树（BST）}\label{subsec:binary-search-tree}
 \begin{booktext}

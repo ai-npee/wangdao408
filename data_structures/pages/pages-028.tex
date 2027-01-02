@@ -4,6 +4,8 @@
 \begin{booktext}
 【另解】对两个长度为 $n$ 的升序序列 $A$ 和 $B$ 中的元素按从小到大的顺序依次访问，这里访问的含义只是比较序列中两个元素的大小，并不实现两个序列的合并，因此空间复杂度为 $O(1)$。按照上述规则访问第 $n$ 个元素时，这个元素为两个序列 $A$ 和 $B$ 的中位数。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch02.s02.written.012}{written}%
 \bookanswer{【解答】}\label{a:sequential-applied-12}
 \begin{dsanswersteps}
 \DSAnswerStep{算法的基本设计思想：算法的策略是从前向后扫描数组元素，标记出一个可能成为主元素的元素 \texttt{Num}。然后重新计数，确认 \texttt{Num} 是否是主元素。}
@@ -40,6 +42,8 @@ int Majority(int A[],int n){
 \DSAnswerStep{实现的程序的时间复杂度为 $O(n)$，空间复杂度为 $O(1)$。}
 \end{dsanswersteps}
 \booknotice[说\quad 明]{本题若采用先排好序再统计的方法［时间复杂度为 $O(n\log_2 n)$］，则只要解答正确，最高就可拿 11 分。即便是写出 $O(n^2)$ 的算法，最高也能拿 10 分，因此，对于统考算法题，花费大量时间去思考最优解法是得不偿失的。本算法的方法非常典型，需要牢固掌握。}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch02.s02.written.013}{written}%
 \bookanswer{【解答】}\label{a:sequential-applied-13}
 \begin{dsanswersteps}
 \DSAnswerStep{算法的基本设计思想：}

@@ -1,4 +1,6 @@
 % Source pages: pages-209 tail and pages-210.
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch03.s01.written.006}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booksteps}
 \item 页面的大小为\((64/16)\mathrm{KB}=4\mathrm{KB}\)，该进程共有 4 页，所以该进程的总长度为 \(4\times4\mathrm{KB}=16\mathrm{KB}\)。
@@ -12,6 +14,8 @@
 \noindent 逻辑地址为(2, 1023)，因此内存地址为(1, 1023) \(=\) \bookbold{0001} 0011 1111 1111，即 13FFH。\par
 \noindent 逻辑地址为(3, 99)，因此内存地址为(14, 99) \(=\) \bookbold{1110} 0000 0110 0011，即 E063H。
 \end{booksteps}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch03.s01.written.007}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booktext}
 要注意题目中的逻辑地址使用哪种进制的数给出，若是十进制，则一般通过整数除法和求余得到页号和页内偏移，若用其他进制给出，则一般转换成二进制，然后按照地址结构划分为页号部分和页内偏移部分，再把页号和页内偏移计算出来。
@@ -26,6 +30,8 @@
 \item 八进制逻辑地址 02500 的二进制表示为 0101 0100 0000B。逻辑页号为 21，此页号已超过\bookxref{tab:os-memory-practice-page-a}{页表}的最大页号 10，因此产生越界中断。
 \end{booksteps}
 \booknotice{根据题中条件无法得知逻辑地址位数，所以在其二进制表示中，其位数并不一致，只是根据八进制表示进行转换。若已知逻辑地址空间大小或位数，则二进制表示必须保持一致。}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch03.s01.written.008}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booktext}
 页表在主存时，实现一次存取需要访问主存两次：第一次是访问页表，获得所需访问数据所在页面的物理地址；第二次才是根据这个物理地址存取数据。
@@ -36,6 +42,8 @@
 \item 系统增加快表后，在快表中找到页表项的概率为 85\%，所以实现一次页面访问的存取时间为
 \[0.85\times(0+1.5)+(1-0.85)\times2\times1.5=1.725\,\mu\mathrm s\]
 \end{booksteps}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch03.s01.written.009}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booksteps}
 \item 在页式存储管理中，访问指令或数据时，首先要访问内存中的页表，查找到指令或数据所在页面对应的页表项，然后根据页表项查找访问指令或数据所在的内存页面。需要访问内存 2 次。段式存储管理同理，需要访问内存 2 次。段页式存储管理，首先要访问内存中的段表，然后访问内存中的页表，最后访问指令或数据所在的内存页面，需要访问内存 3 次。

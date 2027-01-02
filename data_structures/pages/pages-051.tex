@@ -24,6 +24,8 @@ LinkList Delete_Min(LinkList &L){
 
 若本题改为不带头结点的单链表，则实现上会有所不同，请读者自行思考。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch02.s03.written.003}{written}%
 \bookanswer{【解答】}\label{a:linked-applied-03}
 \begin{booktext}
 解法 1：将头结点摘下，然后从第一结点开始，依次插入到头结点的后面（头插法建立单链表），直到最后一个结点为止，这样就实现了链表的逆置，如\bookxref{fig:answer-reverse-head-insert}{下图}所示。

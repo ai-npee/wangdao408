@@ -7,7 +7,7 @@ Cache 中有效位用来指出所在 Cache 行中的信息是否有效。
 
 因为物理地址的低 12 位与虚拟地址的低 12 位相同，即为 0010 0110 0000B。根据物理地址的结构，物理地址的后八位 01100000B 的前三位 011B 是组号，因此该地址所在的主存映射到 Cache 组号为 3。
 \end{booksteps}
-\organswer{【解答】}{ex:virtual-memory-comprehensive-q07}
+\WDAnswerEnd\WDAnswerBegin{org.ch03.s06.written.007}{written}\organswer{【解答】}{ex:virtual-memory-comprehensive-q07}
 \begin{booktext}
 注意：对于本题的 TLB，需要采用处理 Cache 的方式求解。
 \end{booktext}
@@ -17,7 +17,7 @@ Cache 中有效位用来指出所在 Cache 行中的信息是否有效。
 \item 虚页号 4 对应的 TLB 表项被替换。因为虚页号与 TLB 组号的映射关系为 TLB 组号 $=$ 虚页号 $\bmod$ TLB 组数 $=$ 虚页号 $\bmod8$，因此，虚页号 10, 12, 16, 7, 26, 4, 12, 20 映射到的 TLB 组号依次为 2, 4, 0, 7, 2, 4, 4, 4。TLB 采用 2 路组相联映射方式，从上述映射到的 TLB 组号序列可以看出，只有映射到 4 号组的虚页号数量大于 2，相应虚页号依次是 12, 4, 12 和 20。根据 LRU 算法，当访问第 20 页时，虚页号 4 对应的 TLB 表项被替换出来。
 \item 虚拟地址位数增加到 32 位时，虚页号增加了 $32-30=2$ 位，使得每个 TLB 表项中的标记字段增加 2 位，因此，每个 TLB 表项的位数增加 2 位。
 \end{booksteps}
-\organswer{【解答】}{ex:virtual-memory-comprehensive-q08}
+\WDAnswerEnd\WDAnswerBegin{org.ch03.s06.written.008}{written}\organswer{【解答】}{ex:virtual-memory-comprehensive-q08}
 \begin{booksteps}
 \item 数组 a 的起始地址为 0042 2000H，页大小为 4KB，所以页内偏移量占 12 位，数组 a 共有 $24\times64=1536$ 个元素，每个 int 型数据占 4 字节，因此数组 a 共占 $1536\times4\text{B}=6\text{KB}$，的怪分布在 2 个相邻的页面中。页号分别为 00422H 和 00423H，当访问这两个页面的第一个数组元素的地址时，因为页面尚未调入内存，所以会发生 2 次缺页异常，两个页故障地址分别是 0042 2000H 和 0042 3000H。
 \item 若不考虑变量 i 和 j，该程序段的数据访问只涉及对数组元素的访问，每个数组元素只访问一次，因此该程序段的数据访问没有时间局部性。

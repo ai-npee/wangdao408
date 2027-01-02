@@ -1,11 +1,11 @@
-\organswer{A}{ex:interrupts-q12}
+\WDAnswerEnd\WDAnswerBegin{org.ch05.s05.choice.012}{choice}\organswer{A}{ex:interrupts-q12}
 \begin{booktext}
 自陷是一种内部异常，选项 A 错误。在 x86 计算机中，用于程序调试的“断点设置”功能是通过自陷机制实现的，选项 B 正确。执行到自陷指令时，无条件或有条件地自动调出操作系统内核程序进行执行，选项 C 正确。CPU 执行陷阱指令后，会自动地根据不同陷阱类型进行相应的处理，然后返回到陷阱指令的下一条指令执行，选项 D 正确。
 \end{booktext}
-\organswer{B}{ex:interrupts-q13}
+\WDAnswerEnd\WDAnswerBegin{org.ch05.s05.choice.013}{choice}\organswer{B}{ex:interrupts-q13}
 \begin{booktext}
 系统调用属于自陷，“断点”为自陷指令的下一条指令地址。DMA 传送结束后，DMA 控制器需要向 CPU 发送中断请求，属于外中断，外中断的“断点”为下一条指令地址。打印机缺纸同样属于外中断。页缺失属于内部异常中的故障，“断点”为发生故障的指令地址，执行完缺页异常处理程序之后必须返回发生故障的指令重新执行。
-\end{booktext}\booksection{指令流水线}\label{sec:cpu-pipeline}
+\end{booktext}\WDAnswerEnd\WDAnswerKeyEnd\booksection{指令流水线}\label{sec:cpu-pipeline}
 \begin{booktext}
 前面介绍的单周期处理器采用串行方式执行指令，同一时刻仅有一条指令处于执行状态，导致各功能部件的利用率较低。现代计算机普遍采用\bookbold{指令流水线}技术，使多条指令在 CPU 的不同功能部件中\bookbold{并发执行}，从而显著提升硬件资源的并行利用率和程序的整体执行效率。
 \end{booktext}

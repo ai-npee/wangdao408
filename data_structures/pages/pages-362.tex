@@ -1,11 +1,15 @@
 % Source page: pages-362; answer 05 code, answer 06, and priority-queue answer 07.
 \bookcodefile{listings/linked-list-selection-sort.c}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch08.s04.written.006}{written}%
 \bookanswer{【解答】}
 \begin{booktext}
 将顺序表 \texttt{L[1…n]} 视为一个完全二叉树，扫描所有分支结点，遇到孩子结点的关键字小于根结点的关键字时返回 \texttt{false}，扫描完后返回 \texttt{true}。算法的实现\bookxref{code:is-min-heap}{如下}：
 \end{booktext}
 \Needspace{36bp}\leavevmode\booktarget{code:is-min-heap}\par
 \bookcodefile{listings/is-min-heap.c}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch08.s04.written.007}{written}%
 \bookanswer{【解答】}
 \begin{dsanswersteps}
 \DSAnswerStep{题目要求整个队列所占用的空间不变，入队操作和出队操作的时间复杂度始终保持为 $O(\log_2 n)$，则应采用顺序存储结构，即用数组实现大根堆。}

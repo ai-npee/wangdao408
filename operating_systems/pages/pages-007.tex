@@ -1,11 +1,15 @@
 % Source page: pages-007
 空间中完成，无须陷入内核；只有涉及 I/O、进程控制等资源访问的库函数才会调用系统调用。
 \end{booktext}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch01.s01.choice.011}{choice}% WD-SEM
 \osanswer{A}\label{ans:os-2010-application-interface}
 \begin{booktext}
 操作系统接口主要有命令接口和程序接口（也称系统调用）。库函数是高级语言中提供的与系统调用对应的函数（也有些库函数与系统调用无关），目的是隐藏“访管”指令的细节，使系统调用更为方便、抽象。但是，库函数属于用户程序而非系统调用，是系统调用的上层。
 \end{booktext}
+\WDAnswerEnd% WD-SEM
 \end{osanswers}
+\WDAnswerKeyEnd% WD-SEM
 \booksection{操作系统发展历程}\label{sec:os-evolution}
 \booksubsection{手工操作阶段（未配置操作系统）}\label{subsec:os-manual-era}
 \bookpoint{人工操作方式}\label{point:os-manual-operation}

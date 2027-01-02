@@ -1,12 +1,17 @@
 % Source p319 tail and printed p320. Opening cache paragraph continues on p321.
+\WDAnswerBegin{os.ch05.s01.written.001}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booktext}
 时钟中断频率为 60Hz，因此中断周期为 1/60s，每个时钟周期中用于中断处理的时间为 2ms，因此比率为 \(0.002/(1/60)=12\%\)。
 \end{booktext}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch05.s01.written.002}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booktext}
 因为一个字符占 10 位，因此在 56kb/s 的速率下，每秒传送 \(56000/10=5600\) 个字符，即产生 5600 次中断。每次中断需 0.1ms，因此处理调制解调器占用的 CPU 时间共为 \(5600\times\mathrm{0.1ms}=\mathrm{560ms}\)，占 56\% 的 CPU 时间。
 \end{booktext}
+\WDAnswerEnd% WD-SEM
+\WDAnswerKeyEnd% WD-SEM
 \booksection{设备独立性软件}\label{sec:os-io-device-independence}
 \begin{booktext}
 在学习本节时，请读者思考以下问题：

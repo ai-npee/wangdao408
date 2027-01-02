@@ -1,7 +1,7 @@
 % Source page: pages-175
 3 个字节前 6 位相同，因此共同前缀为 \(8+8+6=22\) 位，因为这 4 个地址块的第 1、2 个字节相同，考虑它们的第 3 个字节：\(132=(10000100)_2\)，\(133=(10000101)_2\)，\(134=(10000110)_2\)，\(135=(1000\,0111)_2\)，所以共同的前缀有 22 位，即 1101010000111000100001，聚合的 CIDR 地址块是 212.56.132.0/22。
 \end{booktext}
-\bookquestion{\bookbold{【解答】}}
+\WDAnswerEnd\WDAnswerBegin{net.ch04.s02.written.005}{written}\bookquestion{\bookbold{【解答】}}
 \begin{booksteps}
 \item 可以采用划分子网的方法对该公司的网络进行划分。因为该公司包括 5 个部门，所以共需要划分为 5 个子网。
 \item 已知网络地址 192.168.161.0 是一个 C 类地址，所需的子网数为 5，每个子网的主机数为 20～30。子网号的比特数为 3，即最多有 \(2^3=8\) 个可分配的子网，主机号的比特数为 5，因为主机号不能为全 0 或全 1，所以每个子网最多有 \(2^5-2=30\) 个可分配的 IP 地址。\par
@@ -23,7 +23,7 @@
 办公室&192.168.161.128&192.168.161.129～192.168.161.158\\
 \bottomrule
 \end{tabular}\par}
-\bookquestion{\bookbold{【解答】}}
+\WDAnswerEnd\WDAnswerBegin{net.ch04.s02.written.006}{written}\bookquestion{\bookbold{【解答】}}
 \begin{booksteps}
 \item 使用 CIDR 时，可能会导致有多个匹配结果，应当从当前匹配结果中选择具有最长网络前缀的路由。下面来一一分析分组 A 与表中这四项的匹配性：\par
 \noindent\hangindent=15bp\hangafter=1 \NetCircled{1} 131.128.56.0/24 与 131.128.55.33 不匹配，因为前 24 位不同。\par

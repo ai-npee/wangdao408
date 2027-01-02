@@ -1,9 +1,13 @@
 % Source page: pages-301; choice 34 and applied answers 01, 02, 03 steps 1–2.
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch07.s03.choice.034}{choice}%
 \bookanswer{D}
 \begin{booktext}
 在二叉搜索树中，每个结点的左子树中的所有关键字都小于该结点的关键字，右子树中的所有关键字都大于该结点的关键字。$k_2$、$k_3$ 所在结点都在 $k_1$ 所在结点的右子树中，因此 $k_2>k_1$、$k_3>k_1$；$k_3$ 所在结点在 $k_2$ 所在结点的左子树中，因此 $k_3<k_2$；子树 $T$ 是 $k_3$ 所在结点的右子树，因此子树 $T$ 中任意结点的关键字 $x$ 满足 $x>k_3$。综合可得，$k_3<x<k_2$。
 \end{booktext}
+\WDAnswerEnd%
 \bookgroup{综合应用题}
+\WDAnswerBegin{ds.ch07.s03.written.001}{written}%
 \bookanswer{\bookhei{【解答】}}
 \noindent\begin{minipage}[t]{166bp}\vspace{0pt}\centering
 \booktargettop{fig:bst-asl-with-external-leaves-applied-01}{\input{figures/bst-asl-with-external-leaves-applied-01}}
@@ -16,6 +20,8 @@
 \bookxref{fig:bst-asl-with-external-leaves-applied-01}{图中}的方块结点为虚构的查找失败结点，其查找路径为从根结点到其父结点（圆形结点）的结点序列，所以对应的查找失败平均长度为
 \end{minipage}\par
 \[\mathrm{ASL}=(3\times5+4\times6)/11=39/11\]
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch07.s03.written.002}{written}%
 \bookanswer{\bookhei{【解答】}}
 \begin{booktext}
 根据二叉排序树的定义，该序列所对应的二叉排序树如\bookxref{fig:bst-asl-sequence-construction-applied-02}{下图}所示。
@@ -24,6 +30,8 @@
 \begin{booktext}
 平均查找长度为 $\mathrm{ASL}=(1+2\times2+3\times3+4\times2+5\times2)/10=3.2$。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch07.s03.written.003}{written}%
 \bookanswer{\bookhei{【解答】}}
 \begin{bookmap}
 \def\DSAvlMixedStep{1}\input{figures/avl-insert-mixed-steps-one-two-applied-03}

@@ -1,13 +1,19 @@
 % Source pages: pages-207 tail and pages-208.
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch03.s01.choice.071}{choice}% WD-SEM
 \oskeepanswer{C}
 \begin{booktext}
 进程 R 和 S 共享数据 data，说明它们都映射了同一个共享内存段，于是这个段在物理内存中的位置（页框号）必然相同，但这两个段在不同进程的地址空间中的位置（页号）可以不同。因此，p1 和 p2 不一定相等，f1 和 f2 一定相等。
 \end{booktext}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch03.s01.choice.072}{choice}% WD-SEM
 \oskeepanswer{A}
 \begin{booktext}
 伙伴算法在回收一个大小为 \(2^i\) 的空闲分区时，会检查其\bookbold{伙伴分区}（地址相邻、大小同为 \(2^i\) 的分区）是否也空闲。若是，则将两者合并为一个大小为 \(2^{i+1}\) 的空闲分区；随后，继续检查新生成的 \(2^{i+1}\) 分区是否存在同大小的伙伴，若有，则再次合并，以此类推。因此，伙伴算法在一次回收过程中可能触发多次合并，但每次合并仅发生在两个大小相等且互为伙伴的空闲分区之间。
 \end{booktext}
+\WDAnswerEnd% WD-SEM
 \bookgroup{综合应用题}
+\WDAnswerBegin{os.ch03.s01.written.001}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booktext}
 采用首次适应算法时，96KB 大小的作业进入 4 号空闲分区，20KB 大小的作业进入 1 号空闲分区，这时空闲分区如\bookxref{tab:os-memory-solution-first-fit-jobs}{下表}所示。
@@ -21,6 +27,8 @@
 \end{booktext}
 \osmemorypracticegrid{tab:os-memory-solution-best-fit-jobs}{@{}C{49bp}|C{80bp}|C{81bp}@{}}{分 区 号&大\enspace 小&始\enspace 址\\\hline
 1&12KB&120K\\\hline 2&10KB&150K\\\hline 3&5KB&200K\\\hline 4&18KB&420K}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch03.s01.written.002}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booksteps}
 \item 最先适配的内存分配情况如\bookxref{fig:os-memory-solution-two-fit}{下图中的(a)}所示。

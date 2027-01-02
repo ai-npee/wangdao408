@@ -13,6 +13,8 @@
 \end{aligned}
 \]
 \end{dsanswersteps}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch07.s02.written.004}{written}%
 \bookanswer{\bookhei{【解答】}}
 \begin{booktext}
 算法的基本思想：根据查找的起始位置和终止位置，将查找序列一分为二，判断所查找的关键字在哪一部分，然后用新的序列的起始位置和终止位置递归求解。
@@ -39,6 +41,8 @@ int BinSearchRec(SSTable ST,ElemType key,int low,int high){
 \begin{booktext}
 算法把规模为 $n$ 的复杂问题经过多次递归调用转化为规模减半的子问题求解。时间复杂度为 $O(\log_2n)$，算法中用到了一个递归工作栈，其规模与递归深度有关，也是 $O(\log_2n)$。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch07.s02.written.005}{written}%
 \bookanswer{\bookhei{【解答】}}
 \begin{booktext}
 算法的基本思想：检索时可先从表头开始向后顺序扫描，若找到指定的结点，则将该结点和其前趋结点（若存在）交换。采用顺序表存储结构的算法实现如下：

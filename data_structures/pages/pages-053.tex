@@ -1,6 +1,8 @@
 % Source page: pages-053
 的链表上先遍历长度之差个结点之后，再同步遍历两个链表，直到找到相同的结点，或者一直到链表结束。此时，该方法的时间复杂度为 $O(\mathrm{len1}+\mathrm{len2})$。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch02.s03.written.006}{written}%
 \bookanswer{【解答】}\label{a:linked-applied-06}
 \begin{booktext}
 算法思想：循环遍历链表 C，采用\underline{尾插法}将一个结点插入表 A，这个结点为奇数号结点，这样建立的表 A 与原来的结点顺序相同；采用\underline{头插法}将下一个结点插入表 B，这个结点为偶数号结点，这样建立的表 B 与原来的结点顺序正好相反。
@@ -30,6 +32,8 @@ LinkList DisCreat_2(LinkList &A){
 \begin{booktext}
 要特别注意的是，该算法采用头插法插入结点后，\texttt{*p} 的指针域已改变，若不设变量保存其后继结点，则会引起断链，从而导致算法出错。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch02.s03.written.007}{written}%
 \bookanswer{【解答】}\label{a:linked-applied-07}
 \begin{booktext}
 算法思想：题中链表是有序表，因此所有相同值域的结点都是相邻的。用 \texttt{p} 扫描递增单链表 \texttt{L}，若\texttt{*p} 结点的值域等于其后继结点的值域，则删除后者，否则 \texttt{p} 移向下一个结点。
@@ -57,4 +61,6 @@ void Del_Same(LinkList &L){
 
 本题也可采用尾插法，将头结点摘下，然后从第一结点开始，依次与已经插入结点的链表的最后一个结点比较，若不等则直接插入，否则将当前遍历的结点删除并处理下一个结点，直到最后一个结点为止。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch02.s03.written.008}{written}%
 \bookanswer{【解答】}\label{a:linked-applied-08}

@@ -17,3 +17,5 @@
 \end{booktext}
 \booknotice[提\quad 示]{设待排序整数的范围为 $0\sim65535$，设定一个数组 \texttt{int count[65535]} 并初始化为 0，则所需空间与 $n$ 无关，为 $O(1)$。扫描一遍待排序列 \texttt{X[]}，\texttt{count[X[i]]++}，时间复杂度为 $O(n)$；再扫描一次 \texttt{count[]}，当 \texttt{count[i]>0} 时，输出 \texttt{count[i]} 个 \texttt{i}，排序完毕所需的时间复杂度也为 $O(n)$；所以总时间复杂度为 $O(n)$，空间复杂度为 $O(1)$。另外，读者可能会问假如有负整数怎么办，这种情况下可以给所有整数都加上一个偏移量，使之都变成正整数，再使用上述方法。}
 % The standalone store advertisement and QR beneath the last paragraph are excluded.
+\WDAnswerEnd%
+\WDAnswerKeyEnd%

@@ -1,11 +1,11 @@
 线事务的具体情况，而计算（平均）数据传输率才需考虑每个总线事务的具体情况。因此，题中“其总线事务支持……连续传送 8 次数据。”这句话属于干扰条件。根据定义，总线带宽 $=$ 总线宽度$\times$总线时钟频率$\times$每个时钟周期传送数据的次数 $=64\mathrm{bit}\times420\mathrm{MHz}\times2=6.72\mathrm{GB/s}$。
 \end{booktext}
-\organswer{A}{ex:bus-overview-q25}
+\WDAnswerEnd\WDAnswerBegin{org.ch06.s01.choice.025}{choice}\organswer{A}{ex:bus-overview-q25}
 \begin{booktext}
 总线带宽 $=$ 每秒传输次数$\times$每次传输的数据量。题中每秒传输 1333M 次，每次传输 64 位（8 字节）。因此，带宽 $=1333\mathrm{M}\times8\mathrm{B/s}=10664\mathrm{MB/s}$，约为 10.66GB/s。
 \end{booktext}
-\bookgroup{综合应用题}
-\organswer{【解答】}{ex:bus-overview-comprehensive-q01}
+\WDAnswerEnd\bookgroup{综合应用题}
+\WDAnswerBegin{org.ch06.s01.written.001}{written}\organswer{【解答】}{ex:bus-overview-comprehensive-q01}
 \begin{booksteps}
 \item 总线周期为 7 个时钟周期，总线频率为 $66/7\mathrm{MHz}$。
 
@@ -15,7 +15,7 @@
 \begin{booktext}
 注意总线周期和时钟周期的联系与区别，总线周期通常由多个时钟周期组成。
 \end{booktext}
-\organswer{【解答】}{ex:bus-overview-comprehensive-q02}
+\WDAnswerEnd\WDAnswerBegin{org.ch06.s01.written.002}{written}\organswer{【解答】}{ex:bus-overview-comprehensive-q02}
 \begin{booksteps}
 \item \begin{tabular}[t]{@{}l@{\qquad}l@{}}
 读操作的时钟周期数： & $1+2+4=7$\\
@@ -31,7 +31,7 @@
 所以数据传输速率 $=$ 总线宽度/写操作时间 $=24\times(100\mathrm{MHz}/6)=400\mathrm{MB/s}$。
 \item 平均传输速率 $=343\times70\%+400\times30\%=360.1\mathrm{MB/s}$。
 \end{booksteps}
-\booksection{总线事务和定时}\label{sec:bus-transactions-timing}
+\WDAnswerEnd\WDAnswerKeyEnd\booksection{总线事务和定时}\label{sec:bus-transactions-timing}
 \booksubsection{总线事务}\label{subsec:bus-transactions}
 \begin{booktext}
 在总线上，主设备（如 CPU、DMA 控制器）与从设备（如主存、I/O 设备）之间完成一次完整的信息交换过程，称为一个\bookkai{总线事务}。总线事务的类型由操作性质决定，典型的包括存储器读（从主存取数据至处理器）、存储器写（向主存写入数据）、I/O 读/写、中断响应等。

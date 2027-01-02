@@ -20,6 +20,8 @@ while(TRUE){                    //哲学家 i 的程序
 }
 coEnd
 \end{bookcode}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch02.s03.written.024}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booktext}
 本题是一个典型的利用信号量实现前驱关系的同步问题。首先画出各个操作之间的\bookxref{fig:os-sync-solution-actions}{执行顺序图}，可以看出，A、B、D 的执行不需要任何前提条件。执行完 A 和 B 之后才能执行 C，存在两对同步关系：\(\mathrm{A\to C}\) 和 \(\mathrm{B\to C}\)，设置两个同步变量 \(\text{SAC}=0\) 和 \(\text{SBC}=0\)，完成 A 和 B 之后分别执行 V(SAC)和 V(SBC)，表示 A 或 B 已完成；执行 C 之前需要执行 P(SAC)和 P(SBC)，检查 A 和 B 是否完成。
@@ -65,6 +67,8 @@ E(){
 }
 coEnd
 \end{bookcode}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch02.s03.written.025}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booksteps}
 \item 信号量 S 是能被多个进程共享的变量，多个进程都可通过 wait()和 signal()对 S 进行读、写操作。所以，wait()和 signal()操作中对 S 的访问必须是互斥的。

@@ -30,6 +30,8 @@ while(1){
     V(pail);
 }
 \end{bookcode}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch02.s03.written.006}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booktext}
 为了控制三个进程依次使用输入设备进行输入，需分别设置三个信号量 S1, S2, S3，其中 S1 的初值为 1，S2 和 S3 的初值为 0。使用上述信号量后，三个进程不会同时使用输入设备，因此不必再为输入设备设置互斥信号量。另外，还需要设置信号量 Sb, Sy, Sz 来表示数据 b 是否已经输入，以及 y, z 是否已计算完成，它们的初值均为 0。三个进程的动作可描述为：
@@ -62,6 +64,8 @@ P3(){
     V(Sz);
 }
 \end{bookcode}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch02.s03.written.007}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booksteps}
 \item 桥上每次只能有一辆车行驶，所以只要设置一个信号量 bridge 就可判断桥是否使用，若在使用中，等待；若无人使用，则执行 P 操作进入；出桥后，执行 V 操作。

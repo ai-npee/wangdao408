@@ -5,7 +5,7 @@
 \item HTTP/1.1 协议以持续的非流水线方式工作时，服务器发送响应后仍在一段时间内保持这段连接，客户在收到前一个请求的响应后才能发出下一个请求。注意题目说的是从发出 Web 请求开始，所以此时 TCP 连接已经建立。第 1 个 RTT 用于请求 Web 页面，客户收到第一个请求的响应后（还有 5 个请求未发送），每访问一次对象就用去 1RTT。因此共需 \(1+5=6\)RTT 后浏览器收到全部内容。
 \item 私有地址和 Internet 上的主机通信时，须由 NAT 路由器进行网络地址转换，把 IP 数据报的源 IP 地址（本题为私有地址 10.2.128.100）转换为 NAT 路由器的一个全球 IP 地址（本题为 101.12.123.15）。因此，源 IP 地址字段 0a 02 80 64 变为 65 0c 7b 0f。IP 数据报每经过一个路由器，TTL 值就减 1，并重新计算首部检验和。若 IP 分组的长度超过输出链路的 MTU，则总长度字段、标志字段、片偏移字段也会发生变化。
 \end{enumerate}
-\bookquestion{【解答】}
+\WDAnswerEnd\WDAnswerBegin{net.ch06.s05.written.004}{written}\bookquestion{【解答】}
 \begin{enumerate}[nosep,label=\arabic*）,leftmargin=35.8bp,labelwidth=15.2bp,labelsep=0pt,align=left]
 \item 从 \(t_0\) 到 \(t_1\) 期间，除了 HTTP，H1 还运行了 DNS 应用层协议，以将域名转换为 IP 地址。DNS 运行在 UDP 之上，UDP 将应用层交付的 DNS 报文添加首部后，向下交付给 IP 层，IP 层使用 IP 数据报进行封装，封装好后，向下交付给数据链路层，数据链路层使用 CSMA/CD 帧进行封装。因此，逐层封装关系如下：DNS 报文\(\to\)UDP 数据报\(\to\)IP 数据报\(\to\)CSMA/CD 帧。传统以太网在数据链路层采用 CSMA/CD 协议，因此使用 CSMA/CD 帧进行封装。
 

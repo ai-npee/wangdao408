@@ -1,5 +1,7 @@
 % Source page: pages-129
+\WDAnswerEnd%
 \bookgroup{综合应用题}
+\WDAnswerBegin{ds.ch05.s01.written.001}{written}%
 \bookanswer{【解答】}
 \begin{booktext}
 要求含有 $n$ 个结点的三叉树的最小高度，那么满足条件的一定是一棵完全三叉树，设含有 $n$ 个结点的完全三叉树的高度为 $h$，第 $h$ 层至少有 1 个结点，至多有 $3^{h-1}$ 个结点。则有
@@ -10,12 +12,16 @@
 
 因为 $h$ 只能为正整数，$h=\lceil\log_3(2n+1)\rceil$，所以这种三叉树的最小高度是 $\lceil\log_3(2n+1)\rceil$。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch05.s01.written.002}{written}%
 \bookanswer{【解答】}
 \begin{booktext}
 设树中度为 $i$（$i=0,1,2,3,4$）的结点数为 $n_i$，则结点总数 $n=n_0+n_1+n_2+n_3+n_4$，即 $n=23+n_4$，根据“\bookxref{prop:trees-degree-sum}{树中所有结点的度数加 1 等于结点数}”的结论，有 $n=0+n_1+2n_2+3n_3+4n_4+1$，即有 $n=17+4n_4$。
 
 综合两式得 $n_4=2$，$n=25$。所以该树的结点总数为 25，度为 4 的结点数为 2。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch05.s01.written.003}{written}%
 \bookanswer{【解答】}
 \begin{booktext}
 树中的结点数等于所有结点的度数加 1，因此有 $n=\displaystyle\sum_{i=0}^{m}in_i+1=n_1+2n_2+3n_3+\cdots+mn_m+1$。
@@ -34,6 +40,8 @@ n_0&=(n_1+2n_2+3n_3+\cdots+mn_m+1)-(n_1+n_2+\cdots+n_m)\\
 \bookcircled{3}\ 总结点数 $=$ 总分支数 $+1$。\par
 这类题目常在选择题中出现，读者对以上关系应当熟练掌握并灵活应用。}
 \Needspace{94bp}
+\WDAnswerEnd%
+\WDAnswerKeyEnd%
 \booksection{二叉树的概念}\label{sec:binary-tree-concepts}
 \booksubsection{二叉树的定义及其主要特性}\label{subsec:binary-tree-definition-properties}
 \bookpoint{二叉树的定义}

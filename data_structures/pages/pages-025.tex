@@ -23,6 +23,8 @@ bool Merge(SeqList A,SeqList B,SeqList &C){
 }
 \end{bookcode}
 \booknotice{本算法的方法非常典型，需要牢固掌握。}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch02.s02.written.007}{written}%
 \bookanswer{【解答】}\label{a:sequential-applied-07}
 \begin{booktext}
 算法思想：首先将数组 $\mathrm{A}[m+n]$ 中的全部元素 $(a_1,\allowbreak a_2,\allowbreak a_3,\allowbreak\cdots,\allowbreak a_m,\allowbreak b_1,\allowbreak b_2,\allowbreak b_3,\allowbreak\cdots,\allowbreak b_n)$ 原地逆置为 $(b_n,\allowbreak b_{n-1},\allowbreak b_{n-2},\allowbreak\cdots,\allowbreak b_1,\allowbreak a_m,\allowbreak a_{m-1},\allowbreak a_{m-2},\allowbreak\cdots,\allowbreak a_1)$，然后对前 $n$ 个元素和后 $m$ 个元素分别使用逆置算法，即可得到 $(b_1,\allowbreak b_2,\allowbreak b_3,\allowbreak\cdots,\allowbreak b_n,\allowbreak a_1,\allowbreak a_2,\allowbreak a_3,\allowbreak\cdots,\allowbreak a_m)$，从而实现顺序表的位置互换。
@@ -50,6 +52,8 @@ void Exchange(DataType A[],int m,int n,int arraySize){
     Reverse(A,n,m+n-1,arraySize);
 }
 \end{bookannotatedcode}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch02.s02.written.008}{written}%
 \bookanswer{【解答】}\label{a:sequential-applied-08}
 \begin{booktext}
 算法思想：顺序存储的线性表递增有序，可以顺序查找，也可以折半查找。题目要求“用最少的时间在表中查找数值为 $x$ 的元素”，这里应使用折半查找法。

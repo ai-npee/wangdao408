@@ -7,6 +7,8 @@
 \]
 另外每个文件使用的 i\_node 数据结构占 \(13\times\mathrm{4B}=\mathrm{52B}\)，因此该文件实际占用磁盘空间大小为 \(\mathrm{2GB}+\mathrm{2MB}+\mathrm{4KB}+\mathrm{52B}\)。
 \end{booksteps}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch04.s02.written.010}{written}% WD-SEM
 \oskeepanswer{\bookxref{ex:os-files-directory-app-10}{【解答】}}\label{ans:os-files-directory-app-10}
 \begin{booksteps}
 \item 系统采用顺序分配方式时，插入记录需要移动其他的记录块，整个文件共有 200 条记录，要插入新记录作为第 30 条，而存储区前后均有足够的磁盘空间，且要求最少的访问存储块数，则要把文件前 29 条记录前移，若算访盘次数，则移动一条记录读出和存回磁盘各是一次访盘，29 条记录共访盘 58 次，存回第 30 条记录访盘 1 次，共访盘 59 次。\par
@@ -14,6 +16,8 @@ F 的文件控制块的起始块号和文件长度的内容会因此改变。
 \item 文件系统采用链接分配方式时，插入记录并不用移动其他记录，只需找到相应的记录，修改指针即可。插入的记录为其第 30 条记录，因此需要找到文件系统的第 29 块，一共需要访盘 29 次，然后把第 29 块的下块地址部分赋给新块，把新块存回磁盘会访盘 1 次，然后修改内存中第 29 块的下块地址字段，再存回磁盘，一共访盘 31 次。\par
 4B 共 32 位，可以寻址 \(2^{32}=\mathrm{4G}\) 块存储块，每块的大小为 1KB，即 1024B，其中下块地址部分占 4B，数据部分占 1020B，因此该系统的文件最大长度是 \(\mathrm{4G}\times\mathrm{1020B}=\mathrm{4080GB}\)。
 \end{booksteps}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch04.s02.written.011}{written}% WD-SEM
 \oskeepanswer{\bookxref{ex:os-files-directory-app-11}{【解答】}}\label{ans:os-files-directory-app-11}
 \begin{booksteps}
 \item 两个目录文件 dir 和 dir1 的内容如\bookxref{tab:os-files-directory-answer11-directory-entries}{下表}所示。

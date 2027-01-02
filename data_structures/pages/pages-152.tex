@@ -1,6 +1,8 @@
 % Source page: pages-152; applied question 16 continues at top, single-choice answer 03 continues p153.
 \item 根据设计思想，采用 C 或 C++ 语言描述算法，关键之处给出注释。
 \end{dssubquestions}
+\WDQuestionEnd%
+\WDQuestionBegin{ds.ch05.s03.written.017}{written}%
 \DSLongQuestion{【2022 统考真题】已知非空二叉树 $T$ 的结点值均为正整数，采用顺序存储方式保存，数据结构定义如下：}
 \begin{dsbalancedcode}
 typedef struct {                     //MAX_SIZE 为已定义常量
@@ -34,16 +36,23 @@ $T_2$ 的存储结果\bookxref{tab:binary-bst-question-array-two}{如下}：
 \item 根据设计思想，采用 C 或 C++ 语言描述算法，关键之处给出注释。
 \end{dssubquestions}
 \Needspace{80bp}
+\WDQuestionEnd%
+\WDAnswerKeyBegin{ds.ch05.s03}%
 \booksubsection{答案与解析}\label{subsec:binary-tree-traversal-answers}
 \bookgroup{单项选择题}
+\WDAnswerBegin{ds.ch05.s03.choice.001}{choice}%
 \bookanswer{C}
 \begin{booktext}
 二叉树中序遍历的最后一个结点一定是从根开始沿右孩子指针链走到底的结点，设用 $p$ 指示。若结点 $p$ 不是叶结点（其左子树非空），则先序遍历的最后一个结点在它的左子树中，选项 A、B 错误；若结点 $p$ 是叶结点，则先序与中序遍历的最后一个结点就是它，选项 C 正确。若中序遍历的最后一个结点 $p$ 不是叶结点，它还有一个左孩子 $q$，结点 $q$ 是叶结点，那么结点 $q$ 是先序遍历的最后一个结点，但不是中序遍历的最后一个结点，选项 D 错误。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch05.s03.choice.002}{choice}%
 \bookanswer{C}
 \begin{booktext}
 三种遍历方式中，都先遍历左子树，再遍历右子树，因此 $b$ 一定在 $c$ 的前面访问。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch05.s03.choice.003}{choice}%
 \bookanswer{C}
 \begin{dssidetext}[255bp]
 中序遍历时，先访问左子树，再访问根结点，后访问右子树。$n$ 在 $m$ 前的 3 种可能性如\bookxref{fig:binary-traversal-inorder-relations}{右图}所示，从中看出 $n$ 总是在 $m$ 的左方。

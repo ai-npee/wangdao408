@@ -1,4 +1,6 @@
 % Source page: pages-356; choices finish; heap applications; priority queue continues p357.
+\WDQuestionEnd%
+\WDQuestionBegin{ds.ch08.s04.choice.019}{choice}%
 \DSLongQuestion{【2020 统考真题】下列关于大根堆（至少含 2 个元素）的叙述中，正确的是（\quad）。}
 \begin{dsromansteps}
 \item 可以将堆视为一棵完全二叉树
@@ -7,14 +9,26 @@
 \item 堆中的次大值一定在根的下一层
 \end{dsromansteps}
 \DSGraphChoices[four]{仅 I、II}{仅 II、III}{仅 I、II 和 IV}{I、III 和 IV}
+\WDQuestionEnd%
+\WDQuestionBegin{ds.ch08.s04.choice.020}{choice}%
 \DSLongQuestion{【2021 统考真题】将关键字 6,9,1,5,8,4,7 依次插入初始为空的大根堆 H，得到的 H 是（\quad）。}
 \bookchoices[mode=four]{9,8,7,6,5,4,1}{9,8,7,5,6,1,4}{9,8,7,5,6,4,1}{9,6,7,5,8,4,1}
+\WDQuestionEnd%
+\WDQuestionBegin{ds.ch08.s04.choice.021}{choice}%
 \DSLongQuestion{【2024 统考真题】已知关键字序列 28, 22, 20, 19, 8, 12, 15, 5 是大根堆（最大堆），对该堆进行两次删除操作后，得到的新堆为（\quad）。}
 \bookchoices[mode=two]{20, 19, 15, 12, 8, 5}{20, 19, 15, 5, 8, 12}{20, 19, 12, 15, 8, 5}{20, 19, 8, 12, 15, 5}
+\WDQuestionEnd%
 \bookgroup{综合应用题}
+\WDQuestionBegin{ds.ch08.s04.written.001}{written}%
 \DSLongQuestion{指出堆和二叉排序树的区别？}
+\WDQuestionEnd%
+\WDQuestionBegin{ds.ch08.s04.written.002}{written}%
 \DSLongQuestion{画出一棵二叉树，使得它既满足大根堆的要求又满足二叉排序树的要求。}
+\WDQuestionEnd%
+\WDQuestionBegin{ds.ch08.s04.written.003}{written}%
 \DSLongQuestion{若只想得到一个序列中第 $k$（$k\geqslant5$）个最小元素之前的部分的排序序列，则最好采用什么排序算法？}
+\WDQuestionEnd%
+\WDQuestionBegin{ds.ch08.s04.written.004}{written}%
 \DSLongQuestion{通常使用的堆也称二叉堆，因为它是用完全二叉树来实现的，树中结点最多只有两个孩子。同理可以有 $m$ 叉堆，即用完全 $m$ 叉树来实现的堆。}
 \begin{dssubquestions}
 \item \bookxref{fig:four-way-min-heap-exercise}{下图}是一个 $m$ 叉小根堆，问 $m$ 值是多少？向这个堆插入一个元素 65 后，堆中的元素如何变化？再删除堆顶元素呢？请画出变化后的树形。
@@ -22,8 +36,14 @@
 \item 从 0 开始对完全 4 叉树中的结点从左到右、从上到下进行编号。若给定一个结点 $k$，其父结点的编号是多少？（若存在），其第 $i$（$i=1,2,3,4$）个孩子的编号是多少？
 \item 在 $m$ 叉堆中进行插入和删除操作的时间复杂度是多少？
 \end{dssubquestions}
+\WDQuestionEnd%
+\WDQuestionBegin{ds.ch08.s04.written.005}{written}%
 \DSLongQuestion{编写一个算法，在基于单链表表示的待排序关键字序列上进行简单选择排序。}
+\WDQuestionEnd%
+\WDQuestionBegin{ds.ch08.s04.written.006}{written}%
 \DSLongQuestion{试设计一个算法，判断一个数据序列是否构成一个小根堆。}
+\WDQuestionEnd%
+\WDQuestionBegin{ds.ch08.s04.written.007}{written}%
 \begin{dsflowquestion}
 \booktarget{q:heap-priority-queue-application}优先队列（Priority Queue）是一种数据结构，它类似于普通队列，但每个元素都有一个优先级。元素在入队时会根据其优先级来排序，而不按照先入先出的顺序来排序。每次从优先队列中出队时，出队的是优先级最高的元素，而不是最早进入队列的元素。
 \end{dsflowquestion}

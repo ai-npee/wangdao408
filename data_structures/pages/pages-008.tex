@@ -1,5 +1,7 @@
 % Source page: pages-008
 \bookchoices[mode=four]{$O(\log_2 n)$}{$O(n)$}{$O(n\log_2 n)$}{$O(n^2)$}
+\WDQuestionEnd%
+\WDQuestionBegin{ds.ch01.s02.choice.014}{choice}%
 \bookquestion{\bookkai{【2014 统考真题】下列程序段的时间复杂度是（\quad）。}}\label{q:algorithm-14}
 \begin{bookcode}
 count=0;
@@ -8,6 +10,8 @@ for(k=1;k<=n;k*=2)
         count++;
 \end{bookcode}
 \bookchoices[mode=four]{$O(\log_2 n)$}{$O(n)$}{$O(n\log_2 n)$}{$O(n^2)$}
+\WDQuestionEnd%
+\WDQuestionBegin{ds.ch01.s02.choice.015}{choice}%
 \bookquestion{\bookkai{【2017 统考真题】下列函数的时间复杂度是（\quad）。}}\label{q:algorithm-15}
 \begin{bookcode}
 int func(int n){
@@ -17,6 +21,8 @@ int func(int n){
 }
 \end{bookcode}
 \bookchoices[mode=four]{$O(\log_2 n)$}{$O(n^{1/2})$}{$O(n)$}{$O(n\log_2 n)$}
+\WDQuestionEnd%
+\WDQuestionBegin{ds.ch01.s02.choice.016}{choice}%
 \bookquestion{\bookkai{【2019 统考真题】设 $n$ 是描述问题规模的非负整数，下列程序段的时间复杂度是（\quad）。}}\label{q:algorithm-16}
 \begin{bookcode}
 x=0;
@@ -24,6 +30,8 @@ while (n>=(x+1)*(x+1))
     x=x+1;
 \end{bookcode}
 \bookchoices[mode=four]{$O(\log_2 n)$}{$O(n^{1/2})$}{$O(n)$}{$O(n^2)$}
+\WDQuestionEnd%
+\WDQuestionBegin{ds.ch01.s02.choice.017}{choice}%
 \bookquestion{\bookkai{【2022 统考真题】下列程序段的时间复杂度是（\quad）。}}\label{q:algorithm-17}
 \begin{bookcode}
 int sum=0;
@@ -32,6 +40,8 @@ for(int i=1;i<n;i*=2)
         sum++;
 \end{bookcode}
 \bookchoices[mode=four]{$O(\log_2 n)$}{$O(n)$}{$O(n\log_2 n)$}{$O(n^2)$}
+\WDQuestionEnd%
+\WDQuestionBegin{ds.ch01.s02.choice.018}{choice}%
 \bookquestion{\bookkai{【2025 统考真题】下列程序段的时间复杂度是（\quad）。}}\label{q:algorithm-18}
 \begin{bookcode}
 int count=0,i,j;
@@ -40,7 +50,9 @@ for(i=1;i*i<=n;i++)
         count++;
 \end{bookcode}
 \bookchoices[mode=four]{$O(\log_2 n)$}{$O(n)$}{$O(n\log_2 n)$}{$O(n^2)$}
+\WDQuestionEnd%
 \bookgroup{综合应用题}
+\WDQuestionBegin{ds.ch01.s02.written.001}{written}%
 \bookquestion{\bookkai{分析下列各程序段，求出算法的时间复杂度。}}\label{q:algorithm-applied-01}
 \begin{dsannotatedcode}
 ¤DSCodeGroup«»i=1;k=0;
@@ -55,8 +67,11 @@ for(i=1;i*i<=n;i++)
 ¤DSCodeBody«»    for(j=0;j<m;j++)
 ¤DSCodeBody«»        a[i][j]=0;
 \end{dsannotatedcode}
+\WDQuestionEnd%
+\WDAnswerKeyBegin{ds.ch01.s02}%
 \booksubsection{答案与解析}\label{subsec:algorithm-answers}
 \bookgroup{单项选择题}
+\WDAnswerBegin{ds.ch01.s02.choice.001}{choice}%
 \bookanswer{B}\label{a:algorithm-01}
 \begin{booktext}
 一个算法应具备有五个重要特性：有穷性、确定性、可行性、输入和输出。选项 A、C 和 D 中%

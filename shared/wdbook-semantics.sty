@@ -1,0 +1,64 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{wdbook-semantics}[2027/01/02 Stable exercise roles for native books]
+% Native roles are deliberately zero-ink, zero-glue, and non-grouping.
+% Environment aliases are optional; command form is for old cross-page layout.
+\RequirePackage{etoolbox}
+\def\WD@open{}
+\def\WD@key{}
+\def\WD@answerkey{}
+\newcount\WD@questions \newcount\WD@answers
+\newcommand\WD@err[1]{\PackageError{wdbook-semantics}{#1}{Correct the source role boundaries and stable keys.}}
+\newcommand\WD@kind[1]{%
+ \ifboolexpr{test {\ifstrequal{#1}{choice}} or test {\ifstrequal{#1}{multi}} or test {\ifstrequal{#1}{fill}} or test {\ifstrequal{#1}{short}} or test {\ifstrequal{#1}{written}} or test {\ifstrequal{#1}{design}}}{}{\WD@err{Unknown question type #1}}}
+\newcommand\WD@start[2]{%
+ \ifdefempty{\WD@open}{}{\WD@err{Nested role #1 (#2) inside \WD@open\space \WD@key}}%
+ \gdef\WD@open{#1}\gdef\WD@key{#2}}
+\newcommand\WD@end[1]{%
+ \ifdefstring{\WD@open}{#1}{}{\WD@err{Unmatched #1 end}}%
+ \gdef\WD@open{}\gdef\WD@key{}}
+\newcommand\WDQuestionBegin[2]{%
+ \ifdefined\WDWorkbookMode \WD@err{Unextracted question source in workbook}\fi
+ \WD@kind{#2}\WD@start{Q}{#1}%
+ \ifdefempty{\WD@answerkey}{}{\WD@err{Question in answerkey #1}}%
+ \ifcsname WD@q@#1\endcsname\WD@err{Duplicate question #1}\else
+   \csxdef{WD@q@#1}{#2}\global\advance\WD@questions by 1\relax
+ \fi\typeout{WDSEM|Q|#1|#2}}
+\newcommand\WDQuestionEnd{\WD@end{Q}}
+\newcommand\WDAnswerBegin[2]{%
+ \ifdefined\WDWorkbookMode \WD@err{Answer material in workbook}\fi
+ \WD@kind{#2}\WD@start{A}{#1}%
+ \ifcsname WD@q@#1\endcsname
+   \ifcsstring{WD@q@#1}{#2}{}{\WD@err{Answer type differs for #1}}%
+ \else\WD@err{Answer without earlier question #1}\fi
+ \ifcsname WD@a@#1\endcsname\WD@err{Duplicate answer #1}\else
+  \csxdef{WD@a@#1}{#2}\global\advance\WD@answers by 1\relax
+ \fi\typeout{WDSEM|A|#1|#2}}
+\newcommand\WDAnswerEnd{\WD@end{A}}
+\newcommand\WDAnswerKeyBegin[1]{%
+ \ifdefined\WDWorkbookMode \WD@err{Answerkey material in workbook}\fi
+ \ifdefempty{\WD@answerkey}{}{\WD@err{Nested answerkey #1}}%
+ \ifdefempty{\WD@open}{}{\WD@err{Answerkey inside role #1}}%
+ \gdef\WD@answerkey{#1}\typeout{WDSEM|K|#1}}
+\newcommand\WDAnswerKeyEnd{%
+ \ifdefempty{\WD@answerkey}{\WD@err{Unmatched answerkey end}}{}%
+ \ifdefempty{\WD@open}{}{\WD@err{Open role inside answerkey}}%
+ \gdef\WD@answerkey{}}
+\newcommand\WDQuestionFigureBegin[1]{%
+ \ifdefined\WDWorkbookMode \WD@err{Unextracted figure role in workbook}\fi
+ \ifdefempty{\WD@answerkey}{}{\WD@err{Question figure in answerkey #1}}%
+ \WD@start{F}{#1}%
+ \ifcsname WD@q@#1\endcsname\else\WD@err{Figure without earlier question #1}\fi
+ \typeout{WDSEM|F|#1}}
+\newcommand\WDQuestionFigureEnd{\WD@end{F}}
+\ifdefined\WDWorkbookMode\else
+ \newenvironment{question}[2]{\WDQuestionBegin{#1}{#2}}{\WDQuestionEnd}
+ \newenvironment{answer}[2]{\WDAnswerBegin{#1}{#2}}{\WDAnswerEnd}
+ \newenvironment{answerkey}[1]{\WDAnswerKeyBegin{#1}}{\WDAnswerKeyEnd}
+ \newenvironment{questionfigure}[1]{\WDQuestionFigureBegin{#1}}{\WDQuestionFigureEnd}
+\fi
+\AtEndDocument{%
+ \ifdefempty{\WD@open}{}{\WD@err{Unclosed role \WD@key}}%
+ \ifdefempty{\WD@answerkey}{}{\WD@err{Unclosed answerkey \WD@answerkey}}%
+ \ifnum\WD@questions=\WD@answers\else\WD@err{Unpaired question/answer counts}\fi
+ \typeout{WDSEM|TOTAL|Q=\the\WD@questions|A=\the\WD@answers}}
+\endinput

@@ -20,21 +20,29 @@
 \begin{center}
 \input{figures/three-way-huffman-answer-13}
 \end{center}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch08.s07.choice.014}{choice}%
 \bookanswer{D}
 \begin{booktext}
 外部排序指的是大文件的排序，即待排序的记录存储在外存中，待排序的文件无法一次性装入内存，需要在内存和外存之间进行多次数据交换，以达到排序整个文件的目的。外部排序通常采用归并排序算法。选项 A、B、C 都是内部排序的方法。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch08.s07.choice.015}{choice}%
 \bookanswer{B}
 \begin{booktext}
 在 12 路归并树中只存在度为 0 和度为 12 的结点，设度为 0 的结点数、度为 12 的结点数和要补充的结点数分别为 $n_0$、$n_{12}$ 和 $n_{\text{补}}$，则有 $n_0=120+n_{\text{补}}$，$n_0=(12-1)n_{12}+1$，可得 $n_{12}=(120-1+n_{\text{补}})/(12-1)$。因为结点数 $n_{12}$ 为整数，所以 $n_{\text{补}}$ 是使上式整除的最小整数，求得 $n_{\text{补}}=2$。
 
 此外，题中为实现最佳归并，应满足 12 叉哈夫曼树，$n=120$，$m=12$，不满足 $(n-1)\%(m-1)=0$ 的条件，因此需要添加两个权值为 0 的叶结点，使得 $n=122$，才能满足条件。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch08.s07.choice.016}{choice}%
 \bookanswer{D}
 \begin{booktext}
 利用败者树归并升序归并段，每次需要得到当前的最小关键字，因此记录“冠军”的结点保存的只能是最小关键字或最小关键字所在的归并段号。通过败者树找出最小关键字后，还需要找到该关键字所在的归并段，并移动段内元素，以继续比较下一个元素，下面分别进行讨论：\bookcircled{1} 假设记录“冠军”的结点保存的是最小关键字所在的归并段号，则能直接得到最小关键字及其所在的段，时间复杂度低。\bookcircled{2} 假设记录“冠军”的结点保存的是最小关键字，则查找其所在的段需要检索所有段的首元素是否与该最小关键字相等，时间复杂度高。为了提高效率，记录“冠军”的结点保存的是最小关键字所在的归并段号，而不是最小关键字。
 \end{booktext}
+\WDAnswerEnd%
 \bookgroup{综合应用题}
+\WDAnswerBegin{ds.ch08.s07.written.001}{written}%
 \bookanswer{【解答】}
 \begin{dsanswersteps}
 \DSAnswerStep{设归并路数为 $m$，初始归并段个数 $r=80$，根据归并趟数计算公式 $S=\lceil\log_m r\rceil=\lceil\log_m 80\rceil=3$，得 $\log_m 80\leqslant3$，$m^3\geqslant80$。由此解得 $m\geqslant5$，即应取的归并路数至少为 5。}

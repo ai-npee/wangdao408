@@ -1,0 +1,11 @@
+\ProvidesPackage{workbook/adapter}[2027/01/02 OS native workbook adapters]
+% Keep original diagrams, tables and code listings. Legacy options use the shared width-aware layout.
+\renewcommand\oslongchoice[2]{\WDOptRowOne{#1}{\bookkai{#2}}}
+\renewcommand\oschoicewrapped[1]{\stepcounter{wdoption}\WDOptRowOne{\Alph{wdoption}}{#1}}
+\renewcommand\oschoiceswidefirst[4]{\WDChoices{#1}{#2}{#3}{#4}}
+% The original OS side-figure environment retains its actual right-hand vector.
+% Defer the native two-digit label into the stem, so it starts inside the
+% original left minipage rather than on an unrelated line above the figure.
+\renewcommand\WBProblemLabel[1]{\def\OSWBPrintedLabel{#1}}
+\renewcommand\bookquestion[1]{\noindent\hspace*{20.6bp}\makebox[20.4bp][l]{\bfseries\OSWBPrintedLabel}#1\par\nobreak}
+\endinput

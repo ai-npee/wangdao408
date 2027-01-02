@@ -1,14 +1,14 @@
 突发（猝发）传输方式，可在一个总线周期内传输存储地址连续的多个数据字，因此能提高传输速率。采用地址/数据线复用只是减少了线的数量，节省了成本，并不能提高传输速率。
 \end{booktext}
-\organswer{C}{ex:bus-timing-q19}
+\WDAnswerEnd\WDAnswerBegin{org.ch06.s02.choice.019}{choice}\organswer{C}{ex:bus-timing-q19}
 \begin{booktext}
 总线是在两个或多个设备之间进行通信的传输介质，选项 A 正确。同步总线是指总线通信的双方采用同一个时钟信号，但是一次总线事务不一定在一个时钟周期内完成，即时钟频率不一定等于工作频率，选项 B 正确。异步总线采用握手的方式进行通信，每次握手的过程完成一次通信，但是一次通信往往会交换多位而非一位数据，选项 C 错误。突发传送总线事务是指发送方在传输完地址后，连续进行若干次数据的发送，选项 D 正确。
 \end{booktext}
-\organswer{D}{ex:bus-timing-q20}
+\WDAnswerEnd\WDAnswerBegin{org.ch06.s02.choice.020}{choice}\organswer{D}{ex:bus-timing-q20}
 \begin{booktext}
 每次传输需经过传输地址、准备数据和传输数据三个过程，分别需要 1ns（时钟频率为 1GHz，因此时钟周期为 1ns）、6ns 和 1ns，共 8ns。总线宽度为 64 位，所以每次传输的数据为 64 位，主存块大小为 32B，所以读取一个主存块需要传输 4 次，即 $8\mathrm{ns}\times4=32\mathrm{ns}$。
 \end{booktext}
-\booksection{本章小结}\label{sec:bus-summary}
+\WDAnswerEnd\WDAnswerKeyEnd\booksection{本章小结}\label{sec:bus-summary}
 \begin{booktext}
 本章开头提出的问题的参考答案如下。
 \end{booktext}

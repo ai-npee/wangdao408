@@ -1,4 +1,6 @@
 % Source page: pages-349; opening is owned by p348's reusable listing; ending line opens p350's Dutch flag listing.
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch08.s03.written.002}{written}%
 \bookanswer{【解答】}
 \begin{booktext}
 显然，本题最直接的做法是用排序算法对数组先进行从小到大的排序，然后直接提取 \texttt{L(k)} 便得到了第 $k$ 小的元素，但其平均时间复杂度将达到 $O(n\log_2 n)$ 以上。此外，还可采用小顶堆的方法，每次堆顶元素都是最小值元素，时间复杂度为 $O(n+k\log_2 n)$。下面介绍一个更精彩的算法，它基于快速排序的划分操作。
@@ -17,6 +19,8 @@
 \end{booktext}
 \Needspace{36bp}\leavevmode\booktarget{code:kth-element-quicksort-partition}\par
 \bookcodefile{listings/kth-element-quicksort-partition.c}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch08.s03.written.003}{written}%
 \bookanswer{【解答】}
 \begin{booktext}
 算法思想：顺序扫描线性表，将红色条块交换到线性表的最前面，蓝色条块交换到线性表的最后面。为此，设立三个指针，其中，$j$ 为工作指针，表示当前扫描的元素，$i$ 以前的元素全部为红色，$k$ 以后的元素全部为蓝色。根据 $j$ 所指示元素的颜色，决定将其交换到序列的前部或尾部。初始时 $i=0$，$k=n-1$，算法的实现\bookxref{code:dutch-flag-partition}{如下}：

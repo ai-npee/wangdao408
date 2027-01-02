@@ -13,6 +13,8 @@
 \end{booktext}
 \end{dsanswersteps}
 \booknotice{求查找失败的平均查找长度时有两种观点：其一，认为比较到空结点才算失败，所以比较次数等于冲突次数加 1；其二，认为只有与关键字的比较才算比较次数。}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch07.s05.written.004}{written}%
 \bookanswer{\bookhei{【解答】}}
 \begin{booktext}
 由装填因子的计算\bookxref{eq:hash-load-factor}{公式} $\alpha=n/N$（$n$ 为关键字个数，$N$ 为表长），不难得出表长，而根据散列函数的选择要求，$P$ 应该取不大于表长的最大素数，从而可以确定 $P$ 的大小，也就构造出了散列函数。采用链地址法解决冲突。具体解答如下。

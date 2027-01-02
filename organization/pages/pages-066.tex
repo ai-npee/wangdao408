@@ -2,14 +2,14 @@
 \item x 和 y 相加后的结果存放在寄存器 C 中，寄存器 C 中的内容是什么？
 \item x 和 y 相减后的结果存放在寄存器 D 中，寄存器 D 中的内容是什么？
 \end{booksteps}
-\bookquestion{对下列每个 IEEE 754 单精度数值，解释它们所表示的是哪种数字类型（规格化数、非规格化数、无穷大、0）。当它们表示某个具体数值时，请给出该数值。}\label{ex:float-practice04}
+\WDQuestionEnd\WDQuestionBegin{org.ch02.s03.written.004}{written}\bookquestion{对下列每个 IEEE 754 单精度数值，解释它们所表示的是哪种数字类型（规格化数、非规格化数、无穷大、0）。当它们表示某个具体数值时，请给出该数值。}\label{ex:float-practice04}
 \begin{booksteps}
 \item 0000\quad 0000\quad 0000\quad 0000\quad 0000\quad 0000\quad 0000\quad 0000
 \item 0100\quad 0010\quad 0100\quad 0000\quad 0000\quad 0000\quad 0000\quad 0000
 \item 1000\quad 0000\quad 0100\quad 0000\quad 0000\quad 0000\quad 0000\quad 0000
 \item 1111\quad 1111\quad 1000\quad 0000\quad 0000\quad 0000\quad 0000\quad 0000
 \end{booksteps}
-\bookquestion{【2017 统考真题】已知 $f(n)=\displaystyle\sum_{i=0}^{n}2^i=2^{n+1}-1=\overbrace{11\cdots 1\mathrm{B}}^{n+1\text{位}}$，计算 $f(n)$ 的 C 语言函数 f1 如下：}\label{ex:float-practice05}
+\WDQuestionEnd\WDQuestionBegin{org.ch02.s03.written.005}{written}\bookquestion{【2017 统考真题】已知 $f(n)=\displaystyle\sum_{i=0}^{n}2^i=2^{n+1}-1=\overbrace{11\cdots 1\mathrm{B}}^{n+1\text{位}}$，计算 $f(n)$ 的 C 语言函数 f1 如下：}\label{ex:float-practice05}
 \begin{bookcode}
 int f1(unsigned n){
     int sum=1,power=1;
@@ -28,9 +28,9 @@ int f1(unsigned n){
 \item $\mathrm{f(31)}=2^{32}-1$，而 f1(31)的返回值却为 $-1$，为什么？若使 f1(n)的返回值与 f(n)相等，则最大的 n 是多少？
 \item f2(127)的机器数为 7F80 0000H，对应的值是什么？若使 f2(n)的结果不溢出，则最大的 n 是多少？若使 f2(n)的结果精确（无舍入），则最大的 n 是多少？
 \end{booksteps}
-\booksubsection{答案与解析}
+\WDQuestionEnd\WDAnswerKeyBegin{org.ch02.s03}\booksubsection{答案与解析}
 \bookgroup{单项选择题}
-\organswer{C}{ex:float-q01}
+\WDAnswerBegin{org.ch02.s03.choice.001}{choice}\organswer{C}{ex:float-q01}
 \begin{booktext}
 不同类型的数据混合运算时，遵循的原则是“类型提升”，即较低类型转换为较高类型，最终结果为 double 型。4 种类型数据的转换规律为 char\orgarrow{}int\orgarrow{}long\orgarrow{}double。
 
@@ -38,6 +38,6 @@ int f1(unsigned n){
 
 注意在强制类型转换中，从 int 型转换为 float 型时，虽然不会发生溢出，但因尾数位数的关系，可能有数据舍入，而转换为 double 型则能保留精度。double 型转换为 float 型时亦是如此。从 float 型或 double 型转换为 int 型时，小数部分被截断，且由于 int 型的表示范围更小，还可能发生溢出。
 \end{booktext}
-\organswer{B}{ex:float-q02}
+\WDAnswerEnd\WDAnswerBegin{org.ch02.s03.choice.002}{choice}\organswer{B}{ex:float-q02}
 \begin{booktext}
 在浮点数总位数不变的情况下，阶码位数越多，尾数位数越少；即表示的数的范围越大，精

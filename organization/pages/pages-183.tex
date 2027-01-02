@@ -1,4 +1,4 @@
-\bookquestion{假设 P 为调用过程，Q 为被调用过程，程序在 32 位 x86 处理器上执行，以下是 C 语言程序中过程调用所涉及的操作：}\label{ex:machine-code-q12}
+\WDQuestionEnd\WDQuestionBegin{org.ch04.s03.choice.012}{choice}\bookquestion{假设 P 为调用过程，Q 为被调用过程，程序在 32 位 x86 处理器上执行，以下是 C 语言程序中过程调用所涉及的操作：}\label{ex:machine-code-q12}
 \begin{bookcircledsteps}
 \item 过程 Q 保存 P 的现场，并为非静态局部变量分配空间
 \item 过程 P 将实参存放到 Q 能访问到的地方
@@ -9,8 +9,8 @@
 \end{bookcircledsteps}
 \orgquestioncontinues{过程调用的正确执行步骤是（\quad）。}
 \bookchoices[mode=two]{\bookcircled{2}$\to$\bookcircled{3}$\to$\bookcircled{4}$\to$\bookcircled{1}$\to$\bookcircled{5}$\to$\bookcircled{6}}{\bookcircled{2}$\to$\bookcircled{3}$\to$\bookcircled{1}$\to$\bookcircled{4}$\to$\bookcircled{6}$\to$\bookcircled{5}}{\bookcircled{2}$\to$\bookcircled{3}$\to$\bookcircled{1}$\to$\bookcircled{6}$\to$\bookcircled{5}$\to$\bookcircled{4}}{\bookcircled{2}$\to$\bookcircled{3}$\to$\bookcircled{1}$\to$\bookcircled{5}$\to$\bookcircled{6}$\to$\bookcircled{4}}
-\bookgroup{综合应用题}
-\bookquestion{【2017 统考真题】在按字节编址的计算机 M 上，f1 的部分源程序（阴影部分）如下。将 f1 中的 int 都改成 float，可得到计算 f(n) 的另一个函数 f2。}\label{ex:machine-code-comprehensive-q01}
+\WDQuestionEnd\bookgroup{综合应用题}
+\WDQuestionBegin{org.ch04.s03.written.001}{written}\bookquestion{【2017 统考真题】在按字节编址的计算机 M 上，f1 的部分源程序（阴影部分）如下。将 f1 中的 int 都改成 float，可得到计算 f(n) 的另一个函数 f2。}\label{ex:machine-code-comprehensive-q01}
 \begin{bookcode}
 int f1(unsigned n){
 int sum=1, power=1;
@@ -45,5 +45,5 @@ return sum;
 \item \bookxref{line:machine-code-c01-cmp}{第 20 条指令 cmp} 通过 i 减 n$-1$ 实现对 i 和 n$-1$ 的比较。执行 f1(0) 的过程中，当 $\mathrm i=0$ 时，cmp 指令执行后，进位/借位标志 CF 的内容是什么？要求给出计算过程。
 \item \bookxref{line:machine-code-c01-shl}{第 23 条指令 shl} 通过左移操作实现了 power *2 运算，在 f2 中能否用 shl 指令实现 power *2？为什么？
 \end{booksteps}
-\bookquestion{【2019 统考真题】已知 $f(n)=n!=n\times(n-1)\times(n-2)\times\cdots\times2\times1$，计算 $f(n)$ 的 C 语言函数 f1 的源程序（阴影部分）及其在 32 位计算机 M 上的部分机器级代码如下：}\label{ex:machine-code-comprehensive-q02}
+\WDQuestionEnd\WDQuestionBegin{org.ch04.s03.written.002}{written}\bookquestion{【2019 统考真题】已知 $f(n)=n!=n\times(n-1)\times(n-2)\times\cdots\times2\times1$，计算 $f(n)$ 的 C 语言函数 f1 的源程序（阴影部分）及其在 32 位计算机 M 上的部分机器级代码如下：}\label{ex:machine-code-comprehensive-q02}
 

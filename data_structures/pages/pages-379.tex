@@ -1,6 +1,8 @@
 % Source page: pages-379; opening closes choice 19. Application 02 listing spans p379–380.
 差别，说法 II 错误。初始有序时，移动次数均为 0；对于通常情况，直接插入排序每趟插入都需要依次向后挪位，而简单选择排序只需与找到的最小元素交换位置，后者的移动次数少很多，说法 III 错误。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch08.s06.choice.020}{choice}%
 \bookanswer{D}
 \begin{booktext}
 直接插入排序和快速排序的特点如\bookxref{tab:direct-vs-quick-sort-answer-20}{下表}所示。
@@ -16,19 +18,27 @@
 \begin{booktext}
 可见，说法 I、II、III、IV 都是采用直接插入排序而不采用快速排序的可能原因。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch08.s06.choice.021}{choice}%
 \bookanswer{C}
 \begin{booktext}
 稳定的内部排序算法：插入排序、冒泡排序、归并排序和基数排序。不稳定的内部排序算法：简单选择排序、快速排序、希尔排序和堆排序。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch08.s06.choice.022}{choice}%
 \bookanswer{D}
 \begin{booktext}
 简单选择排序每趟从未排序部分选出最小（或最大）元素，与未排序部分的首元素交换。无论输入如何，最多执行 $n-1$ 次交换，总移动次数为 $O(n)$，是所有选项中最少的。而起泡排序、直接插入排序和快速排序在最坏情况下均需 $O(n^2)$ 次移动（如逆序时起泡和插入需要大量移位，快排递归分割导致频繁交换）。因此，简单选择排序在最坏情况下的元素移动次数最少。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch08.s06.choice.023}{choice}%
 \bookanswer{A}
 \begin{booktext}
 第 1 趟排序后，序列呈现出以间隔 3 分组的局部有序特征：下标模 3 相同的元素各自有序（如位置 1, 4, 7 上的 25, 10, 15 变为 10, 15, 25；位置 2, 5, 8 上的 40, 20, 35 变为 20, 35, 40），这是希尔排序在增量 $d=3$ 时对各子序列进行插入排序的典型特征。第 2 趟进一步调整，符合增量缩小至 1 的结果。而其他三种排序方法均无法产生这种跨距离分组、局部有序的中间状态。
 \end{booktext}
+\WDAnswerEnd%
 \bookgroup{综合应用题}
+\WDAnswerBegin{ds.ch08.s06.written.001}{written}%
 \bookanswer{【解答】}
 \begin{booktext}
 直接插入排序的交换次数更多，因此应当采用简单选择排序。
@@ -44,6 +54,8 @@
 
 所以最小交换次数为 5（注意这里求的是交换次数，而不是移动次数或比较次数）。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch08.s06.written.002}{written}%
 \bookanswer{【解答】}
 \begin{dsanswersteps}
 \DSAnswerStep{算法的基本设计思想如下：将数组 \texttt{A[1…m+n]} 视为一个已经过 $m$ 趟插入排序的表，则从 $m+1$ 趟开始，将后 $n$ 个元素依次插入前面的有序表中。}

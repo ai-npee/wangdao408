@@ -13,6 +13,8 @@ $2^t$ & \texttt{for(j=0;j<2}$^{t}$\texttt{;j++)} & $2^t$ \\ \hline
 \begin{booktext}
 进入外层循环的条件是 $i<n$，当循环结束时，循环变量的幂次 $t$ 满足 $2^t<n\leqslant 2^{t+1}$。总执行次数 $T=1+2^1+2^2+\cdots+2^t=2^{t+1}-1$，即 $n-1\leqslant T$ 且 $T<2n-1$，所以时间复杂度为 $O(n)$。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch01.s02.choice.018}{choice}%
 \bookanswer{B}\label{a:algorithm-18}
 \begin{booktext}
 对于单层循环 \texttt{for(j=1;j<=i;j++) count++;}，其每趟的执行次数为 $i$（$j$ 从 1 到 $i$）。外层循环的条件为 $i^2\leqslant n$，即 $i\leqslant\sqrt{n}$。因此，可将多层循环转换为多个并列的单层循环，列出每个单层循环如下。总执行次数 $T(n)=1+2+\cdots+\left\lfloor\sqrt{n}\right\rfloor=n/2+\left\lfloor\sqrt{n}\right\rfloor/2$，时间复杂度为 $O(n)$。
@@ -25,7 +27,9 @@ $2$ & \texttt{for(j=1;j<=i;j++)} & $2$ \\ \hline
 $\cdots$ & \texttt{for(j=1;j<=i;j++)} & $\cdots$ \\ \hline
 $\left\lfloor\sqrt{n}\right\rfloor$ & \texttt{for(j=1;j<=i;j++)} & $\left\lfloor\sqrt{n}\right\rfloor$ \\ \hline
 \end{tabular}}
+\WDAnswerEnd%
 \bookgroup{综合应用题}
+\WDAnswerBegin{ds.ch01.s02.written.001}{written}%
 \bookanswer{【解答】}\label{a:algorithm-applied-01}
 \begin{bookcircledsteps}
 \item 基本语句 \texttt{k=k+10*i} 共执行了 $n-2$ 次，故 $T(n)=O(n)$。

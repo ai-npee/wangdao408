@@ -1,0 +1,193 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{exercise-workbook}[2026/12/27 shared measured exercise layout]
+\RequirePackage{hyperref}
+\RequirePackage{bookmark}
+\RequirePackage{fancyhdr}
+\RequirePackage{xparse}
+\RequirePackage{xcolor}
+% Rendering adapters may override appearance; this layer owns pagination, anchors and roles.
+\providecommand{\WBTitle}{练习册}
+\providecommand{\WBHeaderTitle}{\WBTitle}
+\providecommand{\WBProblemLabel}[1]{\textbf{#1}\enspace}
+\providecommand{\WBChapterTitle}[1]{\noindent{\LARGE\bfseries #1}\par\nobreak\smallskip}
+\providecommand{\WBSectionTitle}[1]{\noindent{\large\bfseries #1}\par\nobreak\smallskip}
+\providecommand{\WBWorkSpace}[1]{\vskip#1 plus 1fil\relax\nointerlineskip}
+\providecommand{\WBContinuationTitle}[1]{\noindent{\small #1\quad 作答续页}\par\smallskip}
+% The page builder may leave deliberate white space on a split long item.
+\providecommand{\WBTrace}[1]{\typeout{WB: #1}}
+\newif\ifWBHasTOC
+\newif\ifWBinproblem
+\newcount\WBCount
+\newcount\WBPageLimit
+\newcount\WBTotal
+\newbox\WBTmp \newbox\WBA \newbox\WBB \newbox\WBC
+\newdimen\WBRoom \newdimen\WBInk \newdimen\WBNeed
+\newdimen\WBLoad \newdimen\WBTry \newdimen\WBRemain
+\newdimen\WBNeedA \newdimen\WBNeedB \newdimen\WBNeedC
+\newdimen\WBMinBlank
+\def\WBKeys{}
+\def\WBProblemDepth{2}
+\def\WBLeftHead{}
+\fancypagestyle{wbworkbook}{%
+ \fancyhf{}%
+ \fancyhead[LE,RO]{\small \WBHeaderTitle}%
+ \fancyhead[LO,RE]{\small \WBLeftHead}%
+ \fancyfoot[LE,RO]{\small\thepage}%
+ \renewcommand{\headrulewidth}{.35pt}\renewcommand{\footrulewidth}{0pt}}
+% Custom page geometry and font design remain the caller's choice.
+% Reserve safety for top skip, the last line depth and final page-builder rounding.
+\newcommand{\WBPageRoom}{%
+ \par\penalty10000\vskip0pt%
+ \WBRoom=\textheight
+ \ifdim\pagegoal<\maxdimen \WBRoom=\dimexpr\pagegoal-\pagetotal\relax\fi
+ \ifdim\WBRoom>\textheight \WBRoom=\textheight\fi
+ \advance\WBRoom by -4pt\relax}
+% Stable minimum work-space by type; a higher measured ink height also increases demand.
+\newcommand{\WBMeasure}[2]{%
+ \edef\WBKind{#1}%
+ \WBInk=\dimexpr\ht#2+\dp#2\relax
+ \def\WBChoice{choice}\def\WBFill{fill}\def\WBShort{short}%
+ \WBPageLimit=1\relax
+ \def\WBMulti{multi}\ifx\WBKind\WBMulti\let\WBKind\WBChoice\fi
+ \ifx\WBKind\WBChoice
+   \WBNeed=\dimexpr .145\textheight+.46\WBInk\relax \WBPageLimit=3
+ \else\ifx\WBKind\WBFill
+   \WBNeed=\dimexpr .145\textheight+.46\WBInk\relax \WBPageLimit=3
+ \else\ifx\WBKind\WBShort
+   \WBNeed=\dimexpr .29\textheight+.40\WBInk\relax \WBPageLimit=2
+ \else
+   \WBNeed=\dimexpr .42\textheight+.38\WBInk\relax
+ \fi\fi\fi
+ \ifdim\WBNeed>.65\textheight \WBNeed=.65\textheight\fi}
+\newcommand{\WBQueueReset}{%
+ \global\WBCount=0\relax \global\WBLoad=0pt\relax
+ \gdef\WBKeys{}}
+\newcommand{\WBPageTrace}[1]{\WBTrace{page=\thepage; problems=\WBKeys; mode=#1}}
+\newcommand{\WBFlush}{%
+ \ifnum\WBCount>0\relax
+ \WBPageRoom
+ \ifnum\WBCount=1\relax
+   \WBInk=\dimexpr\ht\WBA+\dp\WBA\relax
+   \WBMinBlank=\WBNeedA
+   \ifdim\WBInk>\WBRoom
+     % Crucial: unbox ordinary vertical material, preserving legal breakpoints and all content.
+     % A table/diagram taller than a physical page must be split by its own adapter.
+     \WBPageTrace{flow}%
+     \begingroup\vbadness=10000\relax
+     \nointerlineskip\unvbox\WBA\par
+     % Physical work blank is a real breakable-page element, not a measurement
+     % of the asynchronous output routine. If insufficient room it starts
+     % the next page; a mostly empty last stem page receives it directly.
+     \penalty0\nointerlineskip
+     \vbox to \WBMinBlank{\vfil}\vfill\newpage\endgroup
+   \else
+     \WBPageTrace{single}%
+     \WBRemain=\dimexpr\WBRoom-\WBInk\relax
+     \nointerlineskip
+     \vbox to \WBRoom{\offinterlineskip\box\WBA\vfil}%
+     \newpage
+     % A very long but intact statement may leave almost no working area.
+     \ifdim\WBRemain<.10\textheight
+       \WBContinuationTitle{\WBLabelA}\vfill\newpage
+     \fi
+   \fi
+ \else
+   \WBPageTrace{group}%
+   \nointerlineskip\vbox to \WBRoom{%
+     \offinterlineskip
+     \box\WBA\WBWorkSpace{\WBNeedA}%
+     \box\WBB\WBWorkSpace{\WBNeedB}%
+     \ifnum\WBCount=3\relax \box\WBC\WBWorkSpace{\WBNeedC}\fi
+   }\newpage
+ \fi
+ \WBQueueReset
+ \fi}
+\newcommand{\WBQueue}[3]{%
+ \WBMeasure{#2}{\WBTmp}%
+ \ifnum\WBCount>0\relax
+   \WBPageRoom
+   \WBTry=\dimexpr\WBLoad+\WBInk+\WBNeed\relax
+   \ifnum\WBPageLimit=1\relax
+     \WBFlush
+   \else
+     \ifnum\WBCount<\WBPageLimit
+       \ifdim\WBTry>\WBRoom \WBFlush\fi
+     \else \WBFlush\fi
+   \fi
+ \fi
+ % Recompute scratch dimensions after a possible flush.
+ \WBMeasure{#2}{\WBTmp}%
+ \global\advance\WBCount by 1\relax
+ \global\advance\WBLoad by \dimexpr\WBInk+\WBNeed\relax
+ \ifnum\WBCount=1\relax
+   \global\setbox\WBA=\box\WBTmp
+   \global\WBNeedA=\WBNeed
+   \gdef\WBLabelA{#3}%
+   \gdef\WBKeys{#1}%
+ \else
+   \xdef\WBKeys{\WBKeys,#1}%
+   \ifnum\WBCount=2\relax
+      \global\setbox\WBB=\box\WBTmp \global\WBNeedB=\WBNeed
+   \else
+      \global\setbox\WBC=\box\WBTmp \global\WBNeedC=\WBNeed
+   \fi
+ \fi
+ \global\advance\WBTotal by1\relax
+ \ifnum\WBCount=\WBPageLimit \WBFlush\fi}
+% Do not use \refstepcounter: original printed label is provided, not renumbered.
+% Namespace is common across books but unique keys are caller-supplied and validated before build.
+\makeatletter
+\newcommand{\WBAssertUnique}[1]{%
+ \ifcsname WB@seen@#1\endcsname
+   \PackageError{exercise-workbook}{Duplicate key #1}{Keys must identify exactly one logical object.}%
+ \else \expandafter\gdef\csname WB@seen@#1\endcsname{1}\fi}
+\newcommand{\WBHeadingAnchor}[2]{%
+  \WBAssertUnique{#1}%
+  \hypertarget{wb.#1}{}%
+  \edef\@currentHref{wb.#1}%
+  \addcontentsline{toc}{#2}{\WBCurrentTitle}}
+\newcommand{\WBTableOfContents}{%
+  \global\WBHasTOCtrue
+  \begingroup
+  \let\WB@saved@starttoc\@starttoc
+  \def\@starttoc##1{\hypertarget{wb.toc}{}\WB@saved@starttoc{##1}}%
+  \tableofcontents
+  \endgroup}
+\makeatother
+\newcommand{\WBHeadingTitleLink}[1]{\ifWBHasTOC\WBJump{toc}{#1}\else #1\fi}
+\newcommand{\WBChapter}[2]{%
+ \WBFlush\clearpage\gdef\WBProblemDepth{2}
+ \gdef\WBCurrentTitle{#2}\gdef\WBLeftHead{#2}%
+ \WBHeadingAnchor{#1}{chapter}\WBChapterTitle{\WBHeadingTitleLink{#2}}\par}
+\newcommand{\WBSection}[2]{%
+ \WBFlush\gdef\WBProblemDepth{2}
+ \gdef\WBCurrentTitle{#2}\gdef\WBLeftHead{#2}%
+ \WBHeadingAnchor{#1}{section}\WBSectionTitle{\WBHeadingTitleLink{#2}}\par}
+\newcommand{\WBJump}[2]{\hyperlink{wb.#1}{#2}}
+\newenvironment{wbproblem}[3]{%
+  \WBAssertUnique{#1}%
+  \ifWBinproblem \PackageError{exercise-workbook}{Nested wbproblem}{One environment per logical question.}\fi
+  \global\WBinproblemtrue
+  \def\WBKeyLocal{#1}\def\WBTypeLocal{#2}\def\WBLabelLocal{#3}%
+  \setbox\WBTmp=\vbox\bgroup
+  \hsize=\linewidth \linewidth=\hsize
+  \wdnormal\parskip=0pt
+  \hypertarget{wb.#1}{}%
+  \bookmark[dest={wb.#1},level=\WBProblemDepth]{#3}%
+  \noindent\WBProblemLabel{#3}\ignorespaces
+}{%
+  \par\egroup
+  \global\WBinproblemfalse
+  \WBDispatch
+}
+\newcommand{\WBDispatch}{%
+  \edef\WBInvoke{\noexpand\WBQueue{\WBKeyLocal}{\WBTypeLocal}{\unexpanded\expandafter{\WBLabelLocal}}}%
+  \WBInvoke}
+% Defense in depth against accidental imports. Generate source by an allow-list
+% extractor; never import normal-book pages or answer macros into the workbook.
+\newcommand{\WBRejectedAnswer}{\PackageError{exercise-workbook}{Answer data in workbook source}{Export question records only.}}
+\NewDocumentEnvironment{answer}{m m +b}{\WBRejectedAnswer}{}
+\NewDocumentEnvironment{answerkey}{m +b}{\WBRejectedAnswer}{}
+\NewDocumentCommand{\OSEAnswerCell}{mm}{\WBRejectedAnswer}
+\AddToHook{enddocument}{\WBFlush\WBTrace{total-problems=\the\WBTotal}}
+\endinput

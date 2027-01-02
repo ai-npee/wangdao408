@@ -26,6 +26,8 @@ void Get_Common(LinkList A,LinkList B){
     r->next=NULL;                        //置 C 尾结点指针为空
 }
 \end{bookcode}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch02.s03.written.009}{written}%
 \bookanswer{【解答】}\label{a:linked-applied-09}
 \begin{booktext}
 算法思想：采用归并的思想，设置两个工作指针 \texttt{pa} 和 \texttt{pb}，对两个链表进行归并扫描，只有同时出现在两集合中的元素才链接到结果表中且仅保留一个，其他的结点全部释放。当一个链表遍历完毕后，释放另一个表中剩下的全部结点。

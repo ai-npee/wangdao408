@@ -4,7 +4,7 @@
 
 每访问一次内存数据，就查一次 TLB，共访问数组 1000 次，所以此时又访问 1000 次 TLB，还要考虑到第一次访问数组 A，即访问 A[0]时，会多访问一次 TLB（第一次访问 A[0]时会先查一次 TLB，然后产生缺页，处理完缺页中断后，会重新访问 A[0]，此时又查 TLB），所以访问 TLB 的次数一共是 1001 次。
 \end{booksteps}
-\booksection{多处理器的基本概念}\label{sec:multiprocessor-concepts}
+\WDAnswerEnd\WDAnswerKeyEnd\booksection{多处理器的基本概念}\label{sec:multiprocessor-concepts}
 \booktrack{多处理器的基本概念（2022）}
 \booksubsection{SISD、SIMD、MIMD 的基本概念}\label{subsec:sisd-simd-mimd}
 \begin{booktext}

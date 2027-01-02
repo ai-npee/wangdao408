@@ -1,0 +1,28 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ds-workbook-adapter}[2027/01/02 Data structures stem layout]
+% The wbproblem environment already prints the original exercise number.
+\renewcommand\bookquestion[1]{#1\par}
+\renewcommand\DSLongQuestion[1]{\hangindent=41bp\hangafter=1\bookkai{#1}\par}
+\renewenvironment{dsflowquestion}{\hangindent=41bp\hangafter=1\kaishu\ignorespaces}{\par\nobreak}
+\renewcommand\bookquestioncontinued[1]{\wdrow{#1}}
+\renewcommand\bookanswer[1]{\WBRejectedAnswer}
+% The worksheet page packer, not legacy source page hints, decides page breaks.
+\renewcommand\Needspace[1]{}
+% Original side illustrations are now centered, including shared diagrams.
+% Original right-hand diagram minipages are retained. A leading-side stem
+% gets its existing native number inside the true left minipage; the shared
+% wbproblem still owns semantic identity, anchors and dynamic answer space.
+\newcommand\DSNativeSideLead[2]{\csdef{DS@nativeSide@#1}{#2}}
+\newcommand\DSEndNativeSideLead{\end{minipage}\hfill}
+\let\DSOriginalWBProblemLabel\WBProblemLabel
+\renewcommand\WBProblemLabel[1]{%
+ \ifcsname DS@nativeSide@\WBKeyLocal\endcsname
+  \begin{minipage}[t]{\csuse{DS@nativeSide@\WBKeyLocal}}\vspace{0pt}%
+  \setlength{\parindent}{20.6bp}\noindent
+ \fi
+ \DSOriginalWBProblemLabel{#1}}
+\renewcommand\DSWrapChoices[4]{\WDChoicesMeasured{mode=vertical}{#1}{#2}{#3}{#4}}
+\renewcommand\DSNarrowFour[4]{\WDChoicesMeasured{mode=four}{#1}{#2}{#3}{#4}}
+\renewcommand\DSNarrowTwo[4]{\WDChoicesMeasured{mode=two}{#1}{#2}{#3}{#4}}
+\renewcommand\DSWrapChoice[1]{\stepcounter{wdoption}\WDOptRowOne{\Alph{wdoption}}{#1}}
+% Keep the ordinary native wdrow (41bp inset) for manual compound questions.

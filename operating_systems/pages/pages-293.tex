@@ -1,9 +1,13 @@
 % Source printed pp292--293; corrected order of application answers 12--13, followed by original 14--15.
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch04.s02.written.012}{written}% WD-SEM
 \oskeepanswer{\bookxref{ex:os-files-directory-app-12}{【解答】}}\label{ans:os-files-directory-app-12}
 \begin{booksteps}
 \item 在磁盘中连续存放（采取连续结构），磁盘寻道时间更短，文件随机访问效率更高；在 FCB 中加入的字段为\(\langle\)起始块号，块数\(\rangle\)或\(\langle\)起始块号，结束块号\(\rangle\)。
 \item 将所有的 FCB 集中存放，文件数据集中存放。这样在随机查找文件名时，只需访问 FCB 对应的块，可减少磁头移动和磁盘 I/O 访问次数。
 \end{booksteps}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch04.s02.written.013}{written}% WD-SEM
 \oskeepanswer{\bookxref{ex:os-files-directory-app-13}{【解答】}}\label{ans:os-files-directory-app-13}
 \begin{booksteps}
 \item 文件系统中所能容纳的磁盘块总数为 \(\mathrm{4TB}/\mathrm{1KB}=2^{32}\)。要完全表示所有磁盘块，索引项中的块号最少要占 \(32/8=\mathrm{4B}\)。而索引表区仅采用直接索引结构，因此 512B 的索引表区能容纳 \(\mathrm{512B}/\mathrm{4B}=128\) 个索引项。每个索引项对应一个磁盘块，所以该系统可支持的单个文件最大长度是 \(128\times\mathrm{1KB}=\mathrm{128KB}\)。
@@ -11,12 +15,16 @@
 连续区块数占 2B，共可表示 \(2^{16}\) 个磁盘块，即 \(2^{26}\text{B}\)。直接索引区共 \(\mathrm{504B}/\mathrm{6B}=84\) 个索引项。所以该系统可支持的单个文件最大长度是 \(2^{26}\text{B}+\mathrm{84KB}\)。\par
 为了使单个文件的长度达到最大，应使连续区的块数字段表示的空间大小尽可能接近系统最大容量 4TB。分别设起始块号和块数占 4B，这样起始块号可以寻址的范围是 \(2^{32}\) 个磁盘块，共 4TB，即整个系统空间。同样，块数字段可以表示最多 \(2^{32}\) 个磁盘块，共 4TB。
 \end{booksteps}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch04.s02.written.014}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booksteps}
 \item 簇大小为 4KB，每个地址项长度为 4B，因此每簇有 \(\mathrm{4KB}/\mathrm{4B}=1024\) 个地址项。最大文件的物理块数可达 \(8+1\times1024+1\times1024^2+1\times1024^3\)，每个物理块（簇）大小为 4KB，因此最大文件长度为 \((8+1\times1024+1\times1024^2+1\times1024^3)\times\mathrm{4KB}=\mathrm{32KB}+\mathrm{4MB}+\mathrm{4GB}+\mathrm{4TB}\)。
 \item 文件索引节点总个数为 \(\mathrm{1M}\times\mathrm{4KB}/\mathrm{64B}=\mathrm{64M}\)，5600B 的文件占 2 个簇，512M 个簇可存放的文件总个数为 \(\mathrm{512M}/2=\mathrm{256M}\)。可表示的文件总个数受限于文件索引节点总个数，因此能存储 64M 个大小为 5600B 的图像文件
 \item 文件 F1 的大小为 \(\mathrm{6KB}<\mathrm{4KB}\times8=\mathrm{32KB}\)，因此获取文件 F1 的最后一个簇的簇号只需要访问索引节点的直接地址项。文件 F2 大小为 40KB，\(\mathrm{4KB}\times8<\mathrm{40KB}<\mathrm{4KB}\times8+\mathrm{4KB}\times1024\)，因此获取 F2 的最后一个簇的簇号还需要读一级索引表。综上，需要的时间不相同。
 \end{booksteps}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch04.s02.written.015}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booksteps}
 \item 在该文件系统中，目录项由文件名和索引节点号构成。由\bookxref{fig:os-files-directory-app15-tree}{图(a)}可知，stu 目录下有两个文件，分别是 course 和 doc。由\bookxref{tab:os-files-directory-app15-inodes}{图(b)}可知，这两个文件分别对应索引节点号 2 和 10。因此，目录文件 stu 中两个目录项的内容是

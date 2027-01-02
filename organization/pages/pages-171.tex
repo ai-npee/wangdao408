@@ -6,7 +6,7 @@
 
 部件\bookxref{fig:conditional-branch-datapath}{\bookcircled{2}}：移位寄存器（用于左移一位）；部件\bookxref{fig:conditional-branch-datapath}{\bookcircled{3}}：加法器（地址相加）。
 \end{booksteps}
-\organswer{【解答】}{ex:addressing-comprehensive-q05}
+\WDAnswerEnd\WDAnswerBegin{org.ch04.s02.written.005}{written}\organswer{【解答】}{ex:addressing-comprehensive-q05}
 \begin{booksteps}
 \item ALU 的宽度为 16 位，ALU 的宽度即 ALU 运算对象的宽度，通常与字长相同。地址线为 20 位，按字节编址，可寻址主存空间大小为 $2^{20}$ 字节（或 1MB）。指令寄存器有 16 位，和单条指令长度相同。MAR 有 20 位，和地址线位数相同。MDR 有 8 位，和数据线宽度相同。
 \item R 型格式的操作码有 4 位，最多有 $2^4$（或 16）种操作。I 型和 J 型格式的操作码有 6 位，因为它们的操作码部分重叠，所以共享这 6 位的操作码空间，且前 6 位全为 0 的编码已被 R 型格式占用，因此 I 和 J 型格式最多有 $2^6-1=63$ 种操作。从 R 型和 I 型格式的寄存器编号部分可知，只用 2 位对寄存器编码，因此通用寄存器最多有 4 个。
@@ -14,7 +14,7 @@
 \item 在进行指令的转移时，既可能向前转移，又可能向后转移，偏移量是一个有符号整数，因此在地址计算时，应对 imm 进行符号扩展。
 \item 无条件转移指令可以采用 J 型格式，将 target 部分写入 PC 的低 10 位，完成转移。
 \end{booksteps}
-\booksection{程序的机器级代码表示}\label{sec:machine-code-programs}
+\WDAnswerEnd\WDAnswerKeyEnd\booksection{程序的机器级代码表示}\label{sec:machine-code-programs}
 \booktrack{涉及汇编代码的年份（2012、2014、2015、2017、2019、2023、2024）}
 \begin{booktext}
 本节是 2022 年新增考点，但相关知识早已多次以综合题形式出现在历年真题中，难度较大，不少跨考生感到无从下手。通过本节学习后，考生应能从容应对此类问题。统考大纲未指定具体指令集，但历年真题主要考查 x86 和 MIPS 汇编指令。其中，MIPS 指令通常会在试题中附带功能

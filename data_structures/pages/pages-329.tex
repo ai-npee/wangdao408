@@ -6,6 +6,8 @@
 \mathrm{ASL}_{\text{失败}}&=(1+0+2+1+0+1+1+0+0+0+1+0+4)/13=11/13
 \end{align*}
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch07.s05.written.005}{written}%
 \bookanswer{\bookhei{【解答】}}
 \begin{dsanswersteps}
 \DSAnswerStep{$H_0(2)=2,H_0(8)=8,H_0(31)=5,H_0(20)=7,H_0(19)=6$，没有冲突。$H_0(18)=5$，发生冲突，$H_1(18)=(H_0(18)+\mathrm{REV}(18+1)\mathbin{\%}11+1)\mathbin{\%}13=(5+3+1)\mathbin{\%}13=9$，没有冲突。$H_0(53)=1$，没有冲突。$H_0(27)=1$，发生冲突，$H_1(27)=(H_0(27)+\mathrm{REV}(27+1)\mathbin{\%}11+1)\mathbin{\%}13=(1+5+1)\mathbin{\%}13=7$，发生冲突，$H_2(27)=(H_1(27)+\mathrm{REV}(27+1)\mathbin{\%}11+1)\mathbin{\%}13=0$，没有冲突。构造的散列表\bookxref{tab:hash-double-probe-applied-05}{如下}：}
@@ -16,6 +18,8 @@
 \DSAnswerStep{由 1）中散列表的构造过程，各个关键字查找成功的比较次数如\bookxref{tab:hash-double-probe-applied-05}{上表}所示，所以有}
 \[\mathrm{ASL}_{\text{成功}}=(3+1+1+1+1+1+1+2)/8=11/8\]
 \end{dsanswersteps}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch07.s05.written.006}{written}%
 \bookanswer{\bookhei{【解答】}}
 \begin{dsanswersteps}
 \DSAnswerStep{由装填因子 0.7 和数据总数 7，得一维数组大小为 $7/0.7=10$，数组下标为 $0\sim9$。所构造的散列函数值如\bookxref{tab:hash-values-2010-applied-06}{下}所示：}
@@ -46,6 +50,8 @@
 \hangindent=36bp\hangafter=0\noindent 所以 $\mathrm{ASL}_{\text{不成功}}=\text{查找次数}/\text{散列后的地址个数}=(3+2+1+2+1+5+4)/7=18/7$。
 \end{booktext}
 \end{dsanswersteps}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch07.s05.written.007}{written}%
 \bookanswer{\bookhei{【解答】}}
 \begin{dsanswersteps}
 \DSAnswerStep{\bookcircled{1} $H(20)=5$，装入地址 5；\bookcircled{2} $H(3)=9$，装入地址 9；\bookcircled{3} $H(11)=0$，装入地址 0；\bookcircled{4} $H(18)=10$，装入地址 10；\bookcircled{5} $H(9)=5$，冲突，$H_1(9)=(5+1)\mathbin{\%}11=6$，装入地址 6；\bookcircled{6} $H(14)=9$，冲突，$H_1(14)=(9+1)\mathbin{\%}11=10$，冲突，$H_2(14)=(9+4)\mathbin{\%}11=2$，装入地址 2。散列表\bookxref{tab:hash-square-probe-2024-applied-07}{如下}。}

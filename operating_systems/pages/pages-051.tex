@@ -6,23 +6,38 @@
 \booksubsection{本节习题精选}\label{subsec:os-process-and-thread-practice}
 \bookgroup{单项选择题}
 \begin{osquestions}
+\WDQuestionBegin{os.ch02.s01.choice.001}{choice}% WD-SEM
 \bookquestion{一个进程映像是（\quad）。}\label{ex:os-process-image-definition}
 \bookchoices[mode=two]{由协处理器执行的一个程序}{一个独立的程序 \(+\) 数据集}{PCB 结构与程序和数据的组合}{一个独立的程序}
+\WDQuestionEnd% WD-SEM
+\WDQuestionBegin{os.ch02.s01.choice.002}{choice}% WD-SEM
 \bookquestion{进程之间交换数据不能通过（\quad）途径进行。}\label{ex:os-process-exchange-route}
 \bookchoices[mode=two]{共享文件}{消息传递}{访问进程地址空间}{访问共享存储区}
+\WDQuestionEnd% WD-SEM
+\WDQuestionBegin{os.ch02.s01.choice.003}{choice}% WD-SEM
 \bookquestion{进程与程序的根本区别是（\quad）。}\label{ex:os-process-versus-program}
 \oschoiceswidefirst{静态和动态特点}{是不是被调入内存}{是不是具有就绪、运行和等待三种状态}{是不是占有处理器}
+\WDQuestionEnd% WD-SEM
+\WDQuestionBegin{os.ch02.s01.choice.004}{choice}% WD-SEM
 \bookquestion{下列关于进程的描述中，最不符合操作系统对进程的理解的是（\quad）。}\label{ex:os-process-definition-misfit}
 \setcounter{wdoption}{0}
 \oschoicewrapped{进程是在多程序环境中的完整程序}
 \oschoicewrapped{进程可以由程序、数据和 PCB 描述}
 \oschoicewrapped{线程（Thread）是一种特殊的进程}
 \oschoicewrapped{进程是程序在一个数据集合上的运行过程，它是系统进行资源分配和调度的一个独立单元}
+\WDQuestionEnd% WD-SEM
+\WDQuestionBegin{os.ch02.s01.choice.005}{choice}% WD-SEM
 \bookquestion{下列关于并发进程特性的叙述中，正确的是（\quad）。}\label{ex:os-concurrent-process-characteristic}
 \bookchoices[mode=vertical]{进程是一个动态过程，其生命周期是连续的}{并发进程执行完毕后，一定能够得到相同的结果}{并发进程对共享变量的操作结果与执行速度无关}{并发进程的运行结果具有不可再现性}
+\WDQuestionEnd% WD-SEM
+\WDQuestionBegin{os.ch02.s01.choice.006}{choice}% WD-SEM
 \bookquestion{下列关于进程的叙述中，正确的是（\quad）。}\label{ex:os-process-true-claim}
 \bookchoices[mode=vertical]{进程获得处理器运行是通过调度得到的}{优先级是进程调度的重要依据，一旦确定就不能改动}{在单处理器系统中，任何时刻都只有一个进程处于运行态}{进程申请处理器而得不到满足时，其状态变为阻塞态}
+\WDQuestionEnd% WD-SEM
+\WDQuestionBegin{os.ch02.s01.choice.007}{choice}% WD-SEM
 \bookquestion{并发进程执行的相对速度是（\quad）。}\label{ex:os-concurrent-relative-speed}
 \bookchoices[mode=two]{由进程的程序结构决定的}{由进程自己来控制的}{与进程调度策略有关}{在进程被创建时确定的}
+\WDQuestionEnd% WD-SEM
+\WDQuestionBegin{os.ch02.s01.choice.008}{choice}% WD-SEM
 \bookquestion{下列任务中，（\quad）不是由进程创建原语完成的。}\label{ex:os-creation-primitive-task}
 \oschoicehalfstart{申请 PCB 并初始化}{为进程分配内存空间}

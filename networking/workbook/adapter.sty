@@ -1,0 +1,49 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{workbook/adapter}[2027/01/02 Networking native question workbook]
+% Discard physical source pagination, retain genuine structure and all content.
+\renewcommand\NetProofPage{\par}
+\renewcommand\NetProofContinue{\space}
+\renewcommand\NetChapterBatchContinue{\space}
+\renewcommand\NetLinkBatchContinue{\space}
+\renewcommand\NetMacBatchContinue{\space}
+\renewcommand\NetCdmaQuestionContinue{\space}
+\renewcommand\NetLanBatchContinue{\space}
+\renewcommand\NetBridgeBatchContinue{\space}
+\renewcommand\NetSwitchExamContinue{\space}
+\renewcommand\NetSwitchTimeTail{\space}
+\renewcommand\NetSwitchAnswerTail{\space}
+\renewcommand\NetNetworkIntroContinue{\space}
+\renewcommand\NetLayerQuestionTail{\space}
+\renewcommand\NetLayerAnswerTail{\space}
+\renewcommand\NetIpAddressTail{\space}
+\renewcommand\NetCidrTail{\space}
+\renewcommand\NetForwardingAlgorithmTail{\space}
+\renewcommand\NetIpvExamTail{\space}
+\renewcommand\NetIpvAnswerTail{\space}
+\renewcommand\NetIpvAggregationTail{\space}
+\renewcommand\NetIpvSubnetAnswerTail{\space}
+\renewcommand\NetIpvNatAnswerTail{\space}
+\renewcommand\NetIpvSplitAnswerTail{\space}
+\renewcommand\NetIpvAnswerNatContinue{\space}
+\renewcommand\NetIpvAnswerProblemAggregateTail{\space}
+\renewcommand\NetIpvProblemTwelveTail{\space}
+\renewcommand\NetIpvProblemSixteenTail{\space}
+\renewcommand\NetIpvSixAnswerTail{\space}
+\renewcommand\NetDistanceVectorTail{\space}
+\renewcommand\NetOspfBootstrapTail{\space}
+\renewcommand\NetRoutingAppTail{\space}
+\renewcommand\NetOpenQuestion{\ignorespaces}
+\renewcommand\WBProblemLabel[1]{\hangindent=41bp\hangafter=1\hspace*{20.6bp}\makebox[20.4bp][l]{\bfseries #1}}
+% NetBookCompactChoices retains its actual native book definition.
+% Freeze the original circled marker before any option-width measurements.
+% Its original 16bp left overhang and NetCircled drawing are unchanged.
+\newsavebox\NetWBPickCircle
+\newcommand\NetWBPickPrepare{\stepcounter{netpick}\sbox\NetWBPickCircle{\NetCircled{\arabic{netpick}}}}
+\newcommand\NetWBPickMark{\llap{\usebox\NetWBPickCircle\hspace{16bp}}}
+\renewcommand\NetPickThree[3]{\NetWBPickPrepare\WDOriginalBookThreeChoices{\NetWBPickMark#1}{#2}{#3}}
+\renewcommand\NetPickFour[5][mode=two]{\NetWBPickPrepare\WDOriginalBookChoices[#1]{\NetWBPickMark#2}{#3}{#4}{#5}}
+\renewcommand\NetRoutingChoice[1]{\stepcounter{wdoption}\WDOptRowOne{\Alph{wdoption}}{#1}}
+\renewcommand\NetFitOriginalLine[1]{#1}
+\newcommand\NetWBReferenceFigure[4]{\par\begingroup\centering\booktarget{#2}\input{#1}\par\nobreak{\wdsize{8.9}{12}原书图\,\WDNativeRef{#3}\quad #4\par}\endgroup\par\smallskip}
+\patchcmd{\NetSingleHeading}{单项选择题}{\WBNativeTitleLink{单项选择题}}{}{\PackageError{workbook/adapter}{Native network single-heading unchanged}{Match the exact native title token.}}
+\endinput

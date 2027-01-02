@@ -1,13 +1,13 @@
 存器，无须访问主存或 I/O。因此选项 D 正确。选项 A 错在取操作数不一定访存；选项 B 错在地址计算属于执行阶段，而非译码阶段；选项 C 错在并非所有指令都需要访问主存或 I/O。
 \end{booktext}
-\organswer{C}{ex:cpu-exec-q10}
+\WDAnswerEnd\WDAnswerBegin{org.ch05.s02.choice.010}{choice}\organswer{C}{ex:cpu-exec-q10}
 \begin{booktext}
 虽然指令和数据都以二进制形式存放在存储器中，但 CPU 可以根据指令周期的不同阶段来区分是指令还是数据，通常在取指阶段取出的是指令，在执行阶段取出的是数据。本题容易误选选项 A，需要清楚的是，CPU 只有在确定取出的是指令后，才会将其操作码送去译码，因此不可能依据译码的结果来区分指令和数据。
 \end{booktext}
-\organswer{C}{ex:cpu-exec-q11}
+\WDAnswerEnd\WDAnswerBegin{org.ch05.s02.choice.011}{choice}\organswer{C}{ex:cpu-exec-q11}
 \begin{booktext}
 因为不采用指令预取技术，每个指令周期都需要取指令，而不采用 Cache 技术，所以每次取指令都至少要访存一次（当指令字长与存储字长相等且按边界对齐时），选项 A 正确。时钟周期是 CPU 的最小时间单位，每个指令周期一定大于或等于一个 CPU 时钟周期，选项 B 正确。即使是空操作指令，在取指操作结束后，PC 也会自动加 1，选项 C 错误。因为机器处于“开中断”状态，所以在每条指令执行结束时都可能被外部中断打断。
-\end{booktext}\booksection{数据通路的功能和基本结构}\label{sec:cpu-datapath}
+\end{booktext}\WDAnswerEnd\WDAnswerKeyEnd\booksection{数据通路的功能和基本结构}\label{sec:cpu-datapath}
 \booksubsection{数据通路的功能}\label{subsec:datapath-function}
 \begin{booktext}
 随着技术的发展，越来越多的功能逻辑被集成到 CPU 芯片中，但不论 CPU 的内部结构多么复杂，它都可视为由数据通路（Data Path）和控制部件（Control Unit）两大部分组成。

@@ -14,6 +14,8 @@ int Btdepth2(BiTree T){
         return rdep+1;
 }
 \end{dsbalancedcode}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch05.s03.written.004}{written}%
 \bookanswer{【解答】}
 \begin{booktext}
 根据完全二叉树的定义，具有 $n$ 个结点的完全二叉树与满二叉树中编号从 $1\sim n$ 的结点一一对应。算法思想：采用层次遍历算法，将所有结点加入队列（包括空结点）。遇到空结点时，查看其后是否有非空结点。若有，则二叉树不是完全二叉树。

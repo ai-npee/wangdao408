@@ -29,9 +29,12 @@
 作业 5 的执行时间片段为 11:25—11:55（结束）。
 \item 它们的周转时间分别为 35min, 75min, 145min, 35min, 85min，因此它们的平均周转时间为 75min。
 \end{booksteps}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch02.s02.written.010}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booksteps}
 \item 因为采用了静态优先数，当就绪队列中总有优先数较小的进程时，优先数较大的进程一直没有机会运行，所以会出现饥饿现象。
 \item 一种动态优先数计算方法为 \(\text{priority}=\text{nice}+k_1\times\text{cpuTime}-k_2\times\text{waitTime}\)，其中 \(k_1>0,\ k_2>0\)，分别用来调整 cpuTime 和 waitTime 在 priority 中所占的比例。若一个进程的运行时间较长，则其 cpuTime 就增加，进而降低其优先级；若一个进程的等待时间较长，则其 waitTime 增加，进而会提高其优先级。于是，waitTime 就可使长时间等待的进程优先数减少，进而避免出现饥饿现象。
 \end{booksteps}
+\WDAnswerEnd% WD-SEM
 \end{osanswers}

@@ -1,8 +1,12 @@
 % Source page: pages-243; choice 47 remainder and six full applied problems, then 07 and 08 opening.
 \DSWrapChoice{\bookkai{各顶点的度均大于或等于 2 的无向图必有回路}}
 \DSWrapChoice{\bookkai{可用 BFS 算法求出带权图中每对顶点间的最短路径}}
+\WDQuestionEnd%
 \bookgroup{综合应用题}
+\WDQuestionBegin{ds.ch06.s04.written.001}{written}%
 \DSLongQuestion{下面是一种称为“破圈法”的求解最小生成树的方法：所谓“破圈法”，是指“任取一圈，去掉圈上权最大的边”，反复执行这一步骤，直到没有圈为止。试判断这种方法是否正确。若正确，说明理由；若不正确，举出反例（注：圈就是回路）。}
+\WDQuestionEnd%
+\WDQuestionBegin{ds.ch06.s04.written.002}{written}%
 \begin{dssidetext}[278bp]
 \DSLongQuestion{已知有向图如\bookxref{fig:graph-applications-adjacency-applied}{右图}所示。}
 \begin{dssubquestions}
@@ -13,10 +17,14 @@
 \end{dssubquestions}
 \end{dssidetext}%
 \DSSideUnnumbered{137bp}{fig:graph-applications-adjacency-applied}{\input{figures/graph-applications-adjacency-applied}}
+\WDQuestionEnd%
+\WDQuestionBegin{ds.ch06.s04.written.003}{written}%
 \begin{dssidetext}[305bp]
 \DSLongQuestion{对\bookxref{fig:dijkstra-shortest-ordered-applied}{右图}所示的无向图，按照 Dijkstra 算法，写出从顶点 1 到其他各个顶点的最短路径和最短路径长度（顺序不能颠倒）。}
 \end{dssidetext}%
 \DSSideUnnumbered{112bp}{fig:dijkstra-shortest-ordered-applied}{\input{figures/dijkstra-shortest-ordered-applied}}
+\WDQuestionEnd%
+\WDQuestionBegin{ds.ch06.s04.written.004}{written}%
 \DSLongQuestion{\bookxref{fig:critical-project-aoe-applied}{下图}所示为一个用 AOE 网表示的工程。}
 \begin{dssubquestions}
 \item 画出此图的邻接表表示。
@@ -27,6 +35,8 @@
 \begin{bookmap}
 \booktargettop{fig:critical-project-aoe-applied}{\input{figures/critical-project-aoe-applied}}
 \end{bookmap}
+\WDQuestionEnd%
+\WDQuestionBegin{ds.ch06.s04.written.005}{written}%
 \DSLongQuestion{\bookxref{tab:critical-project-tasks-applied}{下表}给出了某工程各工序之间的优先关系和各工序所需的时间（其中“—”表示无先驱工序），请完成以下各题：}
 \begin{dssubquestions}
 \item 画出相应的 AOE 网。
@@ -41,7 +51,13 @@
 先驱工序&—&—&A&A&B&A&C、E&D\\
 \noalign{\hrule height .8bp}
 \end{tabular}}}
+\WDQuestionEnd%
+\WDQuestionBegin{ds.ch06.s04.written.006}{written}%
 \DSLongQuestion{一连通无向图，边非负权值，问用 Dijkstra 最短路径算法能否给出一棵生成树，该树是否一定是最小生成树？说明理由。}
+\WDQuestionEnd%
+\WDQuestionBegin{ds.ch06.s04.written.007}{written}%
 \DSLongQuestion{\booktarget{q:dfs-topological-sort-applied}试编写利用 DFS 实现有向无环图拓扑排序的算法。}
+\WDQuestionEnd%
+\WDQuestionBegin{ds.ch06.s04.written.008}{written}%
 \begin{dsflowquestion}
 \bookhei{【2009 统考真题】}带权图（权值非负，表示边连接的两顶点间的距离）的最短路径问题是找出从初始顶点到目标顶点之间的一条最短路径。假设从初始顶点到目标顶点之%

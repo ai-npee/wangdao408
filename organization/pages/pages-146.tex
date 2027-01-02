@@ -1,7 +1,7 @@
 因此物理地址的低 12 位和虚拟地址的低 12 位相同，因此 a[1][0] 所在主存块对应的 Cache 组号为 $001000\mathrm B=8$。
 \item 数组 a 占 $24\times64\times4\text{B}\div32\text{B}=192$ 个主存块。每个主存块存放 $32\text{B}\div4\text{B}=8$ 个数组元素，访问数组 a 的 Cache 命中率为 $(8-1)/8=87.5\%$。8 行数组元素占 $8\times64\times4\text{B}\div32\text{B}=64$ 个主存块，分别映射到 64 个 Cache 组的某 Cache 行，数组 a 共有 24 行，因此每个 Cache 组中只有 $24/8=3$ 个 Cache 行存放数组 a 中的数据，而每个 Cache 组有 4 行，因此不会发生替换，访问数组 a 的 Cache 命中率为 $7/8=87.5\%$。
 \end{booksteps}
-\organswer{【解答】}{ex:virtual-memory-comprehensive-q09}
+\WDAnswerEnd\WDAnswerBegin{org.ch03.s06.written.009}{written}\organswer{【解答】}{ex:virtual-memory-comprehensive-q09}
 \begin{booksteps}
 \item Cache 地址字段划分如下。
 
@@ -22,7 +22,7 @@ Cache 缺失率：每次循环对数组元素 d[i] 执行一次读和一次写�
 
 初始时数组不在主存中，顺序访问将依次触发这 3 个页的缺页异常。因此缺页次数为 3。
 \end{booksteps}
-\booksection{本章小结}\label{sec:memory-summary}
+\WDAnswerEnd\WDAnswerKeyEnd\booksection{本章小结}\label{sec:memory-summary}
 \begin{booktext}
 \bookxref{ch:memory-system}{本章开头}提出的问题的参考答案如下。
 \end{booktext}

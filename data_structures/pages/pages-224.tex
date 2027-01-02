@@ -2,6 +2,8 @@
 始对整个图进行遍历，在遍历过程中，若当前遍历的顶点 $a$ 有一条边指向 $b$，则可能出现三种情况：\bookcircled{1} $b$ 未被染色，将它染成与顶点 $a$ 不同的颜色，并且继续遍历与 $b$ 相连的顶点；\bookcircled{2} $a$ 与 $b$ 的颜色相同，说明该图不能被二分，直接返回；\bookcircled{3} $a$ 与 $b$ 的颜色不同，跳过 $b$ 点。
 \item 上述遍历无论是使用深度优先还是使用广度优先，时间复杂度都为 $O(n+m)$，其中的 $n$ 和 $m$ 分别是顶点数和边数。需要一个数组来存储各顶点的颜色及是否已访问，空间复杂度为 $O(n)$。
 \end{booksteps}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch06.s03.written.003}{written}%
 \bookanswer{【解答】}
 \begin{booktext}
 一个无向图 $G$ 是一棵树的条件是，$G$ 必须是无回路的连通图或有 $n-1$ 条边的连通图。这里采用后者作为判断条件。对连通的判定，可以用能否一次遍历全部顶点来实现。可以采用深度优先搜索算法在遍历图的过程中统计可能访问到的顶点个数和边的条数，若一次遍历就能访问到 $n$ 个顶点和 $n-1$ 条边，则可断定此图是一棵树。算法实现如下：
@@ -29,6 +31,8 @@ void DFS(Graph& G,int v,int& Vnum,int& Enum,int visited[]){
     }
 }
 \end{dsbalancedcode}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch06.s03.written.004}{written}%
 \bookanswer{【解答】}
 \begin{booktext}
 两个不同的遍历算法都采用从顶点 $v_i$ 出发，依次遍历图中每个顶点，直到搜索到顶点 $v_j$，若能够搜索到 $v_j$，则说明存在由顶点 $v_i$ 到顶点 $v_j$ 的路径。

@@ -6,12 +6,16 @@
 
 此外，本题也可采用归并排序，将 \texttt{A[1…m]} 和 \texttt{A[m+1…m+n]} 视为两个待归并的有序子序列，算法的时间复杂度为 $O(m+n)$，空间复杂度为 $O(m+n)$。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch08.s06.written.003}{written}%
 \bookanswer{【解答】}
 \begin{booktext}
 基本思想：以 $K_n$ 为枢轴进行一趟快速排序。将快速排序算法改为以最后一个元素为枢轴，先从前往后，再从后往前。算法的代码\bookxref{code:quicksort-last-pivot-placement}{如下}：
 \end{booktext}
 \Needspace{36bp}\leavevmode\booktarget{code:quicksort-last-pivot-placement}\par
 \bookcodefile{listings/quicksort-last-pivot-placement.c}
+\WDAnswerEnd%
+\WDAnswerKeyEnd%
 \booksection{外部排序}\label{sec:external-sort}
 \begin{booktext}
 外部排序可能会考查相关概念、方法及排序过程。本节的主要内容包括：

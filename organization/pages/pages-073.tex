@@ -10,7 +10,7 @@
 -(1+2^{-1}+2^{-2}+2^{-4}+2^{-5}+2^{-6}+2^{-7}+2^{-8}+2^{-9})\times2^{-96}
 \]
 \end{booksteps}
-\organswer{【解答】}{ex:float-practice02}
+\WDAnswerEnd\WDAnswerBegin{org.ch02.s03.written.002}{written}\organswer{【解答】}{ex:float-practice02}
 \begin{booktext}
 强制类型转换，转换过程有两个，一是 unsigned int\orgarrow{}int\orgarrow{}long\orgarrow{}double，二是 float\orgarrow{}double，从后向前转换会使得数据丢失，进而使等号不成立。
 \end{booktext}
@@ -20,7 +20,7 @@
 \item 是。因为 double 型比 float 型精度高，所以 float 型变量转换为 double 型变量时不会有精度损失。
 \item 不是。因为 float 型比 double 型的有效位数少，所以 double 型变量转换为 float 型变量时会有精度损失。
 \end{booksteps}
-\organswer{【解答】}{ex:float-practice03}
+\WDAnswerEnd\WDAnswerBegin{org.ch02.s03.written.003}{written}\organswer{【解答】}{ex:float-practice03}
 \begin{booksteps}
 \item float 型变量在计算机中都被表示成 IEEE 754 单精度格式。$X=-68=-(1000100)_2=-1.0001\times2^6$，符号位为 1，阶码为 $127+6=128+5=(1000\ 0101)_2$，尾数为 1.0001，所以小数部分为 000 1000 0000 0000 0000 0000，合起来整个浮点数表示为 1 1000 0101 000 1000 0000 0000 0000 0000，写成十六进制为 C2880000H。
 

@@ -48,6 +48,8 @@ void Del_X_2(Linklist &L,ElemType x){
 \begin{booktext}
 上述两个算法扫描一遍链表，时间复杂度为 $O(n)$，空间复杂度为 $O(1)$。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch02.s03.written.002}{written}%
 \bookanswer{【解答】}\label{a:linked-applied-02}
 \begin{booktext}
 算法思想：用 \texttt{p} 从头至尾扫描单链表，\texttt{pre} 指向\texttt{*p} 结点的前驱，用 \texttt{minp} 保存值最小的结点指针（初值为 \texttt{p}），\texttt{minpre} 指向\texttt{*minp} 结点的前驱（初值为 \texttt{pre}）。一边扫描，一边比较，若 \texttt{p->data} 小于 \texttt{minp->data}，则将 \texttt{p}、\texttt{pre} 分别赋值给 \texttt{minp}、\texttt{minpre}，如\bookxref{fig:answer-list-minimum}{下图}所示。当 \texttt{p} 扫描完毕时，\texttt{minp} 指向最小值结点，\texttt{minpre} 指向最小值结点的前驱结点，再将 \texttt{minp} 所指结点删除即可。

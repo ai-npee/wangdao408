@@ -1,4 +1,6 @@
 % Source page: pages-144
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch02.s03.written.020}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booktext}
 这是典型的生产者和消费者问题，只对典型问题加了一个条件，只需在标准模型上新加一个信号量，即可完成指定要求。
@@ -43,6 +45,8 @@ while(TRUE){
     Consume;
 }
 \end{bookcode}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch02.s03.written.021}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booktext}
 本题是一个典型的生产者-消费者问题。A 和 B 既是生产者，又是消费者。首先分析题中的互斥关系，信箱 A 和信箱 B 作为生产者-消费者问题中的缓冲区，需要互斥访问，因此设置两个信号量 mutex\_A 和 mutex\_B。然后分析 A 和 B 的同步关系，A 有两个动作，分别是从信箱 A 中取出邮件和将新邮件放入信箱 B，因此设置信号量 Full\_A 和 Empty\_B，用来保证信箱 A 中有邮件可以取，信箱 B 中有空间可以放。B 的分析同理。因此本题的所有信号量设置如下：

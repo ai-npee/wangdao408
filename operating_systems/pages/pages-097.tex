@@ -9,6 +9,8 @@
   \end{tabular}}
 平均周转时间 \(=[(22-0)+(12-1)+(26-2)+(23-3)]/4=19.25\)。
 \end{booksteps}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch02.s02.written.007}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booktext}
 在时间片轮转调度算法中，系统将所有就绪进程按到达时间的先后次序排成一个队列。进程调度程序总是选择队列中的第一个进程运行，且仅能运行一个时间片。在使用完一个时间片后，即使进程并未完成其运行，也必须将处理器交给下一个进程。时间片轮转调度算法是绝对可抢先的算法，由时钟中断来产生。
@@ -22,6 +24,8 @@
 \item 每次进程切换需要 1 次调度、1 次切换，所以需要耗时 \(1\mathrm{ms}+2\mathrm{ms}=3\mathrm{ms}\)，每 24 个时钟为一个时间片，\(24\times8.3\mathrm{ms}=200\mathrm{ms}\)。一次切换所占 CPU 的时间比 \(3\mathrm{ms}/200\mathrm{ms}=1.5\%\)。
 \item 为提高 CPU 的效率，一般情况下要尽量减少时钟中断的次数，如由每秒 120 次降低到 100 次，以延长中断的时间间隔。或将每个时间片的中断数量（时钟数）加大，如由 24 个中断加大到 36 个。也可优化中断处理程序，减少中断处理开销，如将每次 500\(\mu\)s 的时间降低到 400\(\mu\)s。若能这样，则时钟中断和进程切换的总开销占 CPU 的时间比为 \((36\times400\mu\mathrm{s}+\allowbreak1\mathrm{ms}+2\mathrm{ms})/(1/100\times36)\approx4.8\%\)。
 \end{booksteps}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch02.s02.written.008}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booktext}
 作业的响应比可表示为
@@ -39,6 +43,8 @@
   3&9:00&10:00&25min&10:25&85min\\\hline
   4&9:30&11:05&30min&11:35&125min\\\bottomrule
   \end{tabular}}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch02.s02.written.009}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booktext}
 上述 5 个作业的运行情况如\bookxref{fig:os-hrrn-two-job-buffer-solution}{下图}所示。

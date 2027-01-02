@@ -8,6 +8,8 @@
 \begin{booktext}
 总比较次数为 $3+1+1+4=9$。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch04.s02.choice.008}{choice}%
 \bookanswer{C}
 \begin{booktext}
 假设位序从 1 开始，计算出 \texttt{T} 的 \texttt{nextval} 数组\bookxref{tab:kmp-answer-aaab-nextval}{如下}。
@@ -26,6 +28,8 @@
 \begin{booktext}
 总比较次数为 $3+4=7$。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch04.s02.choice.009}{choice}%
 \bookanswer{B}
 \begin{booktext}
 假设位序从 0 开始，计算出 \texttt{nextval} 数组。当比较到 \texttt{S[j]} 失配时，模式串向右滑动的距离为 \texttt{j-nextval[j]}（$0\leq\texttt{j}\leq6$），由\bookxref{tab:kmp-answer-shift-distance}{下图}可知，当 $\texttt{j}=5$ 时向右滑动的距离为 $5-3=2$。
@@ -46,6 +50,8 @@
 \DSKMPAnswerSlide{2}{此元素继续与元素\texttt{b}比较}{第二趟匹配}
 \end{tabular}}
 \end{bookmap}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch04.s02.choice.010}{choice}%
 \bookanswer{C}
 \begin{booktext}
 由题中“失配 \texttt{s[i]}$\ne$\texttt{t[j]} 时，\texttt{i=j=5}”，可知题中的主串和模式串的位序都是从 0 开始的（要注意灵活应变）。按照 \texttt{next} 数组生成算法，对于 \texttt{t} 有

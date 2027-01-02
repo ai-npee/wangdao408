@@ -1,7 +1,7 @@
 主存块，总是第一次访问缺失，此时会将整个主存块调入 Cache，之后每次都命中。综上，数组 s 的数据 Cache 访问缺失次数为 64 次。
 \item $0001\ 0003\text{H}=0000\allowbreak\ 0000\allowbreak\ 0000\allowbreak\ 0001\allowbreak\ 0000\allowbreak\ 000000\allowbreak\ 000011\text{B}$，根据主存地址划分可知，组索引为 0，所以该地址所在主存块被映射到指令 Cache 的第 0 组；因为 Cache 初始为空，所有 Cache 行的有效位均为 0，所以 Cache 访问缺失。此时，将该主存块取出后存入指令 Cache 的第 0 组的任意一行，并将主存地址高 20 位（00010H）填入该行标记字段，设置有效位，修改 LRU 位，最后根据块内地址 000011B 从该行中取出相应的内容。
 \end{booksteps}
-\booksection{虚拟存储器}\label{sec:virtual-memory}
+\WDAnswerEnd\WDAnswerKeyEnd\booksection{虚拟存储器}\label{sec:virtual-memory}
 \begin{booktext}
 虚拟存储器是一种由\bookbold{硬件与系统软件协同实现}的存储管理机制，它利用主存和辅存（如磁盘）构建一个逻辑上连续且容量巨大的地址空间。对于应用程序员而言，该机制是\bookbold{透明的}：程序可按此虚拟地址空间编写，无须关心实际主存容量或数据在主存中的物理位置。
 \end{booktext}

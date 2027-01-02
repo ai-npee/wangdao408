@@ -1,13 +1,17 @@
 % Source page: pages-014
 资源进行必要的保护，说法 II 正确。多任务操作系统并不一定需要运行在多 CPU 的硬件上，单个 CPU 通过分时使用也能满足要求，说法 III 错误。综上所述，说法 I、II 正确，说法 III 错误。
 \end{booktext}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch01.s02.choice.020}{choice}% WD-SEM
 \osanswer{D}\label{ans:os-evolution-2022}
 \begin{booktext}
 操作系统的基本特点：并发、共享、虚拟、异步，其中最基本、一定要实现的是并发和共享。早期的多道批处理系统会将所有进程的数据全部调入主存，再让多道程序并发执行，即使不支持虚拟存储管理，也能实现多道程序并发。进程多并不意味着 CPU 的利用率高，进程数量越多，进程之间的资源竞争越激烈，甚至可能因为资源竞争而出现死锁现象，导致 CPU 的利用率低。
 \end{booktext}
+\WDAnswerEnd% WD-SEM
 \end{osanswers}
 \bookgroup{综合应用题}
 \begin{osanswers}
+\WDAnswerBegin{os.ch01.s02.written.001}{written}% WD-SEM
 \osanswer{【解答】}\label{ans:os-evolution-cpu-utilization}
 \begin{booktext}
 单道环境下，CPU 的运行时间为 $(10+5+10)\mathrm{s}+(10+5)\mathrm{s}=40\mathrm{s}$，两个程序运行的总时间为 $40\mathrm{s}+40\mathrm{s}=80\mathrm{s}$，因此利用率是 $40/80=50\%$。
@@ -29,6 +33,8 @@
 \begin{booktext}
 画图时要注意，如处理器、打印设备等资源是不能让两个程序同时使用的，有一个程序正在使用时，其他程序的请求只能排队。
 \end{booktext}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch01.s02.written.002}{written}% WD-SEM
 \osanswer{【解答】}\label{ans:os-evolution-gantt}
 \begin{booktext}
 这类实际的 CPU 和输入/输出设备调度的题目一定要画图，画出运行时的甘特图后就能清楚地看到不同进程间的时序关系，进程运行情况如\bookxref{fig:os-gantt-processes}{下图}所示。

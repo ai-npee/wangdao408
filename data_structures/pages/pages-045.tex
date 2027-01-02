@@ -1,4 +1,6 @@
 % Source page: pages-045.
+\WDQuestionEnd%
+\WDQuestionBegin{ds.ch02.s03.written.018}{written}%
 \DSLongQuestion{【2012 统考真题】假定采用带头结点的单链表保存单词，当两个单词有相同的后缀时，可共享相同的后缀存储空间，例如，\texttt{loading} 和 \texttt{being} 的存储映像如\bookxref{fig:question-shared-word-suffix}{下图}所示。}\label{q:linked-applied-18}
 \begin{bookmap}
 \leavevmode\booktarget{fig:question-shared-word-suffix}\input{figures/q-shared-word-suffix}
@@ -11,6 +13,8 @@
 \item 根据设计思想，采用 C 或 C++或 Java 语言描述算法，关键之处给出注释。
 \item 说明你所设计算法的时间复杂度。
 \end{dssubquestions}
+\WDQuestionEnd%
+\WDQuestionBegin{ds.ch02.s03.written.019}{written}%
 \DSLongQuestion{【2015 统考真题】用单链表保存 $m$ 个整数，结点的结构为\texttt{[data][link]}，且 $|\texttt{data}|\leqslant n$（$n$ 为正整数）。现要求设计一个时间上尽可能高效的算法，对于链表中 \texttt{data} 的绝对值相等的结点，仅保留第一次出现的结点而删除其余绝对值相等的结点。例如，若给定的单链表 \texttt{head} 如下：}\label{q:linked-applied-19}
 \begin{bookmap}
 \leavevmode\booktarget{fig:question-duplicates-before}\input{figures/q-list-duplicate-before}
@@ -30,6 +34,8 @@
 \item 根据设计思想，采用 C 或 C++语言描述算法，关键之处给出注释。
 \item 说明你所设计算法的时间复杂度和空间复杂度。
 \end{dssubquestions}
+\WDQuestionEnd%
+\WDQuestionBegin{ds.ch02.s03.written.020}{written}%
 \DSLongQuestion{【2019 统考真题】设线性表 $L=(a_1,a_2,a_3,\cdots,a_{n-2},a_{n-1},a_n)$ 采用带头结点的单链表保存，链表中的结点定义如下：}\label{q:linked-applied-20}
 \begin{bookcode}
 typedef struct node
@@ -45,8 +51,11 @@ typedef struct node
 \item 根据设计思想，采用 C 或 C++语言描述算法，关键之处给出注释。
 \item 说明你所设计算法的时间复杂度。
 \end{dssubquestions}
+\WDQuestionEnd%
+\WDAnswerKeyBegin{ds.ch02.s03}%
 \booksubsection{答案与解析}\label{subsec:linked-list-answers}
 \bookgroup{单项选择题}
+\WDAnswerBegin{ds.ch02.s03.choice.001}{choice}%
 \bookanswer{B}\label{a:linked-list-01}
 \begin{booktext}
 两种存储结构适用于不同的场合，不能简单地说谁好谁坏，说法 I 错误。链式存储用指针表%

@@ -9,7 +9,7 @@
 
 因为从 Cache 读数据比从主存读数据快很多，所以程序 A 的执行比程序 B 快得多。
 \end{booksteps}
-\organswer{【解答】}{ex:cache-comprehensive-q05}
+\WDAnswerEnd\WDAnswerBegin{org.ch03.s05.written.005}{written}\organswer{【解答】}{ex:cache-comprehensive-q05}
 \begin{booksteps}
 \item CPU 的时钟周期是主频的倒数，即 $1/800\text{MHz}=1.25\text{ns}$。
 
@@ -26,7 +26,7 @@
 
 一条指令因 Cache 缺失而导致的平均访存开销 $=$ 平均访存次数$\times$一次突发传送总线事务时间 $=1.2\times85\text{ns}=102\text{ns}$。因此 BP 的 CPU 执行时间 $=(5\text{ns}+102\text{ns}\times5\%)\times100=1010\text{ns}$。100 条指令中，平均有 95\% 的指令 Cache 命中，只需要 5ns；平均有 5\% 的指令 Cache 缺失，需要 $5\text{ns}+102\text{ns}=107\text{ns}$。本题说明了 408 真题采用先访问 Cache 再访问主存的方式。
 \end{booksteps}
-\organswer{【解答】}{ex:cache-comprehensive-q06}
+\WDAnswerEnd\WDAnswerBegin{org.ch03.s05.written.006}{written}\organswer{【解答】}{ex:cache-comprehensive-q06}
 \begin{booksteps}
 \item 主存块大小为 $64\text{B}=2^6$ 字节，故主存地址低 6 位为块内地址，Cache 组数为 $32\text{KB}\div(64\text{B}\times8)=64=2^6$，所以主存地址中间 6 位为 Cache 组号，主存地址中高 $32-6-6=20$ 位为标记，采用 8 路组相联映射，所以每行中的 LRU 位占 3 位，采用直写方式，所以没有修改位。
 \item $0080\ 00\mathrm{C0H}=0000\allowbreak\ 0000\allowbreak\ 1000\allowbreak\ 0000\allowbreak\ 0000\allowbreak\ 0000\allowbreak\ 1100\allowbreak\ 0000\mathrm{B}$，主存地址的低 6 位为块内地址，为全 0，所以 s 位于一个主存块的开始处，占 $1024\times4\text{B}/64\text{B}=64$ 个主存块；在执行程序段的过程中，每个主存块中的 $64\text{B}/4\text{B}=16$ 个数组元素依次读、写 1 次，因此对每个

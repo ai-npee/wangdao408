@@ -1,6 +1,6 @@
 \item 共 30 次访存，有 13 次命中，因此主存的命中率为 $13/30=43\%$。
 \end{booksteps}
-\organswer{【解答】}{ex:virtual-memory-comprehensive-q04}
+\WDAnswerEnd\WDAnswerBegin{org.ch03.s06.written.004}{written}\organswer{【解答】}{ex:virtual-memory-comprehensive-q04}
 \begin{booksteps}
 \item 存储器按字节编址，虚拟地址空间大小为 $16\text{MB}=2^{24}\text{B}$，因此虚拟地址为 24 位；页面大小为 $4\text{KB}=2^{12}\text{B}$，因此高 12 位为虚页号。主存地址空间大小为 $1\text{MB}=2^{20}\text{B}$，因此物理地址为 20 位；页内地址为 12 位，因此高 8 位为物理页号。
 \item 因为 Cache 采用直接映射方式，所以物理地址各字段的划分如下：
@@ -13,7 +13,7 @@
 \item 虚拟地址 001C60H 的前 12 位为虚页号，即 001H，查看 001H 处的页表项，其对应的有效位为 1，因此虚拟地址 001C60H 所在的页面在主存中。页表 001H 处的页框号为 04H，与页内偏移（虚拟地址后 12 位）拼接成物理地址 04C60H。物理地址 $04\mathrm{C60H}=0000\allowbreak\ 0100\allowbreak\ 1100\allowbreak\ 0110\allowbreak\ 0000\mathrm{B}$，主存块只能映射到 Cache 的第 3 行（第 011B 行），该行的有效位 $=1$，标记（值为 105H）$\ne04\mathrm{CH}$（物理地址高 12 位），因此未命中。
 \item TLB 采用 4 路组相联，TLB 被分为 $8/4=2$ 个组，因此虚页号中高 11 位为 TLB 标记、最低 1 位为 TLB 组号。虚拟地址 $024\mathrm{BACH}=0000\allowbreak\ 0010\allowbreak\ 0100\allowbreak\ 1011\allowbreak\ 1010\allowbreak\ 1100\mathrm{B}$，虚页号为 0000 0010 0100B，TLB 标记为 0000 0010 010B（012H），TLB 组号为 0B，因此该虚拟地址所对应的物理页面只能映射到 TLB 的第 0 组。组 0 中存在有效位 $=1$、标记 $=012\mathrm H$ 的项，因此访问 TLB 命中，即虚拟地址 024BACH 所在的页面在主存中。
 \end{booksteps}
-\organswer{【解答】}{ex:virtual-memory-comprehensive-q05}
+\WDAnswerEnd\WDAnswerBegin{org.ch03.s06.written.005}{written}\organswer{【解答】}{ex:virtual-memory-comprehensive-q05}
 \begin{booksteps}
 \item 页大小为 8KB，页内偏移地址为 13 位，因此 $\mathrm{A}=\mathrm{B}=32-13=19$；$\mathrm{D}=13$；$\mathrm{C}=24-13=11$；主存块大小为 64B，因此 $\mathrm{G}=6$。2 路组相联，每组数据区容量有 $64\text{B}\times2=128\text{B}$，共有 $64\text{KB}/128\text{B}=512$ 组，因此 $\mathrm{F}=9$；$\mathrm{E}=24-\mathrm{G}-\mathrm{F}=24-6-9=9$。
 
@@ -24,7 +24,7 @@ TLB 中标记字段 B 的内容是虚页号，表示该 TLB 项对应哪个虚�
 \item Cache 缺失带来的开销小，而处理缺页的开销大。因为缺页处理需要访问磁盘，而 Cache 缺失只要访问主存。
 \item 因为采用直写法时需要同时写快速存储器和慢速存储器，而写磁盘比写主存慢很多，所以在 Cache--主存层次，Cache 可以采用直写法，而在主存--外存（磁盘）层次，修改页面内容时总是采用回写法。
 \end{booksteps}
-\organswer{【解答】}{ex:virtual-memory-comprehensive-q06}
+\WDAnswerEnd\WDAnswerBegin{org.ch03.s06.written.006}{written}\organswer{【解答】}{ex:virtual-memory-comprehensive-q06}
 \begin{booksteps}
 \item 物理地址由实页号和页内地址拼接，因此其位数为 $16+12=28$；或直接得 $20+3+5=28$。
 \item TLB 采用全相联映射，可把页表内容调入任意一块空 TLB 项中，TLB 中的每项都有一个比较器，没有映射规则，只要空闲就行。TLB 采用静态存储器（SRAM），读/写速度快，但成本高，多用于容量较小的高速缓冲存储器。

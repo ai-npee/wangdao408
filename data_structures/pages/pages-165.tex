@@ -2,6 +2,8 @@
 \begin{booktext}
 上述算法的时间复杂度为 $O(n)$，辅助变量使用 \texttt{head} 和 \texttt{pre}，栈空间复杂度为 $O(n)$。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch05.s03.written.014}{written}%
 \bookanswer{【解答】}
 \begin{booktext}
 本题采用递归的思想求解，若 $T_1$ 和 $T_2$ 都是空树，则相似；若有一个为空另一个不空，则必然不相似；否则递归地比较它们的左右子树是否相似。递归函数的定义如下：
@@ -30,6 +32,8 @@ int similar(BiTree T1,BiTree T2){
     }
 }
 \end{dsbalancedcode}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch05.s03.written.015}{written}%
 \bookanswer{【解答】}
 \begin{booktext}
 二叉树的带权路径长度有两种常见的计算方法：\bookcircled{1}\ 根据二叉树的带权路径长度的定义，二叉树的 WPL 值 $=$ 树中全部叶结点的带权路径长度之和。\bookcircled{2}\ 根据带权二叉树的性质，二叉树的 WPL 值 $=$ 树中所有非叶结点的权值之和（记住该结论即可，不要求证明）。根据两种常见的计算方法，本题不难写出下列两种解法。

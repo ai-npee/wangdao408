@@ -4,23 +4,33 @@
 
 排除法：对于选项 A，高度为 6、结点数为 12 的树怎么也无法达到平衡。对于选项 C，结点较多时，考虑较极端的情形，即第 6 层只有最左叶子的完全二叉树刚好有 32 个结点，虽然满足平衡的条件，但显然再删去部分结点依然不影响平衡，不是最少结点的情况。同理，选项 D 错误。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch07.s03.choice.027}{choice}%
 \bookanswer{C}
 \begin{booktext}
 由于在二叉排序树中插入结点的位置是一个新的叶结点，若删除的是叶结点，则重新插入后得到的二叉排序树与原来的二叉排序树相同。若删除的是非叶结点，在删除过程中会找其他结点填补，重新插入后变成叶结点，则得到的二叉排序树与原来的二叉排序树不同。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch07.s03.choice.028}{choice}%
 \bookanswer{D}
 \begin{booktext}
 利用 7 个关键字构建平衡二叉树 $T$，平衡因子为 0 的分支结点个数为 3，构建的平衡二叉树及构造与调整过程如\bookxref{fig:avl-insert-seven-ascending-answer-28}{下图}所示。
 \end{booktext}
 \begin{bookmap}\booktargettop{fig:avl-insert-seven-ascending-answer-28}{\input{figures/avl-insert-seven-ascending-answer-28}}\end{bookmap}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch07.s03.choice.029}{choice}%
 \bookanswer{D}
 \begin{booktext}
 大多数教材将平衡二叉树定义为一种高度平衡的二叉排序树，二叉排序树的中序序列是一个升序序列，而题意正好相反。由此可知，命题老师认为平衡二叉树仅为一棵满足高度平衡的二叉树，不一定是二叉排序树。只有两个结点的平衡二叉树的根结点的度为 1，选项 A 错误。中序遍历后得到一个降序序列（与二叉排序树正好相反），树中最大元素一定无左子树（可能有右子树），这与二叉排序树也正好相反，也因此不一定是叶结点，选项 B 错误，选项 D 正确。最后插入的结点可能会导致平衡调整，而不一定是叶结点，选项 C 错误。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch07.s03.choice.030}{choice}%
 \bookanswer{C}
 \begin{booktext}
 根据二叉排序树的特性：中序遍历（LNR）得到的是一个递增序列。\bookxref{fig:bst-node-order-question-30}{图中}二叉排序树的中序遍历序列为 $x_1,x_3,x_5,x_4,x_2$，可知 $x_3<x_5<x_4$。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch07.s03.choice.031}{choice}%
 \bookanswer{A}
 \begin{booktext}
 在非空平衡二叉树中插入结点，在失去平衡调整前，一定插入在叶结点的位置。

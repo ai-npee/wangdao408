@@ -32,6 +32,8 @@
 \begin{booktext}\leftskip=36bp\noindent
 因为存在一个安全序列\(\langle\mathrm P_0,\mathrm P_2,\mathrm P_1,\mathrm P_3\rangle\)，所以系统仍处于安全状态。所以进程 \(\mathrm P_1\) 的这个请求应该马上被满足。
 \end{booktext}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch02.s04.written.005}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booksteps}
 \item 根据 Need 矩阵可知，初始 Work 等于 Available 为\((1,4,0)\)，可以满足进程 \(\mathrm P_2\) 的需求；进程 \(\mathrm P_2\) 结束后释放资源，Work 为\((2,7,5)\)，可以满足 \(\mathrm P_0,\mathrm P_1,\mathrm P_3\) 和 \(\mathrm P_4\) 中任意一个进程的需求，所以系统不会出现死锁，当前处于安全状态。

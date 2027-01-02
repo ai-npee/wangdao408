@@ -2,6 +2,8 @@
 \begin{booktext}
 本题实质上就是一个遍历算法的实现，只不过用一个全局变量来记录访问的序号，求其他遍历序列的第 \texttt{k} 个结点也采用相似的方法。二叉树的遍历算法可以引申出大量的算法题，因此考生务必要熟练掌握二叉树的遍历算法。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch05.s03.written.008}{written}%
 \bookanswer{【解答】}
 \begin{booktext}
 删除以元素值 \texttt{x} 为根的子树，只要能删除其左右子树，就可以释放值为 \texttt{x} 的根结点，因此宜采用后序遍历。算法思想：删除值为 \texttt{x} 的结点，意味着应将其父结点的左（右）孩子指针置空，用层次遍历易于找到某结点的父结点。本题要求删除树中每个元素值为 \texttt{x} 的结点的子树，因此要遍历完整棵二叉树。算法实现如下：
@@ -44,6 +46,8 @@ void Search(BiTree bt,ElemType x){
     }
 }
 \end{dsbalancedcode}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch05.s03.written.009}{written}%
 \bookanswer{【解答】}
 \begin{booktext}
 算法思想：采用非递归后序遍历，最后访问根结点，访问到值为 \texttt{x} 的结点时，栈中所有元素均为该结点的祖先，依次出栈打印即可。算法实现如下：

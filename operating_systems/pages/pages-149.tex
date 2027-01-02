@@ -21,6 +21,8 @@
 \hspace*{28bp}signal(mutex); & \hspace*{28bp}signal(mutex); \\
 \hspace*{28bp}... & \hspace*{28bp}... \\\hline
 \end{tabular}}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch02.s03.written.029}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booktext}
 本题需协调甲、乙、丙三人的协作过程，并管理共享资源。水桶仅由丙使用，无竞争；铁锹由甲（挖树坑）和乙（填土）共用，需互斥访问，设置一个互斥信号量 \bookbold{mutex}。本题有三组同步关系：\bookcircled{1} 未被使用的树坑数量必须小于 3，甲才可挖新坑；\bookcircled{2} 乙必须在有树坑时才能放树苗并填土；\bookcircled{3} 丙必须在有已填土的树苗时才能浇水。为此，还需定义三个同步信号量：\bookbold{position} 表示还可挖的树坑配额（允许新增的未使用树坑数量），初值为 3；\bookbold{pit} 表示当前已挖好但尚未被使用的树坑数量，初值为 0；\bookbold{tree} 表示已完成填土、等待浇水的树苗数量，初值为 0。
@@ -47,6 +49,8 @@ for(;;) & for(;;) & for(;;) \\
  & \hspace*{8bp}... & \\
  & \} & \\\hline
 \end{tabular}}
+\WDAnswerEnd% WD-SEM
+\WDAnswerKeyEnd% WD-SEM
 \booksection{死锁}\label{sec:os-deadlocks}
 \begin{booktext}
 在学习本节时，请读者思考以下问题：

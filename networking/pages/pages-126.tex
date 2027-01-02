@@ -1,7 +1,7 @@
 % Source page: pages-126
 \NetProofPage
 \vspace*{19bp}
-\booksection{本章小结及疑难点}
+\WDAnswerEnd\WDAnswerKeyEnd\booksection{本章小结及疑难点}
 \NetSummaryOpen\booktarget{sec:ch3-summary}\bookkai{为何连续 ARQ 在接收窗口为 1、用 \(n\) 比特编号时，发送窗口最多只能是 \(2^n-1\)？}\par\nobreak
 \begin{booktext}
 在连续 ARQ 协议中，若接收窗口大小为 1，则发送窗口大小不得超过 \(2^n-1\)，否则将导致\bookbold{新帧与重传帧无法区分}，造成数据错误。假设用 3 比特进行编号，可表示 0～7 共 8 个不同序号。

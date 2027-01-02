@@ -5,12 +5,16 @@
 \noindent 缺页率为 \(8/12\)。\par
 \noindent 由上述结果可以看出，增加分配作业的内存块数可以降低缺页率。
 \end{booksteps}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch03.s02.written.005}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booksteps}
 \item 系统出现“抖动”现象。这时如果再增加并发进程数，那么反而会恶化系统性能。页式虚拟存储系统因“抖动”现象而未能充分发挥功用。
 \item 系统正常。不需要采取什么措施。
 \item CPU 没有充分利用。应该增加并发进程数。
 \end{booksteps}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch03.s02.written.006}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booktext}
 在缺页中断处理完成，调入请求页面后，还需 \(1\,\mu\mathrm s\) 的存取访问，即
@@ -23,6 +27,8 @@
 \begin{booktext}
 设最大缺页中断率为 \(p\)，有\((1-p)\times1\,\mu\mathrm s+(1-70\%)\times p\times(1\,\mu\mathrm s+8\,\mu\mathrm s)+70\%\times p\times(1\,\mu\mathrm s+20\,\mu\mathrm s)=2\,\mu\mathrm s\)，即 \(1\,\mu\mathrm s+(1-70\%)\times p\times8\,\mu\mathrm s+70\%\times p\times20\,\mu\mathrm s=2\,\mu\mathrm s\)，解得 \(p\approx0.061=6.1\%\)。
 \end{booktext}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch03.s02.written.007}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booksteps}
 \item 页面大小为 4KB，因此页内偏移为 12 位。系统采用 48 位虚拟地址，因此虚页号为 \(48-12=36\) 位。采用多级页表时，最高级页表项不能超出一页大小；每页能容纳的页表项数为 \(4\mathrm{KB}/8\mathrm B=512=2^9\)，\(36/9=4\)，因此应采用 4 级页表，最高级页表项正好占据一页空间。

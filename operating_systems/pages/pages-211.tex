@@ -6,6 +6,8 @@
 \[(0.2+1)\times50\%+(0.2+1+1)\times(1-50\%)=1.7\,\mu\mathrm s\]
 \noindent 从结果可以看出，快表的命中率对访存时间影响非常大。当命中率从 85\% 降低到 50\% 时，有效存取时间增加 \(0.35\,\mu\mathrm s\)。因此在页式存储系统中，应尽可能地提高快表的命中率，从而提高系统效率。
 \end{booksteps}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch03.s01.written.010}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booksteps}
 \item \bookxref{fig:os-memory-practice-bitmap}{位示图}是利用二进制的一位来表示磁盘中一个盘块的使用情况，其值为“0”时表示对应盘块空闲，为“1”时表示已分配，地址空间分页，每页为 1KB，则对应的盘块大小也为 1KB，主存总容量为 256KB，可分成 256 个盘块，长 5.2KB 的作业需要占用 6 页空间，假设页号与物理块号都从 0 开始，则根据位示图可得到如下\bookxref{tab:os-memory-solution-bitmap}{页表}内容：
@@ -14,6 +16,8 @@
 \item 页式存储管理中有内存碎片的存在，会存在内部碎片。为该作业分配内存后，会产生内存碎片，因为此作业大小为 5.2KB，占 6 页，前 5 页满，最后一页只占 0.2KB 的空间，因此内存碎片的大小为 \(1\mathrm{KB}-0.2\mathrm{KB}=0.8\mathrm{KB}\)。
 \item 64MB 内存，一页大小为 4KB，共可分成 \(64\mathrm K\times1\mathrm K/4\mathrm K=2^{14}\) 个物理盘块，在位示图中每个盘块占 1 位，共占 \(2^{14}\) 位空间，因为 \(1\mathrm B=8\) 位，所以此位示图共占 2KB 空间的内存。
 \end{booksteps}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch03.s01.written.011}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booksteps}
 \item 因为主存按字节编址，页内偏移量是 12 位，所以页大小为 \(2^{12}\mathrm B=4\mathrm{KB}\)。\par

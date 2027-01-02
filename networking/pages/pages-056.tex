@@ -3,8 +3,8 @@
 \begin{booktext}
 HDLC 协议对比特串组帧时，HDLC 数据帧以比特模式 0111 1110 标志每个帧的起始和结束，因此在帧数据中只要出现 5 个连续的位“1”，就在输出的位流中填充一个“0”。因此，组帧后的比特串为 011111\underline{0}0 0011111\underline{0} 10（下划线部分为新增的 0）。
 \end{booktext}
-\bookgroup{综合应用题}
-\bookquestion{\bookbold{【解答】}}
+\WDAnswerEnd\bookgroup{综合应用题}
+\WDAnswerBegin{net.ch03.s02.written.001}{written}\bookquestion{\bookbold{【解答】}}
 \begin{booksteps}
 \item 第一字节为所传输的字符计数 5，转换为二进制为 00000101，后面依次为 A、B、ESC、FLAG 的二进制编码：
 
@@ -16,7 +16,7 @@ HDLC 协议对比特串组帧时，HDLC 数据帧以比特模式 0111 1110 标�
 
 01111110\quad 01000111\quad 110100011\quad 111000000\quad 011111010\quad 01111110
 \end{booksteps}
-\booksection{差错控制}\label{sec:link-error-control}
+\WDAnswerEnd\WDAnswerKeyEnd\booksection{差错控制}\label{sec:link-error-control}
 \begin{booktext}
 实际的通信链路并非理想，比特在传输过程中可能产生差错：1 可能变为 0，0 也可能变成 1，这种现象称为\bookkai{比特差错}。比特差错是传输差错的一种，本节仅讨论此类差错。
 

@@ -1,17 +1,17 @@
 % Source page: pages-112
 \NetProofPage
-\bookquestion{\bookbold{【解答】}}
+\WDAnswerEnd\WDAnswerBegin{net.ch03.s06.written.002}{written}\bookquestion{\bookbold{【解答】}}
 \begin{booktext}
 对于 1km 长的电缆，单程传播时间为 \(1/200000=\)5\(\mu\)s，来回路程传播时间为 \(\mathrm{10\mu s}=10^{-5}\mathrm{s}\)。
 
 为了使该网络能按照 CSMA/CD 协议工作，最小的发送时间不能小于 10\(\mu\)s。当以 10Mb/s 速率工作时，\(10^{-5}\mathrm{s}\) 内可发送的比特数为\((10\times10^6\mathrm{b/s})\times10^{-5}\mathrm{s}=\)100bit，因此最小帧长为 100bit。
 \end{booktext}
-\bookquestion{\bookbold{【解答】}}
+\WDAnswerEnd\WDAnswerBegin{net.ch03.s06.written.003}{written}\bookquestion{\bookbold{【解答】}}
 \begin{booktext}
 对于 1km 的电缆，单程传播时延是 \(1/200000=5\times10^{-6}\mathrm{s}\)，即 5\(\mu\)s，往返传播时延是 10\(\mu\)s。要能按照 CSMA/CD 协议工作，最小帧的发送时间不能小于 10\(\mu\)s。当以 1Gb/s 速率工作时，10\(\mu\)s 内可以发送的比特数为 \((10\times10^{-6})/(1\times10^{-9})=10000\)，因此最小帧长为 10000bit。
 \end{booktext}
 \NetNote{假设现在传了一个帧，还未到往返时延就发送完毕，而且在中途出现冲突，这样就检测不出错误；若中途发生冲突，且这个帧还未发送完，则可检测出错误。因此，要保证 CSMA/CD 协议正常工作，就必须使发送时间大于或等于来回往返时延（争用期）。}
-\bookquestion{\bookbold{【解答】}}
+\WDAnswerEnd\WDAnswerBegin{net.ch03.s06.written.004}{written}\bookquestion{\bookbold{【解答】}}
 \begin{booktext}
 设总线电缆的长度为 \(L\)，则
 \[
@@ -19,7 +19,7 @@
  \quad L=\frac{125\times8\times10^8}{100\times10^6}\mathrm m=\mathrm{1000m}
 \]
 \end{booktext}
-\bookquestion{\bookbold{【解答】}}
+\WDAnswerEnd\WDAnswerBegin{net.ch03.s06.written.005}{written}\bookquestion{\bookbold{【解答】}}
 \begin{booksteps}
 \item 题目问的是当两台主机均检测到冲突时的最短时间和最长时间。首先要理解一个概念，即什么叫“主机检测到冲突”。假设主机甲和主机乙通信，双方发送的数据帧在中途相遇，此时发生了冲突，但甲方要检测到此次冲突，就必须收到乙方发送来的数据帧；同理，乙方要检测到此次冲突，就必须收到甲方发送来的数据帧。若仅考虑一方，则最短时间显然趋于 0（一方在发送数据时，对方的数据即将到达），最长时间显然是往返时延（争用期）。若同时考虑两台主机，则不难发现，从开始发送数据的时刻起，假设甲方检测到冲突发生的时间为 \(T_1\)，乙方检测到冲突发生的时间为 \(T_2\)，则 \(T_1+T_2=\)往返时延。显然，当甲方和乙方同时向对方发送数据时，信号在信道中间发生冲突后，冲突信号继续向两个方向传播。这种情况下两台主机均检测到冲突的时间最短：
 \[

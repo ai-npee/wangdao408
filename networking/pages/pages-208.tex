@@ -15,7 +15,7 @@
 \item R44 属于 AS4，R13 属于 AS1，二者位于不同的自治系统中，因此 R44 向 R13 通告路由通过 eBGP（外部 BGP）会话完成。使用 UPDATE 报文通告路由信息。R13 向同属 AS1 的 R14 和 R15 通告该路由，通过 iBGP（内部 BGP）会话完成。
 \item BGP 在无策略约束时，优先选择跳数最少的路由。依题意，从 R11 和 R13 离开都会经过 3 个 AS，从 R12 离开会经过 4 个 AS。从 R11 与 R13 离开的跳数相等。此时，应采用热土豆路由选择算法，让分组经过最少的转发次数离开 AS1。由于 AS1 采用的是 RIP，因此 R14 会选择距离最近的 R11 转发；类似地，R15 会选择距离最近的 R13 转发。
 \end{booksteps}
-\booksection{IP 多播}\label{sec:ip-multicast}
+\WDAnswerEnd\WDAnswerKeyEnd\booksection{IP 多播}\label{sec:ip-multicast}
 \booksubsection{多播的概念}\label{subsec:multicast-concept}
 \begin{booktext}
 多播（也称组播）是让源主机一次发送的单个分组可以抵达用一个组地址标识的若干目的主

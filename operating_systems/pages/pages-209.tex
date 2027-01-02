@@ -1,11 +1,15 @@
 % Source pages: pages-208 tail and pages-209.
 \item 若随后又要申请 80KB，则最先适配算法可以分配成功，而最佳适配算法则没有足够大的空闲区分配。这说明最先适配算法尽可能地使用了低地址部分的空闲区域，留下了高地址部分的大的空闲区，更有可能满足进程的申请。
 \end{booksteps}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch03.s01.written.003}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booksteps}
 \item 由\bookxref{fig:os-memory-practice-translation-pair}{题图}所示的逻辑地址结构可知：页或段的最大个数为 \(2^5=32\)。若左图是段式管理，则段始址 12 加上偏移量 586，远超第 1 段的段始址 15，超过第 4 段的段始址 20，所以左图是页式变换，而右图满足段式变换。对于页式管理，由逻辑地址的位移量位数可知，一页的大小为 2KB。
 \item 对\bookxref{fig:os-memory-practice-translation-pair}{图中}的页式地址变换，其物理地址为 \(12\times2048+586=25162\)；对\bookxref{fig:os-memory-practice-translation-pair}{图中}的段式地址变换，其物理地址为 \(4000+586=4586\)。
 \end{booksteps}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch03.s01.written.004}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booksteps}
 \item 由\bookxref{tab:os-memory-practice-segments-a}{段表}知，第 0 段内存始址为 210，段长为 500，因此逻辑地址(0, 430)是合法地址，对应的物理地址为 \(210+430=640\)。
@@ -15,6 +19,8 @@
 \item 由\bookxref{tab:os-memory-practice-segments-a}{段表}知，第 4 段内存始址为 1938，段长为 95，逻辑地址(4, 112)的段内位移 112 超过了段长，因此为非法地址。
 \item 由\bookxref{tab:os-memory-practice-segments-a}{段表}知，不存在第 5 段，因此逻辑地址(5, 32)为非法地址。
 \end{booksteps}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch03.s01.written.005}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booktext}
 页面大小为 1KB，所以低 10 位为页内偏移地址；用户编程空间为 32 个页面，即逻辑地址高 5 位为虚页号；主存为 16 个页面，即物理地址高 4 位为物理块号。

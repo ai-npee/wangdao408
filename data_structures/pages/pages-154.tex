@@ -1,4 +1,6 @@
 % Source page: pages-154
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch05.s03.choice.013}{choice}%
 \bookanswer{B}
 \begin{booktext}
 解法 1：由题可知，1 为根结点，2 为 1 的孩子。对于选项 A，3 应为 1 的左孩子，先序序列应为 $13\cdots$，不符题意。类似地，选项 C 也是错误的。对于选项 B，2 为 1 的右孩子，3 为 2 的右孩子……满足题意。对于选项 D，463572 应为 1 的右子树，2 为 1 的右孩子，46357 为 2 的左子树，3 为 2 的左孩子，46 为 3 的左子树，57 为 3 的右子树，先序序列 4、6 应相连，5、7 应相连，不符题意。
@@ -7,15 +9,21 @@
 
 解法 3：因先序序列和中序序列可以确定一棵二叉树，所以可试着用题目中的序列构造出相应的二叉树，即可得知，只有选项 B 的序列可以构造出二叉树。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch05.s03.choice.014}{choice}%
 \begin{dssidetext}[306bp]
 \bookanswer{D}
 先序序列为 NLR，后序序列为 LRN，虽然可以唯一确定树的根结点，但无法划分左右子树。例如，先序序列为 \textit{AB}，后序序列为 \textit{BA}，则其对应的二叉树如\bookxref{fig:binary-two-branch-answer}{右图}所示。
 \end{dssidetext}%
 \DSSideUnnumbered{112bp}{fig:binary-two-branch-answer}{\input{figures/binary-two-branch-answer}}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch05.s03.choice.015}{choice}%
 \bookanswer{B}
 \begin{booktext}
 中序遍历是“左根右”，后序遍历是“左右根”，当任一结点没有右子树时，两种遍历都是“左根”。显然，当二叉树为空树或只有根结点时，其中序序列和后序序列也相同。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch05.s03.choice.016}{choice}%
 \bookanswer{D}
 \begin{booktext}
 根据后序序列与中序序列可构造出二叉树，如\bookxref{fig:binary-post-in-build-answer}{下图}所示。由\bookxref{fig:binary-post-in-build-answer}{图}可知先序序列为 \textit{CEDBA}。
@@ -23,6 +31,8 @@
 \begin{bookmap}
 \booktargettop{fig:binary-post-in-build-answer}{\input{figures/binary-post-in-build-answer}}
 \end{bookmap}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch05.s03.choice.017}{choice}%
 \bookanswer{A}
 \begin{booktext}
 对于这种遍历序列问题，先根据遍历的性质排除若干项，若还无法确定答案，则再根据遍历结果得到二叉树，找到对应遍历序列。例如，在本题中，已知先序和中序遍历结果，可知本树的根结点为 $A$，左子树有 $C$ 和 $B$，其余为右子树，则后序遍历结果中，$A$ 一定在最后，并且 $C$ 和 $B$ 一定在前面，排除选项 B 和 D。又因先序中有 \textit{DEF}，中序中有 \textit{EDF}，则 $D$ 为这个子树的根，所以 $D$ 在后序中排在 \textit{EF} 之后。

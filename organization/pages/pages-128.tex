@@ -1,6 +1,6 @@
 \item 2 路组相联映射。当 $\mathrm{s}=64$ 时：访问顺序为 a[0], a[64]; a[0], a[64], $\cdots$；循环 10000 次。因为 a[0] 所在主存块和 a[64] 所在主存块正好相差 8 个主存块，在 2 路组相联映射方式下，除以 4 同余，这两个主存块会映射到同一组，可放在同一组的不同 Cache 行中，不会发生冲突，总缺失次数仅为 2 次，缺失率近似为 0。当 $\mathrm{s}=63$ 时：访问顺序为 a[0], a[63], a[126]; a[0], a[63], a[126], $\cdots$；循环 10000 次。因为 a[63] 所在主存块和 a[126] 所在主存块正好相差 8 个主存块，这两个主存块会映射到同一组，可放在同一组的不同 Cache 行中，而 a[0] 不会发生冲突，总缺失次数仅为 3 次，缺失率近似为 0。
 \end{booksteps}
-\organswer{【解答】}{ex:cache-comprehensive-q04}
+\WDAnswerEnd\WDAnswerBegin{org.ch03.s05.written.004}{written}\organswer{【解答】}{ex:cache-comprehensive-q04}
 \begin{booksteps}
 \item 每个 Cache 行对应一个标记项，如下\bookxref{tab:cache-exam-tag-contents}{图}所示。
 \bookgrid{\orgmaptarget{tab:cache-exam-tag-contents}{\begin{tabular}{|c|c|c|c|}\hline

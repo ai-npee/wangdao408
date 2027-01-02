@@ -3,6 +3,8 @@
 \item 线程 1 去执行，flag[1]为 TRUE，在执行 while 循环语句时，因为 flag[0] = TRUE，所以在这个地方被卡住，直到时间片用完。
 \item 线程 0 再执行时，因为 flag[1]为 TRUE，它也在 while 循环语句的地方被卡住，所以这两个线程都无法执行下去，从而死锁。
 \end{bookcircledsteps}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch02.s03.written.009}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booktext}
 用信号量与 PV 操作实现三名工人的合作。

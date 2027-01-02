@@ -1,4 +1,6 @@
 % Source p357 tail and printed p358.
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch05.s03.written.006}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booksteps}
 \item 用位图表示磁盘的空闲状态。每位表示一个磁盘块的空闲状态，共需 \(16384/32=512\) 个字 \(=512\times\mathrm{4B}=\mathrm{2KB}\)，正好可放在系统提供的内存中。
@@ -18,6 +20,8 @@
 综上，读取上述磁道上所有扇区所花的总时间为 190.4ms。
 \item 采用先来先服务（FCFS）调度策略更高效。因为 Flash 半导体存储器的物理结构不需要考虑寻道时间和旋转延迟，可直接按 I/O 请求的先后顺序服务。
 \end{booksteps}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch05.s03.written.007}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booksteps}
 \item 磁盘容量 \(=\) 磁盘的柱面数\(\times\)每个柱面的磁道数\(\times\)每个磁道的扇区数\(\times\)每个扇区的大小\par
@@ -29,6 +33,8 @@
 扇区号 \(=\) 扇区地址\(\%\)每个磁道的扇区数 \(=(530\times2)\%200=60\)。\par
 将簇号转换成磁盘物理地址的过程由磁盘驱动程序完成。
 \end{booksteps}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch05.s03.written.008}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booksteps}
 \item 执行顺序依次是 ROM 中的引导程序、磁盘引导程序、分区引导程序、操作系统的初始化程序。启动系统时，首先运行 ROM 中的引导代码（bootstrap）。为执行某个分区的操作系统的初始化程序，需要先执行磁盘引导程序以指示引导到哪个分区，然后执行该分区的引导程序，用于引导该分区的操作系统。

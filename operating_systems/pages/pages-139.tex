@@ -26,6 +26,8 @@ semaphore customers=0,barbers=0,mutex=1;
       V(mutex);                          //人满，离开
 }
 \end{bookannotatedcode}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch02.s03.written.012}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booktext}
 电影院一次只能放映一部影片，希望观看的观众可能有不同的爱好，但每次只能满足部分观众的需求，即希望观看另外两部影片的用户只能等待。分别为三部影片设置三个信号量 s0, s1, s2，初值分别为 1, 1, 1。电影院一次只能放一部影片，因此需要互斥使用。观看影片的观众有多个，因此必须分别设置三个计数器（初值都是 0），用来统计观众个数。当然，计数器是个共享变量，需要互斥使用。

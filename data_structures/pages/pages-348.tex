@@ -2,18 +2,26 @@
 \begin{booktext}
 快速排序的递归次数与元素的初始排列有关。若每次划分后分区比较平衡，则递归次数少；若划分后分区不平衡，则递归次数多。递归次数与分区处理顺序无关。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch08.s03.choice.016}{choice}%
 \bookanswer{A}
 \begin{booktext}
 对于绝大部分内部排序而言，只适用于顺序存储结构。快速排序在排序的过程中，既要从后往前查找，也要从前往后查找，因此宜采用顺序存储。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch08.s03.choice.017}{choice}%
 \bookanswer{\booktarget{ans:quick-two-pass-validity}C}
 \begin{booktext}
 对 $n$ 个元素进行第一趟快速排序后，会确定一个基准元素，根据这个基准元素在数组中的位置，有两种情况：\bookcircled{1} 基准元素在数组的首端或尾端，接下来对剩下的 $n-1$ 个元素构成的子序列进行第二趟快速排序，再确定一个基准元素。这样，在两趟排序后就至少能确定两个元素的最终位置，其中至少有一个元素是在数组的首端或尾端。\bookcircled{2} 基准元素不在数组的首端或尾端，第二趟快速排序对基准元素划分开的两个子序列分别进行一次划分，两个子序列各确定一个基准元素。这样，两趟排序后就至少能确定三个元素的最终位置。基于上述结论，观察题中的四个选项，选项 A 的 2, 3, 6, 7, 9 符合第一种或第二种情况；选项 B 中 2, 9 符合第一种情况；选项 D 中 5, 9 符合第一种情况；最后看选项 C，只有 9 处于最终位置，因此不可能是快速排序第二趟的结果。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch08.s03.choice.018}{choice}%
 \bookanswer{D}
 \begin{booktext}
 基于\bookxref{ans:quick-two-pass-validity}{上题}中分析得出的结论，观察题中的四个选项，选项 A 的 28, 72 符合第一种情况；选项 B 的 2, 72 符合第一种情况；选项 C 的 2, 28, 32 符合第一种或第二种情况；最后看选项 D，只有 12 和 32 处于最终位置，既不符合第一种情况，又不符合第二种情况。
 \end{booktext}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch08.s03.choice.019}{choice}%
 \bookanswer{D}
 \begin{booktext}
 第一趟划分后得到的序列中只有一个枢轴，因此可将当前序列和最终排好序的序列进行比较，如\bookxref{tab:quick-first-pass-pivot-candidates}{下表}所示。枢轴会出现在两个序列的相同位置，可以看出枢轴只可能是 77、81，选项只有 81。在当前序列中，77 左边有比它大的元素 80，因此 77 不是枢轴；而 81 左边都是比它小的元素，右边都是比它大的元素，因此 81 是枢轴。
@@ -26,11 +34,15 @@
 \textbf{最终序列}&11&23&48&68&70&77&80&81&88&93\\
 \noalign{\hrule height .9pt}
 \end{tabular}}}
+\WDAnswerEnd%
+\WDAnswerBegin{ds.ch08.s03.choice.020}{choice}%
 \bookanswer{A}
 \begin{booktext}
 依题意，对数组 $M$ 进行第一趟快速排序后，会将 $M$ 划分为三部分：小于枢轴值的块 $P$，枢轴元素，大于枢轴值的块 $Q$。$P$ 和 $Q$ 块内都是无序的，但是 $P$ 块内的数据 $\leqslant$ 枢轴值，$Q$ 块内的数据 $\geqslant$ 枢轴值，因此 $P$ 块内的数据 $\leqslant Q$ 块内的数据，即 $P$ 与 $Q$ 块间有序。
 \end{booktext}
+\WDAnswerEnd%
 \bookgroup{综合应用题}
+\WDAnswerBegin{ds.ch08.s03.written.001}{written}%
 \bookanswer{【解答】}
 \begin{booktext}
 本题可采用基于快速排序的划分思想来设计算法，只需遍历一次即可，其时间复杂度为 $O(n)$，空间复杂度为 $O(1)$。假设表为 \texttt{L[1…n]}，基本思想是：先从前往后找到一个偶数元素 \texttt{L(i)}，再从后往前找到一个奇数元素 \texttt{L(j)}，将二者交换；重复上述过程直到 \texttt{i} 大于 \texttt{j}。

@@ -1,9 +1,13 @@
 % Source p303 tail and printed p304, ending Chapter 4.
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch04.s03.choice.018}{choice}% WD-SEM
 \oskeepanswer{C}
 \begin{booktext}
 虚拟文件系统（VFS）是操作系统内核中的一个抽象层，其核心目标是向上层应用程序提供统一的文件操作接口（如 open、read 等），进而屏蔽底层各类文件系统（如 ext4、NTFS 等）在实现细节上的差异。VFS 并不是一种在虚拟内存中实现的文件系统，也不存储实际数据，仅作为软件抽象存在。它不改变底层文件系统的数据组织方式，因此无法提升文件访问速度，读/写性能仍由具体文件系统结构及存储设备决定。此外，VFS 的设计支持多种文件系统类型，包括本地文件系统和网络文件系统（如 NFS），能够透明地访问远程文件。因此，只有关于 VFS 提供统一接口的描述准确反映了其本质功能。
 \end{booktext}
+\WDAnswerEnd% WD-SEM
 \bookgroup{综合应用题}
+\WDAnswerBegin{os.ch04.s03.written.001}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booksteps}
 \item 根据位示图的位置 \((i,j)\)，得出盘块的序号 \(b=i\times16+j\)；用 \(C\) 表示柱面号，\(H\) 表示磁头号，\(S\) 表示扇区号，则有
@@ -17,12 +21,16 @@ b=C\times20\times8+H\times8+S,\quad i=b/16,\quad j=b\%16
 \]
 最后将计算出的 \((i,j)\) 在位示图中置“0”。
 \end{booksteps}
+\WDAnswerEnd% WD-SEM
+\WDAnswerBegin{os.ch04.s03.written.002}{written}% WD-SEM
 \oskeepanswer{【解答】}
 \begin{booksteps}
 \item 整个磁盘空间的存储块（扇区）数量为 \(4\times16\times100=6400\) 个。
 \item 位示图应为 6400 个位，用字长为 32 位（\(n=32\)）的单元来构造位示图时，需要 \(6400/32=200\) 个字。
 \item 位示图中第 18 个字的第 16 位（\(i=18,j=16\)）对应的块号为 \(32\times(18-1)+16=560\)。
 \end{booksteps}
+\WDAnswerEnd% WD-SEM
+\WDAnswerKeyEnd% WD-SEM
 \booksection{本章疑难点}\label{sec:os-files-difficulties}
 \bookpoint{文件的物理分配方式的比较}
 \begin{booktext}
